@@ -34,6 +34,7 @@
     "hardware/cold-core-layout/cold-core-assembly.step": "dabdba72ac6bb54897eb762f34978c94d016ebf4947e06704e44c5317aee1557",
     "hardware/cold-core-layout/cold-core-assembly.step.mesh": "a3483ea4494ea3a69c69db026a38f105096b255d5d46e94d85ff78a5dd336c35",
     "hardware/cold-core-layout/cold-core-pour.step": "62f7cf020cd3cd37c2e251043d01aff12195c935bf4a8fdd3caf91dcbbc57e16",
+    "hardware/cold-core-layout/cold-core-pour.step.mesh": "bb56e70d9f00466548cef814065a9aa8c6abb2bbef078ccdd26b4343c8e4f9a4",
     "hardware/cut-parts/carbonation/carbonator-tube/carbonator-tube.step": "360d0b80c538b44809405087d75429f55f368fe283f2ea515392232985f271f5",
     "hardware/cut-parts/carbonation/carbonator-tube/carbonator-tube.step.mesh": "62fbd6097b520a520cb0c84140d90f104b9d9ce4d927e5e054f8c39c8d8d1495",
     "hardware/cut-parts/carbonation/endcaps-circular/endcap-circular-2hole.step": "7b91cbd4205f93eac94f47c439af9b0ecc5fb006c45cfcb2703abd3647824462",
@@ -918,6 +919,8 @@
       "hardware/carbonator-filming-guide/carbonator-filming-guide.pdf": "2736c5bff75bbb02c5f316c0fecc21923465f8618fd265e81161cff288cff2aa",
       "hardware/cold-core-layout/cold-core-assembly.step": "dabdba72ac6bb54897eb762f34978c94d016ebf4947e06704e44c5317aee1557",
       "hardware/cold-core-layout/cold-core-assembly.step.mesh": "a3483ea4494ea3a69c69db026a38f105096b255d5d46e94d85ff78a5dd336c35",
+      "hardware/cold-core-layout/cold-core-pour.step": "62f7cf020cd3cd37c2e251043d01aff12195c935bf4a8fdd3caf91dcbbc57e16",
+      "hardware/cold-core-layout/cold-core-pour.step.mesh": "bb56e70d9f00466548cef814065a9aa8c6abb2bbef078ccdd26b4343c8e4f9a4",
       "hardware/cut-parts/carbonation/carbonator-tube/carbonator-tube.step": "360d0b80c538b44809405087d75429f55f368fe283f2ea515392232985f271f5",
       "hardware/cut-parts/carbonation/carbonator-tube/carbonator-tube.step.mesh": "62fbd6097b520a520cb0c84140d90f104b9d9ce4d927e5e054f8c39c8d8d1495",
       "hardware/cut-parts/carbonation/endcaps-circular/endcap-circular-2hole.step": "7b91cbd4205f93eac94f47c439af9b0ecc5fb006c45cfcb2703abd3647824462",
@@ -3191,6 +3194,7 @@
     "hardware/cold-core-layout/cold-core-assembly.step": 1795891874.673911,
     "hardware/cold-core-layout/cold-core-assembly.step.mesh": 1795891861.219291,
     "hardware/cold-core-layout/cold-core-pour.step": 1795892148.51526,
+    "hardware/cold-core-layout/cold-core-pour.step.mesh": 1795893711.362859,
     "hardware/cut-parts/carbonation/carbonator-tube/carbonator-tube.step": 1793626644,
     "hardware/cut-parts/carbonation/carbonator-tube/carbonator-tube.step.mesh": 1794030167,
     "hardware/cut-parts/carbonation/endcaps-circular/endcap-circular-2hole.step": 1793933600,
@@ -4121,6 +4125,10 @@
     "hardware/cold-core-layout/cold-core-pour.step": {
       "commit": "49b1c3ae145cd1e9cd8586fffa65c3ad578d374f",
       "inputs": "91c3faf112b67a5d38973deedbde60ec7162873f3a4b12a7830f2873ccd96881",
+      "unproven": true
+    },
+    "hardware/cold-core-layout/cold-core-pour.step.mesh": {
+      "commit": "5315e73b086465b746b80b5c89b9dca5a8ad7e15",
       "unproven": true
     },
     "hardware/cut-parts/carbonation/carbonator-tube/carbonator-tube.step": {
