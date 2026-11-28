@@ -101,7 +101,7 @@
     "hardware/faucet-layout/pullout-concept/silicone-valve/wet-path.step": "d7dce1061b06830ebbce2b17f269359124331a21c358fcc0888b8a4141483752",
     "hardware/faucet-layout/pullout-concept/silicone-valve/wet-path.step.mesh": "be33e6732df93381df202cd2aa0e66d392cc2713c939a83fe73f780592c24b98",
     "hardware/gun-positioner-guide/gun-positioner-guide.pdf": "30312203b212860160e6abcc678521440e5652395b94f76c59354637cb6eb19b",
-    "hardware/install-guide/install-guide.pdf": "ddfd116f90ab4dd8d106d00ac0febca12b102fc64475fbf01ed85ca80064cf2f",
+    "hardware/install-guide/install-guide.pdf": "7468f01e45d723fe47e353c512fa512460bbf46e783849343446faad377de607",
     "hardware/install-guide/plumbing/art/plumbing-pre-tee.png": "f777688d43515f39d4445c50e2d31ea18b2d7dd9b0eb149cbf4c49fc8d2a01f7",
     "hardware/install-guide/plumbing/art/plumbing-tee-installed.png": "2c9f151c05dca1102d00f63c984b2b3f8b29bc5be2b0aa1e005b408dc32affb2",
     "hardware/install-guide/plumbing/art/plumbing-valve-off.png": "60d310a111f2437e7197a1721a65494b5030e2e8b1aff8d78c96b1b06ec4328f",
@@ -987,7 +987,7 @@
       "hardware/faucet-layout/pullout-concept/silicone-valve/wet-path.step": "d7dce1061b06830ebbce2b17f269359124331a21c358fcc0888b8a4141483752",
       "hardware/faucet-layout/pullout-concept/silicone-valve/wet-path.step.mesh": "be33e6732df93381df202cd2aa0e66d392cc2713c939a83fe73f780592c24b98",
       "hardware/gun-positioner-guide/gun-positioner-guide.pdf": "30312203b212860160e6abcc678521440e5652395b94f76c59354637cb6eb19b",
-      "hardware/install-guide/install-guide.pdf": "ddfd116f90ab4dd8d106d00ac0febca12b102fc64475fbf01ed85ca80064cf2f",
+      "hardware/install-guide/install-guide.pdf": "7468f01e45d723fe47e353c512fa512460bbf46e783849343446faad377de607",
       "hardware/magnetic-float-guide/magnetic-float-guide.pdf": "a859dec2d803a66ba4801399af7366562be0f24813922d9e410b2b6895968341",
       "hardware/manifold-layout/enclosure-assembly.facts.json": "b9b9d58a5adae53b8bec56a18d37d3b0e95924e2c06bb10bcd6a0e80b40d151a",
       "hardware/manifold-layout/enclosure-assembly.step.mesh": "f34316cbd0d2109bf5280195b5e623684430bb0328a2ca6ad0104e6e6262be2a",
@@ -3261,7 +3261,7 @@
     "hardware/faucet-layout/pullout-concept/silicone-valve/wet-path.step": 1795852984.914135,
     "hardware/faucet-layout/pullout-concept/silicone-valve/wet-path.step.mesh": 1795852972.470047,
     "hardware/gun-positioner-guide/gun-positioner-guide.pdf": 1795765666.951245,
-    "hardware/install-guide/install-guide.pdf": 1795765666.951245,
+    "hardware/install-guide/install-guide.pdf": 1795893764.088684,
     "hardware/install-guide/plumbing/art/plumbing-pre-tee.png": 1793830497,
     "hardware/install-guide/plumbing/art/plumbing-tee-installed.png": 1793830497,
     "hardware/install-guide/plumbing/art/plumbing-valve-off.png": 1793830497,
@@ -4279,8 +4279,8 @@
       "unproven": true
     },
     "hardware/install-guide/install-guide.pdf": {
-      "commit": "5fbf9a1bf93bcf55731cf9e31da89b913bb3cb4f",
-      "inputs": "2197f2a8984bc5d2d113b85f727ccebc6094fa5834bda2a4b319d7ee5fa80e65",
+      "commit": "599c2fba1de1e5ba1ee499793ecb5e18d8dfbb5d",
+      "inputs": "e566c7ab4080520036eb987df7009665633d3f67ea0e295eb08f57a0efe485ad",
       "unproven": true
     },
     "hardware/install-guide/plumbing/art/plumbing-pre-tee.png": {
