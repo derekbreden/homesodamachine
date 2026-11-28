@@ -18,6 +18,8 @@
     "scope": "machine",
     "material": "HSM-0078",
     "filament": "PET-GF",
+    "detail": "Three printed cold-core counterbores · Mark1",
+    "download": "/print-archive/fcc5442dceeb3b36175003f604dec42fe63aa29c/enclosure-front-bottom.3mf",
     "thumbnail": "/parts/plates/front-bottom.webp",
     "href": "/parts#material:HSM-0078?view=print",
     "parts": [{"label": "Enclosure front bottom", "material": "HSM-0078"}]
@@ -41,6 +43,8 @@
     "scope": "machine",
     "material": "HSM-0080",
     "filament": "PET-GF",
+    "detail": "Seven printed cold-core counterbores · Mark2",
+    "download": "/print-archive/7f6012497b2e84147a040f54ae4990731c43d481/enclosure-back-bottom.3mf",
     "thumbnail": "/parts/plates/back-bottom.webp",
     "href": "/parts#material:HSM-0080?view=print",
     "parts": [{"label": "Enclosure back bottom", "material": "HSM-0080"}]
@@ -51,6 +55,8 @@
     "scope": "machine",
     "material": "HSM-0018",
     "filament": "PET-GF",
+    "detail": "Flat-bottom shell · ten reservoir stands · Mark2",
+    "download": "/print-archive/7dfcebf9a576a8d7e5d6eac5bdebcca4918c5165/flat-bottom-cold-core-shell.3mf",
     "thumbnail": "/parts/plates/foam-shell.webp",
     "href": "/parts#material:HSM-0018?view=print",
     "parts": [{"label": "Cold-core insulation shell", "material": "HSM-0018"}],
@@ -58,6 +64,35 @@
       {"label": "Flavor reservoir A · translucent PETG", "material": "HSM-0026", "href": "/parts#material:HSM-0026?view=print"},
       {"label": "Flavor reservoir B · translucent PETG", "material": "HSM-0025", "href": "/parts#material:HSM-0025?view=print"},
       {"label": "Magnetic level floats · ASA Aero", "material": "HSM-0033", "href": "/parts#material:HSM-0033?view=print"}
+    ]
+  },
+  {
+    "id": "reservoirs",
+    "label": "Flavor reservoirs and caps",
+    "scope": "machine",
+    "material": "HSM-0026",
+    "filament": "Translucent PETG",
+    "detail": "Two upright bodies with corbeled reed seats and one cap plate · Mark1",
+    "thumbnail": "/parts/plates/reservoirs.webp",
+    "href": "/parts#material:HSM-0026?view=print",
+    "download": "/print-archive/f412d8af00da811659e2cc24ab2d37e602aae767/reservoir.3mf",
+    "parts": [
+      {
+        "label": "Reservoir A",
+        "material": "HSM-0026"
+      },
+      {
+        "label": "Reservoir B",
+        "material": "HSM-0025"
+      },
+      {
+        "label": "Cap A",
+        "material": "HSM-0028"
+      },
+      {
+        "label": "Cap B",
+        "material": "HSM-0027"
+      }
     ]
   },
   {
@@ -174,6 +209,27 @@
       {"label": "Industrial faucet · PET-GF", "material": "HSM-0111", "href": "/parts#material:HSM-0111?view=print"},
       {"label": "Faucet-to-counter gasket · TPU", "material": "HSM-0093", "href": "/parts#material:HSM-0093?view=print"},
       {"label": "Faucet tube sealing thimble · TPU", "material": "HSM-0090", "href": "/parts#material:HSM-0090?view=print"}
+    ]
+  },
+  {
+    "id": "cold-core-pour-rails",
+    "label": "Reservoir pour rails",
+    "scope": "tools",
+    "material": "HSM-0586",
+    "filament": "PET-GF",
+    "detail": "Two removable cap-rim hold-downs · Mark2",
+    "thumbnail": "/parts/plates/cold-core-pour-rails.webp",
+    "href": "/parts#material:HSM-0586?view=print",
+    "download": "/print-archive/6de88e6916537d2f22634c7e1417a79a670db25e/reservoir-pour-rails.3mf",
+    "parts": [
+      {
+        "label": "Left pour rail",
+        "material": "HSM-0586"
+      },
+      {
+        "label": "Right pour rail",
+        "material": "HSM-0587"
+      }
     ]
   },
   {

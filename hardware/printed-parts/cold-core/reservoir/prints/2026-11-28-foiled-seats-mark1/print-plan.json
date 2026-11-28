@@ -1,0 +1,55 @@
+{
+  "purpose": "Print the two upright reservoirs with their integral foiled reed seats and matching caps on Mark1.",
+  "source_revision": "801819bec852fc917f6eadf9a396ee3c1f4e9677",
+  "project": "hardware/printed-parts/cold-core/reservoir/reservoir.3mf",
+  "project_sha256": "bb51fd4dc5ee2986f8c547ea1ed436dd3a952449402eff26921e04f8abd52556",
+  "project_download": "/print-archive/f412d8af00da811659e2cc24ab2d37e602aae767/reservoir.3mf",
+  "archive": "reservoir.gcode.3mf",
+  "archive_sha256": "dfde2145e6d372267589a6268ed69496e02a1e92d32260560ffaf0e4166adea3",
+  "archive_download": "/print-archive/c2a42c2f1df5d6c61681b6cb5c4889092e39c7d4/reservoir.gcode.3mf",
+  "project_record": "../../reservoir.print.json",
+  "native_review": "../../slice-review.json",
+  "plates": [
+    {
+      "plate": 1,
+      "material_ids": [
+        "HSM-0025"
+      ],
+      "parts": [
+        "reservoir-left"
+      ],
+      "gcode_sha256": "4222c093142a3a0e869675c1453fcbf81b314435c6f574867a1a578192aafec0",
+      "replay_sha256": "1c7a19ce58edb0cb8d7f87154b678892f1462bdaf0131616ad794aeb2533a2d0",
+      "minimum_full_bead_edge_margin_mm": 89.75000299999999,
+      "support_moves": 0
+    },
+    {
+      "plate": 2,
+      "material_ids": [
+        "HSM-0026"
+      ],
+      "parts": [
+        "reservoir-right"
+      ],
+      "gcode_sha256": "5cd2eda72e3072923d3189cf6c812fe49bd903a9b1ec2653c6f747090e38e1cd",
+      "replay_sha256": "df7451d9f93a971902e24c4e57d82d7c9c62ab8ff1ef9458bdbb08c882808ae5",
+      "minimum_full_bead_edge_margin_mm": 89.75000299999999,
+      "support_moves": 0
+    },
+    {
+      "plate": 3,
+      "material_ids": [
+        "HSM-0027",
+        "HSM-0028"
+      ],
+      "parts": [
+        "reservoir-cap-left",
+        "reservoir-cap-right"
+      ],
+      "gcode_sha256": "71fbe73b0fb79653220b8ded162b0ef0ee2b6800a3dab91a010c0c9f5727f580",
+      "replay_sha256": "e70faf57ae03380e23a51ae731ca1672961df1716e1951f8ab2d2de74fe44b77",
+      "minimum_full_bead_edge_margin_mm": 80.519003,
+      "support_moves": 0
+    }
+  ]
+}

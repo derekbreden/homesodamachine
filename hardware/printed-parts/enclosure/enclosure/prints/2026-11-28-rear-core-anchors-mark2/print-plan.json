@@ -1,0 +1,87 @@
+{
+  "purpose": "Bind the current back-bottom mesh to its production project, native slice and published replay.",
+  "piece": "back-bottom",
+  "material_id": "HSM-0080",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "status": "prepared",
+  "prepared_utc": "2026-11-28T18:54:03+00:00",
+  "source_revision": "801819bec852fc917f6eadf9a396ee3c1f4e9677",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true,
+    "reason": "Every abrasive stock runs on the left hotend (hardware/ledger/tools.md, Which hotends fit an H2C). Mark2's 2026-10-24 jobs ran black PET-GF on its fixed left hardened 0.4 mm Standard-flow hotend (faucet/industrial/prints/2026-10-24-buttons-sculpted-bands020-mark2/README.md, task 1372253517).",
+    "side": "left",
+    "sliced_diameter_mm": 0.4,
+    "sliced_volume_type": "Standard"
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0,
+  "emitted_z_trim_commands_mm": [
+    0,
+    -0.02
+  ],
+  "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+  "recipe_sha256": "f6af7ea113ef493f778ab7e1d70e98106ab352b4925e65c22d61c620e4eb21d5",
+  "profile": "hardware/printed-parts/petgf.profile.json",
+  "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
+  "source_stl": "hardware/printed-parts/enclosure/enclosure/enclosure-back-bottom.stl",
+  "source_stl_sha256": "64b09206f6137b027b2bde9317e1591dbb3c337beea16bead12d3365ed55bc8a",
+  "source_fine_archive": "hardware/printed-parts/enclosure/enclosure/enclosure-back-bottom.step.npz",
+  "source_fine_archive_sha256": "9869b0cc1c16c60846af35abac2de0dab14585b3353d6ef78e39e0f4922012e2",
+  "print_regions": "hardware/printed-parts/enclosure/enclosure/heat-set-review/print-regions.json",
+  "print_regions_sha256": "c40190aa12b7f54b5689105ca0ad727d1db65ef15d38fab5d51d93d0e3b6d963",
+  "archive": "2026-11-28-back-bottom-mark2-da346fa7/2026-11-28-back-bottom-mark2-da346fa7.gcode.3mf",
+  "archive_sha256": "78fe9e8d28444354126ff23616e6ae9ea42cf77816a2b8c0bdfe316c0370c3d5",
+  "gcode_sha256": "3e2f9b4e39fce34cc177f66207bf944c87f1aa0e6e6a8f088150dd925e114b23",
+  "project": "2026-11-28-back-bottom-mark2-da346fa7/2026-11-28-back-bottom-mark2-da346fa7.3mf",
+  "project_sha256": "0c6e17d762259a281987607fc24e732010e1b2b9537c4a905c2aab39da8d8b71",
+  "preparation": "2026-11-28-back-bottom-mark2-da346fa7/preparation.json",
+  "native_review": "2026-11-28-back-bottom-mark2-da346fa7/review.json",
+  "support_audits": [
+    "2026-11-28-back-bottom-mark2-da346fa7/support-audit-1901.json"
+  ],
+  "layers": 765,
+  "estimated_seconds": 108449.65133087555,
+  "minimum_bead_bed_margin_mm": 20.493778000000002,
+  "native_slicer_warnings": [],
+  "project_source_mesh_checks": [
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 6.210925107552612e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 13,
+      "name": "enclosure-back-bottom",
+      "partially_painted_facets": 0,
+      "parts": {
+        "modifier_part": 13,
+        "normal_part": 1,
+        "support_enforcer": 4
+      },
+      "placed_bounds_mm": [
+        [
+          20.625003051999983,
+          67,
+          0
+        ],
+        [
+          294.77499694799997,
+          288,
+          183.800003052
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 259966
+    }
+  ],
+  "replay_sha256": "78e000de940743639fcbeb2d7ad57b415d16e7dba11e81f6ac9c3ba60ab00641",
+  "replay": "print-playbacks/78e000de940743639fcbeb2d7ad57b415d16e7dba11e81f6ac9c3ba60ab00641.json.gz",
+  "replaced_replay_sha256": "5ffb9e9c09104282219dcb86247a04d7e79142d7b0c63d147fe43fefb3601b60",
+  "project_download": "/print-archive/7f6012497b2e84147a040f54ae4990731c43d481/enclosure-back-bottom.3mf",
+  "archive_download": "/print-archive/3cbcbcb513b22c518ba3754c96e13c80a0eb8665/enclosure-back-bottom.gcode.3mf"
+}

@@ -1,0 +1,129 @@
+{
+  "purpose": "Bind the current cold-core-pour-rails mesh to its production project, native slice and published replay.",
+  "piece": "cold-core-pour-rails",
+  "material_id": "HSM-0586",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "status": "prepared",
+  "prepared_utc": "2026-11-28T18:58:07+00:00",
+  "source_revision": "801819bec852fc917f6eadf9a396ee3c1f4e9677",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true,
+    "reason": "The two removable hold-down rails print together in PET-GF.",
+    "side": "left",
+    "sliced_diameter_mm": 0.4,
+    "sliced_volume_type": "Standard"
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.1,
+  "emitted_z_trim_commands_mm": [
+    0,
+    0.08
+  ],
+  "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+  "recipe_sha256": "f6af7ea113ef493f778ab7e1d70e98106ab352b4925e65c22d61c620e4eb21d5",
+  "profile": "hardware/printed-parts/petgf.profile.json",
+  "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
+  "source_stl": "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.stl",
+  "source_stl_sha256": "e0be4ddd2f626ca9c4cd4844a9e0c5df7d0869539c03d093a596e9471a3daa70",
+  "plate_parts": [
+    {
+      "material_id": "HSM-0586",
+      "stl": "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.stl",
+      "model_sha256": "e0be4ddd2f626ca9c4cd4844a9e0c5df7d0869539c03d093a596e9471a3daa70",
+      "objects": [
+        "pour-rail-left"
+      ]
+    },
+    {
+      "material_id": "HSM-0587",
+      "stl": "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.stl",
+      "model_sha256": "cca0dc4824f1bb030b403d970a3c31f4d8e3ebd40af67ca23970779a14da111f",
+      "objects": [
+        "pour-rail-right"
+      ]
+    }
+  ],
+  "source_fine_archive": "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step.npz",
+  "source_fine_archive_sha256": "e57a0bf654881ed4e59820f0a4d3d6cc6ed48fd3eee383ff2351769f64ad69ef",
+  "archive": "2026-11-28-cold-core-pour-rails-mark2-e79db885/2026-11-28-cold-core-pour-rails-mark2-e79db885.gcode.3mf",
+  "archive_sha256": "e498087911c15233fce87425820ef9331b18110cacda9115d8947add67f0eda8",
+  "gcode_sha256": "81b45360c5520ab12f05549e1aadb240e4f1fa5de2d8df3b458c6920c30f02d4",
+  "project": "2026-11-28-cold-core-pour-rails-mark2-e79db885/2026-11-28-cold-core-pour-rails-mark2-e79db885.3mf",
+  "project_sha256": "04bfd578f875e67362964e7a589c4462d8e5be2a6162685132d7bd525304e8b3",
+  "preparation": "2026-11-28-cold-core-pour-rails-mark2-e79db885/preparation.json",
+  "native_review": "2026-11-28-cold-core-pour-rails-mark2-e79db885/review.json",
+  "support_audits": [
+    "2026-11-28-cold-core-pour-rails-mark2-e79db885/support-audit-1901.json",
+    "2026-11-28-cold-core-pour-rails-mark2-e79db885/support-audit-1902.json"
+  ],
+  "layers": 113,
+  "estimated_seconds": 11568.224424631682,
+  "minimum_bead_bed_margin_mm": 21.191998,
+  "native_slicer_warnings": [],
+  "project_source_mesh_checks": [
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 7.22174320344493e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "pour-rail-left",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          21.300003051999994,
+          109.45000267,
+          0
+        ],
+        [
+          303.69999694800003,
+          157.35000038200002,
+          27.100000382
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 3792
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 9.091820629691938e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "pour-rail-right",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          21.300003051999994,
+          167.35000038200002,
+          0
+        ],
+        [
+          303.69999694800003,
+          210.54999733,
+          27.100000382
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 3660
+    }
+  ],
+  "replay_sha256": "5dce6026ea254fbd58155b69355a0aedcecf1013a6bbcdebb50a7e177df27c43",
+  "replay": "print-playbacks/5dce6026ea254fbd58155b69355a0aedcecf1013a6bbcdebb50a7e177df27c43.json.gz",
+  "project_download": "/print-archive/6de88e6916537d2f22634c7e1417a79a670db25e/reservoir-pour-rails.3mf",
+  "archive_download": "/print-archive/0322dde942e350c5866f7e7b5faeffba372d0a5e/reservoir-pour-rails.gcode.3mf"
+}

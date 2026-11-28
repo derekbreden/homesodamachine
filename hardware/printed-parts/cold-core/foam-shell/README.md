@@ -1,6 +1,6 @@
 # Cold-core shell
 
-The PET-GF shell supports the carbonator and both closed flavor reservoirs. Its 2 mm flat floor prints directly on the bed. The equipment lid and the small R14 B-fill holder lift off the top. [Production cold core](https://homesodamachine.com/3d#step:cold-core-layout%2Fcold-core-assembly.step)
+The PET-GF shell supports the carbonator and both closed flavor reservoirs. Its 2 mm flat floor prints directly on the bed. The equipment lid lifts off the shell. The foam captures the R14 B-fill holder around its removable pour locator. [Production cold core](https://homesodamachine.com/3d#step:cold-core-layout%2Fcold-core-assembly.step)
 
 ## Dimensions and datums
 
@@ -10,7 +10,7 @@ The shell is 282.4 × 180.4 × 243.45 mm, with 11.7 mm plan corner radii and 2.3
 
 Four open sectors of the taller carbonator stand reach its rim at Z52. Each reservoir sits on five independent stands at Z22.25. Two locate the far wall on either side of the foil-covered reed pad, two locate the ends, and one follows the curved wall facing the vessel. Each lip rises 4 mm with 0.25 mm nominal lateral clearance. Foam can flow between the legs into the 17.85 mm space beneath each reservoir.
 
-Two removable rails bolt to the tops of the long shell walls. Each uses four existing M5 insert bosses. The eight Ø4.9 mm feet land on the reservoir cap skirts directly over the lower supports, two on each side of each cap. The left rail clears the water riser at its scallop. Both rails print upside down on their continuous upper faces. [Pour assembly](https://homesodamachine.com/3d#step:cold-core-layout%2Fcold-core-pour.step)
+Two removable rails bolt to the tops of the long shell walls. Each uses four existing M5 insert bosses. The eight Ø4.9 mm feet land on the reservoir cap skirts directly over the lower supports, two on each side of each cap. The left rail clears the water riser at its scallop. Both rails print upside down on their continuous upper faces. [Two-rail print plan](prints/2026-11-28-pour-rails-mark2/print-plan.json) · [Pour assembly](https://homesodamachine.com/3d#step:cold-core-layout%2Fcold-core-pour.step)
 
 ## M5 closure stations
 
