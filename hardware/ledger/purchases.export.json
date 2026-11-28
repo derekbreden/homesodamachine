@@ -1673,6 +1673,14 @@
       "purchase_id": "pur-fed6d00353fc4faab696ce743483e8b4"
     },
     {
+      "allocation_id": "alloc-d628712314ca484e88d2192196069f6c",
+      "amount_minor": 20000,
+      "currency": "USD",
+      "event_id": "evt-465c9bd501794ec5993ab332aa7d8544",
+      "order_id": "anthropic:2056-9879-0435",
+      "purchase_id": "pur-b6cd95f611974da2b60b676845b7c760"
+    },
+    {
       "allocation_id": "alloc-d95323982bc949f3b8bd42a22605f9c9",
       "amount_minor": 5019,
       "currency": "USD",
@@ -2174,6 +2182,26 @@
       ],
       "stream": "install-guide print order",
       "vendor": "Lulu"
+    },
+    {
+      "checked_at": "2026-11-28",
+      "complete_period": null,
+      "coverage": "partial",
+      "coverage_id": "coverage-295e75abc74e4148bd60c74ec0137b63",
+      "evidence_type": "merchant_payments",
+      "examined_period": {
+        "end": "2026-11-28",
+        "start": "2026-11-28"
+      },
+      "note": "Scoped to the named subscription receipt; no claim of complete account coverage.",
+      "order_ids": [
+        "anthropic:2056-9879-0435"
+      ],
+      "source_ids": [
+        "src-49cb7eac72a44aa8b0d58ce4d7e39b4a"
+      ],
+      "stream": "subscription",
+      "vendor": "Anthropic"
     },
     {
       "checked_at": "2026-10-04",
@@ -5780,6 +5808,42 @@
       "unallocated_to_purchase_minor": 0,
       "vendor": "Anthropic",
       "verified_at": "2026-10-04"
+    },
+    {
+      "allocation_ids": [
+        "alloc-d628712314ca484e88d2192196069f6c"
+      ],
+      "allocation_status": "all_project",
+      "amount_minor": 20000,
+      "confirmation": "confirmed",
+      "currency": "USD",
+      "event_date": {
+        "precision": "day",
+        "value": "2026-11-28"
+      },
+      "event_id": "evt-465c9bd501794ec5993ab332aa7d8544",
+      "event_type": "charge",
+      "order_ids": [
+        "anthropic:2056-9879-0435"
+      ],
+      "purchase_ids": [
+        "pur-b6cd95f611974da2b60b676845b7c760"
+      ],
+      "receipt_date": {
+        "precision": "day",
+        "value": "2026-11-28"
+      },
+      "service_period": {
+        "end": "2026-12-28",
+        "precision": "range",
+        "start": "2026-11-28"
+      },
+      "source_ids": [
+        "src-49cb7eac72a44aa8b0d58ce4d7e39b4a"
+      ],
+      "unallocated_to_purchase_minor": 0,
+      "vendor": "Anthropic",
+      "verified_at": "2026-11-28"
     },
     {
       "allocation_ids": [
@@ -11013,7 +11077,7 @@
       ]
     }
   ],
-  "input_fingerprint": "sha256:202db0b2ea2064da12250b56881882e94d5d0de82e0d28998dd351b60ecbaf52",
+  "input_fingerprint": "sha256:f3dade5ad22889de4598f2b6b4e1d2d0861ef4205f224963611e23cdd190d256",
   "orders": [
     {
       "allocation_status": "all_project",
@@ -17657,6 +17721,22 @@
         "saved-amazon:114-9973455-6637052"
       ],
       "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
+      "event_ids": [
+        "evt-465c9bd501794ec5993ab332aa7d8544"
+      ],
+      "order_date": null,
+      "order_id": "anthropic:2056-9879-0435",
+      "purchase_ids": [
+        "pur-b6cd95f611974da2b60b676845b7c760"
+      ],
+      "reference": "2056-9879-0435",
+      "source_ids": [
+        "src-49cb7eac72a44aa8b0d58ce4d7e39b4a"
+      ],
+      "vendor": "Anthropic"
     },
     {
       "allocation_status": "all_project",
@@ -46792,6 +46872,56 @@
     {
       "allocation_status": "all_project",
       "amount_evidence": "final_vendor_amount",
+      "amount_minor": 20000,
+      "contributes": true,
+      "currency": "USD",
+      "delivery_date": null,
+      "description": "Claude Ultra subscription; receipt 2056-9879-0435",
+      "event_ids": [
+        "evt-465c9bd501794ec5993ab332aa7d8544"
+      ],
+      "fulfillment": "ACQUIRED",
+      "invoice_date": null,
+      "ledger_purchase_id": "pur-b6cd95f611974da2b60b676845b7c760",
+      "merchant_charge_allocated_minor": 20000,
+      "merchant_refund_allocated_minor": 0,
+      "order_date": null,
+      "order_ids": [
+        "anthropic:2056-9879-0435"
+      ],
+      "payment_evidence": "merchant_charge",
+      "price_basis": "row_total",
+      "purchase_id": "pur-b6cd95f611974da2b60b676845b7c760",
+      "purpose": "engineering_software_services",
+      "quantity": 1,
+      "quantity_text": "1",
+      "receipt_date": {
+        "precision": "day",
+        "value": "2026-11-28"
+      },
+      "record_role": "purchase",
+      "row_date": {
+        "precision": "day",
+        "value": "2026-11-28"
+      },
+      "row_date_basis": "receipt_date",
+      "section": "18. AI-assisted engineering services",
+      "service_period": {
+        "end": "2026-12-28",
+        "precision": "range",
+        "start": "2026-11-28"
+      },
+      "source_ids": [
+        "src-49cb7eac72a44aa8b0d58ce4d7e39b4a"
+      ],
+      "split_charge": false,
+      "stream": "subscription",
+      "unit_amount_minor": null,
+      "vendor": "Anthropic"
+    },
+    {
+      "allocation_status": "all_project",
+      "amount_evidence": "final_vendor_amount",
       "amount_minor": 5068,
       "contributes": true,
       "currency": "USD",
@@ -65793,6 +65923,38 @@
     {
       "document_date": {
         "precision": "day",
+        "value": "2026-11-28"
+      },
+      "document_type": "merchant_monetary_receipt",
+      "merchant_event_date": {
+        "precision": "day",
+        "value": "2026-11-28"
+      },
+      "note": "The Anthropic receipt labels this USD 200.00 paid subscription Claude Ultra, with service November 28 through December 28, 2026. This is separate from prepaid usage-credit recharges.",
+      "proves": [
+        "price",
+        "charge",
+        "receipt_date",
+        "merchant_event_date",
+        "service_period"
+      ],
+      "receipt_date": {
+        "precision": "day",
+        "value": "2026-11-28"
+      },
+      "reference": "2056-9879-0435",
+      "service_period": {
+        "end": "2026-12-28",
+        "precision": "range",
+        "start": "2026-11-28"
+      },
+      "source_id": "src-49cb7eac72a44aa8b0d58ce4d7e39b4a",
+      "vendor": "Anthropic",
+      "verified_at": "2026-11-28"
+    },
+    {
+      "document_date": {
+        "precision": "day",
         "value": "2026-04-26"
       },
       "document_type": "merchant_monetary_receipt",
@@ -71254,7 +71416,7 @@
       "basis": "Current procurement status, independently of payment evidence.",
       "by_status": [
         {
-          "amount_minor": 5085073,
+          "amount_minor": 5105073,
           "currency": "USD",
           "fulfillment": "ACQUIRED",
           "purchase_ids": [
@@ -71778,6 +71940,7 @@
             "pur-b45edf5bf83a442a9c580969adbfa616",
             "pur-b663096015424e18b2e6b0a486a29aad",
             "pur-b69b5753b5274135bfc1ecbf5c10effc",
+            "pur-b6cd95f611974da2b60b676845b7c760",
             "pur-b724d8e7b55b4db1bd1704e3d8b162b1",
             "pur-b735328732d140e0902ae0408eff35fe",
             "pur-b838a583f6a541ed8aacf7861cf1d48d",
@@ -72352,7 +72515,7 @@
         },
         {
           "authorizations_minor": 0,
-          "charges_minor": 123703,
+          "charges_minor": 143703,
           "currency": "USD",
           "event_ids": [
             "evt-02fc72e7a30e42619dd2a01f09af0368",
@@ -72364,6 +72527,7 @@
             "evt-212f0cc5453646209e86acf44a509e60",
             "evt-2ee98235ef154e80b35d53ca60834e9a",
             "evt-44d3b6c0a264492589465271e6914753",
+            "evt-465c9bd501794ec5993ab332aa7d8544",
             "evt-46ab695dde87410681a27f2d7fd8a499",
             "evt-51181bad6ecd4fcfb97e622f5e17a5f9",
             "evt-853b7c4e7aed4349bd0591b36b6c34b9",
@@ -72384,7 +72548,7 @@
           ],
           "evidence_scope": "retrieved_records_only",
           "month": "2026-11",
-          "net_minor": 123703,
+          "net_minor": 143703,
           "noncash_credits_minor": 0,
           "refunds_minor": 0,
           "unknown_amount_ids": [],
@@ -72407,9 +72571,9 @@
       "totals": [
         {
           "authorizations_minor": 0,
-          "charges_minor": 2625064,
+          "charges_minor": 2645064,
           "currency": "USD",
-          "net_minor": 2625064,
+          "net_minor": 2645064,
           "noncash_credits_minor": 46,
           "refunds_minor": 0,
           "unresolved_project_share_minor": 0
@@ -73248,7 +73412,7 @@
           "purpose": "documentation_marketing"
         },
         {
-          "amount_minor": 692094,
+          "amount_minor": 712094,
           "currency": "USD",
           "purpose": "engineering_software_services"
         },
@@ -73272,16 +73436,16 @@
         {
           "currency": "USD",
           "estimate_minor": 274167,
-          "final_vendor_amount_minor": 2933622,
+          "final_vendor_amount_minor": 2953622,
           "legacy_unverified_minor": 1898308,
-          "total_minor": 5106097
+          "total_minor": 5126097
         }
       ],
       "undated_unallocated": [
         {
           "currency": "USD",
           "estimate_minor": 21478,
-          "final_vendor_amount_minor": 848054,
+          "final_vendor_amount_minor": 868054,
           "legacy_unverified_minor": 125743,
           "purchase_ids": [
             "pur-039f49fc6eef49008dd6a93defa86b27",
@@ -73369,6 +73533,7 @@
             "pur-ad8073cabdb043f5988b69d7acae93c1",
             "pur-ae96a78c3a3a4e27a1b51a341d1b353f",
             "pur-b0fa663e23ae4523aa30fdb3abd72e54",
+            "pur-b6cd95f611974da2b60b676845b7c760",
             "pur-b724d8e7b55b4db1bd1704e3d8b162b1",
             "pur-b8d2e2e8e6cb4e5aa194cd9e6c3d8a2c",
             "pur-bd30ee36b4e34ffb880f8835e7387c80",
@@ -73410,7 +73575,7 @@
             "pur-fed6d00353fc4faab696ce743483e8b4",
             "pur-ff6404193aa640179f2209f33f2997f8"
           ],
-          "total_minor": 995275,
+          "total_minor": 1015275,
           "unknown_amount_ids": []
         }
       ]
@@ -73454,7 +73619,7 @@
           "purchases_without_merchant_charge_minor": 2487594,
           "undated_charge_minor": 563952,
           "undated_refund_minor": 0,
-          "undated_unallocated_purchase_minor": 995275,
+          "undated_unallocated_purchase_minor": 1015275,
           "unknown_amount_event_count": 0,
           "unknown_amount_purchase_count": 0,
           "unresolved_allocation_purchase_minor": 2174,
@@ -73515,6 +73680,7 @@
         "coverage-228add9c63ce466f80b797dacb387aa9",
         "coverage-27569856b3b641519414ed37185cfa22",
         "coverage-289b30c85ed54017820f5c3461d2a7b8",
+        "coverage-295e75abc74e4148bd60c74ec0137b63",
         "coverage-2d51b79d574e41f6b0434890709865bc",
         "coverage-30e83ca3a089411d845602c78b7c2aac",
         "coverage-30f6d1d81006498f86e43d091cc241ec",
@@ -74739,6 +74905,7 @@
         "pur-ad8073cabdb043f5988b69d7acae93c1",
         "pur-ae96a78c3a3a4e27a1b51a341d1b353f",
         "pur-b0fa663e23ae4523aa30fdb3abd72e54",
+        "pur-b6cd95f611974da2b60b676845b7c760",
         "pur-b724d8e7b55b4db1bd1704e3d8b162b1",
         "pur-b8d2e2e8e6cb4e5aa194cd9e6c3d8a2c",
         "pur-bd30ee36b4e34ffb880f8835e7387c80",
@@ -74805,6 +74972,7 @@
       "coverage-228add9c63ce466f80b797dacb387aa9: evidence coverage is partial",
       "coverage-27569856b3b641519414ed37185cfa22: evidence coverage is partial",
       "coverage-289b30c85ed54017820f5c3461d2a7b8: evidence coverage is partial",
+      "coverage-295e75abc74e4148bd60c74ec0137b63: evidence coverage is partial",
       "coverage-2d51b79d574e41f6b0434890709865bc: evidence coverage is unknown",
       "coverage-30e83ca3a089411d845602c78b7c2aac: evidence coverage is partial",
       "coverage-30f6d1d81006498f86e43d091cc241ec: evidence coverage is partial",

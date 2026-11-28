@@ -10350,6 +10350,29 @@
         "value": "2026-11-28"
       },
       "row_date_basis": "receipt_date"
+    },
+    "pur-b6cd95f611974da2b60b676845b7c760": {
+      "vendor": "Anthropic",
+      "purpose": "engineering_software_services",
+      "amount_evidence": "final_vendor_amount",
+      "order_ids": [
+        "anthropic:2056-9879-0435"
+      ],
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-49cb7eac72a44aa8b0d58ce4d7e39b4a"
+      ],
+      "row_date_basis": "receipt_date",
+      "service_period": {
+        "precision": "range",
+        "start": "2026-11-28",
+        "end": "2026-12-28"
+      },
+      "stream": "subscription",
+      "receipt_date": {
+        "precision": "day",
+        "value": "2026-11-28"
+      }
     }
   },
   "orders": {
@@ -16820,6 +16843,15 @@
       "source_ids": [
         "src-8b631ed5f5d14999967cee53667c4b73"
       ]
+    },
+    "anthropic:2056-9879-0435": {
+      "vendor": "Anthropic",
+      "reference": "2056-9879-0435",
+      "order_date": null,
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-49cb7eac72a44aa8b0d58ce4d7e39b4a"
+      ]
     }
   },
   "events": [
@@ -21421,6 +21453,35 @@
         "value": "2026-11-28"
       },
       "service_period": null
+    },
+    {
+      "event_id": "evt-465c9bd501794ec5993ab332aa7d8544",
+      "vendor": "Anthropic",
+      "event_type": "charge",
+      "confirmation": "confirmed",
+      "event_date": {
+        "precision": "day",
+        "value": "2026-11-28"
+      },
+      "amount_minor": 20000,
+      "currency": "USD",
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-49cb7eac72a44aa8b0d58ce4d7e39b4a"
+      ],
+      "verified_at": "2026-11-28",
+      "order_ids": [
+        "anthropic:2056-9879-0435"
+      ],
+      "receipt_date": {
+        "precision": "day",
+        "value": "2026-11-28"
+      },
+      "service_period": {
+        "precision": "range",
+        "start": "2026-11-28",
+        "end": "2026-12-28"
+      }
     }
   ],
   "allocations": [
@@ -23326,6 +23387,14 @@
       "purchase_id": "pur-dfd28f4952b7492d8cc5be1cc5e6f753",
       "order_id": "anthropic:8C2842D3-0017",
       "amount_minor": 4011,
+      "currency": "USD"
+    },
+    {
+      "allocation_id": "alloc-d628712314ca484e88d2192196069f6c",
+      "event_id": "evt-465c9bd501794ec5993ab332aa7d8544",
+      "purchase_id": "pur-b6cd95f611974da2b60b676845b7c760",
+      "order_id": "anthropic:2056-9879-0435",
+      "amount_minor": 20000,
       "currency": "USD"
     }
   ],
@@ -36118,6 +36187,37 @@
         "precision": "day",
         "value": "2026-11-28"
       }
+    },
+    "src-49cb7eac72a44aa8b0d58ce4d7e39b4a": {
+      "vendor": "Anthropic",
+      "document_type": "merchant_monetary_receipt",
+      "reference": "2056-9879-0435",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-11-28"
+      },
+      "proves": [
+        "price",
+        "charge",
+        "receipt_date",
+        "merchant_event_date",
+        "service_period"
+      ],
+      "verified_at": "2026-11-28",
+      "receipt_date": {
+        "precision": "day",
+        "value": "2026-11-28"
+      },
+      "merchant_event_date": {
+        "precision": "day",
+        "value": "2026-11-28"
+      },
+      "note": "The Anthropic receipt labels this USD 200.00 paid subscription Claude Ultra, with service November 28 through December 28, 2026. This is separate from prepaid usage-credit recharges.",
+      "service_period": {
+        "precision": "range",
+        "start": "2026-11-28",
+        "end": "2026-12-28"
+      }
     }
   },
   "coverage": [
@@ -38637,6 +38737,26 @@
         "anthropic:8C2842D3-0017"
       ],
       "note": "Review of the named Anthropic receipt; no claim of complete Anthropic account coverage."
+    },
+    {
+      "coverage_id": "coverage-295e75abc74e4148bd60c74ec0137b63",
+      "vendor": "Anthropic",
+      "stream": "subscription",
+      "evidence_type": "merchant_payments",
+      "checked_at": "2026-11-28",
+      "examined_period": {
+        "start": "2026-11-28",
+        "end": "2026-11-28"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-49cb7eac72a44aa8b0d58ce4d7e39b4a"
+      ],
+      "order_ids": [
+        "anthropic:2056-9879-0435"
+      ],
+      "note": "Scoped to the named subscription receipt; no claim of complete account coverage."
     }
   ],
   "gaps": [
