@@ -22,8 +22,8 @@ export function mountMaterialDrawing(wrapper, { hideMaterials, recordOnly = fals
   switcher.hidden = true;
   const model = button(recordOnly ? "Material" : "3D"), drawing = button("Drawing"), print = button("Print"), pcb = button("PCB");
   const bench = button("Bench", "Bench photos");
-  const clearances = button("Clearances"); clearances.className = "clearances-mode";
-  const modes = { model, drawing, print, pcb, bench, clearances };
+  const clearances = button("Fit", "Fitted clearances"); clearances.className = "clearances-mode";
+  const modes = { model, drawing, print, pcb, bench, fit: clearances };
   for (const [name, control] of Object.entries(modes)) control.setAttribute("aria-pressed", String(name === "model"));
   switcher.append(model);
   workspace.querySelector(".cad-view-slot").append(switcher);
@@ -59,8 +59,9 @@ export function mountMaterialDrawing(wrapper, { hideMaterials, recordOnly = fals
   let selected = null, frame = null, replay = null, printFrame = null, mode = "model";
   let board = null, boardView = null;
   let benchMaterial = null, benchView = null;
-  let fitMaterial = null, fitCatalog = null, fits = [], fitView = null, fitRequest = null;
-  const syncSwitcher = () => { switcher.hidden = !selected && !replay && !board && !benchMaterial && !fits.length; };
+  let fitMaterial = null, fitCatalog = null, fits = [], wagoFit = null, fitView = null, fitRequest = null;
+  const syncSwitcher = () => { switcher.hidden = !selected && !replay && !board && !benchMaterial && !fits.length && !wagoFit; };
+  const usesLiveScene = () => mode === "model" || mode === "bench" || (mode === "fit" && !!wagoFit);
   const command = (command, extra = {}) => frame?.contentWindow?.postMessage({
     type: HSM_EVENTS.DOCUMENT_COMMAND, command, ...extra,
   }, location.origin);
@@ -72,14 +73,15 @@ export function mountMaterialDrawing(wrapper, { hideMaterials, recordOnly = fals
   function show(nextMode) {
     if (mode === nextMode) return false;
     clearSurfaceViews();
-    const linkedMaterial = mode === "clearances" ? fitMaterial : mode === "bench" ? benchMaterial : null;
+    const linkedMaterial = mode === "fit" ? fitMaterial : mode === "bench" ? benchMaterial : null;
     if (linkedMaterial) {
       const [identity, query] = location.hash.slice(1).split("?");
-      if (identity === materialHash(linkedMaterial.id) && new URLSearchParams(query).get("view") === mode) {
+      const currentView = new URLSearchParams(query).get("view");
+      if (identity === materialHash(linkedMaterial.id) && (currentView === mode || (mode === "fit" && currentView === "clearances"))) {
         history.replaceState(history.state, "", "#" + materialHash(linkedMaterial.id, { view: nextMode }));
       }
     }
-    if (mode === "clearances") {
+    if (mode === "fit") {
       fitRequest?.abort(); fitRequest = null;
       fitView?.dispose(); fitView = null;
     } else if (mode === "bench") {
@@ -94,9 +96,9 @@ export function mountMaterialDrawing(wrapper, { hideMaterials, recordOnly = fals
     wrapper.classList.toggle("drawing-open", mode === "drawing");
     wrapper.classList.toggle("print-open", mode === "print");
     wrapper.classList.toggle("pcb-open", mode === "pcb");
-    wrapper.classList.toggle("clearances-open", mode === "clearances");
+    wrapper.classList.toggle("clearances-open", mode === "fit" && !wagoFit);
     for (const [name, control] of Object.entries(modes)) control.setAttribute("aria-pressed", String(name === mode));
-    if (mode !== "model" && mode !== "bench") stopAnimate();
+    if (!usesLiveScene()) stopAnimate();
     else if (!recordOnly && wrapper.isConnected) startAnimate();
     return true;
   }
@@ -202,47 +204,64 @@ export function mountMaterialDrawing(wrapper, { hideMaterials, recordOnly = fals
       console.warn("PCB view:", error.message);
     }
   }
-  function setClearances(material, catalog) {
-    if (fitMaterial?.id === material?.id && fitCatalog === catalog) return;
+  function setClearances(material, catalog, wago = null) {
+    const nextWago = !recordOnly && wago?.hosts?.length ? wago : null;
+    if (fitMaterial?.id === material?.id && fitCatalog === catalog && wagoFit === nextWago) return;
     const next = material ? catalog?.records.filter(fit => fit.host === material.id || fit.mate === material.id) || [] : [];
-    const updating = mode === "clearances" && fitMaterial?.id === material?.id && next.length > 0;
-    if (updating && JSON.stringify([next, catalog.allowance]) === JSON.stringify([fits, fitCatalog.allowance])) {
-      fitCatalog = catalog; fitMaterial = material; fits = next;
+    const updating = mode === "fit" && fitMaterial?.id === material?.id && (next.length > 0 || !!nextWago);
+    if (updating && JSON.stringify([next, catalog?.allowance, nextWago]) === JSON.stringify([fits, fitCatalog?.allowance, wagoFit])) {
+      fitCatalog = catalog; fitMaterial = material; fits = next; wagoFit = nextWago;
       return;
     }
-    if (mode === "clearances") show("model");
-    fitMaterial = material; fitCatalog = catalog; fits = next;
-    if (fits.length) switcher.append(clearances);
+    if (mode === "fit") show("model");
+    fitMaterial = material; fitCatalog = catalog; fits = next; wagoFit = nextWago;
+    if (fits.length || wagoFit) switcher.append(clearances);
     else clearances.remove();
     syncSwitcher();
     if (updating) showClearances();
   }
-  async function showClearances() {
-    if (!fits.length || mode === "clearances") return;
-    if (!recordOnly && state.currentDetail?.file !== modelForMaterial(state.materialCatalog, fitMaterial.id)?.file) {
-      await openMaterial(fitMaterial.id, true, { view: "clearances" });
+  async function showClearances(options = {}) {
+    if (!fits.length && !wagoFit) return;
+    if (mode === "fit") {
+      fitView?.go?.(options);
       return;
     }
-    hideMaterials(); show("clearances");
-    history.replaceState(history.state, "", "#" + materialHash(fitMaterial.id, { view: "clearances" }));
+    const targetFile = modelForMaterial(state.materialCatalog, fitMaterial.id)?.file || wagoFit?.model;
+    if (!recordOnly && targetFile && state.currentDetail?.file !== targetFile) {
+      await openMaterial(fitMaterial.id, true, { view: "fit", ...options });
+      return;
+    }
+    hideMaterials(); show("fit");
+    history.replaceState(history.state, "", "#" + materialHash(fitMaterial.id, { ...options, view: "fit" }));
     const request = new AbortController(); fitRequest = request;
     try {
-      const { mountClearances } = await import("./material-clearances.js");
-      if (!request.signal.aborted) fitView = mountClearances(wrapper, fitMaterial, fits, state.materialCatalog);
+      const version = state.codeVersion ? `?v=${encodeURIComponent(state.codeVersion)}` : "";
+      if (wagoFit) {
+        const { mountWagoFit } = await import(`./material-fit.js${version}`);
+        if (!request.signal.aborted && mode === "fit" && wrapper.isConnected) {
+          fitView = mountWagoFit(wrapper, fitMaterial, wagoFit, targetFile);
+          fitView.go(options);
+        }
+      } else {
+        const { mountClearances } = await import(`./material-clearances.js${version}`);
+        if (!request.signal.aborted && mode === "fit" && wrapper.isConnected) {
+          fitView = mountClearances(wrapper, fitMaterial, fits, state.materialCatalog);
+        }
+      }
     } catch (error) {
       if (request.signal.aborted) return;
       const status = button("Retry loading fitted surfaces"); status.className = "fit-load-error";
-      status.addEventListener("click", () => { show("model"); showClearances(); });
+      status.addEventListener("click", () => { show("model"); showClearances(options); });
       wrapper.append(status); fitView = { dispose: () => status.remove() };
-      console.warn("Clearances view:", error);
+      console.warn("Fit view:", error);
     }
   }
   function applyRoute(view, options) {
-    if (view === "clearances") showClearances();
+    if (view === "fit" || view === "clearances") showClearances(options);
     else if (view === "pcb") showPcb();
     else if (view === "print") showPrint();
     else if (view === "bench") showBench(options);
-    else if (mode === "pcb" || mode === "print" || mode === "bench" || mode === "clearances") show("model");
+    else if (mode === "pcb" || mode === "print" || mode === "bench" || mode === "fit") show("model");
   }
   function closeView() {
     if (mode === "pcb" || mode === "print") {
@@ -259,7 +278,7 @@ export function mountMaterialDrawing(wrapper, { hideMaterials, recordOnly = fals
     if (closed) model.focus();
     return closed;
   }
-  const mounted = () => { if (mode !== "model" && mode !== "bench") stopAnimate(); };
+  const mounted = () => { if (!usesLiveScene()) stopAnimate(); };
   const message = event => {
     if (event.source === printFrame?.contentWindow && event.origin === "null" && event.data?.type === HSM_EVENTS.DOCUMENT_ESCAPE) {
       closeView();
@@ -289,10 +308,10 @@ export function mountMaterialDrawing(wrapper, { hideMaterials, recordOnly = fals
   print.addEventListener("click", showPrint);
   bench.addEventListener("click", () => { if (mode !== "bench") showBench(); });
   pcb.addEventListener("click", showPcb);
-  clearances.addEventListener("click", showClearances);
+  clearances.addEventListener("click", () => showClearances());
   window.addEventListener(HSM_EVENTS.STEP_MOUNTED, mounted); window.addEventListener("message", message);
   return { setDrawing, setPrint, setPcb, setBench, setClearances, showDrawing, applyRoute, drawingPath: () => selected?.path, closeView,
-    closeInspection: () => { if (mode === "bench" || mode === "clearances") closeView(); }, dispose: () => {
+    closeInspection: () => { if (mode === "bench" || mode === "fit") closeView(); }, dispose: () => {
     window.removeEventListener(HSM_EVENTS.STEP_MOUNTED, mounted); window.removeEventListener("message", message);
     fitRequest?.abort(); fitView?.dispose(); benchView?.dispose(); removeBoardView(); frame?.remove(); printFrame?.remove(); switcher.remove(); tools.remove();
   } };

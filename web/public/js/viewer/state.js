@@ -41,5 +41,6 @@ export const state = {
   glbEtags: new Map(),        // GLB file -> last loaded ETag
   dxfMeta: new Map(),         // DXF file -> {thickness_mm, material} from sidecar (hardware/README.md)
   gridEl: null,               // guide shelf, when present
+  resetViewOverride: null,    // optional handler for Reset view while an overlay mode owns framing
   codeVersion: null,          // Deploy commit used to re-import the detail loaders.
 };

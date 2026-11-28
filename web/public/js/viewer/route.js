@@ -34,12 +34,14 @@ function wantFromHash(raw) {
     const tab = materialTab(params.get("tab")).tab ? params.get("tab") : null;
     const panel = params.get("panel");
     const instance = params.get("instance");
-    const view = params.get("view") || (params.get("tab") === "clearances" ? "clearances" : null);
+    const rawView = params.get("view") || (["clearances", "fit"].includes(params.get("tab")) ? "fit" : null);
+    const view = rawView === "clearances" ? "fit" : rawView;
+    const fitHost = view === "fit" ? params.get("host") : null;
     const file = modelForMaterial(state.materialCatalog, id)?.file;
     const remembered = history.state?.materialPath;
     const path = file && Array.isArray(remembered) && remembered.at(-1) === file ? remembered : [file];
     return { type: file ? "step" : "material", file: file || id, path: file ? path : null, material: id, tab, panel, instance, view,
-      benchCase: params.get("case"), landmark: params.get("landmark") };
+      benchCase: params.get("case"), landmark: params.get("landmark"), fitHost };
   }
   for (const [prefix, type] of Object.entries(HASH_PREFIXES)) {
     if (!raw.startsWith(prefix)) continue;
