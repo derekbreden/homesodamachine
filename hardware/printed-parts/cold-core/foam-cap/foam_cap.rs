@@ -444,8 +444,7 @@ fn pump_snap() -> Result<Solid> {
 
 // --- V-B's wall and the wells --------------------------------------------------------------------
 
-/// V-B's upright wall: the bearing block and its root, the valve seat's four blind sockets and its
-/// port channel open through both faces.
+/// V-B's four blind sockets retain the round post fit under the front tray's tangent roof.
 fn valve_wall() -> Result<Solid> {
     use hsm_valve_seat_numbers as seat;
     let w = cap::valve::wall();
@@ -453,18 +452,16 @@ fn valve_wall() -> Result<Solid> {
     let pose = cap::valve::pose();
     let t = placement(pose.rotation, pose.translation);
     let mut cuts = vec![];
-    for sx in [-1., 1.] {
-        for sy in [-1., 1.] {
-            cuts.push(
-                cylinder(
-                    v2(sx * seat::valve::CORNER_INSET_X, sy * seat::valve::CORNER_INSET_Y),
-                    seat::SOCKET_FLOOR_Z,
-                    seat::SEAT_TOP_Z + 1.,
-                    seat::SOCKET_RADIUS,
-                )?
-                .transformed(&t),
-            );
-        }
+    let r = seat::SOCKET_RADIUS;
+    let angle = hsm_enclosure_numbers::shell::shell().teardrop_roof_angle.to_radians();
+    let tangent = v2(r * sin(angle), r * cos(angle));
+    let socket = Profile::new(Pen::new(tangent)
+        .line_to(v2(0., r / cos(angle))).line_to(v2(-tangent.x, tangent.y))
+        .arc_through(v2(0., -r), tangent)?.close()?);
+    let axis = p3(pose.vector([0., 0., 1.]));
+    for floor in cap::valve::socket_floors() {
+        let plane = Plane::new(p3(floor), V3::Z.cross(axis), axis)?;
+        cuts.push(plane.extrude(&socket, seat::SOCKET_DEPTH + 1.)?);
     }
     let length = 2. * seat::half_y(cap::fits().slip) + 2.;
     cuts.push(
@@ -489,7 +486,8 @@ fn wells() -> Result<(Solid, Solid)> {
         let (width, depth, height) = (well.wago.width, well.wago.depth, well.wago.height);
         let at = placement(well.rotation, well.translation);
         stock.push(
-            box3(-width / 2. - fit - WALL, width / 2. + fit + WALL, -depth / 2. - fit - WALL, 0., -fit - WALL, height + fit + WALL)
+            box3(-width / 2. - fit - WALL, width / 2. + fit + WALL,
+                 -depth / 2. - fit - WALL - OVERCUT, 0., -fit - WALL, height + fit + WALL)
                 .transformed(&at)
                 .transformed(&t),
         );

@@ -14,6 +14,13 @@ pub fn pose() -> Pose {
     above_core().parts.valve_v_b.pose()
 }
 
+/// Centres of the four blind post sockets at their closed ends, in the enclosure frame.
+pub fn socket_floors() -> [P3; 4] {
+    let pose = pose();
+    let (x, y) = (seat::valve::CORNER_INSET_X, seat::valve::CORNER_INSET_Y);
+    [[-x, -y], [-x, y], [x, -y], [x, y]].map(|[x, y]| pose.point([x, y, seat::SOCKET_FLOOR_Z]))
+}
+
 /// The wall's two blocks, in the enclosure: the bearing block the sockets are cut in, and the root
 /// under it down to the lid's face; how deep the root runs along Y, and the stock behind each
 /// socket's floor.

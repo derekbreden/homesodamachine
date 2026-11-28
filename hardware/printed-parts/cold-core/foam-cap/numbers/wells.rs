@@ -1,52 +1,25 @@
-//! The wiring's junctions on the lid: four lever connectors in two rows on the board-facing back
-//! of V-B's wall, levers opening west and wire mouths away from the shared holder stock. Each
-//! well holds its connector's blank rear half in closed stock, both lever faces free, and the
-//! connector goes in butt first along its own −Y. The machine places the connectors in them.
+//! The lid's four 221-413 wells. The printed sockets, installed housings and conductor
+//! mouths use these same poses. The blank half of each connector seats down into the lid.
 use crate::P3;
-use crate::valve;
-pub use hsm_enclosure_numbers::junctions::{WAGO_413, Wago};
+use hsm_cold_core_layout::cap::cap_face_z;
+use hsm_enclosure_numbers::junctions::{WAGO_413, Wago};
 use hsm_enclosure_numbers::shell::WAGO_WELL_WALL;
 
 /// The host the wiring model names for the lid's junctions.
 pub const HOST: &str = "cold-core";
 
-/// The stock a well keeps round its connector: the enclosure's wells' own.
+/// Side and floor stock around a seated connector.
 pub const WALL: f64 = WAGO_WELL_WALL;
 
-/// The fit a well holds its connector on: the shared head-on fit.
+/// Clearance at the blind stop. The connector family owns its coupon-fitted opening.
 pub fn fit() -> f64 {
     crate::fits().slip
 }
 
-/// How far the pocket runs past the well's open front.
+/// How far the opening cutter runs above the rim.
 pub const POCKET_OVERRUN: f64 = 1.;
 
-/// The wiring model's frames on V-B's wall, by rotation rows: wire mouths fore, and aft.
-pub const WALL_BACK_FORE: [P3; 3] = [[0., 0., -1.], [0., -1., 0.], [-1., 0., 0.]];
-pub const WALL_BACK_AFT: [P3; 3] = [[0., 0., -1.], [0., 1., 0.], [1., 0., 0.]];
-
-/// One junction as the wiring model places it on V-B's wall: its name, its connector, where it
-/// stands in V-B's frame, its frame, and what it joins. The wiring model's placement owns these.
-pub struct Junction {
-    pub name: &'static str,
-    pub wago: Wago,
-    pub at: P3,
-    pub rotation: [P3; 3],
-    pub purpose: &'static str,
-}
-
-pub const JUNCTIONS: [Junction; 4] = [
-    Junction { name: "wago-sensors", wago: WAGO_413, at: [-6.69, -11.05434, -11.], rotation: WALL_BACK_FORE,
-               purpose: "PCB J4 / temperature bus / flow meter common" },
-    Junction { name: "wago-v12", wago: WAGO_413, at: [15.41, -11.05434, -11.], rotation: WALL_BACK_FORE,
-               purpose: "PSU secondary / relay 2 COM / PCB J10 V12" },
-    Junction { name: "wago-gnd", wago: WAGO_413, at: [15.41, 10.94566, -11.], rotation: WALL_BACK_AFT,
-               purpose: "PSU secondary / pump negative / PCB J10 GND" },
-    Junction { name: "wago-reeds-b", wago: WAGO_413, at: [-6.69, 10.94566, -11.], rotation: WALL_BACK_AFT,
-               purpose: "PCB J7 / reservoir B / carbonator reed common" },
-];
-
-/// A well's connector in the enclosure: its junction's name, its connector, and its frame.
+/// A well and its installed connector, in enclosure coordinates.
 #[derive(Clone, Copy)]
 pub struct Well {
     pub name: &'static str,
@@ -55,11 +28,27 @@ pub struct Well {
     pub translation: P3,
 }
 
-/// The lid's wells, in the wiring model's order.
-pub fn wells() -> Vec<Well> {
-    let vb = valve::pose();
-    JUNCTIONS
-        .iter()
-        .map(|j| Well { name: j.name, wago: j.wago, rotation: j.rotation, translation: vb.point(j.at) })
-        .collect()
+/// The centre of the mouth on the deck and the direction its lever faces.
+/// The connector's local +Y is up. Its origin lies on its flat back, half a body height
+/// off the centre of the mouth along the lever axis.
+fn upright(name: &'static str, centre: [f64; 2], lever: [f64; 2]) -> Well {
+    let wago = WAGO_413;
+    let [lx, ly] = lever;
+    let mouth_z = cap_face_z() + WALL + fit() + wago.depth / 2.;
+    Well {
+        name,
+        wago,
+        rotation: [[-ly, 0., lx], [lx, 0., ly], [0., 1., 0.]],
+        translation: [centre[0] - lx * wago.height / 2., centre[1] - ly * wago.height / 2., mouth_z],
+    }
+}
+
+/// The four stations in wiring inventory order.
+pub fn wells() -> [Well; 4] {
+    [
+        upright("wago-sensors", [37.5, 193.], [0., -1.]),
+        upright("wago-v12", [8., 229.5], [-1., 0.]),
+        upright("wago-gnd", [8., 251.5], [-1., 0.]),
+        upright("wago-reeds-b", [68.5, 271.], [0., 1.]),
+    ]
 }

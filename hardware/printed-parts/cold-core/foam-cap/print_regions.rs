@@ -13,7 +13,8 @@
 use anyhow::{bail, Context, Result};
 use hsm_cold_core_interface as core;
 use hsm_cold_core_layout::cap::{Pose, world_to_cap};
-use hsm_foam_cap_numbers::{clips, deck, fits, pump, reservoir_a, wells};
+use hsm_foam_cap_numbers::{clips, deck, fits, pump, reservoir_a, valve, wells};
+use hsm_valve_seat_numbers as seat;
 use serde_json::{json, Map, Value};
 use sha2::{Digest, Sha256};
 use std::path::{Path, PathBuf};
@@ -141,25 +142,20 @@ fn main() -> Result<()> {
         pocket_exclusions.push(json!({"name": format!("Pump {name} catch pocket"), "bounds_source_mm": mouth,
             "reason": "The retaining shoulder grows at 45 degrees from continuous stock. The guide and release slot print clear."}));
     }
-    let mut trees = Vec::new();
-    let mut bridges = Vec::new();
+    let r = seat::SOCKET_RADIUS;
+    let roof_angle = hsm_enclosure_numbers::shell::shell().teardrop_roof_angle.to_radians();
+    for (i, [x, y, z]) in valve::socket_floors().into_iter().enumerate() {
+        let lower = [x, y - r, z - r];
+        let upper = [x + seat::SOCKET_DEPTH, y + r, z + r / roof_angle.cos()];
+        pocket_exclusions.push(json!({"name":format!("V-B post socket {}", i + 1),
+            "bounds_source_mm":lid_bounds(lower, upper),
+            "reason":"The two tangent roof faces close above the round post fit. Keep the blind socket clear."}));
+    }
     for well in wells::wells() {
-        let name = format!("{} insertion pocket", well.name);
-        let interior = wago_interior(&well, 0.);
-        let mut blocking = wago_interior(&well, wells::POCKET_OVERRUN);
-        let pose = Pose { rotation: well.rotation, translation: well.translation };
-        let mouth = world_to_cap(pose.translation);
-        let outward = world_to_cap(pose.point([0., 1., 0.]));
-        let direction: [i8; 3] = std::array::from_fn(|axis| (outward[axis] - mouth[axis]).round() as i8);
-        blocking[5] += f.running;
-        pocket_exclusions.push(json!({"name":name,"bounds_source_mm":interior,"blocking_bounds_source_mm":blocking,
-            "review_interior":false,"reason":"Keep automatic branches out of this well and its mouth. Its own removable tree starts on the floor."}));
-        trees.push(json!({"name":format!("{name} WAGO pocket floor tree"),"shape":"pocket_floor_tree",
-            "bounds_source_mm":interior,"print_up_source":[0,0,1],"mouth_direction_source":direction,
-            "reason":"One floor-rooted tree spreads beneath the roof and pulls out through the connector mouth."}));
-        let [x0, x1, y0, y1, _, roof] = interior;
-        bridges.push(json!({"name":name,"bounds_source_mm":[x0,x1,y0-wells::WALL,y1+wells::WALL,roof-f.running,roof+wells::WALL],
-            "bridge_print_axis_source":[0,1,0],"reason":"Bridge the narrow opening between its two sidewalls over the removable crown."}));
+        pocket_exclusions.push(json!({"name":format!("{} insertion pocket", well.name),
+            "bounds_source_mm":wago_interior(&well, 0.),
+            "blocking_bounds_source_mm":wago_interior(&well, wells::POCKET_OVERRUN),
+            "reason":"The well prints open at the top. Keep its floor, walls and connector entry clear."}));
     }
     let (mut shell_rows, mut bottom_rows) = (Vec::new(), Vec::new());
 
@@ -183,7 +179,8 @@ fn main() -> Result<()> {
 
     let sources = ["hardware/printed-parts/cold-core/foam-cap/print_regions.rs", "hardware/printed-parts/cold-core/foam-cap/numbers/lib.rs",
                    "hardware/printed-parts/cold-core/foam-cap/numbers/clips.rs", "hardware/printed-parts/cold-core/foam-cap/numbers/design.rs", "hardware/printed-parts/cold-core/foam-cap/numbers/deck.rs", "hardware/printed-parts/cold-core/foam-cap/numbers/reservoir_a.rs",
-                   "hardware/printed-parts/cold-core/foam-cap/numbers/pump.rs", "hardware/printed-parts/cold-core/foam-cap/numbers/wells.rs", "hardware/printed-parts/enclosure/enclosure/numbers/equipment_snap.rs",
+                   "hardware/printed-parts/cold-core/foam-cap/numbers/pump.rs", "hardware/printed-parts/cold-core/foam-cap/numbers/wells.rs", "hardware/printed-parts/cold-core/foam-cap/numbers/valve.rs",
+                   "hardware/printed-parts/valve-seat/numbers.rs", "hardware/printed-parts/enclosure/enclosure/numbers/shell.rs", "hardware/printed-parts/enclosure/enclosure/numbers/equipment_snap.rs",
                    "hardware/printed-parts/enclosure/enclosure/numbers/junctions.rs",
                    "hardware/printed-parts/cold-core/interface/lib.rs", "hardware/cold-core-layout/layout/cap.rs", "hardware/manifold-layout/above-core.json"];
     let mut source_sha = Map::new();
@@ -193,12 +190,11 @@ fn main() -> Result<()> {
     let frames: Map<String, Value> = paths.iter().map(|(name, _)| (name.to_string(),
         json!("Source STEP/STL coordinates before installed placement; world_bounds_mm, where present, uses appliance coordinates."))).collect();
     let record = json!({
-        "scope": "Solid infill through the pump catches, tube seats, casing screw hosts and bearings, and PCB insert posts. The lid keeps both motor-cap pockets clear and carries one removable tree inside each WAGO pocket.",
-        "use": "Print preparation for the equipment lid, shell and bottom cap. Modifier boxes set local deposition. The lid's four print-only trees release through the connector mouths.",
+        "scope": "Solid infill through the pump catches, tube seats, casing screw hosts and bearings, and PCB insert posts. Keep supports outside the motor-cap pockets, V-B post sockets and open-top WAGO wells.",
+        "use": "Print preparation for the equipment lid, shell and bottom cap. Modifier boxes set local deposition.",
         "producer": "hardware/printed-parts/cold-core/foam-cap/print_regions.rs",
         "coordinate_frames": frames, "source_sha256": source_sha, "native_artifact_sha256": meshes,
         "source_stl_sha256": meshes["foam-cap-lid-top"][".stl"], "support_free_regions": pocket_exclusions,
-        "removable_support_stock": trees, "bridge_regions": bridges,
         "part_process_overrides": {},
         "pieces": {"foam-cap-lid-top": lid_rows, "foam-cap-bottom": bottom_rows, "foam-shell": shell_rows},
     });

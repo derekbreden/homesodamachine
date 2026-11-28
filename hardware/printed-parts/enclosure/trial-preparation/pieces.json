@@ -800,7 +800,7 @@
         },
         "enable_support": {
           "value": "1",
-          "reason": "Tree(auto)/Default supports the lid's exposed overhangs. Each WAGO roof has a removable tree seated on its pocket floor."
+          "reason": "Tree(auto)/Default supports the lid's exposed overhangs. The four top-loading WAGO wells and the V-B post sockets print clear."
         },
         "raft_first_layer_expansion": {
           "value": "0",
@@ -808,7 +808,7 @@
         },
         "tree_support_branch_angle": {
           "value": "10",
-          "reason": "The automatic-tree placement on the current full lid splayed beyond the 20 mm bed border at its west WAGO end wall. Keep Tree(auto)/Default and its automatic contact decisions; limit branch inclination on this wide lid so those supports rise near their supported wall."
+          "reason": "Keep automatic trees close to their supported wall on this wide lid so their feet clear the 20 mm bed border."
         }
       },
       "plate_border_mm": 20.0,
@@ -819,10 +819,10 @@
           "regions_file": "hardware/printed-parts/cold-core/foam-cap/fore-snap-print-regions.json",
           "features": [
             {
-              "name": "Pump catch and WAGO pockets",
+              "name": "Pump catches, V-B sockets and upright WAGO wells",
               "kind": "native_support_free",
               "record": "hardware/printed-parts/cold-core/foam-cap/fore-snap-print-regions.json",
-              "reason": "The inclined pump shoulders grow from continuous stock. Each WAGO pocket has its own floor-rooted tree beneath the bridged roof."
+              "reason": "The pump shoulders and V-B socket roofs are self-supporting. Each WAGO opening faces up in the print."
             }
           ]
         }
