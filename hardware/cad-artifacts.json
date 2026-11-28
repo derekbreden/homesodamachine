@@ -18,12 +18,12 @@
   },
   "solids": {
     "hardware/assembly-letter-guide/assembly-drill-and-weld-letter.pdf": "afe9cb32db3df9d7f88c42fda2261f21ae8bdbba267810a90d9d302faf347ad7",
-    "hardware/assembly/scenes/glb/back-half.glb.mesh": "ffeb886dfa7b6d1329c378fbf638801846a7d3ee34617164f4b45b1d14bb5037",
+    "hardware/assembly/scenes/glb/back-half.glb.mesh": "f9a5329aa997ce2a2bf16e7c42bbce7ec5bb1303d42d0ccf2ac1541ebcef1af9",
     "hardware/assembly/scenes/glb/back-top.glb.mesh": "0d0df53e4e77b6da20f768b10da84d84ec796186e69fe74fbf3e37eef182556a",
-    "hardware/assembly/scenes/glb/cap-lid-fill.glb.mesh": "9b80bf9e809912d8dc1463fb8bf0fc9613a3ab081f7011cf86183dda6fc44c0c",
-    "hardware/assembly/scenes/glb/cap-lid.glb.mesh": "f0ac016e0a3bb53bb3f97bdca1043a1c8c92b9697fd8ed9ade3ce3187df1e3cd",
-    "hardware/assembly/scenes/glb/cold-core-open.glb.mesh": "21d3419be2f7892fd508ed8ef2f687640b5d938344a9d862f26a6e962fba190c",
-    "hardware/assembly/scenes/glb/cold-core.glb.mesh": "b1d21f2f7bafad4b4894502bd622049fed241a3dc43f35ae0a250182e11bca7d",
+    "hardware/assembly/scenes/glb/cap-lid-fill.glb.mesh": "0609dcd8acf825e5e11438cc968dfaa10841dca885a5d943a707ccdf68851744",
+    "hardware/assembly/scenes/glb/cap-lid.glb.mesh": "c04d8895215ed87201d1f7037fd083f867cda6be5c4afc0fff7a96b82ea5f19b",
+    "hardware/assembly/scenes/glb/cold-core-open.glb.mesh": "9b3e79fb59cec56ec4ce84e5698d9c8813b3579ccc42f7c1f68c74fe3a81196f",
+    "hardware/assembly/scenes/glb/cold-core.glb.mesh": "176fe3d04d9f01825adfef7a541aee530e3d631ae55059c26fe4c709362ccb7d",
     "hardware/assembly/scenes/glb/en04-compressor-bay.glb.mesh": "231d44ebc7d10cc4edaa5c7ea20a75a9fc3c1c26948852393614fec46ab07f89",
     "hardware/assembly/scenes/glb/en07-electronics-bay.glb.mesh": "b17700e7754b3c9f10530ef50c6ff7e0909cd499da32bb9a5b2af51b1c84a6a8",
     "hardware/assembly/scenes/glb/front-top.glb.mesh": "dee8cebfaca2c01236bababd7cc4b74fb03ec1f5a3e426f1e25086c898bd7412",
@@ -32,7 +32,7 @@
     "hardware/assembly/scenes/glb/pump-mount.glb.mesh": "a4b76abdfb810ce53806f1a84a01abc42749d131dd323c261625f330285181db",
     "hardware/carbonator-filming-guide/carbonator-filming-guide.pdf": "2736c5bff75bbb02c5f316c0fecc21923465f8618fd265e81161cff288cff2aa",
     "hardware/cold-core-layout/cold-core-assembly.step": "63603bda45735d7b95fb5eb543bbe7cf1f8e7615d8b49dc4a5a815cbdc61b3f6",
-    "hardware/cold-core-layout/cold-core-assembly.step.mesh": "22211e89a71a9be49274197fbf984dd306f6047710b3d65b22061713ae7377cf",
+    "hardware/cold-core-layout/cold-core-assembly.step.mesh": "2f9e95047bdf1534e77be7fd3d62c0bed49ebb058efe7d875ddebd6e6b49511a",
     "hardware/cut-parts/carbonation/carbonator-tube/carbonator-tube.step": "360d0b80c538b44809405087d75429f55f368fe283f2ea515392232985f271f5",
     "hardware/cut-parts/carbonation/carbonator-tube/carbonator-tube.step.mesh": "62fbd6097b520a520cb0c84140d90f104b9d9ce4d927e5e054f8c39c8d8d1495",
     "hardware/cut-parts/carbonation/endcaps-circular/endcap-circular-2hole.step": "7b91cbd4205f93eac94f47c439af9b0ecc5fb006c45cfcb2703abd3647824462",
@@ -116,7 +116,7 @@
     "hardware/magnetic-float-guide/magnetic-float-guide.pdf": "a859dec2d803a66ba4801399af7366562be0f24813922d9e410b2b6895968341",
     "hardware/manifold-layout/enclosure-assembly.facts.json": "74f7a50bd3982a67ea7bb68ffb13d7a8431495c3c72e81215e4bfa4e6c346692",
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": "96be0d51a69a4bfce5f3984d9f08a82c5a97fa6c220bf7d72d389c15af217370",
-    "hardware/manifold-layout/enclosure-assembly.step.mesh": "9f496ec59c24de59ffca8504f58ca565bc277d954b63e564be9a6d55bd0ed4c5",
+    "hardware/manifold-layout/enclosure-assembly.step.mesh": "9fbd0b67b9f0b01423d20b502a71e6793811b5ebcd0aa14809ea0398c7954c80",
     "hardware/manifold-layout/manifold-layout.step": "3fd31ca1b78af2be4868175bb325370c9cfdebf1bb465778901b55c1912ec7eb",
     "hardware/manifold-layout/manifold-layout.step.mesh": "bab8b49406c2fc510d46d51e99acfcc8bd70c6e1608564d3e03e6dbd0f4dafbe",
     "hardware/manifold-layout/studies/east-feed/parts/east-feed-ceiling.step": "e95046f067ee746da9528bfea02b503cede9a75098f6b1b513dab1bbaa2f058c",
@@ -899,12 +899,12 @@
   "website": {
     "solids": {
       "hardware/assembly-letter-guide/assembly-drill-and-weld-letter.pdf": "afe9cb32db3df9d7f88c42fda2261f21ae8bdbba267810a90d9d302faf347ad7",
-      "hardware/assembly/scenes/glb/back-half.glb.mesh": "ffeb886dfa7b6d1329c378fbf638801846a7d3ee34617164f4b45b1d14bb5037",
+      "hardware/assembly/scenes/glb/back-half.glb.mesh": "f9a5329aa997ce2a2bf16e7c42bbce7ec5bb1303d42d0ccf2ac1541ebcef1af9",
       "hardware/assembly/scenes/glb/back-top.glb.mesh": "0d0df53e4e77b6da20f768b10da84d84ec796186e69fe74fbf3e37eef182556a",
-      "hardware/assembly/scenes/glb/cap-lid-fill.glb.mesh": "9b80bf9e809912d8dc1463fb8bf0fc9613a3ab081f7011cf86183dda6fc44c0c",
-      "hardware/assembly/scenes/glb/cap-lid.glb.mesh": "f0ac016e0a3bb53bb3f97bdca1043a1c8c92b9697fd8ed9ade3ce3187df1e3cd",
-      "hardware/assembly/scenes/glb/cold-core-open.glb.mesh": "21d3419be2f7892fd508ed8ef2f687640b5d938344a9d862f26a6e962fba190c",
-      "hardware/assembly/scenes/glb/cold-core.glb.mesh": "b1d21f2f7bafad4b4894502bd622049fed241a3dc43f35ae0a250182e11bca7d",
+      "hardware/assembly/scenes/glb/cap-lid-fill.glb.mesh": "0609dcd8acf825e5e11438cc968dfaa10841dca885a5d943a707ccdf68851744",
+      "hardware/assembly/scenes/glb/cap-lid.glb.mesh": "c04d8895215ed87201d1f7037fd083f867cda6be5c4afc0fff7a96b82ea5f19b",
+      "hardware/assembly/scenes/glb/cold-core-open.glb.mesh": "9b3e79fb59cec56ec4ce84e5698d9c8813b3579ccc42f7c1f68c74fe3a81196f",
+      "hardware/assembly/scenes/glb/cold-core.glb.mesh": "176fe3d04d9f01825adfef7a541aee530e3d631ae55059c26fe4c709362ccb7d",
       "hardware/assembly/scenes/glb/en04-compressor-bay.glb.mesh": "231d44ebc7d10cc4edaa5c7ea20a75a9fc3c1c26948852393614fec46ab07f89",
       "hardware/assembly/scenes/glb/en07-electronics-bay.glb.mesh": "b17700e7754b3c9f10530ef50c6ff7e0909cd499da32bb9a5b2af51b1c84a6a8",
       "hardware/assembly/scenes/glb/front-top.glb.mesh": "dee8cebfaca2c01236bababd7cc4b74fb03ec1f5a3e426f1e25086c898bd7412",
@@ -913,7 +913,7 @@
       "hardware/assembly/scenes/glb/pump-mount.glb.mesh": "a4b76abdfb810ce53806f1a84a01abc42749d131dd323c261625f330285181db",
       "hardware/carbonator-filming-guide/carbonator-filming-guide.pdf": "2736c5bff75bbb02c5f316c0fecc21923465f8618fd265e81161cff288cff2aa",
       "hardware/cold-core-layout/cold-core-assembly.step": "63603bda45735d7b95fb5eb543bbe7cf1f8e7615d8b49dc4a5a815cbdc61b3f6",
-      "hardware/cold-core-layout/cold-core-assembly.step.mesh": "22211e89a71a9be49274197fbf984dd306f6047710b3d65b22061713ae7377cf",
+      "hardware/cold-core-layout/cold-core-assembly.step.mesh": "2f9e95047bdf1534e77be7fd3d62c0bed49ebb058efe7d875ddebd6e6b49511a",
       "hardware/cut-parts/carbonation/carbonator-tube/carbonator-tube.step": "360d0b80c538b44809405087d75429f55f368fe283f2ea515392232985f271f5",
       "hardware/cut-parts/carbonation/carbonator-tube/carbonator-tube.step.mesh": "62fbd6097b520a520cb0c84140d90f104b9d9ce4d927e5e054f8c39c8d8d1495",
       "hardware/cut-parts/carbonation/endcaps-circular/endcap-circular-2hole.step": "7b91cbd4205f93eac94f47c439af9b0ecc5fb006c45cfcb2703abd3647824462",
@@ -983,7 +983,7 @@
       "hardware/install-guide/install-guide.pdf": "ddfd116f90ab4dd8d106d00ac0febca12b102fc64475fbf01ed85ca80064cf2f",
       "hardware/magnetic-float-guide/magnetic-float-guide.pdf": "a859dec2d803a66ba4801399af7366562be0f24813922d9e410b2b6895968341",
       "hardware/manifold-layout/enclosure-assembly.facts.json": "74f7a50bd3982a67ea7bb68ffb13d7a8431495c3c72e81215e4bfa4e6c346692",
-      "hardware/manifold-layout/enclosure-assembly.step.mesh": "9f496ec59c24de59ffca8504f58ca565bc277d954b63e564be9a6d55bd0ed4c5",
+      "hardware/manifold-layout/enclosure-assembly.step.mesh": "9fbd0b67b9f0b01423d20b502a71e6793811b5ebcd0aa14809ea0398c7954c80",
       "hardware/mold-guide/mold-guide.pdf": "2c1b7ba629ac0f482079ff8e99058f79afefb2a170d24aea2abc66bbed4ad824",
       "hardware/pcb/pcba/out/pcba.bom.csv": "8e50da9512f4775249bb0a81e7ef8dc1059fbd3ed31513aaae1511838bb65209",
       "hardware/pcb/pcba/out/pcba.bottom.png": "9daeef19d29ef35ba7c6d0f04a7090ca88bb2d3795f5a9470c4447f6f3207f5a",
@@ -2121,6 +2121,7 @@
     "6a3c97118b1cfe75e2b167531860d3806bf757e41e7905eeab02116810d4fdfc",
     "6a7735d98c81996c22344de127aa930a6eb3d02676861a4ad10484e4b89016cf",
     "6a7823de8b3757117fc40481a4c9d6a09963616c574ef26389f48fcb399cd942",
+    "6a98660bab53f28e173bf32fdbddef8042daf551b376041e980c9b495ae09849",
     "6ac03f01937b7a3503d144f19ef0a75b40c57708b4f72237a1dc7f9f5cb68449",
     "6acb830a4373b91216f7432ee7c6bca9ce75c877cd75b842f66a0ae48d143265",
     "6af7777bb65c254236cf0e1f2317302841456446aab2f4272dd0c97273b87da1",
@@ -2135,6 +2136,7 @@
     "6c7dd09153872574ab5cc4f5d0d0be151054d8afea19622e3b7c17e37a3ba39c",
     "6ceab2751c2e8783f5ec122cab9cb8189dc702c94b0d128728684c6abb9a1d33",
     "6d3280bec42e7c70d10f59803b8471d28c39e75f992b85f71c476286a27c6160",
+    "6d50d54851ce9c258ce2b6170420b439c38fa8e3643a053de978ede737b6e00d",
     "6d622d39a216f0f74f8408b6904f20ee87b8a658a97dd61153f9ccaaa5cd63ac",
     "6d7518e8b2f93e4729dff299fe0471563591f805f677beccf43fcdf8c685404f",
     "6d801dac29cc5793907ded2f952d08d245309b56a9ee2ad374ec217e71b49e24",
@@ -2309,6 +2311,7 @@
     "8b32e83b568746cf8cd15b73ccef7328e6b1ed344a71fe0851060d51c6cd7d38",
     "8b5637ff416fb72b0c2d84a34cad3f8add0a6241ba56d7fbf1e3d09564797f41",
     "8b5c2e4c5d259af9492f4df830e71b975f2c3334923e3423cc6a4dea7c0ea154",
+    "8b62f98bee340830e61db278343d930285075e62e57d3339fb2ffa443445ef07",
     "8b7a4270e732900faaafd3b107e20046972e03af3f2db38480afcb0f152a1802",
     "8badcc0c694d5676ac9bec8c7fffaaa14101f8f0d2f3acfef4b40241dc33361e",
     "8bfa563b3e5d2623fc613802acbd8142b3bad6bcd1bd0773598b63e28d224a2d",
@@ -2484,6 +2487,7 @@
     "a97dd3bbf57d9abdd444430cd82decf8566d73a4fbf090be1f7e3cabb6e58367",
     "a9f030a7fdd20e16ba91a9aff65bf5074678fd062439140400440deb87e946fb",
     "aa08871417f3c67289eea5ab189a5d1db0209b9e1ee5cd5535499a4d154be648",
+    "aa0eeaf10a24656a937275cea4d7cb1d9b3ec8ce1132e3b7d204c20256e60c8f",
     "aa2a44971b9e725bab645cee211113b3376d4d307df555d2bdde5a3061654546",
     "aa6aaf5ceb12672343684656898523ca2f1399d21f2584014e981172a20aa5d9",
     "aaa61934aff797267e45618c0574d3323dd20331aa7da2cd669f34300eb9d4b1",
@@ -2498,6 +2502,7 @@
     "ac79a340598dcf9d5df97acb42cf767dbbed6badb86c3d68ffbdd5e784317523",
     "ac85c845471a419008a2728107381bcf8789511611290b1e26fd9a3e4994b86e",
     "acc201bad89bc655e2e3c7d45a62c9b7e26e1e0937690058b372ee78550eb935",
+    "acec8d39d00138a5dc6b59606a9b737bff6de017945f2289f819a18b868ee570",
     "acfe6b6d742e95b2be6061c44fdf4f9d625b4b4d71d63c0d5b76d5d5da2d4cbf",
     "ad213a6eb9d6aed2857615864844db9a9f75e434d1cdbeaa512fbc979e346619",
     "ad37a95b1fa3382f6e531c803162b43172472b80c12661b74f0e5bbde3fbe72a",
@@ -2536,6 +2541,7 @@
     "b26822c659a405de760d4ff724bd84ea3f1cdf4a2d1f30ac35bf9cbd3bca3594",
     "b2834a906b16a3115773a1bb1ccf6814ca8d65503479be220c96b66e86f7fb84",
     "b2b16bcda7c0ad358c1e837a8f8a72780e561fd0ad0c4252d49d4519a27c08fe",
+    "b2c89c7868dae292e52992aebd4eb8943505033c58a6c7e55ede7719096f09ff",
     "b32ad7ab310e7df2d13f60f510b834c21f89a1b97d17483b071b786982accd76",
     "b340b668e74f1ff8ea417635ea54872daea57390806d8cf7e55aca116a32dd52",
     "b34bd40cacf3dcea678d5ba206e8bf207c38d4600ddfdbf27162ebd8f00eff1f",
@@ -2905,6 +2911,7 @@
     "f03c2b95295a6fa061249169c48d63710ed34d924e47b13c7295f746a5519939",
     "f0781538b816bc184058d3f82f98fd457e62f94c5c7a62e96d73d0b7f1d87ffa",
     "f078fa0ec788c7e1520539d7c3ea3343b1bbfa55763f869798ea2a72707f79d3",
+    "f0b5ed38608ff1f25f593955bb91b25bf6d565cbeb270a36aecc2cbfa8975ede",
     "f1283ff9767bf6a19f23b5726eb8c11c0a548f833e1e4cf20c1dafd80fd8dff6",
     "f13c89c04f60b66ae85a1b02776b702ad50ddceae7079adb07aded4f645a5450",
     "f179129e95d9238e1064f93cebac09ce17436f7df486033233b5f073d6bd6e89",
@@ -2990,12 +2997,12 @@
   ],
   "moved": {
     "hardware/assembly-letter-guide/assembly-drill-and-weld-letter.pdf": 1795765666.951245,
-    "hardware/assembly/scenes/glb/back-half.glb.mesh": 1795843860.429952,
+    "hardware/assembly/scenes/glb/back-half.glb.mesh": 1795891166.522591,
     "hardware/assembly/scenes/glb/back-top.glb.mesh": 1795843860.429952,
-    "hardware/assembly/scenes/glb/cap-lid-fill.glb.mesh": 1795843860.429952,
-    "hardware/assembly/scenes/glb/cap-lid.glb.mesh": 1795843860.429952,
-    "hardware/assembly/scenes/glb/cold-core-open.glb.mesh": 1795843860.429952,
-    "hardware/assembly/scenes/glb/cold-core.glb.mesh": 1795843860.429952,
+    "hardware/assembly/scenes/glb/cap-lid-fill.glb.mesh": 1795891166.522591,
+    "hardware/assembly/scenes/glb/cap-lid.glb.mesh": 1795891166.522591,
+    "hardware/assembly/scenes/glb/cold-core-open.glb.mesh": 1795891166.522591,
+    "hardware/assembly/scenes/glb/cold-core.glb.mesh": 1795891166.522591,
     "hardware/assembly/scenes/glb/en04-compressor-bay.glb.mesh": 1795843860.429952,
     "hardware/assembly/scenes/glb/en07-electronics-bay.glb.mesh": 1795843860.429952,
     "hardware/assembly/scenes/glb/front-top.glb.mesh": 1795843860.429952,
@@ -3004,7 +3011,7 @@
     "hardware/assembly/scenes/glb/pump-mount.glb.mesh": 1795843860.429952,
     "hardware/carbonator-filming-guide/carbonator-filming-guide.pdf": 1795765666.951245,
     "hardware/cold-core-layout/cold-core-assembly.step": 1795832731.218546,
-    "hardware/cold-core-layout/cold-core-assembly.step.mesh": 1795832723.375271,
+    "hardware/cold-core-layout/cold-core-assembly.step.mesh": 1795891166.522591,
     "hardware/cut-parts/carbonation/carbonator-tube/carbonator-tube.step": 1793626644,
     "hardware/cut-parts/carbonation/carbonator-tube/carbonator-tube.step.mesh": 1794030167,
     "hardware/cut-parts/carbonation/endcaps-circular/endcap-circular-2hole.step": 1793933600,
@@ -3088,7 +3095,7 @@
     "hardware/magnetic-float-guide/magnetic-float-guide.pdf": 1795765666.951245,
     "hardware/manifold-layout/enclosure-assembly.facts.json": 1795837972.418211,
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": 1793858653,
-    "hardware/manifold-layout/enclosure-assembly.step.mesh": 1795846705.593683,
+    "hardware/manifold-layout/enclosure-assembly.step.mesh": 1795891166.522591,
     "hardware/manifold-layout/manifold-layout.step": 1794269272.362814,
     "hardware/manifold-layout/manifold-layout.step.mesh": 1794445929.08732,
     "hardware/manifold-layout/studies/east-feed/parts/east-feed-ceiling.step": 1792828088,
@@ -3869,7 +3876,7 @@
   },
   "made": {
     "hardware/assembly/scenes/glb/back-half.glb.mesh": {
-      "commit": "634eedb6e52c9584f47a04f6fc488ee48881708a",
+      "commit": "609efbe73b5e129eb852338e59859ddf98675e16",
       "unproven": true
     },
     "hardware/assembly/scenes/glb/back-top.glb.mesh": {
@@ -3877,22 +3884,22 @@
       "unproven": true
     },
     "hardware/assembly/scenes/glb/cap-lid-fill.glb.mesh": {
-      "commit": "634eedb6e52c9584f47a04f6fc488ee48881708a",
+      "commit": "609efbe73b5e129eb852338e59859ddf98675e16",
       "inputs": "28c63a0577528f514fb04e534605997066cd7569f6d0c5f9e05c499efc425efb",
       "unproven": true
     },
     "hardware/assembly/scenes/glb/cap-lid.glb.mesh": {
-      "commit": "634eedb6e52c9584f47a04f6fc488ee48881708a",
+      "commit": "609efbe73b5e129eb852338e59859ddf98675e16",
       "inputs": "28c63a0577528f514fb04e534605997066cd7569f6d0c5f9e05c499efc425efb",
       "unproven": true
     },
     "hardware/assembly/scenes/glb/cold-core-open.glb.mesh": {
-      "commit": "634eedb6e52c9584f47a04f6fc488ee48881708a",
+      "commit": "609efbe73b5e129eb852338e59859ddf98675e16",
       "inputs": "28c63a0577528f514fb04e534605997066cd7569f6d0c5f9e05c499efc425efb",
       "unproven": true
     },
     "hardware/assembly/scenes/glb/cold-core.glb.mesh": {
-      "commit": "634eedb6e52c9584f47a04f6fc488ee48881708a",
+      "commit": "609efbe73b5e129eb852338e59859ddf98675e16",
       "inputs": "28c63a0577528f514fb04e534605997066cd7569f6d0c5f9e05c499efc425efb",
       "unproven": true
     },
@@ -3925,7 +3932,7 @@
       "unproven": true
     },
     "hardware/cold-core-layout/cold-core-assembly.step.mesh": {
-      "commit": "b69a783ac55c07d71f61e0885352ac56517cf8ca",
+      "commit": "609efbe73b5e129eb852338e59859ddf98675e16",
       "inputs": "da905181afad2a51c763a8be3943675a551108b26384e1b745e83cfd1b184271",
       "unproven": true
     },
@@ -4143,7 +4150,7 @@
       "unproven": true
     },
     "hardware/manifold-layout/enclosure-assembly.step.mesh": {
-      "commit": "8bfe4c37628ac3160c27d364e16f59e431eb24bf",
+      "commit": "609efbe73b5e129eb852338e59859ddf98675e16",
       "unproven": true
     },
     "hardware/manifold-layout/manifold-layout.step": {
