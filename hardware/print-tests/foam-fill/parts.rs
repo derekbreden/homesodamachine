@@ -77,7 +77,7 @@ pub const CHANNEL_FLOOR: f64 = 200.;
 pub const BLIND_GAP: f64 = 8.;
 pub const BLIND_WIDTHS: [(&str, f64); 2] = [("blind-wide", 48.), ("blind-narrow", 20.)];
 
-// --- The tray: half of the bottom cap's foam space, lying flat, its two pour ports and one vent
+// --- The shallow tray with two pour ports and one vent, based on the former bottom cap
 // where the cap has them --------------------------------------------------------------------------
 
 pub const TRAY_LENGTH: f64 = 278.;
@@ -292,8 +292,8 @@ pub fn comb_places() -> Vec<Place> {
     for (cell, span) in CELLS.iter().zip(cell_spans()) {
         let stands_for = match cell.id {
             "c16" => "The gap around the carbonator and along the long walls.",
-            "c10" => "The gap between the evaporator coil and the reservoir pockets.",
-            "c8" => "A side cell between a reservoir pocket and the end wall, if it were open at its foot.",
+            "c10" => "Foam rising in a narrow gap alongside the coil and a reservoir.",
+            "c8" => "A side gap fed from below, like the space beyond the open reservoir stands.",
             "c6" => "Where a tube runs a few millimetres off a wall.",
             _ => "The thinnest gap worth asking about.",
         };
@@ -311,7 +311,7 @@ pub fn comb_places() -> Vec<Place> {
     let room_x = [WALL, WALL + ROOM_DEPTH];
     for room in &ROOMS {
         let (name, stands_for) = match room.id {
-            "room-a" => ("Floor room", "The space under the carbonator: liquid runs in along the floor, and the ceiling has no way out."),
+            "room-a" => ("Floor room", "Liquid flowing along a floor under a vessel. This test room has a blind ceiling."),
             "room-b" => ("Raised room", "The same room met by foam instead of liquid."),
             "room-c" => ("Raised room, vented", "The same room with a vent at its ceiling."),
             "room-d" => ("Flush room", "A side space whose ceiling is level with its mouth."),
@@ -326,7 +326,7 @@ pub fn comb_places() -> Vec<Place> {
         places.push(place(
             id,
             &format!("Blind cell, {width} mm wide"),
-            "A side cell between a reservoir pocket and the end wall as it is: closed at its foot, fed only over its top.",
+            "A top-fed blind cell for comparison. Foam can reach the production reservoirs from underneath.",
             Read::Reach,
             [WALL, WALL + BLIND_GAP],
             *span,
@@ -343,7 +343,7 @@ pub fn tray_places() -> Vec<Place> {
     let half = WALL + TRAY_LENGTH / 2.;
     let end = 40.;
     vec![
-        place("tray", "Whole tray", "Half of the bottom cap's foam space.", Read::Fill, x, y, z),
+        place("tray", "Whole tray", "Sideways flow in a shallow enclosed tray.", Read::Fill, x, y, z),
         place("tray-vented-end", "Vented end", "The cap's end with a vent in each corner.", Read::Fill, [x[0], x[0] + end], y, z),
         place("tray-plain-end", "Unvented end", "The cap's other end, which has only its pour ports.", Read::Fill, [x[1] - end, x[1]], y, z),
         place("tray-middle", "Between the ports", "Where two ports' foam meets.", Read::Fill, [half - end / 2., half + end / 2.], y, z),

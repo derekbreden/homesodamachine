@@ -3,8 +3,7 @@
 Three clear pieces to pour foam into and film. They exist to correct the
 [fill model](../../../tools/hsm/foam/README.md): its prediction for each piece is on
 [homesodamachine.com/foam](https://homesodamachine.com/foam), and the pour shows where the
-prediction is wrong. Each place in a piece stands for a place in the cold core's own pours,
-named beside it on that page.
+prediction is wrong. The page identifies the flow condition each place tests. The production core takes one upright pour with both reservoirs on open stands. [Production pour](../../assembly/cold-core.md#6-open-body-foam-pour)
 
 ## The pieces
 
@@ -24,9 +23,10 @@ leans on this one.
 - Past the rooms stand two cells closed at their feet. A channel runs from the top of the
   well over their mouths. They say whether foam that spills over a deep narrow cell fills it.
 
-**Tray.** Half of the bottom cap's foam space, with two pour ports and one vent where the
-cap has them. Its long walls stand for the cap's centreline and its outer wall. It says how
-far foam runs sideways under a ceiling, and what the end without a vent does.
+**Tray.** A shallow, closed test cavity with two pour ports and one vent,
+sized from the former bottom cap. It shows how far foam runs sideways under
+a ceiling and how the unvented end fills. Its two port charges are specific
+to this test piece.
 
 The outsides of the comb's two legs are its windows. The cells' gaps run back from one
 window and the rooms' depth from the other, so each camera sees its leg's whole face.
@@ -41,7 +41,9 @@ each round port has a peak for its roof in that position. Nothing needs support.
 ## Pouring
 
 The page gives the grams and the timing each prediction assumes. Times count from the start
-of mixing.
+of mixing. These charges apply to the test pieces. Establish the charge for
+the production shell separately. The first reservoir trial checks wall bow at
+the float, foil protection and all four switch crossings after cure.
 
 1. Note the room's temperature and the two liquids' temperature. Weigh each empty piece.
 2. Stand the column and the comb in view of both cameras, one camera square to each leg of

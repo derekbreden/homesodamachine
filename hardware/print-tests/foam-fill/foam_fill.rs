@@ -95,7 +95,7 @@ fn pieces() -> Result<Vec<Piece>> {
     let tray = Piece {
         id: "tray",
         name: "Tray",
-        says: "Half of the bottom cap's foam space, lying flat as the cap is poured: two ports, and a vent at one end only.",
+        says: "Shallow test tray based on the former bottom cap. Two ports and one vent show how far foam travels under a ceiling.",
         solid: tray,
         bounds: [[0., 0., 0.], [size[0], size[1], above]],
         active: vec![[[0., 0., 0.], [size[0], size[1], above]]],
