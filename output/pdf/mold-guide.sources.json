@@ -6,15 +6,16 @@
     "Ease Release 200": "https://www.smooth-on.com/products/ease-release-200/",
     "FSD foam SDS": "https://fiberglasssupplydepot.com/pour-foam-sds",
     "FSD pour foam": "https://fiberglasssupplydepot.com/Expandable-Polyurethane-Pour-Foam-2lb.html",
-    "Sealers and release": "https://www.smooth-on.com/page/sealers-releases/"
+    "Sealers and release": "https://www.smooth-on.com/page/sealers-releases/",
+    "Swagelok Snoop bubble fluid": "https://products.swagelok.com/en/c/snoop-liquid-leak-detector/p/MS-SNOOP-8OZ"
   },
   "page_inches": [
     8.5,
     11.0
   ],
-  "pages": 22,
+  "pages": 24,
   "pdf": "mold-guide.pdf",
-  "pdf_sha256": "4ab53d28199bd3c2ee6aec48dfa75e34c9f48bd5c6eb1bae26e6fb1e2ab43018",
+  "pdf_sha256": "f04f59186fe01ec1e433a35cc2b783e742d86c246909df96bbcc18585063234c",
   "print_layout": {
     "bleed_layer_scale": 1,
     "bleed_overhang_inches": 0.25,
@@ -26,7 +27,8 @@
   "qualification_scope": "Illustrated shop sequence; physical acceptance remains with the identified tooling and materials.",
   "source_review_date": "2026-10-05",
   "source_sha256": {
-    "hardware/assembly/cold-core.md": "b976bef1a336bd6714a6c91a71179d15559de823c682aa4205a1178222465d91",
+    "hardware/assembly/cold-core.md": "2db340f771215320ad57715b9b8959659614eb9bec97e7998aa4ceac8426fc51",
+    "hardware/assembly/pressure-vessel.md": "0d862b47d0d0a924eb34732735fdeaa0e330c9993b244326d8f76e948a8713b3",
     "hardware/cold-core-layout/coil/numbers.rs": "0b6cb80dc4c64f5de74237017abf8e873c6dd61c7f0969c4f4c3fb06505c4d02",
     "hardware/cold-core-layout/layout/b_fill.rs": "1ab8b37d77756e476de4e85881e27279e0c4e1f925b1d940e4075fcf8f774cbe",
     "hardware/cold-core-layout/pour-and-floor-fit.json": "77227a6fbe57c06397f4db962cb7feb4594d717294a31531ae157ff174eaa4c0",
@@ -41,9 +43,10 @@
     "hardware/mold-guide/art/seated-vessels.png": "4e009b5cc89a435880534524d20c148a8850d87fee0919239ca91e8153c82f91",
     "hardware/mold-guide/art/shell-stands.png": "c398707ce0d6713321013576302b098d4a83ec642fa76da5ae63c9822a7cab00",
     "hardware/mold-guide/art/wall-mounted-rails.png": "051340fce61f8dbe7a25f3bd339151f6ae8ce1218f5c1372f7d37b6e3cd26570",
-    "hardware/mold-guide/pages.json": "da0151f308cfebd2c96752a06c582d087898e6c1d4cfc9354abea4832faabd75",
+    "hardware/mold-guide/pages.json": "f449828b1c5aaf8158dfa082f0f1bdb53e09a98e9581a2bf87b2277031088aec",
     "hardware/printed-parts/cold-core/foam-cap/README.md": "83d754410624df80d15eca3a8228a97fb23f21eddd0ebc79eedc9568851a309a",
     "hardware/printed-parts/cold-core/foam-shell/README.md": "41a5c8acef1ccf28a43e072be42f1f83eb49cfcbf250bab55f72ddc9f649196a",
+    "hardware/printed-parts/cold-core/prv-shroud/README.md": "9739aba0894570ffdf09fb0689c73e2d8836672ff0174b28e6edbc0a251e751d",
     "hardware/printed-parts/cold-core/reservoir/level-sensing.md": "9efd4a6700d4c4a68405444f87681454152c46b5bd7340d07efc9d9e020097dc",
     "hardware/printed-parts/cold-core/reservoir/wetted-surface-test.md": "89ecbae2fdd8da5595cfb5d4e652003b97a7ce3bf05f470cbab2fa3aceb19f00",
     "hardware/printed-parts/zone-c/funnel-mold/README.md": "71c0080cb725af7e6a0ecaea008b9a37704c45f9c1f7d092a82e1bf651678cd4",

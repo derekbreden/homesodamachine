@@ -3,7 +3,7 @@
   "layout": "mold",
   "title": "Mold operations",
   "subtitle": "Shop guide - silicone funnel and cold-core insulation",
-  "sources": ["hardware/printed-parts/zone-c/funnel-mold/README.md", "hardware/printed-parts/zone-c/funnel-mold/silicone.md", "hardware/printed-parts/zone-c/funnel-mold/design.json", "hardware/printed-parts/zone-c/funnel-mold/print-log.md", "hardware/assembly/cold-core.md", "hardware/printed-parts/cold-core/foam-shell/README.md", "hardware/cold-core-layout/coil/numbers.rs", "hardware/printed-parts/cold-core/foam-cap/README.md", "hardware/cold-core-layout/layout/b_fill.rs", "hardware/printed-parts/cold-core/reservoir/wetted-surface-test.md", "hardware/printed-parts/cold-core/reservoir/level-sensing.md", "hardware/cold-core-layout/pour-and-floor-fit.json", "hardware/mold-guide/art/render-jobs.json", "hardware/mold-guide/art/empty-reed-seat.png", "hardware/mold-guide/art/foiled-reservoir.png", "hardware/mold-guide/art/seated-reed.png", "hardware/mold-guide/art/seated-vessels.png", "hardware/mold-guide/art/shell-stands.png", "hardware/mold-guide/art/wall-mounted-rails.png"],
+  "sources": ["hardware/printed-parts/zone-c/funnel-mold/README.md", "hardware/printed-parts/zone-c/funnel-mold/silicone.md", "hardware/printed-parts/zone-c/funnel-mold/design.json", "hardware/printed-parts/zone-c/funnel-mold/print-log.md", "hardware/assembly/cold-core.md", "hardware/assembly/pressure-vessel.md", "hardware/printed-parts/cold-core/prv-shroud/README.md", "hardware/printed-parts/cold-core/foam-shell/README.md", "hardware/cold-core-layout/coil/numbers.rs", "hardware/printed-parts/cold-core/foam-cap/README.md", "hardware/cold-core-layout/layout/b_fill.rs", "hardware/printed-parts/cold-core/reservoir/wetted-surface-test.md", "hardware/printed-parts/cold-core/reservoir/level-sensing.md", "hardware/cold-core-layout/pour-and-floor-fit.json", "hardware/mold-guide/art/render-jobs.json", "hardware/mold-guide/art/empty-reed-seat.png", "hardware/mold-guide/art/foiled-reservoir.png", "hardware/mold-guide/art/seated-reed.png", "hardware/mold-guide/art/seated-vessels.png", "hardware/mold-guide/art/shell-stands.png", "hardware/mold-guide/art/wall-mounted-rails.png"],
   "extra": {
     "manufacturer_sources": {
       "BBDINO 40A": "https://bbdino.com/products/bbdino-40a-clear-silicone-mold-making-trial-kit-gp-platinum-cure-high-hardness",
@@ -11,7 +11,8 @@
       "Sealers and release": "https://www.smooth-on.com/page/sealers-releases/",
       "Degassing example": "https://www.smooth-on.com/tutorials/making-piece-cut-block-mold/vacuum-de-gassing/",
       "FSD pour foam": "https://fiberglasssupplydepot.com/Expandable-Polyurethane-Pour-Foam-2lb.html",
-      "FSD foam SDS": "https://fiberglasssupplydepot.com/pour-foam-sds"
+      "FSD foam SDS": "https://fiberglasssupplydepot.com/pour-foam-sds",
+      "Swagelok Snoop bubble fluid": "https://products.swagelok.com/en/c/snoop-liquid-leak-detector/p/MS-SNOOP-8OZ"
     },
     "source_review_date": "2026-10-05",
     "qualification_scope": "Illustrated shop sequence; physical acceptance remains with the identified tooling and materials."
@@ -68,7 +69,7 @@
         },
         {
           "title": "Cold-core insulation",
-          "body": "Seal the reservoir reeds, seat the vessels and clamp both caps. Pour the upright shell, then fit the lid and feed B-fill."
+          "body": "Leak-test the plumbed carbonator and both reservoirs. Seal the reeds, seat the vessels, clamp the caps and pour the upright shell."
         }
       ],
       "actions_y": 506,
@@ -1005,6 +1006,154 @@
       "url": "https://github.com/derekbreden/homesodamachine/blob/main/hardware/assembly/cold-core.md#3-set-up-the-flat-bottom-shell"
     },
     {
+      "title": "Bubble-test the plumbed carbonator",
+      "subtitle": "Keep both end plates visible, with all four elbows and the final tubes installed.",
+      "series": "MOLD OPERATIONS / COLD CORE",
+      "illustration": {
+        "origin": [
+          51,
+          165
+        ],
+        "scale": 1,
+        "panel": [
+          32,
+          155,
+          547,
+          259
+        ],
+        "drawing": [
+          {"kind": "label", "value": "Connections at the free tube ends", "x": 255, "y": 20, "size": 14, "color": "#202337", "font": "PlexSemi", "align": "center"},
+          {"kind": "round_rect", "x": 201, "y": 75, "width": 109, "height": 78, "radius": 6, "fill": "#E3E9EF", "stroke": "#202337", "line_width": 1.6},
+          {"kind": "rect", "x": 201, "y": 80, "width": 109, "height": 3, "fill": "#B9C7D7", "stroke": null},
+          {"kind": "rect", "x": 201, "y": 145, "width": 109, "height": 3, "fill": "#B9C7D7", "stroke": null},
+          {"kind": "label", "value": "Carbonator", "x": 255, "y": 118, "size": 13, "color": "#202337", "font": "PlexSemi", "align": "center"},
+          {"kind": "line", "start": [223, 75], "end": [223, 55], "color": "#202337", "width": 4, "dash": []},
+          {"kind": "line", "start": [223, 55], "end": [164, 55], "color": "#202337", "width": 3, "dash": []},
+          {"kind": "ellipse", "x": 219, "y": 71, "width": 8, "height": 8, "fill": "#FCE5DB", "stroke": "#E95A2C", "line_width": 2},
+          {"kind": "line", "start": [288, 75], "end": [288, 55], "color": "#202337", "width": 4, "dash": []},
+          {"kind": "line", "start": [288, 55], "end": [343, 55], "color": "#202337", "width": 3, "dash": []},
+          {"kind": "ellipse", "x": 284, "y": 71, "width": 8, "height": 8, "fill": "#FCE5DB", "stroke": "#E95A2C", "line_width": 2},
+          {"kind": "line", "start": [223, 153], "end": [223, 174], "color": "#202337", "width": 4, "dash": []},
+          {"kind": "line", "start": [223, 174], "end": [164, 174], "color": "#202337", "width": 3, "dash": []},
+          {"kind": "ellipse", "x": 219, "y": 149, "width": 8, "height": 8, "fill": "#FCE5DB", "stroke": "#E95A2C", "line_width": 2},
+          {"kind": "line", "start": [288, 153], "end": [288, 174], "color": "#202337", "width": 4, "dash": []},
+          {"kind": "line", "start": [288, 174], "end": [343, 174], "color": "#202337", "width": 3, "dash": []},
+          {"kind": "ellipse", "x": 284, "y": 149, "width": 8, "height": 8, "fill": "#FCE5DB", "stroke": "#E95A2C", "line_width": 2},
+          {"kind": "label", "value": "P2   Water inlet", "x": 149, "y": 53, "size": 12, "color": "#202337", "font": "PlexBold", "align": "right"},
+          {"kind": "label", "value": "Shutoff closed", "x": 149, "y": 70, "size": 11, "color": "#1749D1", "font": "PlexSemi", "align": "right"},
+          {"kind": "label", "value": "P4   Relief", "x": 357, "y": 53, "size": 12, "color": "#202337", "font": "PlexBold", "align": "left"},
+          {"kind": "label", "value": "Discharge open", "x": 357, "y": 70, "size": 11, "color": "#1749D1", "font": "PlexSemi", "align": "left"},
+          {"kind": "label", "value": "P1   Gas inlet", "x": 149, "y": 172, "size": 12, "color": "#202337", "font": "PlexBold", "align": "right"},
+          {"kind": "label", "value": "Hand bulb + gauge", "x": 149, "y": 189, "size": 11, "color": "#1749D1", "font": "PlexSemi", "align": "right"},
+          {"kind": "label", "value": "P3   Soda outlet", "x": 357, "y": 172, "size": 12, "color": "#202337", "font": "PlexBold", "align": "left"},
+          {"kind": "label", "value": "Shutoff closed", "x": 357, "y": 189, "size": 11, "color": "#1749D1", "font": "PlexSemi", "align": "left"},
+          {"kind": "ellipse", "x": 83, "y": 216, "width": 8, "height": 8, "fill": "#FCE5DB", "stroke": "#E95A2C", "line_width": 2},
+          {"kind": "label", "value": "Apply bubble fluid around each elbow-to-plate joint.", "x": 101, "y": 225, "size": 12, "color": "#202337", "font": "PlexSemi", "align": "left"}
+        ]
+      },
+      "actions": [
+        {
+          "title": "Check the relief threads before shrouding",
+          "body": "Use the same hand test on the exposed valve-to-elbow joint. Bleed to zero, clean and dry it before fitting the shroud."
+        },
+        {
+          "title": "Connect the hand bulb and low-range gauge",
+          "body": "After bare-vessel hydro and passivation, connect as shown. Leave the relief outlet open. Start at zero and bring the dry vessel slowly to 4 psig by hand."
+        },
+        {
+          "title": "Isolate and inspect for 10 minutes",
+          "body": "Keep the gauge on the vessel. Wet all four port threads, the inlet adapter thread and the three tube sockets with bubble fluid. Watch for growing bubbles."
+        },
+        {
+          "title": "Check the relief outlet, then vent",
+          "body": "Dip only the open discharge tip just below clean water. Repeated bubbles mean a leak. Lift it clear, bleed to zero and rinse the exterior."
+        }
+      ],
+      "actions_y": 427,
+      "result": {
+        "title": "PASS BEFORE LOADING",
+        "body": "Record start/end pressures and times. Pass with no growing bubbles or visible gauge fall after settling. Correct and retest any leak or remade joint before foam.",
+        "y": 682,
+        "tone": "#1749D1"
+      },
+      "source": "Cold Core Assembly, hardware/assembly/cold-core.md",
+      "url": "https://github.com/derekbreden/homesodamachine/blob/main/hardware/assembly/cold-core.md#leak-check-the-plumbed-carbonator"
+    },
+    {
+      "title": "Hold both reservoirs overnight",
+      "subtitle": "Fit the final caps, gaskets and tube grips. Leave both reservoir walls visible.",
+      "series": "MOLD OPERATIONS / COLD CORE",
+      "illustration": {
+        "origin": [
+          51,
+          165
+        ],
+        "scale": 1,
+        "panel": [
+          32,
+          155,
+          547,
+          259
+        ],
+        "drawing": [
+          {"kind": "label", "value": "Each reservoir gets its own dry witness sheet", "x": 255, "y": 20, "size": 14, "color": "#202337", "font": "PlexSemi", "align": "center"},
+          {"kind": "shape", "points": [[57, 184], [204, 184], [216, 196], [45, 196]], "fill": "#FFFFFF", "stroke": "#7B889B", "width": 1.3, "close": true},
+          {"kind": "round_rect", "x": 63, "y": 69, "width": 136, "height": 111, "radius": 4, "fill": "#FFFFFF", "stroke": "#202337", "line_width": 1.6},
+          {"kind": "rect", "x": 65, "y": 91, "width": 132, "height": 85, "fill": "#DCF4F6", "stroke": null},
+          {"kind": "line", "start": [65, 91], "end": [197, 91], "color": "#1749D1", "width": 1.1, "dash": []},
+          {"kind": "rect", "x": 62, "y": 66, "width": 138, "height": 8, "fill": "#CBD6E1", "stroke": "#202337"},
+          {"kind": "line", "start": [63, 75], "end": [199, 75], "color": "#E95A2C", "width": 2.0, "dash": []},
+          {"kind": "line", "start": [96, 68], "end": [96, 46], "color": "#202337", "width": 3.5, "dash": []},
+          {"kind": "line", "start": [132, 68], "end": [132, 36], "color": "#202337", "width": 3.5, "dash": []},
+          {"kind": "line", "start": [167, 68], "end": [167, 47], "color": "#202337", "width": 3.5, "dash": []},
+          {"kind": "label", "value": "A", "x": 131, "y": 137, "size": 22, "color": "#1749D1", "font": "PlexBold", "align": "center"},
+          {"kind": "label", "value": "Dry white paper", "x": 131, "y": 216, "size": 11, "color": "#202337", "font": "PlexSemi", "align": "center"},
+          {"kind": "shape", "points": [[300, 184], [447, 184], [459, 196], [288, 196]], "fill": "#FFFFFF", "stroke": "#7B889B", "width": 1.3, "close": true},
+          {"kind": "round_rect", "x": 306, "y": 69, "width": 136, "height": 111, "radius": 4, "fill": "#FFFFFF", "stroke": "#202337", "line_width": 1.6},
+          {"kind": "rect", "x": 308, "y": 91, "width": 132, "height": 85, "fill": "#DCF4F6", "stroke": null},
+          {"kind": "line", "start": [308, 91], "end": [440, 91], "color": "#1749D1", "width": 1.1, "dash": []},
+          {"kind": "rect", "x": 305, "y": 66, "width": 138, "height": 8, "fill": "#CBD6E1", "stroke": "#202337"},
+          {"kind": "line", "start": [306, 75], "end": [442, 75], "color": "#E95A2C", "width": 2.0, "dash": []},
+          {"kind": "line", "start": [339, 68], "end": [339, 46], "color": "#202337", "width": 3.5, "dash": []},
+          {"kind": "line", "start": [375, 68], "end": [375, 36], "color": "#202337", "width": 3.5, "dash": []},
+          {"kind": "line", "start": [410, 68], "end": [410, 47], "color": "#202337", "width": 3.5, "dash": []},
+          {"kind": "label", "value": "B", "x": 374, "y": 137, "size": 22, "color": "#1749D1", "font": "PlexBold", "align": "center"},
+          {"kind": "label", "value": "Dry white paper", "x": 374, "y": 216, "size": 11, "color": "#202337", "font": "PlexSemi", "align": "center"},
+          {"kind": "line", "start": [16, 197], "end": [16, 205], "color": "#202337", "width": 1.7, "dash": []},
+          {"kind": "line", "start": [16, 205], "end": [491, 205], "color": "#202337", "width": 1.7, "dash": []},
+          {"kind": "line", "start": [491, 205], "end": [491, 197], "color": "#202337", "width": 1.7, "dash": []},
+          {"kind": "label", "value": "Water at normal full level · Tube ends above water · Air vents open", "x": 255, "y": 237, "size": 11, "color": "#1749D1", "font": "PlexSemi", "align": "center"}
+        ]
+      },
+      "actions": [
+        {
+          "title": "Fill each vented reservoir",
+          "body": "Fit the tubes and use the B-fill offcut in B. Gravity-fill to normal full with clean water. Keep all three free ends high and the vent open."
+        },
+        {
+          "title": "Wet the cap and tube-grip seals",
+          "body": "Tilt gently each way so water reaches the whole gasket and all three grips. Check for beads. Stand upright and dry the outside."
+        },
+        {
+          "title": "Leave full for at least 12 hours",
+          "body": "Weigh each assembly with its tubes. Record A and B separately. Set each on its own dry white paper in the tray overnight."
+        },
+        {
+          "title": "Inspect, reweigh and drain",
+          "body": "Check the floor-to-wall seam, walls, cap, grips and paper. Record end time and mass with the same tubes. Dry the passing assemblies before loading."
+        }
+      ],
+      "actions_y": 427,
+      "result": {
+        "title": "PASS BOTH RESERVOIRS",
+        "body": "Both witnesses and all seams stay dry, with no unexplained water loss. Correct any leak and repeat the full overnight hold on the affected assembly.",
+        "y": 682,
+        "tone": "#1749D1"
+      },
+      "source": "Cold Core Assembly, hardware/assembly/cold-core.md",
+      "url": "https://github.com/derekbreden/homesodamachine/blob/main/hardware/assembly/cold-core.md#hold-both-reservoirs-overnight"
+    },
+    {
       "title": "Seat and seal the reservoir reeds",
       "subtitle": "Fit each switch on the dry face of the reservoir while the float and leads are accessible.",
       "series": "MOLD OPERATIONS / COLD CORE",
@@ -1117,7 +1266,7 @@
       "actions": [
         {
           "title": "Prove the buried work",
-          "body": "Check the vessel fittings, both probes, float switching, earth bond and relief path. Seal both copper exits with foil collars and keep the mouths clear."
+          "body": "Confirm the carbonator and both reservoir leak checks passed. Prove the probes, reeds and earth bond. Seal the copper exits and keep both mouths clear."
         },
         {
           "title": "Prove the front feed",

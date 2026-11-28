@@ -19,10 +19,45 @@ purchase ledger for availability. [BOM](../ledger/bom.md) · [Purchase ledger](.
 | Instrument and wind the carbonator | GOORY ACR copper, 3M 425 foil tape, coil mandrel, reed bridge and setting gauge, carbonator and coil probes, reed switches, and the solid green earth lead with its vessel-side ring. [Coil drawing](../cold-core-layout/evaporator-coil-drawing.pdf) · [Reed bridge](../printed-parts/cold-core/reed-bridge/README.md) · [Earth bond](pressure-vessel.md#upper-rim-earth-bond) |
 | Prepare the casing | PET-GF shell, equipment lid, two removable pour rails and B-fill holder. Use the specified M5 closure screws and inserts and the M3 PCB inserts and screws. [Shell](../printed-parts/cold-core/foam-shell/README.md) · [Equipment lid and fasteners](../printed-parts/cold-core/foam-cap/README.md) |
 | Assemble the reservoirs | PETG bodies and caps, TPU perimeter gaskets and liquid/air grips, ASA Aero floats with RC62 magnets, rods, M3 fasteners and the two reservoir reed harnesses. [Reservoirs](../printed-parts/cold-core/reservoir/README.md) · [Cable assemblies](cable-assemblies.md) |
+| Check for leaks before foam | Clean water, white paper towels, a tray and the shop scale for the two overnight holds. Use the hand-bulb kit, external bubble fluid and stock fittings listed in [the carbonator check](#leak-check-the-plumbed-carbonator). |
 | Pour and close the core | The specified FSD closed-cell PU kit, mixing supplies, removable masking tape, 3M 425 foil tape and a B-fill tube offcut. The relief assembly uses the specified exterior shroud seal. [Foam-fill trials](../print-tests/foam-fill/README.md) · [Shroud seal](../printed-parts/cold-core/prv-shroud/README.md#subassembly-procedure) |
 | Populate the lid | PCB and J10 leads, G Ganen pump and its snap cap, V-B, junctions, and the specified fittings and tubes. [Pump installation](../reference/g-ganen-pump/installation/README.md) · [Electronics bay](electronics-bay.md) · [Internal plumbing](internal-plumbing.md) |
 
 ## Procedure
+
+### Leak-check the plumbed carbonator
+
+Do this on each carbonator after its [bare-vessel water proof and passivation](pressure-vessel.md#7-hydro-test). Support the vessel clear of the bench so both
+end plates are visible. Use the installed shrouded relief assembly, water-inlet jet elbow and
+adapter, both bottom elbows and the three **production** risers. Mark the insertion depths and
+tug-check the tubes. Test before the shell or foil hides a joint. The relief valve's own
+threaded joint is checked before its shroud is fitted. [Relief subassembly](../printed-parts/cold-core/prv-shroud/README.md#subassembly-procedure)
+
+1. **Connect the hand tester.** Use the 0–5 psi gauge and clean hand bulb. Replace the test
+   block's ½-inch male nipple with the stock KOOTANS ½ × ¼-inch reducing nipple. Join its ¼-inch
+   end to a John Guest PI010822S with a ¼-inch stainless female coupling. Push the free red Port
+   1 riser into the adapter. Close the free ends of the Port 2 water-in and Port 3 soda-out
+   risers with two stock ¼-inch push-fit ball valves. Port 4 keeps its relief valve and open
+   discharge. Seat a clean tube in the shroud outlet for the bench check. The machine and shop
+   compressor stay disconnected. [Hand tester](https://www.amazon.com/dp/B0GGXZQ1BX) · [Stock fittings](../ledger/purchases.md)
+2. **Check all four ports.** Zero the gauge at atmosphere. Using the bulb, bring the dry vessel slowly to
+   **4 psig**, stop pumping and isolate the bulb with the gauge still connected to the
+   vessel. After the reading settles, record it and observe for **10 minutes**. Apply a thin
+   film of bubble fluid around all four elbow-to-plate threads, the water-inlet adapter thread
+   and all three tube sockets. Watch for bubbles that grow or form again after wiping. Keep
+   fluid out of the tubing and valve openings. Dip only the free discharge tip just below
+   clean water in an open cup and watch
+   for repeated bubbles. Lift the end clear before venting. [Bubble fluid](https://www.amazon.com/dp/B002N2T3QK) · [Low-pressure bubble-test method, §6.4.6](https://www1.grc.nasa.gov/wp-content/uploads/chapter_07.pdf)
+3. **Release and record.** Pass with no growing bubbles at any joint, no continuing bubbles from
+   the relief outlet and no visible gauge fall during the stabilized hold. Record the two
+   pressures, times and joints inspected. For a loss, also check the temporary fittings. Bleed
+   through a process-line ball valve until the gauge reads zero before touching any joint.
+   Correct the leak and repeat the check. Wipe off the fluid with clean water and dry the
+   outside. Disconnect only the temporary fittings at the free ends. If a buried joint is
+   disturbed during routing, expose it and repeat the test before pouring.
+
+The 4 psig check finds leaks at final assembly. The 180 psi proof belongs only to the
+water-filled bare weldment. The service-pressure and relief checks have their own [acceptance procedure](acceptance-and-burn-in.md).
 
 ### 1. Dress the carbonator wall, then wind the evaporator coil
 
@@ -72,8 +107,27 @@ Set the shell upright on a flat surface. Check the four slotted carbonator suppo
    cap over the guide rod. The rod needs end clearance so the gasket can
    seat. Fasten the caps to complete **HSM-0555** and **HSM-0556**.
    [Float and guide installation](../printed-parts/cold-core/magnetic-float/all-aero/installation.md)
-3. Fit the four reeds of each harness into the corbeled seats on its reservoir. Sleeve the solder joints, lay the five conductors flat in the groove, and cycle the float through all four stations in both directions. Cover the seats and the groove with 3M 425, burnishing the tape on the lands. Verify switching again and check electrical isolation between each conductor and the foil. Leave the upper ends free. [Reed seat layout](../printed-parts/cold-core/reservoir/level-sensing.md) · [Harness procedure](cable-assemblies.md#procedure-per-assembly)
-4. Water-test the printed bodies and assembled cap seals before placing them in the shell. The first trial pour around a spare reservoir should check wall bow at the float path, switching after cure and whether the tape kept foam off the glass.
+3. Run the overnight water hold below on each closed reservoir before tape covers any part of its wall.
+4. Once the outside is dry, fit the four reeds of each harness into the corbeled seats on its reservoir. Sleeve the solder joints, lay the five conductors flat in the groove, and cycle the float through all four stations in both directions. Cover the seats and the groove with 3M 425, burnishing the tape on the lands. Verify switching again and check electrical isolation between each conductor and the foil. Leave the upper ends free. [Reed seat layout](../printed-parts/cold-core/reservoir/level-sensing.md) · [Harness procedure](cable-assemblies.md#procedure-per-assembly)
+
+#### Hold both reservoirs overnight
+
+1. Label the actual capped assemblies A and B. Fit the draw and vent tubes and the fill tubes,
+   using the same-diameter B-fill offcut for B. Keep all tube ends above the water level and
+   each air tube open to the room. Gravity-fill each reservoir with clean room-temperature water
+   to its normal full level. Briefly tilt it each way to wet the entire cap gasket and the three
+   tube grips, with the open tube ends held high. Watch where water emerges. A bead at a gasket,
+   grip or body seam is a leak.
+2. Return each upright. Dry the outside, weigh it with its tubes, and put it on its own labeled,
+   dry white paper towel in a tray. Record the start mass and time. Leave both full and vented
+   overnight, **at least 12 hours**.
+3. Inspect each towel and the floor-to-wall seams, walls, cap perimeter and grips. Reweigh with
+   the same tubes and record end time, mass and result separately for A and B. Pass with dry
+   paper, dry joints and no unexplained water loss. Trace a wet spot or unexplained loss,
+   correct the cause and repeat the full hold on the affected reservoir. Repeat the hold if a
+   cap, perimeter gasket or grip is remade before pouring. Drain both and let them dry before
+   loading. The first trial pour around a spare reservoir also checks wall bow, float switching
+   after cure and whether foam reached the reeds.
 
 ### 5. Body-side install
 
@@ -89,15 +143,14 @@ Work with the shell upright and its equipment lid off.
    copper and shell, within the casing's foil allowance. Keep the
    copper mouths and insert pockets clear.
    [Coil drawing](../cold-core-layout/evaporator-coil-drawing.pdf) · [Copper feed-throughs](../printed-parts/cold-core/foam-shell/README.md#copper-feed-throughs)
-2. **Route the carbonator tubes.** Seat the water inlet in the top
-   elbow's adapter and bring it up through the `water-in` lane. The
-   bottom CO₂ inlet and soda outlet use the push-fit elbows made up
-   at the bench. Route them through their respective support-ring
+2. **Route the tested carbonator tubes.** Bring the water inlet up through
+   the `water-in` lane. Leave the three tubes seated in their tested
+   sockets. Route the bottom CO₂ inlet and soda outlet through their support-ring
    slots and bring the free tubing up to `co2-in` and
-   `carb-water-out`. Seat and tug-test each joint the pour will cover.
+   `carb-water-out`. Check the insertion marks and tug-test each joint the pour will cover.
    The tubes continue through the lid to the warm-side fittings.
    [Internal routes](../cold-core-layout/layout/routes.rs) · [Warm-side arrangement](../manifold-layout/above-core.md)
-3. **Fit the relief outlet.** Install the shroud's vent tube, trim the
+3. **Fit the relief outlet.** Route the shroud's vent tube, trim the
    outlet at its shell face and leave the discharge chase clear. Verify
    the exterior shroud seal has cured and the relief path is open.
    [Shroud procedure](../printed-parts/cold-core/prv-shroud/README.md#subassembly-procedure)
@@ -115,6 +168,8 @@ Work with the shell upright and its equipment lid off.
    while the attachment is accessible. [Installed wire routes](../wiring/README.md) · [Bond measurement](wiring.md#1-chassis-ground-bonds-single-point-ground-on-the-rear-wall)
 
 ### 6. Open-body foam pour
+
+Before mixing foam, check the build record for this carbonator's four-port leak test and a passed overnight hold for each reservoir. Resolve any leak or missing result and dry the parts. Keep the existing probe, reed and earth-bond checks in the build record with these results.
 
 1. **Dry-fit B-fill before mixing foam.** Align the bend holder over
    Reservoir B's TPU grip. Thread the loose risers and leads through

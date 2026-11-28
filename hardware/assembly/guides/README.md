@@ -10,7 +10,7 @@ sequence of actions, and a visible check before the next operation.
 | [Faucet assembly](../../faucet-assembly-guide/README.md) | Sleeve-first tube insertion, attached faucet lever, rear display pin map on page 2, mount stack and umbilical |
 | [Tube insertion tool](../../tube-insertion-guide/README.md) | T-handle grip, sleeve-fitting puck, horizontal dual screw-clamp press, donor setup and tube insertion |
 | [Drilling and cutting](../../drill-and-cut-guide/README.md) | Endcap preparation and registers, rod and tube stock, tiny inlet jet, plumbing and harness cuts, finishing |
-| [Molds](../../mold-guide/README.md) | Silicone funnel casting, foiled reservoir reeds, upright cold-core pour, lid closure and B-fill threading |
+| [Molds](../../mold-guide/README.md) | Silicone funnel casting, pre-pour leak tests, foiled reservoir reeds, upright cold-core pour, lid closure and B-fill threading |
 | [Refrigeration](../../refrigeration-guide/README.md) | Coil and probes, donor circuit, opening and joining, leak and vacuum work, charge and commissioning |
 | [Drill and weld bench sheets](../letter/README.md) | The endcap register, closure weld setup, pedal and trigger sequence |
 | [Weld rotator](../../weld-rotator-guide/README.md) | Building, checking and operating the rotation fixture |

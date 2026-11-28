@@ -223,7 +223,8 @@ Hold pressure: **180 PSI for 30 minutes**, 1.44× the SV-125's 125 PSI set press
 - **Pump-to-vessel adapter:** KOOTANS 1/2" NPT male × 1/4" NPT male brass reducing hex nipple (4-pack). 1/2" end seals against the BEAMNOVA swivel gasket; 1/4" end takes PTFE tape and threads into the carbonator port.
 - **In-vessel soak gauge:** SENCTRL 0–200 PSI glycerin-filled, 2.5" dial, 1/4" NPT lower mount, SS case. Leaves on a carbonator port across hour-scale leak soaks for fine-resolution drift. At 180 PSI test the gauge sits at 90 % of scale — above the 60-75 % textbook sweet spot, but still within working range.
 - **Port plugs:** ChillWaves brass 1/4" NPT outer-hex pipe plugs (12-pack), rated 1200 PSI — way over the test pressure. The pump takes one port and the soak gauge another, so two plugs hold the rest.
-- **Post-hydro pneumatic-leak rig (separate step, post-validation):** Milton 727 industrial M-STYLE® 1/4" MNPT air plug 10-pack — threads into a carbonator port and mates with a standard air-compressor coupler for a follow-on pneumatic leak check on carbonators that already passed hydro.
+
+The shop also owns a Milton 727 air plug for separately validated bare-port work. The pre-pour fitting check below uses a low-range hand bulb on the finished tubes.
 
 **Pass criteria — open.** Working position is "no visible drop on the SENCTRL gauge, no visible weep at welds or threads." Whether to commit to a specific PSI-drop tolerance over the hold is undefined.
 
@@ -245,14 +246,14 @@ The elbow, valve and shroud form the **HSM-0553 pressure-relief assembly**.
 The **HSM-0032 magnetic level float** is captive inside the welded vessel.
 With its permanent port fittings installed, the **HSM-0004 carbonator** moves
 to the **HSM-0554 instrumented carbonator and coil assembly** in
-[cold-core.md](cold-core.md). The water-inlet tube adapter is fitted during
-body-side installation there.
+[cold-core.md](cold-core.md). The water-inlet adapter and final tubes are
+fitted on the bench for the [four-port leak check](cold-core.md#leak-check-the-plumbed-carbonator).
 
 After passivation, the carbonator receives its permanent port fittings. Per [`/hardware/printed-parts/cold-core/foam-shell/README.md`](/hardware/printed-parts/cold-core/foam-shell/README.md) "Carbonator-port fittings", every port gets a 1/4" NPT 90° elbow as the first downstream fitting, turning the line laterally so the rest of the stack fits within the ~ vertical envelope above and below the carbonator.
 
 The top plate's two ports get a TAISHER 316L SS street elbow and the bottom plate's two a neoFit AME4-N2-E push-fit male elbow. Each threads MNPT into the plate's FNPT on Millrose PTFE tape. Downstream stack varies by port:
 
-- **Port 2 (food-contact water inlet, top plate):** install the qualified, cleaned jet elbow, with the drilled cap at its male tip facing into the headspace. Confirm its thread engagement, clocking and unobstructed jet exit against the loose-plate fit record. Its PP010822E PTC adapter installs during cold-core integration per [`cold-core.md`](/hardware/assembly/cold-core.md) step 5 — connects to the lateral FNPT, collet turned into the band the line runs before it climbs the cap's conduit. The jet restriction is at the carbonator end of the elbow.
+- **Port 2 (food-contact water inlet, top plate):** install the qualified, cleaned jet elbow, with the drilled cap at its male tip facing into the headspace. Confirm its thread engagement, clocking and unobstructed jet exit against the loose-plate fit record. Fit its PP010822E adapter to the lateral FNPT on the bench and aim the collet along the tube's route toward the lid. The jet restriction is at the carbonator end of the elbow.
 - **Port 3 (food-contact carbonated-water outlet, bottom plate):** thread the push-fit elbow in hand-tight, then turn it on within neoFit's 1.1 ft·lb allowance until its socket points along the line it takes, toward −X. The blue riser pushes straight into that socket during cold-core integration per [`cold-core.md`](/hardware/assembly/cold-core.md); nothing threads onto it.
 
 - **Port 4 (top-plate PRV):** The dedicated elbow on this port gives the PRV an unobstructed path to the carbonator interior. Thread the M-end of the **pre-built [`prv-shroud`](/hardware/printed-parts/cold-core/prv-shroud/) subassembly** into Port 4 FNPT, PTFE tape on the threads. The [shroud procedure](/hardware/printed-parts/cold-core/prv-shroud/README.md#subassembly-procedure) seals the exterior shroud-to-elbow joint to keep foam out of the valve cavity. The PRV body extends horizontally inside the shroud. Its discharge side port and bonnet windows remain open inside the shroud through the [body foam pour](/hardware/assembly/cold-core.md#6-open-body-foam-pour).
@@ -261,7 +262,7 @@ The top plate's two ports get a TAISHER 316L SS street elbow and the bottom plat
 
 **First bottom elbow, on a tapped scrap of the 1/4-inch plate.** Before the first carbonator, thread one push-fit elbow into a scrap tapped like the plates. Record the thread left showing, the socket axis's height off the plate, the tip's projection through it and the aim reached within the allowance. Hold the scrap at the step 7 hydro pressure, then leave it pressurized cold. The cold-core model stands each bottom socket axis 17.55 mm off the plate, the thread's small end 0.26 inch past the outer face; a measured engagement replaces that figure (`_port_cuts.bottom_port_drop`). Port 1 sits on the float's side of the plate, so confirm the float clears its tip at the bottom of its travel.
 
-Once the four port elbows are in, the carbonator is the input to [`cold-core.md`](/hardware/assembly/cold-core.md) step 1 (coil wind).
+With all four elbows installed, [leak-check the plumbed carbonator](cold-core.md#leak-check-the-plumbed-carbonator) while both end plates are visible. Keep the passed joints assembled through coil winding and shell installation.
 
 ### 10. PRV checks and optional setpoint verification
 

@@ -491,13 +491,13 @@
         },
         {
           "title": "Complete the cold-core pour",
-          "body": "Foil the reservoir reed seats, route the leads and clamp both caps with the pour rails. After cure, recheck switching, both foil collars and free copper exits."
+          "body": "Before foam, verify the four-port bubble test and both overnight reservoir water holds passed. Clamp both caps. After cure, recheck switching, foil collars and copper exits."
         }
       ],
       "actions_y": 498,
       "result": {
         "title": "CHECK",
-        "body": "Both probes, reed crossings, earth bond, tail clocking and foil collars are recorded.",
+        "body": "Record the three leak results, both probes, reed crossings, earth bond, tail clocking and foil collars.",
         "y": 699,
         "tone": "#1749D1"
       },

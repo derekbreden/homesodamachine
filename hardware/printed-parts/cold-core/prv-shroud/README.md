@@ -79,6 +79,15 @@ and the carbonator is lowered into the foam shell.
    for manual access to the pull-ring** — the shroud in step 3
    encloses it permanently. If the pull-ring binds or doesn't
    return cleanly, replace the SV-125 before proceeding.
+   While the valve-to-elbow threads are still visible, connect the elbow's
+   male inlet to the [4 psig hand tester](../../../assembly/cold-core.md#leak-check-the-plumbed-carbonator)
+   through a spare ¼-inch stainless coupling, PI010822S and tube offcut.
+   Tee a spare push-fit ball valve into the test line as a bleed. Close
+   that valve for the hold and leave the discharge and bonnet windows open.
+   Check the threads with bubble fluid, open the bleed until the gauge
+   reads zero, then rinse and dry the exterior. Correct any leak and
+   repeat before covering the joint. Remove
+   the bench adapter while holding the elbow so the tested joint stays made up.
 3. Slip the shroud over the SV-125 from the pull-ring end, sliding
    it down past the cap-side opening, past the hex, past the
    discharge side port, until the open end of the shroud seats on

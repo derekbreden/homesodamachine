@@ -20,7 +20,7 @@ equipment on the bench for the inspections. [Published machine model](https://ho
 | 5 | Dress the bare wall |
 | 6 | Transfer and bond the coil |
 | 7 | Route the two exits |
-| 8 | Inspect the core before foam |
+| 8 | Verify the carbonator and reservoir leak checks, probes, reeds, earth bond and copper exits before foam |
 | 9 | Support before teardown |
 | 10 | Trace and tag the donor circuit |
 | 11 | Stage the refrigeration bench |

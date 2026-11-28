@@ -25,11 +25,13 @@ check. [Shop guide](https://homesodamachine.com/read/mold-guide/mold-guide.pdf) 
 | 15 | Pull the straight rod and trim outlet flash flush |
 | 16 | Inspect and clean the funnel; check its installation |
 | 17 | Set the flat-bottom shell upright and fit-check the rails |
-| 18 | Wire the four corbeled seats on each reservoir, test, foil and retest |
-| 19 | Seat the carbonator and both closed reservoirs and route the free leads |
-| 20 | Prove buried components, seal the copper exits and dry-fit the B-fill locator |
-| 21 | Clamp both sides of each cap to the wall tops and pour with the lid off |
-| 22 | Lift the rails, pull the locator, check the floats, close the lid and feed B-fill |
+| 18 | Bubble-test the permanent carbonator elbows and tubes while both plates are visible |
+| 19 | Fill each vented reservoir and check its body, cap and grips through an overnight hold |
+| 20 | Wire the four corbeled seats on each dry reservoir, test, foil and retest |
+| 21 | Seat the carbonator and both closed reservoirs and route the free leads |
+| 22 | Verify the leak and electrical checks, seal the copper exits and dry-fit the B-fill locator |
+| 23 | Clamp both sides of each cap to the wall tops and pour with the lid off |
+| 24 | Lift the rails, pull the locator, check the floats, close the lid and feed B-fill |
 
 The shell stays upright throughout the pour. The shell’s open stands support
 each reservoir while the two removable rails hold its cap down during the rise.
