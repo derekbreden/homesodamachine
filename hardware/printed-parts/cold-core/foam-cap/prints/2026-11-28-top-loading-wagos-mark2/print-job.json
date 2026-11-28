@@ -1,0 +1,41 @@
+{
+  "purpose": "Print the revised full cold-core equipment lid with four upward-facing WAGO pockets and four peaked V-B post sockets.",
+  "printer": "Mark2",
+  "printer_task_id": "1498460691",
+  "submitted_name": "2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei.gcode.3mf",
+  "accepted_at": "2026-11-28T18:57:39+00:00",
+  "previous_job_id": "1496130170",
+  "first_layer_verified_at": "2026-11-28T19:10:18+00:00",
+  "firmware_state_at_verification": "RUNNING",
+  "firmware_layer_at_verification": 1,
+  "firmware_total_layers": 224,
+  "firmware_remaining_minutes_at_verification": 490,
+  "print_error_at_verification": 0,
+  "hms_at_verification": [],
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.0,
+  "emitted_z_trim_commands_mm": [
+    0.0,
+    -0.02
+  ],
+  "reported_left_external_spool": {
+    "colour": "161616FF",
+    "type": "PET-CF"
+  },
+  "source_stl": "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl",
+  "source_stl_sha256": "838143ce7a7b260e9c732ba3913a35f341f8420807d14bab43eec988e4e57919",
+  "archive": "2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei/2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei.gcode.3mf",
+  "archive_sha256": "2c7cda8fb0012c4d643deb764bb37c88a28dc6b7013ceba5986c1270f2c1184b",
+  "gcode_sha256": "c96b2a30511f855d908c17a6b38e38ebf4a99bf40e6547a18cee745fb8bf2880",
+  "mark1_task_id": "1496124068",
+  "mark1_accepted_at": "2026-11-28T06:19:27+00:00",
+  "seconds_after_mark1_acceptance": 45492
+}
