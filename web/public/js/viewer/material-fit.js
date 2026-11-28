@@ -18,6 +18,12 @@ import {
 } from "./scene.js";
 import { state } from "./state.js";
 import { materialHash, openMaterial } from "./material-nav.js";
+import { isEdgePickEnabled, setEdgePickEnabled } from "./edge-picker.js";
+import { isComponentPickEnabled, setComponentPickEnabled } from "./component-picker.js";
+import { isXrayEnabled, setXrayEnabled } from "./xray.js";
+import { areRulersEnabled, setRulersEnabled } from "./rulers.js";
+import { clearHighlight } from "./part-highlight.js";
+import { closePickFind } from "./pick-find.js";
 import { HSM_EVENTS } from "/contracts/client-events.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -163,6 +169,21 @@ function expandBoxByLocalBounds(targetBox, bounds, quat, translate = null) {
 export function mountWagoFit(wrapper, material, data, file) {
   const stage = wrapper.closest(".cad-stage");
   stage.classList.add("wago-fit-open");
+
+  // Suspend 3D inspection overlays (edge wireframe, component pick, Blueprint, rulers)
+  // while Fit rotates and slides the connector so unrotated overlays never ghost behind it.
+  const suspendedTools = {
+    edge: isEdgePickEnabled(),
+    component: isComponentPickEnabled(),
+    xray: isXrayEnabled(),
+    rulers: areRulersEnabled(),
+  };
+  if (suspendedTools.edge) setEdgePickEnabled(false, { persist: false });
+  if (suspendedTools.component) setComponentPickEnabled(false, { persist: false });
+  if (suspendedTools.xray) setXrayEnabled(false, { persist: false });
+  if (suspendedTools.rulers) setRulersEnabled(false, { persist: false });
+  clearHighlight();
+  closePickFind();
 
   const hadMountedCamera = state.mountedDetail?.file === file && !!state.currentGroup;
   const savedCamera = {
@@ -1410,6 +1431,10 @@ export function mountWagoFit(wrapper, material, data, file) {
         capturedGroup.updateMatrixWorld(true);
         invalidateModelBounds();
       }
+      if (suspendedTools.edge) setEdgePickEnabled(true, { persist: false });
+      if (suspendedTools.component) setComponentPickEnabled(true, { persist: false });
+      if (suspendedTools.xray) setXrayEnabled(true, { persist: false });
+      if (suspendedTools.rulers) setRulersEnabled(true, { persist: false });
       if (state.mountedDetail?.file === file && state.currentGroup) {
         if (hadMountedCamera) {
           camera.position.copy(savedCamera.position);

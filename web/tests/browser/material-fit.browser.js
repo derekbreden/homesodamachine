@@ -169,6 +169,65 @@ test("WAGO 3-way Fit view defaults to Apart in enclosure-assembly orientation an
     await settle(page, 500);
     await capture("06-wago-415-front-top-apart");
 
+    // 9. Verify enabled 3D overlays (Edge pick wireframe, Blueprint, Rulers) stay hidden in Fit
+    //    so unrotated geometry never ghosts behind the oriented connector, and restore cleanly in 3D.
+    await page.evaluate(() => {
+      localStorage.setItem("step-edge-pick", "1");
+      localStorage.setItem("step-blueprint", "1");
+      localStorage.setItem("step-rulers", "1");
+    });
+    await page.goto(`${origin}/parts#material:HSM-0052`, { waitUntil: "domcontentloaded" });
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await waitReady(page);
+    await settle(page, 400);
+    const beforeFitTools = await page.evaluate(async () => {
+      const { isEdgePickEnabled } = await import("/js/viewer/edge-picker.js");
+      const { isXrayEnabled } = await import("/js/viewer/xray.js");
+      const { areRulersEnabled } = await import("/js/viewer/rulers.js");
+      return { edge: isEdgePickEnabled(), xray: isXrayEnabled(), rulers: areRulersEnabled() };
+    });
+    assert.deepEqual(beforeFitTools, { edge: true, xray: true, rulers: true });
+    await page.evaluate(() => {
+      [...document.querySelectorAll(".material-view-switch button")].find((b) => b.textContent.trim() === "Fit")?.click();
+    });
+    await page.waitForSelector(".material-wago-fit", { visible: true, timeout: 15000 });
+    await settle(page, 450);
+    await page.click('.wago-fit-pose button[data-pose="seated"]');
+    await settle(page, 450);
+    const fitOverlayState = await page.evaluate(async () => {
+      const { isEdgePickEnabled } = await import("/js/viewer/edge-picker.js");
+      const { isXrayEnabled } = await import("/js/viewer/xray.js");
+      const { areRulersEnabled } = await import("/js/viewer/rulers.js");
+      const edgeGroup = window.__hsm.scene.getObjectByName("edge-picker-all-edges");
+      return {
+        edgeEnabled: isEdgePickEnabled(),
+        edgeVisible: !!edgeGroup?.visible,
+        xrayEnabled: isXrayEnabled(),
+        rulersEnabled: areRulersEnabled(),
+        storedEdge: localStorage.getItem("step-edge-pick"),
+      };
+    });
+    assert.deepEqual(fitOverlayState, {
+      edgeEnabled: false,
+      edgeVisible: false,
+      xrayEnabled: false,
+      rulersEnabled: false,
+      storedEdge: "1",
+    });
+    await capture("07-wago-420-front-top-seated-clean");
+
+    await page.evaluate(() => {
+      [...document.querySelectorAll(".material-view-switch button")].find((b) => b.textContent.trim() === "3D")?.click();
+    });
+    await settle(page, 300);
+    const restoredTools = await page.evaluate(async () => {
+      const { isEdgePickEnabled } = await import("/js/viewer/edge-picker.js");
+      const { isXrayEnabled } = await import("/js/viewer/xray.js");
+      const { areRulersEnabled } = await import("/js/viewer/rulers.js");
+      return { edge: isEdgePickEnabled(), xray: isXrayEnabled(), rulers: areRulersEnabled() };
+    });
+    assert.deepEqual(restoredTools, { edge: true, xray: true, rulers: true });
+
     assert.deepEqual(errors, [], `Browser errors: ${errors.join("; ")}`);
     await page.close();
   } finally {

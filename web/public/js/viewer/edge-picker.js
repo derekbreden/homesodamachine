@@ -1050,10 +1050,10 @@ export function clearEdgePicker() {
   faceClass = null;
 }
 
-export function setEdgePickEnabled(on) {
+export function setEdgePickEnabled(on, { persist = true } = {}) {
   enabled = !!on;
   pickTicket++; hoverPoint = null;
-  try { localStorage.setItem(LS_KEY, enabled ? "1" : "0"); } catch {}
+  if (persist) { try { localStorage.setItem(LS_KEY, enabled ? "1" : "0"); } catch {} }
   if (enabled) {
     invalidateAllEdgesLayer();
     // Arming edge-select disarms the component picker so a click doesn't feed
@@ -1064,6 +1064,7 @@ export function setEdgePickEnabled(on) {
     setHover(null);
     invalidateAllEdgesLayer();
   }
+  if (toggleRefresh) toggleRefresh();
 }
 
 export function isEdgePickEnabled() { return enabled; }
