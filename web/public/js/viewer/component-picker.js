@@ -915,14 +915,14 @@ renderer.domElement.addEventListener("pointerleave", cancelHover);
 renderer.domElement.addEventListener("wheel", cancelHover, { passive: true });
 
 // --- toggle + mutual exclusion with the edge picker ---
-export function setComponentPickEnabled(on) {
+export function setComponentPickEnabled(on, { persist = true } = {}) {
   enabled = !!on;
-  try { localStorage.setItem(LS_KEY, enabled ? "1" : "0"); } catch {}
+  if (persist) { try { localStorage.setItem(LS_KEY, enabled ? "1" : "0"); } catch {} }
   if (enabled) {
     // Arming component-select disarms the edge picker so they don't both claim a
     // click. Announce over STEP_TOOL for any future STEP tool; sync the edge
     // toggle's label directly since it's a sibling in the same toolbar.
-    setEdgePickEnabled(false);
+    setEdgePickEnabled(false, { persist });
     syncEdgeToggle();
     window.dispatchEvent(new CustomEvent(HSM_EVENTS.STEP_TOOL, { detail: "component" }));
     refreshPanel();
@@ -931,6 +931,7 @@ export function setComponentPickEnabled(on) {
     setHover(null);
     refreshPanel();
   }
+  if (toggleRefresh) toggleRefresh();
 }
 
 export function isComponentPickEnabled() { return enabled; }

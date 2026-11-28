@@ -246,10 +246,10 @@ export function createAxisRulers({ scene, camera, controls, renderer, storageKey
     invalidate?.();
   }
 
-  function setEnabled(on) {
+  function setEnabled(on, { persist = true } = {}) {
     if (disposed) return;
     rulerGroup.visible = !!on;
-    if (storageKey) {
+    if (persist && storageKey) {
       try { localStorage.setItem(storageKey, on ? "1" : "0"); } catch {}
     }
     if (on) {

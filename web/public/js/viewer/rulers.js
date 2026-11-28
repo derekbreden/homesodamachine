@@ -8,12 +8,17 @@ import { createAxisRulers } from "./axis-rulers.js";
 
 const rulers = createAxisRulers({ scene, camera, controls, renderer, storageKey: "step-rulers", invalidate: requestCadRender });
 
+let chip = null;
+
 export const updateRulers = rulers.update;
-export const setRulersEnabled = rulers.setEnabled;
+export function setRulersEnabled(on, opts) {
+  rulers.setEnabled(on, opts);
+  chip?.refresh();
+}
 export const areRulersEnabled = rulers.isEnabled;
 
 export function makeRulerToggle() {
-  return makeToolChip({
+  chip = makeToolChip({
     className: "ruler-toggle",
     label: "Rulers",
     icon: "rulers",
@@ -21,4 +26,5 @@ export function makeRulerToggle() {
     read: areRulersEnabled,
     write: setRulersEnabled,
   });
+  return chip;
 }
