@@ -11,7 +11,7 @@ elsewhere remain subject to the same printed-face allowances; this pass does not
 them. Compliant gaskets and seals use their specified installed squeeze in the compression
 direction. Steel washer bearing planes retain their nominal source positions and are outside
 this pass's fit assessment. The core crown remains at its Z253.4 reference; the native
-review checks the enclosure pocket and hold-downs against the five external printed bodies.
+wall-bracket review covers its recorded model. The [floor fit record](../../cold-core-layout/pour-and-floor-fit.json) measures the current lower quadrants.
 
 An allowance is surface, not air. A printed face stands proud of its CAD face: press two
 printed 1 mm parts together and they measure 2.15 mm. So 0.15 mm between two nominal faces
@@ -117,7 +117,7 @@ to the geometry identified by their input hashes.
 | Screw-head pockets | The lower opening runs 11.55 mm up from the handhold ceiling to its floor at Z40.8 and ends on the handhold inner wall's finger-facing plane; the upper runs 8 mm down from the roof to its floor at Z347. Each M5 head bears directly on its printed floor: the lower head's face stands 6.55 mm above the ceiling, the upper 3 mm inside the roof. |
 | Pump bay floor | Floor Z164.845 is 0.35 mm below the cradle bed Z165.195. Front-top's actual bed is Z160.25, leaving 4.595 mm of floor stock. |
 | Funnel frame ledges | The front flange clamps down at paired ledges on each flank. The [shared fastener stations](enclosure/interface/funnel_mount.rs) locate the front and rear ledges. The rear ledges clear the preinstalled upper valve elbows. |
-| Core pocket and hold-downs | The pocket follows the rounded core plan with 0.25 mm around it, from the floor to Z253.65. The whole floor is one plane at Z−0.35, the core's 0.25 mm running + 0.10 mm cavity-floor transition, over a 5.65 mm slab. The complete hold-down profile stands 0.25 mm above the nominal Z253.4 crown. The native review checks finite material at both hold-foot lands and the complete 8 mm foot stock. |
+| Core fit, wall brackets and floor anchors | The enclosure provides 0.25 mm around the rounded core and above the equipment deck at Z253.4. Across the core footprint the floor is 8.05 mm thick, with its top at Z2.05 and 0.35 mm of nominal sliding clearance. The ten printed counterbores leave 2.90 mm behind the screw heads. [Installed floor sections](../../cold-core-layout/pour-and-floor-fit.json) |
 | PRV chase beside core | Lip X−90.75 to core flank X−90.5 gives 0.25 mm. |
 
 The lower washer's separate 35° entry moves with the lower screw axis and complete

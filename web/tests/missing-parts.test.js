@@ -74,11 +74,11 @@ test("a model's facts sit beside its STEP", () => {
 });
 
 test("a run's ends resolve to the bodies the scene draws", () => {
-  const names = ["valve-v-h", "cold-core/valve-v-b", "cold-core/foam-shell", "cold-core/foam-cap-bottom", "psu"];
+  const names = ["valve-v-h", "cold-core/valve-v-b", "cold-core/foam-shell", "cold-core/foam-cap-lid-top", "psu"];
   assert.equal(bodyOf("valve-v-h.inlet"), "valve-v-h");
   assert.deepEqual(sceneBodies("valve-v-h", names), ["valve-v-h"]);
   assert.deepEqual(sceneBodies("valve-v-b", names), ["cold-core/valve-v-b"]);
-  assert.deepEqual(sceneBodies("foam-assembly", names), ["cold-core/foam-shell", "cold-core/foam-cap-bottom"]);
+  assert.deepEqual(sceneBodies("foam-assembly", names), ["cold-core/foam-shell", "cold-core/foam-cap-lid-top"]);
   assert.deepEqual(sceneBodies("Y-A-1", names), []);
   assert.deepEqual(sceneBodies("J2", [...names, "terminal-J2"]), ["terminal-J2"]);
 });

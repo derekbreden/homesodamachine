@@ -3,7 +3,7 @@
   "layout": "mold",
   "title": "Mold operations",
   "subtitle": "Shop guide - silicone funnel and cold-core insulation",
-  "sources": ["hardware/printed-parts/zone-c/funnel-mold/README.md", "hardware/printed-parts/zone-c/funnel-mold/silicone.md", "hardware/printed-parts/zone-c/funnel-mold/design.json", "hardware/printed-parts/zone-c/funnel-mold/print-log.md", "hardware/assembly/cold-core.md", "hardware/printed-parts/cold-core/foam-shell/README.md", "hardware/cold-core-layout/coil/numbers.rs", "hardware/printed-parts/cold-core/foam-cap/README.md", "hardware/cold-core-layout/layout/b_fill.rs", "hardware/printed-parts/cold-core/reservoir/wetted-surface-test.md"],
+  "sources": ["hardware/printed-parts/zone-c/funnel-mold/README.md", "hardware/printed-parts/zone-c/funnel-mold/silicone.md", "hardware/printed-parts/zone-c/funnel-mold/design.json", "hardware/printed-parts/zone-c/funnel-mold/print-log.md", "hardware/assembly/cold-core.md", "hardware/printed-parts/cold-core/foam-shell/README.md", "hardware/cold-core-layout/coil/numbers.rs", "hardware/printed-parts/cold-core/foam-cap/README.md", "hardware/cold-core-layout/layout/b_fill.rs", "hardware/printed-parts/cold-core/reservoir/wetted-surface-test.md", "hardware/printed-parts/cold-core/reservoir/level-sensing.md", "hardware/cold-core-layout/pour-and-floor-fit.json", "hardware/mold-guide/art/render-jobs.json", "hardware/mold-guide/art/empty-reed-seat.png", "hardware/mold-guide/art/foiled-reservoir.png", "hardware/mold-guide/art/seated-reed.png", "hardware/mold-guide/art/seated-vessels.png", "hardware/mold-guide/art/shell-stands.png", "hardware/mold-guide/art/wall-mounted-rails.png"],
   "extra": {
     "manufacturer_sources": {
       "BBDINO 40A": "https://bbdino.com/products/bbdino-40a-clear-silicone-mold-making-trial-kit-gp-platinum-cure-high-hardness",
@@ -54,18 +54,11 @@
           {"kind": "arrow", "start": [222, 80], "end": [268, 80], "color": "#E95A2C", "width": 2, "head": 6},
           {"kind": "label", "value": "FUNNEL", "x": 263, "y": 18, "size": 16, "color": "#1749D1", "font": "PlexBold", "align": "center"},
           {"kind": "label", "value": "cavity + core + steel rod", "x": 263, "y": 172, "size": 11, "color": "#202337", "font": "PlexSemi", "align": "center"},
-          {"kind": "label", "value": "TWO COLD-CORE POURS", "x": 263, "y": 218, "size": 14, "color": "#1749D1", "font": "PlexBold", "align": "center"},
-          {"kind": "rect", "x": 69, "y": 260, "width": 165, "height": 31, "fill": "#EEDDB2", "stroke": "#202337"},
-          {"kind": "rect", "x": 69, "y": 247, "width": 165, "height": 13, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "rect", "x": 74, "y": 291, "width": 154, "height": 9, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "arrow", "start": [157, 231], "end": [157, 250], "color": "#E95A2C", "width": 2, "head": 8},
-          {"kind": "rect", "x": 299, "y": 251, "width": 169, "height": 50, "fill": "#EEDDB2", "stroke": "#202337"},
-          {"kind": "rect", "x": 299, "y": 243, "width": 10, "height": 58, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "rect", "x": 458, "y": 243, "width": 10, "height": 58, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "rect", "x": 299, "y": 301, "width": 169, "height": 9, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "arrow", "start": [383, 228], "end": [383, 252], "color": "#E95A2C", "width": 2, "head": 8},
-          {"kind": "label", "value": "BOTTOM CAP", "x": 151, "y": 326, "size": 11, "color": "#202337", "font": "PlexBold", "align": "center"},
-          {"kind": "label", "value": "OPEN BODY", "x": 384, "y": 326, "size": 11, "color": "#202337", "font": "PlexBold", "align": "center"}
+          {"kind": "label", "value": "COLD-CORE INSULATION", "x": 263, "y": 196, "size": 14, "color": "#1749D1", "font": "PlexBold", "align": "center"},
+          {"kind": "image", "path": "hardware/mold-guide/art/shell-stands.png", "x": 30, "y": 204, "width": 215, "height": 105},
+          {"kind": "image", "path": "hardware/mold-guide/art/wall-mounted-rails.png", "x": 280, "y": 204, "width": 215, "height": 105},
+          {"kind": "label", "value": "Seat the vessels on the stands", "x": 138, "y": 325, "size": 11, "color": "#202337", "font": "PlexSemi", "align": "center"},
+          {"kind": "label", "value": "Clamp both rims for the pour", "x": 388, "y": 325, "size": 11, "color": "#202337", "font": "PlexSemi", "align": "center"}
         ]
       },
       "actions": [
@@ -75,7 +68,7 @@
         },
         {
           "title": "Cold-core insulation",
-          "body": "Fill the inverted bottom cap, pour the upright body, then seat the equipment lid and feed B-fill from the front."
+          "body": "Seal the reservoir reeds, seat the vessels and clamp both caps. Pour the upright shell, then fit the lid and feed B-fill."
         }
       ],
       "actions_y": 506,
@@ -85,7 +78,7 @@
         "y": 682,
         "tone": "#1749D1"
       },
-      "source": "Scope: funnel-mold/README.md; cold-core.md steps 3, 5-7",
+      "source": "Funnel mold procedure and cold-core assembly, steps 3 through 7",
       "url": "https://github.com/derekbreden/homesodamachine/blob/main/hardware/mold-guide/README.md"
     },
     {
@@ -975,167 +968,120 @@
       "url": "https://github.com/derekbreden/homesodamachine/blob/main/hardware/printed-parts/zone-c/funnel-mold/silicone.md"
     },
     {
-      "title": "Prepare both foam pours",
-      "subtitle": "The empty casing receives its bottom pour before the open body is filled.",
+      "title": "Set the flat-bottom shell upright",
+      "subtitle": "Use one open-body pour with the equipment lid off.",
       "series": "MOLD OPERATIONS / COLD CORE",
       "illustration": {
         "origin": [51,172],
         "scale": 1,
         "panel": [32,155,547,326],
         "drawing": [
-          {"kind": "label", "value": "BOTTOM-CAP POUR", "x": 127, "y": 29, "size": 12, "color": "#1749D1", "font": "PlexBold", "align": "center"},
-          {"kind": "label", "value": "OPEN-BODY POUR", "x": 385, "y": 29, "size": 12, "color": "#1749D1", "font": "PlexBold", "align": "center"},
-          {"kind": "line", "start": [253, 48], "end": [253, 264], "color": "#1749D1", "width": 1, "dash": [4, 4]},
-          {"kind": "rect", "x": 43, "y": 113, "width": 171, "height": 36, "fill": "#EEDDB2", "stroke": "#202337"},
-          {"kind": "rect", "x": 43, "y": 102, "width": 171, "height": 11, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "rect", "x": 43, "y": 113, "width": 9, "height": 36, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "rect", "x": 205, "y": 113, "width": 9, "height": 36, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "rect", "x": 50, "y": 149, "width": 157, "height": 9, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "rect", "x": 50, "y": 158, "width": 9, "height": 72, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "rect", "x": 198, "y": 158, "width": 9, "height": 72, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "line", "start": [31, 230], "end": [225, 230], "color": "#202337", "width": 2, "dash": []},
-          {"kind": "arrow", "start": [113, 61], "end": [113, 102], "color": "#E95A2C", "width": 2, "head": 8},
-          {"kind": "label", "value": "Pour ports face up", "x": 126, "y": 259, "size": 12, "color": "#202337", "font": "PlexBold", "align": "center"},
-          {"kind": "rect", "x": 299, "y": 137, "width": 169, "height": 80, "fill": "#EEDDB2", "stroke": "#202337"},
-          {"kind": "rect", "x": 294, "y": 103, "width": 9, "height": 124, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "rect", "x": 463, "y": 103, "width": 9, "height": 124, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "rect", "x": 294, "y": 217, "width": 178, "height": 10, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "rect", "x": 294, "y": 227, "width": 178, "height": 10, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "rect", "x": 314, "y": 146, "width": 32, "height": 70, "fill": "#C9EEEE", "stroke": "#202337"},
-          {"kind": "rect", "x": 420, "y": 146, "width": 33, "height": 70, "fill": "#C9EEEE", "stroke": "#202337"},
-          {"kind": "rect", "x": 354, "y": 132, "width": 58, "height": 85, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "arrow", "start": [355, 66], "end": [355, 124], "color": "#E95A2C", "width": 2, "head": 8},
-          {"kind": "arrow", "start": [409, 66], "end": [409, 124], "color": "#E95A2C", "width": 2, "head": 8},
-          {"kind": "label", "value": "Upright shell with lid off", "x": 384, "y": 259, "size": 12, "color": "#202337", "font": "PlexBold", "align": "center"}
+          {"kind": "image", "path": "hardware/mold-guide/art/shell-stands.png", "x": 12, "y": 2, "width": 486, "height": 257},
+          {"kind": "label", "value": "Shell cutaway showing the five stands at each end and the slotted carbonator support.", "x": 255, "y": 284, "size": 12, "color": "#202337", "font": "PlexSemi", "align": "center"}
         ]
       },
       "actions": [
         {
-          "title": "Set the batch quantities",
-          "body": "Use the foam-fill trials to set the charge and distribution for each cavity. Follow the kit directions for mixing and cure."
+          "title": "Inspect the supports",
+          "body": "Set the shell on a flat bench. Check the four carbonator support sectors and the five lipped stands under each reservoir. Clear the openings between them."
         },
         {
-          "title": "Stage the two setups",
-          "body": "Bolt the bottom cap to the empty shell for the first pour. The installed vessels and tubing go into the upright shell for the body pour."
+          "title": "Dry-fit the fixture",
+          "body": "Bolt the two pour rails to the wall tops with eight equipment-lid screws. Check that the rails seat on the bosses, then lift them off to load the vessels."
         },
         {
-          "title": "Set up for the material",
-          "body": "Follow the foam kit and safety sheet for bench ventilation, protective equipment and dry handling."
+          "title": "Prepare the foam kit",
+          "body": "Use the foam-fill trials to establish the charge and distribution. Follow the kit directions for dry handling, ventilation, protection, mixing and cure."
         }
       ],
       "actions_y": 493,
       "result": {
-        "title": "BEFORE MIXING",
-        "body": "Have the proper casing setup ready and its pour and air paths open.",
+        "title": "BEFORE LOADING",
+        "body": "The feet and stops are clear. Foam can reach beneath both reservoirs through the open legs.",
         "y": 682,
         "tone": "#1749D1"
       },
       "source": "Cold Core Assembly, hardware/assembly/cold-core.md",
-      "url": "https://github.com/derekbreden/homesodamachine/blob/main/hardware/assembly/cold-core.md#3-attach-and-fill-the-bottom-cap"
+      "url": "https://github.com/derekbreden/homesodamachine/blob/main/hardware/assembly/cold-core.md#3-set-up-the-flat-bottom-shell"
     },
     {
-      "title": "Bolt on the bottom cap",
-      "subtitle": "Attach the open-topped tray to the shell floor before inverting the empty casing.",
+      "title": "Seat and seal the reservoir reeds",
+      "subtitle": "Fit each switch on the dry face of the reservoir while the float and leads are accessible.",
       "series": "MOLD OPERATIONS / COLD CORE",
       "illustration": {
         "origin": [51,172],
         "scale": 1,
         "panel": [32,155,547,326],
         "drawing": [
-          {"kind": "label", "value": "UPRIGHT EMPTY SHELL", "x": 174, "y": 26, "size": 12, "color": "#1749D1", "font": "PlexBold", "align": "center"},
-          {"kind": "rect", "x": 42, "y": 54, "width": 14, "height": 82, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "rect", "x": 292, "y": 54, "width": 14, "height": 82, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "rect", "x": 42, "y": 119, "width": 264, "height": 17, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "rect", "x": 49, "y": 180, "width": 13, "height": 51, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "rect", "x": 286, "y": 180, "width": 13, "height": 51, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "rect", "x": 49, "y": 215, "width": 250, "height": 16, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "arrow", "start": [85, 205], "end": [85, 144], "color": "#E95A2C", "width": 2, "head": 8},
-          {"kind": "arrow", "start": [266, 205], "end": [266, 144], "color": "#E95A2C", "width": 2, "head": 8},
-          {"kind": "label", "value": "BOTTOM CAP", "x": 173, "y": 257, "size": 12, "color": "#1749D1", "font": "PlexBold", "align": "center"},
-          {"kind": "line", "start": [329, 44], "end": [329, 256], "color": "#1749D1", "width": 1.3, "dash": [4, 4]},
-          {"kind": "label", "value": "MASK AT THE JOINT", "x": 415, "y": 57, "size": 11, "color": "#1749D1", "font": "PlexBold", "align": "center"},
-          {"kind": "rect", "x": 366, "y": 95, "width": 36, "height": 58, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "rect", "x": 366, "y": 157, "width": 38, "height": 58, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "rect", "x": 358, "y": 142, "width": 9, "height": 29, "fill": "#E7F5FF", "stroke": "#1749D1"},
-          {"kind": "arrow", "start": [450, 159], "end": [370, 159], "color": "#1749D1", "width": 2, "head": 8},
-          {"kind": "label", "value": "Temporary tape", "x": 423, "y": 242, "size": 10, "color": "#202337", "font": "PlexBold", "align": "center"}
+          {"kind": "image", "path": "hardware/mold-guide/art/empty-reed-seat.png", "x": 0, "y": 15, "width": 154, "height": 212},
+          {"kind": "image", "path": "hardware/mold-guide/art/seated-reed.png", "x": 177, "y": 15, "width": 154, "height": 212},
+          {"kind": "image", "path": "hardware/mold-guide/art/foiled-reservoir.png", "x": 354, "y": 15, "width": 153, "height": 212},
+          {"kind": "label", "value": "Printed seat", "x": 77, "y": 250, "size": 12, "color": "#1749D1", "font": "PlexBold", "align": "center"},
+          {"kind": "label", "value": "Reed and leads", "x": 254, "y": 250, "size": 12, "color": "#1749D1", "font": "PlexBold", "align": "center"},
+          {"kind": "label", "value": "Foil on the lands", "x": 430, "y": 250, "size": 12, "color": "#1749D1", "font": "PlexBold", "align": "center"},
+          {"kind": "label", "value": "The 45° corbels print upright. The foil clears the wrapped glass by 0.75 mm nominal.", "x": 255, "y": 285, "size": 11, "color": "#202337", "font": "PlexSemi", "align": "center"}
         ]
       },
       "actions": [
         {
-          "title": "Use the shell's M5 inserts",
-          "body": "Seat the bottom cap against the shell. Fit the full screw pattern with the heads recessed in the cap floor."
+          "title": "Seat and wire four switches per reservoir",
+          "body": "Fit the reeds upright in the corbeled seats. Sleeve the solder joints and lay the four signals and shared common flat in the adjacent groove."
         },
         {
-          "title": "Mask the seam and head pockets",
-          "body": "Close the dry seam at the outside and mask the outward-facing head pockets. Keep the pour ports and vents open."
+          "title": "Check both directions before covering",
+          "body": "Move each float through all four stations on the bench. Confirm the intended crossings on rise and fall. Correct any missed signal before sealing."
         },
         {
-          "title": "Turn the empty casing over",
-          "body": "Set it on its open upper rim with the bottom ports facing up. Keep the equipment lid and vessels on the bench."
+          "title": "Foil the seats and wire groove",
+          "body": "Burnish 3M 425 onto the surrounding lands, leaving the foil clear of the glass. Keep the five free ends above the taped area."
         }
       ],
       "actions_y": 493,
       "result": {
-        "title": "READY TO POUR",
-        "body": "The bottom cap is fastened to the shell and its outside face is up.",
+        "title": "BEFORE POTTING",
+        "body": "Repeat all eight switch checks with the foil on. Check electrical isolation from each conductor to the foil.",
         "y": 682,
         "tone": "#1749D1"
       },
       "source": "Cold Core Assembly, hardware/assembly/cold-core.md",
-      "url": "https://github.com/derekbreden/homesodamachine/blob/main/hardware/assembly/cold-core.md#3-attach-and-fill-the-bottom-cap"
+      "url": "https://github.com/derekbreden/homesodamachine/blob/main/hardware/printed-parts/cold-core/reservoir/level-sensing.md"
     },
     {
-      "title": "Fill the inverted bottom cap",
-      "subtitle": "Distribute the charge through the four large ports and keep the two small vents open.",
+      "title": "Seat the carbonator and reservoirs",
+      "subtitle": "Load the upright shell after the reservoir bodies and closed caps pass their water tests.",
       "series": "MOLD OPERATIONS / COLD CORE",
       "illustration": {
         "origin": [51,172],
         "scale": 1,
         "panel": [32,155,547,326],
         "drawing": [
-          {"kind": "rect", "x": 67, "y": 42, "width": 370, "height": 235, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "line", "start": [252, 45], "end": [252, 274], "color": "#1749D1", "width": 1, "dash": [4, 4]},
-          {"kind": "line", "start": [70, 159], "end": [434, 159], "color": "#1749D1", "width": 1, "dash": [4, 4]},
-          {"kind": "ellipse", "x": 134.5, "y": 86.5, "width": 39, "height": 39, "fill": "#EEDDB2", "stroke": "#202337", "line_width": 1.5},
-          {"kind": "arrow", "start": [194, 73], "end": [167, 96], "color": "#E95A2C", "width": 2, "head": 8},
-          {"kind": "ellipse", "x": 330.5, "y": 86.5, "width": 39, "height": 39, "fill": "#EEDDB2", "stroke": "#202337", "line_width": 1.5},
-          {"kind": "arrow", "start": [390, 73], "end": [363, 96], "color": "#E95A2C", "width": 2, "head": 8},
-          {"kind": "ellipse", "x": 134.5, "y": 192.5, "width": 39, "height": 39, "fill": "#EEDDB2", "stroke": "#202337", "line_width": 1.5},
-          {"kind": "arrow", "start": [194, 179], "end": [167, 202], "color": "#E95A2C", "width": 2, "head": 8},
-          {"kind": "ellipse", "x": 330.5, "y": 192.5, "width": 39, "height": 39, "fill": "#EEDDB2", "stroke": "#202337", "line_width": 1.5},
-          {"kind": "arrow", "start": [390, 179], "end": [363, 202], "color": "#E95A2C", "width": 2, "head": 8},
-          {"kind": "ellipse", "x": 103.5, "y": 76.5, "width": 9, "height": 9, "fill": "#E7F5FF", "stroke": "#1749D1", "line_width": 1.5},
-          {"kind": "ellipse", "x": 103.5, "y": 233.5, "width": 9, "height": 9, "fill": "#E7F5FF", "stroke": "#1749D1", "line_width": 1.5},
-          {"kind": "label", "value": "AIR VENTS", "x": 19, "y": 160, "size": 10, "color": "#1749D1", "font": "PlexBold", "align": "center"},
-          {"kind": "line", "start": [42, 152], "end": [102, 85], "color": "#1749D1", "width": 1.5, "dash": []},
-          {"kind": "line", "start": [42, 167], "end": [102, 235], "color": "#1749D1", "width": 1.5, "dash": []},
-          {"kind": "label", "value": "OUTSIDE FACE", "x": 252, "y": 26, "size": 12, "color": "#1749D1", "font": "PlexBold", "align": "center"}
+          {"kind": "image", "path": "hardware/mold-guide/art/seated-vessels.png", "x": 12, "y": 2, "width": 486, "height": 257},
+          {"kind": "label", "value": "Lower section through the two reservoirs and the carbonator. The open legs admit foam.", "x": 255, "y": 284, "size": 12, "color": "#202337", "font": "PlexSemi", "align": "center"}
         ]
       },
       "actions": [
         {
-          "title": "Divide the charge",
-          "body": "Deliver a portion to each quarter through its port within the kit's working time. Keep the air vents open."
+          "title": "Lower the instrumented carbonator",
+          "body": "Feed the copper tails through the shell. Seat the vessel on the four sectors and guide its bottom tubes through the slots. Check the tubing and exits."
         },
         {
-          "title": "Cure and trim",
-          "body": "Leave the shell and cap fastened while the foam cures. Trim the overflow flush at the ports and vents."
+          "title": "Locate both reservoirs",
+          "body": "Lower each foot onto its five stands. Check contact at the two end stops, the flat outer face and the curved inner face. Keep the passages beneath open."
         },
         {
-          "title": "Patch and turn upright",
-          "body": "Remove the masks. Foil-patch the ports and screw pockets, band the seam and turn the casing upright with the cap fastened."
+          "title": "Stage the leads and risers",
+          "body": "Leave A’s five leads above the lid seat for threading. Bring B’s leads through the peaked fore window. Align the straight risers to their lid openings."
         }
       ],
       "actions_y": 493,
       "result": {
-        "title": "READY FOR THE VESSELS",
-        "body": "The cap face is flat, its ports are covered and the open shell faces up.",
+        "title": "BEFORE LOCATING B-FILL",
+        "body": "Both reservoirs rest on the printed legs. Their caps, leads and risers are accessible with the lid off.",
         "y": 682,
         "tone": "#1749D1"
       },
       "source": "Cold Core Assembly, hardware/assembly/cold-core.md",
-      "url": "https://github.com/derekbreden/homesodamachine/blob/main/hardware/assembly/cold-core.md#3-attach-and-fill-the-bottom-cap"
+      "url": "https://github.com/derekbreden/homesodamachine/blob/main/hardware/assembly/cold-core.md#5-body-side-install"
     },
     {
       "title": "Dry-fit and protect B-fill",
@@ -1171,7 +1117,7 @@
       "actions": [
         {
           "title": "Prove the buried work",
-          "body": "Check the vessel fittings, probes, reed wiring, earth bond and relief path. Fit the copper collars and bridge both reservoir rims with foil."
+          "body": "Check the vessel fittings, both probes, float switching, earth bond and relief path. Seal both copper exits with foil collars and keep the mouths clear."
         },
         {
           "title": "Prove the front feed",
@@ -1193,50 +1139,36 @@
       "url": "https://github.com/derekbreden/homesodamachine/blob/main/hardware/assembly/cold-core.md#6-open-body-foam-pour"
     },
     {
-      "title": "Pour through the open body",
-      "subtitle": "The upright shell holds the fitted carbonator and the two closed reservoirs.",
+      "title": "Clamp both cap rims and pour",
+      "subtitle": "The two reusable rails seat on the shell walls. Each cap has two feet on each side.",
       "series": "MOLD OPERATIONS / COLD CORE",
       "illustration": {
         "origin": [51,172],
         "scale": 1,
         "panel": [32,155,547,326],
         "drawing": [
-          {"kind": "rect", "x": 51, "y": 50, "width": 404, "height": 206, "fill": "#E4E8EE", "stroke": "#202337"},
-          {"kind": "rect", "x": 60, "y": 61, "width": 386, "height": 184, "fill": "#EEDDB2", "stroke": "#202337"},
-          {"kind": "shape", "points": [[73, 88], [144, 88], [168, 107], [178, 141], [168, 186], [141, 218], [73, 218]], "fill": "#C9EEEE", "stroke": "#202337", "width": 1.5, "close": true},
-          {"kind": "shape", "points": [[432, 88], [361, 88], [337, 107], [327, 141], [337, 186], [364, 218], [432, 218]], "fill": "#C9EEEE", "stroke": "#202337", "width": 1.5, "close": true},
-          {"kind": "ellipse", "x": 182, "y": 82, "width": 142, "height": 142, "fill": "#FCFCFA", "stroke": "#202337", "line_width": 2},
-          {"kind": "ellipse", "x": 191, "y": 91, "width": 124, "height": 124, "fill": "#E4E8EE", "stroke": "#202337", "line_width": 2},
-          {"kind": "label", "value": "CARBONATOR", "x": 253, "y": 154, "size": 13, "color": "#202337", "font": "PlexBold", "align": "center"},
-          {"kind": "label", "value": "RESERVOIR B", "x": 119, "y": 161, "size": 10, "color": "#202337", "font": "PlexBold", "align": "center"},
-          {"kind": "label", "value": "RESERVOIR A", "x": 386, "y": 161, "size": 10, "color": "#202337", "font": "PlexBold", "align": "center"},
-          {"kind": "rect", "x": 44, "y": 102, "width": 16, "height": 56, "fill": "#E7F5FF", "stroke": "#1749D1"},
-          {"kind": "arrow", "start": [149, 21], "end": [167, 69], "color": "#E95A2C", "width": 2, "head": 8},
-          {"kind": "arrow", "start": [358, 21], "end": [340, 69], "color": "#E95A2C", "width": 2, "head": 8},
-          {"kind": "arrow", "start": [200, 276], "end": [213, 230], "color": "#E95A2C", "width": 2, "head": 8},
-          {"kind": "arrow", "start": [312, 276], "end": [295, 230], "color": "#E95A2C", "width": 2, "head": 8},
-          {"kind": "label", "value": "MASKED APPROACH", "x": 115, "y": 277, "size": 10, "color": "#1749D1", "font": "PlexBold", "align": "center"},
-          {"kind": "line", "start": [72, 260], "end": [55, 154], "color": "#1749D1", "width": 1.5, "dash": []}
+          {"kind": "image", "path": "hardware/mold-guide/art/wall-mounted-rails.png", "x": 12, "y": 2, "width": 486, "height": 257},
+          {"kind": "label", "value": "The two orange rails bolt to the top of the shell. Eight feet bear on the cream cap rims.", "x": 255, "y": 284, "size": 12, "color": "#202337", "font": "PlexSemi", "align": "center"}
         ]
       },
       "actions": [
         {
-          "title": "Keep the penetrations clear",
-          "body": "Hold the straight risers on their lid-hole axes. Mask the reed channels, including B's side outlet, and protect the insert mouths."
+          "title": "Bolt both rails to the wall bosses",
+          "body": "Use eight of the ten upper M5 × 100 screws. Check that all four feet on each reservoir bear on its cap perimeter. Leave the equipment lid off."
         },
         {
-          "title": "Distribute the body charge",
-          "body": "Pour into the connected cavity through the open rim. The foam surrounds the installed dry tubing spans and the holder's lower body."
+          "title": "Mask the openings and distribute the charge",
+          "body": "Protect the rim, insert mouths, riser openings, lead exits and B-fill approach. Pour into both ends and between the stands within the kit’s working time."
         },
         {
-          "title": "Let the assembly cure",
-          "body": "Keep the lid on the bench while the foam cures. Leave the relief path and tube lumens open."
+          "title": "Hold until cured",
+          "body": "Keep the rails clear of rising foam. Watch the cap rims, straight risers and marked B-fill locator. Keep the air tubes and relief path open."
         }
       ],
       "actions_y": 493,
       "result": {
-        "title": "AFTER CURE",
-        "body": "Keep the lid seat and the entire B-fill approach clear when trimming.",
+        "title": "DURING CURE",
+        "body": "Both cap rims stay seated and the B-fill locator remains reachable from the front.",
         "y": 682,
         "tone": "#1749D1"
       },
@@ -1244,8 +1176,8 @@
       "url": "https://github.com/derekbreden/homesodamachine/blob/main/hardware/assembly/cold-core.md#6-open-body-foam-pour"
     },
     {
-      "title": "Seat the lid and feed B-fill",
-      "subtitle": "With the closure screws in, feed the final tube lengthwise into Reservoir B.",
+      "title": "Remove the rails and close the core",
+      "subtitle": "Release the fixture after cure. Feed B-fill from the front once the equipment lid is fastened.",
       "series": "MOLD OPERATIONS / COLD CORE",
       "illustration": {
         "origin": [51,172],
@@ -1274,12 +1206,12 @@
       },
       "actions": [
         {
-          "title": "Pull the locator and trim",
-          "body": "Withdraw the offcut and remove the masks. Trim cured foam below the lid seat and clear the full B-fill approach."
+          "title": "Release the rails and locator",
+          "body": "Remove the eight screws and lift both rails. Pull the marked offcut from the front, remove the masks and trim below the lid seat. Recheck float switching."
         },
         {
-          "title": "Fit the reeds and close the lid",
-          "body": "Thread the risers and loom ends. Bring B's wires out the side outlet. Lower the lid over the flush holder and fit the M5 screws."
+          "title": "Thread the lid and close it",
+          "body": "Thread A’s free leads, the shared loom, earth and risers through the lid. B’s wires exit the fore window. Seat the lid and fit all ten upper M5 screws."
         },
         {
           "title": "Feed the production tube",

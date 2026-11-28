@@ -1,25 +1,25 @@
 # ASA Aero float installation
 
 The carbonator and both flavor reservoirs use the same one-piece ASA Aero
-float: , open guide bore,
-and an RC62 center above its bottom. Each
- rod stands from the inside
-wall. The guide-axis distance is a drilling datum. The reed-distance limit is
-** from the nearest float edge to the reed center**,
+float: **36 × 28 mm**, **4.8 mm** open guide bore,
+and an RC62 center **14 mm** above its bottom. Each
+**3.175 mm** rod stands **20 mm** from the inside
+wall. Use the carbonator guide-axis distance to locate the drilled registers. The reservoir registers are printed. The reed-distance limit is
+**18 mm from the nearest float edge to the reed center**,
 including upright guide play. Liquid switching heights need calibration.
 
 ## Rod and drilling datums
 
 | Location | Datum and dimension |
 | --- | --- |
-| Carbonator, both end caps | Register center **(−, 0)** in the inside-face drawing frame, beyond the negative port on the two-port line |
-| Same carbonator position, inches | **(−, 0)**; radius equals half the 4.870 in tube ID minus 20 mm |
+| Carbonator, both end caps | Register center **(−41.849 mm, 0)** in the inside-face drawing frame, beyond the negative port on the two-port line |
+| Same carbonator position, inches | **(−1.6476 in, 0)**; radius equals half the 4.870 in tube ID minus 20 mm |
 | Carbonator installed axis | Rod **(0, −41.849) mm** and reeds **(0, −64.75) mm** in the shell frame; both reservoirs sense at +Y |
 | Carbonator register drill | 9/64 in (3.5719 mm), blind **0.100 in (2.54 mm) to drill tip**, on the inside face; 0.150 in (3.81 mm) of plate remains |
-| Reservoir body and matching cap | Rod axis **(x = ±, y = +)** in the assembled cold-core frame; sign selects the mirrored reservoir |
+| Reservoir body and matching cap | Rod axis **(x = ±106.25 mm, y = +32.5 mm)** in the assembled cold-core frame; sign selects the mirrored reservoir |
 | Reservoir local datum | Rod axis is 20 mm inward from its wet far wall, x = ±126.25 mm; body and cap registers share this axis |
-| Carbonator rod cut | finished length, per FR-CARB-01; cap inside-face spacing 5.000 ±0.010 in per CV-WLD-01 |
-| Reservoir rod cut | , with axial clearance |
+| Carbonator rod cut | **5.110 ±0.005 in (129.79 ±0.13 mm)** finished length, per FR-CARB-01; cap inside-face spacing 5.000 ±0.010 in per CV-WLD-01 |
+| Reservoir rod cut | **203.750 mm**, with **0.15 mm** axial clearance |
 
 The reservoir rods share [FR-RES-01](/hardware/cut-parts/carbonation/reservoir-float-rod/reservoir-float-rod-drawing.pdf):
 finished length **203.75 mm +0.00/−0.10 mm**, with controlled diameter, straightness
@@ -41,22 +41,20 @@ submission. A saved project alone does not establish that its guide has moved.
 
 ## Running room and magnetic path
 
-The 4.8 mm bore gives radial motion on the 3.175 mm
-rod. Nominal body-to-wall clearance is , with an upright
-CAD range of . Foam expansion,
+The 4.8 mm bore gives 0.8125 mm of radial play on the 3.175 mm rod. The nominal float-to-wall clearance is 2 mm, with an upright range of 1.1875–2.8125 mm. Foam expansion,
 rod alignment, tilt and finished sliding are physical checks.
 
 | Vessel | Greatest float-edge to reed-center distance | Greatest RC62-edge to reed-center distance |
 | --- | --- | --- |
-| Carbonator, reed against the bare tube | | |
-| Reservoir, reed in the foam-shell channel | | |
+| Carbonator, reed against the bare tube | 5.714 mm | 14.189 mm |
+| Reservoir, reed in its foiled wall seat | 11.063 mm | 19.538 mm |
 
 Both distance columns include the float's maximum upright retreat through the
 bore. The RC62 edge is 8.475 mm inside the float perimeter. The 20 mm
 guide-axis-to-inside-wall datum is neither of these reed distances.
 
 The [printed-float bench report](physical-observations.json) gives a usable
-float-edge-to-reed-center limit of ,
+float-edge-to-reed-center limit of 20 mm,
 intermittent response at 21–24 mm and consistently absent response at 25 mm.
 The provisional 18 mm design maximum keeps below that reported limit. Both
 installed layouts meet it; the rod/drill coordinates above retain running room.
@@ -74,12 +72,12 @@ CAD; use the assembly datum rather than the local underside of a loose printed c
 
 | Quantity | Current design datum |
 | --- | --- |
-| Carbonator target liquid levels, pump-on / pump-off | |
-| Carbonator provisional reed centers, CLO / CHI | |
-| Carbonator magnet-center mechanical travel | |
-| Reservoir magnet-center mechanical travel | |
-| Reservoir four provisional reed centers | |
-| Reservoir provisional reed pitch | |
+| Carbonator target liquid levels, pump-on / pump-off | **67.098 / 95.250 mm** |
+| Carbonator provisional reed centers, CLO / CHI | **58.332 / 86.484 mm** |
+| Carbonator magnet-center mechanical travel | **28.200–121.700 mm** |
+| Reservoir magnet-center mechanical travel | **25.250–188.150 mm** |
+| Reservoir four provisional reed centers | **25.700, 79.700, 133.700, 187.700 mm** (appliance Z45.700, 99.700, 153.700, 207.700) |
+| Reservoir provisional reed pitch | **54 mm** |
 
 A 4 mm-long stainless annular stop is tacked around the top plate's rod
 register before closure. The stop holds the float below the water-inlet tip.
@@ -105,8 +103,7 @@ when low also remains closed; a latched refill timeout still needs a clear.
 
 ## Reed calibration
 
-**Decision:** set the final reed heights before soldering fixed columns or
-printing a bridge intended to establish operating levels. The rod/drill XY
+Prove the directional crossings on the bench before covering the glass or pouring the core. The reservoir seat heights are set by the print. If a crossing misses its target, correct the seat height in CAD and reprint before potting. The rod/drill XY
 datums above do not depend on this measurement. A short finished-float test
 answers the missing question; another long-range magnet bench survey does not.
 
@@ -140,7 +137,7 @@ mounting position when measuring switch crossings. No new tool is required.
    falling must reach the low/empty crossing before the bottom stop. The
    reservoir's usable full and empty liquid volumes are defined by those
    accessible crossings; locate the two intermediate reeds at measured volume
-   fractions. Preserve four reeds and the existing channel/wire exit.
+   fractions. Test all four reservoir switches in their printed seats before and after applying foil, then repeat after the foam cures. [Reed heights and exits](../../reservoir/level-sensing.md)
 
 **Acceptance for height placement:** all three cycles give the intended low/high
 order and usable directional crossings at nominal and maximum retreat. The

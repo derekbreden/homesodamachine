@@ -66,6 +66,10 @@ pub fn views_spec(root: &Path, spec: &Value, physical_model: &Path, payload: &Pa
         .filter_map(|tube| tube["name"].as_str()).map(|name| format!("tube-{name}")).collect();
     let mut views = Vec::new();
     for scene in &scenes {
+        if let Some(source) = &scene.core_pose {
+            views.push(json!({"id": scene.id, "core_pose": source, "payload": root.join(source), "flip": scene.flip}));
+            continue;
+        }
         let mut names = world.named(scene)?;
         names.retain(|name| !left_out.contains(name));
         let missing: Vec<&String> = names.difference(&present).collect();
@@ -101,6 +105,7 @@ struct Scene {
     also: BTreeSet<String>,
     later: BTreeSet<String>,
     without: Option<String>,
+    core_pose: Option<String>,
 }
 
 /// The cold core bodies a scene opens: none, every one, or the ones it names.
@@ -151,6 +156,7 @@ fn scenes(constants: &Value) -> Result<Vec<Scene>> {
             also: strings(&row["also"]).into_iter().collect(),
             later: strings(&row["later"]).into_iter().collect(),
             without: row["without"].as_str().map(str::to_owned),
+            core_pose: row["core_pose"].as_str().map(str::to_owned),
         })
     }).collect()
 }

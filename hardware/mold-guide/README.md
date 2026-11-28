@@ -1,14 +1,14 @@
 # Mold operations
 
 The illustrated shop guide covers casting the silicone funnel and insulating
-the cold core. Each operation has a schematic, bench actions and a completion
+the cold core. Each operation has an illustration, bench actions and a completion
 check. [Shop guide](https://homesodamachine.com/read/mold-guide/mold-guide.pdf) · [Cold-core bench procedure](../assembly/cold-core.md)
 
 ## Operations and pages
 
 | Page | Bench operation |
 | --- | --- |
-| 1 | Identify the funnel cast and both cold-core pours |
+| 1 | Identify the funnel cast and the upright cold-core pour |
 | 2 | Stage tooling, liquids, closure hardware and vacuum equipment |
 | 3 | Clear bolt-pocket supports, drill infill breathers, finish forming faces and mask bare datums |
 | 4 | Clean the stock 6 × 25 mm steel rod |
@@ -24,16 +24,15 @@ check. [Shop guide](https://homesodamachine.com/read/mold-guide/mold-guide.pdf) 
 | 14 | Remove flange fasteners and open the tooling in alternating small movements |
 | 15 | Pull the straight rod and trim outlet flash flush |
 | 16 | Inspect and clean the funnel; check its installation |
-| 17 | Prepare the bottom-cap and open-body pours |
-| 18 | Bolt the bottom cap to the empty shell, mask the joint and invert the casing |
-| 19 | Fill through the underside ports, cure, trim and patch |
+| 17 | Set the flat-bottom shell upright and fit-check the rails |
+| 18 | Wire the four corbeled seats on each reservoir, test, foil and retest |
+| 19 | Seat the carbonator and both closed reservoirs and route the free leads |
 | 20 | Prove buried components, seal the copper exits and dry-fit the B-fill locator |
-| 21 | Protect the risers and dry passages and pour through the open body |
-| 22 | Pull the locator, clear the approach, seat the lid and feed B-fill |
+| 21 | Clamp both sides of each cap to the wall tops and pour with the lid off |
+| 22 | Lift the rails, pull the locator, check the floats, close the lid and feed B-fill |
 
-The bottom-cap pour uses the inverted empty shell. Return it upright with
-the cap fastened before fitting the vessels. The body pour uses the upright
-shell with its equipment lid on the bench.
+The shell stays upright throughout the pour. The shell’s open stands support
+each reservoir while the two removable rails hold its cap down during the rise.
 The current reservoirs are printed PETG, and the floats are printed ASA Aero.
 The [silicone reservoir concept](../printed-parts/cold-core/reservoir/silicone.md)
 has no production mold or casting recipe; it does not supply a bench operation
@@ -41,9 +40,9 @@ in this guide.
 
 ## Process scope
 
-The guide is an assembly aid, not a qualification receipt. Its diagrams are
-vector schematics; dimensions named in the text govern. No figure is a drill,
-cut or mold-finishing template.
+Use the guide at the bench and the linked drawings for fabrication dimensions.
+The cold-core illustrations include sections and views of the production
+pour assembly. [Illustration views](art/render-jobs.json)
 
 Funnel tooling is two printed PETG mold bodies and one straight 6 × 25 mm steel rod. The
 [mold procedure](../printed-parts/zone-c/funnel-mold/README.md),
@@ -88,14 +87,15 @@ and cured witness, and supplies no unqualified heating schedule. The finished
 silicone/pigment/release/post-process mixture still needs the
 [wetted-surface qualification](../printed-parts/cold-core/reservoir/wetted-surface-test.md).
 
-### Foam pours
+### Cold-core foam pour
 
-Use the FSD closed-cell PU kit specified in the BOM. Establish the measured
-charge and distribution for each cavity from the foam-fill trials, and follow
-the kit directions for handling and cure. Fill the inverted bottom cap through
-its distributed ports with the vents open. In the upright body, keep the B-fill
-approach, upper insert mouths and dry reed channels clear during the pour.
-Pull the locator after cure. Seat the lid before feeding the final B-fill tube.
+Use the FSD closed-cell PU kit specified in the BOM. Establish the charge
+and distribution in the foam-fill trials. Follow the kit instructions for handling
+and cure. Test the eight reservoir reeds with the foil on and bring the leads to
+their exits. Seat both rails on the wall bosses and check all four feet on each
+cap. Pour with the shell upright, leaving the rim, riser openings, upper insert
+mouths and B-fill approach clear. After cure, remove the rails, pull the B-fill
+locator and retest the floats. Seat the lid before feeding the final tube.
 [Cold-core procedure](../assembly/cold-core.md) · [Foam-fill trials](../print-tests/foam-fill/README.md)
 
 ## Manufacturer sources

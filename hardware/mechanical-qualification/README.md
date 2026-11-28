@@ -386,7 +386,7 @@ cradle with its snap cap. The B-fill guide stays fixed in the foam. Feed its
 tube lengthwise after closing the lid. The cold-core procedure sets the
 bench sequence and physical checks for closure. The geometry receipts identify
 the cap, fittings and passage shapes they measured.
-[Cold-core assembly](../assembly/cold-core.md) · [Lid and bottom cap](../printed-parts/cold-core/foam-cap/README.md) · [Pump installation](../reference/g-ganen-pump/installation/README.md) · [Cap and restraints receipt](../printed-parts/cold-core/foam-cap/above-core-native-review.json) · [Elbow pair receipt](../printed-parts/cold-core/foam-cap/b-fill-pair-review.json)
+[Cold-core assembly](../assembly/cold-core.md) · [Equipment lid](../printed-parts/cold-core/foam-cap/README.md) · [Flat floor and pour-rail measurements](../cold-core-layout/pour-and-floor-fit.json) · [Pump installation](../reference/g-ganen-pump/installation/README.md) · [Cap and restraints receipt](../printed-parts/cold-core/foam-cap/above-core-native-review.json) · [Elbow pair receipt](../printed-parts/cold-core/foam-cap/b-fill-pair-review.json)
 
 The [above-core closure review](enclosure-above-core/README.md) reads the
 exported populated appliance for vertical removal of the empty funnel frame,

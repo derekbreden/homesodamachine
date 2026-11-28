@@ -88,9 +88,7 @@ core, and both printed bearing faces remain support-free. The handholds remove t
 at both flanks; the tongue continues across the middle under the cold core. Its square
 ends stand on the plane each handhold's inner wall ends on, the wall at its full 3 mm
 section, so the floor and both inner walls close on one pair of plumb faces with one
-running fit between them. The joint is square because the slab cannot lap: it is 5.65 mm
-thick, and a lap inside it with one running fit between its members cannot keep
-both members at the nominal 3 mm section. The corner knuckle stacks and their M5 rods align
+running fit between them. The baseline slab is 5.65 mm thick. Across the core footprint the two quadrants carry the same raised plane, keeping 8.05 mm of stock at the square joint. The corner knuckle stacks and their M5 rods align
 the halves.
 
 Each ±X corner of that seam is a **stack of knuckles**: blocks of one piece standing in the
@@ -362,9 +360,7 @@ The **+Y wall keeps one `rear_seam_clear`**, the rear Z-seam lip's own thickness
 on the body where it meets one, not a rule about the wall: beside one — over or under
 one — the band is the wall's own air. Of the three bodies on the slab only the cold
 core meets the band at the seam's storey; the compressor and condenser stand wholly
-under the mouth. The floor is one plane 0.35 mm under the pack's z = 0, the allowance of
-the face the core rests and slides on: 0.25 mm running plus 0.10 mm cavity-floor transition.
-The slab under it is 5.65 mm. The print-corner relief runs
+under the mouth. Across the core footprint, the floor rises to Z2.05. The shell slides in with 0.35 mm nominal clearance before the anchors are tightened. The 8.05 mm floor carries the counterbores on both quadrants. The print-corner relief runs
 on the standing verticals and the Y-seam's floor joint stays inside the slab.
 
 The pack's enclosing seam features retain their applicable fit allowances, and both
@@ -478,17 +474,16 @@ enclosure slides.
 
 ## Cold-core grips
 
-The cap crown is the core's Z253.4 nominal reference. The [native fit review](y-seam-fit-review.json)
-identifies the five external printed core bodies individually and checks the enclosure's
-finite floor, flank, crown and hold-foot faces against their actual native material.
+The equipment lid’s crown sits at appliance Z253.4 mm. Ten M5 × 100 screws
+fasten the flat-bottom shell to the enclosure. Seven pass upwards through
+back-bottom and three through front-bottom. Each head sits in a printed
+counterbore. Remove the three front screws before sliding front-bottom away.
+[Floor and fastening dimensions](../../../cold-core-layout/pour-and-floor-fit.json)
 
-The core is the heaviest body in the machine and the one with no hole in it — a foamed cup
-under a screwed cap, plain skin the whole way round. What fastens it is the closed box: **the
-seams stand every piece against its neighbours**, so a feature printed on one piece stands
-over a body sitting in another, and the front-bottom, the back-bottom and the back-top close
-on the core together.
-
-Four features bearing on the core's own faces:
+The following four enclosure features locate the core as the quadrants close.
+The pour rails used at the bench come off before enclosure assembly.
+The [seam fit review](y-seam-fit-review.json) records the locating surfaces
+on the print revision identified in that review.
 
 - **Front corner blocks** (`_core_stops`, on `enclosure-front-bottom`). A block in each front
   corner of the slab, across — the ±X wall inboard to one corner round
@@ -518,9 +513,7 @@ Four features bearing on the core's own faces:
   The [current slice](https://github.com/derekbreden/homesodamachine/blob/1cc889852188373f444f598b862383333729bf74/hardware/printed-parts/enclosure/enclosure/core-hold-review/slice.json) binds its print preparation.
 
 The whole core pocket follows that same rounded plan with 0.25 mm around it,
-from the floor to Z253.65 above its cap crown. The floor under it is the box's one floor
-plane at Z−0.35, which carries the core's 0.25 mm running plus 0.10 mm cavity-floor
-transition; the slab is 5.65 mm thick. The floor, front blocks, rear seam band and cap brackets bound
+from the floor to Z253.65 above its cap crown. The 8.05 mm floor under it reaches Z2.05 on both quadrants. The shell underside is at Z2.40 in the sliding position. Seven rear and three front M5 × 100 screws enter through printed exterior counterbores. The floor, front blocks, rear seam band and cap brackets bound
 the nominal core envelope in all directions with the modeled allowance at their mating faces.
 The [core-stop native review](../pump-dock/core-stop-native-review.json) records the
 lower quadrants' bearing faces, supporting webs and pairwise closure against its

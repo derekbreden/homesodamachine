@@ -1,5 +1,7 @@
 # Above-core enclosure integration
 
+The bottom-cap print and fit results below describe the November 1 review articles. For the flat-bottom shell, both current enclosure floors and the removable pour rails, use the [production fit and plate records](../../cold-core-layout/pour-and-floor-fit.json).
+
 The production arrangement is defined by [above-core.json](../../manifold-layout/above-core.json),
 [rear_plumbing.py](https://github.com/derekbreden/homesodamachine/blob/239a5b9d66dbaa215ea6ebe78ce86b5c255bf417/hardware/manifold-layout/rear_plumbing.py) and
 [the assembly procedure](../../manifold-layout/above-core.md).

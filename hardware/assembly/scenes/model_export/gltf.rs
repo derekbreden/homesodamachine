@@ -357,6 +357,19 @@ fn write_shared_views(spec: &Value, output: &Path) -> Result<Value> {
     let mut files=Vec::new();
     for view in spec["views"].as_array().context("views")? {
         let turn=if view.get("transform").is_some(){matrix(view.get("transform"))?}else{multiply(&ZUP,&flip(view.get("flip"))?)};
+        let path=output.join(format!("{}.glb.mesh",view["id"].as_str().unwrap_or("scene")));
+        if let Some(source) = view["core_pose"].as_str() {
+            let pose = super::read(Path::new(super::text(view, "payload")?))?;
+            let placement = multiply(&turn, &matrix(spec.get("core_transform"))?);
+            let mut head = json!({
+                "v": super::payload::SCENE_PAYLOAD_VERSION, "meshes": [],
+                "source_groups": { (source): [{"prefix": "cold-core/", "transform": &placement[..3]}] }
+            });
+            scene::replace(&mut head, source, &pose)?;
+            scene::persist(&path, &head)?;
+            files.push(super::output_name(&path, output));
+            continue;
+        }
         let mut nodes=Vec::new();
         for value in view.get("bodies").or_else(||view.get("names")).and_then(Value::as_array).context("view bodies")? {
             let name=value.as_str().context("body name")?;
@@ -382,7 +395,6 @@ fn write_shared_views(spec: &Value, output: &Path) -> Result<Value> {
         }
         let mut head=json!({"v":super::payload::SCENE_PAYLOAD_VERSION,"meshes":nodes,"sources":outer["sources"],"source_kind":"scene"});
         head["src"]=json!(scene::digest(&serde_json::to_vec(&head["meshes"])?));
-        let path=output.join(format!("{}.glb.mesh",view["id"].as_str().unwrap_or("scene")));
         scene::persist(&path,&head)?;
         files.push(super::output_name(&path,output));
     }

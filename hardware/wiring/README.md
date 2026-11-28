@@ -92,13 +92,9 @@ signals and one continuous common, with insulated local taps. The carbonator's
 reed pair also shares one common. Each reservoir column's common is a straight
 spine beside the reeds, with short local soldered taps.
 
-Reservoir A's five conductors rise vertically through the equipment lid's
-aligned bore over the dry reed channel, with their turns above the lid.
-Reservoir B's five conductors leave its dry channel through the fore side
-window below the raised shell rim and rise outside the shell. Its four
-signals terminate at J7, and its common terminates at `wago-reeds-b`. Below the
-lid, four signals descend around the reed envelopes and the common runs beside
-them. The temperature bus has one shared three-conductor path between probes.
+Each reservoir carries four switches in corbeled seats and five insulated conductors in the neighbouring groove. The sleeved taps, glass and groove sit under 3M 425. The free conductors rise through the foam. A’s leads pass through the equipment lid and turn above it. B’s leads exit the fore shell window and rise outside the shell. Its four signals terminate at J7 and its common at `wago-reeds-b`. [Reservoir seats and exits](../printed-parts/cold-core/reservoir/level-sensing.md)
+
+The temperature bus has one shared three-conductor path between probes.
 The incoming V/DATA/GND leads feed the coil probe first, then continue to the
 carbonator-wall probe. The coil-side route turns aft below the PRV vent at
 world Z184, then rises at Y347 to the shared riser. Its tangential splice rows

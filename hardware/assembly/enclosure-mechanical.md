@@ -276,18 +276,20 @@ Keep the atmospheric drain path open while dressing its final connection.
 
 1. **Back column.** Slide back-top fore onto the empty back-bottom from its aft entry position, through the 237.5 mm rail travel to the stops. Keep the wiring ends supported inside the column and clear of its seam. The ASSE, gas group, source valves and header, PSU, relays, meter and external inlet belong to back-top. Keep the funnel frame and named loose handoff pieces separate. The manual readings retain their exact sampled-group scope.
 
-2. **The back assembly rides forward over the core.** Stand the closed back column behind the core's cart, mouth facing the core's aft face, and bring it FORE — the Y-seam mouth swallowing the core, the slab passing under it, the hold-down feet's eased tips riding over the cap's crown — one continuous motion that runs the column's whole depth and ends as the Y seam's own telescope: over the last the front assembly's proud tongue enters the back's mouth, the floor's tongue closes square inside the slab, the corner stacks' knuckles pass one another into place, and the handholds' inner walls close. The rear seam band, front-bottom's corner pockets and cap brackets provide 0.25 mm around the nominal core plan and above its crown. The floor is one plane at Z−0.35: 0.25 mm running plus 0.10 mm cavity-floor transition allowance, over 5.65 mm of slab. The hold-down foot is Z253.65. These are allowances for printed material under the [fit policy](/hardware/printed-parts/enclosure/clearance-audit.md). **Set the core's lid tenants before this ride**: the water pump and everything else that stands on the cap goes on at [`internal-plumbing.md`](/hardware/assembly/internal-plumbing.md) while the core is still on the open cart, where every face of it is bench work.
+2. **The back assembly rides forward over the core.** Stand the closed back column behind the core's cart, mouth facing the core's aft face, and bring it FORE — the Y-seam mouth swallowing the core, the slab passing under it, the hold-down feet's eased tips riding over the cap's crown — one continuous motion that runs the column's whole depth and ends as the Y seam's own telescope: over the last the front assembly's proud tongue enters the back's mouth, the floor's tongue closes square inside the slab, the corner stacks' knuckles pass one another into place, and the handholds' inner walls close. The rear seam band, front-bottom's corner pockets and cap brackets provide 0.25 mm around the nominal core plan and above its crown. Across the core footprint the 8.05 mm floor is at Z2.05, leaving 0.35 mm beneath the shell during the slide. The hold-down foot is Z253.65. These are allowances for printed material under the [fit policy](/hardware/printed-parts/enclosure/clearance-audit.md). **Set the core's lid tenants before this ride**: the water pump and everything else that stands on the cap goes on at [`internal-plumbing.md`](/hardware/assembly/internal-plumbing.md) while the core is still on the open cart, where every face of it is bench work.
 
    The meter and rear outlet join remain together on back-top. Support the
    continuous inlet where it crosses the plain core guide and keep the
    inter-quadrant tube and wire handoffs free. Do not use the enclosure
    screws to force a fluid joint or a binding slide home.
 
-3. **Four screws.** Support the flank securely over the bench edge.
+3. **Close the Y seam and anchor the core.** Support the flank securely over the bench edge.
    Allow about 110 mm clear below the enclosure for the lower screws to enter or withdraw,
    and about 110 mm above the roof for the upper screws.
 
-   Feed each screw upward through the handhold's head pocket and
+   Once the lower quadrants are home, drive ten M5 × 100 screws upward through the printed counterbores into the shell. Seven go through back-bottom and three through front-bottom. Remove those three before withdrawing front-bottom for service.
+
+   For the four separate Y-seam screws, feed each lower screw upward through the handhold's head pocket and
    the knuckles into the insert in back-bottom's knuckle under the Z seam. For each upper
    station, insert the screw downward through front-top's roof head
    block and back-top's middle block into front-top's lower insert block. The upper pocket
@@ -403,7 +405,7 @@ roof and covers the frame screw wells. Lift it for cleaning and frame screw acce
 ## Output condition
 
 - Compressor and condenser retained on their specified floor/wall mounts, with the donor electrical cover intact and the refrigerant loop supported.
-- Cold core seated within its nominal floor pocket and hold-down envelope; PCB, pump and V-B on their core mounts.
+- Ten lower core screws seated in the enclosure counterbores. PCB, pump and V-B secured on the equipment lid.
 - Four quadrants home, four M5 seam screws seated, no tube or conductor trapped in a joint.
 - Fixed front manifold and rear connection bodies installed; V-A/V-K and their complete inlet header on back-top; PSU, relays and meter on back-top; junctions on their specified parents.
 - Machine display retained by the accepted cover and gasket.

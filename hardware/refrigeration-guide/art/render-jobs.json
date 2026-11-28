@@ -397,7 +397,6 @@
       "condenser+fan",
       "mq6-sensor",
       "cold-core/foam-shell",
-      "cold-core/foam-cap-bottom",
       "tube-refrig-1",
       "tube-refrig-2",
       "tube-refrig-3",
@@ -421,8 +420,7 @@
     "materials": [
       {
         "names": [
-          "cold-core/foam-shell",
-          "cold-core/foam-cap-bottom"
+          "cold-core/foam-shell"
         ],
         "color": "#CFD8E3",
         "roughness": 0.8,
@@ -586,7 +584,6 @@
     "distance": 900,
     "only": [
       "cold-core/foam-shell",
-      "cold-core/foam-cap-bottom",
       "tube-refrig-2",
       "tube-refrig-3",
       "cold-core/evap-tail-inlet",
@@ -608,8 +605,7 @@
     "materials": [
       {
         "names": [
-          "cold-core/foam-shell",
-          "cold-core/foam-cap-bottom"
+          "cold-core/foam-shell"
         ],
         "color": "#CFD8E3",
         "roughness": 0.8,

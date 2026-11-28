@@ -24,7 +24,7 @@ or sidewall.
 ## Fitting the dip tube
 
 Install A-fill and both draw and air tubes before the body foam pour, with
-the reservoirs closed and seated in their pockets. Straighten each draw tube,
+the reservoirs closed and seated on their five lipped stands. Straighten each draw tube,
 cut its end at the specified angle and feed it through the TPU grip until its
 tip touches the floor. Locate the free upper end on the lid-hole axis so the
 lid can pass over it after cure. Feed B-fill through the front after closing
