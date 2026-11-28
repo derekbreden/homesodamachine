@@ -1,0 +1,90 @@
+{
+  "purpose": "Mark2 production slice of the equipment lid with four top-entry WAGO wells and four peaked V-B post sockets.",
+  "piece": "foam-cap-lid-top",
+  "material_id": "HSM-0020",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "status": "prepared",
+  "prepared_utc": "2026-11-28T18:39:36+00:00",
+  "source_revision": "5affc7992f62726d5e3e8a208993b02f5121af31",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true,
+    "reason": "Top lid: hardened left 0.4 mm Standard nozzle with the shared PET-GF process.",
+    "side": "left",
+    "sliced_diameter_mm": 0.4,
+    "sliced_volume_type": "Standard"
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.0,
+  "emitted_z_trim_commands_mm": [
+    0.0,
+    -0.02
+  ],
+  "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+  "recipe_sha256": "9925d377c0a2dc74d0295ffa02bddccd9e287bdad01b48d4cc25c96950afc36b",
+  "profile": "hardware/printed-parts/petgf.profile.json",
+  "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
+  "source_stl": "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl",
+  "source_stl_sha256": "838143ce7a7b260e9c732ba3913a35f341f8420807d14bab43eec988e4e57919",
+  "source_fine_archive": "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.npz",
+  "source_fine_archive_sha256": "ba81ba6265237467743e35bfb0facd3601b8f750ca2a93b11679772f09ca8644",
+  "print_regions": "hardware/printed-parts/cold-core/foam-cap/fore-snap-print-regions.json",
+  "print_regions_sha256": "bae8b7eef5a00a1c1cc99670e060149e046ae4d175931ec93b57c3aadac832d9",
+  "archive": "2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei/2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei.gcode.3mf",
+  "archive_sha256": "2c7cda8fb0012c4d643deb764bb37c88a28dc6b7013ceba5986c1270f2c1184b",
+  "gcode_sha256": "c96b2a30511f855d908c17a6b38e38ebf4a99bf40e6547a18cee745fb8bf2880",
+  "project": "2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei/2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei.3mf",
+  "project_sha256": "22fab20fe523bf292059869642262160704b99d38553f2a16779fb800b8cf967",
+  "preparation": "2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei/preparation.json",
+  "native_review": "2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei/review.json",
+  "support_audits": [
+    "2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei/support-audit-1901.json"
+  ],
+  "layers": 224,
+  "estimated_seconds": 41839.522383157164,
+  "minimum_bead_bed_margin_mm": 20.262,
+  "native_slicer_warnings": [],
+  "project_source_mesh_checks": [
+    {
+      "bed_contact_z_mm": 0.0,
+      "blocked_facets": 324,
+      "embedded_vertex_error_mm": 5.600568897534686e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 21,
+      "name": "foam-cap-lid-top",
+      "partially_painted_facets": 0,
+      "parts": {
+        "modifier_part": 21,
+        "normal_part": 1,
+        "support_blocker": 10
+      },
+      "placed_bounds_mm": [
+        [
+          20.450003052,
+          69.800003052,
+          0.0
+        ],
+        [
+          302.849996948,
+          250.199996948,
+          53.650001526
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 38560
+    }
+  ],
+  "valve_and_wago_toolpaths": "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-28-top-loading-wagos-mark1/valve-and-wago-toolpaths.json",
+  "project_download": "/print-archive/3fc2e7b71a88e5eeeba59d1cad453ea338cb88ee/cold-core-equipment-lid-mark2.3mf",
+  "archive_download": "/print-archive/0343f93015ecb915cae332fb58034bf519b28b60/cold-core-equipment-lid-mark2.gcode.3mf",
+  "current_casing_check": {
+    "combined_print_regions_sha256": "cc22c544195f23ac6a35f2b3e3e4e2648529f05ed5c2e6202917936f6ba2f608",
+    "project_regenerated_sha256": "22fab20fe523bf292059869642262160704b99d38553f2a16779fb800b8cf967",
+    "result": "Regenerated the complete native project with the revised casing. It is byte-for-byte identical to the project used to slice this plate."
+  }
+}

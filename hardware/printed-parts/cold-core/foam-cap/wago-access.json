@@ -1,0 +1,140 @@
+{
+  "stl_sha256": "838143ce7a7b260e9c732ba3913a35f341f8420807d14bab43eec988e4e57919",
+  "assembly_mesh_sha256": "f3a55d81bfdec104f1f9c8cdb6d51c9a21a6d245d925a5c7d0e0a4166824a69c",
+  "date": "2026-11-28",
+  "method": "Section the production STL at the deck, floor and rim. Sweep the closed 18.80 × 8.40 mm connector footprint vertically against the installed rigid meshes, with the other three housings seated. The matched seating walls below the rim are the fit surfaces. Check two opposed 12 mm diameter fingertip gauges from Z268 to Z299. Flexible tubes and conductors can move during service.",
+  "deck_z_mm": 253.4,
+  "well_floor_z_mm": 256.4,
+  "rim_z_mm": 265.85,
+  "seated_housing_z_mm": [
+    256.55,
+    275.15
+  ],
+  "upward_release_stroke_mm": 10.0,
+  "clearance_above_rim_after_lift_mm": 0.7,
+  "opening_short_long_mm": [
+    8.2,
+    18.7
+  ],
+  "stock_beneath_opening_mm": 3.0,
+  "root_area_over_solid_deck_each_mm2": 368.97,
+  "stations": [
+    {
+      "junction": "wago-v12",
+      "mouth_center_world_xy_mm": [
+        8.0,
+        229.5
+      ],
+      "lever_face": "west",
+      "minimum_clearance_to_printed_lid_above_own_rim_mm": 5.452,
+      "nearest_other_rigid_body_during_lift": "cold-core/wago-gnd/1",
+      "clearance_mm": 3.2,
+      "first_overhead": "funnel-frame",
+      "vertical_travel_available_from_seated_mm": 24.75,
+      "grip_gauge_centres_world_xy_mm": [
+        [
+          -2.2,
+          229.5
+        ],
+        [
+          18.2,
+          232.5
+        ]
+      ],
+      "minimum_clearance_around_each_grip_gauge_mm": [
+        5.15,
+        0.5
+      ]
+    },
+    {
+      "junction": "wago-gnd",
+      "mouth_center_world_xy_mm": [
+        8.0,
+        251.5
+      ],
+      "lever_face": "west",
+      "minimum_clearance_to_printed_lid_above_own_rim_mm": 3.494,
+      "nearest_other_rigid_body_during_lift": "cold-core/wago-v12/1",
+      "clearance_mm": 3.2,
+      "first_overhead": "funnel-frame",
+      "vertical_travel_available_from_seated_mm": 24.75,
+      "grip_gauge_centres_world_xy_mm": [
+        [
+          -2.2,
+          249
+        ],
+        [
+          18.2,
+          248.5
+        ]
+      ],
+      "minimum_clearance_around_each_grip_gauge_mm": [
+        5.157,
+        0.5
+      ]
+    },
+    {
+      "junction": "wago-sensors",
+      "mouth_center_world_xy_mm": [
+        37.5,
+        193.0
+      ],
+      "lever_face": "fore",
+      "minimum_clearance_to_printed_lid_above_own_rim_mm": 8.741,
+      "nearest_other_rigid_body_during_lift": "cold-core/vb-inlet-turn/1",
+      "clearance_mm": 1.706,
+      "first_overhead": "funnel-frame",
+      "vertical_travel_available_from_seated_mm": 24.75,
+      "grip_gauge_centres_world_xy_mm": [
+        [
+          22.1,
+          193
+        ],
+        [
+          52.9,
+          190
+        ]
+      ],
+      "minimum_clearance_around_each_grip_gauge_mm": [
+        1.05,
+        8.067
+      ]
+    },
+    {
+      "junction": "wago-reeds-b",
+      "mouth_center_world_xy_mm": [
+        68.5,
+        271.0
+      ],
+      "lever_face": "aft",
+      "minimum_clearance_to_printed_lid_above_own_rim_mm": 21.823,
+      "nearest_other_rigid_body_during_lift": "cold-core/valve-v-b/8",
+      "clearance_mm": 6.6,
+      "first_overhead": "funnel-frame",
+      "vertical_travel_available_from_seated_mm": 62.509,
+      "grip_gauge_centres_world_xy_mm": [
+        [
+          68.5,
+          260.8
+        ],
+        [
+          68.5,
+          281.2
+        ]
+      ],
+      "minimum_clearance_around_each_grip_gauge_mm": [
+        0.151,
+        5.615
+      ]
+    }
+  ],
+  "service_from_above": "The funnel frame covers the lid. With it seated, a connector can complete its release stroke underneath. Remove the funnel and frame for direct access through the shell. The reeds-B housing clears the uncovered roof edge by 0.74 mm. With the connector held, lift 43 mm, then move 14 mm forward to clear that edge with a fingertip.",
+  "physical_hand_fit": "Awaiting assembly of the revised lid. The valve leaves 12.15 mm for a finger on the fore side of reeds-B.",
+  "M5_driver_diameter_mm": 4.8,
+  "M5_driver_checked_length_mm": 80,
+  "M5_driver_paths_clear": 10,
+  "minimum_well_skirt_to_M5_driver_mm": 7.55,
+  "minimum_well_skirt_to_M5_head_recess_mm": 5.45,
+  "installed_wire_ports": 12,
+  "maximum_wire_face_centre_error_mm": 0.0021
+}

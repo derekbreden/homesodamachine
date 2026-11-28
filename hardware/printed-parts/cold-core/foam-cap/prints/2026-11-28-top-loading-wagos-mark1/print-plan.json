@@ -1,0 +1,93 @@
+{
+  "purpose": "Bind the current foam-cap-lid-top mesh to its production project, native slice and published replay.",
+  "piece": "foam-cap-lid-top",
+  "material_id": "HSM-0020",
+  "printer": "Mark1",
+  "connection_key": "H2C",
+  "status": "prepared",
+  "prepared_utc": "2026-11-28T18:38:40+00:00",
+  "source_revision": "5affc7992f62726d5e3e8a208993b02f5121af31",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true,
+    "reason": "Top lid: hardened left 0.4 mm Standard nozzle with the shared PET-GF process.",
+    "side": "left",
+    "sliced_diameter_mm": 0.4,
+    "sliced_volume_type": "Standard"
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.0,
+  "emitted_z_trim_commands_mm": [
+    0.0,
+    -0.02
+  ],
+  "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+  "recipe_sha256": "9925d377c0a2dc74d0295ffa02bddccd9e287bdad01b48d4cc25c96950afc36b",
+  "profile": "hardware/printed-parts/petgf.profile.json",
+  "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
+  "source_stl": "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl",
+  "source_stl_sha256": "838143ce7a7b260e9c732ba3913a35f341f8420807d14bab43eec988e4e57919",
+  "source_fine_archive": "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.npz",
+  "source_fine_archive_sha256": "ba81ba6265237467743e35bfb0facd3601b8f750ca2a93b11679772f09ca8644",
+  "print_regions": "hardware/printed-parts/cold-core/foam-cap/fore-snap-print-regions.json",
+  "print_regions_sha256": "bae8b7eef5a00a1c1cc99670e060149e046ae4d175931ec93b57c3aadac832d9",
+  "archive": "2026-11-28-foam-cap-lid-top-mark1-ddb6eddb-textured-pei/2026-11-28-foam-cap-lid-top-mark1-ddb6eddb-textured-pei.gcode.3mf",
+  "archive_sha256": "6b15c73ca54fa013df4f8fab496b555b3be8708c2bca599524b74da4c348adad",
+  "gcode_sha256": "235644149f083c3b163817094f59dd87b6776f84fad5d6c8da8af8d229338e00",
+  "project": "2026-11-28-foam-cap-lid-top-mark1-ddb6eddb-textured-pei/2026-11-28-foam-cap-lid-top-mark1-ddb6eddb-textured-pei.3mf",
+  "project_sha256": "bd95f0a4b7019c9ef80193aa901a0315cc12cb22cc5ee6c93e4b8393b1b6ed48",
+  "preparation": "2026-11-28-foam-cap-lid-top-mark1-ddb6eddb-textured-pei/preparation.json",
+  "native_review": "2026-11-28-foam-cap-lid-top-mark1-ddb6eddb-textured-pei/review.json",
+  "support_audits": [
+    "2026-11-28-foam-cap-lid-top-mark1-ddb6eddb-textured-pei/support-audit-1901.json"
+  ],
+  "layers": 224,
+  "estimated_seconds": 41839.522383157164,
+  "minimum_bead_bed_margin_mm": 20.262,
+  "native_slicer_warnings": [],
+  "project_source_mesh_checks": [
+    {
+      "bed_contact_z_mm": 0.0,
+      "blocked_facets": 324,
+      "embedded_vertex_error_mm": 5.600568897534686e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 21,
+      "name": "foam-cap-lid-top",
+      "partially_painted_facets": 0,
+      "parts": {
+        "modifier_part": 21,
+        "normal_part": 1,
+        "support_blocker": 10
+      },
+      "placed_bounds_mm": [
+        [
+          20.450003052,
+          69.800003052,
+          0.0
+        ],
+        [
+          302.849996948,
+          250.199996948,
+          53.650001526
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 38560
+    }
+  ],
+  "replay_sha256": "1e9a9dd8c3e15f9b42c71db07c0e892a96564cab8595846f6ad53a7d716a476c",
+  "replay": "print-playbacks/1e9a9dd8c3e15f9b42c71db07c0e892a96564cab8595846f6ad53a7d716a476c.json.gz",
+  "replaced_replay_sha256": "d0c19cc6ace2dc9644939acade2a1b74fa223362e3509b958c01e614a345adc8",
+  "valve_and_wago_toolpaths": "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-28-top-loading-wagos-mark1/valve-and-wago-toolpaths.json",
+  "project_download": "/print-archive/26b16e84149bac67fc5ccefc0df77e275901ad4f/cold-core-equipment-lid-mark1.3mf",
+  "archive_download": "/print-archive/e7aecf628f778531a8c1ef46de021e5aff880af4/cold-core-equipment-lid-mark1.gcode.3mf",
+  "current_casing_check": {
+    "combined_print_regions_sha256": "cc22c544195f23ac6a35f2b3e3e4e2648529f05ed5c2e6202917936f6ba2f608",
+    "project_regenerated_sha256": "bd95f0a4b7019c9ef80193aa901a0315cc12cb22cc5ee6c93e4b8393b1b6ed48",
+    "result": "Regenerated the complete native project with the revised casing. It is byte-for-byte identical to the project used to slice this plate."
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "coordinate_frame": {
+    "plate_to_cad_transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -161.65,
+      -160.0,
+      0.0
+    ],
+    "plate_to_cad_translation_mm": [
+      -161.65,
+      -160.0,
+      0.0
+    ]
+  },
+  "first_layer_z_mm": 0.2,
+  "inputs": {
+    "gcode": "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-28-top-loading-wagos-mark2/2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei/2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei.gcode.3mf plate_1.gcode, object 1901",
+    "gcode_sha256": "c96b2a30511f855d908c17a6b38e38ebf4a99bf40e6547a18cee745fb8bf2880",
+    "model": "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl",
+    "model_sha256": "838143ce7a7b260e9c732ba3913a35f341f8420807d14bab43eec988e4e57919",
+    "profile": "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-28-top-loading-wagos-mark2/2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei/2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei.3mf",
+    "profile_sha256": "22fab20fe523bf292059869642262160704b99d38553f2a16779fb800b8cf967"
+  },
+  "interface_feature_policy": "All support bodies are retained; unlabelled interfaces have unknown contact count and build-up.",
+  "interfaces": [],
+  "piece": "foam-cap-lid-top",
+  "schema": 1,
+  "slicer": "BambuStudio 02.08.02.61",
+  "slicer_settings": {
+    "layer_height": "0.24",
+    "support_bottom_z_distance": "0.3",
+    "support_interface_bottom_layers": "2",
+    "support_interface_spacing": "0",
+    "support_interface_top_layers": "3",
+    "support_object_xy_distance": "0.4",
+    "support_on_build_plate_only": "0",
+    "support_style": "default",
+    "support_threshold_angle": "35",
+    "support_top_z_distance": "0.24",
+    "support_type": "tree(auto)"
+  },
+  "summary": {
+    "bed_rooted_bodies": 1,
+    "bodies_without_interface_labels": 1,
+    "explicit_interface_islands": 0,
+    "interface_islands": null,
+    "model_rooted_bodies": 0,
+    "shortest_build_up_mm": null,
+    "shortest_labelled_build_up_mm": null,
+    "support_bodies": 1
+  },
+  "trees": [
+    {
+      "base_z_mm": 0.2,
+      "bbox_cad_xyz_mm": [
+        102.75,
+        -45.2,
+        0.2,
+        142.75,
+        -41.2,
+        5.0
+      ],
+      "bbox_xy_mm": [
+        264.4,
+        114.8,
+        304.4,
+        118.8
+      ],
+      "first_interface_z_mm": null,
+      "id": "tree-1",
+      "interface_reading": "unlabelled",
+      "interfaces": [],
+      "root": "bed",
+      "shortest_build_up_mm": null,
+      "top_z_mm": 5.0
+    }
+  ]
+}

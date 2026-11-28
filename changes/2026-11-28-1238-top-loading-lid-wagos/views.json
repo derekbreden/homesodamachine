@@ -1,0 +1,300 @@
+{
+  "views": [
+    {
+      "name": "seated",
+      "caption": "The four connectors seated, with their orange levers exposed. Each port faces up and each body lifts vertically past the rigid clips.",
+      "before": "seated-before.webp",
+      "after": "seated-after.webp",
+      "width": 1200,
+      "height": 900,
+      "marks": [
+        {
+          "x": 478.3,
+          "y": 554.6,
+          "r": 26.5,
+          "label": "V12",
+          "at": [
+            8,
+            229.5,
+            275.15
+          ]
+        },
+        {
+          "x": 400.5,
+          "y": 438.6,
+          "r": 26.5,
+          "label": "Ground",
+          "at": [
+            8,
+            251.5,
+            275.15
+          ]
+        },
+        {
+          "x": 772.3,
+          "y": 648.8,
+          "r": 26.5,
+          "label": "Sensors",
+          "at": [
+            37.5,
+            193,
+            275.15
+          ]
+        },
+        {
+          "x": 670.1,
+          "y": 134.3,
+          "r": 26.5,
+          "label": "Reeds",
+          "at": [
+            68.5,
+            271,
+            275.15
+          ]
+        }
+      ],
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "orthographic",
+        "position": [
+          -55.902567953985866,
+          93.87093407285573,
+          741.763553090481
+        ],
+        "target": [
+          35,
+          237.8,
+          262
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "half": 68,
+        "near": 313.1480020187282,
+        "far": 864.6401347715342,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [],
+      "ghost": [],
+      "only": [
+        "cold-core/foam-cap-lid-top",
+        "cold-core/wago-*"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "9f496ec59c24de59ffca8504f58ca565bc277d954b63e564be9a6d55bd0ed4c5",
+          "commit": "150b9201a89f9945898d335aa21d24b4b43c07bb",
+          "taken": "2026-11-28T18:25:09.393Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "f3a55d81bfdec104f1f9c8cdb6d51c9a21a6d245d925a5c7d0e0a4166824a69c",
+          "commit": "c8bab42cd8e5d54c44edcb3ea371272e306b77f4",
+          "published": true
+        }
+      },
+      "changed": [
+        "wire-flow-GND",
+        "cold-core/wago-reeds-b",
+        "wire-J7-GND",
+        "cold-core/wago-sensors",
+        "wire-J7-earth-4",
+        "wire-J7-carb-earth-2",
+        "wire-DC1-GND",
+        "wire-DC4-GND",
+        "wire-J4-GND",
+        "wire-temp-GND",
+        "wire-DC1-V12",
+        "wire-DC3-negative",
+        "wire-DC4-V12",
+        "wire-DC2-V12",
+        "cold-core/foam-cap-lid-top",
+        "cold-core/wago-gnd",
+        "cold-core/wago-v12",
+        "cold-core/reservoir-a",
+        "cold-core/reservoir-b"
+      ],
+      "withinMeshing": []
+    },
+    {
+      "name": "wells",
+      "caption": "Four mouths face up. V12 and ground share the centre pedestal. The sensor common is at the front edge and the reed common is behind the valve on the right.",
+      "before": "wells-before.webp",
+      "after": "wells-after.webp",
+      "width": 1200,
+      "height": 900,
+      "marks": [
+        {
+          "x": 478.3,
+          "y": 570.7,
+          "r": 26.5,
+          "label": "V12",
+          "at": [
+            94.3,
+            8,
+            19.85
+          ]
+        },
+        {
+          "x": 400.5,
+          "y": 454.7,
+          "r": 26.5,
+          "label": "Ground",
+          "at": [
+            72.3,
+            8,
+            19.85
+          ]
+        },
+        {
+          "x": 772.3,
+          "y": 665,
+          "r": 26.5,
+          "label": "Sensors",
+          "at": [
+            130.8,
+            37.5,
+            19.85
+          ]
+        },
+        {
+          "x": 670.1,
+          "y": 150.4,
+          "r": 26.5,
+          "label": "Reeds",
+          "at": [
+            52.8,
+            68.5,
+            19.85
+          ]
+        }
+      ],
+      "model": "printed-parts/cold-core/foam-cap/foam-cap-lid-top.step",
+      "camera": {
+        "projection": "orthographic",
+        "position": [
+          229.9290718236363,
+          -55.902571678086076,
+          493.7635727454543
+        ],
+        "target": [
+          86,
+          35,
+          14
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "half": 68,
+        "near": 311.3632407759958,
+        "far": 862.8553961223547,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [],
+      "ghost": [],
+      "only": [],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.mesh",
+          "from": "snapshot",
+          "sha256": "9183d0dae5a99af597fa0228ed6de0403352a7c082578d8a61da9ca483e8e874",
+          "commit": "150b9201a89f9945898d335aa21d24b4b43c07bb",
+          "taken": "2026-11-28T18:25:09.393Z",
+          "published": true
+        },
+        "after": {
+          "payload": "printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.mesh",
+          "from": "tree",
+          "sha256": "6f79461bb11c0b66ba889aa41ab05ad4685dca0f6dd19b93e212e0d21135151a",
+          "commit": "c2cddf695ebaa483bd0315a63fe8ec2ff33af04d",
+          "published": true
+        }
+      },
+      "changed": [
+        "foam-cap-lid-top"
+      ],
+      "withinMeshing": []
+    },
+    {
+      "name": "post-sockets",
+      "caption": "A section through V-B shows the four new 36° tangent roofs. Each socket retains its 6.90 mm round post fit and 6.20 mm blind depth.",
+      "before": "post-sockets-before.webp",
+      "after": "post-sockets-after.webp",
+      "width": 1200,
+      "height": 900,
+      "model": "printed-parts/cold-core/foam-cap/foam-cap-lid-top.step",
+      "camera": {
+        "projection": "orthographic",
+        "position": [
+          91.37805578218547,
+          543.6027891092732,
+          42.942444625748365
+        ],
+        "target": [
+          81.2,
+          34.7,
+          34.8
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "half": 24.5,
+        "near": 339.3536327924418,
+        "far": 890.8457881388007,
+        "aspect": 1.3333333333333333,
+        "section": {
+          "at": [
+            81.2,
+            34.7,
+            34.4
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "removes": "the side the normal points to"
+        }
+      },
+      "highlight": [
+        "foam-cap-lid-top"
+      ],
+      "ghost": [],
+      "only": [],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.mesh",
+          "from": "snapshot",
+          "sha256": "9183d0dae5a99af597fa0228ed6de0403352a7c082578d8a61da9ca483e8e874",
+          "commit": "150b9201a89f9945898d335aa21d24b4b43c07bb",
+          "taken": "2026-11-28T18:25:09.393Z",
+          "published": true
+        },
+        "after": {
+          "payload": "printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.mesh",
+          "from": "tree",
+          "sha256": "6f79461bb11c0b66ba889aa41ab05ad4685dca0f6dd19b93e212e0d21135151a",
+          "commit": "c0574ba362e48ccb3549acfaf4d36dd461464cc9",
+          "published": true
+        }
+      },
+      "changed": [
+        "foam-cap-lid-top"
+      ],
+      "withinMeshing": []
+    }
+  ]
+}

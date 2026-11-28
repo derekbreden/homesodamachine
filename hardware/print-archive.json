@@ -90,6 +90,12 @@
       "bytes": 2720583,
       "sha256": "23ba44b2f90c79f5f38d3bff5885dd025601e77b919a36313dae2f6dad033f5f"
     },
+    "0343f93015ecb915cae332fb58034bf519b28b60": {
+      "archive": "top-loading-equipment-lid-mark2-f8ff8770d32e4e0d.zip",
+      "bytes": 7985561,
+      "offset": 972186,
+      "sha256": "2c7cda8fb0012c4d643deb764bb37c88a28dc6b7013ceba5986c1270f2c1184b"
+    },
     "0345a31617b408bcd32e38c278ea7c9c62fd4e9c": {
       "archive": "legacy-print-1-96fff246bf8249b5.zip",
       "offset": 58721812,
@@ -1344,6 +1350,12 @@
       "bytes": 2571886,
       "sha256": "f0267945674695a237f56c375ab6d21e3cc91c74ee7b057b5173bfb3b86889d7"
     },
+    "26b16e84149bac67fc5ccefc0df77e275901ad4f": {
+      "archive": "top-loading-equipment-lid-mark1-f2c78761fe0d8b4d.zip",
+      "bytes": 972032,
+      "offset": 74,
+      "sha256": "bd95f0a4b7019c9ef80193aa901a0315cc12cb22cc5ee6c93e4b8393b1b6ed48"
+    },
     "2766231eda39a6ffe4f705d77c5310ee1f1093b1": {
       "archive": "legacy-print-1-96fff246bf8249b5.zip",
       "offset": 730924200,
@@ -2201,6 +2213,12 @@
       "offset": 105824648,
       "bytes": 2505183,
       "sha256": "54d0bc0135b31a69d886dbf013339f300215f42e1403c1676ae99b477713562d"
+    },
+    "3fc2e7b71a88e5eeeba59d1cad453ea338cb88ee": {
+      "archive": "top-loading-equipment-lid-mark2-f8ff8770d32e4e0d.zip",
+      "bytes": 972038,
+      "offset": 74,
+      "sha256": "22fab20fe523bf292059869642262160704b99d38553f2a16779fb800b8cf967"
     },
     "4002ab49f429df833754f8c4d947083f5247429b": {
       "archive": "legacy-print-2-85eb212155f93ace.zip",
@@ -7842,6 +7860,12 @@
       "offset": 205215739,
       "sha256": "de1dc544bc868094ef80ee29fcd8840ea3ebcb4219e4a391f3bc1a9bee6ad81f"
     },
+    "e7aecf628f778531a8c1ef46de021e5aff880af4": {
+      "archive": "top-loading-equipment-lid-mark1-f2c78761fe0d8b4d.zip",
+      "bytes": 7985626,
+      "offset": 972180,
+      "sha256": "6b15c73ca54fa013df4f8fab496b555b3be8708c2bca599524b74da4c348adad"
+    },
     "e7d4d8edfc4957c8e8db55198718782059ae8db2": {
       "archive": "legacy-print-5-2deadf4a08b4b3fc.zip",
       "offset": 548215166,
@@ -8896,6 +8920,10 @@
     "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-27-lid-wago-floor-trees-mark1/2026-11-27-foam-cap-lid-top-mark1-f40b229a-textured-pei/2026-11-27-foam-cap-lid-top-mark1-f40b229a-textured-pei.gcode.3mf": "55cbc8bf6d0c73feb188626b27573ac403983ef2",
     "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-28-lid-mark2/2026-11-28-foam-cap-lid-top-mark2-6eff7a97-textured-pei/2026-11-28-foam-cap-lid-top-mark2-6eff7a97-textured-pei.3mf": "b51d591e1269a13ed4c9b1b401ac026993a15930",
     "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-28-lid-mark2/2026-11-28-foam-cap-lid-top-mark2-6eff7a97-textured-pei/2026-11-28-foam-cap-lid-top-mark2-6eff7a97-textured-pei.gcode.3mf": "8568d2725dde44a2a392bf3f7aeebeb7f04dd5aa",
+    "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-28-top-loading-wagos-mark1/2026-11-28-foam-cap-lid-top-mark1-ddb6eddb-textured-pei/2026-11-28-foam-cap-lid-top-mark1-ddb6eddb-textured-pei.3mf": "26b16e84149bac67fc5ccefc0df77e275901ad4f",
+    "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-28-top-loading-wagos-mark1/2026-11-28-foam-cap-lid-top-mark1-ddb6eddb-textured-pei/2026-11-28-foam-cap-lid-top-mark1-ddb6eddb-textured-pei.gcode.3mf": "e7aecf628f778531a8c1ef46de021e5aff880af4",
+    "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-28-top-loading-wagos-mark2/2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei/2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei.3mf": "3fc2e7b71a88e5eeeba59d1cad453ea338cb88ee",
+    "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-28-top-loading-wagos-mark2/2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei/2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei.gcode.3mf": "0343f93015ecb915cae332fb58034bf519b28b60",
     "hardware/printed-parts/cold-core/foam-cap/wago-wall-review/print/2026-10-27-foam-cap-lid-top-mark2-3f287a66/2026-10-27-foam-cap-lid-top-mark2-3f287a66.3mf": "54cf5372f44b61ccc44117ab4f80ea8d97c5970f",
     "hardware/printed-parts/cold-core/foam-shell/foam-shell-8mm-high-flow.3mf": "30fb45aee3c2b5b36ad57b0e99765f4809638484",
     "hardware/printed-parts/cold-core/foam-shell/prints/2026-10-26-mark2-round-ports-a2/cold-core-shell-mark2.3mf": "234b89311cc07b06c7c1dbbb74ab1697a02611a3",

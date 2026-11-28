@@ -1,0 +1,72 @@
+{
+  "error_string": "Success.",
+  "export_time": 3095,
+  "layer_height": 0.23999999463558197,
+  "plate_index": 0,
+  "prepare_time": 213,
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "feature_type_times": {
+        "Bottom surface": 1217.6956787109375,
+        "Bridge": 6056.228515625,
+        "Custom": 302.9790344238281,
+        "Flush": 15.0,
+        "Gap infill": 130.8775177001953,
+        "Inner wall": 2621.32470703125,
+        "Internal solid infill": 4139.18408203125,
+        "Outer wall": 1691.0269775390625,
+        "Overhang wall": 19.923263549804688,
+        "Sparse infill": 10846.177734375,
+        "Support": 79.70448303222656,
+        "Top surface": 838.8518676757812,
+        "Travel": 1761.8297119140625,
+        "Undefined": 1754.5498046875
+      },
+      "filament_change_times": 0,
+      "filaments": [
+        {
+          "filament_id": "GFT01",
+          "id": 1,
+          "main_used_g": 273.68011474609375,
+          "total_used_g": 273.68011474609375
+        }
+      ],
+      "generate_support_material_time": 712,
+      "id": 1,
+      "infill_time": 3073,
+      "layer_filament_change": 0,
+      "main_predication": 29411.580078125,
+      "make_perimeters_time": 1525,
+      "obj_cached_cnt": 0,
+      "objects": [
+        {
+          "bbox": {
+            "depth": 180.39999389648438,
+            "height": 53.650001525878906,
+            "width": 282.3999938964844,
+            "x": 20.450002670288086,
+            "y": 69.80000305175781,
+            "z": 6.054534651411814e-11
+          },
+          "id": 5,
+          "name": "foam-cap-lid-top",
+          "triangle_count": 77200
+        }
+      ],
+      "sliced_time": 9826,
+      "sliced_time_with_cache": 4387,
+      "total_predication": 41839.522383157164,
+      "triangle_count": 77200,
+      "warning_message": ""
+    }
+  ],
+  "sparse_infill_density": 15.0,
+  "upward_compatible_machine": [
+    "Bambu Lab H2S 0.4 nozzle",
+    "Bambu Lab H2D 0.4 nozzle",
+    "Bambu Lab H2D Pro 0.4 nozzle",
+    "Bambu Lab A2L 0.4 nozzle"
+  ],
+  "wall_loops": 3
+}

@@ -59,19 +59,23 @@ the estimated hook engagement is 1.27 mm on each side and the feet have 0.28 mm
 to the pocket floors. Center the cover between the end walls, press on its rigid
 crown and feel both sides engage. [Production motor and cover measurements](pump-snap-fit.json)
 
-Print the equipment lid on [Mark1](prints/2026-11-27-lid-fitted-wago-mark1/print-plan.json) or [Mark2](prints/2026-11-28-lid-mark2/print-plan.json). Its motor cover prints on the [Mark2 accessory plate](../../enclosure/rear-equipment-caps/prints/2026-11-26-production-snaps-mark2/print-plan.json). The lid’s ten screw positions match the current HSM-0018 shell. The shell hand-fitted in October has a different pattern. [Hole and insert measurements](prints/2026-11-26-production-snaps-mark1/shell-bolt-pattern.json)
+Print the equipment lid on [Mark1](prints/2026-11-28-top-loading-wagos-mark1/print-plan.json) or [Mark2](prints/2026-11-28-top-loading-wagos-mark2/print-plan.json). Its motor cover prints on the [Mark2 accessory plate](../../enclosure/rear-equipment-caps/prints/2026-11-26-production-snaps-mark2/print-plan.json). The lid’s ten screw positions match the current HSM-0018 shell. The shell hand-fitted in October has a different pattern. [Hole and insert measurements](prints/2026-11-26-production-snaps-mark1/shell-bolt-pattern.json)
 
 The [pump installation](../../../reference/g-ganen-pump/installation/README.md)
 locates the bearing datums, axial stops and removable sliders.
 
-V-B uses the shared V69 upright socket. Four DC/sensor WAGO wells occupy the board-facing
-back of its wall. Each pocket prints with one removable tree on its floor. Withdraw
-it through the connector mouth before installing the WAGO. The levers open west. The wall and wells retain ordinary 3 mm stock.
+V-B’s four blind post holes use the front-top V69 valve tray’s 36° tangent roof.
+Each retains the 6.90 mm round post fit and a 6.20 mm blind depth.
+The four 221-413 connectors seat from above in 8.20 × 18.70 mm wells with 3 mm floors.
+V12 and ground stand beside V-B. The sensor common sits at the front edge of the lid
+and the reed common sits to the rear of the valve on the right. Lift each housing
+10 mm to clear its rim. The fixed tube clips can stay in place throughout.
+[Installed access measurements](wago-access.json)
 The PCB and plumbing poses belong to the [above-core arrangement](../../../manifold-layout/above-core.md).
 
 The [top-lid print recipe](../../enclosure/trial-preparation/pieces.json) uses the PET-GF
-tree support process. Remove the
-supports through the open receiver mouths and the underside inlet groove before assembly.
+tree support process for exterior overhangs and the underside inlet groove.
+The valve-post sockets and upward-facing WAGO wells print clear.
 
 The V-B return presses into a curved C2 seat that follows the tube from its
 valve-side tangent to its fore-going tangent. A round-bottomed radial slot

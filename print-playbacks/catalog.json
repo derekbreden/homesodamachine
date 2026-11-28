@@ -29,20 +29,20 @@
     "recipe_commit": "8098ab9426abc0b918f641c6939b7f35075a480e"
   },
   "HSM-0020": {
-    "title": "Cold-core top cap lid · Mark1 print plan",
-    "sha256": "d0c19cc6ace2dc9644939acade2a1b74fa223362e3509b958c01e614a345adc8",
-    "slice": "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-27-lid-fitted-wago-mark1/2026-11-27-foam-cap-lid-top-mark1-6eff7a97-textured-pei/2026-11-27-foam-cap-lid-top-mark1-6eff7a97-textured-pei.gcode.3mf",
+    "title": "Cold-core equipment lid · Mark1 print plan",
+    "sha256": "1e9a9dd8c3e15f9b42c71db07c0e892a96564cab8595846f6ad53a7d716a476c",
+    "slice": "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-28-top-loading-wagos-mark1/2026-11-28-foam-cap-lid-top-mark1-ddb6eddb-textured-pei/2026-11-28-foam-cap-lid-top-mark1-ddb6eddb-textured-pei.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "foam-cap-lid-top",
-    "recipe_sha256": "693e7d8045566a9e75987ed0f2337a8856ea68bc8078a103704e873aad6d8bec",
-    "project_sha256": "5e7f81a2ac9ef4a17611e156db2a94399b49033347e06efbb82b262124af4435",
-    "archive_sha256": "84bd9cb178994f7e9e11543ab1fe7d745b8830be11d3e6057969ef17d2b79230",
-    "gcode_sha256": "e2a1036748a6b41cf07f57735f43ad96eab7170e9a41465f3af912f22465ff3d",
+    "recipe_sha256": "9925d377c0a2dc74d0295ffa02bddccd9e287bdad01b48d4cc25c96950afc36b",
+    "project_sha256": "bd95f0a4b7019c9ef80193aa901a0315cc12cb22cc5ee6c93e4b8393b1b6ed48",
+    "archive_sha256": "6b15c73ca54fa013df4f8fab496b555b3be8708c2bca599524b74da4c348adad",
+    "gcode_sha256": "235644149f083c3b163817094f59dd87b6776f84fad5d6c8da8af8d229338e00",
     "kind": "plan",
     "layers": 224,
-    "recipe_commit": "904ce2ed2b9dae11eb02e00bd5ccf2b920f7ea44",
-    "model_sha256": "9acecaa2f0bef23ac19881fcb6b700b62de673d8659a9e867142f4dfcdbd5d27",
+    "recipe_commit": "5affc7992f62726d5e3e8a208993b02f5121af31",
+    "model_sha256": "838143ce7a7b260e9c732ba3913a35f341f8420807d14bab43eec988e4e57919",
     "process": {
       "Material": "Polymaker Fiberon PET-GF15, black",
       "Printer": "Mark1",
@@ -58,8 +58,9 @@
       "Bridge flow": "1.25",
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s",
-      "Support contact": "The valve seat and the underside groove for the reservoir B fill tube receive support. The two 45° pump-catch shoulders grow on the preceding layer.",
-      "WAGO pockets": "Each of the four 8.20 × 18.70 mm wells has a separate floor tree. Withdraw its crown through the connector mouth."
+      "Support contact": "Automatic trees under exterior overhangs. The two pump catches and the four blind V-B post sockets print clear.",
+      "WAGO pockets": "Four upward-facing 8.20 × 18.70 mm wells, open from the printed floor to the rim.",
+      "First layer Z trim": "0.00 mm added on textured PEI. The native plate command is G29.1 Z-0.02."
     }
   },
   "HSM-0021": {

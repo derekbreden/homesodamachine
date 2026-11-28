@@ -1,0 +1,402 @@
+{
+  "method": "Positive-extrusion G0/G1/G2/G3 moves and individual commanded bead widths in Metadata/plate_1.gcode, at the slice build transform. Horizontal socket widths measured 10%, 25%, 50%, 75% and 90% through the blind depth. Bridge endpoints tested against prior-layer model bead footprints. WAGO floor, rim and straight entry read against the complete aperture footprint. STL sections cut at three bore depths; dimensions are commanded deposition, distinct from a physical fit measurement.",
+  "reference_front_top_Mark1": {
+    "current_stl_sha256": "91ffb56f7b1b0f048f62fda0b7be86c94808ac728a4eb274ebc406c36f880ef6",
+    "archive_sha256": "3ca798083854014ac8a150977e98faf39f2dd3a06a373f16ba1354969348a258",
+    "embedded_gcode_sha256": "f8bb1712930c08a29b056d9671277b160247b8a695de29c29c7e3f6c60622b37",
+    "valve_sockets_inspected": 32,
+    "V69_bore_model_diameter_mm": 6.9,
+    "V69_tangent_roof_angle_degrees": 36,
+    "greatest_STL_section_distance_from_analytic_V69_profile_mm": 0.0015,
+    "observed_valve_max_width_range_mm": [
+      6.894,
+      6.9
+    ],
+    "observed_valve_depth_range_mm": [
+      6.2,
+      6.2
+    ],
+    "final_open_gap_range_mm": [
+      0.178,
+      0.756
+    ],
+    "peak_gap_reduction_per_0p24_mm_layer_range_mm": [
+      0.66,
+      0.662
+    ],
+    "support_segments_inside_valve_bores": 0,
+    "transverse_bridge_runs_per_socket_in_first_closing_layer": [
+      15
+    ],
+    "worst_bridge_end_to_previous_model_bead_mm": 0.0,
+    "shortest_continuous_bridge_end_landing_on_previous_model_bead_mm": 0.958
+  },
+  "cold_core_lid_Mark1": {
+    "current_stl_sha256": "838143ce7a7b260e9c732ba3913a35f341f8420807d14bab43eec988e4e57919",
+    "archive_sha256": "6b15c73ca54fa013df4f8fab496b555b3be8708c2bca599524b74da4c348adad",
+    "embedded_gcode_sha256": "235644149f083c3b163817094f59dd87b6776f84fad5d6c8da8af8d229338e00",
+    "valve_sockets_inspected": 4,
+    "V69_bore_model_diameter_mm": 6.9,
+    "V69_tangent_roof_angle_degrees": 36,
+    "greatest_STL_section_distance_from_analytic_V69_profile_mm": 0.0015,
+    "observed_valve_max_width_range_mm": [
+      6.897,
+      6.899
+    ],
+    "observed_valve_depth_range_mm": [
+      6.2,
+      6.2
+    ],
+    "final_open_gap_range_mm": [
+      0.425,
+      0.645
+    ],
+    "peak_gap_reduction_per_0p24_mm_layer_range_mm": [
+      0.66,
+      0.662
+    ],
+    "support_segments_inside_valve_bores": 0,
+    "transverse_bridge_runs_per_socket_in_first_closing_layer": [
+      14
+    ],
+    "worst_bridge_end_to_previous_model_bead_mm": 0.0,
+    "shortest_continuous_bridge_end_landing_on_previous_model_bead_mm": 1.357,
+    "valve_stations": [
+      {
+        "name": "V-B post socket 1",
+        "peak_seam_plate_z_mm": 51.08,
+        "last_open_gap_mm": 0.425,
+        "maximum_open_width_mm": 6.899,
+        "open_layers": 32
+      },
+      {
+        "name": "V-B post socket 2",
+        "peak_seam_plate_z_mm": 51.08,
+        "last_open_gap_mm": 0.425,
+        "maximum_open_width_mm": 6.899,
+        "open_layers": 32
+      },
+      {
+        "name": "V-B post socket 3",
+        "peak_seam_plate_z_mm": 26.6,
+        "last_open_gap_mm": 0.645,
+        "maximum_open_width_mm": 6.897,
+        "open_layers": 32
+      },
+      {
+        "name": "V-B post socket 4",
+        "peak_seam_plate_z_mm": 26.6,
+        "last_open_gap_mm": 0.645,
+        "maximum_open_width_mm": 6.897,
+        "open_layers": 32
+      }
+    ],
+    "upright_WAGO_wells": [
+      {
+        "name": "wago-sensors",
+        "plate_min_max_xyz_mm": [
+          288.35,
+          188.15,
+          10.4,
+          296.55,
+          206.85,
+          19.85
+        ],
+        "emitted_aperture_xy_mm": [
+          [
+            8.2,
+            8.2
+          ],
+          [
+            18.7,
+            18.7
+          ]
+        ],
+        "open_courses_between_floor_and_rim": 39,
+        "last_solid_floor_top_z_mm": 10.52,
+        "rim_top_z_mm": 19.88,
+        "emitted_depth_mm": 9.36,
+        "above_rim_courses_checked": 141,
+        "last_checked_z_mm": 53.72,
+        "maximum_model_bead_area_inside_nominal_opening_from_floor_to_final_layer_mm2": 0.0,
+        "maximum_support_bead_area_inside_same_opening_mm2": 0.0
+      },
+      {
+        "name": "wago-v12",
+        "plate_min_max_xyz_mm": [
+          246.6,
+          163.9,
+          10.4,
+          265.3,
+          172.1,
+          19.85
+        ],
+        "emitted_aperture_xy_mm": [
+          [
+            18.7,
+            18.7
+          ],
+          [
+            8.2,
+            8.2
+          ]
+        ],
+        "open_courses_between_floor_and_rim": 39,
+        "last_solid_floor_top_z_mm": 10.52,
+        "rim_top_z_mm": 19.88,
+        "emitted_depth_mm": 9.36,
+        "above_rim_courses_checked": 141,
+        "last_checked_z_mm": 53.72,
+        "maximum_model_bead_area_inside_nominal_opening_from_floor_to_final_layer_mm2": 0.0,
+        "maximum_support_bead_area_inside_same_opening_mm2": 0.0
+      },
+      {
+        "name": "wago-gnd",
+        "plate_min_max_xyz_mm": [
+          224.6,
+          163.9,
+          10.4,
+          243.3,
+          172.1,
+          19.85
+        ],
+        "emitted_aperture_xy_mm": [
+          [
+            18.7,
+            18.7
+          ],
+          [
+            8.2,
+            8.2
+          ]
+        ],
+        "open_courses_between_floor_and_rim": 39,
+        "last_solid_floor_top_z_mm": 10.52,
+        "rim_top_z_mm": 19.88,
+        "emitted_depth_mm": 9.36,
+        "above_rim_courses_checked": 141,
+        "last_checked_z_mm": 53.72,
+        "maximum_model_bead_area_inside_nominal_opening_from_floor_to_final_layer_mm2": 0.0,
+        "maximum_support_bead_area_inside_same_opening_mm2": 0.0
+      },
+      {
+        "name": "wago-reeds-b",
+        "plate_min_max_xyz_mm": [
+          210.35,
+          219.15,
+          10.4,
+          218.55,
+          237.85,
+          19.85
+        ],
+        "emitted_aperture_xy_mm": [
+          [
+            8.2,
+            8.2
+          ],
+          [
+            18.7,
+            18.7
+          ]
+        ],
+        "open_courses_between_floor_and_rim": 39,
+        "last_solid_floor_top_z_mm": 10.52,
+        "rim_top_z_mm": 19.88,
+        "emitted_depth_mm": 9.36,
+        "above_rim_courses_checked": 141,
+        "last_checked_z_mm": 53.72,
+        "maximum_model_bead_area_inside_nominal_opening_from_floor_to_final_layer_mm2": 0.0,
+        "maximum_support_bead_area_inside_same_opening_mm2": 0.0
+      }
+    ],
+    "archive": "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-28-top-loading-wagos-mark1/2026-11-28-foam-cap-lid-top-mark1-ddb6eddb-textured-pei/2026-11-28-foam-cap-lid-top-mark1-ddb6eddb-textured-pei.gcode.3mf",
+    "native_review": "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-28-top-loading-wagos-mark1/2026-11-28-foam-cap-lid-top-mark1-ddb6eddb-textured-pei/review.json",
+    "layers": 224,
+    "minimum_deposited_bed_margin_mm": 20.262,
+    "native_warnings": []
+  },
+  "cold_core_lid_Mark2": {
+    "current_stl_sha256": "838143ce7a7b260e9c732ba3913a35f341f8420807d14bab43eec988e4e57919",
+    "archive_sha256": "2c7cda8fb0012c4d643deb764bb37c88a28dc6b7013ceba5986c1270f2c1184b",
+    "embedded_gcode_sha256": "c96b2a30511f855d908c17a6b38e38ebf4a99bf40e6547a18cee745fb8bf2880",
+    "valve_sockets_inspected": 4,
+    "V69_bore_model_diameter_mm": 6.9,
+    "V69_tangent_roof_angle_degrees": 36,
+    "greatest_STL_section_distance_from_analytic_V69_profile_mm": 0.0015,
+    "observed_valve_max_width_range_mm": [
+      6.897,
+      6.899
+    ],
+    "observed_valve_depth_range_mm": [
+      6.2,
+      6.2
+    ],
+    "final_open_gap_range_mm": [
+      0.425,
+      0.645
+    ],
+    "peak_gap_reduction_per_0p24_mm_layer_range_mm": [
+      0.66,
+      0.662
+    ],
+    "support_segments_inside_valve_bores": 0,
+    "transverse_bridge_runs_per_socket_in_first_closing_layer": [
+      14
+    ],
+    "worst_bridge_end_to_previous_model_bead_mm": 0.0,
+    "shortest_continuous_bridge_end_landing_on_previous_model_bead_mm": 1.357,
+    "valve_stations": [
+      {
+        "name": "V-B post socket 1",
+        "peak_seam_plate_z_mm": 51.08,
+        "last_open_gap_mm": 0.425,
+        "maximum_open_width_mm": 6.899,
+        "open_layers": 32
+      },
+      {
+        "name": "V-B post socket 2",
+        "peak_seam_plate_z_mm": 51.08,
+        "last_open_gap_mm": 0.425,
+        "maximum_open_width_mm": 6.899,
+        "open_layers": 32
+      },
+      {
+        "name": "V-B post socket 3",
+        "peak_seam_plate_z_mm": 26.6,
+        "last_open_gap_mm": 0.645,
+        "maximum_open_width_mm": 6.897,
+        "open_layers": 32
+      },
+      {
+        "name": "V-B post socket 4",
+        "peak_seam_plate_z_mm": 26.6,
+        "last_open_gap_mm": 0.645,
+        "maximum_open_width_mm": 6.897,
+        "open_layers": 32
+      }
+    ],
+    "upright_WAGO_wells": [
+      {
+        "name": "wago-sensors",
+        "plate_min_max_xyz_mm": [
+          288.35,
+          188.15,
+          10.4,
+          296.55,
+          206.85,
+          19.85
+        ],
+        "emitted_aperture_xy_mm": [
+          [
+            8.2,
+            8.2
+          ],
+          [
+            18.7,
+            18.7
+          ]
+        ],
+        "open_courses_between_floor_and_rim": 39,
+        "last_solid_floor_top_z_mm": 10.52,
+        "rim_top_z_mm": 19.88,
+        "emitted_depth_mm": 9.36,
+        "above_rim_courses_checked": 141,
+        "last_checked_z_mm": 53.72,
+        "maximum_model_bead_area_inside_nominal_opening_from_floor_to_final_layer_mm2": 0.0,
+        "maximum_support_bead_area_inside_same_opening_mm2": 0.0
+      },
+      {
+        "name": "wago-v12",
+        "plate_min_max_xyz_mm": [
+          246.6,
+          163.9,
+          10.4,
+          265.3,
+          172.1,
+          19.85
+        ],
+        "emitted_aperture_xy_mm": [
+          [
+            18.7,
+            18.7
+          ],
+          [
+            8.2,
+            8.2
+          ]
+        ],
+        "open_courses_between_floor_and_rim": 39,
+        "last_solid_floor_top_z_mm": 10.52,
+        "rim_top_z_mm": 19.88,
+        "emitted_depth_mm": 9.36,
+        "above_rim_courses_checked": 141,
+        "last_checked_z_mm": 53.72,
+        "maximum_model_bead_area_inside_nominal_opening_from_floor_to_final_layer_mm2": 0.0,
+        "maximum_support_bead_area_inside_same_opening_mm2": 0.0
+      },
+      {
+        "name": "wago-gnd",
+        "plate_min_max_xyz_mm": [
+          224.6,
+          163.9,
+          10.4,
+          243.3,
+          172.1,
+          19.85
+        ],
+        "emitted_aperture_xy_mm": [
+          [
+            18.7,
+            18.7
+          ],
+          [
+            8.2,
+            8.2
+          ]
+        ],
+        "open_courses_between_floor_and_rim": 39,
+        "last_solid_floor_top_z_mm": 10.52,
+        "rim_top_z_mm": 19.88,
+        "emitted_depth_mm": 9.36,
+        "above_rim_courses_checked": 141,
+        "last_checked_z_mm": 53.72,
+        "maximum_model_bead_area_inside_nominal_opening_from_floor_to_final_layer_mm2": 0.0,
+        "maximum_support_bead_area_inside_same_opening_mm2": 0.0
+      },
+      {
+        "name": "wago-reeds-b",
+        "plate_min_max_xyz_mm": [
+          210.35,
+          219.15,
+          10.4,
+          218.55,
+          237.85,
+          19.85
+        ],
+        "emitted_aperture_xy_mm": [
+          [
+            8.2,
+            8.2
+          ],
+          [
+            18.7,
+            18.7
+          ]
+        ],
+        "open_courses_between_floor_and_rim": 39,
+        "last_solid_floor_top_z_mm": 10.52,
+        "rim_top_z_mm": 19.88,
+        "emitted_depth_mm": 9.36,
+        "above_rim_courses_checked": 141,
+        "last_checked_z_mm": 53.72,
+        "maximum_model_bead_area_inside_nominal_opening_from_floor_to_final_layer_mm2": 0.0,
+        "maximum_support_bead_area_inside_same_opening_mm2": 0.0
+      }
+    ],
+    "archive": "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-28-top-loading-wagos-mark2/2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei/2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei.gcode.3mf",
+    "native_review": "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-28-top-loading-wagos-mark2/2026-11-28-foam-cap-lid-top-mark2-ddb6eddb-textured-pei/review.json",
+    "layers": 224,
+    "minimum_deposited_bed_margin_mm": 20.262,
+    "native_warnings": []
+  }
+}
