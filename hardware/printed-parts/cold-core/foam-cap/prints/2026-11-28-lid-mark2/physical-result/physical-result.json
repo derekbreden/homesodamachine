@@ -1,0 +1,17 @@
+{
+  "reported_date": "2026-11-28",
+  "reported_by": "Derek",
+  "original_quote": "We had a bed adhesion failure here.",
+  "observation": "Rough, lifted material at the rounded corner beside a mounting post.",
+  "part_identification": "The corner post and edge relief match the cold-core lid in its plate preview. At the time of the report Mark2 had finished all 224 lid layers and the Mark1 back top was printing layer 142 of 1010.",
+  "printer": "Mark2",
+  "printer_task_id": "1496130170",
+  "launch_record": "../print-job.json",
+  "photo": "lid-corner.jpg",
+  "requested_z_trim_mm": 0.04,
+  "stock_textured_pei_compensation_mm": -0.02,
+  "emitted_gcode_before_layer_one": "G29.1 Z0.02",
+  "gcode_line": 1059,
+  "nominal_first_layer_height_mm": 0.2,
+  "basis": "The archived plate G-code matches the SHA-256 in the launch record. The recipe lists foam-cap-lid-top under the large-contact-area trim. The cause of the adhesion loss is undetermined."
+}
