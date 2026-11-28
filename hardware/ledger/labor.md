@@ -2,7 +2,7 @@
 
 Attended human minutes to build one finished appliance, grouped into the ten kinds of work the build asks for. Each wiring bench row is one finished harness, including its full sequence of hand operations. Companion to [bom.md](/hardware/ledger/bom.md): that file is what a unit costs in parts, this one is what it costs in time.
 
-**Attended, not elapsed.** A row counts only the minutes a person is *on* the operation. The 30-minute hydro hold, the 15-minute vacuum hold, the silicone cure, the 8-hour burn-in, and the [193.7](LAB_PRINT_H) estimated printer-hours are equipment time. What is counted here is setup, the hands-on pass, the check, the tear-down, and the walk to the next stage. The hours a *machine* is busy are their own ledger: [machine-time.md](/hardware/ledger/machine-time.md), which is what turnaround and throughput are read off.
+**Attended, not elapsed.** A row counts only the minutes a person is *on* the operation. The 30-minute hydro hold, the 15-minute vacuum hold, the silicone cure, the 8-hour burn-in, and the [194.1](LAB_PRINT_H) estimated printer-hours are equipment time. What is counted here is setup, the hands-on pass, the check, the tear-down, and the walk to the next stage. The hours a *machine* is busy are their own ledger: [machine-time.md](/hardware/ledger/machine-time.md), which is what turnaround and throughput are read off.
 
 **Deliberately the ideal, not Derek's actual time.** Derek builds each unit himself, one at a time. These estimates assume practiced hands, the fixture built and the jig loaded, and a batch of [10](BATCH_SIZE) machines built together, the quantity the ledger buys in: endcap plates 20 at a time (two per carbonator), tube 10 at a time, PCBAs at the qty-10 price. Costs, and the price set from them, rest on this ideal picture of labor; paying for Derek's actual hours would take a price of $8,000 or more, which is not the plan.
 
@@ -89,11 +89,11 @@ One cast part per unit: the funnel, [331.0](FUNNEL_VOLUME_ML) mL of finished CAD
 
 ## 5. Foam pouring
 
-Three pour-in-place foam operations: both cold-core caps, the body foam around the carbonator, and the insulating sleeve on the soda umbilical tube. Same motion as the silicone — mix, pour, walk away — but with a shorter cream time and a much bigger mess when a rim overflows.
+Foam fills the open cold-core shell around the carbonator and both reservoirs. Two reusable rails hold the caps down during the rise. The soda umbilical tube receives a separate insulating sleeve.
 
 | Operation | Procedure | Notes | Minutes |
 |---|---|---|---:|
-| Mix and pour both cap foams, lids bolted down as the clamp | [cold-core](/hardware/assembly/cold-core.md) | The cap lids are the pour clamp and stay in the product | 10 <!--parts HSM-0557--> |
+| Mask the ports and locate the risers. Fit and remove both reservoir pour rails | [cold-core](/hardware/assembly/cold-core.md) | Eight lid screws secure the rails to the shell during cure | 10 <!--parts HSM-0557--> |
 | Mix and pour the body foam around the carbonator | [cold-core](/hardware/assembly/cold-core.md) | Around seven penetrations and the PRV shroud's protected air cavity | 15 <!--parts HSM-0557--> |
 | Foam-sleeve the carbonated-water umbilical tube | [faucet-and-umbilical](/hardware/assembly/faucet-and-umbilical.md) | Only the carbonated line is insulated | 5 <!--parts HSM-0002 HSM-0007--> |
 | Trim the overflow; clean rims, cups and sticks | [cold-core](/hardware/assembly/cold-core.md) | Foam does not wait for you to find a scraper | 5 <!--parts HSM-0557--> |
@@ -182,15 +182,16 @@ Everything that is taking the printed parts off the printers and putting parts t
 
 ### Printed parts
 
-The print model allocates [7.191](LAB_PRINT_KG) kg of filament and [193.7](LAB_PRINT_H) printer-hours per unit, including the three ASA Aero floats ([machine-time.md](/hardware/ledger/machine-time.md)); those hours are the printers'. A plate's setup is its turn: the finished plate pulled and its parts released, the plate cleaned, glued and seated, the next job started, the spool changed when it runs out. A piece's own time is its brim and supports off and a look over it, and for a float the RC62 seated at its pause. A large part fills a plate by itself; the small ones go a batch's worth to a plate. Plate capacities follow the recorded slicer layouts where there is one and are provisional elsewhere, as are the times. The small TPU seals' printing is unmeasured and not counted. On the ledger's batch the printed parts take [1 h 11 m](LAB_HM_PRINTED) a machine.
+The print model allocates [6.547](LAB_PRINT_KG) kg of filament and [194.1](LAB_PRINT_H) printer-hours per unit, including the three ASA Aero floats ([machine-time.md](/hardware/ledger/machine-time.md)); those hours are the printers'. A plate's setup is its turn: the finished plate pulled and its parts released, the plate cleaned, glued and seated, the next job started, the spool changed when it runs out. A piece's own time is its brim and supports off and a look over it, and for a float the RC62 seated at its pause. A large part fills a plate by itself; the small ones go a batch's worth to a plate. Plate capacities follow the recorded slicer layouts where there is one and are provisional elsewhere, as are the times. The small TPU seals' printing is unmeasured and not counted. On the ledger's batch the printed parts take [1 h 10 m](LAB_HM_PRINTED) a machine.
 
 | Operation | Procedure | Notes | Run | Minutes |
 |---|---|---|---|---:|
-| Print the cold-core insulation shell | [preparation](/hardware/printed-parts/cold-core/foam-shell/prints/2026-10-26-mark2-round-ports-a2/README.md) | One shell to a plate; no generated supports | 3 m setup a plate of 1 · 1 m a shell · 1 a machine | 4 <!--parts HSM-0018--> |
-| Print the cold-core equipment lid and bottom cap | [Casing](/hardware/printed-parts/cold-core/foam-cap/README.md) | One piece to a plate | 3 m setup a plate of 1 · 30 s a piece · 2 a machine | 7 <!--parts HSM-0020 HSM-0021--> |
+| Print the cold-core insulation shell | [preparation](/hardware/printed-parts/cold-core/foam-shell/prints/2026-11-28-flat-floor-mark2/print-plan.json) | One shell to a plate; no generated supports | 3 m setup a plate of 1 · 1 m a shell · 1 a machine | 4 <!--parts HSM-0018--> |
+| Print the cold-core equipment lid | [Casing](/hardware/printed-parts/cold-core/foam-cap/README.md) | One piece to a plate | 3 m setup a plate of 1 · 30 s a piece · 1 a machine | 3.5 <!--parts HSM-0020--> |
 | Print the four enclosure quadrants | [print log](/hardware/printed-parts/enclosure/enclosure/print-log.md) | One quadrant to a plate; tree supports and a 5 mm brim | 3 m setup a plate of 1 · 2 m a quadrant · 4 a machine | 20 <!--parts HSM-0078 HSM-0079 HSM-0080 HSM-0081--> |
 | Print the funnel frame, lower pump retainer, display cover and drain-elbow cradle | — | Two to a plate; tree supports | 3 m setup a plate of 2 · 1 m a piece · 4 a machine | 10 <!--parts HSM-0072 HSM-0082 HSM-0076 HSM-0073--> |
-| Print the two flavor reservoirs and their caps | [print log](/hardware/printed-parts/cold-core/reservoir/print-log.md) | A reservoir and its cap to a plate | 3 m setup a plate of 2 · 1 m a piece · 4 a machine | 10 <!--parts HSM-0025 HSM-0026 HSM-0027 HSM-0028--> |
+| Print both flavor reservoirs | [print plan](/hardware/printed-parts/cold-core/reservoir/prints/2026-11-28-foiled-seats-mark1/print-plan.json) | Each upright body takes one plate | 3 m setup a plate of 1 · 1 m a body · 2 a machine | 8 <!--parts HSM-0025 HSM-0026--> |
+| Print both reservoir caps | [print plan](/hardware/printed-parts/cold-core/reservoir/prints/2026-11-28-foiled-seats-mark1/print-plan.json) | The caps share the third plate | 3 m setup a plate of 2 · 1 m a cap · 2 a machine | 5 <!--parts HSM-0027 HSM-0028--> |
 | Print the funnel cover | [recipe](/hardware/printed-parts/zone-c/funnel-cover/README.md) | Black PETG, one to a plate | 3 m setup a plate of 1 · 30 s a cover · 1 a machine | 3.5 <!--parts HSM-0071--> |
 | Print the faucet shell base and tip, display cover and above-counter plate | [faucet-petgf](/hardware/printed-parts/faucet/faucet-petgf.md) | The four share one plate in the production slice | 3 m setup a plate of 4 · 1 m a piece · 4 a machine | 7 <!--parts HSM-0094 HSM-0095 HSM-0096 HSM-0092 HSM-0113 HSM-0111--> |
 | Print the PRV shroud, reed bridge and thermal-cutoff clamp | — | PETG, a batch's worth to a plate | 3 m setup a plate of 30 · 15 s a piece · 3 a machine | 1.1 <!--parts HSM-0024 HSM-0029 HSM-0041--> |
@@ -203,17 +204,17 @@ The print model allocates [7.191](LAB_PRINT_KG) kg of filament and [193.7](LAB_P
 | Operation | Procedure | Notes | Minutes |
 |---|---|---|---:|
 | Press the [85](TOTAL_INSERTS) M2/M3/M5 heat-set inserts | [cold-core](/hardware/assembly/cold-core.md), [enclosure-mechanical](/hardware/assembly/enclosure-mechanical.md) | Shell faces, cap columns, reservoir caps, touch-flo pods, wall bosses, condenser fingers, the integral front-top pump mount, funnel-frame ledges, [4](SEAM_INSERTS) enclosure Y-seam anchors and floor posts. FX-888D + T18 tips for [8](TOTAL_M2_INSERTS) M2, [49](TOTAL_M3_INSERTS) M3 and [28](TOTAL_M5_INSERTS) M5 | 10 <!--parts HSM-0555:41 HSM-0556:41 HSM-0557:164 HSM-0001:138 HSM-0002:18 HSM-0007:18--> |
-| Drive the [85](TOTAL_SCREWS) M2/M3/M5 build screws | — | [20](FOAM_SCREWS) foam-cap, [12](RES_SCREWS) reservoir-cap, [3](TOUCHFLO_SCREWS) faucet base, [16](SHELF_SCREWS) electronics, [2](COND_SCREWS) condenser, [6](ROOF_CLOSURE_SCREWS) funnel-frame, [4](DISPLAY_COVER_SCREWS) display plate, [4](STATUS_PLATE_SCREWS) status plate, [4](NAMEPLATE_SCREWS) nameplate, [4](SEAM_RODS) M5 enclosure Y-seam screws, two upward through the handholds and two downward through the roof, [4](FLOOR_SCREWS) floor, [2](C14_SCREWS) C14 inlet | 5 <!--parts HSM-0555:6 HSM-0556:6 HSM-0557:20 HSM-0001:32 HSM-0002:3 HSM-0007:3--> |
+| Drive the [85](TOTAL_SCREWS) M2/M3/M5 build screws | — | [20](FOAM_SCREWS) cold-core lid and enclosure floor, [12](RES_SCREWS) reservoir-cap, [3](TOUCHFLO_SCREWS) faucet base, [16](SHELF_SCREWS) electronics, [2](COND_SCREWS) condenser, [6](ROOF_CLOSURE_SCREWS) funnel-frame, [4](DISPLAY_COVER_SCREWS) display plate, [4](STATUS_PLATE_SCREWS) status plate, [4](NAMEPLATE_SCREWS) nameplate, [4](SEAM_RODS) M5 enclosure Y-seam screws, two upward through the handholds and two downward through the roof, [4](FLOOR_SCREWS) floor, [2](C14_SCREWS) C14 inlet | 5 <!--parts HSM-0555:6 HSM-0556:6 HSM-0557:20 HSM-0001:32 HSM-0002:3 HSM-0007:3--> |
 | Wind the evaporator coil on the mandrel; transfer it, set the band | [cold-core](/hardware/assembly/cold-core.md) | | 10 <!--parts HSM-0554--> |
 | Dress the carbonator wall — reeds, probe, foil; bond the coil probe | [cold-core](/hardware/assembly/cold-core.md) | | 10 <!--parts HSM-0554--> |
-| Fit the finished reed columns; seat rods and floats; close the reservoirs | [cold-core](/hardware/assembly/cold-core.md) | Cap-grip preparation, reservoir closure and column installation; J6/J7 soldering and insulation are counted in Wiring | 15 <!--parts HSM-0568:1 HSM-0569:1 HSM-0555:4 HSM-0556:4 HSM-0557:5--> |
-| Lower the carbonator; seat the reservoirs in their pockets | [cold-core](/hardware/assembly/cold-core.md) | | 5 <!--parts HSM-0557--> |
+| Seat and foil the reservoir reeds, fit the rods and floats, and close the caps | [cold-core](/hardware/assembly/cold-core.md) | Includes cap grips and placing the tested reeds. Wiring covers J6/J7 soldering and insulation. | 15 <!--parts HSM-0568:1 HSM-0569:1 HSM-0555:4 HSM-0556:4 HSM-0557:5--> |
+| Lower the carbonator and seat both reservoirs on their lipped stands | [cold-core](/hardware/assembly/cold-core.md) | | 5 <!--parts HSM-0557--> |
 | Populate the WAGO wells; mount PSU, relays and PCB | [electronics-bay](/hardware/assembly/electronics-bay.md) | The PCB uses the core's full-length cap inserts. The PSU uses regular M3 ceiling inserts. Each relay fastens directly into the M2 inserts on the west wall | 5 <!--parts HSM-0001--> |
 | Stage the printed enclosure and dock parts and the +Y wall's seven bodies; bolt the compressor down to the slab | [enclosure-mechanical](/hardware/assembly/enclosure-mechanical.md) | Four quadrants, lower pump retainer and four pump tees; rear-wall set includes the RJ11 keystone. Four floor posts, one M5 and a fender washer each, snugged onto the post crowns | 10 <!--parts HSM-0001--> |
 | Seat the cold core; condenser, electronics bay, close the box | [enclosure-mechanical](/hardware/assembly/enclosure-mechanical.md) | | 10 <!--parts HSM-0001--> |
 | Cut, route and sleeve the umbilical; bag it with the under-counter plate | [faucet-and-umbilical](/hardware/assembly/faucet-and-umbilical.md) | Three LLDPE tubes, braid, the bag | 10 <!--parts HSM-0002 HSM-0007--> |
 | Assemble the faucet — valve insert, two-piece shell, display cover, plate, gasket and sealing thimble | — | Route tubes and ribbon before closing the plate; PET-GF prints, TPU seals | 5 <!--parts HSM-0571:1 HSM-0002:2 HSM-0007:2--> |
-| **Assembly** | | | **[165.5](LAB_SEC8)** |
+| **Assembly** | | | **[165](LAB_SEC8)** |
 
 ## 9. Power-on & testing
 
@@ -255,14 +256,14 @@ The unit passed. Empty it, clean it up, name it, box it.
 | 5. Foam pouring | [35 m](LAB_HM5) | [$58.33](LAB_USD5) |
 | 6. Wiring | [2 h 20 m](LAB_HM6) | [$233.33](LAB_USD6) |
 | 7. Plumbing | [1 h 10 m](LAB_HM7) | [$116.67](LAB_USD7) |
-| 8. Assembly | [2 h 46 m](LAB_HM8) | [$275.83](LAB_USD8) |
+| 8. Assembly | [2 h 45 m](LAB_HM8) | [$275.00](LAB_USD8) |
 | 9. Power-on & testing | [55 m](LAB_HM9) | [$91.67](LAB_USD9) |
 | 10. Finishing & packing | [35 m](LAB_HM10) | [$58.33](LAB_USD10) |
-| **Per-unit total** | **[11 h 53 m](LAB_HM)** | **[$1,187.50](LAB_USD)** |
+| **Per-unit total** | **[11 h 52 m](LAB_HM)** | **[$1,186.67](LAB_USD)** |
 
-The target is 10 hours attended per unit. The current estimate is [11 h 53 m](LAB_HM), including 20 minutes of unmeasured recurring jet work. The largest attended-time categories are:
+The target is 10 hours attended per unit. The current estimate is [11 h 52 m](LAB_HM), including 20 minutes of unmeasured recurring jet work. The largest attended-time categories are:
 
-- **Assembly** ([2 h 46 m](LAB_HM8), the largest category) — [1 h 11 m](LAB_HM_PRINTED) of it is the printed parts, most of that the plate turns of the large parts that fill a plate each. More printers shorten the print, not the plate turns.
+- **Assembly** ([2 h 45 m](LAB_HM8), the largest category) — [1 h 10 m](LAB_HM_PRINTED) of it is the printed parts, most of that the plate turns of the large parts that fill a plate each. More printers shorten the print, not the plate turns.
 - **Wiring** ([2 h 20 m](LAB_HM6)) — 90 minutes for eleven finished bench harnesses and 50 minutes for installation and AC checks. Ready maps, a cut list and staged crimping and soldering tools support the practiced unit-25 estimates.
 - **Machining** — the four hand-tapped NPT ports are the slowest five minutes each in the build.
 

@@ -208,8 +208,34 @@ pub fn estimate(request: &Value, ctx: &mut Context) -> Result<Value> {
     let bom = ctx.path(request, "bom", "hardware/ledger/bom.md");
     let text = ctx.read(bom)?;
     let (mut kg, orphans) = group_masses(&text)?;
-    let shell=ctx.json(ctx.path(request,"shell_slice","hardware/printed-parts/cold-core/foam-shell/prints/2026-10-26-mark2-round-ports-a2/preparation.json"))?;
-    let shell_hours = num(&shell["native_slice"]["estimated_total_seconds"])? / 3600.;
+    let shell = ctx.json(ctx.path(
+        request,
+        "shell_slice",
+        "hardware/printed-parts/cold-core/foam-shell/prints/2026-11-28-flat-floor-mark2/print-plan.json",
+    ))?;
+    let shell_seconds = shell.get("estimated_seconds")
+        .unwrap_or(&shell["native_slice"]["estimated_total_seconds"]);
+    let shell_hours = num(shell_seconds)? / 3600.;
+    let lid = ctx.json(ctx.path(
+        request,
+        "lid_slice",
+        "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-28-top-loading-wagos-mark2/print-plan.json",
+    ))?;
+    let lid_hours = num(&lid["estimated_seconds"])? / 3600.;
+    let reservoirs = ctx.json(ctx.path(
+        request,
+        "reservoir_slice",
+        "hardware/printed-parts/cold-core/reservoir/prints/2026-11-28-foiled-seats-mark1/print-plan.json",
+    ))?;
+    let mut reservoir_hours = 0.;
+    for plate in reservoirs["plates"].as_array().context("reservoir print plates")? {
+        reservoir_hours += num(&plate["estimated_seconds"])? / 3600.;
+    }
+    ensure!(
+        shell_hours > 0. && lid_hours > 0. && reservoir_hours > 0.
+            && kg["shell"] > 0. && kg["bulk"] > 0. && kg["tight"] > 0.,
+        "Cold-core print groups need a native duration and a BOM mass"
+    );
     // The faucet's hours are the acceleration planner's motion time for the Sculpted product
     // plate's sequenced G-code, the estimate its progress lines count down; not Bambu's estimate.
     let faucet = ctx.json(ctx.path(
@@ -253,9 +279,9 @@ pub fn estimate(request: &Value, ctx: &mut Context) -> Result<Value> {
     let bulk_petg = round((14. + 22. / 60.) / 1.126, 1);
     let mut rates = BTreeMap::from([
         ("shell".to_owned(), round(shell_hours / kg["shell"], 1)),
-        ("bulk".into(), round(shell_hours / kg["shell"], 1)),
+        ("bulk".into(), round(lid_hours / kg["bulk"], 1)),
         ("ext".into(), round((20. + 23. / 60.) / 0.653, 1)),
-        ("tight".into(), round(bulk_petg * 2., 0)),
+        ("tight".into(), round(reservoir_hours / kg["tight"], 1)),
         ("small".into(), round(bulk_petg * 2.8, 0)),
         ("tool".into(), round(bulk_petg * 2.8, 0)),
         ("rings".into(), round(bulk_petg * 2.8, 0)),
@@ -277,6 +303,8 @@ pub fn estimate(request: &Value, ctx: &mut Context) -> Result<Value> {
     rates.insert("cover".into(), round(cover_hours / cover_kg, 1));
     let mut hours: BTreeMap<_, _> = kg.iter().map(|(g, v)| (g.clone(), *v * rates[g])).collect();
     hours.insert("shell".into(), shell_hours);
+    hours.insert("bulk".into(), lid_hours);
+    hours.insert("tight".into(), reservoir_hours);
     hours.insert("petgf".into(), faucet_hours);
     hours.insert("aero".into(), qty * float_hours);
     let total_kg: f64 = GROUPS.iter().map(|(g, _)| kg[*g]).sum();

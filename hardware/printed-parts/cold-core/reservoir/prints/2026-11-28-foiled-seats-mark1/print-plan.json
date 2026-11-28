@@ -21,7 +21,8 @@
       "gcode_sha256": "4222c093142a3a0e869675c1453fcbf81b314435c6f574867a1a578192aafec0",
       "replay_sha256": "1c7a19ce58edb0cb8d7f87154b678892f1462bdaf0131616ad794aeb2533a2d0",
       "minimum_full_bead_edge_margin_mm": 89.75000299999999,
-      "support_moves": 0
+      "support_moves": 0,
+      "estimated_seconds": 19832.107
     },
     {
       "plate": 2,
@@ -34,7 +35,8 @@
       "gcode_sha256": "5cd2eda72e3072923d3189cf6c812fe49bd903a9b1ec2653c6f747090e38e1cd",
       "replay_sha256": "df7451d9f93a971902e24c4e57d82d7c9c62ab8ff1ef9458bdbb08c882808ae5",
       "minimum_full_bead_edge_margin_mm": 89.75000299999999,
-      "support_moves": 0
+      "support_moves": 0,
+      "estimated_seconds": 19797.732
     },
     {
       "plate": 3,
@@ -49,7 +51,8 @@
       "gcode_sha256": "71fbe73b0fb79653220b8ded162b0ef0ee2b6800a3dab91a010c0c9f5727f580",
       "replay_sha256": "e70faf57ae03380e23a51ae731ca1672961df1716e1951f8ab2d2de74fe44b77",
       "minimum_full_bead_edge_margin_mm": 80.519003,
-      "support_moves": 0
+      "support_moves": 0,
+      "estimated_seconds": 5863.62
     }
   ]
 }

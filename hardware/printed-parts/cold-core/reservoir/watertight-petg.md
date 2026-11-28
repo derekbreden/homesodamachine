@@ -1,9 +1,13 @@
 # Printing the reservoir in PETG
 
+The current three-plate Mark1 project prints each upright body with its corbeled reed seats on a separate plate. The two caps share the third plate. Water-hold results below belong to the earlier articles. [Current print plan](prints/2026-11-28-foiled-seats-mark1/print-plan.json)
+
+## Earlier print trials
+
 The [completed left 50% article](prints/2026-10-26-mark1-left-engineering-flow105-overlap50-temp260-left08-z000/physical-result/physical-result.json)
 is reported holding water so far. The
 [right body and current matching lid](https://github.com/derekbreden/homesodamachine/blob/eca139d1b8d5b45c1e6e73a818144b5683fae003/hardware/printed-parts/cold-core/reservoir/prints/2026-10-26-mark1-right-engineering-flow105-overlap50-temp260-left08-z000/README.md)
-are running as **Mark1 task 1378532609** with the same saved recipe: **50%
+were launched as **Mark1 task 1378532609** with the same saved recipe: **50%
 overlap, 255/260 °C, Engineering Plate / left 0.8 mm**, A2 with Auto Refill,
 zero added/effective Z trim and ironing Off. Native slicing is reviewed;
 startup has no error/HMS. Physical right-article water holding and current
@@ -14,8 +18,7 @@ have recorded launch **Mark1 task 1375878568**, accepted **22:03:53 CDT October 
 03:03:53 UTC October 26**, on the fixed **left 0.8 mm Standard** hotend,
 glued **Engineering Plate**, **0.00 mm Z compensation**, A2 and automatic refill.
 The preceding [right reservoir](prints/2026-10-25-mark1-right-engineering-flow105-overlap30-temp260-left08-z000/physical-result/physical-result.json)
-completed 833/833 layers and has a reported water hold. Its body and float-guide
-location match current CAD; current lids carry the flush tube grips. This plate
+completed 833/833 layers and has a reported water hold. The current body uses the same float-guide location and adds the external reed seats. Its matching lid carries the flush tube grips. This plate
 contains one left body and its matching lid.
 
 The [preceding right-hotend Engineering Plate article](https://github.com/derekbreden/homesodamachine/blob/eca139d1b8d5b45c1e6e73a818144b5683fae003/hardware/printed-parts/cold-core/reservoir/prints/2026-10-25-mark1-right-engineering-flow105-overlap30-temp260-right08-z000/physical-result/physical-result.json)
@@ -46,8 +49,7 @@ reported October 23, 2026. [Physical result](https://github.com/derekbreden/home
 [Launch and startup](https://github.com/derekbreden/homesodamachine/blob/eca139d1b8d5b45c1e6e73a818144b5683fae003/hardware/printed-parts/cold-core/reservoir/prints/2026-10-22-mark1-flow105-overlap30-right08-z000/README.md).
 [Adaptation, wall-count comparison and installed preset facts](https://github.com/derekbreden/homesodamachine/blob/2fe626524a2af57d1b057789d2359bd71bab89c9/hardware/printed-parts/cold-core/reservoir/recipe-reviews/2026-10-22-flow105-overlap30/README.md).
 
-The project's two plates contain
-the current left and right body/cap pairs. [print-settings.json](print-settings.json) holds every saved machine,
+The three-plate production project includes both reservoir bodies and both caps. [print-settings.json](print-settings.json) holds every saved machine,
 filament and process setting; [reservoir.print.json](reservoir.print.json)
 identifies the current geometry and project. The baseline water-hold acceptance source is
 `may-30-clear-06` in [water-hold-acceptance.json](water-hold-acceptance.json).

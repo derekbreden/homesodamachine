@@ -153,7 +153,7 @@ on the ring tongue. The nominal 1.2 mm washer/ring stack leaves
 steel to the free end of the lead before it is buried. [Bond measurement](/hardware/assembly/wiring.md#1-chassis-ground-bonds-single-point-ground-on-the-rear-wall)
 
 Keep the opposite wire end free until it has passed through the shared
-seven-core sensor riser at world X−48/Y347 and both cap pieces. Strip it
+seven-core sensor riser at world X−48/Y347 and the equipment lid. Strip it
 after dressing and land bare copper in port 2 of the west-wall PE WAGO above
 the relays. Fit the steel-side clamp before foil and body foam cover its
 contact faces. [Electronics bay assembly](/hardware/assembly/electronics-bay.md)
