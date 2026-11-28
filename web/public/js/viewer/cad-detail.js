@@ -71,6 +71,7 @@ function makeResetViewButton() {
     title: "Reset to default isometric framing",
     onClick: () => {
     if (!state.mountedDetail || !state.currentGroup) return;
+    if (state.resetViewOverride?.()) return;
     clearHighlight(); // a selection is a temporary focus; reset lets go of it and restores all
     const { type, file } = state.mountedDetail;
     try { localStorage.removeItem(`step-camera:${file}`); } catch {}
@@ -278,7 +279,7 @@ export function openCadDetail(type, file, pushHistory = true, path = null, targe
       // this modal — falling back to the captured `file` (closeCadDetail
       // (false) clears currentDetail before invoking us, and the mount
       // may already be torn down on popstate-driven closes).
-      saveCameraState((state.mountedDetail && state.mountedDetail.file) || file);
+      if (!state.resetViewOverride) saveCameraState((state.mountedDetail && state.mountedDetail.file) || file);
       // Whether this onClose was triggered by a UI-driven dismissal
       // (Escape / X / backdrop / swipe) or by closeCadDetail(false)
       // from the popstate path. The popstate path clears currentDetail
@@ -342,7 +343,7 @@ export function openCadDetail(type, file, pushHistory = true, path = null, targe
   }).then(() => {
     const view = state.currentGroup?.userData;
     if (state.currentCadWrapper === wrapper && state.mountedDetail?.file === file
-        && !view?.focusedTarget && !view?.instanceView && !view?.navigatedDuringLoad) applyCameraState(file);
+        && !state.resetViewOverride && !view?.focusedTarget && !view?.instanceView && !view?.navigatedDuringLoad) applyCameraState(file);
   });
 }
 

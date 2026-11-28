@@ -20,7 +20,13 @@ test("locations and combined views have separate routes", () => {
     assert.deepEqual(materialTab(tab), { tab: null, section: null });
 });
 
-test("fitted clearances have a material view route", () => {
-  assert.equal(materialHash("HSM-0050", { view: "clearances" }), "material:HSM-0050?view=clearances");
-  assert.equal(materialHash("HSM-0050", { tab: "clearances" }), "material:HSM-0050?view=clearances");
+test("fitted clearances have a Fit material view route with host and legacy aliases", () => {
+  assert.equal(materialHash("HSM-0050", { view: "fit" }), "material:HSM-0050?view=fit");
+  assert.equal(
+    materialHash("HSM-0050", { view: "fit", fitHost: "cold-core-lid" }),
+    "material:HSM-0050?view=fit&host=cold-core-lid",
+  );
+  assert.equal(materialHash("HSM-0050", { fitHost: "cold-core-lid" }), "material:HSM-0050");
+  assert.equal(materialHash("HSM-0050", { view: "clearances" }), "material:HSM-0050?view=fit");
+  assert.equal(materialHash("HSM-0050", { tab: "clearances" }), "material:HSM-0050?view=fit");
 });

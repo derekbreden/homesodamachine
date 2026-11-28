@@ -13,6 +13,7 @@ import { readMaterialCatalog } from "./material-catalog.js";
 import { materialHash } from "../contracts/material-tabs.js";
 import { readFitted } from "./fitted.js";
 import { readFittedClearances } from "./fitted-clearances.js";
+import { readMaterialFits } from "./material-fits.js";
 import { numberedModels } from "../contracts/materials.js";
 import { readPartCosts } from "./part-costs.js";
 import { readMaterialStock } from "./material-stock.js";
@@ -92,6 +93,9 @@ export function mountViewerRoutes(app, { hardwareDir, store, pointersPath }) {
     try { catalog.fitted = readFitted(hardwareDir, catalog, pointersPath); } catch { catalog.fitted = null; }
     try { catalog.fittedClearances = readFittedClearances(hardwareDir, catalog.materials); } catch (error) {
       if (error.code !== "ENOENT") console.error("Fitted clearance records unavailable", error);
+    }
+    try { catalog.wagoFits = readMaterialFits(hardwareDir); } catch (error) {
+      if (error.code !== "ENOENT") console.error("WAGO fit records unavailable", error);
     }
     catalog.printPlaybacks = readPrintPlaybacks();
     res.json(catalog);

@@ -95,11 +95,11 @@ test(recordsOnly ? "material record trees and combined sections retain their sta
               if (button.textContent === name) button.click();
             });
           }, label);
-          await mode("Clearances");
+          await mode("Fit");
           await page.waitForSelector('.material-clearance-view[data-ready="true"]', { visible: true });
           assert.match(await page.$eval(".fit-values", table => table.innerText), /Raised body cradle/);
           assert.match(await page.$eval(".fit-values", table => table.innerText), /0\.15/);
-          assert.match(page.url(), /material:HSM-0331\?view=clearances$/);
+          assert.match(page.url(), /material:HSM-0331\?view=fit$/);
           assert.equal(await page.$(".cad-workspace.materials-open"), null);
           await mode("3D");
           assert.equal(await page.$(".material-clearance-view"), null);

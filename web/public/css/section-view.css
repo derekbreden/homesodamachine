@@ -6,7 +6,7 @@
 }
 .cad-stage.section-open { grid-template-columns: minmax(0,1fr) minmax(235px,34%); }
 .section-active > .cad-wrapper { grid-area: 1 / 1; }
-.section-active > .material-bench, .section-active .bench-model-label { display: none; }
+.section-active > .material-bench, .section-active .bench-model-label, .section-active > .material-wago-fit { display: none; }
 .section-active .cad-wrapper > :is(.edge-panel,.component-panel,.component-hidden-label,.pick-find-panel,.pick-find-labels,.faucet-options),
 .section-active .cad-wrapper > .cad-footer > .tool-rail { display: none; }
 .section-active .cad-wrapper .reset-view { margin-inline-start: auto; }
