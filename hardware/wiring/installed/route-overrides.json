@@ -1327,9 +1327,9 @@
       },
       {
         "point_mm": [
-          18.65,
-          289,
-          256.1
+          -29.0,
+          271.0,
+          283.0
         ]
       }
     ],
@@ -1340,7 +1340,7 @@
       8
     ],
     "route_status": "selected_layout",
-    "note": "The supply ground crosses aft of the V-B return clip and reaches the distribution junction along its open socket axis."
+    "note": "The supply ground follows the retained west power run and drops into port 1 of the lid ground junction."
   },
   "DC1-V12": {
     "stations": [
@@ -1423,30 +1423,9 @@
       },
       {
         "point_mm": [
-          -7.1,
-          258.8,
-          260.1
-        ]
-      },
-      {
-        "point_mm": [
-          5,
-          258.8,
-          260.1
-        ]
-      },
-      {
-        "point_mm": [
-          5,
-          215.2442,
-          260.1
-        ]
-      },
-      {
-        "point_mm": [
-          5,
-          215.2442,
-          271.26666666666665
+          -9.0,
+          262.0,
+          273.0
         ]
       }
     ],
@@ -1457,16 +1436,22 @@
       8
     ],
     "route_status": "selected_layout",
-    "note": "The supply lead passes between the PCB edge and the west side of the V-B clip, then crosses ahead of the clip to its junction."
+    "note": "The supply lead follows the retained west power run and drops into port 1 of the lid V12 junction."
   },
   "DC4-GND": {
     "stations": [
       {
-        "terminal": "wago-gnd.3",
-        "offset": [
-          0,
-          25.8,
-          0
+        "point_mm": [
+          -10.0,
+          265.0,
+          276.0
+        ]
+      },
+      {
+        "point_mm": [
+          -13.0,
+          288.5,
+          264.0
         ]
       },
       {
@@ -1478,31 +1463,22 @@
       }
     ],
     "end_lands_mm": [
-      3,
+      6,
       8
     ],
     "bend_radius_mm": 3.0,
     "preserve_stations": true,
     "route_status": "selected_layout",
-    "note": "The board ground leaves the junction along its socket axis and crosses to the board aft of the V-B return clip.",
+    "note": "The board ground leaves port 3 of the lid ground junction upward and follows the J10 side-entry approach.",
     "endpoint_tangent_fraction": 0.9
   },
   "DC4-V12": {
     "stations": [
       {
-        "terminal": "wago-v12.3",
-        "offset": [
-          -5.5,
-          -2.2442,
-          1.26667
-        ]
-      },
-      {
-        "terminal": "wago-v12.3",
-        "offset": [
-          -17.5,
-          9.7558,
-          1.26667
+        "point_mm": [
+          -8.0,
+          251.0,
+          277.0
         ]
       },
       {
@@ -1550,19 +1526,10 @@
   "DC2-V12": {
     "stations": [
       {
-        "terminal": "wago-v12.2",
-        "offset": [
-          -5.5,
-          -2.2442,
-          3.0
-        ]
-      },
-      {
-        "terminal": "wago-v12.2",
-        "offset": [
-          -21.5,
-          13.7558,
-          3.0
+        "point_mm": [
+          -59.0,
+          326.0,
+          286.0
         ]
       },
       {
@@ -1587,9 +1554,16 @@
     "stations": [
       {
         "point_mm": [
-          17.5,
-          283,
-          265
+          17.0,
+          267.0,
+          277.0
+        ]
+      },
+      {
+        "point_mm": [
+          23.0,
+          274.0,
+          270.0
         ]
       },
       {
@@ -2850,81 +2824,30 @@
   "J4-GND": {
     "stations": [
       {
-        "terminal": "wago-sensors.1",
-        "offset": [
-          -10.8,
-          -3.25,
-          -20.466666666666697
-        ]
-      },
-      {
-        "terminal": "wago-sensors.1",
-        "offset": [
-          -4.800000000000001,
-          -3.25,
-          -18.466666666666697
+        "point_mm": [
+          -13.0,
+          219.0,
+          273.0
         ]
       }
     ],
     "end_lands_mm": [
       2,
-      3
+      5
     ],
     "bend_radius_mm": 2.0,
     "preserve_stations": true,
     "route_status": "selected_layout",
-    "note": "Wire dressing to board-facing V-B wall junctions; fixed remote terminal and cable passages retained. Nominal insulated diameters; physical dressing remains unqualified.",
+    "note": "The board sensor return rises from J4 and enters port 1 of the lid sensor junction from above.",
     "endpoint_tangent_fraction": 0.9
   },
   "flow-GND": {
     "stations": [
       {
         "point_mm": [
-          10,
-          220,
-          281.5
-        ]
-      },
-      {
-        "point_mm": [
-          8.8,
-          229,
-          270.0
-        ]
-      },
-      {
-        "point_mm": [
-          8.9,
-          259,
-          269.8
-        ]
-      },
-      {
-        "point_mm": [
-          9.2,
-          266.4,
-          270
-        ]
-      },
-      {
-        "point_mm": [
-          19.9,
-          268.6,
-          267.5
-        ]
-      },
-      {
-        "point_mm": [
-          19.9,
-          278,
-          267.6
-        ]
-      },
-      {
-        "point_mm": [
-          25,
-          278,
-          268.2
+          80.0,
+          239.0,
+          259.0
         ]
       },
       {
@@ -3230,23 +3153,22 @@
         ]
       },
       {
-        "terminal": "wago-reeds-b.1",
-        "offset": [
-          0.0,
-          3.0,
-          10.166666666666629
+        "point_mm": [
+          28.0,
+          274.0,
+          293.0
         ]
       }
     ],
     "end_lands_mm": [
       6.0,
-      3.0
+      5
     ],
     "bend_radius_mm": 2.0,
     "endpoint_tangent_fraction": 0.9,
     "preserve_stations": true,
     "route_status": "selected_layout",
-    "note": "The board return passes above the V-B outlet fitting and descends in front of its housing to the Wago mouth."
+    "note": "The board reed return rises from J7 and enters port 1 of the lid reed junction from above."
   },
   "J9-A": {
     "stations": [

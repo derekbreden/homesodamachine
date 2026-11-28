@@ -1,74 +1,4 @@
 {
-  "bridge_regions": [
-    {
-      "bounds_source_mm": [
-        82.80580000000003,
-        92.25580000000002,
-        10.400000000000002,
-        24.6,
-        50.200000000000045,
-        53.450000000000045
-      ],
-      "bridge_print_axis_source": [
-        0,
-        1,
-        0
-      ],
-      "name": "wago-sensors insertion pocket",
-      "reason": "Bridge the narrow opening between its two sidewalls over the removable crown."
-    },
-    {
-      "bounds_source_mm": [
-        82.80580000000003,
-        92.25580000000002,
-        10.400000000000002,
-        24.6,
-        28.100000000000023,
-        31.350000000000023
-      ],
-      "bridge_print_axis_source": [
-        0,
-        1,
-        0
-      ],
-      "name": "wago-v12 insertion pocket",
-      "reason": "Bridge the narrow opening between its two sidewalls over the removable crown."
-    },
-    {
-      "bounds_source_mm": [
-        70.25580000000002,
-        79.70580000000001,
-        10.400000000000002,
-        24.6,
-        28.100000000000023,
-        31.350000000000023
-      ],
-      "bridge_print_axis_source": [
-        0,
-        1,
-        0
-      ],
-      "name": "wago-gnd insertion pocket",
-      "reason": "Bridge the narrow opening between its two sidewalls over the removable crown."
-    },
-    {
-      "bounds_source_mm": [
-        70.25580000000002,
-        79.70580000000001,
-        10.400000000000002,
-        24.6,
-        50.200000000000045,
-        53.450000000000045
-      ],
-      "bridge_print_axis_source": [
-        0,
-        1,
-        0
-      ],
-      "name": "wago-reeds-b insertion pocket",
-      "reason": "Bridge the narrow opening between its two sidewalls over the removable crown."
-    }
-  ],
   "coordinate_frames": {
     "foam-cap-bottom": "Source STEP/STL coordinates before installed placement; world_bounds_mm, where present, uses appliance coordinates.",
     "foam-cap-lid-top": "Source STEP/STL coordinates before installed placement; world_bounds_mm, where present, uses appliance coordinates.",
@@ -80,8 +10,8 @@
       ".stl": "52296e799a5633032ee1a248ebec62e25a9eef2ca154de00590d2fb8dcce48ff"
     },
     "foam-cap-lid-top": {
-      ".step": "5b6363acb67faa9986ec2b42011afc8b7876115a16d10bfe773d0f4fc1a0c8bd",
-      ".stl": "9acecaa2f0bef23ac19881fcb6b700b62de673d8659a9e867142f4dfcdbd5d27"
+      ".step": "c0a900366933814ed234d24fa746a9506b9b725d7b5a8bfca18523a92d3fd01c",
+      ".stl": "838143ce7a7b260e9c732ba3913a35f341f8420807d14bab43eec988e4e57919"
     },
     "foam-shell": {
       ".step": "3fc58a2945d3906a8e47f755b8ce768ec38719ccd99a581e12bf8e6acfff7feb",
@@ -999,117 +929,26 @@
     ]
   },
   "producer": "hardware/printed-parts/cold-core/foam-cap/print_regions.rs",
-  "removable_support_stock": [
-    {
-      "bounds_source_mm": [
-        82.80580000000003,
-        92.25580000000002,
-        13.400000000000002,
-        21.6,
-        31.75,
-        50.450000000000045
-      ],
-      "mouth_direction_source": [
-        1,
-        0,
-        0
-      ],
-      "name": "wago-sensors insertion pocket WAGO pocket floor tree",
-      "print_up_source": [
-        0,
-        0,
-        1
-      ],
-      "reason": "One floor-rooted tree spreads beneath the roof and pulls out through the connector mouth.",
-      "shape": "pocket_floor_tree"
-    },
-    {
-      "bounds_source_mm": [
-        82.80580000000003,
-        92.25580000000002,
-        13.400000000000002,
-        21.6,
-        9.650000000000006,
-        28.350000000000023
-      ],
-      "mouth_direction_source": [
-        1,
-        0,
-        0
-      ],
-      "name": "wago-v12 insertion pocket WAGO pocket floor tree",
-      "print_up_source": [
-        0,
-        0,
-        1
-      ],
-      "reason": "One floor-rooted tree spreads beneath the roof and pulls out through the connector mouth.",
-      "shape": "pocket_floor_tree"
-    },
-    {
-      "bounds_source_mm": [
-        70.25580000000002,
-        79.70580000000001,
-        13.400000000000002,
-        21.6,
-        9.650000000000006,
-        28.350000000000023
-      ],
-      "mouth_direction_source": [
-        -1,
-        0,
-        0
-      ],
-      "name": "wago-gnd insertion pocket WAGO pocket floor tree",
-      "print_up_source": [
-        0,
-        0,
-        1
-      ],
-      "reason": "One floor-rooted tree spreads beneath the roof and pulls out through the connector mouth.",
-      "shape": "pocket_floor_tree"
-    },
-    {
-      "bounds_source_mm": [
-        70.25580000000002,
-        79.70580000000001,
-        13.400000000000002,
-        21.6,
-        31.75,
-        50.450000000000045
-      ],
-      "mouth_direction_source": [
-        -1,
-        0,
-        0
-      ],
-      "name": "wago-reeds-b insertion pocket WAGO pocket floor tree",
-      "print_up_source": [
-        0,
-        0,
-        1
-      ],
-      "reason": "One floor-rooted tree spreads beneath the roof and pulls out through the connector mouth.",
-      "shape": "pocket_floor_tree"
-    }
-  ],
-  "scope": "Solid infill through the pump catches, tube seats, casing screw hosts and bearings, and PCB insert posts. The lid keeps both motor-cap pockets clear and carries one removable tree inside each WAGO pocket.",
+  "scope": "Solid infill through the pump catches, tube seats, casing screw hosts and bearings, and PCB insert posts. Keep supports outside the motor-cap pockets, V-B post sockets and open-top WAGO wells.",
   "source_sha256": {
     "hardware/cold-core-layout/layout/cap.rs": "d095bb82bd1bdc5163b87127323b8dcd1b8676cbc58abc91498d86a0919790a4",
-    "hardware/manifold-layout/above-core.json": "102a7d321f1d896e20d2980ec123c20eddd43afda00cb5433c13032b526819e7",
+    "hardware/manifold-layout/above-core.json": "975f6403cfb6acdee900ffc5ff0927bbfdc9c8423af26f70264f6bc9555f0566",
     "hardware/printed-parts/cold-core/foam-cap/numbers/clips.rs": "aad4a6211b8cf82180a93169d9765251cb9a0f50162f2596c6dae15a63f76fdf",
     "hardware/printed-parts/cold-core/foam-cap/numbers/deck.rs": "db1643812b547b81a2be6f6c97b5033780d073860b966547cf0fc124e138c9d8",
     "hardware/printed-parts/cold-core/foam-cap/numbers/design.rs": "6f8aac00c5799dd6f20b87d1d0499f1c27baed901b22190e56eb552678b3f4f6",
     "hardware/printed-parts/cold-core/foam-cap/numbers/lib.rs": "11f2ad6dd8b09b2272b1217b5761489f4f220fb8487e5b61e44052644b8ab741",
     "hardware/printed-parts/cold-core/foam-cap/numbers/pump.rs": "854591136207c0761f2fc4dfc11f5ff3fa0fe8e7d37760cf29de708d2ae6c950",
     "hardware/printed-parts/cold-core/foam-cap/numbers/reservoir_a.rs": "0f34adc0acc449d45c526b24c53d6605aa403ac9332d39bb1611c68da4e0bb57",
-    "hardware/printed-parts/cold-core/foam-cap/numbers/wells.rs": "2bcb8c822d0989db293b74c12776a2716181ae9d0443c6d6dbcbd74fb4560f18",
-    "hardware/printed-parts/cold-core/foam-cap/print_regions.rs": "e2d96366b1f60fda8f0debc00bc2d69a7993a6df496fcc423d2082dbef68a330",
-    "hardware/printed-parts/cold-core/interface/lib.rs": "b0f635b40df386d4f02b2d18489c68bd1b74a17657d7ce7e57c0618a0689480e",
+    "hardware/printed-parts/cold-core/foam-cap/numbers/valve.rs": "83f50b467abb4fca2b19898760f29e47ace09b819a5beec7f38a46dfdb10539c",
+    "hardware/printed-parts/cold-core/foam-cap/numbers/wells.rs": "62b9957ee30118acaced270871269a6defe85e98937197bc2bfbdd62902492c3",
+    "hardware/printed-parts/cold-core/foam-cap/print_regions.rs": "dc26cd9a5747461ff49b8074a99cfaa652ac874c6c030e06a33d66208856848c",
+    "hardware/printed-parts/cold-core/interface/lib.rs": "c50dc778aa883ceeb47f50ecbf51ea8ce9fee173d0fe468b6c83fb83f9e4c6b8",
     "hardware/printed-parts/enclosure/enclosure/numbers/equipment_snap.rs": "c98834c147f47899669d521844566721961f524ac445992d5b3474549ec1197c",
-    "hardware/printed-parts/enclosure/enclosure/numbers/junctions.rs": "1ca7003fe2f905830829af4eb8e87bf923383e5c01fea2a326714b69a9c8a0e3"
+    "hardware/printed-parts/enclosure/enclosure/numbers/junctions.rs": "b1c2676852be02af669eefd47ae0cec56ed859c22aad50ea016993eea1149fdf",
+    "hardware/printed-parts/enclosure/enclosure/numbers/shell.rs": "225cc3b273dafd90374131982909398a8e48594f7c4505ed65ea210d4637e20f",
+    "hardware/printed-parts/valve-seat/numbers.rs": "b9beaf21e5f4ca81fc087fd921e64ea87babc7d2ab634e8df4a33ddabd7937ca"
   },
-  "source_stl_sha256": "9acecaa2f0bef23ac19881fcb6b700b62de673d8659a9e867142f4dfcdbd5d27",
+  "source_stl_sha256": "838143ce7a7b260e9c732ba3913a35f341f8420807d14bab43eec988e4e57919",
   "support_free_regions": [
     {
       "bounds_source_mm": [
@@ -1136,89 +975,133 @@
       "reason": "The retaining shoulder grows at 45 degrees from continuous stock. The guide and release slot print clear."
     },
     {
+      "bounds_source_mm": [
+        90.17646000000005,
+        97.07646000000003,
+        31.700000000000003,
+        37.900000000000006,
+        43.160000000000025,
+        50.874434522374315
+      ],
+      "name": "V-B post socket 1",
+      "reason": "The two tangent roof faces close above the round post fit. Keep the blind socket clear."
+    },
+    {
+      "bounds_source_mm": [
+        65.32646,
+        72.22646,
+        31.700000000000003,
+        37.900000000000006,
+        43.160000000000025,
+        50.874434522374315
+      ],
+      "name": "V-B post socket 2",
+      "reason": "The two tangent roof faces close above the round post fit. Keep the blind socket clear."
+    },
+    {
+      "bounds_source_mm": [
+        90.17646000000005,
+        97.07646000000003,
+        31.700000000000003,
+        37.900000000000006,
+        18.760000000000048,
+        26.474434522374338
+      ],
+      "name": "V-B post socket 3",
+      "reason": "The two tangent roof faces close above the round post fit. Keep the blind socket clear."
+    },
+    {
+      "bounds_source_mm": [
+        65.32646,
+        72.22646,
+        31.700000000000003,
+        37.900000000000006,
+        18.760000000000048,
+        26.474434522374338
+      ],
+      "name": "V-B post socket 4",
+      "reason": "The two tangent roof faces close above the round post fit. Keep the blind socket clear."
+    },
+    {
       "blocking_bounds_source_mm": [
-        82.80580000000003,
-        93.25580000000002,
-        13.400000000000002,
-        21.6,
-        31.75,
-        50.700000000000045
+        126.70000000000002,
+        134.90000000000003,
+        28.15,
+        46.85,
+        10.399999999999977,
+        20.849999999999966
       ],
       "bounds_source_mm": [
-        82.80580000000003,
-        92.25580000000002,
-        13.400000000000002,
-        21.6,
-        31.75,
-        50.450000000000045
+        126.70000000000002,
+        134.90000000000003,
+        28.15,
+        46.85,
+        10.399999999999977,
+        19.849999999999966
       ],
       "name": "wago-sensors insertion pocket",
-      "reason": "Keep automatic branches out of this well and its mouth. Its own removable tree starts on the floor.",
-      "review_interior": false
+      "reason": "The well prints open at the top. Keep its floor, walls and connector entry clear."
     },
     {
       "blocking_bounds_source_mm": [
-        82.80580000000003,
-        93.25580000000002,
-        13.400000000000002,
-        21.6,
-        9.650000000000006,
-        28.600000000000023
+        84.95000000000002,
+        103.65,
+        3.8999999999999986,
+        12.099999999999998,
+        10.399999999999977,
+        20.849999999999966
       ],
       "bounds_source_mm": [
-        82.80580000000003,
-        92.25580000000002,
-        13.400000000000002,
-        21.6,
-        9.650000000000006,
-        28.350000000000023
+        84.95000000000002,
+        103.65,
+        3.8999999999999986,
+        12.099999999999998,
+        10.399999999999977,
+        19.849999999999966
       ],
       "name": "wago-v12 insertion pocket",
-      "reason": "Keep automatic branches out of this well and its mouth. Its own removable tree starts on the floor.",
-      "review_interior": false
+      "reason": "The well prints open at the top. Keep its floor, walls and connector entry clear."
     },
     {
       "blocking_bounds_source_mm": [
-        69.25580000000002,
-        79.70580000000001,
-        13.400000000000002,
-        21.6,
-        9.650000000000006,
-        28.600000000000023
+        62.94999999999999,
+        81.65,
+        3.8999999999999986,
+        12.099999999999998,
+        10.399999999999977,
+        20.849999999999966
       ],
       "bounds_source_mm": [
-        70.25580000000002,
-        79.70580000000001,
-        13.400000000000002,
-        21.6,
-        9.650000000000006,
-        28.350000000000023
+        62.94999999999999,
+        81.65,
+        3.8999999999999986,
+        12.099999999999998,
+        10.399999999999977,
+        19.849999999999966
       ],
       "name": "wago-gnd insertion pocket",
-      "reason": "Keep automatic branches out of this well and its mouth. Its own removable tree starts on the floor.",
-      "review_interior": false
+      "reason": "The well prints open at the top. Keep its floor, walls and connector entry clear."
     },
     {
       "blocking_bounds_source_mm": [
-        69.25580000000002,
-        79.70580000000001,
-        13.400000000000002,
-        21.6,
-        31.75,
-        50.700000000000045
+        48.69999999999999,
+        56.89999999999998,
+        59.15,
+        77.85,
+        10.399999999999977,
+        20.849999999999966
       ],
       "bounds_source_mm": [
-        70.25580000000002,
-        79.70580000000001,
-        13.400000000000002,
-        21.6,
-        31.75,
-        50.450000000000045
+        48.69999999999999,
+        56.89999999999998,
+        59.15,
+        77.85,
+        10.399999999999977,
+        19.849999999999966
       ],
       "name": "wago-reeds-b insertion pocket",
-      "reason": "Keep automatic branches out of this well and its mouth. Its own removable tree starts on the floor.",
-      "review_interior": false
+      "reason": "The well prints open at the top. Keep its floor, walls and connector entry clear."
     }
   ],
-  "use": "Print preparation for the equipment lid, shell and bottom cap. Modifier boxes set local deposition. The lid's four print-only trees release through the connector mouths."
+  "use": "Print preparation for the equipment lid, shell and bottom cap. Modifier boxes set local deposition."
 }

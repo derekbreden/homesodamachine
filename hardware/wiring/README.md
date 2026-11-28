@@ -218,7 +218,11 @@ continuous pump seat, with its wire mouths facing fore and levers facing east.
 Load the rear junctions with back-top separated from the cold core. The diaphragm-pump leads follow the saddle's outside
 aisles before turning toward the motor's aft lead exits.
 
-Open the core junction levers with the V-B return disconnected.
+The four core junctions drop into the lid from above. V12 and ground share the
+pedestal beside V-B, with V12 toward the front. The sensor common sits at the
+front edge and the reed common sits aft of V-B on the right. Lift a connector
+10 mm straight up to free it for wiring. Remove the funnel and frame for a
+straight approach from outside the enclosure.
 
 For board service, remove the funnel and frame. The three final joins can be pulled straight inboard out of their west-wall wells and brought toward the front well for lifting through the opening. Disconnect the
 V-B-to-Y-B return and cradled drain before withdrawing J11. The
