@@ -93,6 +93,7 @@
   ],
   "BUNDLED_PAYLOAD_FILES": [
     "hardware/cold-core-layout/cold-core-assembly.step.mesh",
+    "hardware/cold-core-layout/cold-core-pour.step.mesh",
     "hardware/printed-parts/cold-core/foam-assembly/foam-assembly.step.mesh",
     "hardware/cut-parts/carbonation/carbonator-tube/carbonator-tube.step.mesh",
     "hardware/cut-parts/carbonation/endcaps-circular/endcap-circular-2hole.step.mesh",

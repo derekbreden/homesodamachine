@@ -760,6 +760,10 @@
       "models": [
         {
           "file": "cold-core-layout/cold-core-assembly.step"
+        },
+        {
+          "file": "cold-core-layout/cold-core-pour.step",
+          "context": true
         }
       ],
       "documents": [
