@@ -153,6 +153,30 @@ pub fn cond_mount(g: &mut Graph, mut solid: Shape, inner: &Bounds, station: &(f6
     solid
 }
 
+/// Both halves carry stock above their own floor up to the flat sliding plane.
+/// The split follows the end of the existing floor tongue, including its running fit.
+pub fn core_anchors(g: &mut Graph, piece: Shape, b: &crate::spec::Box, side: crate::quadrant::Y) -> Shape {
+    use crate::quadrant::Y;
+    let floor = &b.pack.core_floor;
+    let [x0, x1, y0, y1] = floor.bounds;
+    let z0 = b.inner[4];
+    let stock = crate::shapes::rounded(g, 2, [x0, x1, y0, y1, z0, floor.top], floor.radius, &[0, 1, 2, 3]);
+    let joint = crate::handholds::handhold_backing_end(b.y_joint, side);
+    let (start, end) = if side == Y::Front { (y0, joint) } else { (joint, y1) };
+    let band = g.box_([x0, x1, start, end, z0, floor.top]);
+    let course = g.intersect(stock, &[band]);
+    let raised = g.union(piece, &[course]);
+    let bottom = b.outer[4];
+    let mut holes = Vec::new();
+    for &[x, y] in &floor.anchors {
+        if (start..=end).contains(&y) {
+            holes.push(g.zcyl(floor.pass_radius, x, y, bottom - 1., floor.top + 1.));
+            holes.push(g.zcyl(floor.head_radius, x, y, bottom - 1., bottom + floor.head_depth));
+        }
+    }
+    g.cut(raised, &holes)
+}
+
 /// The air a core stop's tail leaves under the handhold's roof, where the two meet.
 fn core_stop_handhold_air(g: &mut Graph, inner: &Bounds, [cx, cy, r]: [f64; 3], band_end_y: f64) -> Option<Shape> {
     let [hand_y0, hand_y1] = handhold_y();

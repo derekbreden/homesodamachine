@@ -290,6 +290,12 @@ pub fn core_datums(root: &Path) -> Result<Value> {
     Ok(json!({
         "front_wall_x": core::FRONT_WALL_X,
         "stack_floor_z": floor,
+        "installed_floor_z": core::INSTALLED_SHELL_FLOOR_Z,
+        "floor_slide": core::FLOOR_SLIDE,
+        "screw_pass_radius": catalog::m5_thread_pass_dia() / 2.,
+        "head_radius": core::HEAD_CBORE_RADIUS,
+        "head_depth": core::SCREW_HEAD_HEIGHT + catalog::slip(),
+        "floor_anchors": core::attachment_stations().iter().map(|(xy, _)| xy).collect::<Vec<_>>(),
         "cap_face_z": face,
         "cap_face_over_floor": face - floor,
         "casing_foil_allowance": core::CASING_FOIL_ALLOWANCE,

@@ -28,8 +28,6 @@
       "hardware/manifold-layout/reservoir-a-routes.json",
       "hardware/printed-parts/cold-core/catalog/lib.rs",
       "hardware/printed-parts/cold-core/foam-assembly/numbers.rs",
-      "hardware/printed-parts/cold-core/foam-cap/foam-cap-bottom.step.mesh",
-      "hardware/printed-parts/cold-core/foam-cap/foam-cap-bottom.step.npz",
       "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.mesh",
       "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.npz",
       "hardware/printed-parts/cold-core/foam-cap/numbers/b_fill.rs",
@@ -49,6 +47,8 @@
       "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.mesh",
       "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.npz",
       "hardware/printed-parts/cold-core/foam-shell/numbers.rs",
+      "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step.npz",
+      "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.step.npz",
       "hardware/printed-parts/cold-core/interface/lib.rs",
       "hardware/printed-parts/cold-core/magnetic-float/all-aero/numbers.rs",
       "hardware/printed-parts/cold-core/prv-shroud/numbers.rs",
@@ -183,7 +183,10 @@
       "hardware/cold-core-layout/cold-core-assembly.numbers.json",
       "hardware/cold-core-layout/cold-core-assembly.scene.npz",
       "hardware/cold-core-layout/cold-core-assembly.step",
-      "hardware/cold-core-layout/cold-core-assembly.step.mesh"
+      "hardware/cold-core-layout/cold-core-assembly.step.mesh",
+      "hardware/cold-core-layout/cold-core-pour.step",
+      "hardware/cold-core-layout/cold-core-pour.step.mesh",
+      "hardware/cold-core-layout/cold-core-pour.step.npz"
     ],
     "rewritten": [],
     "program": {
@@ -1720,7 +1723,6 @@
       "hardware/manifold-layout/reservoir-a-routes.json",
       "hardware/printed-parts/asse-drain-adapter/asse-drain-adapter.step.npz",
       "hardware/printed-parts/cold-core/catalog/lib.rs",
-      "hardware/printed-parts/cold-core/foam-cap/foam-cap-bottom.step.npz",
       "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.npz",
       "hardware/printed-parts/cold-core/foam-cap/numbers/b_fill.rs",
       "hardware/printed-parts/cold-core/foam-cap/numbers/cables.rs",
@@ -3491,7 +3493,6 @@
       "hardware/printed-parts/cold-core/catalog/lib.rs",
       "hardware/printed-parts/cold-core/foam-assembly/foam_assembly.rs",
       "hardware/printed-parts/cold-core/foam-assembly/numbers.rs",
-      "hardware/printed-parts/cold-core/foam-cap/foam-cap-bottom.step.npz",
       "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.npz",
       "hardware/printed-parts/cold-core/foam-cap/numbers/b_fill.rs",
       "hardware/printed-parts/cold-core/foam-cap/numbers/cables.rs",
@@ -3885,10 +3886,6 @@
       "tools/hsm/valve-seat-numbers/Cargo.toml"
     ],
     "writes": [
-      "hardware/printed-parts/cold-core/foam-cap/foam-cap-bottom.step",
-      "hardware/printed-parts/cold-core/foam-cap/foam-cap-bottom.step.mesh",
-      "hardware/printed-parts/cold-core/foam-cap/foam-cap-bottom.step.npz",
-      "hardware/printed-parts/cold-core/foam-cap/foam-cap-bottom.stl",
       "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step",
       "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.mesh",
       "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.npz",
@@ -4162,7 +4159,15 @@
       "hardware/printed-parts/cold-core/foam-shell/foam-shell.step",
       "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.mesh",
       "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.npz",
-      "hardware/printed-parts/cold-core/foam-shell/foam-shell.stl"
+      "hardware/printed-parts/cold-core/foam-shell/foam-shell.stl",
+      "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step",
+      "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step.mesh",
+      "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step.npz",
+      "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.stl",
+      "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.step",
+      "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.step.mesh",
+      "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.step.npz",
+      "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.stl"
     ],
     "rewritten": [],
     "program": {

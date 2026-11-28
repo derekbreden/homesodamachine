@@ -22,7 +22,7 @@ The full slices were checked for where the first layer of each working surface l
 
 Fit the frame with angled rear screw troughs to this back top. Before lowering the frame, press the two rear M3 inserts in from above the open roof pocket, square to the 45° seats. Use M3 × 12 screws at all six positions. [Matching funnel frame](../zone-c/funnel/README.md) · [Rear insert toolpaths](enclosure/prints/2026-11-27-back-top-square-seats-mark1/funnel-seat-toolpaths.json)
 
-Use the November 21 HSM-0018 cold-core shell or a shell with the same ten insert positions for this lid. [Matching shell print](../cold-core/foam-shell/prints/2026-11-21-shell-production-mark2/print-plan.json) · [Hole measurements](../cold-core/foam-cap/prints/2026-11-26-production-snaps-mark1/shell-bolt-pattern.json)
+The flat-bottom HSM-0018 shell uses this lid’s ten insert positions. [Matching shell print](../cold-core/foam-shell/prints/2026-11-28-flat-floor-mark2/print-plan.json) · [Hole measurements](../cold-core/foam-cap/prints/2026-11-26-production-snaps-mark1/shell-bolt-pattern.json)
 
 The standalone full-size meter receiver finished printing on Mark2. On both native slices the last full course on the meter’s lower hook is 1.01 mm wide. Both stop 0.13 mm short of the CAD tip and give 1.44 mm of calculated hook engagement at the checked seat. After cleanup, the first full build will establish how the cover inserts and holds in the enclosure and how the pump holds while running. [Lower-hook and shell measurements](enclosure/prints/2026-11-27-fitted-back-top-mark1/back-native-section-coverage.json) · [Meter receiver print](../../print-tests/equipment-snap-pairs/prints/2026-11-26-mark2-supported-meter/print-job.json) · [Regulator hand fit](../../print-tests/equipment-snap-pairs/prints/2026-11-26-mark1-firm-regulator/physical-result.json) · [Pump contact measurements](../cold-core/foam-cap/pump-snap-fit.json)
 
@@ -219,10 +219,9 @@ load-capacity or drop result.
 The [production arrangement](../../manifold-layout/above-core.md) places the flat
 PCB, pump and V-B on the cold core. Back-top carries the ceiling PSU, west-wall
 relays, meter, V-A/V-K and fitted plumbing beneath a continuous rear ceiling.
-Its printable set includes the upper quadrants, three-piece cold-core casing,
+Its printable set includes the upper quadrants, cold-core shell and equipment lid,
 compact rear chips and the 35 mm deeper funnel family. The cold core has a
-uniform 7.4 mm equipment lid with four integral PCB posts and an open-topped
-bottom cap, each closure fastened directly to the shell with ten M5 × 100 screws.
+7.4 mm equipment lid with four integral PCB posts. Ten M5 × 100 screws secure the lid and another ten pass through printed counterbores in the enclosure floor into the shell.
 Its continuous B-fill tube uses an independent R14 holder inside the foam. The frame installs
 vertically after the final connections, with the drain cradle snapped into its
 3 mm web. The plug, stub, elbow and cradle travel with the frame; disconnect

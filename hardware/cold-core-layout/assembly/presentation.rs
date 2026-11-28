@@ -16,10 +16,9 @@ pub const PART_BUDGET: [&str; 3] = [
 
 /// The printed casing pieces the core draws with the surfaces their own print payloads cut, each
 /// with that payload's file.
-pub const PRINTED_SURFACES: [(&str, &str); 4] = [
+pub const PRINTED_SURFACES: [(&str, &str); 3] = [
     ("foam-shell", "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.mesh"),
     ("foam-cap-lid-top", "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.mesh"),
-    ("foam-cap-bottom", "hardware/printed-parts/cold-core/foam-cap/foam-cap-bottom.step.mesh"),
     ("reservoir-b-fill-guide", "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.step.mesh"),
 ];
 

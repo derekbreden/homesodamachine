@@ -1,5 +1,5 @@
 //! The cold core, whole, in the foam shell's frame: the casing, the carbonator with its coil, its
-//! fittings and its earth bond, both reservoirs in their pockets with their grips and air tubes,
+//! fittings and its earth bond, both reservoirs on their stands with their grips and air tubes,
 //! the floats, reeds and probes, and the lines potted among them. It writes the core's STEP and the
 //! payload the site draws, with the printed casing pieces drawn from their own print surfaces; the
 //! fine model the whole-machine program places the core from (`cold-core-assembly.scene.npz`); and
@@ -53,7 +53,9 @@ fn main() -> Result<()> {
     hsm_kernel::reads::begin();
     std::fs::create_dir_all(&out)?;
     // The solids go once their files are written; the printed surfaces go into the payload after.
-    let mut answer = write(&out, &bodies()?, &lines()?)?;
+    let mut pieces = bodies()?;
+    let lines = lines()?;
+    let mut answer = write(&out, NAME, &pieces, &lines)?;
     let model = out.join(format!("{NAME}.step.npz"));
     surfaces::graft(&out.join(format!("{NAME}.step.mesh")), &model, &printed_surfaces()?)?;
     std::fs::rename(&model, out.join(format!("{NAME}.scene.npz")))?;
@@ -65,6 +67,31 @@ fn main() -> Result<()> {
         format!("{NAME}.scene.npz"),
         format!("{NAME}.numbers.json")
     ]);
+    // During potting the enclosure and the equipment lid are off. The four outer
+    // screws on either side hold the temporary rails against the shell walls.
+    pieces.retain(|piece| piece.name != "foam-cap-lid-top" && !piece.name.starts_with("cap-clamp-"));
+    let rail_top = numbers::pour_rail_top();
+    let pose = Placement {
+        turns: vec![Turn { axis: [1., 0., 0.], degrees: 180. }],
+        shift: [0., 0., rail_top],
+        ..Placement::default()
+    };
+    for (name, model) in [
+        ("pour-rail-left", "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step.npz"),
+        ("pour-rail-right", "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.step.npz"),
+    ] {
+        for fine in placed(model, &pose, false, None)? {
+            pieces.push(Piece { name: name.into(), colour: hsm_foam_cap_numbers::colour(), fine, part_budget: true });
+        }
+    }
+    for mut screw in numbers::clamps().into_iter().filter(|c| c.direction < 0. && c.xy[1] != 0.) {
+        screw.seat = rail_top;
+        pieces.push(Piece { name: screw.name.clone(), colour: catalog::donor_black(),
+                            fine: stand_ins::clamp_screw(&screw)?, part_budget: false });
+    }
+    let pour = write(&out, "cold-core-pour", &pieces, &lines)?;
+    answer["files"].as_array_mut().context("core files")?
+        .extend(pour["files"].as_array().context("pour assembly files")?.iter().cloned());
     println!("{answer}");
     Ok(())
 }
@@ -138,6 +165,11 @@ fn bodies() -> Result<Vec<Piece>> {
     };
     for c in numbers::clamps() {
         add(&c.name, catalog::donor_black(), vec![stand_ins::clamp_screw(&c)?]);
+        let at = v3(c.xy[0], c.xy[1], numbers::insert_mouth(c.direction));
+        let axis = V3::Z * c.direction;
+        let outer = Solid::cylinder(at, axis, numbers::INSERT_RADIUS, numbers::INSERT_LENGTH)?;
+        let thread = Solid::cylinder(at, axis, numbers::clamp::SHANK_RADIUS, numbers::INSERT_LENGTH)?;
+        add(&c.name.replace("cap-clamp", "M5-insert"), catalog::brass(), vec![outer.cut(&thread)?]);
     }
     add(
         "reservoir-b-fill-guide",
@@ -166,6 +198,25 @@ fn bodies() -> Result<Vec<Piece>> {
     for r in &numbers::RESERVOIRS {
         let name = format!("reservoir-{}", r.letter);
         add(&name, reservoir::cup_colour(), placed(r.body, &Placement::default(), false, None)?);
+        let face = r.side * reservoir::pad_face();
+        let outer = face + r.side * 0.12; // Single thickness of 3M 425 as installed.
+        let [y0, y1] = reservoir::pad_sides();
+        let tape_bottom = reservoir::reed_centres_z()[0] - reservoir::seat_length() / 2. - reservoir::FOIL_LAND;
+        let foil = Solid::cuboid(v3(face.min(outer), y0, tape_bottom),
+                                 v3(face.max(outer), y1, reservoir::pad_top()));
+        add(&format!("{name}-reed-foil"), catalog::aluminium(), vec![foil]);
+        for (index, centre) in reservoir::reed_centres_z().iter().enumerate() {
+            for (label, signal, sign) in [("signal", true, 1.), ("common", false, -1.)] {
+                let z = centre + sign * (reservoir::seat_length() / 2. - 1.);
+                let across = reservoir::wire_lane(index, signal);
+                let x = r.side * reservoir::switch_lead_x();
+                let radius = reservoir::SWITCH_LEAD_RADIUS;
+                let lead = Solid::cylinder(v3(x, reservoir::ROD_Y, z), V3::Y, radius, across - reservoir::ROD_Y)?;
+                let tap = Solid::cylinder(v3(x, across, z), V3::X * r.side, radius,
+                                          reservoir::wire_axis_x() - reservoir::switch_lead_x())?;
+                add(&format!("reed-{}-{}-{label}-lead", r.letter, index + 1), catalog::donor_black(), vec![lead.union(&tap)?]);
+            }
+        }
         let cap = Placement { shift: [0., 0., reservoir::cap_assembly_lift()], ..Placement::default() };
         add(&format!("{name}-cap"), reservoir::cap_colour(), placed(r.cap, &cap, false, None)?);
         let gasket = placed(numbers::GASKET, &Placement::default(), r.side < 0., Some(r.gasket_lift()))?;
@@ -267,7 +318,7 @@ fn flush_with_flank(line: &Solid) -> Result<Solid> {
 
 /// Writes the core's STEP, payload and fine model, the drawn surfaces simplified to the viewer's
 /// budget.
-fn write(out: &Path, pieces: &[Piece], lines: &[Piece]) -> Result<Value> {
+fn write(out: &Path, name: &str, pieces: &[Piece], lines: &[Piece]) -> Result<Value> {
     let all = || pieces.iter().chain(lines);
     let mut low = v3(f64::INFINITY, f64::INFINITY, f64::INFINITY);
     let mut high = -low;
@@ -304,7 +355,7 @@ fn write(out: &Path, pieces: &[Piece], lines: &[Piece]) -> Result<Value> {
         all().map(|piece| (piece.name.clone(), json!(presentation::recorded_alpha(piece.colour)))).collect();
     let document =
         json!({"frame": "foam assembly source", "schema": "hsm-cold-core-model-1", "alpha_by_name": alphas});
-    write_assembly(out, NAME, &bodies, Some(&document))
+    write_assembly(out, name, &bodies, Some(&document))
 }
 
 /// The printed casing pieces drawn from their own print surfaces, each with its payload and the

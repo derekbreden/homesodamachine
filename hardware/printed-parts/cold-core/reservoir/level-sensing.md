@@ -1,60 +1,20 @@
 # Flavor reservoir level sensing
 
-Each flavor reservoir carries one **ASA Aero float with an RC62 magnet** on
-a 1/8 in 316 SS rod. Four **Littelfuse MDSR-7-10-15** reeds stand outside the
-reservoir in the foam-shell channel. The float and installation datums are in
-[the shared float interface](../magnetic-float/all-aero/installation.md).
+Each reservoir carries an ASA Aero float with an RC62 magnet on a 3.175 mm stainless rod. Four upright MDSR-7-10-15 reed switches sit in individual seats on the dry face of the reservoir. The continuous 3 mm wet wall separates the switches from the syrup. [Float installation](../magnetic-float/all-aero/installation.md)
 
 ## Guide and float
 
-The rod axis is `(x = ±, y = +)`
-in the assembled cold-core frame. It is inward
-from the wet far wall at `x = ±`. The float is
- with a 4.8 mm through bore, sliding on the
- rod. Its magnet center is 14 mm above its bottom.
-This leaves 2 mm nominal wall clearance, with 1.1875 mm minimum under upright
-radial guide motion. Finished foam expansion and free travel need physical checks.
+In shell coordinates the rod axes are X±106.25, Y32.5 mm. The Ø36 mm float has a 4.8 mm bore and 2 mm nominal radial clearance to the flat wall. The 203.75 mm rod spans the two register bosses with 0.15 mm nominal axial clearance when the cap seats on its gasket. Check the complete travel with the printed float.
 
-Cut each rod to . The lower end seats
-in a blind bore in a standing boss on the body's flat floor. The upper end enters
-the matching cap boss. The bosses share the same XY axis and are wider than the
-float bore, so they define its travel stops. The floor remains uncut beneath
-the lower rod seat. Rod end clearance is; the cap must seat on its gasket.
+The four magnet-centre stations are **45.7, 99.7, 153.7 and 207.7 mm** in appliance Z. They are 54 mm apart. Calibrate the directional crossings with the actual float and liquid before potting. A change to the printed heights requires a revised reservoir.
 
-The magnet-center travel is in the assembled
-frame. Four provisional reed centers are **
-mm**, at pitch, spanning that whole travel. These accessible CAD stations
-are seeds for calibration, not quarter-volume measurements or final full/empty control
-thresholds.
+## Reed seats and wiring
 
-## Reed channel and wiring
+The baseline is the switch seat used on the carbonator reed bridge. Each reservoir seat accepts a 14 × 2.5 mm wrapped envelope. It is 2.8 mm wide, 14.3 mm tall at the bearing surface and 3.25 mm deep. The switch centre sits 5.25 mm outside the reservoir wall. The bottom of the pad and the roofs of the seat and cross notches rise at 45° in the mouth-up print orientation.
 
-Each column has vertical reeds, four signal conductors and
-one common return in BNTECHGO 22 AWG black silicone 5P ribbon. Solder and lace
-the column after [liquid calibration](../magnetic-float/all-aero/installation.md#reed-calibration)
-sets its positions. The 14 × 2.5 mm CAD capture envelope includes glass, tape
-and lead room; it is not a claim about the MDSR-7's glass dimensions.
+Lay the four signal wires and continuous common flat in the neighbouring 9.55 × 2.3 mm groove. Solder and sleeve every joint. The lower notch of each seat reaches the common lane. Its upper notch reaches the corresponding signal lane behind the passing conductors. Keep the joints clear of the glass and check continuity and switching before covering the pad. Burnish 3M 425 onto the lands around all four openings and the groove. The foil spans the glass with 0.75 mm nominal clearance. Repeat the electrical checks with the foil on.
 
-The foam shell's channel is a three-sided box projecting outward from the
-reservoir's far wall, centered on the same +Y rod/reed plane. It is open at the
-top and has a bottom shelf. The column drops into this dry channel after the
-foam pour has cured; it is mechanically captured by the shelf, sides and equipment lid.
-It is not embedded in foam. Reservoir A's ribbon rises vertically through a
-straight passage through the equipment lid,
-directly above its reed channel at appliance X−32.5/Y458.3. Its upper mouth
-is on the Z253.4 lid face; the ribbon's bends and jogging are dressed above
-that face. Reservoir B's five conductors
-leave through a fore side window with a nominal 8 × 6 mm clear cable opening.
-In appliance coordinates that opening spans X−36.5…−28.5 at Y182.6 and
-Z227.4…233.4. Its self-supporting roof peaks at Z241.65, below the raised
-Z245.85 shell rim. Mask the complete opening, including its roof, for the pour.
-Feed the free upper ends through the window before making their lid-side
-terminations. The channel
-continues upward to its open mouth beneath the equipment lid. Its backing
-separates it from the foam cavity; an exterior foil cable collar closes the
-window around the conductors. Their external route rises beside the PCB:
-four signals reach J7 and the continuous common reaches the existing
-reed-common WAGO.
+Bring the free leads up through the foam during the pour. A leaves through the existing lid bore at appliance X−32.5, Y458.3. B exits the peaked shell window at Y182.6, between X−36.5 and −28.5. Close the window around the leads for the pour and keep A's free ends clear of the lid seat. Complete J6, J7 and B's common junction after threading.
 
 The fluid draw is a dip tube down through the reservoir's own cap
 ([floor and dip tube](floor-and-dip-tube.md)).
@@ -96,11 +56,7 @@ On the bench, removing the reservoir's own cap releases the rod's upper
 register. Lift the rod and float out of the lower boss, or leave the rod
 standing and lift the float off it.
 
-To withdraw a reed column, remove the equipment lid and release its five upper
-wire ends from their lid-side terminations. For B, feed the free ends back
-through the fore side window, then lift the column through the raised channel
-mouth. The column does not pass through the cable window. For A, feed the
-free ends back through the lid bore as needed before lifting its column.
+The switches, their taps and the leads below the foam surface are permanent after cure. The exposed lead ends and board-side terminations remain accessible. Verify rise and fall through all four stations on each reservoir before the pour and again after cure.
 
 Reservoir leak acceptance applies to the reservoir prints that were tested; it does not establish foam-float immersion,
 pressure life or flavor compatibility.

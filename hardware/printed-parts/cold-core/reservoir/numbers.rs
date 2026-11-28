@@ -272,6 +272,55 @@ pub fn rod_length() -> f64 {
 
 // --- Level sensing -----------------------------------------------------------------------------
 
+/// An open groove next to the four seats takes the five 1.7 mm insulated conductors laid flat.
+pub const LEAD_PITCH: f64 = 1.85;
+pub const LEAD_COUNT: usize = core::REEDS_PER_RESERVOIR + 1;
+pub const LEAD_WALL: f64 = 1.6;
+pub const LEAD_GROOVE_DEPTH: f64 = 2.3;
+pub const FOIL_LAND: f64 = 3.;
+/// Nominal radius of the locally sleeved switch lead between glass and ribbon.
+pub const SWITCH_LEAD_RADIUS: f64 = 0.5;
+
+pub fn seat_width() -> f64 {
+    core::REED_DIAMETER + 2. * catalog::fits().slip
+}
+
+pub fn seat_length() -> f64 {
+    core::REED_LENGTH + 2. * catalog::fits().slip
+}
+
+pub fn pad_face() -> f64 {
+    core::REED_COLUMN_AXIS_X - core::REED_DIAMETER / 2. + core::reed_seat_depth(&catalog::fits())
+}
+
+pub fn lead_groove() -> [f64; 2] {
+    let start = ROD_Y + seat_width() / 2. + LEAD_WALL;
+    [start, start + LEAD_COUNT as f64 * LEAD_PITCH + 2. * catalog::fits().slip]
+}
+
+pub fn pad_sides() -> [f64; 2] {
+    [ROD_Y - seat_width() / 2. - FOIL_LAND, lead_groove()[1] + FOIL_LAND]
+}
+
+pub fn pad_top() -> f64 {
+    outer_z()[1] - core::REED_END_LAND
+}
+
+/// First lane is the common. A signal joins the free lane closest to the switch
+/// as the bundle grows toward the top. The short leads cross beneath the ribbon.
+pub fn wire_lane(station: usize, signal: bool) -> f64 {
+    let lane = if signal { core::REEDS_PER_RESERVOIR - station } else { 0 };
+    lead_groove()[0] + catalog::fits().slip + (lane as f64 + 0.5) * LEAD_PITCH
+}
+
+pub fn wire_axis_x() -> f64 {
+    pad_face() - LEAD_GROOVE_DEPTH / 2.
+}
+
+pub fn switch_lead_x() -> f64 {
+    core::REED_COLUMN_AXIS_X - core::REED_DIAMETER / 2. + SWITCH_LEAD_RADIUS + catalog::fits().slip
+}
+
 /// The float's magnet centre between its end stops: the bosses are wider than the float's bore, so
 /// it rests on the anchor boss and rises to the register boss.
 pub fn float_magnet_travel_z() -> [f64; 2] {

@@ -1,61 +1,61 @@
 {
-  "base_settings_sha256": "43f948c18fbb288eb5a8c1230069f1b307e0ab0e92e8d412dde1ca392fb690da",
+  "base_settings_sha256": "dc826f9b8c2bee818f19ff46d6f1fa6d270e7f02424020f09c03cf43cab4727c",
   "material": "Bambu PETG Translucent Clear",
   "minimum_emitted_bead_edge_margin_mm": 70.0,
   "parts": [
     {
       "body_count": 1,
-      "model_sha256": "dfddb07ff1b3e594a694e9701d6a103e082addcab1deabb2e99b0362242f9092",
+      "model_sha256": "20b6e0c4f12c313d6aeddddf96dafe1a37a4b399ffc1b94263f91487503a20a8",
       "name": "reservoir-left",
       "object_id": 2401,
       "plate": 1,
       "plate_bounds_mm": [
         [
-          124.01903915405273,
+          120.39403915405273,
           89.75,
           0.0
         ],
         [
-          200.98096084594727,
+          204.60596084594727,
           230.25,
           199.89999389648438
         ]
       ],
       "print_orientation": "mouth up",
       "source": "hardware/printed-parts/cold-core/reservoir/reservoir-left.step",
-      "step_sha256": "c263b216fbdf4d8d7eeb22bbdbb2f5469a598aec267048d31a58b4425f83aca7",
-      "stl_sha256": "58489e732352dc57132485cc98a15cf033a40d52c929b83d81cfb634fd7ea101",
-      "triangles": 9558,
+      "step_sha256": "9827f2108ca5e968e82644134016f2f5d89d55081ceb42c1f073abd48913806d",
+      "stl_sha256": "aa063c6dfda2770344e9b7d3661f9aa303d3ce352435cb012d54c3dda6bddfb0",
+      "triangles": 9838,
       "watertight": true
     },
     {
       "body_count": 1,
-      "model_sha256": "5ccb21081b987cfddbef381bdea5171a5bd5cec2d3f06cd806d06f77a5b52073",
+      "model_sha256": "b64214d3ac86372915946e32123d8e7e2922fd8868c1e36eb107dd28671f51a2",
       "name": "reservoir-right",
       "object_id": 2402,
       "plate": 2,
       "plate_bounds_mm": [
         [
-          124.01903915405273,
+          120.39403915405273,
           89.75,
           0.0
         ],
         [
-          200.98096084594727,
+          204.60596084594727,
           230.25,
           199.89999389648438
         ]
       ],
       "print_orientation": "mouth up",
       "source": "hardware/printed-parts/cold-core/reservoir/reservoir-right.step",
-      "step_sha256": "92d7f3157a5dea02205cf031178bf3dade7005075d78914e66afccef39cd35b6",
-      "stl_sha256": "cffce729a02e9fcdd72a1ec1ff984eb69e57f3a05a0943e1b520a8ed98138be1",
-      "triangles": 9558,
+      "step_sha256": "6d7e042abc61d5cd605df420d172f99041029efdeeffe799aa2dc39684384636",
+      "stl_sha256": "bf4b9b2715923a59cafb58938650a9e6e32b987d62162c4e50fbe07c767e79c6",
+      "triangles": 9838,
       "watertight": true
     },
     {
       "body_count": 1,
-      "model_sha256": "e1719ab1e0b447b42931d540cf87fe5100dc0c4d658921bf4b65290c7ef6d08c",
+      "model_sha256": "1246aaee95ff26c82b17068d3b43078ee46f920a9cc03be4637a14d6b9eeeb18",
       "name": "reservoir-cap-left",
       "object_id": 2403,
       "plate": 3,
@@ -80,7 +80,7 @@
     },
     {
       "body_count": 1,
-      "model_sha256": "cdc6346c60e0a2f337b3a3193bc923370798518e9bd013d89a18308670d8af4f",
+      "model_sha256": "a083977aebce29b490f73f2766c0fe639d7abdd860f9969cb3fc7c804c79a879",
       "name": "reservoir-cap-right",
       "object_id": 2404,
       "plate": 3,
@@ -107,7 +107,7 @@
   "plate_count": 3,
   "plates": [
     {
-      "enable_support": "1",
+      "enable_support": "0",
       "evidence": "prints/2026-10-26-mark1-left-engineering-flow105-overlap50-temp260-left08-z000/physical-result/physical-result.json",
       "infill_wall_overlap": "50%",
       "object_settings": {},
@@ -121,7 +121,7 @@
       "settings_sha256": "f3eb5aa95b28b5a436161cd8cbf36a653b661daeba417a9a0a427e93aab58889"
     },
     {
-      "enable_support": "1",
+      "enable_support": "0",
       "evidence": "prints/2026-10-25-mark1-right-engineering-flow105-overlap30-temp260-left08-z000/physical-result/physical-result.json",
       "infill_wall_overlap": "30%",
       "object_settings": {
@@ -140,9 +140,7 @@
       "enable_support": "0",
       "evidence": "prints/2026-10-26-mark1-lids-flush-grips-no-supports/native-review.json",
       "infill_wall_overlap": "50%",
-      "object_settings": {
-        "enable_support": "0"
-      },
+      "object_settings": {},
       "plate": 3,
       "project_origin_mm": [
         0.0,
@@ -154,7 +152,7 @@
     }
   ],
   "project": "reservoir.3mf",
-  "project_sha256": "4b80befa4c42da5e45e3c244b866cd8385d115561169f98ea529df279738001e",
+  "project_sha256": "bb51fd4dc5ee2986f8c547ea1ed436dd3a952449402eff26921e04f8abd52556",
   "recipe": "print-settings.json",
   "scope": "Current CAD and selected native recipes. Historical water holds belong to the identified articles."
 }

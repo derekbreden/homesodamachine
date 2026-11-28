@@ -4,8 +4,7 @@
   "INNER_ROOT_HELD": "cold-core/",
   "INNER_FOAM": [
     "foam-shell",
-    "foam-cap-lid-top",
-    "foam-cap-bottom"
+    "foam-cap-lid-top"
   ],
   "BACK_TOP_INLET_HEADER": [
     "water-split",

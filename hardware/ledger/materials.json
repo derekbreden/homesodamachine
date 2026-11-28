@@ -29,7 +29,10 @@
           "componentGroups": [
             {
               "name": "Wiring",
-              "bodyPrefixes": ["wire-", "terminal-"]
+              "bodyPrefixes": [
+                "wire-",
+                "terminal-"
+              ]
             }
           ]
         }
@@ -1859,21 +1862,6 @@
         "foam cap lid top",
         "Foam cap lid top",
         "V-B return tube clip"
-      ]
-    },
-    {
-      "id": "HSM-0021",
-      "description": "Cold-core insulation cap \u00b7 bottom",
-      "shortName": "Insulation bottom cap",
-      "kind": "manufactured",
-      "models": [
-        {
-          "file": "printed-parts/cold-core/foam-cap/foam-cap-bottom.step"
-        }
-      ],
-      "aliases": [
-        "foam cap bottom",
-        "Foam cap bottom"
       ]
     },
     {
@@ -5624,7 +5612,7 @@
       ],
       "bom": {
         "source": "assembly/cold-core.md",
-        "scope": "Reservoir A reed column, continuous common, signal ribbon and lacing, with free board ends for lid threading. The board housing is completed after threading.",
+        "scope": "Reservoir A reed harness with four fixed switches, insulated taps and five leads. Seal the seats with 3M 425 before potting and leave the connector ends free for threading.",
         "items": [
           {
             "material": "HSM-0036",
@@ -5664,7 +5652,7 @@
       ],
       "bom": {
         "source": "assembly/cold-core.md",
-        "scope": "Reservoir B reed column with its paired J7 ribbon and free carbonator connection branch. The carbonator reeds belong to the instrumented vessel. Thread the reservoir leads before completing the shared board housing and common junction.",
+        "scope": "Reservoir B reed harness with four fixed switches, insulated taps and five leads. Seal the seats with 3M 425 before potting and leave the connector ends free for threading.",
         "items": [
           {
             "material": "HSM-0036",
@@ -10193,7 +10181,7 @@
       ],
       "bom": {
         "source": "assembly/cold-core.md",
-        "scope": "Closed reservoir body and gasketed cap with its captive float and guide, liquid and air grips, and closure hardware. This unit moves into the casing before continuous tubes are fitted during body-side installation. The dry external reed column is installed after the foam cure.",
+        "scope": "Closed reservoir body and gasketed cap with its captive float and guide, liquid and air grips, and closure hardware. This unit moves into the casing before continuous tubes are fitted during body-side installation. The four proved reeds and their sleeved taps are foiled to the reservoir before potting.",
         "items": [
           {
             "material": "HSM-0026",
@@ -10243,6 +10231,22 @@
             "quantity": 6,
             "unit": "ea",
             "note": "Screws through the reservoir cap and gasket."
+          },
+          {
+            "material": "HSM-0348",
+            "quantity": 1,
+            "unit": "ea",
+            "bodies": [
+              "../../terminal-J6",
+              "../../wire-J6-GND",
+              "../../wire-J6-RA1",
+              "../../wire-J6-RA2",
+              "../../wire-J6-RA3",
+              "../../wire-J6-RA4",
+              "../../wire-J6-earth-1",
+              "../../wire-J6-earth-2",
+              "../../wire-J6-earth-3"
+            ]
           }
         ]
       }
@@ -10269,7 +10273,7 @@
       ],
       "bom": {
         "source": "assembly/cold-core.md",
-        "scope": "Closed reservoir body and gasketed cap with its captive float and guide, liquid and air grips, and closure hardware. This unit moves into the casing before continuous tubes are fitted during body-side installation. The dry external reed column is installed after the foam cure.",
+        "scope": "Closed reservoir body and gasketed cap with its captive float and guide, liquid and air grips, and closure hardware. This unit moves into the casing before continuous tubes are fitted during body-side installation. The four proved reeds and their sleeved taps are foiled to the reservoir before potting.",
         "items": [
           {
             "material": "HSM-0025",
@@ -10319,6 +10323,27 @@
             "quantity": 6,
             "unit": "ea",
             "note": "Screws through the reservoir cap and gasket."
+          },
+          {
+            "material": "HSM-0349",
+            "quantity": 1,
+            "unit": "ea",
+            "bodies": [
+              "../../terminal-J7",
+              "../../wire-J7-GND",
+              "../../wire-J7-RB1",
+              "../../wire-J7-RB2",
+              "../../wire-J7-RB3",
+              "../../wire-J7-RB4",
+              "../../wire-J7-earth-1",
+              "../../wire-J7-earth-2",
+              "../../wire-J7-earth-3",
+              "../../wire-J7-earth-4",
+              "../../wire-J7-CLO",
+              "../../wire-J7-CHI",
+              "../../wire-J7-carb-earth-1",
+              "../../wire-J7-carb-earth-2"
+            ]
           }
         ]
       }
@@ -10346,7 +10371,7 @@
       ],
       "bom": {
         "source": "assembly/cold-core.md",
-        "scope": "Instrumented carbonator and coil, fitted reservoirs, potted continuous fluid lines, cured insulation, dry reed columns and their looms, and the closed casing with its prepared equipment lid. This unit moves to warm-side equipment installation; the controller, water pump, V-B and distribution junctions are installed afterward. Free lines and leads remain supported for those handoffs.",
+        "scope": "Instrumented carbonator and coil, fitted reservoirs, potted continuous fluid lines, cured insulation, foiled reservoir reed seats and their outgoing leads, and the closed casing with its prepared equipment lid. This unit moves to warm-side equipment installation; the controller, water pump, V-B and distribution junctions are installed afterward. Free lines and leads remain supported for those handoffs.",
         "items": [
           {
             "material": "HSM-0554",
@@ -10377,14 +10402,6 @@
             "unit": "ea",
             "bodies": [
               "foam-cap-lid-top"
-            ]
-          },
-          {
-            "material": "HSM-0021",
-            "quantity": 1,
-            "unit": "ea",
-            "bodies": [
-              "foam-cap-bottom"
             ]
           },
           {
@@ -10469,43 +10486,28 @@
             "material": "HSM-0132",
             "quantity": 20,
             "unit": "ea",
-            "note": "Shell-face closure inserts, ten under each cap face."
-          },
-          {
-            "material": "HSM-0348",
-            "quantity": 1,
-            "unit": "ea",
+            "note": "Shell-face closure inserts, ten under each cap face.",
             "bodies": [
-              "../../terminal-J6",
-              "../../wire-J6-GND",
-              "../../wire-J6-RA1",
-              "../../wire-J6-RA2",
-              "../../wire-J6-RA3",
-              "../../wire-J6-RA4",
-              "../../wire-J6-earth-1",
-              "../../wire-J6-earth-2",
-              "../../wire-J6-earth-3"
-            ]
-          },
-          {
-            "material": "HSM-0349",
-            "quantity": 1,
-            "unit": "ea",
-            "bodies": [
-              "../../terminal-J7",
-              "../../wire-J7-GND",
-              "../../wire-J7-RB1",
-              "../../wire-J7-RB2",
-              "../../wire-J7-RB3",
-              "../../wire-J7-RB4",
-              "../../wire-J7-earth-1",
-              "../../wire-J7-earth-2",
-              "../../wire-J7-earth-3",
-              "../../wire-J7-earth-4",
-              "../../wire-J7-CLO",
-              "../../wire-J7-CHI",
-              "../../wire-J7-carb-earth-1",
-              "../../wire-J7-carb-earth-2"
+              "M5-insert-top-1",
+              "M5-insert-top-2",
+              "M5-insert-top-3",
+              "M5-insert-top-4",
+              "M5-insert-top-5",
+              "M5-insert-top-6",
+              "M5-insert-top-7",
+              "M5-insert-top-8",
+              "M5-insert-top-9",
+              "M5-insert-top-10",
+              "M5-insert-bottom-1",
+              "M5-insert-bottom-2",
+              "M5-insert-bottom-3",
+              "M5-insert-bottom-4",
+              "M5-insert-bottom-5",
+              "M5-insert-bottom-6",
+              "M5-insert-bottom-7",
+              "M5-insert-bottom-8",
+              "M5-insert-bottom-9",
+              "M5-insert-bottom-10"
             ]
           },
           {
@@ -11634,6 +11636,48 @@
           "title": "Fastener specification",
           "path": "ledger/bom.md"
         }
+      ]
+    },
+    {
+      "id": "HSM-0586",
+      "description": "Reservoir pour hold-down rail \u00b7 left",
+      "shortName": "Left pour rail",
+      "kind": "tooling",
+      "models": [
+        {
+          "file": "printed-parts/cold-core/foam-shell/pour-rail-left.step"
+        }
+      ],
+      "documents": [
+        {
+          "title": "Potting fixture and assembly",
+          "path": "assembly/cold-core.md"
+        }
+      ],
+      "aliases": [
+        "cold-core left hold-down",
+        "pour-rail-left"
+      ]
+    },
+    {
+      "id": "HSM-0587",
+      "description": "Reservoir pour hold-down rail \u00b7 right",
+      "shortName": "Right pour rail",
+      "kind": "tooling",
+      "models": [
+        {
+          "file": "printed-parts/cold-core/foam-shell/pour-rail-right.step"
+        }
+      ],
+      "documents": [
+        {
+          "title": "Potting fixture and assembly",
+          "path": "assembly/cold-core.md"
+        }
+      ],
+      "aliases": [
+        "cold-core right hold-down",
+        "pour-rail-right"
       ]
     }
   ]

@@ -5,11 +5,7 @@ it, both flavour reservoirs, every fitting made up on every port, and the lines 
 them. Built by [`cold_core_assembly.rs`](cold_core_assembly.rs) →
 `cold-core-assembly.step`, shown at [`/3d`](https://homesodamachine.com/3d).
 
-[`printed-parts/cold-core/foam-assembly`](/hardware/printed-parts/cold-core/foam-assembly/) is
-the same stack one frame out — three casing pieces, the faces the enclosure loads and stands
-its own bodies off. The whole machine places THAT, as one solid with a port table. Neither
-model supersedes the other.
-
+[The casing](../printed-parts/cold-core/foam-shell/README.md) locates the carbonator, reservoirs and equipment deck in the appliance. The [pour setup](https://homesodamachine.com/3d#step:cold-core-layout%2Fcold-core-pour.step) shows the open shell with both rails bolted to its rim. The [fit measurements](pour-and-floor-fit.json) cover the eight contact points, the installed reed banks and the ten enclosure counterbores.
 
 ## Generated geometry
 
@@ -36,7 +32,7 @@ writes fine models and presentations for both the casing and the installed inter
 
 ## Frame
 
-The foam shell's own: Z up, with its floor's outer face at Z0 and its rim at
+The foam shell's own: Z up, with its flat underside at Z−17.60 and its rim at
 `_cold_core_interface.foam_shell_rim_z` (225.85 mm). The internal vessel and
 reservoir layout retains its 213.4 mm upper datum. `foam_assembly.stack_floor_z`
 and `.cap_face_z` are the two planes the appliance reads off the casing.
@@ -51,8 +47,8 @@ through the equipment lid.
 
 | | |
 |---|---|
-| foam stack | taller shell, top equipment lid and open-topped bottom cap — loaded from `foam-assembly` |
-| closure hardware | twenty M5 × 100 screws; ten in each shell face |
+| foam stack | flat-bottom shell and top equipment lid — loaded from `foam-assembly` |
+| closure hardware | ten M5 × 100 screws from the equipment lid and ten from the enclosure floor into the shell |
 | B-fill guide | Independent holder located by the pour offcut and held by the cured foam. The final tube feeds from the front after the lid seats. [Assembly](../assembly/cold-core.md#7-close-and-populate-the-top-lid) |
 | carbonator | 5" × 0.065" 316 tube, two 1/4" endcap plates recessed one thickness in, the 1/8" 316L float rod between their blind registers |
 | carbonator fittings | two TAISHER street elbows on the top plate's ports and two neoFit AME4-N2-E push-fit male elbows on the bottom plate's; the SV-125 and its shroud on port 4 |
@@ -61,7 +57,7 @@ through the equipment lid.
 | coil | the wrap as an exact helix on the carbonator's own radius, and both tails to their slot stations |
 | inlet jet | nominal 316 cap, Ø9.5 × 2 mm with a 1/16-inch passage, on the top water elbow's male tip |
 | reservoir internals | both rods, both floats, six flush TPU grips and two independent air tubes |
-| sensing | ten reeds — two on the bridge, four per reservoir — and both 1-wire probes |
+| sensing | two carbonator bridge reeds, four foiled seats per reservoir, and both 1-wire probes |
 | collets | one PP010822E water adapter on the top water elbow |
 
 The [carbonator closure-assembly drawing](carbonator-vessel-weldment-drawing.pdf)

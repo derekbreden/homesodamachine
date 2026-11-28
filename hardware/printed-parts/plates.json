@@ -79,16 +79,6 @@
     ]
   },
   {
-    "id": "foam-cap-bottom",
-    "label": "Cold-core bottom cap",
-    "scope": "machine",
-    "material": "HSM-0021",
-    "filament": "PET-GF",
-    "thumbnail": "/parts/plates/foam-cap-bottom.webp",
-    "href": "/parts#material:HSM-0021?view=print",
-    "parts": [{"label": "Cold-core bottom cap", "material": "HSM-0021"}]
-  },
-  {
     "id": "funnel-frame",
     "label": "Funnel frame",
     "scope": "machine",

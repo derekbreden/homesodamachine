@@ -1,41 +1,7 @@
-//! The foam shell's own numbers, in millimetres, in the shell's frame: Z up from its base, X along
-//! its length with the front wall at −X, the carbonator's axis on Z. They are the reservoir
-//! pockets' walls, the carbonator's support ring, reservoir B's reed cable outlet, and the shell's
-//! ports: the evaporator copper's feed-throughs and the CO2 inlet's reach. The casing's stock,
-//! pockets, clamp stack and reed channels are the cold core's interface's, and the shell takes
-//! them from there. The cold core's assemblies and its internal routes take the ports from here.
+//! Dimensions in the cold-core frame for the carbonator support, the reservoir B
+//! cable exit and the tubing that penetrates the shell. The front wall is at −X.
 use hsm_cold_core_catalog as catalog;
 use hsm_cold_core_interface as core;
-
-// --- The reservoir pockets' walls --------------------------------------------------------------
-
-/// Where each pocket's centreward wall hands off from its middle arc, which wraps the carbonator
-/// and coil, to the transition arcs that swing it out to the pocket's ±Y walls.
-pub const POCKET_CENTERWARD_ARC_TRANSITION_Y: f64 = 60.;
-/// The middle arc's cavity face: the pockets' centreward arc.
-pub const ARC_CAVITY_RADIUS: f64 = core::POCKET_CENTERWARD_ARC_OUTER_RADIUS;
-/// The transition arcs' centre: along X the mating profile's datum, independent of the stock
-/// outside the cavity; across Y halfway between the hand-off and the pocket's ±Y wall.
-pub const TRANSITION_CENTER_X: f64 = 56.655020677894306;
-pub const TRANSITION_CENTER_Y: f64 =
-    (core::BAG_POCKET_Y_INNER_MAX + POCKET_CENTERWARD_ARC_TRANSITION_Y) / 2.;
-
-/// Where the middle arc's cavity face hands off to the transition arcs, along X.
-pub fn middle_cavity_x() -> f64 {
-    (ARC_CAVITY_RADIUS.powi(2) - POCKET_CENTERWARD_ARC_TRANSITION_Y.powi(2)).sqrt()
-}
-
-/// A transition arc's cavity face: from its centre to both of its ends, the middle arc's and the
-/// ±Y wall's, which stand at the same X.
-pub fn transition_cavity_radius() -> f64 {
-    let chord_half_y = (core::BAG_POCKET_Y_INNER_MAX - POCKET_CENTERWARD_ARC_TRANSITION_Y) / 2.;
-    ((TRANSITION_CENTER_X - middle_cavity_x()).powi(2) + chord_half_y.powi(2)).sqrt()
-}
-
-/// A transition arc's apex, its cavity face's nearest reach toward the carbonator, along X.
-pub fn transition_apex_x() -> f64 {
-    TRANSITION_CENTER_X - transition_cavity_radius()
-}
 
 // --- The carbonator's support ring -------------------------------------------------------------
 
@@ -43,8 +9,8 @@ pub fn transition_apex_x() -> f64 {
 /// inner face a ring's width in, its foot on the floor and its top under the carbonator's rim.
 pub const SUPPORT_RING_OUTER_RADIUS: f64 = core::CARBONATOR_COIL_ENVELOPE_RADIUS;
 pub const SUPPORT_RING_INNER_RADIUS: f64 = SUPPORT_RING_OUTER_RADIUS - core::SUPPORT_RING_RADIAL_WIDTH;
-pub const SUPPORT_RING_BOTTOM_Z: f64 = core::WALL_AND_FLOOR_THICKNESS;
-pub const SUPPORT_RING_TOP_Z: f64 = SUPPORT_RING_BOTTOM_Z + core::CARBONATOR_SUPPORT_RING_HEIGHT;
+pub const SUPPORT_RING_BOTTOM_Z: f64 = core::SHELL_FLOOR_Z + core::FLOOR_THICKNESS;
+pub const SUPPORT_RING_TOP_Z: f64 = core::FLOOR_THICKNESS + core::CARBONATOR_SUPPORT_RING_HEIGHT;
 /// The slots the pour reaches the floor under the carbonator through, and each one's width in
 /// degrees.
 pub const SLOT_COUNT: usize = 4;
@@ -66,19 +32,16 @@ pub fn slot_spans() -> [[f64; 2]; SLOT_COUNT] {
 
 // --- Reservoir B's reed cable outlet -----------------------------------------------------------
 
-/// Reservoir B's reed cable turns out of the top of its channel through a peaked window in the
-/// front face, below the rim, before the top cap seats. The window drops this far below the
-/// pockets' top, and its straight sides run on this far above it before its roof peaks across
-/// the channel's width, which it prints over without support.
+/// The five reservoir B leads leave the poured core through a peaked window.
+/// Its straight flanks start below the shoulder and the roof closes above them.
 pub const REED_B_OUTLET_DEPTH: f64 = 6.;
 pub const REED_B_OUTLET_SHOULDER_RISE: f64 = 0.25;
-/// The window's axis: the reed column's, in plan.
+/// The window lines up with the reed bank in plan.
 pub const REED_B_OUTLET_AXIS: [f64; 2] = [-core::REED_COLUMN_AXIS_X, core::LEVEL_ROD_Y];
 pub const REED_B_OUTLET_BOTTOM_Z: f64 = core::FOAM_SHELL_OUTER_HEIGHT - REED_B_OUTLET_DEPTH;
 pub const REED_B_OUTLET_SHOULDER_Z: f64 = core::FOAM_SHELL_OUTER_HEIGHT + REED_B_OUTLET_SHOULDER_RISE;
 pub const REED_B_OUTLET_PEAK_Z: f64 = REED_B_OUTLET_SHOULDER_Z + 2. * core::REED_Y_HALF_W;
-/// The window's cutter runs from past the front face, by this much, to the reed column's axis;
-/// the reed cavity stays behind the mouth.
+/// The cutter extends this far past the front face and ends inside the shell.
 pub const REED_B_OUTLET_OVERCUT: f64 = 1.;
 pub const REED_B_OUTLET_MIN: [f64; 3] = [
     -core::OUTER_SHELL_X_LENGTH / 2. - REED_B_OUTLET_OVERCUT,

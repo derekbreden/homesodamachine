@@ -9,7 +9,6 @@
     "back-bottom",
     "foam-shell",
     "foam-cap-lid-top",
-    "foam-cap-bottom",
     "funnel-frame",
     "small-petgf",
     "small-petg"
@@ -36,8 +35,7 @@
       "back-bottom",
       "funnel-frame",
       "foam-shell",
-      "foam-cap-lid-top",
-      "foam-cap-bottom"
+      "foam-cap-lid-top"
     ],
     "reason": "Use the stock textured PEI compensation for PET-GF parts with a large contact area on the print bed."
   },
@@ -725,55 +723,37 @@
       ],
       "pose_reason": "Floor on the bed; the production shell retains its native upright pose. Tree(auto)/Default, localized PET-GF cooling and the plain seam painted into the seam channel's corner are saved in this entry."
     },
-    "foam-cap-bottom": {
+    "cold-core-pour-rails": {
       "printer": "Mark2",
       "nozzle": {
         "side": "left",
         "diameter_mm": 0.4,
         "flow": "Standard",
         "hardened": true,
-        "reason": "Smooth 2.38 mm cold-core casing: 0.42 mm outer and 0.45 mm inner lines at 0.24 mm layers, three loops from each boundary."
+        "reason": "The two removable hold-down rails print together in PET-GF."
       },
       "material": "Polymaker Fiberon PET-GF15, black",
       "settings": {
-        "wall_loops": {
-          "value": "3",
-          "reason": "Derek selected 2.38 mm standing walls, packed with six perimeter beads."
-        },
-        "wall_generator": {
-          "value": "classic",
-          "reason": "Three fixed-width perimeters from each wall boundary."
-        },
-        "sparse_infill_pattern": {
-          "value": "gyroid",
-          "reason": "Retain 15% gyroid in thicker regions."
-        },
         "enable_support": {
-          "value": "1",
-          "reason": "Support the ten M5 head-seat roofs with the cap-specific automatic normal/snug choice. Their pockets open outward for cleanup before hardware and foil; review every emitted contact."
-        },
-        "raft_first_layer_expansion": {
           "value": "0",
-          "reason": "Omit the extra initial support-foot flange on this wide cap so the complete bead envelope remains within the required bed border. Retain the automatically placed support bodies and contacts."
+          "reason": "The uninterrupted rail tops lie on the bed and the contact feet taper towards their tips."
         },
-        "support_type": {
-          "value": "normal(auto)",
-          "reason": "Only this cap: ten 5 mm high outward-open M5 head-seat roofs. Automatic tree placements spread their feet outside the required 20 mm bed border on the 282.4 mm wide cap, including the zero-extra-flange trial. Compact normal supports stay beneath these open head pockets; review all contacts and outward removal lanes before hardware or foil."
-        },
-        "support_style": {
-          "value": "snug",
-          "reason": "Confine this cap's normal support bodies to its ten short open M5 head-pocket ceilings, without large outside tree feet. This is a part-specific bed-footprint choice; all other casing pieces retain their own support settings."
+        "wall_loops": {
+          "value": "4",
+          "reason": "Four perimeters carry the arms and the screw seats at each wall boss."
         }
       },
-      "plate_border_mm": 20.0,
+      "spacing_mm": 10,
+      "plate_border_mm": 20,
       "parts": [
         {
-          "stl": "hardware/printed-parts/cold-core/foam-cap/foam-cap-bottom.stl",
-          "regions": "foam-cap-bottom",
-          "regions_file": "hardware/printed-parts/cold-core/foam-cap/fore-snap-print-regions.json"
+          "stl": "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.stl"
+        },
+        {
+          "stl": "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.stl"
         }
       ],
-      "pose_reason": "As exported: the open-topped cap stands on its flat outside floor. Its M5 head pockets open out through the perimeter before hardware and foil are fitted."
+      "pose_reason": "Both rails print on their upper faces with all eight feet upright."
     },
     "foam-cap-lid-top": {
       "printer": "Mark1",

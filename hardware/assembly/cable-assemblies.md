@@ -47,8 +47,7 @@ two 3P cover the one six-way wafer and reach four counts besides.
 
 A pair is two ribbons, not a spliced one: they are cut to the same length, laid edge to edge and
 dressed as one until the branch point. **Which ribbon carries which conductor is set by where the
-conductors part, not by the wafer's pin order** — J7's 5P is the five that climb reservoir B's reed
-channel together; J4's reserved IO23/IO27 contacts are unpopulated and its shared ground is retained. Where a pair overfills its wafer by one — J2 and J7 — the
+conductors part, not by the wafer's pin order** — J7's 5P is the five that climb reservoir B's reservoir wall together; J4's reserved IO23/IO27 contacts are unpopulated and its shared ground is retained. Where a pair overfills its wafer by one — J2 and J7 — the
 spare conductor is trimmed back at the housing and never crimped.
 
 A loom is cut to its longest leg and the shorter legs are peeled off the web early and trimmed.
@@ -120,11 +119,7 @@ stripe assignment is a proposed build convention, not an observation of the
 completed reference sample.
 
 The reservoir reed-column handoffs are **HSM-0348 J6** and **HSM-0349 J7**.
-Their soldered reservoir reeds and lacing move with the ribbon. Keep their
-board ends free until the columns and leads have passed through the cold-core
-lid. Complete the housings and J7 common junction there; the carbonator reed
-pair travels with **HSM-0554 instrumented carbonator** and joins J7 during
-core installation. Follow that threading order before the termination steps.
+Seat the reeds on their reservoirs before installing either assembly in the shell. Sleeve the splices, prove each switch, cover the seats and lead groove with 3M 425 and check the circuits through the finished tape. Leave the board ends free. Take A's through the lid bore and B's through the fore side window. Complete the housings and J7 common junction after threading. The carbonator reed pair travels with **HSM-0554 instrumented carbonator**.
 
 For each cable assembly in the schedule below:
 

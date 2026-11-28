@@ -64,8 +64,7 @@ pub fn reed_high_z() -> f64 {
 // --- The bridge ------------------------------------------------------------------------------
 
 /// The reed's mounting envelope: the MDSR-7-10-15's glass with its tape and leads.
-pub const REED_GLASS_LENGTH: f64 = 14.;
-pub const REED_GLASS_DIAMETER: f64 = 2.5;
+pub use casing::{REED_DIAMETER as REED_GLASS_DIAMETER, REED_LENGTH as REED_GLASS_LENGTH};
 
 /// The bridge's bore seats on the tube on the slip fit.
 pub fn inner_radius() -> f64 {
@@ -82,11 +81,11 @@ pub fn skirt_radius() -> f64 {
 /// What a wrap crossing the plateau clears the glass by. The plateau stands the supported-surface
 /// allowance further out, the room the lead groove's floor takes printing over its bridged
 /// strands, so the bore, the glass's bearing and the skirt stay where they are.
-pub const GLASS_CLEARANCE: f64 = 0.5;
+pub use casing::REED_FOIL_CLEARANCE as GLASS_CLEARANCE;
 
 /// The plateau's face off the tube's wall.
 pub fn pocket_depth() -> f64 {
-    REED_GLASS_DIAMETER + (GLASS_CLEARANCE + catalog::fits().supported_surface)
+    casing::reed_seat_depth(&catalog::fits())
 }
 
 pub fn plateau_radius() -> f64 {
@@ -103,7 +102,7 @@ pub fn pocket_width() -> f64 {
     REED_GLASS_DIAMETER + 2. * catalog::fits().slip
 }
 
-pub const POCKET_END_WALL: f64 = 3.;
+pub use casing::REED_END_LAND as POCKET_END_WALL;
 
 /// The plateau runs from below the low reed's pocket to above the high reed's.
 pub fn plateau_z_bottom() -> f64 {
@@ -133,7 +132,7 @@ pub fn bridge_z_top() -> f64 {
 /// its reed's leads into the groove.
 pub const LEAD_GROOVE_WIDTH: f64 = 5.6;
 pub const LEAD_GROOVE_Y: f64 = 5.4;
-pub const LEAD_NOTCH_LENGTH: f64 = 2.;
+pub use casing::REED_LEAD_NOTCH as LEAD_NOTCH_LENGTH;
 /// The land the plateau keeps outboard of the groove.
 pub const GROOVE_LAND: f64 = 1.5;
 

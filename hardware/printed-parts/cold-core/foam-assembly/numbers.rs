@@ -1,7 +1,6 @@
 //! The foam assembly's numbers: the cold core's casing as the machine seats it, and the cap's
 //! conduits as the casing presents them. The casing is its printed pieces in the shell's frame:
-//! the foam shell, the equipment lid turned a half turn onto the shell's rim, and the bottom
-//! closure under the shell's floor. A conduit is where a line or a cable leaves the stack: its
+//! the foam shell and the equipment lid turned a half turn onto the shell's rim. A conduit is where a line or a cable leaves the stack: its
 //! mouth on the lid's face, and the bore or the run below it, which the machine's own run to it
 //! continues. The cold core's assembly places the same pieces.
 use hsm_cold_core_catalog as catalog;
@@ -24,9 +23,8 @@ pub struct Piece {
     pub colour: catalog::Colour,
 }
 
-/// The casing: the shell where it is made, the lid with its face on the cap's face, and the
-/// bottom closure with its outer face on the stack's floor.
-pub fn pieces() -> [Piece; 3] {
+/// The casing: the shell where it is made, and the lid with its face on the cap's face.
+pub fn pieces() -> [Piece; 2] {
     let lid_height = core::foam_cap_lid_height(&cap::fits());
     [
         Piece {
@@ -41,13 +39,6 @@ pub fn pieces() -> [Piece; 3] {
             model: "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.npz",
             turn: 180.,
             lift: cap::face_z() - lid_height,
-            colour: cap::colour(),
-        },
-        Piece {
-            name: "foam-cap-bottom",
-            model: "hardware/printed-parts/cold-core/foam-cap/foam-cap-bottom.step.npz",
-            turn: 0.,
-            lift: cap::stack_floor_z(),
             colour: cap::colour(),
         },
     ]

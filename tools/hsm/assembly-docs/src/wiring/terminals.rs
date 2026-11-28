@@ -838,10 +838,14 @@ fn sensors(src: &Sources, at: &mut State, root: &Path) -> Result<()> {
                         axis = [0., 0., 1.];
                         basis = "Proposed insulated tap on the continuous carbonator-reed common, 2.8 mm beside the signal splice row and 3 mm below its capture envelope; local bare lead dressing nominal";
                     }
-                } else if label == "GND" {
-                    p = [c[0] - 2.8, c[1], z - 3.];
+                } else {
+                    let branch = if label == "GND" { "common" } else { "signal" };
+                    let (low, high) = at.part(&format!("{name}-{branch}-lead"))?.bounds()?;
+                    // The splice is the outward end of the horizontal sleeved lead.
+                    let radius = (high[2] - low[2]) / 2.;
+                    p = [low[0] + radius, if bank == "a" { high[1] } else { low[1] }, low[2] + radius];
                     axis = [0., 0., 1.];
-                    basis = "Proposed insulated tap on the continuous common spine, 2.8 mm along the channel width beside the reed axis and 3 mm below its capture envelope; local bare lead dressing nominal";
+                    basis = "Insulated splice in the reservoir's foil-covered ribbon groove; its location follows the printed seat and sleeved switch lead.";
                 }
                 put(
                     at,

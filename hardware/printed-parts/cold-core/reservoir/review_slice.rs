@@ -327,7 +327,7 @@ fn main() -> Result<()> {
         let body = names.iter().any(|n| n.as_str().is_some_and(|s| !s.starts_with("reservoir-cap-")));
         let (placement, cooling) = toolpaths(text, &ids, bed, margin, body.then_some(fans))?;
         ensure!(planned["enable_support"] != "0" || placement["support_move_count"] == 0,
-            "plate {i} emits support with the support-free cap recipe");
+            "plate {i} emits support with the support-free reservoir recipe");
         let support = faucet::read_json(&folder.join(format!("plate_{i}-supports.json")))?["summary"].clone();
         if support["bed_rooted_bodies"] != support["support_bodies"] || support["model_rooted_bodies"].as_i64() != Some(0) {
             bail!("plate {i}'s supports root on the model");

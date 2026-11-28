@@ -713,10 +713,11 @@ fn core(layout: &mut Layout, v: &Value) -> Result<(Vec<String>, Affine)> {
     let front = f(d, "rear_plane_y")?
         - f(d, "rear_seam_clear")?
         - (native_bounds.max.y - native_bounds.min.y + 2. * f(cd, "casing_foil_allowance")?);
-    let transform = translated(no_front, v3(0., front, 0.));
+    let seat = v3(0., front, f(cd, "installed_floor_z")?);
+    let transform = translated(no_front, seat);
     let envelope = bounds(layout.load(casing)?, &transform)?;
     layout.bounds.insert("foam-assembly".into(), envelope);
-    layout.station_seat("foam-assembly", v3(0., front, 0.));
+    layout.station_seat("foam-assembly", seat);
     layout.ports("foam-assembly", transform, &cd["ports"])?;
     let before = layout.instances.len();
     let names = layout.add(
@@ -866,6 +867,16 @@ fn pack(
     let foot = bounds(&course, &Affine::IDENTITY)?;
     let radius = f(cd, "corner_round_radius")?;
     let foil = f(cd, "casing_foil_allowance")?;
+    let anchors = cd["floor_anchors"].as_array().context("core attachment stations")?.iter()
+        .map(|xy| -> Result<_> {
+            let at = core_frame.point(v3(xy[0].as_f64().context("station x")?, xy[1].as_f64().context("station y")?, 0.));
+            Ok([at.x, at.y])
+        }).collect::<Result<Vec<_>>>()?;
+    pack.insert("core_floor".into(), json!({
+        "bounds": [foot.min.x, foot.max.x, foot.min.y, foot.max.y],
+        "radius": radius, "top": foot.min.z - f(cd, "floor_slide")?, "anchors": anchors,
+        "pass_radius": cd["screw_pass_radius"], "head_radius": cd["head_radius"], "head_depth": cd["head_depth"]
+    }));
     pack.insert(
         "core_stops".into(),
         json!([-1., 1.]

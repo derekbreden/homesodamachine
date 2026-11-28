@@ -25,7 +25,7 @@ fn fits() -> core::Fits {
 // --- The clamp screws ---------------------------------------------------------------------------
 
 /// The M5 socket-head cap screws that clamp the stack, one down through the lid and one up through
-/// the bottom closure at each of the casing's attachment stations: the shank and the head, and the
+/// the enclosure floor at each of the casing's attachment stations: the shank and the head, and the
 /// hex socket with the overrun its cutter takes past the head's face.
 pub mod clamp {
     use super::core;
@@ -48,13 +48,13 @@ pub struct Clamp {
     pub direction: f64,
 }
 
-/// The clamp screws, the lid's then the bottom closure's: the lid's heads seat in its counterbores
-/// under the cap's face and drive down, the closure's seat on its head pads and drive up.
+/// The clamp screws, the lid's then the enclosure floor's: the lid's heads seat in its counterbores
+/// and drive down. The lower screws seat in the enclosure floor and drive up.
 pub fn clamps() -> Vec<Clamp> {
     let fits = fits();
     let sides = [
         ("top", cap::face_z() - core::head_cbore_depth(&fits), -1.),
-        ("bottom", cap::stack_floor_z() + core::head_pad_height(&fits), 1.),
+        ("bottom", core::lower_screw_seat_z(&fits), 1.),
     ];
     let mut clamps = vec![];
     for (side, seat, direction) in sides {
@@ -63,6 +63,18 @@ pub fn clamps() -> Vec<Clamp> {
         }
     }
     clamps
+}
+
+/// Top mounting plane of the removable fixture, after the equipment lid comes off.
+pub fn pour_rail_top() -> f64 {
+    core::pour_rail_top(&fits())
+}
+
+/// In-place envelope of a heat-set insert after the PET-GF has flowed round its knurls.
+pub const INSERT_RADIUS: f64 = core::INSERT_POCKET_RADIUS;
+pub const INSERT_LENGTH: f64 = core::INSERT_LENGTH;
+pub fn insert_mouth(direction: f64) -> f64 {
+    if direction > 0. { core::SHELL_FLOOR_Z } else { core::foam_shell_rim_z(&fits()) }
 }
 
 // --- Level sensing ------------------------------------------------------------------------------
@@ -130,7 +142,7 @@ impl Reservoir {
         [self.side * reservoir::rod_x(), reservoir::ROD_Y, (low + high) / 2.]
     }
 
-    /// The reeds up the shell's channel beside the pocket, on the reed column's axis.
+    /// The reeds up the seats on the dry reservoir wall, on the reed column's axis.
     pub fn reeds(&self) -> [P3; core::REEDS_PER_RESERVOIR] {
         reservoir::reed_centres_z().map(|z| [self.side * core::REED_COLUMN_AXIS_X, core::REED_Y_CENTER, z])
     }

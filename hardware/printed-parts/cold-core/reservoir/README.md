@@ -5,8 +5,7 @@ Current bodies and matching caps carry the ASA Aero float guide at
 **20 mm inward from the wet far wall**. Use a 36 × 28 mm ASA Aero float with
 a midplane RC62 on the 3.175 mm rod.
 
-Each body stands on its pocket's floor with one flat 3 mm floor, full height, and its cap
-carries both mouths: the fill, and the dip tube the draw line becomes.
+Five lipped stands support each flat 3 mm reservoir floor. Four corbeled reed seats and a five-conductor groove print on the outside wall. Sleeve the switch connections, check switching with the actual float, and cover the pad with 3M 425 before the foam pour. The fixed 0.8 mm left nozzle prints both bodies mouth up with supports off. [Current slice review](slice-review.json)
 
 [Float installation and reed calibration](../magnetic-float/all-aero/installation.md) ·
 [Level sensing](level-sensing.md) · [Floor and dip tube](floor-and-dip-tube.md) ·
@@ -23,14 +22,9 @@ the insulation. [Open air tubes and grommets](vent.md) ·
 Print four [liquid-tube grips](reservoir-tube-grip.step) and two
 [air-tube grips](reservoir-air-grip.step) in TPU 90A per machine. The
 [approved review](https://github.com/derekbreden/homesodamachine/blob/2fe626524a2af57d1b057789d2359bd71bab89c9/hardware/printed-parts/cold-core/reservoir/tube-vent-proposal/README.md) defines their geometry;
-printed grip remains unqualified. Frozen print archives
-retain the geometry of their tested articles. A fresh lid slice is required
-for these countersunk ports.
+printed grip awaits a bench fit. The [October integration check](tube-grip-integration.json) covers the original flush seats and air paths. The [current three-plate slice](slice-review.json) includes both corbeled bodies and the matching caps.
 
-The [native integration check](tube-grip-integration.json) records the flush
-seats, open air paths, casing clearance and unchanged body geometry.
-
-## Current lid pair
+## Previously printed lid pair
 
 The [left/right open-port lids](prints/2026-10-26-mark1-lids-flush-grips-no-supports/README.md)
 are accepted as **Mark1 task 1379263645**, starting **23:52:01 CDT October 26**
@@ -105,10 +99,7 @@ and [native source](https://github.com/derekbreden/homesodamachine/blob/eca139d1
 identify this 30% print through Mark1's left **0.8 mm Standard** nozzle. The completed
 left water-hold article used Textured PEI.
 
-[reservoir.3mf](https://homesodamachine.com/print-archive/28bc36a87e2bc18a620492abcec3dfd787122283/reservoir.3mf) and [print-settings.json](print-settings.json)
-retain the **265/270 °C reference recipe** on the current left/right body/cap
-geometry. Its intentionally shortened task **1365626370** has a reported
-one-hour hold on October 23 and remains holding water on October 25.
+The [current Mark1 project](https://homesodamachine.com/print-archive/f412d8af00da811659e2cc24ab2d37e602aae767/reservoir.3mf) contains the left body, right body and cap pair on three plates. The [sliced archive](https://homesodamachine.com/print-archive/c2a42c2f1df5d6c61681b6cb5c4889092e39c7d4/reservoir.gcode.3mf) uses the saved per-plate settings. The earlier 265/270 °C reference article, task **1365626370**, had a reported one-hour hold on October 23 and still held water on October 25.
 [Physical result](https://github.com/derekbreden/homesodamachine/blob/eca139d1b8d5b45c1e6e73a818144b5683fae003/hardware/printed-parts/cold-core/reservoir/prints/2026-10-22-mark1-flow105-overlap30-right08-z000/physical-result/physical-result.json) ·
 [Wall-count comparison and installed presets](https://github.com/derekbreden/homesodamachine/blob/2fe626524a2af57d1b057789d2359bd71bab89c9/hardware/printed-parts/cold-core/reservoir/recipe-reviews/2026-10-22-flow105-overlap30/README.md).
 The [255/260 °C comparison](https://github.com/derekbreden/homesodamachine/blob/eca139d1b8d5b45c1e6e73a818144b5683fae003/hardware/printed-parts/cold-core/reservoir/prints/2026-10-24-mark1-flow105-overlap30-temp260-right08-z000/native-review.json)
@@ -127,17 +118,14 @@ Retain **0.30/0.24 mm** first/subsequent layers, **0.80 mm** nominal lines,
 **200/300 mm/s** outer/inner, with **250/200 mm/s** solid/top speeds; actual
 motion is flow/acceleration limited. Ordinary cooling is **10–20%**, first
 three layers off, with 90% local overhang cooling and auxiliary off. Random
-conditional scarf seams retain the May 15% gap. Automatic Tree/Default supports
-serve the current geometry.
+conditional scarf seams retain the May 15% gap. The corbeled bodies and the caps print with supports off.
 
 **No brim, zero added user Z trim and ironing Off** are explicit selections.
 The Engineering Plate trial emits **`G29.1 Z0`**; the Textured PEI reference
 emits stock **`G29.1 Z-0.02`** compensation.
 [Complete settings](print-settings.json) · [Printing guide](watertight-petg.md) ·
 [Project verification](reservoir.print.json) · [Native slice review](slice-review.json).
-The left body/cap plate estimates **5 h 42 min and 444 g**, with a **70.5 mm**
-minimum full-bead bed-edge inset. These are native estimates and path checks,
-not physical sealing results.
+The left and right body estimates are **5 h 31 min / 414 g** and **5 h 30 min / 413 g**. The cap pair takes **1 h 38 min / 119 g**. The smallest full-bead bed margin is 89.75 mm for either body and 80.52 mm for the caps.
 
 The 59° walls-only article, task **1364550539**, has [reported bottom leakage
 and a vertical-edge strand defect](https://github.com/derekbreden/homesodamachine/blob/eca139d1b8d5b45c1e6e73a818144b5683fae003/hardware/printed-parts/cold-core/reservoir/prints/2026-10-22-mark1-walls-t59-right08-z000/physical-result/physical-result.json).

@@ -1,0 +1,199 @@
+{
+  "scope": "One-time measurement of the assembled solids and the deposited print paths. Physical switching, liquid sealing, foam exclusion and joint loading require the new prints.",
+  "source_sha256": {
+    "hardware/cold-core-layout/cold-core-pour.step.npz": "36df66f5b9fa67fafae8f2081ef69b576d52944ac37b387ca4d43c0fa9169901",
+    "hardware/cold-core-layout/cold-core-assembly.scene.npz": "6059d7c78b49ec43453cabefe1b9988a4342c1e1583d01a77e081cc446bca2f3",
+    "hardware/manifold-layout/enclosure-assembly.step.mesh": "f34316cbd0d2109bf5280195b5e623684430bb0328a2ca6ad0104e6e6262be2a",
+    "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.npz": "b6d74e490b00d734fd385f04ceb38dd66e369d469e92458e32b542f030ed5f1e",
+    "hardware/printed-parts/enclosure/enclosure/enclosure-back-bottom.step.npz": "9869b0cc1c16c60846af35abac2de0dab14585b3353d6ef78e39e0f4922012e2"
+  },
+  "reservoirs": {
+    "supports_per_body": 5,
+    "nominal_foam_height_below_body_mm": 17.85,
+    "seats_measured": 8,
+    "installed_switch_heights_mm": [
+      45.7,
+      99.7,
+      153.7,
+      207.7
+    ],
+    "switch_to_seat_back_mm": 0,
+    "switch_to_foil_inner_face_mm": 0.75,
+    "intersecting_seat_envelopes": 0,
+    "installed_leads_checked": 10,
+    "lead_interference_with_own_reservoir_foil_or_shell_mm3": 0,
+    "lead_pair_interference_below_installed_z233_mm3": 0
+  },
+  "fixture": {
+    "rails": 2,
+    "existing_m5_wall_bosses_used": 8,
+    "contact_points": [
+      {
+        "cap": "a",
+        "core_xy_mm": [
+          126.2,
+          -54.5
+        ],
+        "foot_on_cap_mm2": 18.844,
+        "foot_over_stand_mm2": 18.844
+      },
+      {
+        "cap": "a",
+        "core_xy_mm": [
+          126.2,
+          54.5
+        ],
+        "foot_on_cap_mm2": 18.844,
+        "foot_over_stand_mm2": 18.844
+      },
+      {
+        "cap": "a",
+        "core_xy_mm": [
+          63.591,
+          -54.5
+        ],
+        "foot_on_cap_mm2": 18.844,
+        "foot_over_stand_mm2": 18.844
+      },
+      {
+        "cap": "a",
+        "core_xy_mm": [
+          63.591,
+          54.5
+        ],
+        "foot_on_cap_mm2": 18.844,
+        "foot_over_stand_mm2": 18.844
+      },
+      {
+        "cap": "b",
+        "core_xy_mm": [
+          -126.2,
+          -54.5
+        ],
+        "foot_on_cap_mm2": 18.844,
+        "foot_over_stand_mm2": 18.844
+      },
+      {
+        "cap": "b",
+        "core_xy_mm": [
+          -126.2,
+          54.5
+        ],
+        "foot_on_cap_mm2": 18.844,
+        "foot_over_stand_mm2": 18.844
+      },
+      {
+        "cap": "b",
+        "core_xy_mm": [
+          -63.591,
+          -54.5
+        ],
+        "foot_on_cap_mm2": 18.844,
+        "foot_over_stand_mm2": 18.844
+      },
+      {
+        "cap": "b",
+        "core_xy_mm": [
+          -63.591,
+          54.5
+        ],
+        "foot_on_cap_mm2": 18.844,
+        "foot_over_stand_mm2": 18.844
+      }
+    ],
+    "checks_against_shell_screws_caps_tubes_and_grips": 56,
+    "interference_mm3": 0,
+    "closest_tube_per_rail": [
+      {
+        "rail": "left",
+        "tube": "line-water-in",
+        "distance_mm": 3.803
+      },
+      {
+        "rail": "right",
+        "tube": "line-carb-water-out",
+        "distance_mm": 2.597
+      }
+    ]
+  },
+  "enclosure": {
+    "bottom_quadrants_overlap_mm3": 0,
+    "core_floor_overlap_mm3": [
+      0,
+      0
+    ],
+    "screw_size": "M5 × 100",
+    "through_bore_diameter_mm": 5.2,
+    "head_recess_diameter_depth_mm": [
+      9,
+      5.15
+    ],
+    "full_floor_thickness_mm": 8.05,
+    "head_bearing_stock_mm": 2.9,
+    "shell_underside_before_tightening_world_z_mm": 2.4,
+    "ray_sample_world_xy_mm": {
+      "front": [
+        [
+          60,
+          188.4
+        ],
+        [
+          0,
+          188.4
+        ],
+        [
+          -60,
+          188.4
+        ]
+      ],
+      "back": [
+        [
+          60,
+          459.2
+        ],
+        [
+          0,
+          459.2
+        ],
+        [
+          -56,
+          459.2
+        ],
+        [
+          84.4,
+          368.8
+        ],
+        [
+          -84.4,
+          368.8
+        ],
+        [
+          84.4,
+          433.8
+        ],
+        [
+          -84.4,
+          433.8
+        ]
+      ]
+    },
+    "all_station_world_z_mm": {
+      "through_axis": [],
+      "counterbore_shoulder": [
+        -0.85,
+        2.05
+      ],
+      "surrounding_floor": [
+        -6,
+        2.05
+      ]
+    }
+  },
+  "prints": {
+    "reservoir_bodies_and_caps": "../printed-parts/cold-core/reservoir/slice-review.json",
+    "shell": "../printed-parts/cold-core/foam-shell/prints/2026-11-28-flat-floor-mark2/print-plan.json",
+    "pour_rails": "../printed-parts/cold-core/foam-shell/prints/2026-11-28-pour-rails-mark2/print-plan.json",
+    "front_bottom": "../printed-parts/enclosure/enclosure/prints/2026-11-28-front-core-anchors-mark1/print-plan.json",
+    "back_bottom": "../printed-parts/enclosure/enclosure/prints/2026-11-28-rear-core-anchors-mark2/print-plan.json"
+  }
+}

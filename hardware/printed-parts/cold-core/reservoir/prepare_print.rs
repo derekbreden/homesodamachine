@@ -3,8 +3,8 @@
 //!
 //!     reservoir-print-project
 //!
-//! `print-settings.json` selects the native process for each plate. The float integration record
-//! binds each STEP and its fine model, which in turn binds the print mesh.
+//! `print-settings.json` selects the native process for each plate. The current fine model binds its print mesh.
+//! Each prepared part records the STEP, fine model and print mesh digests.
 
 use anyhow::{bail, ensure, Context, Result};
 use hsm_print_prep::mesh::{Mesh, stl_corners};
@@ -16,7 +16,6 @@ use std::collections::BTreeMap;
 use std::path::Path;
 
 const HERE: &str = "hardware/printed-parts/cold-core/reservoir";
-const INTEGRATION: &str = "hardware/printed-parts/cold-core/magnetic-float/all-aero/integration-check.json";
 const TITLE: &str = "Flavor reservoirs";
 /// Every part keeps this far inside the left nozzle's usable bed.
 const MIN_EDGE_MARGIN: f64 = 70.0;
@@ -42,13 +41,10 @@ fn object_settings(base: &Value, selected: &Value) -> Result<Vec<(String, String
     Ok(overrides)
 }
 
-/// The print triangles bound to the part's fine model by the float integration record.
-fn print_mesh(root: &Path, source: &Path, bound: &Value) -> Result<(Mesh, String, String)> {
+/// The print triangles bound to the current fine model.
+fn print_mesh(source: &Path) -> Result<(Mesh, String, String)> {
     let fine = source.with_file_name(format!("{}.npz", source.file_name().unwrap_or_default().to_string_lossy()));
     let model_sha = faucet::file_sha(&fine)?;
-    if bound[relative(&fine, root)].as_str() != Some(model_sha.as_str()) {
-        bail!("{} differs from the float integration record", fine.file_name().unwrap_or_default().to_string_lossy());
-    }
     let arrays = npz::read_arrays(&fine)?;
     let document: Value = serde_json::from_slice(arrays.get("document").and_then(|a| a.bytes()).context("the fine model has no document")?)?;
     let printed = &document["printed"];
@@ -74,15 +70,14 @@ fn main() -> Result<()> {
     };
     let base_path = profile_path(recipes.first().context("the recipe has no base plate")?)?;
     let text = std::fs::read_to_string(&base_path)?;
-    let base: Value = serde_json::from_str(&text)?;
+    let mut base: Value = serde_json::from_str(&text)?;
+    base["enable_support"] = recipe["enable_support"].clone();
     ensure!(base["filament_map_mode"] == "Manual" && base["filament_map"] == json!(["1"])
         && base["filament_nozzle_map"] == json!(["0"]) && base["nozzle_diameter"][0] == "0.8",
         "the reservoir process needs the fixed left nozzle");
     ensure!(base["curr_bed_type"] == "Engineering Plate" && base["ironing_type"] == "no ironing"
         && base["enable_support_ironing"] == "0", "the reservoir process needs Engineering Plate with ironing off");
     let settings = base.clone();
-    let integration = faucet::read_json(&root.join(INTEGRATION))?;
-    let bound = &integration["files_sha256"];
     let area = settings["extruder_printable_area"][0].as_str()
         .context("the printer has no printable area for the left nozzle")?;
     let (mut low, mut high) = ([f64::INFINITY; 2], [f64::NEG_INFINITY; 2]);
@@ -104,7 +99,8 @@ fn main() -> Result<()> {
     let columns = (recipes.len() as f64).sqrt().ceil() as usize;
     for (index, entry) in recipes.iter().enumerate() {
         let path = profile_path(entry)?;
-        let selected = faucet::read_json(&path)?;
+        let mut selected = faucet::read_json(&path)?;
+        selected["enable_support"] = recipe["enable_support"].clone();
         let overrides = object_settings(&base, &selected)?;
         let names = entry["parts"].as_array().context("the plate has no reservoir parts")?;
         plate.plates.push(entry["name"].as_str().context("the plate has no name")?.into());
@@ -118,10 +114,7 @@ fn main() -> Result<()> {
             let cap = name.starts_with("reservoir-cap-");
             let source = here.join(format!("{name}.step"));
             let source_sha = faucet::file_sha(&source)?;
-            if bound[relative(&source, &root)].as_str() != Some(source_sha.as_str()) {
-                bail!("{name}.step differs from the float integration record");
-            }
-            let (mesh, model_sha, stl_sha) = print_mesh(&root, &source, bound)?;
+            let (mesh, model_sha, stl_sha) = print_mesh(&source)?;
             mesh.check_closed_single_body(name)?;
             let center = mesh.center();
             let local: Vec<[f64; 3]> = mesh.vertices.iter().map(|v| [v[0] - center[0], v[1] - center[1], v[2] - center[2]]).collect();

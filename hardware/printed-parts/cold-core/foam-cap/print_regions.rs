@@ -97,7 +97,7 @@ fn main() -> Result<()> {
         }
     }
     let here = root.join(HERE);
-    let paths = [("foam-cap-lid-top", here.join("foam-cap-lid-top.stl")), ("foam-cap-bottom", here.join("foam-cap-bottom.stl")),
+    let paths = [("foam-cap-lid-top", here.join("foam-cap-lid-top.stl")),
                  ("foam-shell", root.join("hardware/printed-parts/cold-core/foam-shell/foam-shell.stl"))];
     let mut meshes = Map::new();
     let mut bounds = std::collections::HashMap::new();
@@ -157,15 +157,12 @@ fn main() -> Result<()> {
             "blocking_bounds_source_mm":wago_interior(&well, wells::POCKET_OVERRUN),
             "reason":"The well prints open at the top. Keep its floor, walls and connector entry clear."}));
     }
-    let (mut shell_rows, mut bottom_rows) = (Vec::new(), Vec::new());
+    let mut shell_rows = Vec::new();
 
-    let bottom = bounds["foam-cap-bottom"];
     for (index, (xy, _)) in core::attachment_stations().iter().enumerate() {
         let [x, y] = *xy;
         shell_rows.push(region(format!("M5 host {}, both inserts, tail and wall root", index + 1),
-                               square(x, y, core::SCREW_GUARD_DIAMETER / 2. + ROOT, 0., core::foam_shell_rim_z(&f)), bounds["foam-shell"]));
-        bottom_rows.push(region(format!("M5 head pad {} and floor/wall root", index + 1),
-                                square(x, y, core::HEAD_CBORE_RADIUS + core::WALL_THICKNESS + ROOT, bottom.0[2], bottom.1[2]), bottom));
+                               square(x, y, core::SCREW_GUARD_DIAMETER / 2. + ROOT, core::SHELL_FLOOR_Z, core::foam_shell_rim_z(&f)), bounds["foam-shell"]));
     }
     let lid_height = core::foam_cap_lid_height(&f);
     for (index, (xy, _)) in core::lid_attachment_stations().iter().enumerate() {
@@ -191,12 +188,12 @@ fn main() -> Result<()> {
         json!("Source STEP/STL coordinates before installed placement; world_bounds_mm, where present, uses appliance coordinates."))).collect();
     let record = json!({
         "scope": "Solid infill through the pump catches, tube seats, casing screw hosts and bearings, and PCB insert posts. Keep supports outside the motor-cap pockets, V-B post sockets and open-top WAGO wells.",
-        "use": "Print preparation for the equipment lid, shell and bottom cap. Modifier boxes set local deposition.",
+        "use": "Print preparation for the equipment lid and foam shell. Modifier boxes set local deposition.",
         "producer": "hardware/printed-parts/cold-core/foam-cap/print_regions.rs",
         "coordinate_frames": frames, "source_sha256": source_sha, "native_artifact_sha256": meshes,
         "source_stl_sha256": meshes["foam-cap-lid-top"][".stl"], "support_free_regions": pocket_exclusions,
         "part_process_overrides": {},
-        "pieces": {"foam-cap-lid-top": lid_rows, "foam-cap-bottom": bottom_rows, "foam-shell": shell_rows},
+        "pieces": {"foam-cap-lid-top": lid_rows, "foam-shell": shell_rows},
     });
     if let Some(parent) = out.parent() {
         std::fs::create_dir_all(parent)?;

@@ -40,6 +40,18 @@ pub struct ColletPlate {
     pub fixture_print_bed_z: f64,
 }
 
+/// The part of the enclosure floor that bears the cold core's ten clamp heads.
+#[derive(Clone, Debug, Deserialize)]
+pub struct CoreFloor {
+    pub bounds: [f64; 4],
+    pub radius: f64,
+    pub top: f64,
+    pub anchors: Vec<[f64; 2]>,
+    pub pass_radius: f64,
+    pub head_radius: f64,
+    pub head_depth: f64,
+}
+
 #[derive(Clone, Debug, Deserialize)]
 pub struct Pack {
     pub funnel: [f64; 2],
@@ -51,6 +63,7 @@ pub struct Pack {
     pub ceiling_reliefs: Vec<(String, f64, f64, f64, f64, f64)>,
     pub valve_trays: Vec<(f64, f64, Vec<[f64; 2]>)>,
     pub pump_trays: Vec<[f64; 3]>,
+    pub core_floor: CoreFloor,
     pub core_stops: Vec<[f64; 3]>,
     pub core_holds: Vec<[f64; 4]>,
     pub vent_chase: Vec<[f64; 3]>,

@@ -94,6 +94,7 @@ struct Colors {
     M_TPU_BLACK: Swatch,
     M_ASA_AERO_WHITE: Swatch,
     M_STAINLESS: Swatch,
+    M_ALUMINIUM: Swatch,
     M_COPPER: Swatch,
     M_BRASS: Swatch,
     M_GLASS: Swatch,
@@ -186,6 +187,11 @@ pub fn asa_aero_white() -> Colour {
 /// 316 stainless: the carbonator, its fittings and the float rods.
 pub fn stainless() -> Colour {
     colour(&colors().M_STAINLESS)
+}
+
+/// Aluminium foil over the insulated reed splices.
+pub fn aluminium() -> Colour {
+    colour(&colors().M_ALUMINIUM)
 }
 
 /// Copper: the evaporator coil.

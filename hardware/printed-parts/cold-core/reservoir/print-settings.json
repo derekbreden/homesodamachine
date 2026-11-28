@@ -3,6 +3,7 @@
   "part": "flavor-reservoir",
   "material": "Bambu PETG Translucent Clear",
   "printer": "Mark1",
+  "enable_support": "0",
   "plates": [
     {
       "name": "Left reservoir body",

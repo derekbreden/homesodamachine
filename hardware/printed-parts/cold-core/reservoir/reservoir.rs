@@ -70,7 +70,49 @@ fn cup() -> Result<Solid> {
     let rod = [res::rod_x(), res::ROD_Y];
     let anchor_top = floor + res::ROD_ANCHOR_HEIGHT;
     cup = cup.union(&cylinder(rod, floor, anchor_top, res::rod_boss_diameter() / 2.)?)?;
-    cup.cut(&cylinder(rod, floor + res::ROD_ANCHOR_FLOOR, anchor_top + OVERCUT, res::rod_bore() / 2.)?)
+    cup.cut(&cylinder(rod, floor + res::ROD_ANCHOR_FLOOR, anchor_top + OVERCUT, res::rod_bore() / 2.)?)?
+        .union(&reed_pad()?)
+}
+
+/// The taped face on the dry side of the cup. Pocket ceilings corbel toward the open face as
+/// the cup prints upright. Each switch bears on the flat behind it at its float's station.
+fn reed_pad() -> Result<Solid> {
+    let [y0, y1] = res::pad_sides();
+    let [groove, edge] = res::lead_groove();
+    let bottom = res::outer_z()[0];
+    let face = res::pad_face();
+    let wall = res::outer_far_x();
+    let seat = core::REED_COLUMN_AXIS_X - core::REED_DIAMETER / 2.;
+    let top = res::pad_top();
+    let xz = |y: f64, width: f64, outline: &[V2]| {
+        Plane::XZ.at(v3(0., y + width, 0.)).extrude(&Profile::polygon(outline), width)
+    };
+    let pad = xz(y0, y1 - y0, &[
+        v2(wall - OVERCUT, bottom), v2(wall, bottom), v2(face, bottom + face - wall),
+        v2(face, top), v2(wall - OVERCUT, top),
+    ])?;
+    let mut cuts = Vec::new();
+    // Each blind end rises at 45 degrees towards the open, taped face.
+    let notch = |x: f64, y: f64, width: f64, lo: f64, hi: f64| {
+        xz(y, width, &[v2(x, lo), v2(face + OVERCUT, lo),
+                       v2(face + OVERCUT, hi + face + OVERCUT - x), v2(x, hi)])
+    };
+    let half = res::seat_width() / 2.;
+    let stations = res::reed_centres_z();
+    for (index, z) in stations.iter().enumerate() {
+        let low = z - res::seat_length() / 2.;
+        let high = z + res::seat_length() / 2.;
+        cuts.push(notch(seat, res::ROD_Y - half, 2. * half, low, high)?);
+        for (signal, start) in [(false, low), (true, high - core::REED_LEAD_NOTCH)] {
+            let width = res::wire_lane(index, signal) + res::LEAD_PITCH / 2. - res::ROD_Y;
+            cuts.push(notch(seat, res::ROD_Y, width, start, start + core::REED_LEAD_NOTCH)?);
+        }
+    }
+    cuts.push(Solid::cuboid(
+        v3(face - res::LEAD_GROOVE_DEPTH, groove, stations[0] - res::seat_length() / 2.),
+        v3(face + OVERCUT, edge, top + OVERCUT),
+    ));
+    pad.cut_all(&cuts)
 }
 
 /// One side's cap, its wall's foot at Z = 0: the plate over the outline and the wall round it, a

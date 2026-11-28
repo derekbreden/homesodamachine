@@ -1,13 +1,6 @@
-# Cold-core top lid and bottom cap
+# Cold-core equipment lid
 
-The PET-GF casing has three pieces: the taller shell, a top equipment lid and an
-open-topped bottom cap. The complete casing is 253.4 mm high in the appliance frame.
-The shell's internal vessel and reservoir datums are independent of its upper rim.
-
-[`numbers/`](numbers/lib.rs) holds the cap's numbers, and [`foam_cap.rs`](foam_cap.rs),
-the build step, writes the top lid and bottom cap STEP, full-precision model, print mesh and
-viewer payload from them, and `foam-cap.numbers.json` for the whole machine. Assembly
-and installation readers use the saved full-precision models.
+The PET-GF equipment lid closes the single-piece shell. Its deck is at appliance Z253.4 mm. The generator writes the lid, B-fill holder, pump cap and installation datums. [CAD source](foam_cap.rs)
 
 ## Top lid
 
@@ -107,33 +100,9 @@ The tube clips' jaws stand side by side at the same print height, with both root
 on the lid. Their openings face away from the lid, so they do not use the
 back-top's lower-jaw corbel or upper-jaw support strips.
 
-## Bottom cap
+## Enclosure floor
 
-`foam-cap-bottom` is one open-topped part. Its outside face is the flat print face
-and the plane the core stands on. Its 2 mm floor, 2.38 mm casing walls and local M5
-head pads enclose a 17.85 mm central foam depth beneath the shell's fixed floor.
-There is no printed ceiling in the cap. In the appliance its upper rim is Z19.85 mm,
-0.15 mm below the shell's Z20 mm base.
-
-Print the cap on its outside floor. Its ten outward-open M5 head pockets use
-Normal(auto)/Snug supports with no extra initial support-foot flange. This
-part-specific choice keeps the complete native model/support bead envelope
-21.02 mm inside the Mark2 bed; automatic tree feet exceed the required 20 mm
-border on this wide part. All ten support bodies stay under the head-pocket
-ceilings. Remove them outward before fitting hardware or foil. Other casing
-pieces retain their own support settings. The native reading establishes
-contact locations and removal access; physical release remains article-specific.
-
-Four Ø30 mm pour ports form a 2 × 2 pattern at native X±75/Y±40 mm.
-Two Ø6 mm holes vent air. Allocate the measured foam charge across the four local
-pour points so each quarter is filled directly. Foam appearing at a vent is not the
-fill criterion. Follow the foam's mixing, working-time and cure instructions.
-
-Bolt the cap to the empty shell and mask its dry perimeter and open-sided head
-pockets before pouring. Invert the empty casing onto its upper rim, pour through the
-underside, let it cure and trim the ports flush. Apply the exterior foil patches and
-seam band after cure. Return the casing upright before loading the vessels.
-The cap stays fastened to the shell throughout the body assembly.
+Both bottom quadrants carry a flat 8.05 mm floor across the core footprint. Seven rear and three front M5 × 100 screws enter the shell from below through Ø5.2 mm passages with Ø9 × 5.15 mm counterbores printed from the outside. The flat shell underside sits 0.35 mm above the enclosure in the nominal sliding position. [Shell and pour fixture](../foam-shell/README.md)
 
 ## M5 closure hardware
 
@@ -149,7 +118,7 @@ Continuous Ø11.6 hosts join the casing wall and retain 3.2 mm around the Ø5.2
 screw-tail bores. Bottom-facing blind ends and pilot transitions narrow by
 0.5 mm per millimetre of build rise, beyond their full cylindrical clearances.
 
-The upper screws project 97.6 mm beyond their insert mouths, the lower screws 85.4 mm.
+The upper screws project 97.6 mm beyond their insert mouths, the lower screws 96.75 mm in the sliding position.
 Each blind tail passage has 2.5 mm nominal tip air. All twenty clamp screws are the
 same stock as the enclosure's four seam screws.
 

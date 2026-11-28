@@ -61,6 +61,10 @@ pub fn seam_fit_reliefs(
     if let Some(pocket) = core_fit_pocket(g, b) {
         piece = g.cut(piece, &[pocket]);
     }
+    if q.z == Z::Bottom {
+        piece = g.scoped("core-floor-anchors", "Cold core floor and printed counterbores", &["cold-core"],
+                         |g| crate::floor::core_anchors(g, piece, b, q.y));
+    }
     let [x0, x1, y0, y1, z0, z1] = b.exterior_bounds();
     if q.y == Y::Back || q.z == Z::Top {
         let fore = if q.y == Y::Back {

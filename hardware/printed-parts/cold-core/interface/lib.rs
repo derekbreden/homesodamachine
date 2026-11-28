@@ -32,6 +32,12 @@ pub const CARBONATOR_HEIGHT: f64 = tube::LENGTH;
 /// The casing's printed wall and floor.
 pub const WALL_THICKNESS: f64 = 2.38;
 pub const FLOOR_THICKNESS: f64 = 2.;
+/// Flat shell bottom in the component frame. The equipment deck and vessel stay on their datums.
+pub const SHELL_FLOOR_Z: f64 = -17.60;
+pub const ENCLOSURE_FLOOR_THICKNESS: f64 = 8.05;
+pub const FLOOR_SLIDE: f64 = 0.35;
+/// External base of the appliance in the installed-machine frame.
+pub const INSTALLED_SHELL_FLOOR_Z: f64 = -6. + ENCLOSURE_FLOOR_THICKNESS + FLOOR_SLIDE;
 pub const WALL_AND_FLOOR_THICKNESS: f64 = FLOOR_THICKNESS;
 /// How far a port's axis stands in from the face it leaves.
 pub const HOLE_SHIFT_FROM_EDGE: f64 = 15.;
@@ -77,6 +83,15 @@ pub const REED_COLUMN_AXIS_X: f64 = REED_CHANNEL_INNER_X + REED_X_DEPTH / 2.;
 
 /// The reeds each reservoir's channel holds, one above another.
 pub const REEDS_PER_RESERVOIR: usize = 4;
+/// Wrapped MDSR-7 envelope and room between it and the foil that closes a reed seat.
+pub const REED_LENGTH: f64 = 14.;
+pub const REED_DIAMETER: f64 = 2.5;
+pub const REED_FOIL_CLEARANCE: f64 = 0.5;
+pub const REED_END_LAND: f64 = 3.;
+pub const REED_LEAD_NOTCH: f64 = 2.;
+pub fn reed_seat_depth(fits: &Fits) -> f64 {
+    REED_DIAMETER + REED_FOIL_CLEARANCE + fits.supported_surface
+}
 /// The channel's axis across Y: the float rod's station.
 pub const REED_Y_CENTER: f64 = LEVEL_ROD_Y;
 /// The reed cavity across Y, and the envelope its walls make round it.
@@ -171,6 +186,12 @@ pub fn cap_shell_clearance(fits: &Fits) -> f64 {
 
 pub fn cap_lid_clearance(fits: &Fits) -> f64 {
     fits.slip
+}
+
+/// The temporary rails sit on the shell wall while foam rises beneath the reservoirs.
+pub const POUR_RAIL_HEIGHT: f64 = 14.4;
+pub fn pour_rail_top(fits: &Fits) -> f64 {
+    foam_shell_rim_z(fits) + POUR_RAIL_HEIGHT
 }
 
 /// The M5 clamp screw's passage.
@@ -291,8 +312,8 @@ pub const CAP_SCREW_LENGTH: f64 = fasteners::M5_LONG_SCREW_LENGTH;
 pub const INSERT_LENGTH: f64 = fasteners::M5_INSERT_LENGTH;
 pub const CAP_SCREW_TIP_AIR: f64 = 2.5;
 
-pub fn cap_screw_beyond_face(fits: &Fits) -> f64 {
-    CAP_SCREW_LENGTH - (WALL_AND_FLOOR_THICKNESS + (FOAM_CAP_HEIGHT - head_pad_height(fits)))
+pub fn lower_screw_seat_z(fits: &Fits) -> f64 {
+    SHELL_FLOOR_Z - FLOOR_SLIDE - ENCLOSURE_FLOOR_THICKNESS + head_cbore_depth(fits)
 }
 
 pub fn top_lid_screw_beyond_face(fits: &Fits) -> f64 {
@@ -301,7 +322,7 @@ pub fn top_lid_screw_beyond_face(fits: &Fits) -> f64 {
 }
 
 pub fn bottom_screw_bore_depth(fits: &Fits) -> f64 {
-    cap_screw_beyond_face(fits) + CAP_SCREW_TIP_AIR
+    lower_screw_seat_z(fits) + CAP_SCREW_LENGTH + CAP_SCREW_TIP_AIR - SHELL_FLOOR_Z
 }
 
 pub fn top_screw_bore_depth(fits: &Fits) -> f64 {

@@ -308,11 +308,11 @@
   "reed-column-a": {
     "jacket": false,
     "kind": "Reed-column cable",
-    "description": "Five continuous reservoir A reed conductors turn east in the free fore aisle before the relay terminal bank, then descend in their ordered vertical row through the level hook and neutral-junction aisle. They repack above the rear cap bore; four signal lanes and one common spine continue through the dry reed channel.",
+    "description": "Five continuous reservoir A reed conductors turn east in the free fore aisle before the relay terminal bank, then descend in their ordered vertical row through the level hook and neutral-junction aisle. Four signals and a common return fan into the foil-covered groove on the reservoir.",
     "bend_radius_mm": 3.5,
     "fanout_tangent_mm": [
       4.0,
-      2.0
+      0.35
     ],
     "route_status": "selected_layout",
     "cores": {
@@ -341,26 +341,45 @@
       "J6-RA1": {
         "exit_stations": [
           {
-            "passage": "reed-cable-a",
-            "end": 1,
-            "offset": [
-              -1.4,
-              -2,
-              -11.8
+            "point_mm": [
+              -31.208,
+              461.013,
+              234.227
+            ]
+          },
+          {
+            "point_mm": [
+              -39.503,
+              461.52,
+              229.179
+            ]
+          },
+          {
+            "point_mm": [
+              -46.312,
+              460.461,
+              223.094
+            ]
+          },
+          {
+            "point_mm": [
+              -43.975,
+              459.15,
+              220.3
             ]
           },
           {
             "terminal": "reed-a-1.signal",
             "offset": [
-              -1.4,
-              -2,
+              0,
+              0,
               3.0
             ]
           }
         ],
         "end_lands_mm": [
           6.0,
-          3.0
+          1.5
         ],
         "bend_radius_mm": 2.0,
         "route_status": "selected_layout",
@@ -377,26 +396,45 @@
       "J6-RA2": {
         "exit_stations": [
           {
-            "passage": "reed-cable-a",
-            "end": 1,
-            "offset": [
-              1.4,
-              -2,
-              -11.8
+            "point_mm": [
+              -34.69,
+              460.457,
+              235.104
+            ]
+          },
+          {
+            "point_mm": [
+              -39.494,
+              459.838,
+              229.801
+            ]
+          },
+          {
+            "point_mm": [
+              -42.75,
+              459.203,
+              223.733
+            ]
+          },
+          {
+            "point_mm": [
+              -42.125,
+              459.15,
+              220.3
             ]
           },
           {
             "terminal": "reed-a-2.signal",
             "offset": [
-              1.4,
-              -2,
+              0,
+              0,
               3.0
             ]
           }
         ],
         "end_lands_mm": [
           6.0,
-          3.0
+          1.5
         ],
         "bend_radius_mm": 2.0,
         "route_status": "selected_layout",
@@ -413,26 +451,45 @@
       "J6-RA3": {
         "exit_stations": [
           {
-            "passage": "reed-cable-a",
-            "end": 1,
-            "offset": [
-              1.4,
-              2,
-              -11.8
+            "point_mm": [
+              -36.996,
+              456.891,
+              235.54
+            ]
+          },
+          {
+            "point_mm": [
+              -37.817,
+              457.438,
+              229.45
+            ]
+          },
+          {
+            "point_mm": [
+              -37.968,
+              456.856,
+              226.248
+            ]
+          },
+          {
+            "point_mm": [
+              -40.275,
+              459.15,
+              220.3
             ]
           },
           {
             "terminal": "reed-a-3.signal",
             "offset": [
-              1.4,
-              2,
+              0,
+              0,
               3.0
             ]
           }
         ],
         "end_lands_mm": [
           6.0,
-          3.0
+          1.5
         ],
         "bend_radius_mm": 2.0,
         "route_status": "selected_layout",
@@ -449,26 +506,45 @@
       "J6-RA4": {
         "exit_stations": [
           {
-            "passage": "reed-cable-a",
-            "end": 1,
-            "offset": [
-              -1.4,
-              2,
-              -11.8
+            "point_mm": [
+              -33.72,
+              455.68,
+              235.02
+            ]
+          },
+          {
+            "point_mm": [
+              -34.824,
+              456.092,
+              229.505
+            ]
+          },
+          {
+            "point_mm": [
+              -36.031,
+              456.092,
+              222.797
+            ]
+          },
+          {
+            "point_mm": [
+              -38.425,
+              459.15,
+              220.3
             ]
           },
           {
             "terminal": "reed-a-4.signal",
             "offset": [
-              -1.4,
-              2,
+              0,
+              0,
               3.0
             ]
           }
         ],
         "end_lands_mm": [
           6.0,
-          3.0
+          1.5
         ],
         "bend_radius_mm": 2.0,
         "route_status": "selected_layout",
@@ -485,18 +561,45 @@
       "J6-GND": {
         "exit_stations": [
           {
-            "passage": "reed-cable-a",
-            "end": 1,
+            "point_mm": [
+              -31.121,
+              456.619,
+              235.007
+            ]
+          },
+          {
+            "point_mm": [
+              -31.603,
+              456.506,
+              229.468
+            ]
+          },
+          {
+            "point_mm": [
+              -30.681,
+              457.942,
+              222.36
+            ]
+          },
+          {
+            "point_mm": [
+              -36.575,
+              459.15,
+              220.3
+            ]
+          },
+          {
+            "terminal": "reed-a-4.GND",
             "offset": [
-              -2.8,
               0,
-              -11.8
+              0,
+              3.0
             ]
           }
         ],
         "end_lands_mm": [
           6.0,
-          4.0
+          1.5
         ],
         "bend_radius_mm": 2.0,
         "route_status": "selected_layout",
@@ -574,7 +677,7 @@
         "point_mm": [
           -32.5,
           458.3,
-          232.4
+          239.4
         ]
       }
     ],
@@ -701,11 +804,11 @@
   "reed-column-b": {
     "jacket": false,
     "kind": "Reed-column cable",
-    "description": "Five conductors leave reservoir B's dry reed channel through the shell-rim notch and follow one exposed route beside the cap. Four signals terminate at J7; the common terminates at wago-reeds-b. Four signal lanes and one continuous common spine occupy the reed channel.",
+    "description": "The five reservoir B leads pass through the peaked fore window and turn down into the foam. Four signals and a common return fan into the foil-covered groove on the reservoir.",
     "bend_radius_mm": 5.5,
     "fanout_tangent_mm": [
       4.0,
-      0.0
+      0.35
     ],
     "route_status": "selected_layout",
     "cores": {
@@ -735,15 +838,44 @@
         "exit_stations": [
           {
             "point_mm": [
-              -35.3,
-              189.3,
-              220.0
+              -33.011,
+              192.171,
+              225.479
+            ]
+          },
+          {
+            "point_mm": [
+              -32.647,
+              192.437,
+              224.071
+            ]
+          },
+          {
+            "point_mm": [
+              -32.609,
+              189.108,
+              222.599
+            ]
+          },
+          {
+            "point_mm": [
+              -36.575,
+              188.45,
+              221.8
+            ]
+          },
+          {
+            "terminal": "reed-b-4.GND",
+            "offset": [
+              0,
+              0,
+              3.0
             ]
           }
         ],
         "end_lands_mm": [
           5,
-          4.0
+          1.5
         ],
         "bend_radius_mm": 4.0,
         "route_status": "selected_layout",
@@ -768,23 +900,44 @@
         "exit_stations": [
           {
             "point_mm": [
-              -33.9,
-              187.3,
-              220.0
+              -39.336,
+              190.69,
+              225.786
+            ]
+          },
+          {
+            "point_mm": [
+              -42.287,
+              188.826,
+              224.233
+            ]
+          },
+          {
+            "point_mm": [
+              -45.74,
+              189.612,
+              223.037
+            ]
+          },
+          {
+            "point_mm": [
+              -43.975,
+              188.45,
+              221.8
             ]
           },
           {
             "terminal": "reed-b-1.signal",
             "offset": [
-              -1.4,
-              -2,
+              0,
+              0,
               3.0
             ]
           }
         ],
         "end_lands_mm": [
           6.0,
-          3.0
+          1.5
         ],
         "bend_radius_mm": 2.0,
         "route_status": "selected_layout",
@@ -803,23 +956,44 @@
         "exit_stations": [
           {
             "point_mm": [
-              -31.1,
-              187.3,
-              220.0
+              -37.251,
+              186.666,
+              225.755
+            ]
+          },
+          {
+            "point_mm": [
+              -40.58,
+              186.649,
+              224.705
+            ]
+          },
+          {
+            "point_mm": [
+              -42.421,
+              187.902,
+              222.298
+            ]
+          },
+          {
+            "point_mm": [
+              -42.125,
+              188.45,
+              221.8
             ]
           },
           {
             "terminal": "reed-b-2.signal",
             "offset": [
-              1.4,
-              -2,
+              0,
+              0,
               3.0
             ]
           }
         ],
         "end_lands_mm": [
           6.0,
-          3.0
+          1.5
         ],
         "bend_radius_mm": 2.0,
         "route_status": "selected_layout",
@@ -838,23 +1012,44 @@
         "exit_stations": [
           {
             "point_mm": [
-              -31.1,
-              191.3,
-              220.0
+              -31.462,
+              187.076,
+              225.02
+            ]
+          },
+          {
+            "point_mm": [
+              -35.604,
+              186.856,
+              223.898
+            ]
+          },
+          {
+            "point_mm": [
+              -39.587,
+              187.799,
+              223.422
+            ]
+          },
+          {
+            "point_mm": [
+              -40.275,
+              188.45,
+              221.8
             ]
           },
           {
             "terminal": "reed-b-3.signal",
             "offset": [
-              1.4,
-              2,
+              0,
+              0,
               3.0
             ]
           }
         ],
         "end_lands_mm": [
           6.0,
-          3.0
+          1.5
         ],
         "bend_radius_mm": 2.0,
         "route_status": "selected_layout",
@@ -873,23 +1068,44 @@
         "exit_stations": [
           {
             "point_mm": [
-              -33.9,
-              191.3,
-              220.0
+              -29.481,
+              189.684,
+              224.974
+            ]
+          },
+          {
+            "point_mm": [
+              -34.937,
+              188.743,
+              224.484
+            ]
+          },
+          {
+            "point_mm": [
+              -36.966,
+              189.507,
+              223.122
+            ]
+          },
+          {
+            "point_mm": [
+              -38.425,
+              188.45,
+              221.8
             ]
           },
           {
             "terminal": "reed-b-4.signal",
             "offset": [
-              -1.4,
-              2,
+              0,
+              0,
               3.0
             ]
           }
         ],
         "end_lands_mm": [
           6.0,
-          3.0
+          1.5
         ],
         "bend_radius_mm": 2.0,
         "route_status": "selected_layout",
@@ -946,7 +1162,7 @@
         "point_mm": [
           -32.5,
           189.3,
-          220.0
+          226.7
         ]
       }
     ]

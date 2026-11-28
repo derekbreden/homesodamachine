@@ -17,7 +17,7 @@ purchase ledger for availability. [BOM](../ledger/bom.md) · [Purchase ledger](.
 | Bench operation | Parts and references |
 |---|---|
 | Instrument and wind the carbonator | GOORY ACR copper, 3M 425 foil tape, coil mandrel, reed bridge and setting gauge, carbonator and coil probes, reed switches, and the solid green earth lead with its vessel-side ring. [Coil drawing](../cold-core-layout/evaporator-coil-drawing.pdf) · [Reed bridge](../printed-parts/cold-core/reed-bridge/README.md) · [Earth bond](pressure-vessel.md#upper-rim-earth-bond) |
-| Prepare the casing | PET-GF shell, equipment lid, bottom cap and B-fill holder. Use the specified M5 closure screws and inserts and the M3 PCB inserts and screws. [Shell](../printed-parts/cold-core/foam-shell/README.md) · [Lid and bottom cap](../printed-parts/cold-core/foam-cap/README.md) |
+| Prepare the casing | PET-GF shell, equipment lid, two removable pour rails and B-fill holder. Use the specified M5 closure screws and inserts and the M3 PCB inserts and screws. [Shell](../printed-parts/cold-core/foam-shell/README.md) · [Equipment lid and fasteners](../printed-parts/cold-core/foam-cap/README.md) |
 | Assemble the reservoirs | PETG bodies and caps, TPU perimeter gaskets and liquid/air grips, ASA Aero floats with RC62 magnets, rods, M3 fasteners and the two reservoir reed columns. [Reservoirs](../printed-parts/cold-core/reservoir/README.md) · [Cable assemblies](cable-assemblies.md) |
 | Pour and close the core | The specified FSD closed-cell PU kit, mixing supplies, removable masking tape, 3M 425 foil tape and a B-fill tube offcut. The relief assembly uses the specified exterior shroud seal. [Foam-fill trials](../print-tests/foam-fill/README.md) · [Shroud seal](../printed-parts/cold-core/prv-shroud/README.md#subassembly-procedure) |
 | Populate the lid | PCB and J10 leads, G Ganen pump and its snap cap, V-B, junctions, and the specified fittings and tubes. [Pump installation](../reference/g-ganen-pump/installation/README.md) · [Electronics bay](electronics-bay.md) · [Internal plumbing](internal-plumbing.md) |
@@ -58,20 +58,9 @@ RX-M3×5.7 PCB inserts into the equipment lid's integral posts. Keep the
 equipment mounts clear for the top closure screws.
 [Closure hardware and pilots](../printed-parts/cold-core/foam-cap/README.md#m5-closure-hardware)
 
-### 3. Attach and fill the bottom cap
+### 3. Set up the flat-bottom shell
 
-1. Bolt the open-topped bottom cap to the empty shell. The shell floor
-   bounds the pour cavity. Seat every head below the cap's outside face.
-   Mask the joint and the outward-open screw pockets.
-2. Invert the empty casing onto its open upper rim, with the pour ports
-   facing up. Keep the equipment lid and vessels aside. Distribute the
-   measured charge through all four ports so each quarter receives foam.
-   Keep the air vents clear throughout the pour. Follow the foam kit's
-   mixing, working-time and cure instructions.
-3. After cure, trim the pour and vent openings flush and remove the
-   temporary masks. Foil-patch the openings and screw pocket mouths
-   and apply the perimeter band. Set the casing upright with the
-   bottom cap still bolted on. [Bottom cavity and ports](../printed-parts/cold-core/foam-shell/README.md#bottom-foam-and-open-body-pour)
+Set the shell upright on a flat surface. Check the four slotted carbonator supports, all five stands for each reservoir, and the eight cap-rim contacts on the two pour rails. Dry-fit the rails on the shell rim with eight of the equipment lid screws, then lift them off to load the vessels. [Pour fixture in 3D](https://homesodamachine.com/3d#step:cold-core-layout%2Fcold-core-pour.step)
 
 ### 4. Reservoir subassembly (both, at the bench)
 
@@ -83,12 +72,8 @@ equipment mounts clear for the top closure screws.
    cap over the guide rod. The rod needs end clearance so the gasket can
    seat. Fasten the caps to complete **HSM-0555** and **HSM-0556**.
    [Float and guide installation](../printed-parts/cold-core/magnetic-float/all-aero/installation.md)
-3. Prepare the **HSM-0348 J6** and **HSM-0349 J7** reed columns on the
-   bench. Prove each reed with the float magnet before lacing the column.
-   Leave the board ends free for threading. J7's carbonator reed pair
-   travels with the instrumented vessel and joins J7 during closure.
-   Keep both reservoir columns on the bench until after the body pour.
-   [Reed column layout](../printed-parts/cold-core/reservoir/level-sensing.md) · [Harness procedure](cable-assemblies.md#procedure-per-assembly)
+3. Fit the four reeds of each harness into the corbeled seats on its reservoir. Sleeve the solder joints, lay the five conductors flat in the groove, and cycle the float through all four stations in both directions. Cover the seats and the groove with 3M 425, burnishing the tape on the lands. Verify switching again and check electrical isolation between each conductor and the foil. Leave the upper ends free. [Reed seat layout](../printed-parts/cold-core/reservoir/level-sensing.md) · [Harness procedure](cable-assemblies.md#procedure-per-assembly)
+4. Water-test the printed bodies and assembled cap seals before placing them in the shell. The first trial pour around a spare reservoir should check wall bow at the float path, switching after cure and whether the tape kept foam off the glass.
 
 ### 5. Body-side install
 
@@ -117,7 +102,7 @@ Work with the shell upright and its equipment lid off.
    the exterior shroud seal has cured and the relief path is open.
    [Shroud procedure](../printed-parts/cold-core/prv-shroud/README.md#subassembly-procedure)
 4. **Seat the reservoirs and stage the straight risers.** Lower the
-   closed reservoirs into their pockets. Set A's fill and both air
+   closed reservoirs onto their five stands. Check the straight and curved stops and both end stops. Set A's fill and both air
    tubes to their headspace depths. Seat both draw tubes through their
    TPU grips to the floor with the specified angled ends. Locate the
    exposed ends on their lid-hole axes. Reserve B-fill for the
@@ -145,29 +130,13 @@ Work with the shell upright and its equipment lid off.
    out of the straight approach and the gap between the guide exit and
    grip. The pour captures the lower holder. Keep the locator free
    to withdraw after cure.
-3. **Mask the dry pockets and service paths.** Bridge each reservoir
-   cap's perimeter to its pocket rim with burnished 3M 425 foil tape.
-   Mask both dry reed channels, including the complete fore side
-   outlet for B. Protect the upper insert mouths and the outside
-   penetrations. Support the straight risers on their lid-hole axes.
-   Keep the installed tube lumens and relief path open.
-4. **Pour through the open shell.** Use the measured charge and
-   distribute it through the connected body cavity within the kit's
-   working time. The foam covers both closed reservoir caps and surrounds
-   the staged risers. Let it cure with the equipment lid off.
-5. **Clear the lid seat and B-fill route.** Pull the locator from
-   the front and remove the temporary masks. Trim the foam below
-   the equipment lid's seating plane. Clear the B-fill approach for
-   the full tube envelope down to the bottom of the shell's fore
-   entry. Keep the rim, insert mouths and reed channels clear.
-   Prove the tubing and sensing leads before closing the lid.
+3. **Secure both cap rims.** Route A's free leads above the future lid seat and B's through the peaked fore window. Close around the leads and mask ports, riser lumens, the shell rim, the B-fill approach and exposed insert mouths. Fit both rails over the wall tops with eight of the ten upper M5 × 100 screws. Seat the rails on the bosses and check all four feet per reservoir bear on the cap perimeter. The rails lift away vertically after cure.
+4. **Pour with the lid off.** Distribute the measured charge into both ends and the open passages between stands, within the foam kit's working time. Keep the fixture clear of the foam surface. Monitor the cap rims and the riser and locator positions during the rise.
+5. After cure, remove the eight screws and lift both rails. Withdraw the B-fill locator from the front. Remove masks and trim the foam clear of the lid, its inserts and B-fill entry. Cycle the floats and check the leads and tubes.
 
 ### 7. Close and populate the top lid
 
-1. Drop the proved reed columns into the dry channels. Lead A's
-   conductors through the aligned lid bore and B's free conductors
-   through the fore side window. Thread the straight risers and the
-   shared sensor and earth loom through the lid.
+1. Thread A's free conductors, the straight risers, and the shared sensor and earth loom through their lid openings. Take up the slack in B's free leads outside the fore window.
 2. Orient the lid with its B-fill opening at the front. Lower it over
    the holder's flush top and align the shell's screw pattern. Install
    the closure screws while the equipment mounts are empty and check
@@ -193,6 +162,10 @@ B-fill lengthwise from the front before lifting the lid. Free the other
 tubes and loom ends as needed for access and restore the foil seals on
 closure. [Plumbing](internal-plumbing.md) · [Wiring](wiring.md)
 
+### 8. Fasten the core to the enclosure
+
+Slide the core into the bottom enclosure and bring the front-bottom joint home. Install ten M5 × 100 screws upwards from the printed counterbores into the lower shell inserts. Seven enter through back-bottom and three enter through front-bottom. Remove the three front screws before withdrawing the front quadrant. The nominal 0.35 mm clearance is the assembly allowance before tightening.
+
 ## Warm-side check valves
 
 The water-side stem check sits at the pump discharge elbow. The gas-side
@@ -202,12 +175,7 @@ and [plumbing procedure](internal-plumbing.md).
 
 ## Output condition
 
-Both closures are seated and their heads recessed. The cured foam is trimmed
-and the dry joints and underside openings are foil-sealed. The coil tails
-retain their EVAP-01 working lengths. Both reservoirs have free float travel,
-clear air paths, and tubes seated to their marked depths. The reed channels
-are dry and the relief discharge is clear. Record the results of the checks
-before handing **HSM-0003** to [refrigeration integration](refrigerant-loop.md).
+The equipment lid seats on the rim. The casing sits on its flat underside and all ten lower screw heads sit inside the enclosure counterbores. The coil tails retain their EVAP-01 working lengths. Both reservoirs have free float travel, eight working reed signals, clear air paths and tubes seated to their marked depths. Record the results before handing **HSM-0003** to [refrigeration integration](refrigerant-loop.md).
 
 ## Bench verification
 

@@ -154,6 +154,14 @@ fn main() -> Result<()> {
     let b = Box::from_document(read(BOX)?).context(BOX)?;
     let mut regions = Regions(PIECES.iter().map(|p| (p.to_string(), json!([]))).collect());
 
+    let floor = &b.pack.core_floor;
+    for (i, &[x, y]) in floor.anchors.iter().enumerate() {
+        let piece = if y < b.y_joint { "front-bottom" } else { "back-bottom" };
+        let reach = floor.head_radius + WALL;
+        regions.add(piece, &format!("Cold core M5 head bearing {}", i + 1),
+                    [x - reach, x + reach, y - reach, y + reach, b.outer[4], floor.top]);
+    }
+
     // The Y seam's knuckles, flank by flank, from the construction plan.
     let mut graph = Graph::new();
     let silhouette = graph.silhouette(b.outer);

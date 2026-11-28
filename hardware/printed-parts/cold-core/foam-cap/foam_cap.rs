@@ -1,5 +1,5 @@
 //! The foam cap's files: the equipment lid on the cold core's crown with the mounts it carries for
-//! the parts above the core, the open-topped closure under the core, the R14 holder reservoir B's
+//! the parts above the core, the R14 holder reservoir B's
 //! fill tube turns in, and the pump's snap cap. Each prints: its STEP, its fine model, the STL the
 //! slicer reads and the payload the page draws, cut from that STL. Beside them, the numbers the
 //! machine places the pump's cap, the wiring's wells and the cable conduits
@@ -44,7 +44,6 @@ fn main() -> Result<()> {
     let colour = cap::colour().linear;
     let pieces = [
         ("foam-cap-lid-top", top_lid()?),
-        ("foam-cap-bottom", bottom_cap()?),
         ("reservoir-b-fill-guide", b_holder()?),
         ("pump-snap-cap", pump_snap()?),
     ];
@@ -137,10 +136,10 @@ const SLOT_OVERRUN: f64 = 1.;
 
 /// The clamp screws' head pockets, open to the outside so no thin counterbore rim is left at the
 /// casing's edge; a corner's slot meets the round normally.
-fn head_pockets(top: bool, z: f64, depth: f64) -> Result<Solid> {
+fn head_pockets(z: f64, depth: f64) -> Result<Solid> {
     let r = core::HEAD_CBORE_RADIUS;
     let (width, depth_y, corner) = (core::OUTER_SHELL_X_LENGTH, core::OUTER_SHELL_Y_LENGTH, core::CORNER_ROUND_RADIUS);
-    let stations = if top { core::lid_attachment_stations() } else { core::attachment_stations() };
+    let stations = core::lid_attachment_stations();
     let mut cuts = vec![];
     for (station, wall) in stations {
         let p = xy(station);
@@ -186,43 +185,6 @@ fn host_recesses(envelope: &Solid, z: f64, depth: f64) -> Result<Vec<Solid>> {
         cuts.push(host.pocket);
     }
     Ok(cuts)
-}
-
-/// The clamp bosses on the casing's walls, `height` tall and `r` round.
-fn bosses(height: f64, r: f64) -> Result<Solid> {
-    let mut stock = vec![];
-    for (station, wall) in core::attachment_stations() {
-        let p = xy(station);
-        stock.push(cylinder(p, 0., height, r)?);
-        if matches!(wall, "corner" | "y") {
-            stock.push(box3(p.x - r, p.x + r, p.y, p.y.signum() * core::OUTER_SHELL_Y_LENGTH / 2., 0., height));
-        }
-        if matches!(wall, "corner" | "x") {
-            stock.push(box3(p.x, p.x.signum() * core::OUTER_SHELL_X_LENGTH / 2., p.y - r, p.y + r, 0., height));
-        }
-    }
-    Solid::union_all(&stock)?.intersect(&outline(0., height, 0.)?)
-}
-
-/// The bottom closure: one open-topped cup on its outside floor, its clamp bosses and their head
-/// pads inside, its pour holes and vents.
-fn bottom_cap() -> Result<Solid> {
-    let fits = cap::fits();
-    let h = core::bottom_cap_height(&fits);
-    let boss = core::SCREW_BOSS_SIZE / 2.;
-    let body = outline(0., h, 0.)?
-        .cut(&outline(core::WALL_AND_FLOOR_THICKNESS, h, core::OUTER_SHELL_WALL)?)?
-        .union(&bosses(h, boss)?)?
-        .union(&bosses(core::foam_cap_lid_height(&fits), boss + cap::head_pad_growth())?)?
-        .cut(&head_pockets(false, 0., core::head_cbore_depth(&fits) + fits.supported_surface)?)?;
-    let mut cuts = vec![];
-    for (station, _) in core::attachment_stations() {
-        cuts.push(cylinder(xy(station), 0., h + OVERCUT, core::screw_clearance_radius(&fits))?);
-    }
-    for hole in cap::bottom_holes() {
-        cuts.push(cylinder(xy(hole.xy), -OVERCUT, h + OVERCUT, hole.radius)?);
-    }
-    body.cut(&Solid::union_all(&cuts)?)
 }
 
 // --- Reservoir B's fill tube -----------------------------------------------------------------------
@@ -696,7 +658,7 @@ fn top_lid() -> Result<Solid> {
     let bore = core::CAP_CONDUIT_BORE_RADIUS;
     let t = world_to_cap();
     let head_depth = core::head_cbore_depth(&fits);
-    let mut body = outline(0., h, 0.)?.cut(&head_pockets(true, h - head_depth, head_depth)?)?;
+    let mut body = outline(0., h, 0.)?.cut(&head_pockets(h - head_depth, head_depth)?)?;
     let mut cuts = vec![];
     for (station, _) in core::lid_attachment_stations() {
         cuts.push(cylinder(xy(station), 0., through, core::screw_clearance_radius(&fits))?);

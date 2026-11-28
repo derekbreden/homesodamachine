@@ -1,237 +1,20 @@
 {
   "coordinate_frames": {
-    "foam-cap-bottom": "Source STEP/STL coordinates before installed placement; world_bounds_mm, where present, uses appliance coordinates.",
     "foam-cap-lid-top": "Source STEP/STL coordinates before installed placement; world_bounds_mm, where present, uses appliance coordinates.",
     "foam-shell": "Source STEP/STL coordinates before installed placement; world_bounds_mm, where present, uses appliance coordinates."
   },
   "native_artifact_sha256": {
-    "foam-cap-bottom": {
-      ".step": "a0a32a7a2b7301397e5355781787b9190143996da959131f22ee1ef5e238aca8",
-      ".stl": "52296e799a5633032ee1a248ebec62e25a9eef2ca154de00590d2fb8dcce48ff"
-    },
     "foam-cap-lid-top": {
       ".step": "c0a900366933814ed234d24fa746a9506b9b725d7b5a8bfca18523a92d3fd01c",
       ".stl": "838143ce7a7b260e9c732ba3913a35f341f8420807d14bab43eec988e4e57919"
     },
     "foam-shell": {
-      ".step": "3fc58a2945d3906a8e47f755b8ce768ec38719ccd99a581e12bf8e6acfff7feb",
-      ".stl": "5e1e9f92ef81798d7b422d00a80dded135405af42bf2736db40b2f9900ba6814"
+      ".step": "3886dcbf3ba07889321bf33aced31283617900abae6383e588976ce90082d81c",
+      ".stl": "c2bc612f379b0b1c464d93f04b17351c6b66b257875fd7ac92020db3525e5891"
     }
   },
   "part_process_overrides": {},
   "pieces": {
-    "foam-cap-bottom": [
-      {
-        "applied_source_bounds_mm": [
-          -141.1999969482422,
-          -125.52000000000001,
-          -69.88,
-          -50.120000000000005,
-          0.0,
-          19.850000381469727
-        ],
-        "machine_bounds_mm": [
-          -145.28,
-          -125.52000000000001,
-          -69.88,
-          -50.120000000000005,
-          0.0,
-          19.850000381469727
-        ],
-        "name": "M5 head pad 1 and floor/wall root",
-        "sparse_infill_density": "100%",
-        "sparse_infill_pattern": "zig-zag"
-      },
-      {
-        "applied_source_bounds_mm": [
-          -141.1999969482422,
-          -125.52000000000001,
-          -9.879999999999999,
-          9.879999999999999,
-          0.0,
-          19.850000381469727
-        ],
-        "machine_bounds_mm": [
-          -145.28,
-          -125.52000000000001,
-          -9.879999999999999,
-          9.879999999999999,
-          0.0,
-          19.850000381469727
-        ],
-        "name": "M5 head pad 2 and floor/wall root",
-        "sparse_infill_density": "100%",
-        "sparse_infill_pattern": "zig-zag"
-      },
-      {
-        "applied_source_bounds_mm": [
-          -141.1999969482422,
-          -125.52000000000001,
-          50.120000000000005,
-          69.88,
-          0.0,
-          19.850000381469727
-        ],
-        "machine_bounds_mm": [
-          -145.28,
-          -125.52000000000001,
-          50.120000000000005,
-          69.88,
-          0.0,
-          19.850000381469727
-        ],
-        "name": "M5 head pad 3 and floor/wall root",
-        "sparse_infill_density": "100%",
-        "sparse_infill_pattern": "zig-zag"
-      },
-      {
-        "applied_source_bounds_mm": [
-          125.52000000000001,
-          141.1999969482422,
-          -69.88,
-          -50.120000000000005,
-          0.0,
-          19.850000381469727
-        ],
-        "machine_bounds_mm": [
-          125.52000000000001,
-          145.28,
-          -69.88,
-          -50.120000000000005,
-          0.0,
-          19.850000381469727
-        ],
-        "name": "M5 head pad 4 and floor/wall root",
-        "sparse_infill_density": "100%",
-        "sparse_infill_pattern": "zig-zag"
-      },
-      {
-        "applied_source_bounds_mm": [
-          125.52000000000001,
-          141.1999969482422,
-          -9.879999999999999,
-          9.879999999999999,
-          0.0,
-          19.850000381469727
-        ],
-        "machine_bounds_mm": [
-          125.52000000000001,
-          145.28,
-          -9.879999999999999,
-          9.879999999999999,
-          0.0,
-          19.850000381469727
-        ],
-        "name": "M5 head pad 5 and floor/wall root",
-        "sparse_infill_density": "100%",
-        "sparse_infill_pattern": "zig-zag"
-      },
-      {
-        "applied_source_bounds_mm": [
-          125.52000000000001,
-          141.1999969482422,
-          46.120000000000005,
-          65.88,
-          0.0,
-          19.850000381469727
-        ],
-        "machine_bounds_mm": [
-          125.52000000000001,
-          145.28,
-          46.120000000000005,
-          65.88,
-          0.0,
-          19.850000381469727
-        ],
-        "name": "M5 head pad 6 and floor/wall root",
-        "sparse_infill_density": "100%",
-        "sparse_infill_pattern": "zig-zag"
-      },
-      {
-        "applied_source_bounds_mm": [
-          35.120000000000005,
-          54.879999999999995,
-          -90.19999694824219,
-          -74.52000000000001,
-          0.0,
-          19.850000381469727
-        ],
-        "machine_bounds_mm": [
-          35.120000000000005,
-          54.879999999999995,
-          -94.28,
-          -74.52000000000001,
-          0.0,
-          19.850000381469727
-        ],
-        "name": "M5 head pad 7 and floor/wall root",
-        "sparse_infill_density": "100%",
-        "sparse_infill_pattern": "zig-zag"
-      },
-      {
-        "applied_source_bounds_mm": [
-          35.120000000000005,
-          54.879999999999995,
-          74.52000000000001,
-          90.19999694824219,
-          0.0,
-          19.850000381469727
-        ],
-        "machine_bounds_mm": [
-          35.120000000000005,
-          54.879999999999995,
-          74.52000000000001,
-          94.28,
-          0.0,
-          19.850000381469727
-        ],
-        "name": "M5 head pad 8 and floor/wall root",
-        "sparse_infill_density": "100%",
-        "sparse_infill_pattern": "zig-zag"
-      },
-      {
-        "applied_source_bounds_mm": [
-          100.12,
-          119.88,
-          -90.19999694824219,
-          -74.52000000000001,
-          0.0,
-          19.850000381469727
-        ],
-        "machine_bounds_mm": [
-          100.12,
-          119.88,
-          -94.28,
-          -74.52000000000001,
-          0.0,
-          19.850000381469727
-        ],
-        "name": "M5 head pad 9 and floor/wall root",
-        "sparse_infill_density": "100%",
-        "sparse_infill_pattern": "zig-zag"
-      },
-      {
-        "applied_source_bounds_mm": [
-          100.12,
-          119.88,
-          74.52000000000001,
-          90.19999694824219,
-          0.0,
-          19.850000381469727
-        ],
-        "machine_bounds_mm": [
-          100.12,
-          119.88,
-          74.52000000000001,
-          94.28,
-          0.0,
-          19.850000381469727
-        ],
-        "name": "M5 head pad 10 and floor/wall root",
-        "sparse_infill_density": "100%",
-        "sparse_infill_pattern": "zig-zag"
-      }
-    ],
     "foam-cap-lid-top": [
       {
         "applied_source_bounds_mm": [
@@ -722,7 +505,7 @@
           -126.60000000000001,
           -68.8,
           -51.2,
-          0.0,
+          -17.6,
           225.85
         ],
         "machine_bounds_mm": [
@@ -730,7 +513,7 @@
           -126.60000000000001,
           -68.8,
           -51.2,
-          0.0,
+          -17.6,
           225.85
         ],
         "name": "M5 host 1, both inserts, tail and wall root",
@@ -743,7 +526,7 @@
           -126.60000000000001,
           -8.8,
           8.8,
-          0.0,
+          -17.6,
           225.85
         ],
         "machine_bounds_mm": [
@@ -751,7 +534,7 @@
           -126.60000000000001,
           -8.8,
           8.8,
-          0.0,
+          -17.6,
           225.85
         ],
         "name": "M5 host 2, both inserts, tail and wall root",
@@ -764,7 +547,7 @@
           -126.60000000000001,
           51.2,
           68.8,
-          0.0,
+          -17.6,
           225.85
         ],
         "machine_bounds_mm": [
@@ -772,7 +555,7 @@
           -126.60000000000001,
           51.2,
           68.8,
-          0.0,
+          -17.6,
           225.85
         ],
         "name": "M5 host 3, both inserts, tail and wall root",
@@ -785,7 +568,7 @@
           141.1999969482422,
           -68.8,
           -51.2,
-          0.0,
+          -17.6,
           225.85
         ],
         "machine_bounds_mm": [
@@ -793,7 +576,7 @@
           144.20000000000002,
           -68.8,
           -51.2,
-          0.0,
+          -17.6,
           225.85
         ],
         "name": "M5 host 4, both inserts, tail and wall root",
@@ -806,7 +589,7 @@
           141.1999969482422,
           -8.8,
           8.8,
-          0.0,
+          -17.6,
           225.85
         ],
         "machine_bounds_mm": [
@@ -814,7 +597,7 @@
           144.20000000000002,
           -8.8,
           8.8,
-          0.0,
+          -17.6,
           225.85
         ],
         "name": "M5 host 5, both inserts, tail and wall root",
@@ -827,7 +610,7 @@
           141.1999969482422,
           47.2,
           64.8,
-          0.0,
+          -17.6,
           225.85
         ],
         "machine_bounds_mm": [
@@ -835,7 +618,7 @@
           144.20000000000002,
           47.2,
           64.8,
-          0.0,
+          -17.6,
           225.85
         ],
         "name": "M5 host 6, both inserts, tail and wall root",
@@ -848,7 +631,7 @@
           53.8,
           -90.19999694824219,
           -75.60000000000001,
-          0.0,
+          -17.6,
           225.85
         ],
         "machine_bounds_mm": [
@@ -856,7 +639,7 @@
           53.8,
           -93.2,
           -75.60000000000001,
-          0.0,
+          -17.6,
           225.85
         ],
         "name": "M5 host 7, both inserts, tail and wall root",
@@ -869,7 +652,7 @@
           53.8,
           75.60000000000001,
           90.19999694824219,
-          0.0,
+          -17.6,
           225.85
         ],
         "machine_bounds_mm": [
@@ -877,7 +660,7 @@
           53.8,
           75.60000000000001,
           93.2,
-          0.0,
+          -17.6,
           225.85
         ],
         "name": "M5 host 8, both inserts, tail and wall root",
@@ -890,7 +673,7 @@
           118.8,
           -90.19999694824219,
           -75.60000000000001,
-          0.0,
+          -17.6,
           225.85
         ],
         "machine_bounds_mm": [
@@ -898,7 +681,7 @@
           118.8,
           -93.2,
           -75.60000000000001,
-          0.0,
+          -17.6,
           225.85
         ],
         "name": "M5 host 9, both inserts, tail and wall root",
@@ -911,7 +694,7 @@
           118.8,
           75.60000000000001,
           90.19999694824219,
-          0.0,
+          -17.6,
           225.85
         ],
         "machine_bounds_mm": [
@@ -919,7 +702,7 @@
           118.8,
           75.60000000000001,
           93.2,
-          0.0,
+          -17.6,
           225.85
         ],
         "name": "M5 host 10, both inserts, tail and wall root",
@@ -936,13 +719,13 @@
     "hardware/printed-parts/cold-core/foam-cap/numbers/clips.rs": "aad4a6211b8cf82180a93169d9765251cb9a0f50162f2596c6dae15a63f76fdf",
     "hardware/printed-parts/cold-core/foam-cap/numbers/deck.rs": "db1643812b547b81a2be6f6c97b5033780d073860b966547cf0fc124e138c9d8",
     "hardware/printed-parts/cold-core/foam-cap/numbers/design.rs": "6f8aac00c5799dd6f20b87d1d0499f1c27baed901b22190e56eb552678b3f4f6",
-    "hardware/printed-parts/cold-core/foam-cap/numbers/lib.rs": "11f2ad6dd8b09b2272b1217b5761489f4f220fb8487e5b61e44052644b8ab741",
+    "hardware/printed-parts/cold-core/foam-cap/numbers/lib.rs": "8e070873d34754fdc3baf7fa7c4e405b32eb466667d6bedbc34d6ae3e609648c",
     "hardware/printed-parts/cold-core/foam-cap/numbers/pump.rs": "854591136207c0761f2fc4dfc11f5ff3fa0fe8e7d37760cf29de708d2ae6c950",
     "hardware/printed-parts/cold-core/foam-cap/numbers/reservoir_a.rs": "0f34adc0acc449d45c526b24c53d6605aa403ac9332d39bb1611c68da4e0bb57",
     "hardware/printed-parts/cold-core/foam-cap/numbers/valve.rs": "83f50b467abb4fca2b19898760f29e47ace09b819a5beec7f38a46dfdb10539c",
     "hardware/printed-parts/cold-core/foam-cap/numbers/wells.rs": "62b9957ee30118acaced270871269a6defe85e98937197bc2bfbdd62902492c3",
-    "hardware/printed-parts/cold-core/foam-cap/print_regions.rs": "dc26cd9a5747461ff49b8074a99cfaa652ac874c6c030e06a33d66208856848c",
-    "hardware/printed-parts/cold-core/interface/lib.rs": "c50dc778aa883ceeb47f50ecbf51ea8ce9fee173d0fe468b6c83fb83f9e4c6b8",
+    "hardware/printed-parts/cold-core/foam-cap/print_regions.rs": "c4a0190078949e7662b96fc11f5adcde1f5a26e74b6f8b64478abcddb22448b2",
+    "hardware/printed-parts/cold-core/interface/lib.rs": "bca1c72c4a4cf6d6ccc1c4c9cce5276acf036e47416b3b435de3b008d2639cf0",
     "hardware/printed-parts/enclosure/enclosure/numbers/equipment_snap.rs": "c98834c147f47899669d521844566721961f524ac445992d5b3474549ec1197c",
     "hardware/printed-parts/enclosure/enclosure/numbers/junctions.rs": "b1c2676852be02af669eefd47ae0cec56ed859c22aad50ea016993eea1149fdf",
     "hardware/printed-parts/enclosure/enclosure/numbers/shell.rs": "225cc3b273dafd90374131982909398a8e48594f7c4505ed65ea210d4637e20f",
@@ -1103,5 +886,5 @@
       "reason": "The well prints open at the top. Keep its floor, walls and connector entry clear."
     }
   ],
-  "use": "Print preparation for the equipment lid, shell and bottom cap. Modifier boxes set local deposition."
+  "use": "Print preparation for the equipment lid and foam shell. Modifier boxes set local deposition."
 }

@@ -39,21 +39,14 @@ pub fn colour() -> catalog::Colour {
     catalog::petgf_black()
 }
 
-/// How far the bottom closure's head pads grow past the clamp bosses, so its open head pockets
-/// keep the casing's full inward wall round them.
-pub fn head_pad_growth() -> f64 {
-    (core::HEAD_CBORE_RADIUS + core::WALL_THICKNESS - core::SCREW_BOSS_SIZE / 2.).max(0.)
-}
-
 /// How deep a cut through the lid runs: the lid and one floor past it.
 pub fn lid_cut_through_depth() -> f64 {
     core::foam_cap_lid_height(&fits()) + core::WALL_AND_FLOOR_THICKNESS
 }
 
-/// The stack's floor in the shell's frame: the bottom closure's outer face, which the appliance
-/// stands the core on.
+/// The flat underside of the foam shell in its component frame.
 pub fn stack_floor_z() -> f64 {
-    -(core::FOAM_CAP_HEIGHT + core::WALL_AND_FLOOR_THICKNESS)
+    core::SHELL_FLOOR_Z
 }
 
 /// The lid's top face in the shell's frame: the plane the crown's parts are placed off and the
@@ -62,29 +55,11 @@ pub fn face_z() -> f64 {
     core::cap_face_z(&fits())
 }
 
-/// The bottom closure's two vent holes, in the −X corners mirrored across Y, clear of the pour
-/// holes: air leaves by whichever stands uppermost.
-pub fn vent_xy() -> [[f64; 2]; 2] {
-    let x = -(core::OUTER_SHELL_X_LENGTH / 2. - core::FOAM_CAP_LID_HOLE_INSET);
-    let y = core::OUTER_SHELL_Y_LENGTH / 2. - core::FOAM_CAP_LID_HOLE_INSET;
-    [[x, y], [x, -y]]
-}
-
 /// A round hole through a piece: its centre in the piece's frame and its radius.
 #[derive(Clone, Copy, Debug)]
 pub struct Hole {
     pub xy: [f64; 2],
     pub radius: f64,
-}
-
-/// The bottom closure's holes: the interface's pour holes, then the vents.
-pub fn bottom_holes() -> Vec<Hole> {
-    let mut holes: Vec<Hole> = core::bottom_pour_positions()
-        .into_iter()
-        .map(|xy| Hole { xy, radius: core::BOTTOM_POUR_RADIUS })
-        .collect();
-    holes.extend(vent_xy().map(|xy| Hole { xy, radius: core::FOAM_CAP_LID_VENT_RADIUS }));
-    holes
 }
 
 /// The passages the lid leaves the reservoirs' air tubes, over each one's port, the lid spun a

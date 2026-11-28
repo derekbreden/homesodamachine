@@ -1,5 +1,5 @@
 //! The foam shell's files: the PET-GF casing the cold core is potted in, with the reservoirs'
-//! pockets, the carbonator's support ring, the reed channels, the clamp screws' hosts and bores,
+//! lipped stands, the carbonator's support ring, the clamp screws' hosts and bores,
 //! and the passages lines leave it by. It writes the STEP, the model and the STL that prints, the
 //! payload the page draws, cut from that STL, and the copper feed-throughs the whole-machine
 //! program places the evaporator's tails at.
@@ -41,6 +41,15 @@ fn main() -> Result<()> {
     for (file, bytes) in &files {
         keep(&out.join(file), bytes)?;
         written["files"].as_array_mut().context("the files written")?.push(Value::from(file.as_str()));
+    }
+    for (name, side) in [("pour-rail-left", 1.), ("pour-rail-right", -1.)] {
+        let fits = catalog::fits();
+        // The continuous top face goes on the bed. The arms and tapered feet grow upwards.
+        let rail = pour_rail(side, &fits)?.translate(v3(0., 0., -core::pour_rail_top(&fits)))
+            .rotate(V3::ZERO, V3::X, 180.);
+        let part = hsm_kernel::part::write_part(&out, name, &[Body { name, color: Some(colour), solid: &rail }])?;
+        written["files"].as_array_mut().context("shell and fixture files")?
+            .extend(part["files"].as_array().context("rail files")?.iter().cloned());
     }
     println!("{written}");
     Ok(())
@@ -95,26 +104,67 @@ fn box3(x: (f64, f64), y: (f64, f64), z: (f64, f64)) -> Solid {
     )
 }
 
-fn span(range: [f64; 2]) -> (f64, f64) {
-    (range[0], range[1])
+/// Five supports carry one reservoir by its floor. Their vertical lips locate the
+/// flat end, both sides and the curved face, with open foam paths between them.
+fn reservoir_stands(fits: &core::Fits) -> Result<Solid> {
+    let floor = core::SHELL_FLOOR_Z + core::FLOOR_THICKNESS;
+    let seat = core::BAG_POCKET_FLOOR_TOP_Z + fits.running;
+    let lip = seat + 4.;
+    let far = core::BAG_POCKET_FAR_INNER_X;
+    let side = core::BAG_POCKET_Y_INNER_MAX;
+    let mut stock = Vec::new();
+    for hand in [-1., 1.] {
+        // The flat end's stops straddle the foiled reed pad.
+        stock.push(box3((117.5, far + 3.2), (hand * 43., hand * 59.), (floor, seat)));
+        stock.push(box3((far, far + 3.2), (hand * 51., hand * 57.5), (seat, lip)));
+        stock.push(box3((60.8, 82.), (hand * 51.5, hand * (side + 3.2)), (floor, seat)));
+        stock.push(box3((64., 82.), (hand * side, hand * (side + 3.2)), (seat, lip)));
+    }
+    let centre = box3((75.8, 92.), (-13., 13.), (floor, seat));
+    let nose = box3((75.8, 92.), (-13., 13.), (seat, lip));
+    let arc = Plane::XY.at(v3(0., 0., seat)).cylinder(core::POCKET_CENTERWARD_ARC_OUTER_RADIUS, lip - seat)?;
+    stock.push(centre);
+    stock.push(nose.intersect(&arc)?);
+    Solid::union_all(&stock)
 }
 
-/// The +X pocket's cavity outline: its far wall's rounded corners, its ±Y walls, and its
-/// centreward wall, the middle arc round the carbonator and coil between two transition arcs.
-fn pocket_loop(corner: f64) -> Result<Loop> {
-    let (x, y, far, r) = (numbers::middle_cavity_x(), core::BAG_POCKET_Y_INNER_MAX, core::BAG_POCKET_FAR_INNER_X, corner);
-    let (tx, ty, turn) =
-        (numbers::transition_apex_x(), numbers::TRANSITION_CENTER_Y, numbers::POCKET_CENTERWARD_ARC_TRANSITION_Y);
-    Pen::new(v2(x, y))
-        .line_to(v2(far - r, y))
-        .radius_arc(v2(far, y - r), r)?
-        .line_to(v2(far, -y + r))
-        .radius_arc(v2(far - r, -y), r)?
-        .line_to(v2(x, -y))
-        .arc_through(v2(tx, -ty), v2(x, -turn))?
-        .arc_through(v2(numbers::ARC_CAVITY_RADIUS, 0.0), v2(x, turn))?
-        .arc_through(v2(tx, ty), v2(x, y))?
-        .close()
+/// One removable wall-mounted rail. Four screws bear on the wall bosses.
+/// Two fingers at each end reach across the cap skirt directly above the floor stands.
+fn pour_rail(side: f64, fits: &core::Fits) -> Result<Solid> {
+    let wall = core::foam_shell_rim_z(fits);
+    let top = core::pour_rail_top(fits);
+    let arm = wall + 3.4;
+    let cap = core::BAG_POCKET_WALLS_TOP_Z - fits.running;
+    let spine = 87.9;
+    let mut stock = vec![box3((-core::BOSS_WALL_X, core::BOSS_WALL_X),
+                              (side * 83.55, side * 92.25), (wall, top))];
+    let mut holes = Vec::new();
+    for ([x, y], face) in core::attachment_stations() {
+        if y * side <= 0. { continue; }
+        let at = Plane::XY.at(v3(x, y, wall));
+        stock.push(at.cylinder(core::SCREW_GUARD_DIAMETER / 2., top - wall)?);
+        holes.push(at.cylinder(core::screw_clearance_radius(fits), top - wall)?);
+        if face == "x" {
+            stock.push(box3((x - 5.7, x + 5.7), (y, side * spine), (wall, top)));
+            stock.push(Plane::XY.at(v3(x, side * spine, wall)).cylinder(5.7, top - wall)?);
+        }
+    }
+    for x in [-126.2, -63.591, 63.591, 126.2] {
+        let y = 54.5 * side;
+        stock.push(box3((x - 4.1, x + 4.1), (y, side * spine), (arm, top)));
+        stock.push(Plane::XY.at(v3(x, y, arm)).cylinder(4.1, top - arm)?);
+        // The offset rear M5 boss passes beside this stem below the rim.
+        stock.push(Solid::cone(v3(x, y, cap), V3::Z, 2.45, 3.0, wall - cap)?);
+        stock.push(Solid::cone(v3(x, y, wall), V3::Z, 3.0, 4.1, arm - wall)?);
+    }
+    if side > 0. {
+        // Carry material around the water inlet where it passes the left rail.
+        let course = [v2(81.5, 92.25), v2(89.5, 98.1), v2(102.8, 98.1),
+                      v2(110.6, 92.25), v2(110.6, spine), v2(81.5, spine)];
+        stock.push(Plane::XY.at(v3(0., 0., wall)).extrude(&Profile::polygon(&course), top - wall)?);
+        holes.push(Plane::XY.at(v3(96.2, 82.48, wall)).cylinder(7., top - wall)?);
+    }
+    Solid::union_all(&stock)?.cut_all(&holes)
 }
 
 /// The ring the carbonator stands on, with its pour slots cut through it; each slot's sides lie on
@@ -328,9 +378,9 @@ fn closing_walls(recesses: &[nameplate_clearance::Clearance], host_radius: f64) 
 fn build() -> Result<Solid> {
     let fits = catalog::fits();
     let height = core::foam_shell_rim_z(&fits);
-    let pocket_height = core::FOAM_SHELL_OUTER_HEIGHT;
-    let floor = core::WALL_AND_FLOOR_THICKNESS;
-    let (wall, outer_wall) = (core::WALL_THICKNESS, core::OUTER_SHELL_WALL);
+    let bottom = core::SHELL_FLOOR_Z;
+    let floor = bottom + core::FLOOR_THICKNESS;
+    let outer_wall = core::OUTER_SHELL_WALL;
     let (width, depth, corner) = (core::OUTER_SHELL_X_LENGTH, core::OUTER_SHELL_Y_LENGTH, core::CORNER_ROUND_RADIUS);
     let supported = fits.supported_surface;
 
@@ -338,7 +388,7 @@ fn build() -> Result<Solid> {
     // closing walls of the rear nameplate's recesses. They go in ahead of every passage, so a wall
     // fills none.
     let footprint = Loop::rounded_rect(v2(0.0, 0.0), width, depth, corner)?;
-    let outside = Plane::XY.extrude(&Profile::new(footprint), height)?;
+    let outside = Plane::XY.at(v3(0., 0., bottom)).extrude(&Profile::new(footprint), height - bottom)?;
     let inside = Plane::XY.at(v3(0.0, 0.0, floor)).extrude(
         &Profile::new(Loop::rounded_rect(
             v2(0.0, 0.0),
@@ -349,7 +399,7 @@ fn build() -> Result<Solid> {
         height - floor,
     )?;
     let host_radius = core::SCREW_GUARD_DIAMETER / 2.0;
-    let hosts = attachment_hosts(height, host_radius)?;
+    let hosts = attachment_hosts(height - bottom, host_radius)?.translate(v3(0., 0., bottom));
     let recesses = nameplate_clearance::clearances(&outside, cap::world_to_shell)?;
     let mut outer = outside.cut(&inside)?.union(&hosts)?;
     for wall in closing_walls(&recesses, host_radius) {
@@ -359,42 +409,12 @@ fn build() -> Result<Solid> {
     let (face, seam_floor, half) =
         (depth / 2.0, depth / 2.0 - core::SEAM_CHANNEL_DEPTH, core::SEAM_CHANNEL_WIDTH / 2.0);
     outer = outer
-        .union(&box3((-half - outer_wall, half + outer_wall), (seam_floor - outer_wall, seam_floor), (0.0, height)))?
-        .cut(&box3((-half, half), (seam_floor, face + 1.0), (-1.0, height + 1.0)))?;
+        .union(&box3((-half - outer_wall, half + outer_wall), (seam_floor - outer_wall, seam_floor), (bottom, height)))?
+        .cut(&box3((-half, half), (seam_floor, face + 1.0), (bottom - 1., height + 1.0)))?;
 
-    // The reservoirs' pockets: each cavity's outline offset into the foam by the wall's stock,
-    // the −X pocket the +X one's mirror.
-    let pocket = pocket_loop(core::bag_pocket_corner_inner_radius(&fits))?.ccw();
-    let cavity = Plane::XY.extrude(&Profile::new(pocket.clone()), pocket_height)?;
-    let grown = Plane::XY.extrude(&Profile::new(pocket.offset(wall, true)?), pocket_height)?;
-    let pocket = grown.cut(&cavity)?;
-    let mut shell = pocket
-        .union(&pocket.mirror(V3::ZERO, v3(1.0, 0.0, 0.0)))?
-        .union(&support_ring()?)?
-        .union(&outer)?;
-
-    // The reed channels on each pocket's far wall: the cavity's envelope, open at the top, and the
-    // backing that stands over the pocket's wall to the rim.
-    let sides = [1.0, -1.0];
-    for side in sides {
-        let x = side * core::REED_CHANNEL_INNER_X;
-        let envelope = box3(
-            (x, x + side * (core::REED_X_DEPTH + core::WALL_THICKNESS)),
-            span(core::REED_ENVELOPE_Y_RANGE),
-            span(core::reed_envelope_z_range(&fits)),
-        );
-        let reeds = box3(
-            (x, x + side * core::REED_X_DEPTH),
-            span(core::REED_CAVITY_Y_RANGE),
-            span(core::reed_cavity_z_range(&fits)),
-        );
-        let back = box3(
-            (side * core::BAG_POCKET_FAR_INNER_X, x),
-            span(core::REED_ENVELOPE_Y_RANGE),
-            (core::FOAM_SHELL_OUTER_HEIGHT, height),
-        );
-        shell = shell.union(&envelope.cut(&reeds)?.union(&back)?)?;
-    }
+    let stands = reservoir_stands(&fits)?;
+    let mut shell = outer.union(&support_ring()?)?.union(&stands)?
+        .union(&stands.mirror(V3::ZERO, V3::X))?;
 
     // The clamp stack's bores: the heat-set inserts' pockets, the bottom one deeper by the
     // allowance of the face it prints over; the bottom bores' blind ends, which narrow as fast as
@@ -402,15 +422,15 @@ fn build() -> Result<Solid> {
     let (insert_radius, insert_depth) = (core::INSERT_POCKET_RADIUS, core::INSERT_POCKET_DEPTH);
     let tail_radius = core::screw_clearance_radius(&fits);
     let (bottom_tail, top_tail) = (core::bottom_screw_bore_depth(&fits), core::top_screw_bore_depth(&fits));
-    for (bottom, length) in [(0.0, insert_depth + supported), (height - insert_depth, insert_depth)] {
+    for (bottom, length) in [(bottom, insert_depth + supported), (height - insert_depth, insert_depth)] {
         shell = shell.cut_all(&at_stations(|x, y| Plane::XY.at(v3(x, y, bottom)).cylinder(insert_radius, length))?)?;
     }
     for (bottom, lower, upper) in
-        [(insert_depth + supported, insert_radius, tail_radius), (bottom_tail + supported, tail_radius, 0.0)]
+        [(bottom + insert_depth + supported, insert_radius, tail_radius), (bottom + bottom_tail, tail_radius, 0.0)]
     {
         shell = shell.cut_all(&at_stations(|x, y| Solid::cone(v3(x, y, bottom), V3::Z, lower, upper, 2.0 * (lower - upper)))?)?;
     }
-    for (bottom, length) in [(0.0, bottom_tail + supported), (height - top_tail, top_tail)] {
+    for (bottom, length) in [(bottom, bottom_tail), (height - top_tail, top_tail)] {
         shell = shell.cut_all(&at_stations(|x, y| Plane::XY.at(v3(x, y, bottom)).cylinder(tail_radius, length))?)?;
     }
 
@@ -427,25 +447,6 @@ fn build() -> Result<Solid> {
             numbers::COPPER_HOLE_RADIUS,
             outer_wall + 4.0,
         )?)?;
-    }
-
-    // Each reed channel's sensing window through its pocket's far wall, up to the pockets' top,
-    // and the window's roof, which peaks across its width so it prints without support.
-    let windows: Vec<(f64, f64)> = sides
-        .iter()
-        .map(|side| {
-            let (a, b) = (side * core::BAG_POCKET_FAR_INNER_X, side * core::BAG_POCKET_OUTERMOST_X);
-            (a.min(b), a.max(b))
-        })
-        .collect();
-    for &(x0, x1) in &windows {
-        shell = shell.cut(&box3((x0, x1), span(core::REED_CAVITY_Y_RANGE), (floor, core::FOAM_SHELL_OUTER_HEIGHT)))?;
-    }
-    for &(x0, x1) in &windows {
-        let [y0, y1] = core::REED_CAVITY_Y_RANGE;
-        let z = core::FOAM_SHELL_OUTER_HEIGHT;
-        let roof = [v2(y0, z), v2(y1, z), v2(core::REED_Y_CENTER, z + 2.0 * core::REED_Y_HALF_W)];
-        shell = shell.cut(&Plane::new(v3(x0, 0.0, 0.0), V3::Y, V3::X)?.extrude(&Profile::polygon(&roof), x1 - x0)?)?;
     }
 
     shell = shell.cut(&b_fill_air()?)?;
