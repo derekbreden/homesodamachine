@@ -1,22 +1,22 @@
 {
-  "archive": "hardware/printed-parts/cold-core/foam-shell/prints/2026-11-28-flat-floor-mark2/2026-11-28-foam-shell-mark2-aa629a8a/2026-11-28-foam-shell-mark2-aa629a8a.gcode.3mf",
-  "archive_sha256": "394c0b57b1a0c5e0c94ca3f223c4bc47eeb00e2b9e32fac59e93eb5c1553aaf8",
+  "archive": "hardware/printed-parts/cold-core/foam-shell/prints/2026-11-28-flat-floor-mark2/2026-11-28-foam-shell-mark2-47ec60bc/2026-11-28-foam-shell-mark2-47ec60bc.gcode.3mf",
+  "archive_sha256": "5e3d544373c2da5418bbf2ec3d1dd4673bd905bb8c236ca4610b33feb216bdd0",
   "bead_envelope_plate_mm": [
     [
-      21.191308000000003,
-      69.691308
+      21.175366500000003,
+      69.67536650000001
     ],
     [
-      303.808692,
-      250.308692
+      303.8246335,
+      250.3246335
     ]
   ],
   "bed_border_mm": 20.0,
   "bed_margins_mm": {
-    "back": 69.69130799999999,
-    "front": 69.691308,
-    "left": 21.191308000000003,
-    "right": 21.191307999999992
+    "back": 69.6753665,
+    "front": 69.67536650000001,
+    "left": 21.175366500000003,
+    "right": 21.175366499999996
   },
   "checks": {
     "archive": true,
@@ -36,14 +36,14 @@
   "fine_band_unbacked_statistics_requested": false,
   "first_second_layer_stack": {
     "1901": {
-      "fraction_over_first_layer": 0.9962458669312289,
+      "fraction_over_first_layer": 0.9962458763702011,
       "second_layer_centerline_outside_first_mm": 45.691734061738366,
-      "second_layer_model_bead_area_mm2": 50482.59588951479
+      "second_layer_model_bead_area_mm2": 50482.59643956275
     }
   },
   "gcode_md5_matches": true,
   "layers": 1015,
-  "minimum_bed_margin_mm": 21.191307999999992,
+  "minimum_bed_margin_mm": 21.175366499999996,
   "pass": true,
   "project_check": true,
   "scope": "Commanded paths and bead envelopes from this archive. Support removal, surface finish, fit and strength are physical observations.",

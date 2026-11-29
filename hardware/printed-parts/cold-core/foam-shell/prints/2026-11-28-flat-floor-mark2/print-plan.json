@@ -5,8 +5,8 @@
   "printer": "Mark2",
   "connection_key": "Mark2",
   "status": "prepared",
-  "prepared_utc": "2026-11-28T18:52:13+00:00",
-  "source_revision": "801819bec852fc917f6eadf9a396ee3c1f4e9677",
+  "prepared_utc": "2026-11-29T01:15:29+00:00",
+  "source_revision": "99a1848a4b05ac7d178d1485bf743fe832972845",
   "material": "Polymaker Fiberon PET-GF15, black",
   "nozzle": {
     "diameter_mm": 0.4,
@@ -28,28 +28,28 @@
   "profile": "hardware/printed-parts/petgf.profile.json",
   "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
   "source_stl": "hardware/printed-parts/cold-core/foam-shell/foam-shell.stl",
-  "source_stl_sha256": "c2bc612f379b0b1c464d93f04b17351c6b66b257875fd7ac92020db3525e5891",
+  "source_stl_sha256": "d49ee83032818f3b166ab666f1e0f5fd661b4f8c60ed6ca100f4f718bcc4e4b1",
   "source_fine_archive": "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.npz",
-  "source_fine_archive_sha256": "d26558b9248d248f4b1ecef0b9ae9cb2f96c701014e6648ee6af3ca18bd7fe45",
+  "source_fine_archive_sha256": "50947cd50b9bbfb29175f7e5dff06929b5a936e611786b0bee3ea70faf8a2fbd",
   "print_regions": "hardware/printed-parts/cold-core/foam-cap/fore-snap-print-regions.json",
-  "print_regions_sha256": "cc22c544195f23ac6a35f2b3e3e4e2648529f05ed5c2e6202917936f6ba2f608",
-  "archive": "2026-11-28-foam-shell-mark2-aa629a8a/2026-11-28-foam-shell-mark2-aa629a8a.gcode.3mf",
-  "archive_sha256": "394c0b57b1a0c5e0c94ca3f223c4bc47eeb00e2b9e32fac59e93eb5c1553aaf8",
-  "gcode_sha256": "e43db2f0989437f818ddec85894557a99b99149f4a13075df4d057a1f418a3e1",
-  "project": "2026-11-28-foam-shell-mark2-aa629a8a/2026-11-28-foam-shell-mark2-aa629a8a.3mf",
-  "project_sha256": "7fe4be7f8d9c66601d10f7b9d9d23bd93a6ac72ef6f124c7e2d784f3bbcbb4b9",
-  "preparation": "2026-11-28-foam-shell-mark2-aa629a8a/preparation.json",
-  "native_review": "2026-11-28-foam-shell-mark2-aa629a8a/review.json",
+  "print_regions_sha256": "21a30489ae75c0f713d4c4da1dd6ea6ff4947d8673648187a24ec044fa5b7660",
+  "archive": "2026-11-28-foam-shell-mark2-47ec60bc/2026-11-28-foam-shell-mark2-47ec60bc.gcode.3mf",
+  "archive_sha256": "5e3d544373c2da5418bbf2ec3d1dd4673bd905bb8c236ca4610b33feb216bdd0",
+  "gcode_sha256": "8255cc0ee9333f45edaedbfe13600b5a95831c91148d4e8be457551e3c6d24c0",
+  "project": "2026-11-28-foam-shell-mark2-47ec60bc/2026-11-28-foam-shell-mark2-47ec60bc.3mf",
+  "project_sha256": "7f5b9603c6aeb5f81a9b5339ce1030284e5496e14edd3842acd00b114a23d891",
+  "preparation": "2026-11-28-foam-shell-mark2-47ec60bc/preparation.json",
+  "native_review": "2026-11-28-foam-shell-mark2-47ec60bc/review.json",
   "support_audits": [
-    "2026-11-28-foam-shell-mark2-aa629a8a/support-audit-1901.json"
+    "2026-11-28-foam-shell-mark2-47ec60bc/support-audit-1901.json"
   ],
   "layers": 1015,
-  "estimated_seconds": 138590.41442037586,
-  "minimum_bead_bed_margin_mm": 21.191307999999992,
+  "estimated_seconds": 138724.46001152872,
+  "minimum_bead_bed_margin_mm": 21.175366499999996,
   "native_slicer_warnings": [],
   "project_source_mesh_checks": [
     {
-      "bed_contact_z_mm": 0,
+      "bed_contact_z_mm": 0.0,
       "blocked_facets": 0,
       "embedded_vertex_error_mm": 6.586256337493264e-05,
       "layer_ranges": [],
@@ -64,7 +64,7 @@
         [
           21.300003051999994,
           69.800003052,
-          0
+          0.0
         ],
         [
           303.69999694800003,
@@ -75,12 +75,12 @@
       "seam_painted_facets": 5,
       "source_comparison": "vertices and facet centroids against the source STL surface",
       "source_sha256_matches": true,
-      "vertices": 15816
+      "vertices": 15841
     }
   ],
-  "replay_sha256": "84aeaea5f9300d3f977d591ce1b1e34a2a1f9f1c09a85918d9c8c1d7a41f6e71",
-  "replay": "print-playbacks/84aeaea5f9300d3f977d591ce1b1e34a2a1f9f1c09a85918d9c8c1d7a41f6e71.json.gz",
-  "replaced_replay_sha256": "0c6cc41f937365cbe62f0be2692be29fc87a9a142006f3548e31b0b79f27f8b2",
-  "project_download": "/print-archive/7dfcebf9a576a8d7e5d6eac5bdebcca4918c5165/flat-bottom-cold-core-shell.3mf",
-  "archive_download": "/print-archive/0419961043dd99937bc203ef49a9c8029b909120/flat-bottom-cold-core-shell.gcode.3mf"
+  "replay_sha256": "ef1cb9c17ec105b2419f62d389cb83e1317644b94428c2f04da711865e475991",
+  "replay": "print-playbacks/ef1cb9c17ec105b2419f62d389cb83e1317644b94428c2f04da711865e475991.json.gz",
+  "replaced_replay_sha256": "84aeaea5f9300d3f977d591ce1b1e34a2a1f9f1c09a85918d9c8c1d7a41f6e71",
+  "project_download": "/print-archive/582b9643757f90f15ef09b38981fce3ecab6e8bd/flat-bottom-cold-core-shell.3mf",
+  "archive_download": "/print-archive/0e17f73ccab45dfc9dd9228e69a9db57a1795d3c/flat-bottom-cold-core-shell.gcode.3mf"
 }

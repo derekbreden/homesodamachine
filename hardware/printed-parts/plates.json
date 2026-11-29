@@ -5,12 +5,23 @@
     "scope": "machine",
     "material": "HSM-0079",
     "filament": "PET-GF",
-    "detail": "Mark1 · PET-GF · single floor-rooted trees in both manifold WAGO pockets",
+    "detail": "Mark1 \u00b7 PET-GF \u00b7 single floor-rooted trees in both manifold WAGO pockets",
     "thumbnail": "/parts/plates/front-top.webp",
     "href": "/parts#material:HSM-0079?view=print",
     "download": "/print-archive/359657043af74f71f6cdcb5ba930712de92615ed/enclosure-front-top.3mf",
-    "parts": [{"label": "Enclosure front top", "material": "HSM-0079"}],
-    "relatedPrints": [{"label": "Display gasket · TPU", "material": "HSM-0077", "href": "/parts#material:HSM-0077?view=print"}]
+    "parts": [
+      {
+        "label": "Enclosure front top",
+        "material": "HSM-0079"
+      }
+    ],
+    "relatedPrints": [
+      {
+        "label": "Display gasket \u00b7 TPU",
+        "material": "HSM-0077",
+        "href": "/parts#material:HSM-0077?view=print"
+      }
+    ]
   },
   {
     "id": "front-bottom",
@@ -18,11 +29,16 @@
     "scope": "machine",
     "material": "HSM-0078",
     "filament": "PET-GF",
-    "detail": "Three printed cold-core counterbores · Mark1",
+    "detail": "Three printed cold-core counterbores \u00b7 Mark1",
     "download": "/print-archive/fcc5442dceeb3b36175003f604dec42fe63aa29c/enclosure-front-bottom.3mf",
     "thumbnail": "/parts/plates/front-bottom.webp",
     "href": "/parts#material:HSM-0078?view=print",
-    "parts": [{"label": "Enclosure front bottom", "material": "HSM-0078"}]
+    "parts": [
+      {
+        "label": "Enclosure front bottom",
+        "material": "HSM-0078"
+      }
+    ]
   },
   {
     "id": "back-top",
@@ -31,11 +47,22 @@
     "material": "HSM-0081",
     "filament": "PET-GF",
     "thumbnail": "/parts/plates/back-top.webp",
-    "detail": "Mark1 · PET-GF · four equipment receivers, six floor-rooted WAGO trees, sloped funnel seats and chamfered label channels",
+    "detail": "Mark1 \u00b7 PET-GF \u00b7 four equipment receivers, six floor-rooted WAGO trees, sloped funnel seats and chamfered label channels",
     "href": "/parts#material:HSM-0081?view=print",
     "download": "/print-archive/23fcf2f7ff746e4a08871f3b63689cd78a6d6208/enclosure-back-top-mark1.3mf",
-    "parts": [{"label": "Enclosure back top", "material": "HSM-0081"}],
-    "relatedPrints": [{"label": "ASSE vent sleeve · TPU", "material": "HSM-0088", "href": "/parts#material:HSM-0088?view=print"}]
+    "parts": [
+      {
+        "label": "Enclosure back top",
+        "material": "HSM-0081"
+      }
+    ],
+    "relatedPrints": [
+      {
+        "label": "ASSE vent sleeve \u00b7 TPU",
+        "material": "HSM-0088",
+        "href": "/parts#material:HSM-0088?view=print"
+      }
+    ]
   },
   {
     "id": "back-bottom",
@@ -43,11 +70,16 @@
     "scope": "machine",
     "material": "HSM-0080",
     "filament": "PET-GF",
-    "detail": "Seven printed cold-core counterbores · Mark2",
+    "detail": "Seven printed cold-core counterbores \u00b7 Mark2",
     "download": "/print-archive/7f6012497b2e84147a040f54ae4990731c43d481/enclosure-back-bottom.3mf",
     "thumbnail": "/parts/plates/back-bottom.webp",
     "href": "/parts#material:HSM-0080?view=print",
-    "parts": [{"label": "Enclosure back bottom", "material": "HSM-0080"}]
+    "parts": [
+      {
+        "label": "Enclosure back bottom",
+        "material": "HSM-0080"
+      }
+    ]
   },
   {
     "id": "foam-shell",
@@ -55,15 +87,32 @@
     "scope": "machine",
     "material": "HSM-0018",
     "filament": "PET-GF",
-    "detail": "Flat-bottom shell · ten reservoir stands · Mark2",
-    "download": "/print-archive/7dfcebf9a576a8d7e5d6eac5bdebcca4918c5165/flat-bottom-cold-core-shell.3mf",
+    "detail": "Flat-bottom shell \u00b7 ten reservoir stands and flush-front B-lead potting boss \u00b7 Mark2",
+    "download": "/print-archive/582b9643757f90f15ef09b38981fce3ecab6e8bd/flat-bottom-cold-core-shell.3mf",
     "thumbnail": "/parts/plates/foam-shell.webp",
     "href": "/parts#material:HSM-0018?view=print",
-    "parts": [{"label": "Cold-core insulation shell", "material": "HSM-0018"}],
+    "parts": [
+      {
+        "label": "Cold-core insulation shell",
+        "material": "HSM-0018"
+      }
+    ],
     "relatedPrints": [
-      {"label": "Flavor reservoir A · translucent PETG", "material": "HSM-0026", "href": "/parts#material:HSM-0026?view=print"},
-      {"label": "Flavor reservoir B · translucent PETG", "material": "HSM-0025", "href": "/parts#material:HSM-0025?view=print"},
-      {"label": "Magnetic level floats · ASA Aero", "material": "HSM-0033", "href": "/parts#material:HSM-0033?view=print"}
+      {
+        "label": "Flavor reservoir A \u00b7 translucent PETG",
+        "material": "HSM-0026",
+        "href": "/parts#material:HSM-0026?view=print"
+      },
+      {
+        "label": "Flavor reservoir B \u00b7 translucent PETG",
+        "material": "HSM-0025",
+        "href": "/parts#material:HSM-0025?view=print"
+      },
+      {
+        "label": "Magnetic level floats \u00b7 ASA Aero",
+        "material": "HSM-0033",
+        "href": "/parts#material:HSM-0033?view=print"
+      }
     ]
   },
   {
@@ -72,7 +121,7 @@
     "scope": "machine",
     "material": "HSM-0026",
     "filament": "Translucent PETG",
-    "detail": "Two upright bodies with corbeled reed seats and top silicone potting wells, plus one cap plate · Mark1",
+    "detail": "Two upright bodies with corbeled reed seats and top silicone potting wells, plus one cap plate \u00b7 Mark1",
     "thumbnail": "/parts/plates/reservoirs.webp",
     "href": "/parts#material:HSM-0026?view=print",
     "download": "/print-archive/56f6717cc5a637431f3da8a4cb7835574fc21042/reservoir.3mf",
@@ -101,16 +150,37 @@
     "scope": "machine",
     "material": "HSM-0020",
     "filament": "PET-GF",
-    "detail": "Mark1 or Mark2 · PET-GF · four top-loading 221-413 wells and V-B valve sockets with peaked roofs",
+    "detail": "Mark1 or Mark2 \u00b7 PET-GF \u00b7 four top-loading 221-413 wells and V-B valve sockets with peaked roofs",
     "thumbnail": "/parts/plates/foam-cap-lid-top.webp",
     "href": "/parts#material:HSM-0020?view=print",
     "download": "/print-archive/26b16e84149bac67fc5ccefc0df77e275901ad4f/cold-core-equipment-lid-mark1.3mf",
-    "parts": [{"label": "Cold-core equipment lid", "material": "HSM-0020"}],
+    "parts": [
+      {
+        "label": "Cold-core equipment lid",
+        "material": "HSM-0020"
+      }
+    ],
     "relatedPrints": [
-      {"label": "Equipment lid on Mark2 · sliced 3MF", "material": "HSM-0020", "href": "/print-archive/0343f93015ecb915cae332fb58034bf519b28b60/cold-core-equipment-lid-mark2.gcode.3mf"},
-      {"label": "Reservoir caps · translucent PETG", "material": "HSM-0027", "href": "/parts#material:HSM-0027?view=print"},
-      {"label": "Reservoir cap gaskets · TPU", "material": "HSM-0456", "href": "/parts#material:HSM-0456?view=print"},
-      {"label": "Reservoir tube grips · TPU", "material": "HSM-0457", "href": "/parts#material:HSM-0457?view=print"}
+      {
+        "label": "Equipment lid on Mark2 \u00b7 sliced 3MF",
+        "material": "HSM-0020",
+        "href": "/print-archive/0343f93015ecb915cae332fb58034bf519b28b60/cold-core-equipment-lid-mark2.gcode.3mf"
+      },
+      {
+        "label": "Reservoir caps \u00b7 translucent PETG",
+        "material": "HSM-0027",
+        "href": "/parts#material:HSM-0027?view=print"
+      },
+      {
+        "label": "Reservoir cap gaskets \u00b7 TPU",
+        "material": "HSM-0456",
+        "href": "/parts#material:HSM-0456?view=print"
+      },
+      {
+        "label": "Reservoir tube grips \u00b7 TPU",
+        "material": "HSM-0457",
+        "href": "/parts#material:HSM-0457?view=print"
+      }
     ]
   },
   {
@@ -121,7 +191,12 @@
     "filament": "PET-GF",
     "thumbnail": "/parts/plates/funnel-frame.webp",
     "href": "/parts#material:HSM-0072?view=print",
-    "parts": [{"label": "Flavor-fill funnel frame", "material": "HSM-0072"}]
+    "parts": [
+      {
+        "label": "Flavor-fill funnel frame",
+        "material": "HSM-0072"
+      }
+    ]
   },
   {
     "id": "small-petgf",
@@ -129,23 +204,60 @@
     "scope": "machine",
     "material": "HSM-0073",
     "filament": "PET-GF",
-    "detail": "Mark2 · 13 PET-GF pieces, including all five equipment covers",
+    "detail": "Mark2 \u00b7 13 PET-GF pieces, including all five equipment covers",
     "thumbnail": "/parts/plates/small-petgf.webp",
     "href": "/parts#material:HSM-0073?view=print",
     "download": "/print-archive/81e9d54d26bda28de77969a8a1adc0dd2bcf248b/pet-gf-accessories-mark2.3mf",
     "parts": [
-      {"label": "ASSE snap cap", "material": "HSM-0448"},
-      {"label": "CO₂ regulator snap cap", "material": "HSM-0449"},
-      {"label": "Water regulator snap cap", "material": "HSM-0451"},
-      {"label": "Flow sensor snap cap", "material": "HSM-0450"},
-      {"label": "Pump snap cap", "material": "HSM-0455"},
-      {"label": "Display cover", "material": "HSM-0076"},
-      {"label": "Lower pump retainer", "material": "HSM-0082", "quantity": 2},
-      {"label": "Reservoir B fill guide", "material": "HSM-0454"},
-      {"label": "Soda inlet bend holder", "material": "HSM-0358"},
-      {"label": "Drain elbow cradle", "material": "HSM-0073"},
-      {"label": "Umbilical organizer", "material": "HSM-0098"},
-      {"label": "Collet press", "material": "HSM-0372"}
+      {
+        "label": "ASSE snap cap",
+        "material": "HSM-0448"
+      },
+      {
+        "label": "CO\u2082 regulator snap cap",
+        "material": "HSM-0449"
+      },
+      {
+        "label": "Water regulator snap cap",
+        "material": "HSM-0451"
+      },
+      {
+        "label": "Flow sensor snap cap",
+        "material": "HSM-0450"
+      },
+      {
+        "label": "Pump snap cap",
+        "material": "HSM-0455"
+      },
+      {
+        "label": "Display cover",
+        "material": "HSM-0076"
+      },
+      {
+        "label": "Lower pump retainer",
+        "material": "HSM-0082",
+        "quantity": 2
+      },
+      {
+        "label": "Reservoir B fill guide",
+        "material": "HSM-0454"
+      },
+      {
+        "label": "Soda inlet bend holder",
+        "material": "HSM-0358"
+      },
+      {
+        "label": "Drain elbow cradle",
+        "material": "HSM-0073"
+      },
+      {
+        "label": "Umbilical organizer",
+        "material": "HSM-0098"
+      },
+      {
+        "label": "Collet press",
+        "material": "HSM-0372"
+      }
     ]
   },
   {
@@ -157,11 +269,25 @@
     "thumbnail": "/parts/plates/small-petg.webp",
     "href": "/parts#material:HSM-0024?view=print",
     "parts": [
-      {"label": "Funnel cover", "material": "HSM-0071"},
-      {"label": "Relief valve shroud", "material": "HSM-0024"},
-      {"label": "Reed bridge", "material": "HSM-0029"},
-      {"label": "Compressor thermal-cutoff clamp", "material": "HSM-0041"}
-    ]
+      {
+        "label": "Funnel cover",
+        "material": "HSM-0071"
+      },
+      {
+        "label": "Relief valve shroud",
+        "material": "HSM-0024"
+      },
+      {
+        "label": "Reed bridge",
+        "material": "HSM-0029"
+      },
+      {
+        "label": "Compressor thermal-cutoff clamp",
+        "material": "HSM-0041"
+      }
+    ],
+    "download": "/print-archive/3c9c1860727210f644044f9584e33b4cc742402c/small-petg-mark1.3mf",
+    "detail": "Mark1 \u00b7 funnel cover, relief shroud, dovetailed reed bridge and thermal-cutoff clamp"
   },
   {
     "id": "identification",
@@ -173,20 +299,60 @@
     "href": "/parts#material:HSM-0062?view=print",
     "download": "/print-archive/d7f614c6b682ce10a67454e1c8361d0885d1a997/identification-mark1.3mf",
     "parts": [
-      {"label": "Nameplate", "material": "HSM-0069"},
-      {"label": "Status plate", "material": "HSM-0579"},
-      {"label": "Tap water label", "material": "HSM-0062"},
-      {"label": "Soda water label", "material": "HSM-0063"},
-      {"label": "Flavor A label", "material": "HSM-0064"},
-      {"label": "Flavor B label", "material": "HSM-0065"},
-      {"label": "CO₂ label", "material": "HSM-0066"},
-      {"label": "Drain label", "material": "HSM-0067"}
+      {
+        "label": "Nameplate",
+        "material": "HSM-0069"
+      },
+      {
+        "label": "Status plate",
+        "material": "HSM-0579"
+      },
+      {
+        "label": "Tap water label",
+        "material": "HSM-0062"
+      },
+      {
+        "label": "Soda water label",
+        "material": "HSM-0063"
+      },
+      {
+        "label": "Flavor A label",
+        "material": "HSM-0064"
+      },
+      {
+        "label": "Flavor B label",
+        "material": "HSM-0065"
+      },
+      {
+        "label": "CO\u2082 label",
+        "material": "HSM-0066"
+      },
+      {
+        "label": "Drain label",
+        "material": "HSM-0067"
+      }
     ],
     "relatedPrints": [
-      {"label": "Blue tube collars · PET-GF", "material": "HSM-0099", "href": "/parts#material:HSM-0099?view=print"},
-      {"label": "Black tube collars · PET-GF", "material": "HSM-0100", "href": "/parts#material:HSM-0100?view=print"},
-      {"label": "White tube collars · PET-GF", "material": "HSM-0102", "href": "/parts#material:HSM-0102?view=print"},
-      {"label": "Red tube collars · PET-GF", "material": "HSM-0273", "href": "/parts#material:HSM-0273?view=print"}
+      {
+        "label": "Blue tube collars \u00b7 PET-GF",
+        "material": "HSM-0099",
+        "href": "/parts#material:HSM-0099?view=print"
+      },
+      {
+        "label": "Black tube collars \u00b7 PET-GF",
+        "material": "HSM-0100",
+        "href": "/parts#material:HSM-0100?view=print"
+      },
+      {
+        "label": "White tube collars \u00b7 PET-GF",
+        "material": "HSM-0102",
+        "href": "/parts#material:HSM-0102?view=print"
+      },
+      {
+        "label": "Red tube collars \u00b7 PET-GF",
+        "material": "HSM-0273",
+        "href": "/parts#material:HSM-0273?view=print"
+      }
     ]
   },
   {
@@ -199,16 +365,43 @@
     "href": "/parts#material:HSM-0092?view=print",
     "download": "/print-archive/e35fa8fbcddca686b10df0e355bad3074d38d833/sculpted-faucet.3mf",
     "parts": [
-      {"label": "Shell base", "material": "HSM-0094"},
-      {"label": "Shared shell tip", "material": "HSM-0095"},
-      {"label": "Display cover", "material": "HSM-0096"},
-      {"label": "Countertop mounting plate", "material": "HSM-0092"},
-      {"label": "Handle", "material": "HSM-0268"}
+      {
+        "label": "Shell base",
+        "material": "HSM-0094"
+      },
+      {
+        "label": "Shared shell tip",
+        "material": "HSM-0095"
+      },
+      {
+        "label": "Display cover",
+        "material": "HSM-0096"
+      },
+      {
+        "label": "Countertop mounting plate",
+        "material": "HSM-0092"
+      },
+      {
+        "label": "Handle",
+        "material": "HSM-0268"
+      }
     ],
     "relatedPrints": [
-      {"label": "Industrial faucet · PET-GF", "material": "HSM-0111", "href": "/parts#material:HSM-0111?view=print"},
-      {"label": "Faucet-to-counter gasket · TPU", "material": "HSM-0093", "href": "/parts#material:HSM-0093?view=print"},
-      {"label": "Faucet tube sealing thimble · TPU", "material": "HSM-0090", "href": "/parts#material:HSM-0090?view=print"}
+      {
+        "label": "Industrial faucet \u00b7 PET-GF",
+        "material": "HSM-0111",
+        "href": "/parts#material:HSM-0111?view=print"
+      },
+      {
+        "label": "Faucet-to-counter gasket \u00b7 TPU",
+        "material": "HSM-0093",
+        "href": "/parts#material:HSM-0093?view=print"
+      },
+      {
+        "label": "Faucet tube sealing thimble \u00b7 TPU",
+        "material": "HSM-0090",
+        "href": "/parts#material:HSM-0090?view=print"
+      }
     ]
   },
   {
@@ -217,7 +410,7 @@
     "scope": "tools",
     "material": "HSM-0586",
     "filament": "PET-GF",
-    "detail": "Two removable cap-rim hold-downs · Mark2",
+    "detail": "Two removable cap-rim hold-downs \u00b7 Mark2",
     "thumbnail": "/parts/plates/cold-core-pour-rails.webp",
     "href": "/parts#material:HSM-0586?view=print",
     "download": "/print-archive/6de88e6916537d2f22634c7e1417a79a670db25e/reservoir-pour-rails.3mf",
@@ -240,7 +433,12 @@
     "filament": "PET-GF",
     "thumbnail": "/parts/plates/tube-insertion-base.webp",
     "href": "/parts#material:HSM-0151?view=print",
-    "parts": [{"label": "Tube insertion base", "material": "HSM-0151"}]
+    "parts": [
+      {
+        "label": "Tube insertion base",
+        "material": "HSM-0151"
+      }
+    ]
   },
   {
     "id": "tube-insertion-carrier",
@@ -251,10 +449,22 @@
     "thumbnail": "/parts/plates/tube-insertion-carrier.webp",
     "href": "/parts#material:HSM-0152?view=print",
     "parts": [
-      {"label": "Tube insertion carrier", "material": "HSM-0152"},
-      {"label": "Thimble support puck", "material": "HSM-0156"},
-      {"label": "Lower jaw", "material": "HSM-0153"},
-      {"label": "Upper jaw", "material": "HSM-0154"}
+      {
+        "label": "Tube insertion carrier",
+        "material": "HSM-0152"
+      },
+      {
+        "label": "Thimble support puck",
+        "material": "HSM-0156"
+      },
+      {
+        "label": "Lower jaw",
+        "material": "HSM-0153"
+      },
+      {
+        "label": "Upper jaw",
+        "material": "HSM-0154"
+      }
     ]
   },
   {
@@ -266,8 +476,14 @@
     "thumbnail": "/parts/plates/tube-insertion-jaws.webp",
     "href": "/parts#material:HSM-0153?view=print",
     "parts": [
-      {"label": "Lower jaw", "material": "HSM-0153"},
-      {"label": "Upper jaw", "material": "HSM-0154"}
+      {
+        "label": "Lower jaw",
+        "material": "HSM-0153"
+      },
+      {
+        "label": "Upper jaw",
+        "material": "HSM-0154"
+      }
     ]
   },
   {
@@ -278,7 +494,13 @@
     "filament": "TPU",
     "thumbnail": "/parts/plates/tube-insertion-liners.webp",
     "href": "/parts#material:HSM-0155?view=print",
-    "parts": [{"label": "Tube insertion liners", "material": "HSM-0155", "quantity": 2}]
+    "parts": [
+      {
+        "label": "Tube insertion liners",
+        "material": "HSM-0155",
+        "quantity": 2
+      }
+    ]
   },
   {
     "id": "tube-insertion-hold-down",
@@ -288,7 +510,12 @@
     "filament": "TPU",
     "thumbnail": "/parts/plates/tube-insertion-hold-down.webp",
     "href": "/parts#material:HSM-0403?view=print",
-    "parts": [{"label": "Donor hold-down cover", "material": "HSM-0403"}]
+    "parts": [
+      {
+        "label": "Donor hold-down cover",
+        "material": "HSM-0403"
+      }
+    ]
   },
   {
     "id": "factory-petg",
@@ -299,8 +526,14 @@
     "thumbnail": "/parts/plates/factory-petg.webp",
     "href": "/parts#material:HSM-0396?view=print",
     "parts": [
-      {"label": "Coil-winding mandrel", "material": "HSM-0396"},
-      {"label": "Reed bridge setting gauge", "material": "HSM-0397"}
+      {
+        "label": "Coil-winding mandrel",
+        "material": "HSM-0396"
+      },
+      {
+        "label": "Reed bridge setting gauge",
+        "material": "HSM-0397"
+      }
     ]
   },
   {
@@ -311,7 +544,12 @@
     "filament": "PET-GF",
     "thumbnail": "/parts/plates/factory-tools.webp",
     "href": "/parts#material:HSM-0447?view=print",
-    "parts": [{"label": "Pump tube setting jig", "material": "HSM-0447"}]
+    "parts": [
+      {
+        "label": "Pump tube setting jig",
+        "material": "HSM-0447"
+      }
+    ]
   },
   {
     "id": "funnel-mold-cavity",
@@ -322,7 +560,12 @@
     "thumbnail": "/parts/plates/funnel-mold-cavity.webp",
     "href": "/parts#material:HSM-0390?view=print",
     "download": "/print-archive/ec5bb28cafaf7b24f3af52fcb8c3377e78b1fa4f/funnel-mold.3mf",
-    "parts": [{"label": "Funnel mold cavity", "material": "HSM-0390"}]
+    "parts": [
+      {
+        "label": "Funnel mold cavity",
+        "material": "HSM-0390"
+      }
+    ]
   },
   {
     "id": "funnel-mold-core",
@@ -333,6 +576,11 @@
     "thumbnail": "/parts/plates/funnel-mold-core.webp",
     "href": "/parts#material:HSM-0391?view=print",
     "download": "/print-archive/ec5bb28cafaf7b24f3af52fcb8c3377e78b1fa4f/funnel-mold.3mf",
-    "parts": [{"label": "Funnel mold core", "material": "HSM-0391"}]
+    "parts": [
+      {
+        "label": "Funnel mold core",
+        "material": "HSM-0391"
+      }
+    ]
   }
 ]

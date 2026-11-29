@@ -36,7 +36,7 @@ All controller, driver, and logic-rail electronics arrive pre-assembled on the J
 | [Cantesco P101S-A red visible dye penetrant, solvent-removable aerosol](https://www.amazon.com/dp/B00T46ZH5E) | Dye-penetrant (PT) inspection of the two closure fillet welds before hydro, per [`assembly/pressure-vessel.md`](/hardware/assembly/pressure-vessel.md) step 6. One 16 oz can sprays ~20 carbonators' worth of ~32" fillet; $24.45/20 | 1 (of ~20) | $1.22 | $1.22 <!--@consumables--><!--parts HSM-0004--> |
 | [Cantesco D101-A non-aqueous wet developer, white, 12 oz aerosol](https://www.amazon.com/dp/B008BJCOLK) | PT developer — pulls the penetrant back out of a defect as a visible red indication on white. Misted thin over the same two welds; ~20 vessels per can; $15.88/20 | 1 (of ~20) | $0.79 | $0.79 <!--@consumables--><!--parts HSM-0004--> |
 | [Lint-free cleanroom wipes, 9" × 9", cellulose/polyester Grade A (150 pcs)](https://www.amazon.com/dp/B0GD16CMYL) | PT penetrant wipe-off + the low-lint reading surface; dampened with isopropyl alcohol, never sprayed on the part. ~6 wipes per carbonator. Amazon 112-1089976 Jun 16: $17.15 ÷ 150 = $0.1143/ea, so the pack is 25 builds | 6 (of 150) | $0.11 | $0.69 <!--@consumables--><!--parts HSM-0004--> |
-| [Cold-core foam seals · GE Advanced Silicone 2 Window & Door, clear](https://www.amazon.com/dp/B0C9VT9KD2) | Seals the exterior PRV shroud-to-elbow joint and both reservoir reed-groove top potting wells (~0.17 mL per reservoir) against PU foam intrusion during the pour. One 83 mL squeeze tube delivered at $6.94 including estimated tax. Bond and usage per joint are pending the [shroud procedure](/hardware/printed-parts/cold-core/prv-shroud/README.md#subassembly-procedure) and [reservoir level sensing](/hardware/printed-parts/cold-core/reservoir/level-sensing.md). | — | — | — <!--@consumables--><!--parts HSM-0553 HSM-0025 HSM-0026--> |
+| [Cold-core foam seals · GE Advanced Silicone 2 Window & Door, clear](https://www.amazon.com/dp/B0C9VT9KD2) | Seals the exterior PRV shroud-to-elbow joint, both reservoir reed-groove top potting wells (~0.17 mL per reservoir), Reservoir B's front-wall potting boss (~0.24 mL), and the carbonator reed-bridge top potting well (~0.08 mL) against PU foam intrusion during the pour. One 83 mL squeeze tube delivered at $6.94 including estimated tax. Bond and usage per joint are pending the [shroud procedure](/hardware/printed-parts/cold-core/prv-shroud/README.md#subassembly-procedure), [reservoir level sensing](/hardware/printed-parts/cold-core/reservoir/level-sensing.md), [cold-core shell](/hardware/printed-parts/cold-core/foam-shell/README.md), and [reed bridge](/hardware/printed-parts/cold-core/reed-bridge/README.md). | — | — | — <!--@consumables--><!--parts HSM-0553 HSM-0018 HSM-0025 HSM-0026 HSM-0029--> |
 | [Control Devices SV-125 safety valve, 1/4" NPT, 125 psi set pressure, 49 SCFM relief, brass](https://www.amazon.com/dp/B01G2F6EMY) | Port 4 carbonator PRV (top plate, dedicated); sizing rationale in [`assembly/pressure-vessel.md`](/hardware/assembly/pressure-vessel.md). Amazon 112-6323725 May 13: $7.49 + $0.54 tax = $8.03 | 1 | $8.03 | $8.03 <!--@plumbing--><!--parts HSM-0012--> |
 | neoFlo black 1/4" OD LLDPE tubing, 100 ft (FWS, WEBFWS100673540) | **PRV vent line** — what the SV-125 discharges INTO the appliance through. The valve pops into the `prv-shroud` cup that keeps the pour off it, and the cup vents through a ⌀6.35 bore in its barrel's underside, falls one corner and leaves by the shell's +Y FLANK, standing proud into the chase on the appliance's west wall. It is short because tube length on a relief path is discharge taken off the valve's rating. Unpressurized except during a relief event. [25 mm](PRV_VENT_MM) of it is drawn inside the core (`cold-core-layout`, line `prv-vent`); with the shroud's own bore and the wall chase beyond it, call it ~0.3 ft/build, cut from the same black spool §3 draws on at the blue riser's $0.171/ft | ~0.3 ft (of 100 ft) | $0.17 | $0.05 <!--@plumbing--><!--parts HSM-0315--> |
 | [Cambro 6 QT polycarbonate square container](https://www.amazon.com/dp/B001BZEQ44) | citric acid passivation soak tub — holds the ~1 qt of 4% citric solution the carbonator soaks in during passivation (the acid is its own line below). Reused build-to-build, not consumed — the per-unit item is the fresh solution, not the tub; the polycarbonate is replaced only when repeated soaks craze/cloud it, ~20 builds conservatively. Amazon 112-5291452 Apr 12: $21.45 ÷ 20 = $1.07/build | 1 (of ~20) | $1.07 | $1.07 <!--@consumables--><!--parts HSM-0004--> |
@@ -122,7 +122,7 @@ The soda inlet bend holder is PET-GF with the accepted 2 mm wall, 3 mm legs and 
 
 | Part | Qty | Material | Mass (kg) | $ |
 |---|---:|---|---:|---:|
-| Cold-core inner shell (foam-shell) | 1 | PET-GF | 1.252 | $31.33 <!--@printed--><!--parts HSM-0018--> |
+| Cold-core inner shell (foam-shell) | 1 | PET-GF | 1.253 | $31.34 <!--@printed--><!--parts HSM-0018--> |
 | Cold-core foam cap lid — top | 1 | PET-GF | 0.328 | $8.20 <!--@printed--><!--parts HSM-0020--> |
 | Reservoir B fill bend holder | 1 | PET-GF | 0.003 | $0.07 <!--@printed--><!--parts HSM-0454--> |
 | PRV shroud | 1 | PETG | 0.008 | $0.09 <!--@printed--><!--parts HSM-0024--> |
@@ -159,9 +159,9 @@ The soda inlet bend holder is PET-GF with the accepted 2 mm wall, 3 mm legs and 
 | ASSE drain adapter | 1 | Siraya TPU 85A (clear) | 0.005709 | $0.19 <!--@printed--><!--parts HSM-0088--> |
 | Faucet tube sealing thimble | 1 | Bambu TPU 85A | 0.000449 | $0.02 <!--@printed--><!--parts HSM-0090--> |
 | Sculpted faucet mounting gasket | 1 | Bambu TPU 90A | 0.005959 | $0.27 <!--@printed--><!--parts HSM-0093--> |
-| **Printed parts total** | | | **~6.53** | **[$148.13](BOM_SEC7)** |
+| **Printed parts total** | | | **~6.53** | **[$148.14](BOM_SEC7)** |
 
-By material: PETG ≈ 1.14 kg / $12.79 — of which the four translucent reservoir parts are ≈ 0.93 kg / $10.44 — and PET-GF ≈ 5.36 kg / $134.22. Bambu TPU 85A ≈ 0.011551 kg / $0.56. Bambu TPU 90A ≈ 0.008301 kg / $0.37. Siraya TPU 85A ≈ 0.005709 kg / $0.19.
+By material: PETG ≈ 1.14 kg / $12.79 — of which the four translucent reservoir parts are ≈ 0.93 kg / $10.44 — and PET-GF ≈ 5.36 kg / $134.23. Bambu TPU 85A ≈ 0.011551 kg / $0.56. Bambu TPU 90A ≈ 0.008301 kg / $0.37. Siraya TPU 85A ≈ 0.005709 kg / $0.19.
 
 These geometry-based estimates use the shared wall and sparse-infill recipes.
 They exclude the additional material in the enclosure's
@@ -355,7 +355,7 @@ The papers packed with each machine ([`assembly/finish-pack-ship.md`](/hardware/
 | 4. CO2 subsystem | [$134.94](BOM_SEC4) |
 | 5. Refrigeration | [$124.40](BOM_SEC5) |
 | 6. Cold core insulation | [$20.84](BOM_SEC6) |
-| 7. Printed parts (PETG + PET-GF) | [$148.13](BOM_SEC7) |
+| 7. Printed parts (PETG + PET-GF) | [$148.14](BOM_SEC7) |
 | 8. Flavor subsystem | [$257.17](BOM_SEC8) |
 | 9. Dispensing | [$78.56](BOM_SEC9) |
 | 10. UI | [$0.00](BOM_SEC10) |
@@ -364,7 +364,7 @@ The papers packed with each machine ([`assembly/finish-pack-ship.md`](/hardware/
 | 13. Mechanical attach hardware | [$29.00](BOM_SEC13) |
 | 14. Cold kit | [$4.29](BOM_SEC14) |
 | 15. Customer documentation | [$25.14](BOM_SEC15) |
-| **Total** | **[$1,425.94](BOM_GRAND)** |
+| **Total** | **[$1,425.95](BOM_GRAND)** |
 
 ## External / user-supplied (not shipped)
 

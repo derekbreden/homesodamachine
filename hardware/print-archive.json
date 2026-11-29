@@ -492,6 +492,12 @@
       "bytes": 11543103,
       "sha256": "2b86a605f408be5dec9f6a25a6c1b76d57ce8e8d2167d94e753c09d9655100e5"
     },
+    "0e17f73ccab45dfc9dd9228e69a9db57a1795d3c": {
+      "archive": "foam-shell-potting-boss-mark2-4694748b83383972.zip",
+      "bytes": 39034349,
+      "offset": 320964,
+      "sha256": "5e3d544373c2da5418bbf2ec3d1dd4673bd905bb8c236ca4610b33feb216bdd0"
+    },
     "0e3842b2aa77f0ded09830e69baedb94423bec7f": {
       "archive": "legacy-print-1-96fff246bf8249b5.zip",
       "offset": 348180218,
@@ -1326,6 +1332,12 @@
       "bytes": 980801,
       "sha256": "2a3f3018e769aee75afd6f8424b17fc42068549fcbe40497bc6faf59ad9e25a7"
     },
+    "258c2d731348435746cd01ca34d5fc01610ac616": {
+      "archive": "small-petg-potting-well-mark1-09dc2019afac8c0c.zip",
+      "bytes": 1145549,
+      "offset": 59092,
+      "sha256": "42fc20033a50af88136322fb5cb274ba71b11843070e30a24a404ac473b4123f"
+    },
     "25df8a6da63a0afa0f8e5287431485f038732ee2": {
       "archive": "legacy-print-1-96fff246bf8249b5.zip",
       "offset": 724097399,
@@ -2105,6 +2117,12 @@
       "offset": 1136378475,
       "bytes": 47545,
       "sha256": "5f5a02411679542dc8ed8aa68782ac551646cb160b9560f08f7b5fc72660232e"
+    },
+    "3c9c1860727210f644044f9584e33b4cc742402c": {
+      "archive": "small-petg-potting-well-mark1-09dc2019afac8c0c.zip",
+      "bytes": 58944,
+      "offset": 74,
+      "sha256": "9c1bde4233435382bc23d53a261ef7402544b4bdcb85b10364adc775b3fe2c01"
     },
     "3cbcbcb513b22c518ba3754c96e13c80a0eb8665": {
       "archive": "back-bottom-mark2-49babb16ed6ded7f.zip",
@@ -3089,6 +3107,12 @@
       "offset": 512515271,
       "bytes": 2277770,
       "sha256": "3febb6810525b387b45b99f8b88b2db321db6e69c7a3c3d17313baefa7005d8f"
+    },
+    "582b9643757f90f15ef09b38981fce3ecab6e8bd": {
+      "archive": "foam-shell-potting-boss-mark2-4694748b83383972.zip",
+      "bytes": 320816,
+      "offset": 74,
+      "sha256": "7f5b9603c6aeb5f81a9b5339ce1030284e5496e14edd3842acd00b114a23d891"
     },
     "5834245200891de2bae9f33787c7bc1ddf1ad5c6": {
       "archive": "legacy-print-2-85eb212155f93ace.zip",
@@ -9002,6 +9026,8 @@
     "hardware/printed-parts/cold-core/foam-shell/prints/2026-10-29-mark2-seam-channel/cold-core-shell-mark2.3mf": "d896e8885a5b0bec43fb70242ed63c6bb0a63ca0",
     "hardware/printed-parts/cold-core/foam-shell/prints/2026-11-21-shell-production-mark2/2026-11-21-foam-shell-mark2-da7ae809/2026-11-21-foam-shell-mark2-da7ae809.3mf": "7a491c9fa19540bbeb9753fa2a09567502201947",
     "hardware/printed-parts/cold-core/foam-shell/prints/2026-11-21-shell-production-mark2/2026-11-21-foam-shell-mark2-da7ae809/2026-11-21-foam-shell-mark2-da7ae809.gcode.3mf": "9e4facd586c2cb47c696204b041645a827cfbd26",
+    "hardware/printed-parts/cold-core/foam-shell/prints/2026-11-28-flat-floor-mark2/2026-11-28-foam-shell-mark2-47ec60bc/2026-11-28-foam-shell-mark2-47ec60bc.3mf": "582b9643757f90f15ef09b38981fce3ecab6e8bd",
+    "hardware/printed-parts/cold-core/foam-shell/prints/2026-11-28-flat-floor-mark2/2026-11-28-foam-shell-mark2-47ec60bc/2026-11-28-foam-shell-mark2-47ec60bc.gcode.3mf": "0e17f73ccab45dfc9dd9228e69a9db57a1795d3c",
     "hardware/printed-parts/cold-core/foam-shell/prints/2026-11-28-flat-floor-mark2/2026-11-28-foam-shell-mark2-aa629a8a/2026-11-28-foam-shell-mark2-aa629a8a.3mf": "7dfcebf9a576a8d7e5d6eac5bdebcca4918c5165",
     "hardware/printed-parts/cold-core/foam-shell/prints/2026-11-28-flat-floor-mark2/2026-11-28-foam-shell-mark2-aa629a8a/2026-11-28-foam-shell-mark2-aa629a8a.gcode.3mf": "0419961043dd99937bc203ef49a9c8029b909120",
     "hardware/printed-parts/cold-core/foam-shell/prints/2026-11-28-pour-rails-mark2/2026-11-28-cold-core-pour-rails-mark2-e79db885/2026-11-28-cold-core-pour-rails-mark2-e79db885.3mf": "6de88e6916537d2f22634c7e1417a79a670db25e",
@@ -9011,6 +9037,8 @@
     "hardware/printed-parts/cold-core/magnetic-float/all-aero/mark2-print/v2/all-aero-float.3mf": "66954ac45836101d72d2c7d3964db54fd5da05ea",
     "hardware/printed-parts/cold-core/magnetic-float/magnetic-float-aero.3mf": "e4fe27cc38e23710fe276e42efe7e76a1d20f78b",
     "hardware/printed-parts/cold-core/magnetic-float/magnetic-float.3mf": "5c25b6f8d98a54cb5bd503d6f6308512ecf80def",
+    "hardware/printed-parts/cold-core/reed-bridge/prints/2026-11-28-small-petg-mark1/2026-11-28-small-petg-mark1-eb813a54.3mf": "3c9c1860727210f644044f9584e33b4cc742402c",
+    "hardware/printed-parts/cold-core/reed-bridge/prints/2026-11-28-small-petg-mark1/2026-11-28-small-petg-mark1-eb813a54.gcode.3mf": "258c2d731348435746cd01ca34d5fc01610ac616",
     "hardware/printed-parts/cold-core/reservoir/prints/2026-11-28-foiled-seats-mark1/reservoir.gcode.3mf": "3542cb426c8fb863172f89191221c4bdf563c171",
     "hardware/printed-parts/cold-core/reservoir/reservoir.3mf": "56f6717cc5a637431f3da8a4cb7835574fc21042",
     "hardware/printed-parts/drain-readiness/prints/2026-10-10-current-back-top-bridge50-mark1/2026-10-10-current-back-top-tree-bridge50-black-z018-mark1.3mf": "7d3ed9f3606774fcaf426b0579c134c62bf75069",

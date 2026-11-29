@@ -44,7 +44,7 @@
       "seam_painted_facets": 5,
       "source_comparison": "vertices and facet centroids against the source STL surface",
       "source_sha256_matches": true,
-      "vertices": 15816
+      "vertices": 15841
     }
   ],
   "pass": true,
