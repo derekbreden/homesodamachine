@@ -1,7 +1,7 @@
 /**
  * Flavor reservoir level-sensing reed stick — full single-sided SMD PCBA.
  *
- * One identical 20.0 × 187.0 × 0.8 mm 2-layer matte-black FR4 strip serves BOTH
+ * One identical 20.0 × 187.0 × 0.8 mm 2-layer green FR4 strip serves BOTH
  * Reservoir A (+X wall) and Reservoir B (−X wall, rotated 180° around Z so the
  * component face still points outward and the mating mouth still points +Z up).
  *
@@ -16,15 +16,16 @@
  *       S3: y = +27.0 mm (shell Z = 133.70 mm, appliance Z = 153.70 mm)
  *       S4: y = +81.0 mm (shell Z = 187.70 mm, appliance Z = 207.70 mm)
  *   - J1 (right-angle SMD 5-pin JST-XH, C7429674, 6.20 mm tall) sits at y = +44.0 mm
- *     (shell Z = 150.70 mm) with its mating opening facing +Y (up), leaving 22.0 mm
+ *     (shell Z = 150.70 mm) with its mating opening facing +Y (up), leaving 22.4 mm
  *     of unobstructed insertion room below S4 and 44 mm below Reservoir B's inward
  *     potting boss while clearing the boss by 0.62 mm on vertical drop-in.
  *
  * Electrical & DFM:
  *   - 100% single-sided top-side SMD, zero via-in-pad (no POFV surcharge), Lead-Free
- *     HASL, 2-layer 0.8 mm FR4 (1 oz Cu), matte-black solder mask, white silkscreen.
+ *     HASL, 2-layer 0.8 mm FR4 (1 oz Cu), green solder mask (required for JLCPCB
+ *     Economic PCBA), white silkscreen.
  *   - Only 2 unique Extended parts (C315909 ×4, C7429674 ×1) → JLCPCB Economic PCBA.
- *   - Balanced top + bottom GND copper pours stitched with regular 0.5/0.3 mm through
+ *   - Balanced top + bottom GND copper pours stitched with regular 0.6/0.3 mm through
  *     vias (clear of all SMD pads) prevent reflow bow on the 0.8 × 187 mm strip and
  *     mechanically anchor J1's SMD hold-down tabs (SH1/SH2) through the FR4.
  *   - 100% hand-routed pcbPath traces (0.35 mm signals, 0.50 mm GND ties); monotonic

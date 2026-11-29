@@ -280,7 +280,7 @@ trial articles have no pressure-life or wetted-service acceptance record.
 
 | Part | Notes | Qty | Unit $ | Line $ |
 |---|---|---:|---:|---:|
-| Flavor reservoir reed stick — JLCPCB-assembled ([order.md](/hardware/pcb/reed-stick/order.md)) | Populated 2-layer 20.0 × 187.0 × 0.8 mm single-sided SMD PCBA (`pcb/reed-stick/reed-stick.tsx`), ordered assembled from JLCPCB Economic PCBA (Lead-Free HASL, zero via-in-pad, no POFV): [4](REEDS_PER_RES) thermoset-overmolded Littelfuse `59170-1-S-00-D` (`C315909`, 10–15 AT) reeds on 54 mm centers plus 1× Megastar `ZX-XH2.54-5PWT` (`C7429674`) right-angle 5-pin SMD JST-XH header (`J1`). Two identical boards slide into the integral PETG C-rails on Reservoirs A and B (`reed-stick-b` rotated 180° around Z). Estimated qty-10 delivered cost (components `$1.96` + bare 0.8 mm PCB `$0.70` + Economic PCBA setup/feeders/freight `$3.40` ÷ 10): **~$6.06/stick**. Full inventory and second sources in [`pcb/reed-stick/jlcpcb-parts.md`](/hardware/pcb/reed-stick/jlcpcb-parts.md) + `pcb/reed-stick/out/reed-stick.bom.csv`. | [2](RESERVOIRS) | ~$6.06 | $12.12 estimated <!--@sensors--><!--parts HSM-0588--> |
+| Flavor reservoir reed stick — JLCPCB-assembled ([order.md](/hardware/pcb/reed-stick/order.md)) | Populated 2-layer 20.0 × 187.0 × 0.8 mm single-sided SMD PCBA (`pcb/reed-stick/reed-stick.tsx`), ordered assembled from JLCPCB Economic PCBA (green mask, Lead-Free HASL, tented vias, zero via-in-pad): [4](REEDS_PER_RES) thermoset-overmolded Littelfuse `59170-1-S-00-D` (`C315909`, 10–15 AT) reeds on 54 mm centers plus 1× Megastar `ZX-XH2.54-5PWT` (`C7429674`) right-angle 5-pin SMD JST-XH header (`J1`). Two identical boards slide into the integral PETG C-rails on Reservoirs A and B (`reed-stick-b` rotated 180° around Z). As-billed at the qty-5 prototype batch (order W2026112914027678, Nov 29, 2026 — [purchases.md](/hardware/ledger/purchases.md)): $105.84 all-in ($35.84 merch + $34.61 FedEx Express DDP + $12.55 customs + $17.74 disbursement fee + $5.10 tax) ÷ 5 = **$21.17/stick delivered**. Full inventory and second sources in [`pcb/reed-stick/jlcpcb-parts.md`](/hardware/pcb/reed-stick/jlcpcb-parts.md) + `pcb/reed-stick/out/reed-stick.bom.csv`. | [2](RESERVOIRS) | $21.17 | $42.34 <!--@sensors--><!--parts HSM-0588--> |
 
 ### Float-guide rod (carbonator and two reservoirs)
 
@@ -361,11 +361,11 @@ The papers packed with each machine ([`assembly/finish-pack-ship.md`](/hardware/
 | 9. Dispensing | [$78.56](BOM_SEC9) |
 | 10. UI | [$0.00](BOM_SEC10) |
 | 11. Wiring | [$35.08](BOM_SEC11) |
-| 12. Level sensing | [$30.26](BOM_SEC12) |
+| 12. Level sensing | [$60.48](BOM_SEC12) |
 | 13. Mechanical attach hardware | [$29.00](BOM_SEC13) |
 | 14. Cold kit | [$4.29](BOM_SEC14) |
 | 15. Customer documentation | [$25.14](BOM_SEC15) |
-| **Total** | **[$1,430.60](BOM_GRAND)** |
+| **Total** | **[$1,460.82](BOM_GRAND)** |
 
 ## External / user-supplied (not shipped)
 

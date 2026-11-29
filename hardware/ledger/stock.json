@@ -112,6 +112,30 @@
       }
     },
     {
+      "id": "Flavor reservoir reed stick — JLCPCB-assembled (order.md)",
+      "name": "Flavor reservoir reed stick — JLCPCB-assembled (order.md)",
+      "unit": "pieces",
+      "href": "https://jlcpcb.com/",
+      "onHand": 0,
+      "incoming": 5,
+      "reserved": 0,
+      "estimated": false,
+      "asOf": "2026-11-29",
+      "basis": "reported",
+      "note": "Five assembled boards ordered Nov 29, 2026 (JLCPCB W2026112914027678, Y7-12927587A + SMT026112960753, In Production, $105.84 delivered via FedEx Express DDP). Two identical boards per machine.",
+      "sources": [
+        {
+          "path": "hardware/ledger/purchases.md",
+          "line": 364
+        }
+      ],
+      "planning": {
+        "root": "HSM-0340",
+        "perUnit": 2.0,
+        "materialAllowance": 0
+      }
+    },
+    {
       "id": "B0C15WJXL2",
       "name": "Duracell CR2032 3 V lithium cell (9-ct)",
       "unit": "pieces",
@@ -2354,7 +2378,7 @@
       ],
       "planning": {
         "root": "HSM-0340",
-        "perUnit": 10.0,
+        "perUnit": 2.0,
         "materialAllowance": 0
       }
     },

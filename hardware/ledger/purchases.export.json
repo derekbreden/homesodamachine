@@ -497,6 +497,14 @@
       "purchase_id": "pur-e17001f6d6074a8884e9e1b2af82fa1f"
     },
     {
+      "allocation_id": "alloc-3b8a99869e2d48529443b5f8fd095b7e",
+      "amount_minor": 10584,
+      "currency": "USD",
+      "event_id": "evt-a51f55faa5754fcd8d9af6fc5bd544d2",
+      "order_id": "jlcpcb:W2026112914027678",
+      "purchase_id": "pur-dbc71b375de04d3ea5faf605fd2d6f54"
+    },
+    {
       "allocation_id": "alloc-3ba8d7076b1441f6b5f631ef46da5630",
       "amount_minor": 5123,
       "currency": "USD",
@@ -1913,7 +1921,7 @@
       "purchase_id": "pur-e09e5d28db894792aef087da03caea51"
     }
   ],
-  "as_of": "2026-11-28",
+  "as_of": "2026-11-29",
   "coverage": [
     {
       "checked_at": "2026-10-04",
@@ -4224,6 +4232,26 @@
       ],
       "stream": "hosting invoices and receipts",
       "vendor": "Render"
+    },
+    {
+      "checked_at": "2026-11-29",
+      "complete_period": null,
+      "coverage": "partial",
+      "coverage_id": "coverage-ecfd180d99a4432895b896647bf0a6a4",
+      "evidence_type": "order_and_merchant_transactions",
+      "examined_period": {
+        "end": "2026-11-29",
+        "start": "2026-11-29"
+      },
+      "note": "Scoped to named JLCPCB order W2026112914027678 verified in JLCPCB Order Details; no claim of complete JLCPCB account payment coverage.",
+      "order_ids": [
+        "jlcpcb:W2026112914027678"
+      ],
+      "source_ids": [
+        "src-5cb083f0de764bd48ed3bd0fe8696ea7"
+      ],
+      "stream": "project procurement records",
+      "vendor": "JLCPCB"
     },
     {
       "checked_at": "2026-10-11",
@@ -8318,6 +8346,34 @@
     },
     {
       "allocation_ids": [
+        "alloc-3b8a99869e2d48529443b5f8fd095b7e"
+      ],
+      "allocation_status": "all_project",
+      "amount_minor": 10584,
+      "confirmation": "confirmed",
+      "currency": "USD",
+      "event_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "event_id": "evt-a51f55faa5754fcd8d9af6fc5bd544d2",
+      "event_type": "charge",
+      "order_ids": [
+        "jlcpcb:W2026112914027678"
+      ],
+      "purchase_ids": [
+        "pur-dbc71b375de04d3ea5faf605fd2d6f54"
+      ],
+      "service_period": null,
+      "source_ids": [
+        "src-5cb083f0de764bd48ed3bd0fe8696ea7"
+      ],
+      "unallocated_to_purchase_minor": 0,
+      "vendor": "JLCPCB",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "allocation_ids": [
         "alloc-8bb78428ad344b5b9c3eabd28822fbfc"
       ],
       "allocation_status": "all_project",
@@ -11077,7 +11133,7 @@
       ]
     }
   ],
-  "input_fingerprint": "sha256:f3dade5ad22889de4598f2b6b4e1d2d0861ef4205f224963611e23cdd190d256",
+  "input_fingerprint": "sha256:607b34d16161d6b8351eebc728c602a3cf8171e36c300b311bf3788d30cc55e7",
   "orders": [
     {
       "allocation_status": "all_project",
@@ -20322,6 +20378,25 @@
       "reference": "W2026080412059985",
       "source_ids": [
         "saved-jlcpcb:W2026080412059985"
+      ],
+      "vendor": "JLCPCB"
+    },
+    {
+      "allocation_status": "all_project",
+      "event_ids": [
+        "evt-a51f55faa5754fcd8d9af6fc5bd544d2"
+      ],
+      "order_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "order_id": "jlcpcb:W2026112914027678",
+      "purchase_ids": [
+        "pur-dbc71b375de04d3ea5faf605fd2d6f54"
+      ],
+      "reference": "W2026112914027678",
+      "source_ids": [
+        "src-5cb083f0de764bd48ed3bd0fe8696ea7"
       ],
       "vendor": "JLCPCB"
     },
@@ -52252,6 +52327,52 @@
     {
       "allocation_status": "all_project",
       "amount_evidence": "final_vendor_amount",
+      "amount_minor": 10584,
+      "contributes": true,
+      "currency": "USD",
+      "delivery_date": null,
+      "description": "JLCPCB order W2026112914027678 — flavor reservoir reed stick (pcb/reed-stick/reed-stick.tsx, HSM-0588), first assembled batch: 5× 2-layer 20.0 × 187.0 × 0.8 mm, green mask / white silk, Lead-Free HASL, tented vias, 1 oz copper, Single PCB, Economic PCBA top-side SMT (4× Littelfuse 59170-1-S-00-D C315909 + 1× Megastar ZX-XH2.54-5PWT C7429674; 5/5 placements matched, 0 rotation fixes). Sub-orders: Y7-12927587A (PCB, $7.00, reed-stick.gerbers_Y7) + SMT026112960753 (Economic PCBA + parts, $28.84). $105.84 as-paid = $35.84 merch + $34.61 shipping (FedEx Express DDP) + $12.55 customs duties/taxes + $17.74 duty & tax disbursement fee + $5.10 sales tax = $21.17/board delivered. Placed and paid Nov 29, 2026; order parameters in pcb/reed-stick/order.md",
+      "event_ids": [
+        "evt-a51f55faa5754fcd8d9af6fc5bd544d2"
+      ],
+      "fulfillment": "ON-ORDER",
+      "invoice_date": null,
+      "ledger_purchase_id": "pur-dbc71b375de04d3ea5faf605fd2d6f54",
+      "merchant_charge_allocated_minor": 10584,
+      "merchant_refund_allocated_minor": 0,
+      "order_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "order_ids": [
+        "jlcpcb:W2026112914027678"
+      ],
+      "payment_evidence": "merchant_charge",
+      "price_basis": "row_total",
+      "purchase_id": "pur-dbc71b375de04d3ea5faf605fd2d6f54",
+      "purpose": "components",
+      "quantity": 5,
+      "quantity_text": "5",
+      "receipt_date": null,
+      "record_role": "purchase",
+      "row_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "row_date_basis": "order_date",
+      "section": "8. Electronics — controllers",
+      "service_period": null,
+      "source_ids": [
+        "src-5cb083f0de764bd48ed3bd0fe8696ea7"
+      ],
+      "split_charge": false,
+      "stream": "purchase",
+      "unit_amount_minor": null,
+      "vendor": "JLCPCB"
+    },
+    {
+      "allocation_status": "all_project",
+      "amount_evidence": "final_vendor_amount",
       "amount_minor": 99635,
       "contributes": true,
       "currency": "USD",
@@ -66523,6 +66644,28 @@
       "verified_at": "2026-10-04"
     },
     {
+      "document_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "document_type": "merchant_order_details",
+      "merchant_event_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "note": "JLCPCB Order Details for batch W2026112914027678 (sub-orders Y7-12927587A 5x 2-layer 20x187x0.8mm Green Lead-Free HASL Single PCB $7.00 and SMT026112960753 5x Economic PCBA Top Side $28.84): submitted 2026-11-29, payment received 2026-11-29, status In Production (Data Preparation). Total $105.84 USD = $35.84 merchandise + $34.61 FedEx Express DDP shipping + $12.55 customs duties & taxes + $17.74 duty & tax disbursement fee + $5.10 sales tax.",
+      "proves": [
+        "price",
+        "order_date",
+        "charge",
+        "merchant_event_date"
+      ],
+      "reference": "W2026112914027678",
+      "source_id": "src-5cb083f0de764bd48ed3bd0fe8696ea7",
+      "vendor": "JLCPCB",
+      "verified_at": "2026-11-29"
+    },
+    {
       "document_date": null,
       "document_type": "completed_merchant_transaction",
       "merchant_event_date": {
@@ -72184,12 +72327,13 @@
           "unknown_amount_ids": []
         },
         {
-          "amount_minor": 7997,
+          "amount_minor": 18581,
           "currency": "USD",
           "fulfillment": "ON-ORDER",
           "purchase_ids": [
             "pur-4eaf76e6557740d7b0e85e0be8664f71",
-            "pur-5caf48bbb5b44f2bbac11f37b1608ead"
+            "pur-5caf48bbb5b44f2bbac11f37b1608ead",
+            "pur-dbc71b375de04d3ea5faf605fd2d6f54"
           ],
           "unknown_amount_ids": []
         },
@@ -72209,7 +72353,8 @@
         "pur-4eaf76e6557740d7b0e85e0be8664f71",
         "pur-5caf48bbb5b44f2bbac11f37b1608ead",
         "pur-b6c01a5b012340fc888139c1070dc054",
-        "pur-c887374045604177851c4a81cc779f0e"
+        "pur-c887374045604177851c4a81cc779f0e",
+        "pur-dbc71b375de04d3ea5faf605fd2d6f54"
       ],
       "returned_without_evidenced_refund_purchase_ids": []
     },
@@ -72515,7 +72660,7 @@
         },
         {
           "authorizations_minor": 0,
-          "charges_minor": 143703,
+          "charges_minor": 154287,
           "currency": "USD",
           "event_ids": [
             "evt-02fc72e7a30e42619dd2a01f09af0368",
@@ -72536,6 +72681,7 @@
             "evt-9ed31057386d4c8fb11aeec9f8b619f8",
             "evt-a433c78eacf3419f9a8285a9b133fbb7",
             "evt-a518d84ef1464651bd19812f7d6129d0",
+            "evt-a51f55faa5754fcd8d9af6fc5bd544d2",
             "evt-a65135dfda964b4faa92d367bd777b81",
             "evt-a778aae0f86a47a6b10d733d848c637f",
             "evt-bd8302df82b54c40af7121a5187455cf",
@@ -72548,7 +72694,7 @@
           ],
           "evidence_scope": "retrieved_records_only",
           "month": "2026-11",
-          "net_minor": 143703,
+          "net_minor": 154287,
           "noncash_credits_minor": 0,
           "refunds_minor": 0,
           "unknown_amount_ids": [],
@@ -72571,9 +72717,9 @@
       "totals": [
         {
           "authorizations_minor": 0,
-          "charges_minor": 2645064,
+          "charges_minor": 2655648,
           "currency": "USD",
-          "net_minor": 2645064,
+          "net_minor": 2655648,
           "noncash_credits_minor": 46,
           "refunds_minor": 0,
           "unresolved_project_share_minor": 0
@@ -73340,7 +73486,7 @@
           "currency": "USD",
           "estimate_minor": 55994,
           "evidence_scope": "retrieved_records_only",
-          "final_vendor_amount_minor": 77008,
+          "final_vendor_amount_minor": 87592,
           "legacy_unverified_minor": 0,
           "month": "2026-11",
           "purchase_ids": [
@@ -73374,13 +73520,14 @@
             "pur-c692f77e911c4e6fa40da3baf52ca7bd",
             "pur-cdb4735a3b244438a2d4e72bf5b582e7",
             "pur-d6686b26577043b2acf9c6793d085302",
+            "pur-dbc71b375de04d3ea5faf605fd2d6f54",
             "pur-dfd251509a3543c5b3bd9e358dcef85f",
             "pur-e8d3c873b40848499b387a0bed8978f7",
             "pur-f72407db7ffa450695c514cf2f38539b",
             "pur-fcd44116a7094087b680a7ae1ffd83af",
             "pur-fd0447880897405fb697a1c430b6bba0"
           ],
-          "total_minor": 133002,
+          "total_minor": 143586,
           "unknown_amount_ids": []
         },
         {
@@ -73397,7 +73544,7 @@
       ],
       "purpose_totals": [
         {
-          "amount_minor": 1182859,
+          "amount_minor": 1193443,
           "currency": "USD",
           "purpose": "components"
         },
@@ -73436,9 +73583,9 @@
         {
           "currency": "USD",
           "estimate_minor": 274167,
-          "final_vendor_amount_minor": 2953622,
+          "final_vendor_amount_minor": 2964206,
           "legacy_unverified_minor": 1898308,
-          "total_minor": 5126097
+          "total_minor": 5136681
         }
       ],
       "undated_unallocated": [
@@ -73773,6 +73920,7 @@
         "coverage-e361f03c5b404f3f92334c4f92bab5f8",
         "coverage-ebaee3d011604683874baec3633db32d",
         "coverage-ebeb2d7c77e9420197c6d8286df30fbb",
+        "coverage-ecfd180d99a4432895b896647bf0a6a4",
         "coverage-eee3337cad824a7788c806a39d1436fe",
         "coverage-f000ac62945a4ef1b60842f89aa45a31",
         "coverage-f0864e96763b4599b8dc772d2f30283b",
@@ -75065,6 +75213,7 @@
       "coverage-e361f03c5b404f3f92334c4f92bab5f8: evidence coverage is unknown",
       "coverage-ebaee3d011604683874baec3633db32d: evidence coverage is partial",
       "coverage-ebeb2d7c77e9420197c6d8286df30fbb: evidence coverage is partial",
+      "coverage-ecfd180d99a4432895b896647bf0a6a4: evidence coverage is partial",
       "coverage-eee3337cad824a7788c806a39d1436fe: evidence coverage is partial",
       "coverage-f000ac62945a4ef1b60842f89aa45a31: evidence coverage is unknown",
       "coverage-f0864e96763b4599b8dc772d2f30283b: evidence coverage is partial",
