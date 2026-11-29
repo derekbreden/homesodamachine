@@ -1302,6 +1302,12 @@
       "bytes": 14957796,
       "sha256": "fcfc868675dd8a134efbbccc7e9a270457a1c60c70298c0ba3eec28659edfc1f"
     },
+    "24c1fcd420d7493ea4f6295bd5c26847a32b6cd7": {
+      "archive": "front-bottom-mark1-2f93e4a50a6ad1b5.zip",
+      "bytes": 38317593,
+      "offset": 2670112,
+      "sha256": "c28bc65beb320b749da2245495819e6feac5a9f2b0f5265419653994866c9e68"
+    },
     "24e9979b6f06fbc33d4a4b78d7b6bf3babde7579": {
       "archive": "legacy-print-1-96fff246bf8249b5.zip",
       "offset": 717811360,
@@ -1847,6 +1853,12 @@
       "bytes": 5026487,
       "offset": 103016151,
       "sha256": "4b33e044152daf01484f5ea260ae333fca5ee259a91eb25b7546da3dd884fb93"
+    },
+    "32b9ff33c243e31e10de9a4d790675d4e8f18bf2": {
+      "archive": "front-bottom-mark1-2f93e4a50a6ad1b5.zip",
+      "bytes": 2669964,
+      "offset": 74,
+      "sha256": "4631ef32e7ee077a55fdd04819c5e6659d76528c1f5ea09e7659cd3510638fae"
     },
     "32fd46c151c6cbfab35deb83c517f7a4cefd5b6f": {
       "archive": "prints-2026-11-17-to-20-a4fc60e7efd98019.zip",
@@ -9142,6 +9154,8 @@
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-27-front-top-wago-floor-trees-mark1/2026-11-27-front-top-mark1-f6835d0e-textured-pei/2026-11-27-front-top-mark1-f6835d0e-textured-pei.gcode.3mf": "a862cb3e175f664577e7f41145de0595ff51e307",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-27-supported-wago-pockets-mark1/2026-11-27-back-top-mark1-b73f3bd0-textured-pei/2026-11-27-back-top-mark1-b73f3bd0-textured-pei.3mf": "54365999f64a21abbfb41e4da672cfc186b338f9",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-27-supported-wago-pockets-mark1/2026-11-27-back-top-mark1-b73f3bd0-textured-pei/2026-11-27-back-top-mark1-b73f3bd0-textured-pei.gcode.3mf": "08ad2c2777e72ba61bf38dba20f84b25380d4ef6",
+    "hardware/printed-parts/enclosure/enclosure/prints/2026-11-28-front-bottom-basin-mark1/2026-11-28-front-bottom-mark1-93b20b81/2026-11-28-front-bottom-mark1-93b20b81.3mf": "32b9ff33c243e31e10de9a4d790675d4e8f18bf2",
+    "hardware/printed-parts/enclosure/enclosure/prints/2026-11-28-front-bottom-basin-mark1/2026-11-28-front-bottom-mark1-93b20b81/2026-11-28-front-bottom-mark1-93b20b81.gcode.3mf": "24c1fcd420d7493ea4f6295bd5c26847a32b6cd7",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-28-front-core-anchors-mark1/2026-11-28-front-bottom-mark1-fa95b005/2026-11-28-front-bottom-mark1-fa95b005.3mf": "fcc5442dceeb3b36175003f604dec42fe63aa29c",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-28-front-core-anchors-mark1/2026-11-28-front-bottom-mark1-fa95b005/2026-11-28-front-bottom-mark1-fa95b005.gcode.3mf": "889f8c405a4823caf8371f595ab8628bfb55600b",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-28-rear-core-anchors-mark2/2026-11-28-back-bottom-mark2-da346fa7/2026-11-28-back-bottom-mark2-da346fa7.3mf": "7f6012497b2e84147a040f54ae4990731c43d481",

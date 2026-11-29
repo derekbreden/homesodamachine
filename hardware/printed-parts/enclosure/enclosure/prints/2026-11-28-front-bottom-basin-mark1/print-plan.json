@@ -5,8 +5,8 @@
   "printer": "Mark1",
   "connection_key": "H2C",
   "status": "prepared",
-  "prepared_utc": "2026-11-28T18:53:32+00:00",
-  "source_revision": "801819bec852fc917f6eadf9a396ee3c1f4e9677",
+  "prepared_utc": "2026-11-29T05:35:28+00:00",
+  "source_revision": "814e2a321927d20e9395e56ca4b8dec93c160e81",
   "material": "Polymaker Fiberon PET-GF15, black",
   "nozzle": {
     "diameter_mm": 0.4,
@@ -28,23 +28,23 @@
   "profile": "hardware/printed-parts/petgf.profile.json",
   "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
   "source_stl": "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl",
-  "source_stl_sha256": "c279b6bfdecfdd8848db3937f4698eca554e0c01ea08333565320fee4794d883",
+  "source_stl_sha256": "c7c75df5c8a04710ecc0105f8633e47f71255ec69c7e1b1126460e27a93a35a3",
   "source_fine_archive": "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.npz",
-  "source_fine_archive_sha256": "b6d74e490b00d734fd385f04ceb38dd66e369d469e92458e32b542f030ed5f1e",
+  "source_fine_archive_sha256": "579414bda38d91b1a28bd097c7027c7bf2d07b84024eadfb61b16fd6a47132d2",
   "print_regions": "hardware/printed-parts/enclosure/enclosure/heat-set-review/print-regions.json",
-  "print_regions_sha256": "c40190aa12b7f54b5689105ca0ad727d1db65ef15d38fab5d51d93d0e3b6d963",
-  "archive": "2026-11-28-front-bottom-mark1-fa95b005/2026-11-28-front-bottom-mark1-fa95b005.gcode.3mf",
-  "archive_sha256": "6b2e794aba556146e7a818dffd4e4fc0cd6fb3da8b596f96f878bb9271db41aa",
-  "gcode_sha256": "acfa489a860271091881eee0381a09a14ade94665ba447c24f4c40029447c3f5",
-  "project": "2026-11-28-front-bottom-mark1-fa95b005/2026-11-28-front-bottom-mark1-fa95b005.3mf",
-  "project_sha256": "df226f971f22a955cdd2ed08ba6576f794ffa1d4e1e1f1b41ca63fc7d3a7149f",
-  "preparation": "2026-11-28-front-bottom-mark1-fa95b005/preparation.json",
-  "native_review": "2026-11-28-front-bottom-mark1-fa95b005/review.json",
+  "print_regions_sha256": "92823ef3442baf652c047da5a8f885c117fb079bfa263f011700a43b7220b404",
+  "archive": "2026-11-28-front-bottom-mark1-93b20b81/2026-11-28-front-bottom-mark1-93b20b81.gcode.3mf",
+  "archive_sha256": "c28bc65beb320b749da2245495819e6feac5a9f2b0f5265419653994866c9e68",
+  "gcode_sha256": "3e6fac65a373d74ab1d18fbfa2b48cc0727ed65dac3e74c8de5ad6e6b0f14d16",
+  "project": "2026-11-28-front-bottom-mark1-93b20b81/2026-11-28-front-bottom-mark1-93b20b81.3mf",
+  "project_sha256": "4631ef32e7ee077a55fdd04819c5e6659d76528c1f5ea09e7659cd3510638fae",
+  "preparation": "2026-11-28-front-bottom-mark1-93b20b81/preparation.json",
+  "native_review": "2026-11-28-front-bottom-mark1-93b20b81/review.json",
   "support_audits": [
-    "2026-11-28-front-bottom-mark1-fa95b005/support-audit-1901.json"
+    "2026-11-28-front-bottom-mark1-93b20b81/support-audit-1901.json"
   ],
   "layers": 754,
-  "estimated_seconds": 101493.61562009598,
+  "estimated_seconds": 105940.93701606689,
   "minimum_bead_bed_margin_mm": 51.853639499999986,
   "native_slicer_warnings": [],
   "project_source_mesh_checks": [
@@ -75,12 +75,10 @@
       "seam_painted_facets": 0,
       "source_comparison": "source triangles in order",
       "source_sha256_matches": true,
-      "vertices": 123853
+      "vertices": 127626
     }
   ],
-  "replay_sha256": "ff61f0a6dede03eaa033f3cf556ac6d5c9f90be55fef34a9f2c8ca401deba16a",
-  "replay": "print-playbacks/ff61f0a6dede03eaa033f3cf556ac6d5c9f90be55fef34a9f2c8ca401deba16a.json.gz",
-  "replaced_replay_sha256": "d6dd2d7c541ab1438a185f3509e6753490eaf62bbe23d32189765585a58b6105",
-  "project_download": "/print-archive/fcc5442dceeb3b36175003f604dec42fe63aa29c/enclosure-front-bottom.3mf",
-  "archive_download": "/print-archive/889f8c405a4823caf8371f595ab8628bfb55600b/enclosure-front-bottom.gcode.3mf"
+  "replay_sha256": "56f6fe4920a3060a4e65665de0e136d66edeaec69a51fba6b5b316efb2c61055",
+  "replay": "print-playbacks/56f6fe4920a3060a4e65665de0e136d66edeaec69a51fba6b5b316efb2c61055.json.gz",
+  "replaced_replay_sha256": "ff61f0a6dede03eaa033f3cf556ac6d5c9f90be55fef34a9f2c8ca401deba16a"
 }
