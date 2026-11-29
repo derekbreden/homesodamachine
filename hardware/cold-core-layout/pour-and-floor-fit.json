@@ -1,9 +1,9 @@
 {
   "scope": "One-time measurement of the assembled solids and the deposited print paths. Physical switching, liquid sealing, foam exclusion and joint loading require the new prints.",
   "source_sha256": {
-    "hardware/cold-core-layout/cold-core-pour.step.npz": "36df66f5b9fa67fafae8f2081ef69b576d52944ac37b387ca4d43c0fa9169901",
-    "hardware/cold-core-layout/cold-core-assembly.scene.npz": "6059d7c78b49ec43453cabefe1b9988a4342c1e1583d01a77e081cc446bca2f3",
-    "hardware/manifold-layout/enclosure-assembly.step.mesh": "f34316cbd0d2109bf5280195b5e623684430bb0328a2ca6ad0104e6e6262be2a",
+    "hardware/cold-core-layout/cold-core-pour.step.npz": "3328c9cbf92268b5435bad4df3da027860d4ddff57f049b598af0257a2502b2d",
+    "hardware/cold-core-layout/cold-core-assembly.scene.npz": "0603691fedd8ea93bcb2769c4937b80c67f9656dea9a3effe62ded1d435c7e22",
+    "hardware/manifold-layout/enclosure-assembly.step.mesh": "5015283afa566dfedc9be0b5a2c693568bb30a35554b4e2a9491db78ab63d822",
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.npz": "b6d74e490b00d734fd385f04ceb38dd66e369d469e92458e32b542f030ed5f1e",
     "hardware/printed-parts/enclosure/enclosure/enclosure-back-bottom.step.npz": "9869b0cc1c16c60846af35abac2de0dab14585b3353d6ef78e39e0f4922012e2"
   },

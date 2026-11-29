@@ -119,7 +119,7 @@ stripe assignment is a proposed build convention, not an observation of the
 completed reference sample.
 
 The reservoir reed-column handoffs are **HSM-0348 J6** and **HSM-0349 J7**.
-Seat the reeds on their reservoirs before installing either assembly in the shell. Sleeve the splices, prove each switch, cover the seats and lead groove with 3M 425 and check the circuits through the finished tape. Leave the board ends free. Take A's through the lid bore and B's through the fore side window. Complete the housings and J7 common junction after threading. The carbonator reed pair travels with **HSM-0554 instrumented carbonator**.
+Seat the reeds on their reservoirs before installing either assembly in the shell. Sleeve the splices, prove each switch, seal the exiting 5P ribbon in the top potting well with GE Advanced Silicone 2, cover the pad and cured plug face with 3M 425 and check the circuits through the finished tape. Leave the board ends free. Take A's through the lid bore and B's through the fore side window. Complete the housings and J7 common junction after threading. The carbonator reed pair travels with **HSM-0554 instrumented carbonator**.
 
 For each cable assembly in the schedule below:
 

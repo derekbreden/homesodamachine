@@ -75,21 +75,30 @@ fn cup() -> Result<Solid> {
 }
 
 /// The taped face on the dry side of the cup. Pocket ceilings corbel toward the open face as
-/// the cup prints upright. Each switch bears on the flat behind it at its float's station.
+/// the cup prints upright. Each switch bears on the flat behind it at its float's station, and
+/// a dovetailed top well holds the silicone seal around the exiting 5P ribbon.
 fn reed_pad() -> Result<Solid> {
     let [y0, y1] = res::pad_sides();
     let [groove, edge] = res::lead_groove();
-    let bottom = res::outer_z()[0];
+    let [bottom, rim] = res::outer_z();
     let face = res::pad_face();
     let wall = res::outer_far_x();
+    let upper_back = wall + res::WELL_CAP_CLEARANCE;
     let seat = core::REED_COLUMN_AXIS_X - core::REED_DIAMETER / 2.;
+    let well_floor = res::well_floor_z();
     let top = res::pad_top();
     let xz = |y: f64, width: f64, outline: &[V2]| {
         Plane::XZ.at(v3(0., y + width, 0.)).extrude(&Profile::polygon(outline), width)
     };
     let pad = xz(y0, y1 - y0, &[
-        v2(wall - OVERCUT, bottom), v2(wall, bottom), v2(face, bottom + face - wall),
-        v2(face, top), v2(wall - OVERCUT, top),
+        v2(wall - OVERCUT, bottom),
+        v2(wall, bottom),
+        v2(face, bottom + face - wall),
+        v2(face, top),
+        v2(upper_back, top),
+        v2(upper_back, rim),
+        v2(wall, rim),
+        v2(wall - OVERCUT, rim - OVERCUT),
     ])?;
     let mut cuts = Vec::new();
     // Each blind end rises at 45 degrees towards the open, taped face.
@@ -110,9 +119,71 @@ fn reed_pad() -> Result<Solid> {
     }
     cuts.push(Solid::cuboid(
         v3(face - res::LEAD_GROOVE_DEPTH, groove, stations[0] - res::seat_length() / 2.),
-        v3(face + OVERCUT, edge, top + OVERCUT),
+        v3(face + OVERCUT, edge, well_floor + OVERCUT),
     ));
+    cuts.push(potting_well(face, groove, edge, well_floor, top, y0, y1)?);
     pad.cut_all(&cuts)
+}
+
+/// Three-axis mechanically locked potting well at the top of the lead groove: flat floor stop,
+/// vertical XY dovetail cheeks, and 45-degree support-free top retention corbels.
+fn potting_well(face: f64, groove: f64, edge: f64, floor: f64, top: f64, pad_y0: f64, pad_y1: f64) -> Result<Solid> {
+    let front_x = face + OVERCUT;
+    let top_z = top + OVERCUT;
+    let back_x = face - res::WELL_DEPTH;
+    let cheek_x = face - res::WELL_MOUTH_CHEEK;
+    let well_y0 = groove - res::WELL_FLARE_REED_SIDE;
+    let well_y1 = edge + res::WELL_FLARE_OUTER_SIDE;
+    let xy_profile = Profile::polygon(&[
+        v2(front_x, groove),
+        v2(front_x, edge),
+        v2(cheek_x, edge),
+        v2(cheek_x - res::WELL_FLARE_OUTER_SIDE, well_y1),
+        v2(back_x, well_y1),
+        v2(back_x, well_y0),
+        v2(cheek_x - res::WELL_FLARE_REED_SIDE, well_y0),
+        v2(cheek_x, groove),
+    ]);
+    let well = Plane::XY.at(v3(0., 0., floor)).extrude(&xy_profile, top_z - floor)?;
+
+    let top_back_x = back_x + res::WELL_TOP_BACK_CORBEL;
+    let back_z0 = top - res::WELL_TOP_BACK_CORBEL;
+    let back_wedge = Plane::XZ
+        .at(v3(0., pad_y1 + 1., 0.))
+        .extrude(
+            &Profile::polygon(&[
+                v2(back_x - 1., back_z0),
+                v2(back_x, back_z0),
+                v2(top_back_x + OVERCUT, top_z),
+                v2(back_x - 1., top_z),
+            ]),
+            (pad_y1 - pad_y0) + 2.,
+        )?;
+    let y0_z0 = top - res::WELL_FLARE_REED_SIDE;
+    let y0_wedge = Plane::YZ
+        .at(v3(back_x - 1., 0., 0.))
+        .extrude(
+            &Profile::polygon(&[
+                v2(well_y0 - 1., y0_z0),
+                v2(well_y0, y0_z0),
+                v2(groove + OVERCUT, top_z),
+                v2(well_y0 - 1., top_z),
+            ]),
+            (front_x - back_x) + 2.,
+        )?;
+    let y1_z0 = top - res::WELL_FLARE_OUTER_SIDE;
+    let y1_wedge = Plane::YZ
+        .at(v3(back_x - 1., 0., 0.))
+        .extrude(
+            &Profile::polygon(&[
+                v2(well_y1 + 1., y1_z0),
+                v2(well_y1, y1_z0),
+                v2(edge - OVERCUT, top_z),
+                v2(well_y1 + 1., top_z),
+            ]),
+            (front_x - back_x) + 2.,
+        )?;
+    well.cut(&back_wedge)?.cut(&y0_wedge)?.cut(&y1_wedge)
 }
 
 /// One side's cap, its wall's foot at Z = 0: the plate over the outline and the wall round it, a
