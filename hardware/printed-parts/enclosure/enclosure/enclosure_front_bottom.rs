@@ -14,12 +14,13 @@ use hsm_enclosure_quadrants::handholds::{finish_handholds, handholds};
 use hsm_enclosure_quadrants::piece::Build;
 use hsm_enclosure_quadrants::rails::z_rail_heads;
 use hsm_enclosure_quadrants::seam::seam_fit_reliefs;
+use hsm_enclosure_quadrants::shapes::rounded_prism;
 use hsm_enclosure_quadrants::vent::{flank_vents, vent_chase};
-use hsm_enclosure_quadrants::walls::{lip_underwall, y_lip_channel};
+use hsm_enclosure_quadrants::walls::{front_bottom_flank_face, lip_underwall, y_lip_channel};
 use hsm_enclosure_quadrants::ystacks::y_stacks;
 use hsm_enclosure_quadrants::{plan, routes, shell, spec, valves, walls};
 use hsm_enclosure_solid::pieces::{keep, payload_with_features as payload, shown};
-use hsm_enclosure_solid::plan::{Graph, Shape};
+use hsm_enclosure_solid::plan::{Graph, Op, P2, Shape};
 use hsm_enclosure_solid::structure::Silhouette;
 use hsm_enclosure_solid::{ops, skin};
 use spec::Box;
@@ -114,7 +115,143 @@ fn pipeline(g: &mut Graph, k: &Build) -> Shape {
     piece = g.scoped("route-snaps", "Tube and cable retaining snaps", &[], |g| routes::apply(g, piece, q));
     piece = g.scoped("y-joint-fasteners", "Front-back joint screw stations", &[], |g| y_stacks(g, piece, inner, k.silhouette, y_joint, q, None));
     piece = g.scoped("handholds", "Lifting handholds", &[], |g| finish_handholds(g, piece, inner));
-    g.scoped("joint-fit-reliefs", "Joint fit reliefs", &[], |g| seam_fit_reliefs(g, piece, b, q, &[]))
+    piece = g.scoped("joint-fit-reliefs", "Joint fit reliefs", &[], |g| seam_fit_reliefs(g, piece, b, q, &[]));
+    g.scoped("drainage-basin", "Front-bay drainage basin and sump", &[], |g| drainage_basin(g, piece, b))
+}
+
+fn zcone(g: &mut Graph, x: f64, y: f64, radii: P2, z0: f64, height: f64) -> Shape {
+    let r = radii[0].max(radii[1]);
+    g.add(
+        Op::Cone {
+            axis: 2,
+            centre: [x, y],
+            radii,
+            span: [z0, z0 + height],
+        },
+        vec![],
+        Some([x - r, x + r, y - r, y + r, z0, z0 + height]),
+    )
+}
+
+/// Compound-slope watershed basin in the front bay draining into one plain central-aisle sump well:
+/// a 14 x 22 mm (R4) pocket at (X +35.5, Y 91.0, floor Z -4.20, 1.80 mm solid floor above Z -6.00)
+/// fed by a 2.44% under-compressor recessed cone, a 5.4% coaxial east/aisle cone, an 8.2% west
+/// flank ramp (1.0 mm clear under MQ-6) and a 19.1% aft core-front skirt (0.30 mm below the core seat).
+fn drainage_basin(g: &mut Graph, piece: Shape, b: &Box) -> Shape {
+    let [fx0, fx1] = front_bottom_flank_face();
+    let floor_top = b.inner[4];
+    let outer_bot = b.outer[4];
+    let front_y = b.inner[2];
+    let core_y0 = b.pack.core_floor.bounds[2];
+    let fridge_y0 = shell::FRIDGE_RELIEFS[0][4];
+    let fridge_x0 = shell::FRIDGE_RELIEFS[0][0];
+    let fridge_x1 = shell::FRIDGE_RELIEFS[0][1];
+
+    let sump_cx = 35.5;
+    let sump_cy = 91.0;
+    let sump_w = 14.0;
+    let sump_d = 22.0;
+    let sump_r = 4.0;
+    let sump_z = outer_bot + 1.80;
+    let rim_z = -3.40;
+    let cone_r0 = 6.5;
+
+    let comp_x0 = -70.0;
+    let comp_x1 = 27.5;
+    let comp_y1 = 171.6;
+    let west_ramp_top = 2.00;
+    let aft_skirt_top = b.pack.core_floor.top - 0.30;
+
+    // Front-bay interior mask, clear of the outer walls, handhold pockets and the cold-core seat.
+    let hh_w = g.box_([fx0 - 1.0, fx0 + 4.9, 173.8, core_y0 + 1.0, outer_bot - 0.5, 25.0]);
+    let hh_e = g.box_([fx1 - 4.9, fx1 + 1.0, 173.8, core_y0 + 1.0, outer_bot - 0.5, 25.0]);
+    let handholds = g.union(hh_w, &[hh_e]);
+    let bay_main = g.box_([fx0 + 0.05, fx1 - 0.05, front_y, core_y0 - 0.05, outer_bot + 0.2, 5.0]);
+    let bay_fridge = g.box_([fridge_x0 + 0.05, fridge_x1 - 0.05, fridge_y0, front_y + 1.0, outer_bot + 0.2, 5.0]);
+    let bay_box = g.union(bay_main, &[bay_fridge]);
+    let bay_mask = g.cut(bay_box, &[handholds]);
+
+    // Existing floor mounts and elevated slots preserved untouched.
+    let (_, cm_y0, cm_y1, ref cm_bosses) = b.pack.cond_mount;
+    let cm_x0 = cm_bosses
+        .iter()
+        .map(|m| m[0])
+        .fold(f64::INFINITY, f64::min)
+        - shell::MOUNT_BOSS_DIA;
+    let mut keep_parts = vec![
+        g.box_([cm_x0, fx1 + 0.5, cm_y0, cm_y1, outer_bot, 12.0]),
+        g.box_([fx0 - 0.5, -78.0, 172.0, core_y0 + 1.0, outer_bot, 25.0]),
+        g.box_([78.0, fx1 + 0.5, 172.0, core_y0 + 1.0, outer_bot, 25.0]),
+        g.box_([40.0, fx1 + 0.5, front_y - 0.5, front_y + 8.0, 2.0, 18.0]),
+        g.box_([89.5, fx1 + 0.5, front_y - 0.5, 28.0, 2.0, 14.0]),
+        g.box_([fx0 - 0.5, -78.0, 34.5, 74.0, west_ramp_top + 0.1, 25.0]),
+        g.box_([fx0 - 0.5, fx0 + 4.5, 80.0, 100.0, 2.5, 18.0]),
+    ];
+    for &[px, py, tip, dia] in &b.pack.floor_bosses {
+        let collar_r = (dia / 2.0 + 2.0).max(8.0);
+        keep_parts.push(g.zcyl(collar_r, px, py, outer_bot, tip + 1.4));
+    }
+    let keep_out = g.union(keep_parts[0], &keep_parts[1..]);
+
+    // 1. Under-compressor recessed cone (2.44% / 1.40 deg) from Z -3.40 at r = 6.5 mm to Z -0.35 at r = 131.7 mm.
+    let inner_slope = (floor_top - rim_z) / (131.7 - cone_r0);
+    let inner_cone_air = zcone(g, sump_cx, sump_cy, [cone_r0, cone_r0 + 5.0 / inner_slope], rim_z, 5.0);
+
+    // 2. East & aisle coaxial cone (5.40% / 3.09 deg) from Z -3.40 at r = 6.5 mm across X >= 27.5.
+    let outer_slope = 0.054;
+    let outer_cone_air = zcone(g, sump_cx, sump_cy, [cone_r0, cone_r0 + 9.0 / outer_slope], rim_z, 9.0);
+
+    let east_box = g.box_([comp_x1, fx1 - 0.05, front_y, core_y0 - 0.05, -4.5, 4.0]);
+    let east_in = g.intersect(east_box, &[bay_mask]);
+    let east_zone = g.cut(east_in, &[keep_out]);
+
+    let east_hi_box = g.box_([comp_x1, fx1 - 0.05, front_y, core_y0 - 0.05, floor_top - 0.25, 4.0]);
+    let east_hi = g.intersect(east_zone, &[east_hi_box]);
+    let east_add = g.cut(east_hi, &[outer_cone_air]);
+
+    let east_lo_box = g.box_([comp_x1, fx1 - 0.05, front_y, core_y0 - 0.05, -4.5, floor_top + 0.05]);
+    let east_lo = g.intersect(east_zone, &[east_lo_box]);
+    let east_cut = g.intersect(east_lo, &[outer_cone_air]);
+
+    let west_box = g.box_([comp_x0, comp_x1, fridge_y0, comp_y1, -4.5, floor_top + 0.05]);
+    let west_in = g.intersect(west_box, &[bay_mask]);
+    let west_clear = g.cut(west_in, &[keep_out]);
+    let west_cut = g.intersect(west_clear, &[inner_cone_air]);
+
+    // 3. West flank ramp (8.2% east) and aft core-front skirt (19.1% fore), solid down to Z -6.00.
+    let west_prism = g.xz_prism(
+        front_y,
+        172.0,
+        vec![
+            [fx0 + 0.05, west_ramp_top],
+            [comp_x0, floor_top],
+            [comp_x0, floor_top - 0.25],
+            [fx0 + 0.05, floor_top - 0.25],
+        ],
+    );
+    let west_ramp_in = g.intersect(west_prism, &[bay_mask]);
+    let west_ramp = g.cut(west_ramp_in, &[keep_out]);
+
+    let aft_prism = g.yz_prism(
+        -78.0,
+        comp_x1,
+        vec![
+            [comp_y1, floor_top],
+            [core_y0 - 0.05, aft_skirt_top],
+            [core_y0 - 0.05, floor_top - 0.25],
+            [comp_y1, floor_top - 0.25],
+        ],
+    );
+    let aft_skirt_in = g.intersect(aft_prism, &[bay_mask]);
+    let aft_skirt = g.cut(aft_skirt_in, &[keep_out]);
+
+    // 4. Plain central-aisle sump pocket (14 x 22 mm, R4, floor Z -4.20).
+    let sump_well = rounded_prism(g, sump_w, sump_d, sump_r, sump_z, sump_z + 8.0, sump_cx, sump_cy);
+
+    let adds_raw = g.union(east_add, &[west_ramp, aft_skirt]);
+    let adds = g.cut(adds_raw, &[sump_well]);
+    let piece = g.union(piece, &[adds]);
+    g.cut(piece, &[west_cut, east_cut, sump_well])
 }
 
 /// The quadrant's STEP and fine model, and its fluted print.
