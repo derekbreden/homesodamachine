@@ -60,7 +60,7 @@ END {
     print "commit-msg: trailer lines appear before the final paragraph (separated by a blank line); git log '\''%(trailers)'\'' and git why only read the final contiguous block." > "/dev/stderr"
   }
   if (bare_agy) {
-    print "commit-msg: Model: names only '\''Antigravity'\''; include model and effort (for example '\''Antigravity, Gemini 4 Neon, xhigh effort'\'')." > "/dev/stderr"
+    print "commit-msg: Model: names only '\''Antigravity'\''; include model and effort (for example '\''Antigravity, gemini-4-neon, xhigh effort'\'')." > "/dev/stderr"
   }
   if (bad_exp) {
     print "commit-msg: Experience: should be first-person ('\''I was asked to ..., so I ...'\''), not a third-person feature summary." > "/dev/stderr"
