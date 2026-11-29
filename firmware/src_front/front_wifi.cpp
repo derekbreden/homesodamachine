@@ -168,6 +168,8 @@ lv_obj_t *mkFlatBtn(lv_obj_t *parent, lv_coord_t w, lv_coord_t h, uint32_t bg,
 
 void showIf(lv_obj_t *o, bool visible) {
   if (!o) return;
+  const bool hidden = lv_obj_has_flag(o, LV_OBJ_FLAG_HIDDEN);
+  if (visible == !hidden) return;
   if (visible) lv_obj_clear_flag(o, LV_OBJ_FLAG_HIDDEN);
   else lv_obj_add_flag(o, LV_OBJ_FLAG_HIDDEN);
 }
@@ -429,6 +431,11 @@ void WifiUi::buildKeyboard(lv_obj_t *screen) {
   lv_obj_center(eyeLabel_);
 
   keyboard_ = lv_btnmatrix_create(keyScreen_);
+  // Strip default-theme LV_STATE_PRESSED styles so lv_obj_add_state/clear_state
+  // does not invalidate the entire 800x294 matrix on every press/release;
+  // lv_btnmatrix invalidates only the single pressed keycap and kbDrawPartBeginCb
+  // paints its pressed state directly.
+  lv_obj_remove_style_all(keyboard_);
   lv_obj_set_pos(keyboard_, 0, kKbY);
   lv_obj_set_size(keyboard_, kScreenW, kKbH);
   lv_obj_clear_flag(keyboard_, LV_OBJ_FLAG_CLICK_FOCUSABLE | LV_OBJ_FLAG_SCROLLABLE);
@@ -444,8 +451,6 @@ void WifiUi::buildKeyboard(lv_obj_t *screen) {
   lv_obj_set_style_pad_column(keyboard_, 6, LV_PART_MAIN);
   lv_obj_set_style_pad_row(keyboard_, 7, LV_PART_MAIN);
   const lv_style_selector_t kbDisabled = lv_style_selector_t(LV_PART_MAIN) | LV_STATE_DISABLED;
-  const lv_style_selector_t itemPressed = lv_style_selector_t(LV_PART_ITEMS) | LV_STATE_PRESSED;
-  const lv_style_selector_t itemDisabled = lv_style_selector_t(LV_PART_ITEMS) | LV_STATE_DISABLED;
   lv_obj_set_style_opa(keyboard_, LV_OPA_60, kbDisabled);
 
   lv_obj_set_style_bg_color(keyboard_, lv_color_hex(kColCardOn), LV_PART_ITEMS);
@@ -455,10 +460,6 @@ void WifiUi::buildKeyboard(lv_obj_t *screen) {
   lv_obj_set_style_shadow_width(keyboard_, 0, LV_PART_ITEMS);
   lv_obj_set_style_text_font(keyboard_, &lv_font_montserrat_28, LV_PART_ITEMS);
   lv_obj_set_style_text_color(keyboard_, lv_color_hex(kColText), LV_PART_ITEMS);
-  lv_obj_set_style_bg_color(keyboard_, lv_color_hex(kColDim), itemPressed);
-  lv_obj_set_style_text_color(keyboard_, lv_color_hex(kColInk), itemPressed);
-  lv_obj_set_style_color_filter_opa(keyboard_, LV_OPA_TRANSP, itemPressed);
-  lv_obj_set_style_color_filter_opa(keyboard_, LV_OPA_TRANSP, itemDisabled);
 
   lv_obj_add_event_cb(keyboard_, kbPressedCb, LV_EVENT_PRESSED, this);
   lv_obj_add_event_cb(keyboard_, kbPressingCb, LV_EVENT_PRESSING, this);
@@ -575,22 +576,34 @@ void WifiUi::updateFieldGeometry() {
   // never triggers a textarea relayout.
   lv_coord_t rightEdge = kScreenW - kFieldX;
   if (isPwd && editing) {
-    lv_obj_set_pos(eyeBtn_, rightEdge - kToolBtnW, kFieldY);
+    const lv_coord_t eyeX = rightEdge - kToolBtnW;
+    if (lv_obj_get_x(eyeBtn_) != eyeX || lv_obj_get_y(eyeBtn_) != kFieldY) {
+      lv_obj_set_pos(eyeBtn_, eyeX, kFieldY);
+    }
     rightEdge -= kToolBtnW + kToolGap;
   }
   if (editing) {
-    lv_obj_set_pos(clearBtn_, rightEdge - kToolBtnW, kFieldY);
-    lv_obj_set_style_opa(clearBtn_, hasText ? LV_OPA_COVER : LV_OPA_30, 0);
-    if (hasText) lv_obj_add_flag(clearBtn_, LV_OBJ_FLAG_CLICKABLE);
-    else lv_obj_clear_flag(clearBtn_, LV_OBJ_FLAG_CLICKABLE);
+    const lv_coord_t clearX = rightEdge - kToolBtnW;
+    if (lv_obj_get_x(clearBtn_) != clearX || lv_obj_get_y(clearBtn_) != kFieldY) {
+      lv_obj_set_pos(clearBtn_, clearX, kFieldY);
+    }
+    const bool wasClickable = lv_obj_has_flag(clearBtn_, LV_OBJ_FLAG_CLICKABLE);
+    if (wasClickable != hasText) {
+      lv_obj_set_style_opa(clearBtn_, hasText ? LV_OPA_COVER : LV_OPA_30, 0);
+      if (hasText) lv_obj_add_flag(clearBtn_, LV_OBJ_FLAG_CLICKABLE);
+      else lv_obj_clear_flag(clearBtn_, LV_OBJ_FLAG_CLICKABLE);
+    }
     rightEdge -= kToolBtnW + kToolGap;
   }
   const lv_coord_t wantW = rightEdge - kFieldX;
   if (lv_obj_get_width(field_) != wantW) lv_obj_set_width(field_, wantW);
 
   if (eyeLabel_) {
-    updateLabel(eyeLabel_, passwordHidden_ ? LV_SYMBOL_EYE_CLOSE : LV_SYMBOL_EYE_OPEN);
-    lv_obj_set_style_text_color(eyeLabel_, lv_color_hex(passwordHidden_ ? kColDim : kColText), 0);
+    const char *wantIcon = passwordHidden_ ? LV_SYMBOL_EYE_CLOSE : LV_SYMBOL_EYE_OPEN;
+    if (strcmp(lv_label_get_text(eyeLabel_), wantIcon) != 0) {
+      lv_label_set_text(eyeLabel_, wantIcon);
+      lv_obj_set_style_text_color(eyeLabel_, lv_color_hex(passwordHidden_ ? kColDim : kColText), 0);
+    }
   }
 }
 
@@ -615,7 +628,10 @@ void WifiUi::refreshInputHeader() {
   char count[32] = {};
   if (len > 0) snprintf(count, sizeof(count), "%u %s", unsigned(len), len == 1 ? "char" : "chars");
   updateLabel(statusLabel_, count);
-  lv_obj_set_style_text_color(statusLabel_, lv_color_hex(kColDim), 0);
+  const lv_color_t wantColor = lv_color_hex(kColDim);
+  if (lv_obj_get_style_text_color(statusLabel_, 0).full != wantColor.full) {
+    lv_obj_set_style_text_color(statusLabel_, wantColor, 0);
+  }
 }
 
 void WifiUi::refreshSubmitState() {
@@ -623,8 +639,9 @@ void WifiUi::refreshSubmitState() {
   const size_t len = field_ ? strlen(lv_textarea_get_text(field_)) : 0;
   const bool ok = wifiCanSubmit(step_, customNetwork_, len);
   const uint16_t actionId = isLetterLayer(kbState_.layer) ? kLetterActionId : kSymActionId;
-  if (ok) lv_btnmatrix_clear_btn_ctrl(keyboard_, actionId, LV_BTNMATRIX_CTRL_DISABLED);
-  else lv_btnmatrix_set_btn_ctrl(keyboard_, actionId, LV_BTNMATRIX_CTRL_DISABLED);
+  const bool wasDisabled = lv_btnmatrix_has_btn_ctrl(keyboard_, actionId, LV_BTNMATRIX_CTRL_DISABLED);
+  if (ok && wasDisabled) lv_btnmatrix_clear_btn_ctrl(keyboard_, actionId, LV_BTNMATRIX_CTRL_DISABLED);
+  else if (!ok && !wasDisabled) lv_btnmatrix_set_btn_ctrl(keyboard_, actionId, LV_BTNMATRIX_CTRL_DISABLED);
 }
 
 void WifiUi::applyKeyboardMap() {
