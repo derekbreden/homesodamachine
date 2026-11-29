@@ -1,0 +1,1573 @@
+{
+  "archive": "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-29-watershed-lid-mark2/2026-11-29-foam-cap-lid-top-mark2-8df4dae5-textured-pei/2026-11-29-foam-cap-lid-top-mark2-8df4dae5-textured-pei.gcode.3mf",
+  "archive_sha256": "c966034804d6be02aaeeec6f94b692d94f56321ffa6dd722c7c20365b8bd1553",
+  "bead_envelope_plate_mm": [
+    [
+      20.2932285,
+      62.0432285
+    ],
+    [
+      304.738,
+      257.9567715
+    ]
+  ],
+  "bed_border_mm": 20.0,
+  "bed_margins_mm": {
+    "back": 62.0432285,
+    "front": 62.0432285,
+    "left": 20.2932285,
+    "right": 20.262
+  },
+  "checks": {
+    "archive": true,
+    "bed_border": true,
+    "declared_interiors_support_free": true,
+    "fine_and_transition_bands": true,
+    "show_faces_support_free": true,
+    "solid_hosts_sampled": true,
+    "z_trim": true
+  },
+  "emitted_z_trim_mm": [
+    0.0,
+    0.02
+  ],
+  "excluded_support_counts_by_region": {
+    "Pump east catch pocket": 0,
+    "Pump west catch pocket": 0,
+    "V-B post socket 1": 0,
+    "V-B post socket 2": 0,
+    "V-B post socket 3": 0,
+    "V-B post socket 4": 0,
+    "wago-gnd insertion pocket": 0,
+    "wago-reeds-b insertion pocket": 0,
+    "wago-sensors insertion pocket": 0,
+    "wago-v12 insertion pocket": 0
+  },
+  "excluded_support_crossing_count": 0,
+  "excluded_support_crossings": [],
+  "expected_emitted_textured_trim_mm": 0.02,
+  "fine_and_transition_bands": [],
+  "fine_band_unbacked_roads": [],
+  "fine_band_unbacked_statistics_requested": false,
+  "first_second_layer_stack": {
+    "1901": {
+      "fraction_over_first_layer": 0.9955581461062537,
+      "second_layer_centerline_outside_first_mm": 55.55019744134839,
+      "second_layer_model_bead_area_mm2": 52822.722437584394
+    }
+  },
+  "gcode_md5_matches": true,
+  "layers": 224,
+  "minimum_bed_margin_mm": 20.262,
+  "pass": true,
+  "project_check": true,
+  "scope": "Commanded paths and bead envelopes from this archive. Support removal, surface finish, fit and strength are physical observations.",
+  "show_face_contacts": [],
+  "show_face_minimum_bead_clearance_mm": null,
+  "solid_host_deposition": [
+    {
+      "minimum_coverage": 0.9959696342305038,
+      "minimum_outline_coverage": 0.9933062880324544,
+      "name": "Reservoir A fore direct C2 pair and lid root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          271.70000000000005,
+          204.925,
+          4.400000000000006
+        ],
+        [
+          279.70000000000005,
+          229.575,
+          12.5
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9986043456844179,
+          "infill_core_mm2": 182.71000000000004,
+          "outline_coverage": 0.9933062880324544,
+          "print_z_mm": 4.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 197.20000000000005
+        },
+        {
+          "bead_radius_inset_mm": 0.255202,
+          "coverage": 0.9959696342305038,
+          "infill_core_mm2": 181.12500000000003,
+          "outline_coverage": 0.9961460446247464,
+          "print_z_mm": 8.6,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 197.20000000000005
+        },
+        {
+          "bead_radius_inset_mm": 0.227402,
+          "coverage": 0.9996870109546165,
+          "infill_core_mm2": 79.87500000000001,
+          "outline_coverage": 0.9984053497942387,
+          "print_z_mm": 12.2,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 97.20000000000002
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          110.05000000000001,
+          44.925,
+          4.400000000000006
+        ],
+        [
+          118.05000000000001,
+          69.575,
+          12.5
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9935894562245036,
+      "minimum_outline_coverage": 0.9934660980476544,
+      "name": "Reservoir A aft C2 pair and lid root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          91.45000000000002,
+          199.425,
+          4.400000000000006
+        ],
+        [
+          104.03682972649912,
+          222.99759929831816,
+          25.135663655251165
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9999821501883155,
+          "infill_core_mm2": 280.11500000000007,
+          "outline_coverage": 0.9941529336433795,
+          "print_z_mm": 4.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 296.7300000000001
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9935894562245036,
+          "infill_core_mm2": 111.53500000000003,
+          "outline_coverage": 0.9934660980476544,
+          "print_z_mm": 14.84,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 127.79500000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9994531036368608,
+          "infill_core_mm2": 18.285000000000004,
+          "outline_coverage": 0.995774647887324,
+          "print_z_mm": 24.92,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 26.625000000000004
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -70.19999999999999,
+          39.425000000000004,
+          4.400000000000006
+        ],
+        [
+          -57.613170273500884,
+          62.997599298318164,
+          25.135663655251165
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.99867637326274,
+      "minimum_outline_coverage": 0.9949634029081442,
+      "name": "V-B return clip and lid root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          201.48126000000005,
+          155.988476038208,
+          4.400000000000006
+        ],
+        [
+          221.05626000000004,
+          175.56347603820802,
+          38.14566365525121
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9999727314249875,
+          "infill_core_mm2": 366.7225000000001,
+          "outline_coverage": 0.9949634029081442,
+          "print_z_mm": 4.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 382.2025000000001
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.99867637326274,
+          "infill_core_mm2": 230.42750000000004,
+          "outline_coverage": 0.9986405683037768,
+          "print_z_mm": 21.32,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 244.58750000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9999001796765822,
+          "infill_core_mm2": 50.09000000000001,
+          "outline_coverage": 0.9977909213995582,
+          "print_z_mm": 37.88,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 70.16500000000002
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          39.83126000000004,
+          -4.011523961791982,
+          4.400000000000006
+        ],
+        [
+          59.40626000000003,
+          15.563476038208018,
+          38.14566365525121
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9959325450389648,
+      "minimum_outline_coverage": 0.9956729831165999,
+      "name": "V-A feed clip and lid root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          268.67707240066505,
+          151.80000610351564,
+          4.400000000000006
+        ],
+        [
+          283.7550617900888,
+          180.63200344067275,
+          26.705602753207927
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9999819737537855,
+          "infill_core_mm2": 416.06000000000006,
+          "outline_coverage": 0.9956729831165999,
+          "print_z_mm": 4.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 435.6350000000001
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9959325450389648,
+          "infill_core_mm2": 277.81500000000005,
+          "outline_coverage": 0.9957553736968997,
+          "print_z_mm": 15.56,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 294.49000000000007
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9998897504685605,
+          "infill_core_mm2": 68.02750000000002,
+          "outline_coverage": 0.997085098917708,
+          "print_z_mm": 26.36,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 92.62750000000001
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          107.02707240066505,
+          -8.199993896484365,
+          4.400000000000006
+        ],
+        [
+          122.1050617900888,
+          20.63200344067274,
+          26.705602753207927
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.903607091909517,
+      "minimum_outline_coverage": 0.9326361537416814,
+      "name": "Pump discharge clip and lid root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          76.15097706969695,
+          72.58141378001484,
+          4.400000000000006
+        ],
+        [
+          83.19290946096575,
+          84.08704795759478,
+          25.63205307098633
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.999827294393976,
+          "infill_core_mm2": 72.37750000000001,
+          "outline_coverage": 0.9866481652790626,
+          "print_z_mm": 4.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 81.07500000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.994424156751875,
+          "infill_core_mm2": 63.66750000000001,
+          "outline_coverage": 0.9943605730498442,
+          "print_z_mm": 15.08,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 71.37250000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.903607091909517,
+          "infill_core_mm2": 12.267500000000002,
+          "outline_coverage": 0.9326361537416814,
+          "print_z_mm": 25.4,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 18.407500000000002
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -85.49902293030306,
+          -87.41858621998516,
+          4.400000000000006
+        ],
+        [
+          -78.45709053903425,
+          -75.91295204240522,
+          25.63205307098633
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.996731703707358,
+      "minimum_outline_coverage": 0.9877170138888889,
+      "name": "Pump west catch and lid root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          39.63194955793384,
+          110.0573894556135,
+          2.189346931498932
+        ],
+        [
+          100.63194955793384,
+          115.45938945561349,
+          36.029346931498935
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.999983317902393,
+          "infill_core_mm2": 299.7225000000001,
+          "outline_coverage": 0.9895340012143291,
+          "print_z_mm": 2.6,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 329.4000000000001
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.996731703707358,
+          "infill_core_mm2": 202.70500000000004,
+          "outline_coverage": 0.9877170138888889,
+          "print_z_mm": 19.16,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 230.40000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 1.0,
+          "infill_core_mm2": 25.245000000000005,
+          "outline_coverage": 0.9999228395061729,
+          "print_z_mm": 35.72,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 32.400000000000006
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -122.01805044206617,
+          -49.942610544386504,
+          2.189346931498932
+        ],
+        [
+          -61.01805044206617,
+          -44.5406105443865,
+          36.029346931498935
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9967973985021679,
+      "minimum_outline_coverage": 0.9896326654523376,
+      "name": "Pump east catch and lid root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          39.63194955793384,
+          174.17775087359706,
+          2.189346931498932
+        ],
+        [
+          100.63194955793384,
+          179.57975087359705,
+          36.029346931498935
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9999669694467382,
+          "infill_core_mm2": 302.75000000000006,
+          "outline_coverage": 0.9896326654523376,
+          "print_z_mm": 2.6,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 329.4000000000001
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9967973985021679,
+          "infill_core_mm2": 202.96000000000004,
+          "outline_coverage": 0.9933376736111111,
+          "print_z_mm": 19.16,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 230.40000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9997058823529412,
+          "infill_core_mm2": 25.500000000000004,
+          "outline_coverage": 0.9997685185185186,
+          "print_z_mm": 35.72,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 32.400000000000006
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -122.01805044206617,
+          14.177750873597057,
+          2.189346931498932
+        ],
+        [
+          -61.01805044206617,
+          19.579750873597057,
+          36.029346931498935
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9938836898395722,
+      "minimum_outline_coverage": 0.9883708322038492,
+      "name": "M5 head bearing 1 and plate root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          289.55,
+          212.5,
+          0.0010000000000012221
+        ],
+        [
+          302.8489969482422,
+          227.5,
+          7.399999999999999
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9979625542161236,
+          "infill_core_mm2": 161.96750000000003,
+          "outline_coverage": 0.9980927806136759,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 178.27000000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.266087,
+          "coverage": 0.9954891740176424,
+          "infill_core_mm2": 74.82000000000002,
+          "outline_coverage": 0.9883708322038492,
+          "print_z_mm": 3.8,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 92.22500000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.267512,
+          "coverage": 0.9938836898395722,
+          "infill_core_mm2": 74.80000000000001,
+          "outline_coverage": 0.9947140146381133,
+          "print_z_mm": 7.16,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 92.22500000000002
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          127.9,
+          52.5,
+          0.001
+        ],
+        [
+          141.19899694824218,
+          67.5,
+          7.4
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9962812201618172,
+      "minimum_outline_coverage": 0.9905194805194805,
+      "name": "M5 head bearing 2 and plate root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          289.55,
+          152.5,
+          0.0010000000000012221
+        ],
+        [
+          302.8489969482422,
+          167.5,
+          7.399999999999999
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9979934246067884,
+          "infill_core_mm2": 161.96750000000003,
+          "outline_coverage": 0.9981769226454255,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 178.27000000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9962812201618172,
+          "infill_core_mm2": 99.49500000000002,
+          "outline_coverage": 0.9905194805194805,
+          "print_z_mm": 3.8,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 115.50000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9977134529373335,
+          "infill_core_mm2": 99.49500000000002,
+          "outline_coverage": 0.9978787878787879,
+          "print_z_mm": 7.16,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 115.50000000000003
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          127.9,
+          -7.5,
+          0.001
+        ],
+        [
+          141.19899694824218,
+          7.5,
+          7.4
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9962058394894215,
+      "minimum_outline_coverage": 0.9877705627705627,
+      "name": "M5 head bearing 3 and plate root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          289.55,
+          92.5,
+          0.0010000000000012221
+        ],
+        [
+          302.8489969482422,
+          107.5,
+          7.399999999999999
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9981786469507772,
+          "infill_core_mm2": 161.96750000000003,
+          "outline_coverage": 0.9983452067089247,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 178.27000000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9962058394894215,
+          "infill_core_mm2": 99.49500000000002,
+          "outline_coverage": 0.9877705627705627,
+          "print_z_mm": 3.8,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 115.50000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9963817277250113,
+          "infill_core_mm2": 99.49500000000002,
+          "outline_coverage": 0.9967532467532467,
+          "print_z_mm": 7.16,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 115.50000000000003
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          127.9,
+          -67.5,
+          0.001
+        ],
+        [
+          141.19899694824218,
+          -52.5,
+          7.4
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9242114411328665,
+      "minimum_outline_coverage": 0.8998528202242327,
+      "name": "M5 head bearing 4 and plate root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          20.451003051757823,
+          212.5,
+          0.0010000000000012221
+        ],
+        [
+          33.75,
+          227.5,
+          7.399999999999999
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9976845777441613,
+          "infill_core_mm2": 161.95750000000004,
+          "outline_coverage": 0.9978963902055928,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 178.26500000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.22789,
+          "coverage": 0.9242114411328665,
+          "infill_core_mm2": 97.80500000000002,
+          "outline_coverage": 0.8998528202242327,
+          "print_z_mm": 3.8,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 115.50500000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.2608555,
+          "coverage": 0.9937004486509742,
+          "infill_core_mm2": 81.35500000000002,
+          "outline_coverage": 0.9946467350133832,
+          "print_z_mm": 7.16,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 99.00500000000002
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -141.19899694824218,
+          52.5,
+          0.001
+        ],
+        [
+          -127.9,
+          67.5,
+          7.4
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.988364154471786,
+      "minimum_outline_coverage": 0.9692676214260232,
+      "name": "M5 head bearing 5 and plate root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          20.451003051757823,
+          152.5,
+          0.0010000000000012221
+        ],
+        [
+          33.75,
+          167.5,
+          7.399999999999999
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9981322260469567,
+          "infill_core_mm2": 161.95750000000004,
+          "outline_coverage": 0.9983030880991782,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 178.26500000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.988364154471786,
+          "infill_core_mm2": 84.22250000000001,
+          "outline_coverage": 0.9692676214260232,
+          "print_z_mm": 3.8,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 98.10500000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9942414437947105,
+          "infill_core_mm2": 84.22250000000001,
+          "outline_coverage": 0.9948524540033638,
+          "print_z_mm": 7.16,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 98.10500000000002
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -141.19899694824218,
+          -7.5,
+          0.001
+        ],
+        [
+          -127.9,
+          7.5,
+          7.4
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9926026913075311,
+      "minimum_outline_coverage": 0.9854335310159733,
+      "name": "M5 head bearing 6 and plate root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          20.451003051757823,
+          96.5,
+          0.0010000000000012221
+        ],
+        [
+          33.75,
+          111.5,
+          7.399999999999999
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9981013537502123,
+          "infill_core_mm2": 161.95750000000004,
+          "outline_coverage": 0.9982189437074019,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 178.26500000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9926026913075311,
+          "infill_core_mm2": 99.02250000000002,
+          "outline_coverage": 0.9854335310159733,
+          "print_z_mm": 3.8,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 115.50500000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9962129818980535,
+          "infill_core_mm2": 99.02250000000002,
+          "outline_coverage": 0.9966018787065495,
+          "print_z_mm": 7.16,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 115.50500000000002
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -141.19899694824218,
+          -63.5,
+          0.001
+        ],
+        [
+          -127.9,
+          -48.5,
+          7.4
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9944379968029431,
+      "minimum_outline_coverage": 0.98879024135487,
+      "name": "M5 head bearing 7 and plate root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          109.15,
+          236.9,
+          0.0010000000000012221
+        ],
+        [
+          124.15,
+          251.9,
+          7.399999999999999
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9988816170988319,
+          "infill_core_mm2": 181.06500000000003,
+          "outline_coverage": 0.9989772985530668,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 198.00500000000005
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9944379968029431,
+          "infill_core_mm2": 114.16750000000002,
+          "outline_coverage": 0.98879024135487,
+          "print_z_mm": 3.8,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 134.03500000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.3344815,
+          "coverage": 0.9966934215087597,
+          "infill_core_mm2": 93.75250000000001,
+          "outline_coverage": 0.9970289825781156,
+          "print_z_mm": 7.16,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 123.69500000000002
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -52.5,
+          76.9,
+          0.001
+        ],
+        [
+          -37.5,
+          91.9,
+          7.4
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9951796669588081,
+      "minimum_outline_coverage": 0.9888590844062947,
+      "name": "M5 head bearing 8 and plate root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          109.15,
+          68.1,
+          0.0010000000000012221
+        ],
+        [
+          124.15,
+          83.1,
+          7.399999999999999
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9987413130515125,
+          "infill_core_mm2": 186.70250000000004,
+          "outline_coverage": 0.9988467389704078,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 203.77000000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9951796669588081,
+          "infill_core_mm2": 119.80500000000002,
+          "outline_coverage": 0.9888590844062947,
+          "print_z_mm": 3.8,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 139.80000000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9972557973898653,
+          "infill_core_mm2": 119.34250000000003,
+          "outline_coverage": 0.9972900215362527,
+          "print_z_mm": 7.16,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 139.30000000000004
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -52.5,
+          -91.9,
+          0.001
+        ],
+        [
+          -37.5,
+          -76.9,
+          7.4
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.992524198722419,
+      "minimum_outline_coverage": 0.9901963940759819,
+      "name": "M5 head bearing 9 and plate root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          44.150000000000006,
+          236.9,
+          0.0010000000000012221
+        ],
+        [
+          59.150000000000006,
+          251.9,
+          7.399999999999999
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9988216547716287,
+          "infill_core_mm2": 186.70250000000004,
+          "outline_coverage": 0.998920351376552,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 203.77000000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.226152,
+          "coverage": 0.9955642432899782,
+          "infill_core_mm2": 133.01000000000002,
+          "outline_coverage": 0.9901963940759819,
+          "print_z_mm": 3.8,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 155.30000000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.3344815,
+          "coverage": 0.992524198722419,
+          "infill_core_mm2": 89.62250000000002,
+          "outline_coverage": 0.9938912133891213,
+          "print_z_mm": 7.16,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 119.50000000000003
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -117.5,
+          76.9,
+          0.001
+        ],
+        [
+          -102.5,
+          91.9,
+          7.4
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9951796669588081,
+      "minimum_outline_coverage": 0.9900035765379113,
+      "name": "M5 head bearing 10 and plate root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          44.150000000000006,
+          68.1,
+          0.0010000000000012221
+        ],
+        [
+          59.150000000000006,
+          83.1,
+          7.399999999999999
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9994643885325585,
+          "infill_core_mm2": 186.70250000000004,
+          "outline_coverage": 0.9995092506257055,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 203.77000000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9951796669588081,
+          "infill_core_mm2": 119.80500000000002,
+          "outline_coverage": 0.9900035765379113,
+          "print_z_mm": 3.8,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 139.80000000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9975280710574829,
+          "infill_core_mm2": 119.34000000000002,
+          "outline_coverage": 0.9970208183776023,
+          "print_z_mm": 7.16,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 139.30000000000004
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -117.5,
+          -91.9,
+          0.001
+        ],
+        [
+          -102.5,
+          -76.9,
+          7.4
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9983874708695508,
+      "minimum_outline_coverage": 0.9917125369700953,
+      "name": "pcba insert post 1 and plate root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          203.74707997994963,
+          72.50000610351563,
+          0.0010000000000012221
+        ],
+        [
+          219.74707997994963,
+          88.50000610351563,
+          11.0
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.210202,
+          "coverage": 1.0,
+          "infill_core_mm2": 243.36000000000004,
+          "outline_coverage": 1.0,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 256.00000000000006
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9983874708695508,
+          "infill_core_mm2": 226.35250000000005,
+          "outline_coverage": 0.9917125369700953,
+          "print_z_mm": 5.72,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 243.44000000000005
+        },
+        {
+          "bead_radius_inset_mm": 0.3342945,
+          "coverage": 1.0,
+          "infill_core_mm2": 51.19000000000001,
+          "outline_coverage": 0.9984846188816487,
+          "print_z_mm": 10.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 65.99000000000001
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          42.097079979949626,
+          -87.49999389648437,
+          0.001
+        ],
+        [
+          58.097079979949626,
+          -71.49999389648437,
+          11.0
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9983874708695508,
+      "minimum_outline_coverage": 0.9919384653302662,
+      "name": "pcba insert post 2 and plate root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          203.74707997994963,
+          138.80000610351564,
+          0.0010000000000012221
+        ],
+        [
+          219.74707997994963,
+          154.80000610351564,
+          11.0
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.210202,
+          "coverage": 1.0,
+          "infill_core_mm2": 243.36000000000004,
+          "outline_coverage": 1.0,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 256.00000000000006
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9983874708695508,
+          "infill_core_mm2": 226.35250000000005,
+          "outline_coverage": 0.9919384653302662,
+          "print_z_mm": 5.72,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 243.44000000000005
+        },
+        {
+          "bead_radius_inset_mm": 0.334295,
+          "coverage": 1.0,
+          "infill_core_mm2": 51.19000000000001,
+          "outline_coverage": 0.9984846188816487,
+          "print_z_mm": 10.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 65.99000000000001
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          42.097079979949626,
+          -21.199993896484365,
+          0.001
+        ],
+        [
+          58.097079979949626,
+          -5.199993896484365,
+          11.0
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9983874708695508,
+      "minimum_outline_coverage": 0.9917433453828459,
+      "name": "pcba insert post 3 and plate root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          281.7470799799496,
+          72.50000610351563,
+          0.0010000000000012221
+        ],
+        [
+          297.7470799799496,
+          88.50000610351563,
+          11.0
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 1.0,
+          "infill_core_mm2": 241.80250000000004,
+          "outline_coverage": 1.0,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 256.00000000000006
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9983874708695508,
+          "infill_core_mm2": 226.35250000000005,
+          "outline_coverage": 0.9917433453828459,
+          "print_z_mm": 5.72,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 243.44000000000005
+        },
+        {
+          "bead_radius_inset_mm": 0.334294,
+          "coverage": 1.0,
+          "infill_core_mm2": 51.19000000000001,
+          "outline_coverage": 0.9984846188816487,
+          "print_z_mm": 10.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 65.99000000000001
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          120.09707997994963,
+          -87.49999389648437,
+          0.001
+        ],
+        [
+          136.09707997994963,
+          -71.49999389648437,
+          11.0
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9993814956759921,
+      "minimum_outline_coverage": 0.9946701445941505,
+      "name": "pcba insert post 4 and plate root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          281.7470799799496,
+          138.80000610351564,
+          0.0010000000000012221
+        ],
+        [
+          297.7470799799496,
+          154.80000610351564,
+          11.0
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.210202,
+          "coverage": 1.0,
+          "infill_core_mm2": 243.36000000000004,
+          "outline_coverage": 1.0,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 256.00000000000006
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9993814956759921,
+          "infill_core_mm2": 226.35250000000005,
+          "outline_coverage": 0.9946701445941505,
+          "print_z_mm": 5.72,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 243.44000000000005
+        },
+        {
+          "bead_radius_inset_mm": 0.334295,
+          "coverage": 1.0,
+          "infill_core_mm2": 51.19000000000001,
+          "outline_coverage": 0.9984846188816487,
+          "print_z_mm": 10.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 65.99000000000001
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          120.09707997994963,
+          -21.199993896484365,
+          0.001
+        ],
+        [
+          136.09707997994963,
+          -5.199993896484365,
+          11.0
+        ]
+      ]
+    }
+  ],
+  "support_free_regions": [
+    {
+      "bounds_source_mm": [
+        -119.01805044206617,
+        -64.01805044206617,
+        -56.7606105443865,
+        -47.5406105443865,
+        5.189346931498932,
+        36.029346931498935
+      ],
+      "box_plate_mm": [
+        [
+          42.63194955793384,
+          103.23938945561349,
+          5.189346931498932
+        ],
+        [
+          97.63194955793384,
+          112.45938945561349,
+          36.029346931498935
+        ]
+      ],
+      "name": "Pump west catch pocket",
+      "object": 1901,
+      "reason": "The retaining shoulder grows at 45 degrees from continuous stock. The guide and release slot print clear."
+    },
+    {
+      "bounds_source_mm": [
+        -119.01805044206617,
+        -64.01805044206617,
+        17.177750873597056,
+        26.397750873597055,
+        5.189346931498932,
+        36.029346931498935
+      ],
+      "box_plate_mm": [
+        [
+          42.63194955793384,
+          177.17775087359706,
+          5.189346931498932
+        ],
+        [
+          97.63194955793384,
+          186.39775087359706,
+          36.029346931498935
+        ]
+      ],
+      "name": "Pump east catch pocket",
+      "object": 1901,
+      "reason": "The retaining shoulder grows at 45 degrees from continuous stock. The guide and release slot print clear."
+    },
+    {
+      "bounds_source_mm": [
+        90.17646000000005,
+        97.07646000000003,
+        31.700000000000003,
+        37.900000000000006,
+        43.160000000000025,
+        50.874434522374315
+      ],
+      "box_plate_mm": [
+        [
+          251.82646000000005,
+          191.7,
+          43.160000000000025
+        ],
+        [
+          258.72646000000003,
+          197.9,
+          50.874434522374315
+        ]
+      ],
+      "name": "V-B post socket 1",
+      "object": 1901,
+      "reason": "The two tangent roof faces close above the round post fit. Keep the blind socket clear."
+    },
+    {
+      "bounds_source_mm": [
+        65.32646,
+        72.22646,
+        31.700000000000003,
+        37.900000000000006,
+        43.160000000000025,
+        50.874434522374315
+      ],
+      "box_plate_mm": [
+        [
+          226.97646,
+          191.7,
+          43.160000000000025
+        ],
+        [
+          233.87646,
+          197.9,
+          50.874434522374315
+        ]
+      ],
+      "name": "V-B post socket 2",
+      "object": 1901,
+      "reason": "The two tangent roof faces close above the round post fit. Keep the blind socket clear."
+    },
+    {
+      "bounds_source_mm": [
+        90.17646000000005,
+        97.07646000000003,
+        31.700000000000003,
+        37.900000000000006,
+        18.760000000000048,
+        26.474434522374338
+      ],
+      "box_plate_mm": [
+        [
+          251.82646000000005,
+          191.7,
+          18.760000000000048
+        ],
+        [
+          258.72646000000003,
+          197.9,
+          26.474434522374338
+        ]
+      ],
+      "name": "V-B post socket 3",
+      "object": 1901,
+      "reason": "The two tangent roof faces close above the round post fit. Keep the blind socket clear."
+    },
+    {
+      "bounds_source_mm": [
+        65.32646,
+        72.22646,
+        31.700000000000003,
+        37.900000000000006,
+        18.760000000000048,
+        26.474434522374338
+      ],
+      "box_plate_mm": [
+        [
+          226.97646,
+          191.7,
+          18.760000000000048
+        ],
+        [
+          233.87646,
+          197.9,
+          26.474434522374338
+        ]
+      ],
+      "name": "V-B post socket 4",
+      "object": 1901,
+      "reason": "The two tangent roof faces close above the round post fit. Keep the blind socket clear."
+    },
+    {
+      "bounds_source_mm": [
+        126.70000000000002,
+        134.90000000000003,
+        28.15,
+        46.85,
+        10.399999999999977,
+        19.849999999999966
+      ],
+      "box_plate_mm": [
+        [
+          288.35,
+          188.15,
+          10.399999999999977
+        ],
+        [
+          296.55000000000007,
+          206.85,
+          20.849999999999966
+        ]
+      ],
+      "name": "wago-sensors insertion pocket",
+      "object": 1901,
+      "reason": "The well prints open at the top. Keep its floor, walls and connector entry clear."
+    },
+    {
+      "bounds_source_mm": [
+        84.95000000000002,
+        103.65,
+        3.8999999999999986,
+        12.099999999999998,
+        10.399999999999977,
+        19.849999999999966
+      ],
+      "box_plate_mm": [
+        [
+          246.60000000000002,
+          163.9,
+          10.399999999999977
+        ],
+        [
+          265.3,
+          172.1,
+          20.849999999999966
+        ]
+      ],
+      "name": "wago-v12 insertion pocket",
+      "object": 1901,
+      "reason": "The well prints open at the top. Keep its floor, walls and connector entry clear."
+    },
+    {
+      "bounds_source_mm": [
+        62.94999999999999,
+        81.65,
+        3.8999999999999986,
+        12.099999999999998,
+        10.399999999999977,
+        19.849999999999966
+      ],
+      "box_plate_mm": [
+        [
+          224.6,
+          163.9,
+          10.399999999999977
+        ],
+        [
+          243.3,
+          172.1,
+          20.849999999999966
+        ]
+      ],
+      "name": "wago-gnd insertion pocket",
+      "object": 1901,
+      "reason": "The well prints open at the top. Keep its floor, walls and connector entry clear."
+    },
+    {
+      "bounds_source_mm": [
+        48.69999999999999,
+        56.89999999999998,
+        59.15,
+        77.85,
+        10.399999999999977,
+        19.849999999999966
+      ],
+      "box_plate_mm": [
+        [
+          210.35,
+          219.15,
+          10.399999999999977
+        ],
+        [
+          218.54999999999998,
+          237.85,
+          20.849999999999966
+        ]
+      ],
+      "name": "wago-reeds-b insertion pocket",
+      "object": 1901,
+      "reason": "The well prints open at the top. Keep its floor, walls and connector entry clear."
+    }
+  ],
+  "support_roads": 8026,
+  "support_topology": {
+    "1901": {
+      "bed_rooted_bodies": 1,
+      "bodies_without_interface_labels": 1,
+      "explicit_interface_islands": 0,
+      "interface_islands": null,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 1
+    }
+  }
+}

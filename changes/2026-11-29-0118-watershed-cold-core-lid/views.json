@@ -1,0 +1,223 @@
+{
+  "views": [
+    {
+      "name": "overview",
+      "caption": "Outboard east/west gutter wings, 2.5 mm PCB cofferdam, sloped drainage channels, and front drain scupper on foam-cap-lid-top",
+      "before": "overview-before.webp",
+      "after": "overview-after.webp",
+      "width": 1200,
+      "height": 900,
+      "marks": [
+        {
+          "x": 885.1,
+          "y": 520.5,
+          "r": 36.5,
+          "label": "East gutter wing",
+          "at": [
+            94.5,
+            350,
+            250
+          ]
+        },
+        {
+          "x": 454.9,
+          "y": 292.1,
+          "r": 30.2,
+          "label": "West gutter wing",
+          "at": [
+            -94.5,
+            365,
+            249
+          ]
+        },
+        {
+          "x": 486.4,
+          "y": 881.8,
+          "r": 38.4,
+          "label": "Front scupper",
+          "at": [
+            52.75,
+            186,
+            248
+          ]
+        },
+        {
+          "x": 460.6,
+          "y": 480.8,
+          "r": 30.2,
+          "label": "PCB cofferdam",
+          "at": [
+            -30,
+            285,
+            255.9
+          ]
+        }
+      ],
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          130.80115464123045,
+          118.45532842092351,
+          536.0253643638148
+        ],
+        "target": [
+          0,
+          324,
+          252
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 141.23048649542474,
+        "far": 706.2395878453896,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [],
+      "ghost": [],
+      "only": [
+        "cold-core/foam-cap-lid-top"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "530e8d01da5fd891a6ba834ec1c72dced8e755678ebd0609cf96d9470985277b",
+          "commit": "e6de7365976de6fdb998b9103e0b0b5f55ae7b3e",
+          "taken": "2026-11-29T07:05:59.912Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "a0040ca8b0d615cd5fc6933cebfa7a3497f8b65a421d7db7e2c490e677659b34",
+          "commit": "f424b6793965bead1b81ab0c1919328f6b75b2b5",
+          "published": true
+        }
+      },
+      "changed": [
+        "cold-core/foam-cap-lid-top"
+      ],
+      "withinMeshing": [
+        "cold-core/evap-coil",
+        "cold-core/evap-tail-outlet",
+        "cold-core/line-co2-in",
+        "cold-core/line-reservoir-b-fill",
+        "cold-core/line-carb-water-out",
+        "cold-core/line-water-in",
+        "cold-core/evap-tail-inlet",
+        "cold-core/prv-sv125",
+        "cold-core/line-prv-vent",
+        "cold-core/line-reservoir-a-fill"
+      ]
+    },
+    {
+      "name": "scupper-and-wings",
+      "caption": "Front-east collector basin and scupper centered between wago-sensors and front M5 #1, discharging over the front core face",
+      "before": "scupper-and-wings-before.webp",
+      "after": "scupper-and-wings-after.webp",
+      "width": 1200,
+      "height": 900,
+      "marks": [
+        {
+          "x": 352.6,
+          "y": 608.5,
+          "r": 67.3,
+          "label": "Front scupper",
+          "at": [
+            52.75,
+            186,
+            248
+          ]
+        },
+        {
+          "x": 735.5,
+          "y": 477.1,
+          "r": 77.9,
+          "label": "Collector basin",
+          "at": [
+            81,
+            215,
+            248
+          ]
+        },
+        {
+          "x": 901.1,
+          "y": 329,
+          "r": 56.5,
+          "label": "East wing",
+          "at": [
+            94,
+            250,
+            248
+          ]
+        }
+      ],
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          95.19937029850382,
+          128.40188910448856,
+          318.3664635283493
+        ],
+        "target": [
+          68,
+          210,
+          252
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 4.768929091599489,
+        "far": 569.7780304415643,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [],
+      "ghost": [],
+      "only": [
+        "cold-core/foam-cap-lid-top"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "530e8d01da5fd891a6ba834ec1c72dced8e755678ebd0609cf96d9470985277b",
+          "commit": "e6de7365976de6fdb998b9103e0b0b5f55ae7b3e",
+          "taken": "2026-11-29T07:05:59.912Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "a0040ca8b0d615cd5fc6933cebfa7a3497f8b65a421d7db7e2c490e677659b34",
+          "commit": "f424b6793965bead1b81ab0c1919328f6b75b2b5",
+          "published": true
+        }
+      },
+      "changed": [
+        "cold-core/foam-cap-lid-top"
+      ],
+      "withinMeshing": [
+        "cold-core/evap-coil",
+        "cold-core/evap-tail-outlet",
+        "cold-core/line-co2-in",
+        "cold-core/line-reservoir-b-fill",
+        "cold-core/line-carb-water-out",
+        "cold-core/line-water-in",
+        "cold-core/evap-tail-inlet",
+        "cold-core/prv-sv125",
+        "cold-core/line-prv-vent",
+        "cold-core/line-reservoir-a-fill"
+      ]
+    }
+  ]
+}

@@ -30,19 +30,19 @@
   },
   "HSM-0020": {
     "title": "Cold-core equipment lid · Mark1 print plan",
-    "sha256": "1e9a9dd8c3e15f9b42c71db07c0e892a96564cab8595846f6ad53a7d716a476c",
-    "slice": "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-28-top-loading-wagos-mark1/2026-11-28-foam-cap-lid-top-mark1-ddb6eddb-textured-pei/2026-11-28-foam-cap-lid-top-mark1-ddb6eddb-textured-pei.gcode.3mf",
+    "sha256": "457ee7652c6854e3d118a9550f0fe8746f6413e48a4635174bae4bb9e7c6634a",
+    "slice": "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-29-watershed-lid-mark1/2026-11-29-foam-cap-lid-top-mark1-8df4dae5-textured-pei/2026-11-29-foam-cap-lid-top-mark1-8df4dae5-textured-pei.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "foam-cap-lid-top",
-    "recipe_sha256": "9925d377c0a2dc74d0295ffa02bddccd9e287bdad01b48d4cc25c96950afc36b",
-    "project_sha256": "bd95f0a4b7019c9ef80193aa901a0315cc12cb22cc5ee6c93e4b8393b1b6ed48",
-    "archive_sha256": "6b15c73ca54fa013df4f8fab496b555b3be8708c2bca599524b74da4c348adad",
-    "gcode_sha256": "235644149f083c3b163817094f59dd87b6776f84fad5d6c8da8af8d229338e00",
+    "recipe_sha256": "9792e7b008073551de545c123bbfdfea074540ce947b457c072d107aac2a6b40",
+    "project_sha256": "72f5f1123f0d685b0ff6c7af930e388ac91e506b939cdc9515eddd04347a061f",
+    "archive_sha256": "1e28a3155bf2871fe79d6c0e714b2f4b5eee0391d193d63ed5f6cbf349d2b994",
+    "gcode_sha256": "f28c98803f9ce62635daed5b422da47f15e6ad3208f4d7f9c5a1bc0ecd2e95c3",
     "kind": "plan",
     "layers": 224,
-    "recipe_commit": "5affc7992f62726d5e3e8a208993b02f5121af31",
-    "model_sha256": "838143ce7a7b260e9c732ba3913a35f341f8420807d14bab43eec988e4e57919",
+    "recipe_commit": "f424b6793965bead1b81ab0c1919328f6b75b2b5",
+    "model_sha256": "135989100f89723a03f4b9f34d4d05510cec8af06cb2a27a020c0cd51f68cb0b",
     "process": {
       "Material": "Polymaker Fiberon PET-GF15, black",
       "Printer": "Mark1",
@@ -60,7 +60,9 @@
       "Filament bridge speed": "15 mm/s",
       "Support contact": "Automatic trees under exterior overhangs. The two pump catches and the four blind V-B post sockets print clear.",
       "WAGO pockets": "Four upward-facing 8.20 × 18.70 mm wells, open from the printed floor to the rim.",
-      "First layer Z trim": "0.00 mm added on textured PEI. The native plate command is G29.1 Z-0.02."
+      "Watershed drainage": "Integral east/west outboard gutter wings (|X| 97.8 mm), 2.5 mm PCB cofferdam, sloped channels and front scupper (X 51.25..54.25, Y 182.6).",
+      "Cooling": "70% part fan on external bridges and overhangs only; internal top-shell bridges over sparse infill print fan-off up to 50 mm/s (≤ 12 mm³/s).",
+      "First layer Z trim": "+0.04 mm added on textured PEI. The native plate command is G29.1 Z0.02."
     }
   },
   "HSM-0024": {

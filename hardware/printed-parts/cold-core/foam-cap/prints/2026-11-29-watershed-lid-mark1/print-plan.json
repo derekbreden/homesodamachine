@@ -1,0 +1,87 @@
+{
+  "purpose": "Bind the current foam-cap-lid-top mesh to its production project, native slice and published replay.",
+  "piece": "foam-cap-lid-top",
+  "material_id": "HSM-0020",
+  "printer": "Mark1",
+  "connection_key": "H2C",
+  "status": "prepared",
+  "prepared_utc": "2026-11-29T07:17:40+00:00",
+  "source_revision": "f424b6793965bead1b81ab0c1919328f6b75b2b5",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true,
+    "reason": "Top lid: hardened left 0.4 mm Standard nozzle with the shared PET-GF process.",
+    "side": "left",
+    "sliced_diameter_mm": 0.4,
+    "sliced_volume_type": "Standard"
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.04,
+  "emitted_z_trim_commands_mm": [
+    0,
+    0.02
+  ],
+  "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+  "recipe_sha256": "9792e7b008073551de545c123bbfdfea074540ce947b457c072d107aac2a6b40",
+  "profile": "hardware/printed-parts/petgf.profile.json",
+  "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
+  "source_stl": "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl",
+  "source_stl_sha256": "135989100f89723a03f4b9f34d4d05510cec8af06cb2a27a020c0cd51f68cb0b",
+  "source_fine_archive": "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.npz",
+  "source_fine_archive_sha256": "45c889d62cc4d6d0e4a8c8db8fa4e61a8421bca6e7410f38195fdaf7146f6d92",
+  "print_regions": "hardware/printed-parts/cold-core/foam-cap/fore-snap-print-regions.json",
+  "print_regions_sha256": "6d12eb5e0a9917273a1fd4012c6590f7448b76f357641c4278496d527a97e7b5",
+  "archive": "2026-11-29-foam-cap-lid-top-mark1-8df4dae5-textured-pei/2026-11-29-foam-cap-lid-top-mark1-8df4dae5-textured-pei.gcode.3mf",
+  "archive_sha256": "1e28a3155bf2871fe79d6c0e714b2f4b5eee0391d193d63ed5f6cbf349d2b994",
+  "gcode_sha256": "f28c98803f9ce62635daed5b422da47f15e6ad3208f4d7f9c5a1bc0ecd2e95c3",
+  "project": "2026-11-29-foam-cap-lid-top-mark1-8df4dae5-textured-pei/2026-11-29-foam-cap-lid-top-mark1-8df4dae5-textured-pei.3mf",
+  "project_sha256": "72f5f1123f0d685b0ff6c7af930e388ac91e506b939cdc9515eddd04347a061f",
+  "preparation": "2026-11-29-foam-cap-lid-top-mark1-8df4dae5-textured-pei/preparation.json",
+  "native_review": "2026-11-29-foam-cap-lid-top-mark1-8df4dae5-textured-pei/review.json",
+  "support_audits": [
+    "2026-11-29-foam-cap-lid-top-mark1-8df4dae5-textured-pei/support-audit-1901.json"
+  ],
+  "layers": 224,
+  "estimated_seconds": 32093.738505250683,
+  "minimum_bead_bed_margin_mm": 20.262,
+  "native_slicer_warnings": [],
+  "project_source_mesh_checks": [
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 324,
+      "embedded_vertex_error_mm": 5.600568897534686e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 21,
+      "name": "foam-cap-lid-top",
+      "partially_painted_facets": 0,
+      "parts": {
+        "modifier_part": 21,
+        "normal_part": 1,
+        "support_blocker": 10
+      },
+      "placed_bounds_mm": [
+        [
+          20.450003052,
+          62.199996948000006,
+          0
+        ],
+        [
+          302.849996948,
+          257.80000305199997,
+          53.650001526
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 39338
+    }
+  ],
+  "replay_sha256": "457ee7652c6854e3d118a9550f0fe8746f6413e48a4635174bae4bb9e7c6634a",
+  "replay": "print-playbacks/457ee7652c6854e3d118a9550f0fe8746f6413e48a4635174bae4bb9e7c6634a.json.gz",
+  "replaced_replay_sha256": "1e9a9dd8c3e15f9b42c71db07c0e892a96564cab8595846f6ad53a7d716a476c",
+  "project_download": "/print-archive/6ff7f6240258b6c7c58f67ed84efa9982ee41369/cold-core-equipment-lid-mark1.3mf",
+  "archive_download": "/print-archive/48994c1e53bf481064d587bd59f4652fc9c80639/cold-core-equipment-lid-mark1.gcode.3mf"
+}
