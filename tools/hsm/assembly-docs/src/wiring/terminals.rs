@@ -410,9 +410,6 @@ fn board(src: &Sources, at: &mut State, root: &Path) -> Result<()> {
     let centre = src.pcba_centre()?;
     let top = src.pcba_thickness()?;
     for (owner, entry) in data["connectors"].as_object().context("board connectors")? {
-        if owner == "J8" {
-            continue;
-        }
         for pin in rows(&entry["pins"])? {
             let x = number(&pin["xy_mm"][0])?;
             let y = number(&pin["xy_mm"][1])?;
@@ -841,6 +838,33 @@ fn sensors(src: &Sources, at: &mut State, root: &Path) -> Result<()> {
                 pin,
             );
         }
+    }
+    // Front-bay sump leak-stick PCBA (HSM-0589): 4-pin right-angle SMD JST-XH (J1, C7429673)
+    // mounted vertically in enclosure-front-bottom's C-rails with mouth pointing +Z up.
+    // Board (bx, by, bz) maps to world (X = 38.50 - bz, Y = 88.40 - bx, Z = 24.10 + by);
+    // J1 center sits at bx = +17.5, by = +21.0 (world Y = 70.90, mouth Z = 50.35),
+    // mated XHP-4 exit at X = hi[0] - 3.90 (34.60), Z = lo[2] + 57.05 (53.15).
+    const LEAK_STICK_PINS: [(&str, f64, &str); 4] = [
+        ("GND", 21.25, "1"),
+        ("3V3", 18.75, "2"),
+        ("SEL", 16.25, "3"),
+        ("FREQ", 13.75, "4"),
+    ];
+    let (ls_lo, ls_hi) = at.part("leak-stick")?.bounds()?;
+    let ls_wire_x = ls_hi[0] - 3.90;
+    let ls_wire_z = ls_lo[2] + 57.05;
+    for &(label, board_x, pin) in &LEAK_STICK_PINS {
+        put(
+            at,
+            &format!("leak-stick.{label}"),
+            "leak-stick",
+            [ls_wire_x, 88.40 - board_x, ls_wire_z],
+            [0., 0., 1.],
+            "JST-XH",
+            "Leak-stick PCBA J1 (C7429673) mated XHP-4 vertical wire exit; pin pitch 2.5 mm from leak-stick.tsx",
+            "nominal",
+            pin,
+        );
     }
     for i in 1..=2 {
         let name = format!("reed-carb-{i}");

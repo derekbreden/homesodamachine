@@ -160,11 +160,17 @@
             "unit": "ea",
             "bodies": [
               "terminal-J4",
+              "terminal-J8",
+              "terminal-leak-stick",
               "wire-J4-3V3",
               "wire-J4-IO26",
               "wire-J4-V5",
               "wire-J4-IO25",
               "wire-J4-GND",
+              "wire-J4-IO23",
+              "wire-J4-IO27",
+              "wire-J8-GND",
+              "wire-J8-3V3",
               "wire-temp-GND",
               "wire-flow-GND",
               "wire-temp-bus-V",
@@ -5561,13 +5567,15 @@
     },
     {
       "id": "HSM-0346",
-      "description": "Sensor harness \u00b7 J4",
+      "description": "Sensor harness \u00b7 J4 / J8",
       "shortName": "Sensor harness",
       "kind": "manufactured",
       "aliases": [
         "J4",
         "J4 SENSORS",
-        "temperature bus and flow meter loom"
+        "J8",
+        "SIG-13",
+        "temperature bus, flow meter and sump leak stick loom"
       ],
       "documents": [
         {
@@ -9681,7 +9689,7 @@
         }
       ],
       "bom": {
-        "scope": "Front-bottom prepared with its heat-set inserts, gas sensor and sensor harness before mounting the connected refrigeration assembly.",
+        "scope": "Front-bottom prepared with its heat-set inserts, gas sensor, sump leak stick and sensor harness before mounting the connected refrigeration assembly.",
         "source": "assembly/enclosure-mechanical.md",
         "items": [
           {
@@ -9698,6 +9706,14 @@
             "unit": "ea",
             "bodies": [
               "mq6-sensor"
+            ]
+          },
+          {
+            "material": "HSM-0589",
+            "quantity": 1,
+            "unit": "ea",
+            "bodies": [
+              "leak-stick"
             ]
           },
           {
@@ -11702,6 +11718,37 @@
         {
           "title": "JLCPCB parts inventory",
           "path": "pcb/reed-stick/jlcpcb-parts.md"
+        }
+      ]
+    },
+    {
+      "id": "HSM-0589",
+      "description": "Front-bay sump leak stick PCBA",
+      "shortName": "Sump leak stick",
+      "kind": "purchased",
+      "models": [
+        {
+          "file": "printed-parts/enclosure/enclosure/leak-stick-board.step"
+        }
+      ],
+      "aliases": [
+        "leak-stick",
+        "leak-stick-board",
+        "sump leak sensor",
+        "capacitive leak stick"
+      ],
+      "documents": [
+        {
+          "title": "Leak stick PCBA",
+          "path": "pcb/leak-stick/README.md"
+        },
+        {
+          "title": "JLCPCB order settings",
+          "path": "pcb/leak-stick/order.md"
+        },
+        {
+          "title": "JLCPCB parts inventory",
+          "path": "pcb/leak-stick/jlcpcb-parts.md"
         }
       ]
     }

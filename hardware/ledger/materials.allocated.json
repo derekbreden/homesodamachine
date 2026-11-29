@@ -1,6 +1,6 @@
 {
   "purpose": "The highest material number ever allocated, and the numbers of materials that have left the catalog. A new material takes a number above the highest from node tools/material-number.mjs, which records it here with the materials that have left since (materials.md, Identity).",
-  "highest": "HSM-0588",
+  "highest": "HSM-0589",
   "retired": [
     "HSM-0019",
     "HSM-0021",

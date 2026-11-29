@@ -468,6 +468,8 @@ The groove keeps 0.25 mm on each face of the sheet at its datum. Its sloping roo
 
 The sump fills to its Z−3.40 rim with 0.24 mL, reaches 2.0 mm depth (Z−2.20) with 2.86 mL, and the front bay holds 92.6 mL below Z+1.90 (29.6 mm below the Z+31.52 flank vent sills). The basin prints support-free on the flat Z−6.00 base.
 
+Integral PET-GF15 vertical C-rails (`leak_stick_rails` in [`enclosure_front_bottom.rs`](enclosure_front_bottom.rs)) stand on the sump floor (`Z −4.20..+26.00`) along both vertical edges of the [front-bay sump leak stick (`HSM-0589`)](../../../pcb/leak-stick/README.md) (`Y 80.40..96.40`, FR4 seated at `X 37.70..38.50`). Each rail provides a 0.15 mm slip fit on all faces, leaves a 13.80 mm open window across the interdigitated sensing combs, seats the board bottom on 0.30 mm end-stop ledges at `Z −3.90` so capillary film stays clear of the bottom cut edge, and opens at the top with 45° lead-in bevels. The C-rails are strictly vertical with 45° top chamfers and add no slicer supports.
+
 ## Closing and final access
 
 The [mechanical procedure](/hardware/assembly/enclosure-mechanical.md) names the

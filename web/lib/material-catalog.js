@@ -7,6 +7,7 @@ import { materialHash } from "../contracts/material-tabs.js";
 const PCB_MATERIALS = new Map([
   ["HSM-0048", "pcb/pcba/pcba.tsx"],
   ["HSM-0588", "pcb/reed-stick/reed-stick.tsx"],
+  ["HSM-0589", "pcb/leak-stick/leak-stick.tsx"],
 ]);
 
 export function readMaterialCatalog(hardwareDir) {

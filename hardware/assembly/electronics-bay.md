@@ -157,7 +157,7 @@ records the current rigid-slide and final-connection limits.
    junctions, and the pump negative in GND. Land the pump positive on the
    pump's lead and dress it forward to the funnel opening. Land V-B's leg on
    its blades: J1 `OUT2` and positive-B, `OUT2`'s contact crimped but out of
-   its housing. Seat J6, J7 and J4 at the PCB, J4 with cavities 4 and 5 empty.
+   its housing. Seat J6, J7 and J4 at the PCB, J4 with cavities 4, 5, 6 and 7 empty.
    Populate the sensor and reservoir-B common junctions without adding
    junctions to the continuous reservoir-A reed common.
    On open back-top, land the carbonator's stripped solid bond lead in G's
@@ -173,10 +173,12 @@ records the current rigid-slide and final-connection limits.
      NO pigtail, its neutral core with the N-junction pigtail, and the pump
      positive with the relay 2 NO pigtail, each in a 221-413.
    - Seat the loose contacts: J1 cavities 2 and 3 (`OUT1`, `OUT2`), J2
-     cavities 2 and 4 (`FAN`, `OUT3`), J4 cavities 5 and 4 (`V5`, `IO25`).
-     Then seat J1 and J2 on their wafers. Land the V-A, V-B, V-K and fan
-     positives in the manifold commons and the meter's GND in the sensor
-     common.
+     cavities 2 and 4 (`FAN`, `OUT3`), J4 cavities 5 and 4 (`V5`, `IO25`)
+     and cavities 6 and 7 (`IO27`, `IO23` from the front-bottom `SIG-13`
+     leak-stick ribbon). Seat the `SIG-13` `J8` `XHP-4` (`GND`/`3V3` in
+     cavities 1–2, cavities 3–4 `SDA`/`SCL` empty). Then seat J1 and J2 on
+     their wafers. Land the V-A, V-B, V-K and fan positives in the manifold
+     commons and the meter's GND in the sensor common.
    - Seat J3 and J5. Seat J11 before pressing the V-B return tube into its lid clip.
      The return lies over J11 and the J10 clamps. See [internal plumbing](internal-plumbing.md).
    - Feed the J9 display end from inside through the shared pump/display passage,

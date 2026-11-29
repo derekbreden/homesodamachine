@@ -139,6 +139,9 @@ test("legacy PCB links open the board in its material workspace", async () => {
   const stickLink = await fetch(baseUrl + "/pcb?file=pcb%2Freed-stick%2Freed-stick.tsx", { redirect: "manual" });
   assert.equal(stickLink.status, 301);
   assert.equal(stickLink.headers.get("location"), "/parts#material:HSM-0588?view=pcb");
+  const leakLink = await fetch(baseUrl + "/pcb?file=pcb%2Fleak-stick%2Fleak-stick.tsx", { redirect: "manual" });
+  assert.equal(leakLink.status, 301);
+  assert.equal(leakLink.headers.get("location"), "/parts#material:HSM-0589?view=pcb");
 });
 
 test("legacy viewer redirects keep the file or Find query", async () => {

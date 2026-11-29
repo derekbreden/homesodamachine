@@ -1,6 +1,6 @@
 {
-  "archive": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-28-front-bottom-basin-mark1/2026-11-28-front-bottom-mark1-93b20b81/2026-11-28-front-bottom-mark1-93b20b81.gcode.3mf",
-  "archive_sha256": "c28bc65beb320b749da2245495819e6feac5a9f2b0f5265419653994866c9e68",
+  "archive": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-leak-rails-mark1/2026-11-29-front-bottom-mark1-55b7813e/2026-11-29-front-bottom-mark1-55b7813e.gcode.3mf",
+  "archive_sha256": "0b7304f4e59e2749ab1345515af2101f7e30b564cd48f49cc9382f788154578c",
   "bead_envelope_plate_mm": [
     [
       51.8536395,
@@ -36,9 +36,9 @@
   "fine_band_unbacked_statistics_requested": false,
   "first_second_layer_stack": {
     "1901": {
-      "fraction_over_first_layer": 0.9965933400668665,
-      "second_layer_centerline_outside_first_mm": 36.06183015636966,
-      "second_layer_model_bead_area_mm2": 43850.82054986374
+      "fraction_over_first_layer": 0.9965933468471353,
+      "second_layer_centerline_outside_first_mm": 36.06235639449293,
+      "second_layer_model_bead_area_mm2": 43850.82045738126
     }
   },
   "gcode_md5_matches": true,

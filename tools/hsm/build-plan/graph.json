@@ -2609,6 +2609,7 @@
       "hardware/printed-parts/enclosure/enclosure/interface/input.rs",
       "hardware/printed-parts/enclosure/enclosure/interface/lib.rs",
       "hardware/printed-parts/enclosure/enclosure/interface/swept.rs",
+      "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.npz",
       "hardware/printed-parts/enclosure/enclosure/numbers/catalog.rs",
       "hardware/printed-parts/enclosure/enclosure/numbers/display_mount.rs",
       "hardware/printed-parts/enclosure/enclosure/numbers/disposal.rs",
@@ -6796,7 +6797,9 @@
     "writes": [
       "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.mesh",
       "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.npz",
-      "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl"
+      "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl",
+      "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh",
+      "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.npz"
     ],
     "rewritten": [],
     "program": {

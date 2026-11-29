@@ -125,19 +125,17 @@ valve or reed assembly. All remain unmeasured.
 
 ### Finished bench harnesses
 
-Eleven pieces: ten JST-ended looms and the ferruled J10 supply lead. Reed
-soldering and insulation belong to J6/J7; mounting the finished columns
-belongs to Assembly. The separate faucet umbilical is included in that
-subassembly's Assembly allowance. J8 is the unused I2C expansion header, with
-no production loom in the cable schedule; the reserved J4 IO23/IO27 positions
-are also unpopulated. Neither adds a moisture-sensor harness.
+Eleven pieces: ten JST-ended looms (including J4's SIG-13 sump leak-stick 4P branch landing on J8 pins 1–2 and J4 IO23/IO27) and the ferruled J10 supply lead. Reed
+soldering and insulation belong to J6/J7; mounting the finished columns and seating the sump leak stick
+belong to Assembly. The separate faucet umbilical is included in that
+subassembly's Assembly allowance. J8 cavities 3–4 (`SDA`/`SCL`) remain unpopulated so the I²C bus never leaves the main board.
 
 | Operation | Procedure | Notes | Minutes |
 |---|---|---|---:|
 | J1 · Manifold A → eight valves | [cable-assemblies](/hardware/assembly/cable-assemblies.md) | Nine JST contacts; eight switched returns, eight positive branches and the 221-420 COM fan-out; terminate, dress and ring out the whole assembly | 15 <!--parts HSM-0343--> |
 | J2 · Manifold B → V-I, V-J, fan and V-K | [J2 bench guide](/hardware/assembly/harnesses/j2.md) | Five JST contacts in the 6P housing, four positive branches, five ferrules, eight far-end terminations and the 221-415; complete dressed and tested harness | 10 <!--parts HSM-0344--> |
 | J3 · Faucet → rear-wall keystone | [cable-assemblies](/hardware/assembly/cable-assemblies.md#faucet-display-sig-6) | Four JST contacts, four 110 IDC landings, dressing, label and end-to-end check; inboard cable only | 5 <!--parts HSM-0345--> |
-| J4 · Sensors → temperature bus and flow meter | [cable-assemblies](/hardware/assembly/cable-assemblies.md) | Five populated JST positions, temperature-bus connections, flow-meter branch and shared-ground 221-415; terminate, dress and test; IO23/IO27 empty | 10 <!--parts HSM-0346--> |
+| J4 / J8 · Sensors → temperature bus, flow meter and sump leak stick | [cable-assemblies](/hardware/assembly/cable-assemblies.md) | Seven populated J4 JST positions (including loose IO23/IO27 leak-stick contacts), temperature-bus connections, flow-meter branch, shared-ground 221-413, and 600 mm 4P SIG-13 leak-stick ribbon (`XHP-4` at `leak-stick J1` and `J8` pins 1–2); terminate, dress and test | 15 <!--parts HSM-0346--> |
 | J5 · Relays → both relay modules | [cable-assemblies](/hardware/assembly/cable-assemblies.md) | Four JST contacts, relay-end ferrules and shared V5/GND branches, dressing, label and test | 5 <!--parts HSM-0347--> |
 | J6 · Reeds A → reservoir A reed stick | [cable-assemblies](/hardware/assembly/cable-assemblies.md) | 5P silicone ribbon, five JST contacts in the stick-end XHP-5, sleeve and continuity check; board-end XHP-5 completed after lid threading; excludes sliding the stick into its rails | 5 <!--parts HSM-0348:4 HSM-0557:1--> |
 | J7 · Reeds B → reservoir B reed stick and two carbonator reeds | [cable-assemblies](/hardware/assembly/cable-assemblies.md) | Reservoir B 5P stick-end XHP-5 crimp, carbonator reed pair soldering, insulation, dressing and magnet/continuity check; board contacts, housing and lid common completed after threading; excludes seating the stick or bridge | 10 <!--parts HSM-0349:4 HSM-0554:2 HSM-0557:1--> |
@@ -160,7 +158,7 @@ checks; no JST crimping, reed soldering or J13 Faston crimping is counted again.
 | Dielectric + continuity check, AC side | [wiring](/hardware/assembly/wiring.md) | Pre-power isolation proof — nothing gets energized before it passes | 10 <!--parts HSM-0001--> |
 | Cabinet 12 V runs and signal looms | [wiring](/hardware/assembly/wiring.md) | Land the labeled 7P J4/J7 housings at their own wafers. With front-top loose, feed DC-5’s bare pump end through the common rear mouth and motor wells to the open underside; keep its XHP-4 aft. Crimp and ring out the four Fastons, connect the accessible motor tabs, then raise the prepared pumps and retainer motor-first while drawing slack aft. Seat both retainer snap hooks; seat J13 through the funnel opening after closure. With AC unplugged, check all four J13 channels point to point and for neighbor isolation | 10 <!--parts HSM-0001:9 HSM-0161:1--> |
 | Bundle, route, strain-relieve | [wiring](/hardware/assembly/wiring.md) | | 5 <!--parts HSM-0001--> |
-| **Wiring** | | | **[130](LAB_SEC6)** |
+| **Wiring** | | | **[135](LAB_SEC6)** |
 
 ## 7. Plumbing
 
@@ -183,7 +181,7 @@ Everything that is taking the printed parts off the printers and putting parts t
 
 ### Printed parts
 
-The print model allocates [6.490](LAB_PRINT_KG) kg of filament and [192.9](LAB_PRINT_H) printer-hours per unit, including the three ASA Aero floats ([machine-time.md](/hardware/ledger/machine-time.md)); those hours are the printers'. A plate's setup is its turn: the finished plate pulled and its parts released, the plate cleaned, glued and seated, the next job started, the spool changed when it runs out. A piece's own time is its brim and supports off and a look over it, and for a float the RC62 seated at its pause. A large part fills a plate by itself; the small ones go a batch's worth to a plate. Plate capacities follow the recorded slicer layouts where there is one and are provisional elsewhere, as are the times. The small TPU seals' printing is unmeasured and not counted. On the ledger's batch the printed parts take [1 h 10 m](LAB_HM_PRINTED) a machine.
+The print model allocates [6.491](LAB_PRINT_KG) kg of filament and [192.9](LAB_PRINT_H) printer-hours per unit, including the three ASA Aero floats ([machine-time.md](/hardware/ledger/machine-time.md)); those hours are the printers'. A plate's setup is its turn: the finished plate pulled and its parts released, the plate cleaned, glued and seated, the next job started, the spool changed when it runs out. A piece's own time is its brim and supports off and a look over it, and for a float the RC62 seated at its pause. A large part fills a plate by itself; the small ones go a batch's worth to a plate. Plate capacities follow the recorded slicer layouts where there is one and are provisional elsewhere, as are the times. The small TPU seals' printing is unmeasured and not counted. On the ledger's batch the printed parts take [1 h 10 m](LAB_HM_PRINTED) a machine.
 
 | Operation | Procedure | Notes | Run | Minutes |
 |---|---|---|---|---:|
@@ -212,10 +210,11 @@ The print model allocates [6.490](LAB_PRINT_KG) kg of filament and [192.9](LAB_P
 | Lower the carbonator and seat both reservoirs on their lipped stands | [cold-core](/hardware/assembly/cold-core.md) | | 5 <!--parts HSM-0557--> |
 | Populate the WAGO wells; mount PSU, relays and PCB | [electronics-bay](/hardware/assembly/electronics-bay.md) | The PCB uses the core's full-length cap inserts. The PSU uses regular M3 ceiling inserts. Each relay fastens directly into the M2 inserts on the west wall | 5 <!--parts HSM-0001--> |
 | Stage the printed enclosure and dock parts and the +Y wall's seven bodies; bolt the compressor down to the slab | [enclosure-mechanical](/hardware/assembly/enclosure-mechanical.md) | Four quadrants, lower pump retainer and four pump tees; rear-wall set includes the RJ11 keystone. Four floor posts, one M5 and a fender washer each, snugged onto the post crowns | 10 <!--parts HSM-0001--> |
+| Conformal-coat and seat the front-bay sump leak stick | [leak-stick README](/hardware/pcb/leak-stick/README.md) | Mask `J1`, brush silicone conformal coating over the upper active circuit (`by > +6 mm`) and cut FR4 edges, inspect cure, and slide `HSM-0589` into front-bottom's sump C-rails | 5 <!--parts HSM-0589--> |
 | Seat the cold core; condenser, electronics bay, close the box | [enclosure-mechanical](/hardware/assembly/enclosure-mechanical.md) | | 10 <!--parts HSM-0001--> |
 | Cut, route and sleeve the umbilical; bag it with the under-counter plate | [faucet-and-umbilical](/hardware/assembly/faucet-and-umbilical.md) | Three LLDPE tubes, braid, the bag | 10 <!--parts HSM-0002 HSM-0007--> |
 | Assemble the faucet — valve insert, two-piece shell, display cover, plate, gasket and sealing thimble | — | Route tubes and ribbon before closing the plate; PET-GF prints, TPU seals | 5 <!--parts HSM-0571:1 HSM-0002:2 HSM-0007:2--> |
-| **Assembly** | | | **[165](LAB_SEC8)** |
+| **Assembly** | | | **[170](LAB_SEC8)** |
 
 ## 9. Power-on & testing
 
@@ -255,17 +254,17 @@ The unit passed. Empty it, clean it up, name it, box it.
 | 3. Pressure, leak & flow checks | [1 h](LAB_HM3) | [$100.00](LAB_USD3) |
 | 4. Silicone casting | [35 m](LAB_HM4) | [$58.33](LAB_USD4) |
 | 5. Foam pouring | [40 m](LAB_HM5) | [$66.67](LAB_USD5) |
-| 6. Wiring | [2 h 10 m](LAB_HM6) | [$216.67](LAB_USD6) |
+| 6. Wiring | [2 h 15 m](LAB_HM6) | [$225.00](LAB_USD6) |
 | 7. Plumbing | [1 h 10 m](LAB_HM7) | [$116.67](LAB_USD7) |
-| 8. Assembly | [2 h 45 m](LAB_HM8) | [$275.00](LAB_USD8) |
+| 8. Assembly | [2 h 50 m](LAB_HM8) | [$283.33](LAB_USD8) |
 | 9. Power-on & testing | [55 m](LAB_HM9) | [$91.67](LAB_USD9) |
 | 10. Finishing & packing | [35 m](LAB_HM10) | [$58.33](LAB_USD10) |
-| **Per-unit total** | **[11 h 47 m](LAB_HM)** | **[$1,178.33](LAB_USD)** |
+| **Per-unit total** | **[11 h 57 m](LAB_HM)** | **[$1,195.00](LAB_USD)** |
 
-The target is 10 hours attended per unit. The current estimate is [11 h 47 m](LAB_HM), including 20 minutes of unmeasured recurring jet work. The largest attended-time categories are:
+The target is 10 hours attended per unit. The current estimate is [11 h 57 m](LAB_HM), including 20 minutes of unmeasured recurring jet work. The largest attended-time categories are:
 
-- **Assembly** ([2 h 45 m](LAB_HM8), the largest category) — [1 h 10 m](LAB_HM_PRINTED) of it is the printed parts, most of that the plate turns of the large parts that fill a plate each. More printers shorten the print, not the plate turns.
-- **Wiring** ([2 h 10 m](LAB_HM6)) — 90 minutes for eleven finished bench harnesses and 50 minutes for installation and AC checks. Ready maps, a cut list and staged crimping and soldering tools support the practiced unit-25 estimates.
+- **Assembly** ([2 h 50 m](LAB_HM8), the largest category) — [1 h 10 m](LAB_HM_PRINTED) of it is the printed parts, most of that the plate turns of the large parts that fill a plate each. More printers shorten the print, not the plate turns.
+- **Wiring** ([2 h 15 m](LAB_HM6)) — 95 minutes for eleven finished bench harnesses and 50 minutes for installation and AC checks. Ready maps, a cut list and staged crimping and soldering tools support the practiced unit-25 estimates.
 - **Machining** — the four hand-tapped NPT ports are the slowest five minutes each in the build.
 
 ## Not counted here

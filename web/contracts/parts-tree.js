@@ -59,6 +59,7 @@ export const EXCLUDED_DIRS = [
   "manifold-layout/studies/east-feed/out",
   "manifold-layout/studies/stem-fittings/out",
   "manifold-layout/studies/wall-supported/out",
+  "pcb/leak-stick/out",
   "pcb/pcba/out",
   "pcb/reed-stick/out",
   "printing-the-machine/out",

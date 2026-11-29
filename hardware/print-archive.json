@@ -6438,6 +6438,12 @@
       "bytes": 595623,
       "sha256": "55861a5d49514d4e604512c48d8f28a164ab3cfa1a58b0aa061f5184d2c856a9"
     },
+    "b989688ddd4cc3f5fb7a817bdbae6782b838a592": {
+      "archive": "front-bottom-mark1-4563f19f672b1ae7.zip",
+      "bytes": 38381519,
+      "offset": 2671206,
+      "sha256": "0b7304f4e59e2749ab1345515af2101f7e30b564cd48f49cc9382f788154578c"
+    },
     "b9af745f0cfb3f37cf48bfe95b33d4e996554926": {
       "archive": "prints-2026-11-17-to-20-a4fc60e7efd98019.zip",
       "bytes": 189213,
@@ -6677,6 +6683,12 @@
       "bytes": 45261044,
       "offset": 5870830,
       "sha256": "6ff51f7c362bf9408081346bac08a47aa82e3517403b71443b2e22a9c263290a"
+    },
+    "c0ad4adee0863b47db3fec8691edb80370ee812b": {
+      "archive": "front-bottom-mark1-4563f19f672b1ae7.zip",
+      "bytes": 2671058,
+      "offset": 74,
+      "sha256": "0ecee5540a3dbdb59a5c63380880b7ddbcea7b91b5e497ad4ee3c2b77d59845b"
     },
     "c0af577e6b4c7fc4f6a88ccf98ac7fadfb5b2299": {
       "archive": "legacy-print-4-5a0bc4e99ad5423d.zip",
@@ -9160,6 +9172,8 @@
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-28-front-core-anchors-mark1/2026-11-28-front-bottom-mark1-fa95b005/2026-11-28-front-bottom-mark1-fa95b005.gcode.3mf": "889f8c405a4823caf8371f595ab8628bfb55600b",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-28-rear-core-anchors-mark2/2026-11-28-back-bottom-mark2-da346fa7/2026-11-28-back-bottom-mark2-da346fa7.3mf": "7f6012497b2e84147a040f54ae4990731c43d481",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-28-rear-core-anchors-mark2/2026-11-28-back-bottom-mark2-da346fa7/2026-11-28-back-bottom-mark2-da346fa7.gcode.3mf": "3cbcbcb513b22c518ba3754c96e13c80a0eb8665",
+    "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-leak-rails-mark1/2026-11-29-front-bottom-mark1-55b7813e/2026-11-29-front-bottom-mark1-55b7813e.3mf": "c0ad4adee0863b47db3fec8691edb80370ee812b",
+    "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-leak-rails-mark1/2026-11-29-front-bottom-mark1-55b7813e/2026-11-29-front-bottom-mark1-55b7813e.gcode.3mf": "b989688ddd4cc3f5fb7a817bdbae6782b838a592",
     "hardware/printed-parts/enclosure/enclosure/support-bottom-gap/front-top-h2c-v18/2026-10-04-enclosure-front-top-flush-frame-h2c-v18-input.3mf": "7fdee04e0a1bcf37186cb0e630e3486c79d9707b",
     "hardware/printed-parts/enclosure/enclosure/support-bottom-gap/mark2-v2/2026-10-04-rc62-valve-frame-fit-mark2-v2-input.3mf": "61d9703060857159ef65d14852111ccefc55a1f2",
     "hardware/printed-parts/enclosure/nameplate/nameplate-001-petgf.3mf": "3083c67d48a9798124749e605cc7b87a738f8dea",

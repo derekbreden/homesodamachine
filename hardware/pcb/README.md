@@ -1,6 +1,6 @@
 # Circuit boards
 
-Two JLCPCB-assembled SMD boards ship in the machine:
+Three JLCPCB-assembled SMD boards ship in the machine:
 
 - **Main control board** ([`pcba/`](/hardware/pcb/pcba/)) — 4-layer ESP32 /
   MCP23017 / TBD62083A / DRV8870 controller with through-hole field connectors.
@@ -9,6 +9,12 @@ Two JLCPCB-assembled SMD boards ship in the machine:
   `59170-1-S-00-D` reed switches (`S1`–`S4`) and a right-angle 5-pin SMD JST-XH
   header (`J1`). Two identical boards slide into the integral C-rails on
   Reservoirs A and B.
+- **Front-bay sump leak stick** ([`leak-stick/`](/hardware/pcb/leak-stick/)) —
+  2-layer single-sided SMD differential sealed-capacitive blade (`HSM-0589`)
+  carrying matched dual-face soldermask-sealed `C_sense`/`C_ref` combs, a
+  mutually gated `74HC132D` quad Schmitt-trigger NAND oscillator, 3.3 V ESD
+  clamps, and a right-angle 4-pin SMD JST-XH header (`J1`). Slides vertically
+  into integral PET-GF C-rails over the front-bottom drainage sump.
 
 The main board is a **full PCBA**: JLCPCB-assembled SMD silicon with
 through-hole field connectors, no plug-in modules. It lives in
