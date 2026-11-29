@@ -19,6 +19,8 @@ struct FaucetLinkStatus {
 
 void faucetLinkBegin();
 void faucetLinkService();
+bool faucetLinkConnected();
+uint32_t faucetLinkConnectionGeneration();
 
 // Publish the shared idle state to the faucet.
 void faucetLinkPublishIdle();
@@ -35,6 +37,12 @@ bool faucetLinkRelay(uint8_t type, const void *data, uint16_t len);
 
 // What the display at the far end is doing with its radio.
 void faucetLinkBleReport();
+
+// Home Wi-Fi control over J3 to the faucet display's 2.4 GHz radio.
+bool faucetLinkSendWifiStatusReq();
+bool faucetLinkSendWifiScan();
+bool faucetLinkSendWifiConnect(const WifiConnectPayload &req);
+bool faucetLinkSendWifiForget(uint8_t mode);
 
 // Ask the faucet to join the enclosure's bench AP and push this many bytes to
 // it. The answer arrives asynchronously and prints itself; this only says

@@ -67,12 +67,19 @@ in NVS. Repeating a token cannot repeat the selection or its sound. At first ins
 a main board with no stored flavor adopts the faucet's cached selection; every established
 main board wins reconciliation. Both boards defer flash writes away from the touch path.
 
-## What the links carry, measured
+## Home Wi-Fi and what the links carry
 
-Both displays carry a WiFi radio no product path uses, and every image the
-machine moves goes over the wires instead. `wifi` and `bench j3` on the main
-board console are what that comparison is made of. All four numbers below are
-one bench, one room, `RSSI -40 dBm`.
+The faucet display carries the machine's 2.4 GHz Wi-Fi station (`src_faucet/wifi_sta.cpp`) in
+open air above the counter alongside NimBLE (`WIFI_PS_MIN_MODEM` coexistence), keeping the radio
+powered off when unconfigured. The main board (`src_appliance/wifi_store.cpp`) holds durable
+credentials in NVS (`hsmwifi`, written only while idle and silent), caches scan results and link
+status, auto-provisions the faucet on boot/reconnect, and bridges J9 (`src_front` Settings → Wi-Fi)
+to J3. When a custom picture crosses from the faucet to the enclosure (`relayImageOnce`), the
+faucet temporarily pauses home Wi-Fi, pushes the bundle over `hsm-bench`, and resumes home Wi-Fi
+when the transfer ends.
+
+`wifi` and `bench j3` on the main board console also measure the inter-display links. All four
+numbers below are one bench, one room, `RSSI -40 dBm`.
 
 | Path | Rate | What is in it |
 |---|---|---|

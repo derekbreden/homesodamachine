@@ -9,6 +9,7 @@
 #include "image_store.h"
 #include "ble_image.h"
 #include "ble_link.h"
+#include "wifi_sta.h"
 #include "phone_trust.h"
 #include "trust_text.h"
 #include "fw_version.h"
@@ -1640,6 +1641,7 @@ void setup() {
   // The user's own pictures, mapped out of the partition nothing else uses.
   // Opened after the link so the line it reports on already exists.
   baseLinkBegin(activeFlavor, acceptBaseFlavor, acceptBasePrime);
+  wifiStaBegin();
 
   {
     char line[96];

@@ -16,6 +16,7 @@
 #include "recorder.h"
 #include "sound.h"
 #include "settings.h"
+#include "wifi_store.h"
 
 namespace {
 
@@ -559,6 +560,22 @@ void onMessage(ProtoLink *link, const uint8_t *frame, uint16_t len) {
         return;
     }
 
+    if (type == MSG_RESP_WIFI_STATUS && plen >= sizeof(WifiStatusPayload)) {
+        WifiStatusPayload st;
+        memcpy(&st, payload, sizeof(st));
+        st.ssid[WIFI_SSID_MAX] = '\0';
+        wifiStoreOnRadioStatus(st);
+        return;
+    }
+
+    if (type == MSG_RESP_WIFI_SCAN_ITEM && plen >= sizeof(WifiScanItemPayload)) {
+        WifiScanItemPayload item;
+        memcpy(&item, payload, sizeof(item));
+        item.ssid[WIFI_SSID_MAX] = '\0';
+        wifiStoreOnScanItem(item);
+        return;
+    }
+
     if (type == MSG_RESP_BLE_STATUS && plen >= sizeof(BleStatusPayload)) {
         BleStatusPayload st;
         memcpy(&st, payload, sizeof(st));
@@ -932,6 +949,39 @@ bool faucetLinkBenchPush(uint32_t bytes) {
     // the far end's report can come back.
     const uint32_t drainUntil = millis() + 3000;
     while ((long)(millis() - drainUntil) < 0) { faucet.service(); linkService(); feedLoopWDT(); delay(1); }
+    return true;
+}
+
+bool faucetLinkConnected() { return faucet.isConnected(); }
+
+uint32_t faucetLinkConnectionGeneration() { return faucet.connectionGeneration(); }
+
+bool faucetLinkSendWifiStatusReq() {
+    if (!faucet.isConnected()) return false;
+    if (faucet.trySend(MSG_WIFI_STATUS_REQ, nullptr, 0) < 0) return false;
+    ++framesTx;
+    return true;
+}
+
+bool faucetLinkSendWifiScan() {
+    if (!faucet.isConnected()) return false;
+    if (faucet.trySend(MSG_WIFI_SCAN_REQ, nullptr, 0) < 0) return false;
+    ++framesTx;
+    return true;
+}
+
+bool faucetLinkSendWifiConnect(const WifiConnectPayload &req) {
+    if (!faucet.isConnected()) return false;
+    if (faucet.trySend(MSG_WIFI_CONNECT, &req, sizeof(req)) < 0) return false;
+    ++framesTx;
+    return true;
+}
+
+bool faucetLinkSendWifiForget(uint8_t mode) {
+    if (!faucet.isConnected()) return false;
+    WifiForgetPayload req{mode};
+    if (faucet.trySend(MSG_WIFI_FORGET, &req, sizeof(req)) < 0) return false;
+    ++framesTx;
     return true;
 }
 

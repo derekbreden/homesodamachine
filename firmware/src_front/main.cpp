@@ -1484,7 +1484,9 @@ static HdlcLink j9;
 // once the turnaround window lapses if that answer is never coming. Order is
 // preserved, and a burst — a stepper pushing config and asking for a beep in
 // the same breath — is spaced instead of stacked.
-struct OutFrame { uint8_t type; uint8_t len; uint8_t data[40]; };
+struct OutFrame { uint8_t type; uint8_t len; uint8_t data[112]; };
+static_assert(sizeof(WifiConnectPayload) <= sizeof(OutFrame::data),
+              "OutFrame must carry WifiConnectPayload");
 static const uint8_t  OUT_Q_DEPTH   = PRIME_J9_APP_QUEUE_DEPTH;
 static const unsigned TURNAROUND_MS = 30;   // a reply is ~2 ms; this is the giving-up point
 static_assert(PRIME_HOLD_REPLAY_HISTORY >
@@ -1976,6 +1978,8 @@ static void trustForgot(uint8_t count);
 static void noWaterService();
 static void welcomeService();
 static void moveService();
+static void wifiOnStatus(const WifiStatusPayload &st);
+static void wifiOnScanItem(const WifiScanItemPayload &item);
 
 static void j9OnMessage(HdlcLink *link, const uint8_t *frame, uint16_t len) {
   awaitingAnswer = false;   // the main board has spoken; the wire is ours again
@@ -2203,6 +2207,20 @@ static void j9OnMessage(HdlcLink *link, const uint8_t *frame, uint16_t len) {
   if (type == MSG_SETTING_STATE) {
     temperatureUnit.receive(payload, plen, millis());
     refreshStatusThermal();
+    return;
+  }
+
+  if (type == MSG_RESP_WIFI_STATUS && plen >= sizeof(WifiStatusPayload)) {
+    WifiStatusPayload st{};
+    memcpy(&st, payload, sizeof(st));
+    wifiOnStatus(st);
+    return;
+  }
+
+  if (type == MSG_RESP_WIFI_SCAN_ITEM && plen >= sizeof(WifiScanItemPayload)) {
+    WifiScanItemPayload item{};
+    memcpy(&item, payload, sizeof(item));
+    wifiOnScanItem(item);
     return;
   }
 
@@ -4570,7 +4588,7 @@ static void testScreenHide() {
 #define ASK_MS     75000   // the longest an ask stands unanswered
 #define FORGOT_MS   6000   // how long what Forget found stays above it
 
-enum AskMode : uint8_t { ASK_NONE, ASK_FORGET, ASK_NO_WATER, ASK_SWEEP_SKIP, ASK_MOVE };
+enum AskMode : uint8_t { ASK_NONE, ASK_FORGET, ASK_NO_WATER, ASK_SWEEP_SKIP, ASK_MOVE, ASK_WIFI_FORGET };
 static AskMode askMode = ASK_NONE;
 static unsigned long noWaterTriedMs = 0;   // nonzero: Try again went out then, and no status has answered it
 static uint8_t trustAskId = 0;           // the faucet's number for the ask on the glass
@@ -4759,6 +4777,10 @@ static void askYesCb(lv_event_t *e) {
   }
   if (askMode == ASK_SWEEP_SKIP) welcomeSkip();
   if (askMode == ASK_MOVE) moveBegin();
+  if (askMode == ASK_WIFI_FORGET) {
+    WifiForgetPayload req{WIFI_FORGET_ALL};
+    j9Post(MSG_WIFI_FORGET, &req, sizeof(req));
+  }
   askHide();
 }
 
@@ -5365,7 +5387,94 @@ static void refreshWifiSummary() {
   if (wifiRowValue) updateReading(wifiRowValue, wifiUi.summaryText());
 }
 
-static void showSettingsView(SettingsView view) {
+static unsigned long wifiStatusAskedMs = 0;
+static uint8_t wifiScanFetchGen = 0;
+static uint8_t wifiScanFetchCount = 0;
+static uint8_t wifiScanFetchNext = 0;
+static bool wifiScanFetchInFlight = false;
+static unsigned long wifiScanFetchSentMs = 0;
+
+static void wifiRequestScan() {
+  j9Post(MSG_WIFI_SCAN_REQ, nullptr, 0);
+}
+
+static void wifiRequestConnect(uint32_t token, const char *ssid, const char *pass) {
+  WifiConnectPayload req{};
+  req.token = token;
+  req.flags = 0;
+  wifi_policy::copyBounded(req.ssid, sizeof(req.ssid), ssid);
+  wifi_policy::copyBounded(req.pass, sizeof(req.pass), pass);
+  j9Post(MSG_WIFI_CONNECT, &req, sizeof(req));
+}
+
+static void wifiCancelOrRetrySaved() {
+  WifiForgetPayload req{WIFI_FORGET_CANCEL_ONLY};
+  j9Post(MSG_WIFI_FORGET, &req, sizeof(req));
+}
+
+static void wifiAskForget(const char *ssid) {
+  char body[160];
+  if (ssid && ssid[0] != '\0') {
+    snprintf(body, sizeof(body),
+             "Disconnect from %s and remove its saved password from this machine?", ssid);
+  } else {
+    snprintf(body, sizeof(body),
+             "Disconnect from Wi-Fi and remove the saved password from this machine?");
+  }
+  askShow(ASK_WIFI_FORGET, "Forget Wi-Fi?", body, "Cancel", "Forget");
+}
+
+static void wifiOnStatus(const WifiStatusPayload &st) {
+  wifiUi.applyStatus(st, millis());
+  if (st.scanGen != 0 && st.scanGen != wifiScanFetchGen) {
+    wifiScanFetchGen = st.scanGen;
+    wifiScanFetchCount = st.scanCount <= WIFI_SCAN_MAX ? st.scanCount : WIFI_SCAN_MAX;
+    wifiScanFetchNext = (st.scanGen == wifiUi.scanGen() && st.scanCount == wifiUi.scanCount())
+                            ? wifiScanFetchCount
+                            : 0;
+    wifiScanFetchInFlight = false;
+  }
+}
+
+static void wifiOnScanItem(const WifiScanItemPayload &item) {
+  wifiScanFetchInFlight = false;
+  wifiUi.applyScanItem(item);
+  if (item.scanGen != wifiScanFetchGen) {
+    wifiScanFetchGen = item.scanGen;
+    wifiScanFetchCount = item.count <= WIFI_SCAN_MAX ? item.count : WIFI_SCAN_MAX;
+    wifiScanFetchNext = item.index + 1;
+    return;
+  }
+  if (item.index == wifiScanFetchNext) {
+    ++wifiScanFetchNext;
+  }
+}
+
+static void wifiLinkService() {
+  if (!uiReady || screenIdle || primeLinkOwnsJ9() || wifiBurstActive ||
+      keyTickPacer.pending > 0 || outCount >= OUT_Q_DEPTH / 2) {
+    return;
+  }
+  const unsigned long now = millis();
+  if (wifiScanFetchNext < wifiScanFetchCount) {
+    if (!wifiScanFetchInFlight || now - wifiScanFetchSentMs >= 300) {
+      WifiScanGetPayload req{wifiScanFetchNext};
+      j9Post(MSG_WIFI_SCAN_GET, &req, sizeof(req));
+      wifiScanFetchInFlight = true;
+      wifiScanFetchSentMs = now;
+    }
+    return;
+  }
+  const bool fast = (activePage == PAGE_SETUP && activeSettingsView == SET_WIFI) ||
+                    wifiUi.keyboardOpen() || wifiUi.connecting() || wifiUi.scanning();
+  const unsigned long interval = fast ? 500UL : 5000UL;
+  if (wifiStatusAskedMs == 0 || now - wifiStatusAskedMs >= interval) {
+    wifiStatusAskedMs = now;
+    j9Post(MSG_WIFI_STATUS_REQ, nullptr, 0);
+  }
+}
+
+static void showSettingsView(SettingsView view, bool autoScan = true) {
   wifiUi.closeKeyboard();
   activeSettingsView = view;
   showIf(settingsOverview, view == SET_OVERVIEW);
@@ -5375,6 +5484,17 @@ static void showSettingsView(SettingsView view) {
                            : view == SET_WIFI    ? "Wi-Fi"
                                                  : "Settings");
   updateReading(systemBackLabel, view == SET_OVERVIEW ? "Back" : "Settings");
+  if (view == SET_WIFI && autoScan) {
+    const uint32_t now = millis();
+    wifiStatusAskedMs = now;
+    j9Post(MSG_WIFI_STATUS_REQ, nullptr, 0);
+    if (!wifiUi.connecting() && !wifiUi.scanning() &&
+        (!wifiUi.hasScanResults() || wifiUi.lastScanAtMs() == 0 ||
+         now - wifiUi.lastScanAtMs() >= 20000UL)) {
+      wifiUi.noteScanRequested(now);
+      wifiRequestScan();
+    }
+  }
 }
 
 static void sensorDetailCb(lv_event_t *) {
@@ -5824,7 +5944,10 @@ static void buildSettings(lv_obj_t *page) {
   lv_obj_set_pos(sensorRefill, fieldsX, 289);
   showIf(sensorDetail, false);
 
-  wifiUi.buildList(wifiDetail, SETTINGS_CONTENT_W, {wifiPressSound, refreshWifiSummary});
+  wifiUi.buildList(wifiDetail, SETTINGS_CONTENT_W,
+                   {wifiPressSound, refreshWifiSummary, wifiRequestScan,
+                    wifiRequestConnect, wifiCancelOrRetrySaved, wifiAskForget,
+                    wifiCancelOrRetrySaved});
   showIf(wifiDetail, false);
 }
 
@@ -6035,7 +6158,7 @@ static bool uiShow(const UiShowPayload &req) {
       wifiBurstStop();
       showPage(PAGE_SETUP);
       if (hasChannel) {
-        showSettingsView(SET_WIFI);
+        showSettingsView(SET_WIFI, channel != PUMP_CHANNEL_B);
         if (channel == PUMP_CHANNEL_B) {
           wifiUi.openPreviewKeyboard();
           if (req.act) wifiBurstStart();
@@ -6745,6 +6868,7 @@ void loop() {
   welcomeService();
   moveService();
   wifiBurstService();
+  wifiLinkService();
   wifiUi.service(millis());
   touchRolloverWanted = wifiUi.keyboardOpen();
 

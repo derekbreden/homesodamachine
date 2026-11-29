@@ -13,6 +13,8 @@ constexpr uint32_t kColText = 0xffffff;
 constexpr uint32_t kColDim = 0xdce6ff;
 constexpr uint32_t kColInk = 0x153383;
 constexpr uint32_t kColOff = 0x6287e0;
+constexpr uint32_t kColWarn = 0xffb183;
+constexpr uint32_t kColOutline = 0x7d9eed;
 
 constexpr lv_coord_t kScreenW = 800;
 constexpr lv_coord_t kScreenH = 480;
@@ -27,13 +29,6 @@ constexpr lv_coord_t kKbH = kScreenH - kKbY;
 constexpr lv_coord_t kHomeRowInset = 37;
 constexpr lv_coord_t kPopW = 78;
 constexpr lv_coord_t kPopH = 56;
-
-constexpr const char *kDemoNetworks[] = {
-    "Home-5G",
-    "Kitchen_WiFi",
-    "Guest",
-    "Office-2.4G",
-};
 
 constexpr uint16_t kLetterShiftId = 19;
 constexpr uint16_t kLetterBackId = 27;
@@ -162,6 +157,8 @@ lv_obj_t *mkFlatBtn(lv_obj_t *parent, lv_coord_t w, lv_coord_t h, uint32_t bg,
       b, lv_color_hex(bg == kColAccent ? kColDim : bg == kColDim ? kColText : kColCardOn),
       LV_STATE_PRESSED);
   lv_obj_set_style_color_filter_opa(b, LV_OPA_TRANSP, LV_STATE_PRESSED);
+  lv_obj_set_style_opa(b, LV_OPA_50, LV_STATE_DISABLED);
+  lv_obj_set_style_color_filter_opa(b, LV_OPA_TRANSP, LV_STATE_DISABLED);
   lv_obj_add_flag(b, LV_OBJ_FLAG_PRESS_LOCK);
   return b;
 }
@@ -174,8 +171,32 @@ void showIf(lv_obj_t *o, bool visible) {
   else lv_obj_add_flag(o, LV_OBJ_FLAG_HIDDEN);
 }
 
+void setDisabled(lv_obj_t *o, bool disabled) {
+  if (!o) return;
+  const bool was = lv_obj_has_state(o, LV_STATE_DISABLED);
+  if (was == disabled) return;
+  if (disabled) lv_obj_add_state(o, LV_STATE_DISABLED);
+  else lv_obj_clear_state(o, LV_STATE_DISABLED);
+}
+
 void updateLabel(lv_obj_t *label, const char *text) {
   if (label && strcmp(lv_label_get_text(label), text) != 0) lv_label_set_text(label, text);
+}
+
+void setLabelColor(lv_obj_t *label, uint32_t hex) {
+  if (!label) return;
+  const lv_color_t want = lv_color_hex(hex);
+  if (lv_obj_get_style_text_color(label, 0).full != want.full) {
+    lv_obj_set_style_text_color(label, want, 0);
+  }
+}
+
+void setBgColor(lv_obj_t *o, uint32_t hex) {
+  if (!o) return;
+  const lv_color_t want = lv_color_hex(hex);
+  if (lv_obj_get_style_bg_color(o, 0).full != want.full) {
+    lv_obj_set_style_bg_color(o, want, 0);
+  }
 }
 
 bool isLetterLayer(KeyboardLayer layer) {
@@ -258,73 +279,156 @@ void WifiUi::btnSoundCb(lv_event_t *e) {
   if (self && self->hooks_.onPressSound) self->hooks_.onPressSound();
 }
 
-void WifiUi::lockDrawCb(lv_event_t *e) {
+void WifiUi::rowIconsDrawCb(lv_event_t *e) {
+  auto *self = static_cast<WifiUi *>(lv_event_get_user_data(e));
   lv_obj_t *row = lv_event_get_target(e);
+  if (!self || !row) return;
+  const uintptr_t slot = reinterpret_cast<uintptr_t>(lv_obj_get_user_data(row));
+  const uint8_t idx = uint8_t(self->listPage_ * kRowsPerPage + slot);
+  if (idx >= self->scanCount_) return;
+
+  const wifi_policy::ScanNetwork &net = self->scanItems_[idx];
   lv_draw_ctx_t *ctx = lv_event_get_draw_ctx(e);
   lv_area_t area;
   lv_obj_get_coords(row, &area);
-  const lv_coord_t cx = area.x2 - 80;
   const lv_coord_t cy = (area.y1 + area.y2 + 1) / 2;
 
-  lv_draw_rect_dsc_t body;
-  lv_draw_rect_dsc_init(&body);
-  body.bg_color = lv_color_hex(kColDim);
-  body.radius = 2;
-  lv_area_t box = {lv_coord_t(cx - 6), lv_coord_t(cy - 1),
-                   lv_coord_t(cx + 6), lv_coord_t(cy + 8)};
-  lv_draw_rect(ctx, &body, &box);
+  // Padlock on secured networks only; muted on unsupported enterprise networks.
+  if (net.auth != WIFI_SEC_OPEN) {
+    const uint32_t lockHex = net.auth == WIFI_SEC_ENTERPRISE ? kColOff : kColDim;
+    const lv_coord_t cx = area.x2 - 104;
+    lv_draw_rect_dsc_t body;
+    lv_draw_rect_dsc_init(&body);
+    body.bg_color = lv_color_hex(lockHex);
+    body.radius = 2;
+    lv_area_t box = {lv_coord_t(cx - 6), lv_coord_t(cy - 1),
+                     lv_coord_t(cx + 6), lv_coord_t(cy + 8)};
+    lv_draw_rect(ctx, &body, &box);
 
-  lv_draw_line_dsc_t shackle;
-  lv_draw_line_dsc_init(&shackle);
-  shackle.color = lv_color_hex(kColDim);
-  shackle.width = 2;
-  shackle.round_start = shackle.round_end = true;
-  const lv_point_t arc[4] = {
-      {lv_coord_t(cx - 4), lv_coord_t(cy - 1)},
-      {lv_coord_t(cx - 4), lv_coord_t(cy - 7)},
-      {lv_coord_t(cx + 4), lv_coord_t(cy - 7)},
-      {lv_coord_t(cx + 4), lv_coord_t(cy - 1)},
-  };
-  for (int i = 0; i < 3; ++i) lv_draw_line(ctx, &shackle, &arc[i], &arc[i + 1]);
+    lv_draw_line_dsc_t shackle;
+    lv_draw_line_dsc_init(&shackle);
+    shackle.color = lv_color_hex(lockHex);
+    shackle.width = 2;
+    shackle.round_start = shackle.round_end = true;
+    const lv_point_t arc[4] = {
+        {lv_coord_t(cx - 4), lv_coord_t(cy - 1)},
+        {lv_coord_t(cx - 4), lv_coord_t(cy - 7)},
+        {lv_coord_t(cx + 4), lv_coord_t(cy - 7)},
+        {lv_coord_t(cx + 4), lv_coord_t(cy - 1)},
+    };
+    for (int i = 0; i < 3; ++i) lv_draw_line(ctx, &shackle, &arc[i], &arc[i + 1]);
+  }
+
+  // Three-bar RSSI signal meter.
+  const uint8_t bars = wifi_policy::signalBars(net.rssi);
+  const lv_coord_t baseX = area.x2 - 76;
+  const lv_coord_t baseY = cy + 9;
+  const lv_coord_t heights[3] = {7, 13, 19};
+  const bool active = self->connected() && strcmp(self->status_.ssid, net.ssid) == 0;
+  for (uint8_t b = 0; b < 3; ++b) {
+    lv_draw_rect_dsc_t bar;
+    lv_draw_rect_dsc_init(&bar);
+    const bool lit = (b + 1) <= bars;
+    bar.bg_color = lv_color_hex(lit ? (active ? kColText : kColDim) : kColOff);
+    bar.radius = 1;
+    const lv_coord_t x1 = baseX + b * 10;
+    lv_area_t rect = {x1, lv_coord_t(baseY - heights[b]),
+                      lv_coord_t(x1 + 5), baseY};
+    lv_draw_rect(ctx, &bar, &rect);
+  }
 }
 
 void WifiUi::buildList(lv_obj_t *parent, lv_coord_t contentW, const Hooks &hooks) {
   hooks_ = hooks;
+  contentW_ = contentW;
 
-  chooseHeader_ = mkFlat(parent, 0, 10, contentW, 76, kColBlue);
+  // 1. Default idle/scanning header with Rescan action.
+  chooseHeader_ = mkFlat(parent, 0, 8, contentW, 76, kColBlue);
   lv_obj_clear_flag(chooseHeader_, LV_OBJ_FLAG_CLICKABLE);
   lv_obj_set_pos(mkText(chooseHeader_, "Choose a network", &lv_font_montserrat_28, kColText), 0, 6);
-  lv_obj_set_pos(mkText(chooseHeader_, "Typing preview " LV_SYMBOL_BULLET " Wi-Fi radio stays off",
-                        &lv_font_montserrat_20, kColDim), 0, 44);
+  chooseSubtitle_ = mkText(chooseHeader_, "Scanning 2.4 GHz networks...",
+                           &lv_font_montserrat_20, kColDim);
+  lv_obj_set_pos(chooseSubtitle_, 0, 44);
+  lv_obj_set_width(chooseSubtitle_, contentW - 148);
+  lv_label_set_long_mode(chooseSubtitle_, LV_LABEL_LONG_DOT);
 
-  connectedCard_ = mkFlat(parent, 0, 10, contentW, 76, kColDim);
+  rescanBtn_ = mkFlatBtn(chooseHeader_, 134, 48, kColCard, btnSoundCb, this);
+  lv_obj_align(rescanBtn_, LV_ALIGN_RIGHT_MID, 0, 0);
+  lv_obj_add_event_cb(rescanBtn_, rescanCb, LV_EVENT_PRESSED, this);
+  rescanLabel_ = mkText(rescanBtn_, "Rescan", &lv_font_montserrat_20, kColText);
+  lv_obj_center(rescanLabel_);
+
+  // 2. Connected ice card (matches Settings overview cooling card).
+  connectedCard_ = mkFlat(parent, 0, 8, contentW, 76, kColDim);
   lv_obj_clear_flag(connectedCard_, LV_OBJ_FLAG_CLICKABLE);
   connectedTitle_ = mkText(connectedCard_, "", &lv_font_montserrat_28, kColInk);
   lv_obj_set_pos(connectedTitle_, 20, 10);
-  lv_obj_set_width(connectedTitle_, contentW - 190);
+  lv_obj_set_width(connectedTitle_, contentW - 166);
   lv_label_set_long_mode(connectedTitle_, LV_LABEL_LONG_DOT);
   connectedDetail_ = mkText(connectedCard_, "", &lv_font_montserrat_20, kColInk);
   lv_obj_set_pos(connectedDetail_, 20, 44);
-  lv_obj_set_width(connectedDetail_, contentW - 190);
+  lv_obj_set_width(connectedDetail_, contentW - 166);
   lv_label_set_long_mode(connectedDetail_, LV_LABEL_LONG_DOT);
 
-  lv_obj_t *disconnect = mkFlatBtn(connectedCard_, 146, 48, kColCard, btnSoundCb, this);
-  lv_obj_align(disconnect, LV_ALIGN_RIGHT_MID, -14, 0);
-  lv_obj_add_event_cb(disconnect, disconnectCb, LV_EVENT_PRESSED, this);
-  lv_obj_center(mkText(disconnect, "Disconnect", &lv_font_montserrat_20, kColText));
+  forgetBtn_ = mkFlatBtn(connectedCard_, 126, 48, kColCard, btnSoundCb, this);
+  lv_obj_align(forgetBtn_, LV_ALIGN_RIGHT_MID, -14, 0);
+  lv_obj_clear_flag(forgetBtn_, LV_OBJ_FLAG_PRESS_LOCK);
+  lv_obj_add_event_cb(forgetBtn_, forgetCb, LV_EVENT_CLICKED, this);
+  lv_obj_center(mkText(forgetBtn_, "Forget", &lv_font_montserrat_20, kColText));
   showIf(connectedCard_, false);
 
+  // 3. Connecting / Reconnecting / Saved-failed activity card.
+  activityCard_ = mkFlat(parent, 0, 8, contentW, 76, kColCard);
+  lv_obj_clear_flag(activityCard_, LV_OBJ_FLAG_CLICKABLE);
+  activityBar_ = mkFlat(activityCard_, 0, 0, 6, 76, kColAccent);
+  lv_obj_clear_flag(activityBar_, LV_OBJ_FLAG_CLICKABLE);
+  activityTitle_ = mkText(activityCard_, "", &lv_font_montserrat_28, kColText);
+  lv_obj_set_pos(activityTitle_, 22, 10);
+  lv_obj_set_width(activityTitle_, contentW - 244);
+  lv_label_set_long_mode(activityTitle_, LV_LABEL_LONG_DOT);
+  activityDetail_ = mkText(activityCard_, "", &lv_font_montserrat_20, kColDim);
+  lv_obj_set_pos(activityDetail_, 22, 44);
+  lv_obj_set_width(activityDetail_, contentW - 244);
+  lv_label_set_long_mode(activityDetail_, LV_LABEL_LONG_DOT);
+
+  cancelBtn_ = mkFlatBtn(activityCard_, 120, 48, kColBlue, btnSoundCb, this);
+  lv_obj_align(cancelBtn_, LV_ALIGN_RIGHT_MID, -14, 0);
+  lv_obj_set_style_border_width(cancelBtn_, 2, 0);
+  lv_obj_set_style_border_color(cancelBtn_, lv_color_hex(kColOutline), 0);
+  lv_obj_add_event_cb(cancelBtn_, cancelCb, LV_EVENT_PRESSED, this);
+  lv_obj_center(mkText(cancelBtn_, "Cancel", &lv_font_montserrat_20, kColText));
+
+  retryBtn_ = mkFlatBtn(activityCard_, 94, 48, kColAccent, btnSoundCb, this);
+  lv_obj_align(retryBtn_, LV_ALIGN_RIGHT_MID, -130, 0);
+  lv_obj_add_event_cb(retryBtn_, retryCb, LV_EVENT_PRESSED, this);
+  lv_obj_center(mkText(retryBtn_, "Retry", &lv_font_montserrat_20, kColInk));
+
+  activityForgetBtn_ = mkFlatBtn(activityCard_, 106, 48, kColBlue, btnSoundCb, this);
+  lv_obj_align(activityForgetBtn_, LV_ALIGN_RIGHT_MID, -14, 0);
+  lv_obj_set_style_border_width(activityForgetBtn_, 2, 0);
+  lv_obj_set_style_border_color(activityForgetBtn_, lv_color_hex(kColOutline), 0);
+  lv_obj_clear_flag(activityForgetBtn_, LV_OBJ_FLAG_PRESS_LOCK);
+  lv_obj_add_event_cb(activityForgetBtn_, forgetCb, LV_EVENT_CLICKED, this);
+  lv_obj_center(mkText(activityForgetBtn_, "Forget", &lv_font_montserrat_20, kColText));
+  showIf(activityCard_, false);
+
+  // Nearby 2.4 GHz network list (4 rows per page, crisp tap targets, no scroll jitter).
   static const lv_point_t kChevron[] = {{0, 0}, {7, 7}, {0, 14}};
   static const lv_point_t kCheck[] = {{0, 6}, {5, 11}, {15, 0}};
 
-  const lv_coord_t rowH = 56;
-  lv_coord_t y = 98;
-  for (uint8_t i = 0; i < kNetworkCount; ++i) {
-    lv_obj_t *row = mkFlatBtn(parent, contentW, rowH, kColBlue, btnSoundCb, this);
+  emptyNote_ = mkText(parent, "Scanning for 2.4 GHz networks...", &lv_font_montserrat_24, kColDim);
+  lv_obj_set_width(emptyNote_, contentW);
+  lv_obj_set_style_text_align(emptyNote_, LV_TEXT_ALIGN_CENTER, 0);
+  lv_obj_set_pos(emptyNote_, 0, 184);
+
+  const lv_coord_t rowH = 54;
+  lv_coord_t y = 94;
+  for (uint8_t i = 0; i < kRowsPerPage; ++i) {
+    lv_obj_t *row = networkRow_[i] = mkFlatBtn(parent, contentW, rowH, kColBlue, btnSoundCb, this);
     lv_obj_set_pos(row, 0, y);
     lv_obj_set_user_data(row, reinterpret_cast<void *>(uintptr_t(i)));
     lv_obj_add_event_cb(row, networkRowCb, LV_EVENT_PRESSED, this);
-    lv_obj_add_event_cb(row, lockDrawCb, LV_EVENT_DRAW_MAIN_END, nullptr);
+    lv_obj_add_event_cb(row, rowIconsDrawCb, LV_EVENT_DRAW_MAIN_END, this);
 
     if (i > 0) {
       lv_obj_t *rule = mkFlat(row, 0, 0, contentW, 1, kColOff);
@@ -335,25 +439,49 @@ void WifiUi::buildList(lv_obj_t *parent, lv_coord_t contentW, const Hooks &hooks
     lv_obj_align(networkCheck_[i], LV_ALIGN_LEFT_MID, 2, 0);
     showIf(networkCheck_[i], false);
 
-    networkLabel_[i] = mkText(row, kDemoNetworks[i], &lv_font_montserrat_28, kColDim);
+    networkLabel_[i] = mkText(row, "", &lv_font_montserrat_28, kColDim);
+    lv_obj_set_width(networkLabel_[i], contentW - 156);
+    lv_label_set_long_mode(networkLabel_[i], LV_LABEL_LONG_DOT);
     lv_obj_align(networkLabel_[i], LV_ALIGN_LEFT_MID, 0, 0);
 
-    lv_obj_t *wifi = mkText(row, LV_SYMBOL_WIFI, &lv_font_montserrat_20, kColDim);
-    lv_obj_align(wifi, LV_ALIGN_RIGHT_MID, -36, 0);
-
-    lv_obj_t *chev = mkStroke(row, kChevron, 3, kColDim);
-    lv_obj_align(chev, LV_ALIGN_RIGHT_MID, -12, 0);
+    networkChev_[i] = mkStroke(row, kChevron, 3, kColDim);
+    lv_obj_align(networkChev_[i], LV_ALIGN_RIGHT_MID, -12, 0);
+    showIf(row, false);
     y += rowH;
   }
 
-  y += 16;
-  lv_obj_t *other = mkFlatBtn(parent, contentW, 58, kColBlue, btnSoundCb, this);
-  lv_obj_set_pos(other, 0, y);
-  lv_obj_add_event_cb(other, otherNetworkCb, LV_EVENT_PRESSED, this);
-  lv_obj_align(mkText(other, "Other network...", &lv_font_montserrat_28, kColText),
+  // Bottom bar: "Other network..." on left + optional page stepper on right when >4 networks.
+  y = 322;
+  otherBtn_ = mkFlatBtn(parent, contentW, 56, kColBlue, btnSoundCb, this);
+  lv_obj_set_pos(otherBtn_, 0, y);
+  lv_obj_add_event_cb(otherBtn_, otherNetworkCb, LV_EVENT_PRESSED, this);
+  lv_obj_align(mkText(otherBtn_, "Other network...", &lv_font_montserrat_28, kColText),
                LV_ALIGN_LEFT_MID, 0, 0);
-  lv_obj_align(mkStroke(other, kChevron, 3, kColDim), LV_ALIGN_RIGHT_MID, -12, 0);
+  lv_obj_align(mkStroke(otherBtn_, kChevron, 3, kColDim), LV_ALIGN_RIGHT_MID, -12, 0);
 
+  pagerPrev_ = mkFlatBtn(parent, 54, 48, kColCard, btnSoundCb, this);
+  lv_obj_set_pos(pagerPrev_, contentW - 180, y + 4);
+  lv_obj_add_event_cb(pagerPrev_, pagePrevCb, LV_EVENT_PRESSED, this);
+  lv_obj_center(mkText(pagerPrev_, LV_SYMBOL_LEFT, &lv_font_montserrat_20, kColText));
+
+  pagerLabel_ = mkText(parent, "1 / 2", &lv_font_montserrat_20, kColDim);
+  lv_obj_set_width(pagerLabel_, 64);
+  lv_obj_set_style_text_align(pagerLabel_, LV_TEXT_ALIGN_CENTER, 0);
+  lv_obj_set_pos(pagerLabel_, contentW - 122, y + 16);
+
+  pagerNext_ = mkFlatBtn(parent, 54, 48, kColCard, btnSoundCb, this);
+  lv_obj_set_pos(pagerNext_, contentW - 54, y + 4);
+  lv_obj_add_event_cb(pagerNext_, pageNextCb, LV_EVENT_PRESSED, this);
+  lv_obj_center(mkText(pagerNext_, LV_SYMBOL_RIGHT, &lv_font_montserrat_20, kColText));
+  showIf(pagerPrev_, false);
+  showIf(pagerLabel_, false);
+  showIf(pagerNext_, false);
+
+  footerNote_ = mkText(parent, "2.4 GHz networks  " LV_SYMBOL_BULLET "  WPA / WPA2 / WPA3",
+                       &lv_font_montserrat_20, kColOff);
+  lv_obj_set_pos(footerNote_, 0, 386);
+
+  updateSummary();
   refreshList();
 }
 
@@ -432,9 +560,7 @@ void WifiUi::buildKeyboard(lv_obj_t *screen) {
 
   keyboard_ = lv_btnmatrix_create(keyScreen_);
   // Strip default-theme LV_STATE_PRESSED styles so lv_obj_add_state/clear_state
-  // does not invalidate the entire 800x294 matrix on every press/release;
-  // lv_btnmatrix invalidates only the single pressed keycap and kbDrawPartBeginCb
-  // paints its pressed state directly.
+  // invalidates only the single pressed keycap and kbDrawPartBeginCb paints it directly.
   lv_obj_remove_style_all(keyboard_);
   lv_obj_set_pos(keyboard_, 0, kKbY);
   lv_obj_set_size(keyboard_, kScreenW, kKbH);
@@ -484,13 +610,21 @@ void WifiUi::buildKeyboard(lv_obj_t *screen) {
 }
 
 void WifiUi::openPreviewKeyboard() {
-  openNetworkPassword(kDemoNetworks[0]);
+  for (uint8_t i = 0; i < scanCount_; ++i) {
+    if (scanItems_[i].auth == WIFI_SEC_PSK) {
+      openNetworkPassword(scanItems_[i].ssid);
+      return;
+    }
+  }
+  openNetworkPassword(status_.ssid[0] ? status_.ssid : "Home-2.4G");
 }
 
 void WifiUi::closeKeyboard() {
   if (lv_indev_t *indev = lv_indev_get_act()) lv_indev_wait_release(indev);
   step_ = WifiStep::Idle;
-  connectUntilMs_ = 0;
+  pendingToken_ = 0;
+  connectDeadlineMs_ = 0;
+  keyError_[0] = '\0';
   kbRepeated_ = false;
   kbPressSounded_ = false;
   pop_.reset();
@@ -499,26 +633,117 @@ void WifiUi::closeKeyboard() {
   showIf(keyScreen_, false);
 }
 
+void WifiUi::noteScanRequested(uint32_t nowMs) {
+  lastScanAtMs_ = nowMs ? nowMs : 1;
+  listNote_[0] = '\0';
+  if (statusKnown_) status_.flags |= WIFI_ST_F_SCANNING;
+  refreshList();
+}
+
+void WifiUi::applyStatus(const WifiStatusPayload &st, uint32_t nowMs) {
+  status_ = st;
+  status_.ssid[WIFI_SSID_MAX] = '\0';
+  statusKnown_ = true;
+
+  if ((st.flags & WIFI_ST_F_SCANNING) == 0 && st.scanGen != 0 && lastScanAtMs_ == 0) {
+    lastScanAtMs_ = nowMs ? nowMs : 1;
+  }
+  if (st.scanCount == 0 && st.scanGen != scanGen_) {
+    scanGen_ = st.scanGen;
+    scanCount_ = 0;
+    listPage_ = 0;
+  }
+
+  // Handle in-flight keyboard connection outcomes matched by attemptToken.
+  if (step_ == WifiStep::Connecting && pendingToken_ != 0 && st.attemptToken == pendingToken_) {
+    if (st.state == WIFI_STATE_CONNECTED) {
+      closeKeyboard();
+      listNote_[0] = '\0';
+    } else if (st.state == WIFI_STATE_FAILED) {
+      pendingToken_ = 0;
+      connectDeadlineMs_ = 0;
+      const char *msg = wifi_policy::errorText(st.err);
+      wifi_policy::copyBounded(keyError_, sizeof(keyError_),
+                               msg[0] ? msg : "Could not connect");
+      step_ = WifiStep::Password;
+      lv_obj_clear_state(keyboard_, LV_STATE_DISABLED);
+      lv_obj_add_state(field_, LV_STATE_FOCUSED);
+      updateFieldGeometry();
+      refreshInputHeader();
+      refreshSubmitState();
+    }
+  } else if (step_ == WifiStep::Idle && pendingToken_ != 0 && st.attemptToken == pendingToken_) {
+    if (st.state == WIFI_STATE_CONNECTED) {
+      pendingToken_ = 0;
+      connectDeadlineMs_ = 0;
+      listNote_[0] = '\0';
+    } else if (st.state == WIFI_STATE_FAILED) {
+      pendingToken_ = 0;
+      connectDeadlineMs_ = 0;
+      const char *msg = wifi_policy::errorText(st.err);
+      wifi_policy::copyBounded(listNote_, sizeof(listNote_),
+                               msg[0] ? msg : "Could not connect");
+    }
+  }
+
+  updateSummary();
+  refreshList();
+}
+
+void WifiUi::applyScanItem(const WifiScanItemPayload &item) {
+  if (item.scanGen == 0) return;
+  if (item.scanGen != scanGen_) {
+    scanGen_ = item.scanGen;
+    scanCount_ = 0;
+    listPage_ = 0;
+  }
+  const uint8_t clampedCount = item.count <= WIFI_SCAN_MAX ? item.count : WIFI_SCAN_MAX;
+  if (item.index < clampedCount) {
+    wifi_policy::ScanNetwork &dst = scanItems_[item.index];
+    wifi_policy::copyBounded(dst.ssid, sizeof(dst.ssid), item.ssid);
+    dst.rssi = item.rssi;
+    dst.auth = item.auth;
+    dst.channel = item.channel;
+    if (item.index + 1 > scanCount_) scanCount_ = uint8_t(item.index + 1);
+  }
+  if (scanCount_ > clampedCount) scanCount_ = clampedCount;
+  if (listPage_ * kRowsPerPage >= scanCount_) listPage_ = 0;
+  refreshList();
+}
+
 void WifiUi::service(uint32_t nowMs) {
   if (step_ != WifiStep::Idle) {
     pop_.tick(nowMs);
     renderPop(nowMs);
   }
-  if (step_ != WifiStep::Connecting) return;
-  if (int32_t(nowMs - connectUntilMs_) < 0) return;
+  if (step_ == WifiStep::Connecting && connectDeadlineMs_ != 0 &&
+      int32_t(nowMs - connectDeadlineMs_) >= 0) {
+    pendingToken_ = 0;
+    connectDeadlineMs_ = 0;
+    wifi_policy::copyBounded(keyError_, sizeof(keyError_), "Timed out — try again");
+    step_ = WifiStep::Password;
+    lv_obj_clear_state(keyboard_, LV_STATE_DISABLED);
+    lv_obj_add_state(field_, LV_STATE_FOCUSED);
+    updateFieldGeometry();
+    refreshInputHeader();
+    refreshSubmitState();
+  }
+}
 
-  connected_ = true;
-  snprintf(connectedSsid_, sizeof(connectedSsid_), "%s", draftSsid_);
-  connectedPwdLen_ = uint8_t(strlen(lv_textarea_get_text(field_)));
-  closeKeyboard();
-  refreshList();
-  if (hooks_.onStatusChanged) hooks_.onStatusChanged();
+void WifiUi::updateSummary() {
+  char next[sizeof(summaryBuf_)];
+  wifiSummaryText(status_, statusKnown_, next, sizeof(next));
+  if (strcmp(summaryBuf_, next) != 0) {
+    wifi_policy::copyBounded(summaryBuf_, sizeof(summaryBuf_), next);
+    if (hooks_.onStatusChanged) hooks_.onStatusChanged();
+  }
 }
 
 void WifiUi::openNetworkPassword(const char *ssid) {
   customNetwork_ = false;
-  snprintf(draftSsid_, sizeof(draftSsid_), "%s", ssid);
+  wifi_policy::copyBounded(draftSsid_, sizeof(draftSsid_), ssid);
   passwordHidden_ = false;
+  keyError_[0] = '\0';
   kbState_.reset();
   enterStep(WifiStep::Password);
 }
@@ -527,6 +752,7 @@ void WifiUi::openOtherNetwork() {
   customNetwork_ = true;
   draftSsid_[0] = '\0';
   passwordHidden_ = false;
+  keyError_[0] = '\0';
   kbState_.reset();
   enterStep(WifiStep::NetworkName);
 }
@@ -534,7 +760,8 @@ void WifiUi::openOtherNetwork() {
 void WifiUi::enterStep(WifiStep step) {
   if (lv_indev_t *indev = lv_indev_get_act()) lv_indev_wait_release(indev);
   step_ = step;
-  connectUntilMs_ = 0;
+  pendingToken_ = 0;
+  connectDeadlineMs_ = 0;
   kbRepeated_ = false;
   kbPressSounded_ = false;
   kbState_.reset();
@@ -602,7 +829,7 @@ void WifiUi::updateFieldGeometry() {
     const char *wantIcon = passwordHidden_ ? LV_SYMBOL_EYE_CLOSE : LV_SYMBOL_EYE_OPEN;
     if (strcmp(lv_label_get_text(eyeLabel_), wantIcon) != 0) {
       lv_label_set_text(eyeLabel_, wantIcon);
-      lv_obj_set_style_text_color(eyeLabel_, lv_color_hex(passwordHidden_ ? kColDim : kColText), 0);
+      setLabelColor(eyeLabel_, passwordHidden_ ? kColDim : kColText);
     }
   }
 }
@@ -610,7 +837,8 @@ void WifiUi::updateFieldGeometry() {
 void WifiUi::refreshInputHeader() {
   const bool isSsid = step_ == WifiStep::NetworkName;
   const bool isConnecting = step_ == WifiStep::Connecting;
-  updateLabel(keyBackLabel_, (!isSsid && customNetwork_) ? "Network" : "Wi-Fi");
+  updateLabel(keyBackLabel_, isConnecting ? "Cancel"
+                                          : ((!isSsid && customNetwork_) ? "Network" : "Wi-Fi"));
   updateLabel(keyTitle_, isSsid ? "Other network" : draftSsid_);
   updateLabel(keyStepNote_, customNetwork_ ? (isSsid ? "Step 1 of 2" : "Step 2 of 2") : "");
   updateLabel(promptLabel_, isSsid ? "Network name"
@@ -620,7 +848,13 @@ void WifiUi::refreshInputHeader() {
     char msg[64];
     snprintf(msg, sizeof(msg), "Connecting to %s...", draftSsid_);
     updateLabel(statusLabel_, msg);
-    lv_obj_set_style_text_color(statusLabel_, lv_color_hex(kColAccent), 0);
+    setLabelColor(statusLabel_, kColAccent);
+    return;
+  }
+
+  if (keyError_[0] != '\0') {
+    updateLabel(statusLabel_, keyError_);
+    setLabelColor(statusLabel_, kColWarn);
     return;
   }
 
@@ -628,10 +862,7 @@ void WifiUi::refreshInputHeader() {
   char count[32] = {};
   if (len > 0) snprintf(count, sizeof(count), "%u %s", unsigned(len), len == 1 ? "char" : "chars");
   updateLabel(statusLabel_, count);
-  const lv_color_t wantColor = lv_color_hex(kColDim);
-  if (lv_obj_get_style_text_color(statusLabel_, 0).full != wantColor.full) {
-    lv_obj_set_style_text_color(statusLabel_, wantColor, 0);
-  }
+  setLabelColor(statusLabel_, kColDim);
 }
 
 void WifiUi::refreshSubmitState() {
@@ -660,38 +891,183 @@ void WifiUi::applyKeyboardMap() {
 }
 
 void WifiUi::refreshList() {
-  showIf(chooseHeader_, !connected_);
-  showIf(connectedCard_, connected_);
-  if (connected_) {
+  if (!chooseHeader_) return;
+
+  const bool radio = !statusKnown_ || (status_.flags & WIFI_ST_F_RADIO_UP) != 0;
+  const bool configured = statusKnown_ && (status_.flags & WIFI_ST_F_CONFIGURED) != 0;
+  const bool scanBusy = statusKnown_ && (status_.flags & WIFI_ST_F_SCANNING) != 0;
+  const bool isConnected = statusKnown_ && radio && status_.state == WIFI_STATE_CONNECTED;
+  const bool isConnecting = statusKnown_ && radio && status_.state == WIFI_STATE_CONNECTING;
+  const bool isSuspended = statusKnown_ && radio && status_.state == WIFI_STATE_SUSPENDED;
+  const bool isSavedFailed =
+      statusKnown_ && radio && status_.state == WIFI_STATE_FAILED && configured;
+
+  const bool showActivity = isConnecting || isSuspended || isSavedFailed;
+  const bool showConnected = isConnected;
+  const bool showChoose = !showConnected && !showActivity;
+
+  showIf(chooseHeader_, showChoose);
+  showIf(connectedCard_, showConnected);
+  showIf(activityCard_, showActivity);
+
+  if (showConnected) {
     char title[48];
-    snprintf(title, sizeof(title), LV_SYMBOL_WIFI "  %s", connectedSsid_);
+    snprintf(title, sizeof(title), LV_SYMBOL_WIFI "  %s", status_.ssid);
     updateLabel(connectedTitle_, title);
-    char detail[64];
-    if (connectedPwdLen_ == 0)
-      snprintf(detail, sizeof(detail), "Connected (preview) " LV_SYMBOL_BULLET " Open network");
-    else
-      snprintf(detail, sizeof(detail), "Connected (preview) " LV_SYMBOL_BULLET " %u-char password",
-               unsigned(connectedPwdLen_));
+    char detail[72];
+    wifiConnectedDetail(status_, detail, sizeof(detail));
     updateLabel(connectedDetail_, detail);
+  } else if (showActivity) {
+    const bool reconnecting = (status_.flags & WIFI_ST_F_RECONNECT) != 0;
+    const char *ssid = status_.ssid[0] ? status_.ssid : draftSsid_;
+    char title[56];
+    if (isSuspended) {
+      wifi_policy::copyBounded(title, sizeof(title), ssid[0] ? ssid : "Wi-Fi");
+      updateLabel(activityTitle_, title);
+      updateLabel(activityDetail_, "Paused for picture transfer");
+      setLabelColor(activityDetail_, kColDim);
+      setBgColor(activityBar_, kColAccent);
+      showIf(cancelBtn_, false);
+      showIf(retryBtn_, false);
+      showIf(activityForgetBtn_, false);
+    } else if (isSavedFailed) {
+      wifi_policy::copyBounded(title, sizeof(title), ssid[0] ? ssid : "Saved network");
+      updateLabel(activityTitle_, title);
+      const char *err = wifi_policy::errorText(status_.err);
+      updateLabel(activityDetail_, err[0] ? err : "Could not connect");
+      setLabelColor(activityDetail_, kColWarn);
+      setBgColor(activityBar_, kColWarn);
+      showIf(cancelBtn_, false);
+      showIf(retryBtn_, true);
+      showIf(activityForgetBtn_, true);
+    } else {
+      if (reconnecting) snprintf(title, sizeof(title), "Reconnecting...");
+      else snprintf(title, sizeof(title), "Connecting to %s...", ssid[0] ? ssid : "Wi-Fi");
+      updateLabel(activityTitle_, title);
+      char detail[64];
+      if (reconnecting && ssid[0]) snprintf(detail, sizeof(detail), "Trying %s...", ssid);
+      else snprintf(detail, sizeof(detail), "Joining 2.4 GHz network...");
+      updateLabel(activityDetail_, detail);
+      setLabelColor(activityDetail_, kColDim);
+      setBgColor(activityBar_, kColAccent);
+      showIf(cancelBtn_, !reconnecting);
+      showIf(retryBtn_, false);
+      showIf(activityForgetBtn_, reconnecting && configured);
+    }
+  } else {
+    if (!radio) {
+      updateLabel(chooseSubtitle_, "Faucet radio offline");
+      setLabelColor(chooseSubtitle_, kColWarn);
+    } else if (scanBusy) {
+      updateLabel(chooseSubtitle_, "Scanning 2.4 GHz networks...");
+      setLabelColor(chooseSubtitle_, kColDim);
+    } else if (listNote_[0] != '\0') {
+      updateLabel(chooseSubtitle_, listNote_);
+      setLabelColor(chooseSubtitle_, kColWarn);
+    } else if (scanCount_ > 0) {
+      char found[32];
+      snprintf(found, sizeof(found), "%u %s nearby",
+               unsigned(scanCount_), scanCount_ == 1 ? "network" : "networks");
+      updateLabel(chooseSubtitle_, found);
+      setLabelColor(chooseSubtitle_, kColDim);
+    } else if (lastScanAtMs_ != 0) {
+      updateLabel(chooseSubtitle_, "No 2.4 GHz networks found");
+      setLabelColor(chooseSubtitle_, kColDim);
+    } else {
+      updateLabel(chooseSubtitle_, "Tap Rescan to search nearby");
+      setLabelColor(chooseSubtitle_, kColDim);
+    }
+    updateLabel(rescanLabel_, scanBusy ? "Scanning" : "Rescan");
+    setDisabled(rescanBtn_, scanBusy || !radio);
   }
-  for (uint8_t i = 0; i < kNetworkCount; ++i) {
-    const bool active = connected_ && strcmp(connectedSsid_, kDemoNetworks[i]) == 0;
+
+  // Empty state vs real scanned rows.
+  const bool showEmpty = scanCount_ == 0;
+  showIf(emptyNote_, showEmpty);
+  if (showEmpty) {
+    if (!radio) updateLabel(emptyNote_, "Connect the faucet display to use Wi-Fi");
+    else if (scanBusy) updateLabel(emptyNote_, "Scanning for 2.4 GHz networks...");
+    else updateLabel(emptyNote_, "No 2.4 GHz networks found");
+    setLabelColor(emptyNote_, radio ? kColDim : kColWarn);
+  }
+
+  const uint8_t base = uint8_t(listPage_ * kRowsPerPage);
+  for (uint8_t i = 0; i < kRowsPerPage; ++i) {
+    const uint8_t idx = uint8_t(base + i);
+    const bool present = idx < scanCount_;
+    showIf(networkRow_[i], present);
+    if (!present) continue;
+    const wifi_policy::ScanNetwork &net = scanItems_[idx];
+    const bool active = isConnected && strcmp(status_.ssid, net.ssid) == 0;
+    const bool enterprise = net.auth == WIFI_SEC_ENTERPRISE;
     showIf(networkCheck_[i], active);
-    lv_obj_align(networkLabel_[i], LV_ALIGN_LEFT_MID, active ? 28 : 0, 0);
-    lv_obj_set_style_text_color(networkLabel_[i], lv_color_hex(active ? kColText : kColDim), 0);
+    updateLabel(networkLabel_[i], net.ssid);
+    const lv_coord_t targetX = active ? 28 : 0;
+    if (lv_obj_get_x(networkLabel_[i]) != targetX) {
+      lv_obj_align(networkLabel_[i], LV_ALIGN_LEFT_MID, targetX, 0);
+    }
+    setLabelColor(networkLabel_[i], active ? kColText : (enterprise ? kColOff : kColDim));
+    lv_obj_set_style_line_color(
+        networkChev_[i], lv_color_hex((active || enterprise) ? kColOff : kColDim), 0);
+    setDisabled(networkRow_[i], !radio);
+    lv_obj_invalidate(networkRow_[i]);  // refresh RSSI bars and lock glyph
+  }
+
+  // Pager when scan returns more than one page (>4 networks).
+  const uint8_t totalPages = scanCount_ > kRowsPerPage
+                                 ? uint8_t((scanCount_ + kRowsPerPage - 1) / kRowsPerPage)
+                                 : 1;
+  const bool showPager = totalPages > 1;
+  const lv_coord_t otherW = showPager ? (contentW_ - 196) : contentW_;
+  if (lv_obj_get_width(otherBtn_) != otherW) lv_obj_set_width(otherBtn_, otherW);
+  setDisabled(otherBtn_, !radio);
+
+  showIf(pagerPrev_, showPager);
+  showIf(pagerLabel_, showPager);
+  showIf(pagerNext_, showPager);
+  if (showPager) {
+    char pbuf[16];
+    snprintf(pbuf, sizeof(pbuf), "%u / %u", unsigned(listPage_ + 1), unsigned(totalPages));
+    updateLabel(pagerLabel_, pbuf);
+    setDisabled(pagerPrev_, listPage_ == 0);
+    setDisabled(pagerNext_, listPage_ + 1 >= totalPages);
   }
 }
 
-void WifiUi::startConnect() {
-  step_ = WifiStep::Connecting;
-  connectUntilMs_ = lv_tick_get() + kConnectPreviewMs;
-  pop_.reset();
-  renderPop(lv_tick_get());
-  lv_obj_clear_state(field_, LV_STATE_FOCUSED);
-  lv_obj_add_state(keyboard_, LV_STATE_DISABLED);
-  updateFieldGeometry();
-  refreshInputHeader();
-  refreshSubmitState();
+void WifiUi::startConnect(const char *ssid, const char *pass, bool fromKeyboard) {
+  if (!ssid || ssid[0] == '\0') return;
+  wifi_policy::copyBounded(draftSsid_, sizeof(draftSsid_), ssid);
+  keyError_[0] = '\0';
+  listNote_[0] = '\0';
+
+  uint32_t tok = nextToken_++;
+  if (tok == 0) tok = nextToken_++;
+  pendingToken_ = tok;
+  connectDeadlineMs_ = lv_tick_get() + kConnectTimeoutMs;
+  if (connectDeadlineMs_ == 0) connectDeadlineMs_ = 1;
+
+  if (fromKeyboard) {
+    step_ = WifiStep::Connecting;
+    pop_.reset();
+    renderPop(lv_tick_get());
+    lv_obj_clear_state(field_, LV_STATE_FOCUSED);
+    lv_obj_add_state(keyboard_, LV_STATE_DISABLED);
+    updateFieldGeometry();
+    refreshInputHeader();
+    refreshSubmitState();
+  }
+
+  // Optimistic local connecting status until main board echoes.
+  statusKnown_ = true;
+  status_.state = WIFI_STATE_CONNECTING;
+  status_.err = WIFI_ERR_NONE;
+  status_.flags = uint8_t((status_.flags | WIFI_ST_F_RADIO_UP) & ~WIFI_ST_F_RECONNECT);
+  status_.attemptToken = tok;
+  wifi_policy::copyBounded(status_.ssid, sizeof(status_.ssid), ssid);
+  updateSummary();
+  refreshList();
+
+  if (hooks_.onConnectRequest) hooks_.onConnectRequest(tok, ssid, pass ? pass : "");
 }
 
 void WifiUi::positionPopForKey(uint16_t id, const char *txt) {
@@ -803,10 +1179,11 @@ void WifiUi::handleKeyAction(uint16_t id, bool repeating) {
     const char *text = lv_textarea_get_text(field_);
     if (!wifiCanSubmit(step_, customNetwork_, strlen(text))) return;
     if (step_ == WifiStep::NetworkName) {
-      snprintf(draftSsid_, sizeof(draftSsid_), "%s", text);
+      wifi_policy::copyBounded(draftSsid_, sizeof(draftSsid_), text);
+      keyError_[0] = '\0';
       enterStep(WifiStep::Password);
     } else {
-      startConnect();
+      startConnect(draftSsid_, text, true);
     }
     return;
   }
@@ -825,8 +1202,24 @@ void WifiUi::handleKeyAction(uint16_t id, bool repeating) {
 
 void WifiUi::networkRowCb(lv_event_t *e) {
   auto *self = static_cast<WifiUi *>(lv_event_get_user_data(e));
-  const uintptr_t idx = reinterpret_cast<uintptr_t>(lv_obj_get_user_data(lv_event_get_target(e)));
-  if (self && idx < kNetworkCount) self->openNetworkPassword(kDemoNetworks[idx]);
+  if (!self) return;
+  const uintptr_t slot = reinterpret_cast<uintptr_t>(lv_obj_get_user_data(lv_event_get_target(e)));
+  const uint8_t idx = uint8_t(self->listPage_ * kRowsPerPage + slot);
+  if (idx >= self->scanCount_) return;
+  const wifi_policy::ScanNetwork &net = self->scanItems_[idx];
+
+  if (self->connected() && strcmp(self->status_.ssid, net.ssid) == 0) return;
+  if (net.auth == WIFI_SEC_ENTERPRISE) {
+    wifi_policy::copyBounded(self->listNote_, sizeof(self->listNote_),
+                             "Enterprise Wi-Fi isn't supported");
+    self->refreshList();
+    return;
+  }
+  if (net.auth == WIFI_SEC_OPEN) {
+    self->startConnect(net.ssid, "", false);
+    return;
+  }
+  self->openNetworkPassword(net.ssid);
 }
 
 void WifiUi::otherNetworkCb(lv_event_t *e) {
@@ -834,29 +1227,74 @@ void WifiUi::otherNetworkCb(lv_event_t *e) {
   if (self) self->openOtherNetwork();
 }
 
-void WifiUi::disconnectCb(lv_event_t *e) {
+void WifiUi::rescanCb(lv_event_t *e) {
+  auto *self = static_cast<WifiUi *>(lv_event_get_user_data(e));
+  if (!self || !self->hooks_.onScanRequest) return;
+  self->noteScanRequested(lv_tick_get());
+  self->hooks_.onScanRequest();
+}
+
+void WifiUi::forgetCb(lv_event_t *e) {
+  auto *self = static_cast<WifiUi *>(lv_event_get_user_data(e));
+  if (!self || !self->hooks_.onForgetRequest) return;
+  const char *ssid = self->status_.ssid[0] ? self->status_.ssid : self->draftSsid_;
+  self->hooks_.onForgetRequest(ssid);
+}
+
+void WifiUi::cancelCb(lv_event_t *e) {
   auto *self = static_cast<WifiUi *>(lv_event_get_user_data(e));
   if (!self) return;
-  self->connected_ = false;
-  self->connectedSsid_[0] = '\0';
-  self->connectedPwdLen_ = 0;
+  self->pendingToken_ = 0;
+  self->connectDeadlineMs_ = 0;
+  self->listNote_[0] = '\0';
+  if (self->hooks_.onCancelAttempt) self->hooks_.onCancelAttempt();
+}
+
+void WifiUi::retryCb(lv_event_t *e) {
+  auto *self = static_cast<WifiUi *>(lv_event_get_user_data(e));
+  if (!self || !self->hooks_.onRetrySaved) return;
+  self->listNote_[0] = '\0';
+  self->hooks_.onRetrySaved();
+}
+
+void WifiUi::pagePrevCb(lv_event_t *e) {
+  auto *self = static_cast<WifiUi *>(lv_event_get_user_data(e));
+  if (!self || self->listPage_ == 0) return;
+  --self->listPage_;
   self->refreshList();
-  if (self->hooks_.onStatusChanged) self->hooks_.onStatusChanged();
+}
+
+void WifiUi::pageNextCb(lv_event_t *e) {
+  auto *self = static_cast<WifiUi *>(lv_event_get_user_data(e));
+  if (!self) return;
+  if (uint8_t((self->listPage_ + 1) * kRowsPerPage) < self->scanCount_) {
+    ++self->listPage_;
+    self->refreshList();
+  }
 }
 
 void WifiUi::keyBackCb(lv_event_t *e) {
   auto *self = static_cast<WifiUi *>(lv_event_get_user_data(e));
   if (!self) return;
+  if (self->step_ == WifiStep::Connecting) {
+    self->closeKeyboard();
+    if (self->hooks_.onCancelAttempt) self->hooks_.onCancelAttempt();
+    return;
+  }
   if (self->step_ == WifiStep::Password && self->customNetwork_) {
+    self->keyError_[0] = '\0';
     self->enterStep(WifiStep::NetworkName);
   } else {
+    const bool hadError = self->keyError_[0] != '\0';
     self->closeKeyboard();
+    if (hadError && self->hooks_.onCancelAttempt) self->hooks_.onCancelAttempt();
   }
 }
 
 void WifiUi::clearFieldCb(lv_event_t *e) {
   auto *self = static_cast<WifiUi *>(lv_event_get_user_data(e));
   if (!self || !self->field_) return;
+  self->keyError_[0] = '\0';
   lv_textarea_set_text(self->field_, "");
   self->updateFieldGeometry();
   self->refreshInputHeader();
@@ -874,6 +1312,7 @@ void WifiUi::togglePasswordCb(lv_event_t *e) {
 void WifiUi::fieldChangedCb(lv_event_t *e) {
   auto *self = static_cast<WifiUi *>(lv_event_get_user_data(e));
   if (!self) return;
+  self->keyError_[0] = '\0';
   self->updateFieldGeometry();
   self->refreshInputHeader();
   self->refreshSubmitState();

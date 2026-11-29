@@ -113,6 +113,11 @@ bool baseLinkSendBridge(const void *frame, uint16_t len);
 // which carries it to the enclosure.
 bool baseLinkSendTrust(uint8_t type, const void *data, uint16_t len);
 
+// Home Wi-Fi status and scan items to the main board over J3. False when J3 is
+// down or TinyProto's window is full, which wifiStaService() retries.
+bool baseLinkSendWifiStatus(const WifiStatusPayload &status);
+bool baseLinkSendWifiScanItem(const WifiScanItemPayload &item);
+
 // One line to the main board's console, which is the only console this board
 // has once it is in a machine.
 void baseLinkSay(const char *text);

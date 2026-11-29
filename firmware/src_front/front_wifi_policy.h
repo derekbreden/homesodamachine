@@ -1,12 +1,16 @@
 #pragma once
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
 
-// Keyboard layer, shift and validation rules for the enclosure Wi-Fi entry flow.
+#include "proto_msg.h"
+#include "wifi_policy.h"
+
+// Keyboard layer, shift, summary formatting and pacing rules for the enclosure Wi-Fi flow.
 namespace front_ui {
 
-constexpr size_t kWifiSsidMaxLen = 32;
-constexpr size_t kWifiPasswordMaxLen = 63;
+constexpr size_t kWifiSsidMaxLen = WIFI_SSID_MAX;
+constexpr size_t kWifiPasswordMaxLen = WIFI_PASS_MAX;
 
 enum class KeyboardLayer : uint8_t { Letters, Numbers, Symbols };
 enum class ShiftState : uint8_t { Off, Once, Lock };
@@ -172,5 +176,61 @@ struct KeyTickPacer {
     return true;
   }
 };
+
+inline void formatIpv4(uint32_t ipNetOrder, char *out, size_t outSize) {
+  if (!out || outSize == 0) return;
+  if (ipNetOrder == 0) {
+    out[0] = '\0';
+    return;
+  }
+  const unsigned a = static_cast<unsigned>(ipNetOrder & 0xFFu);
+  const unsigned b = static_cast<unsigned>((ipNetOrder >> 8) & 0xFFu);
+  const unsigned c = static_cast<unsigned>((ipNetOrder >> 16) & 0xFFu);
+  const unsigned d = static_cast<unsigned>((ipNetOrder >> 24) & 0xFFu);
+  snprintf(out, outSize, "%u.%u.%u.%u", a, b, c, d);
+}
+
+// One-line summary shown on the Settings overview "Wi-Fi" row.
+inline void wifiSummaryText(const WifiStatusPayload &st, bool known, char *out, size_t outSize) {
+  if (!out || outSize == 0) return;
+  if (!known) {
+    snprintf(out, outSize, "Not connected");
+    return;
+  }
+  if ((st.flags & WIFI_ST_F_RADIO_UP) == 0) {
+    snprintf(out, outSize, "Unavailable");
+    return;
+  }
+  if (st.state == WIFI_STATE_CONNECTED && st.ssid[0] != '\0') {
+    wifi_policy::copyBounded(out, outSize, st.ssid);
+    return;
+  }
+  if (st.state == WIFI_STATE_CONNECTING) {
+    snprintf(out, outSize, (st.flags & WIFI_ST_F_RECONNECT) ? "Reconnecting..." : "Connecting...");
+    return;
+  }
+  if (st.state == WIFI_STATE_SUSPENDED) {
+    snprintf(out, outSize, "Paused");
+    return;
+  }
+  snprintf(out, outSize, "Not connected");
+}
+
+// Secondary line inside the connected ice card ("192.168.1.42 • Strong").
+inline void wifiConnectedDetail(const WifiStatusPayload &st, char *out, size_t outSize) {
+  if (!out || outSize == 0) return;
+  char ipStr[20] = {};
+  formatIpv4(st.ip, ipStr, sizeof(ipStr));
+  const char *sig = wifi_policy::signalWord(st.rssi);
+  if (ipStr[0] != '\0' && sig[0] != '\0') {
+    snprintf(out, outSize, "Connected  \xE2\x80\xA2  %s  \xE2\x80\xA2  %s", ipStr, sig);
+  } else if (ipStr[0] != '\0') {
+    snprintf(out, outSize, "Connected  \xE2\x80\xA2  %s", ipStr);
+  } else if (sig[0] != '\0') {
+    snprintf(out, outSize, "Connected  \xE2\x80\xA2  %s", sig);
+  } else {
+    snprintf(out, outSize, "Connected");
+  }
+}
 
 }  // namespace front_ui

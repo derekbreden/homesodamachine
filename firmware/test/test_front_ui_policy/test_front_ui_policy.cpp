@@ -476,6 +476,42 @@ static void key_tick_pacer_spaces_rapid_triples_without_dropping_follow_through(
     TEST_ASSERT_EQUAL_UINT8(kKeyTickQueueMax, pacer.pending);
 }
 
+static void wifi_summary_and_connected_detail_format_all_states(void) {
+    WifiStatusPayload st{};
+    char buf[80];
+
+    wifiSummaryText(st, false, buf, sizeof(buf));
+    TEST_ASSERT_EQUAL_STRING("Not connected", buf);
+
+    wifiSummaryText(st, true, buf, sizeof(buf));
+    TEST_ASSERT_EQUAL_STRING("Unavailable", buf);
+
+    st.flags = WIFI_ST_F_RADIO_UP;
+    st.state = WIFI_STATE_OFF;
+    wifiSummaryText(st, true, buf, sizeof(buf));
+    TEST_ASSERT_EQUAL_STRING("Not connected", buf);
+
+    st.state = WIFI_STATE_CONNECTING;
+    wifiSummaryText(st, true, buf, sizeof(buf));
+    TEST_ASSERT_EQUAL_STRING("Connecting...", buf);
+
+    st.flags = WIFI_ST_F_RADIO_UP | WIFI_ST_F_RECONNECT;
+    wifiSummaryText(st, true, buf, sizeof(buf));
+    TEST_ASSERT_EQUAL_STRING("Reconnecting...", buf);
+
+    st.state = WIFI_STATE_CONNECTED;
+    st.flags = WIFI_ST_F_RADIO_UP | WIFI_ST_F_CONFIGURED;
+    st.rssi = -48;
+    // 192.168.1.42 in network byte order (LSB = 192)
+    st.ip = 192u | (168u << 8) | (1u << 16) | (42u << 24);
+    wifi_policy::copyBounded(st.ssid, sizeof(st.ssid), "Kitchen-2.4G");
+    wifiSummaryText(st, true, buf, sizeof(buf));
+    TEST_ASSERT_EQUAL_STRING("Kitchen-2.4G", buf);
+
+    wifiConnectedDetail(st, buf, sizeof(buf));
+    TEST_ASSERT_EQUAL_STRING("Connected  \xE2\x80\xA2  192.168.1.42  \xE2\x80\xA2  Strong", buf);
+}
+
 int main() {
     UNITY_BEGIN();
     RUN_TEST(queued_and_running_operations_allow_only_stop);
@@ -499,5 +535,6 @@ int main() {
     RUN_TEST(touch_queue_bridges_long_hold_drops_and_releases_on_timeout);
     RUN_TEST(key_popover_alternates_pulses_on_repeated_same_key_taps);
     RUN_TEST(key_tick_pacer_spaces_rapid_triples_without_dropping_follow_through);
+    RUN_TEST(wifi_summary_and_connected_detail_format_all_states);
     return UNITY_END();
 }

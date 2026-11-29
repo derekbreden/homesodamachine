@@ -12,6 +12,7 @@
 #include "proto_link.h"
 #include "proto_msg.h"
 #include "wifi_bench.h"
+#include "wifi_sta.h"
 #include "image_store.h"
 #include "image_synth.h"
 
@@ -409,6 +410,38 @@ void onMessage(ProtoLink *link, const uint8_t *frame, uint16_t len) {
     return;
   }
 
+  // Home 2.4 GHz Wi-Fi station commands from the main board.
+  if (type == MSG_WIFI_STATUS_REQ) {
+    wifiStaPushStatusNow();
+    return;
+  }
+  if (type == MSG_WIFI_SCAN_REQ) {
+    wifiStaRequestScan();
+    wifiStaPushStatusNow();
+    return;
+  }
+  if (type == MSG_WIFI_SCAN_GET && plen >= sizeof(WifiScanGetPayload)) {
+    WifiScanGetPayload req;
+    memcpy(&req, payload, sizeof(req));
+    WifiScanItemPayload item;
+    if (wifiStaGetScanItem(req.index, item)) {
+      baseLinkSendWifiScanItem(item);
+    }
+    return;
+  }
+  if (type == MSG_WIFI_CONNECT && plen >= sizeof(WifiConnectPayload)) {
+    WifiConnectPayload req;
+    memcpy(&req, payload, sizeof(req));
+    wifiStaConnect(req);
+    wifiStaPushStatusNow();
+    return;
+  }
+  if (type == MSG_WIFI_FORGET) {
+    wifiStaForget();
+    wifiStaPushStatusNow();
+    return;
+  }
+
   if (type == MSG_IMAGE_SYNTH && plen >= sizeof(ImageSlotPayload)) {
     ImageSlotPayload req;
     memcpy(&req, payload, sizeof(req));
@@ -761,6 +794,7 @@ void baseLinkService() {
   if (generation != connectionGeneration) {
     connectionGeneration = generation;
     if (connected && bootLine[0]) base.trySend(MSG_TEXT, bootLine, (uint16_t)strlen(bootLine));
+    if (connected) wifiStaOnLinkConnected();
     synchronized = false;
     // A control accepted by the previous TinyProto epoch may or may not have
     // reached the main board. Drop it here; the UI fails closed and reasserts
@@ -790,9 +824,9 @@ void baseLinkService() {
     }
   }
 
-  // A finished bench run, reported the moment it lands rather than waiting for
-  // anyone to ask. The radio goes down with it: nothing on this board keeps a
-  // WiFi association standing outside a run.
+  // A finished bench or image-relay run, reported the moment it lands rather
+  // than waiting for anyone to ask. Releasing it drops hsm-bench and hands the
+  // Wi-Fi driver back to wifi_sta.
   if (wifiBenchResultReady()) {
     WifiPushResultPayload r;
     wifiBenchTakeResult(r);
@@ -801,9 +835,24 @@ void baseLinkService() {
   }
 
   if (connected && !sendPrimeHead()) sendHead();
+  if (connected) wifiStaService();
   base.service();
   const uint32_t elapsedUs = micros() - startedUs;
   if (elapsedUs > maxServiceUs) maxServiceUs = elapsedUs;
+}
+
+bool baseLinkSendWifiStatus(const WifiStatusPayload &status) {
+  if (!base.isConnected() || base.trySend(MSG_RESP_WIFI_STATUS, &status, sizeof(status)) < 0)
+    return false;
+  ++framesTx;
+  return true;
+}
+
+bool baseLinkSendWifiScanItem(const WifiScanItemPayload &item) {
+  if (!base.isConnected() || base.trySend(MSG_RESP_WIFI_SCAN_ITEM, &item, sizeof(item)) < 0)
+    return false;
+  ++framesTx;
+  return true;
 }
 
 bool baseLinkSendOtaSrc(uint8_t type, const void *data, uint16_t len) {
