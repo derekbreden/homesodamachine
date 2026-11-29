@@ -1,30 +1,30 @@
 {
   "_": "Written by hsm-publish-firmware. The images are fetched, not committed — web/scripts/fetch-firmware.mjs reads this at deploy and /api/firmware serves it.",
   "bundle": {
-    "bytes": 938237,
+    "bytes": 939142,
     "images": 1,
-    "sha256": "9b0210ae4276a88aec0924e7a3048b87048df802746f223d3e83127268a5f6d3"
+    "sha256": "554632cd7bdd4554047f9ef9f4ac10691bb30119322a579a165b66b548acbe59"
   },
   "images": {
     "enclosure": {
-      "build_epoch": 1795914134,
-      "bytes": 1669600,
-      "crc32": 2199510474,
+      "build_epoch": 1795917218,
+      "bytes": 1671168,
+      "crc32": 3030533666,
       "env": "esp32s3_front",
       "file": "enclosure.bin",
       "kind": "app",
       "machine": "appliance",
-      "sha256": "c882a90c9a28fe9e6fff826c70e551654ccfd91dadc596c01ef16f559f2f94c2",
-      "version": "2026.11.28 d1c768811",
+      "sha256": "54b32f29fc9cb62b5701a5b21f793c4d5e3cd357f8f3e0c76d4e8fb6b29d756d",
+      "version": "2026.11.28 c3d53c005",
       "what": "the 4.3\" machine display"
     }
   },
   "release": {
-    "asset": "fw-9b0210ae4276a88a.tar.gz",
+    "asset": "fw-554632cd7bdd4554.tar.gz",
     "tag": "firmware",
-    "url": "https://github.com/derekbreden/homesodamachine/releases/download/firmware/fw-9b0210ae4276a88a.tar.gz"
+    "url": "https://github.com/derekbreden/homesodamachine/releases/download/firmware/fw-554632cd7bdd4554.tar.gz"
   },
   "source": {
-    "commit": "d1c76881120b2b7e2713d380fc2c6be235da8df1"
+    "commit": "c3d53c00537f71265daf461b38e34949970a212c"
   }
 }
