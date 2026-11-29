@@ -189,11 +189,11 @@ static void bytesHeld() {
 }
 
 void otaFeedHostBytes() {
-    while (hostOwes > 0 && Serial.available()) {
-        int c = Serial.read();
-        if (c < 0) break;
-        buf[hostGot++] = (uint8_t)c;
-        hostOwes--;
+    while (hostOwes > 0) {
+        const size_t got = Serial.read(buf + hostGot, hostOwes);
+        if (got == 0) break;
+        hostGot += (uint16_t)got;
+        hostOwes -= (uint16_t)got;
     }
     if (hostOwes > 0 || bufFull) return;
     bytesHeld();
