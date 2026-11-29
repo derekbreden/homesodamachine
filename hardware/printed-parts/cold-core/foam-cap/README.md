@@ -116,7 +116,7 @@ The shell end at X−135.4 carries screws at Y−60/0/+60 mm. The end at
 X+135.4 uses Y−60/0/+56 mm, placing its sixth screw at (−135.4, −56)
 in the turned lid frame. The remaining four shell axes are X45/110 at Y±84.4 mm.
 
-The selected fully threaded M5 × 100 screws have Ø8.5 × 5 mm heads and 4 mm hex sockets.
+The selected fully threaded 304 stainless M5 × 100 screws have Ø8.5 × 5 mm heads and 4 mm hex sockets.
 The printed passages are Ø5.2 and the outward-open head pockets are Ø9.
 RX-M5×9.5 inserts seat in Ø6.4 × 10.5 mm pilots, with 2.6 mm radial host stock.
 Continuous Ø11.6 hosts join the casing wall and retain 3.2 mm around the Ø5.2

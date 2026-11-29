@@ -3111,6 +3111,25 @@
       "stock": "svling-B0GHNNYVDH"
     },
     {
+      "id": "svling-B0GHN4VRPH",
+      "name": "SVLING M5 \u00d7 100 socket-head screw \u00b7 304 stainless",
+      "unit": "ea",
+      "supplier": "amazon",
+      "priceBasis": "merchandise",
+      "status": "listed",
+      "note": "Prime Tomorrow offer verified on November 29 (SVLING 304 stainless 20-piece pack).",
+      "options": [
+        {
+          "quantity": 20,
+          "priceCents": 855,
+          "label": "20-piece pack",
+          "available": true
+        }
+      ],
+      "sourceUrl": "https://www.amazon.com/dp/B0GHN4VRPH",
+      "stock": "svling-B0GHN4VRPH"
+    },
+    {
       "id": "petg-white",
       "name": "Bambu PETG Basic White 30106",
       "unit": "kg",

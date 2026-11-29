@@ -24,9 +24,9 @@ An additional uxcell tap/drill set is ON-ORDER, placed November 12 for $9.00 inc
 
 An [IEAWISL external-tooth washer assortment](https://www.amazon.com/dp/B0D8HVSJMK), advertised as 304 stainless steel, is acquired, delivered November 12: 550 pieces in eight sizes M2.5–M12, $9.64 including tax, placed November 10. Its completed merchant charge is dated November 11. The M3 washer's dimensions and thickness are unverified. Check it against the specified DIN 6797A M3 washer before using it for the earth clamp or purchasing the separate BelMetric washer.
 
-## Acquired closure hardware
+## Closure hardware
 
-The [purchase ledger](purchases.md) records two delivered packs of [SVLING M5 × 0.8 × 100 mm screws](https://www.amazon.com/dp/B0GHNNYVDH): 20 delivered October 26 and 20 delivered November 10. These are purchase quantities, not a stocktake. The current BOM allocates 24 screws to one machine; count usable stock after development use before buying another pack.
+The current [mechanical BOM](bom.md#13-mechanical-attach-hardware) specifies 24 [SVLING M5 × 0.8 × 100 mm 304 stainless socket-head screws](https://www.amazon.com/dp/B0GHN4VRPH) (`$8.55` per 20-piece pack on Prime, verified November 29 — order 2 packs for Unit 1). The two earlier black-oxide [B0GHNNYVDH](https://www.amazon.com/dp/B0GHNNYVDH) packs in the [purchase ledger](purchases.md) remain bench/prototype stock.
 
 ## Mounting hardware
 

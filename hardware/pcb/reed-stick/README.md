@@ -43,7 +43,7 @@ support-free PETG C-rails on the reservoir cup's outer flat wall (`|shell X| = 1
 | `S2` | Littelfuse `59170-1-S-00-D` (`C315909`) | −27.0 | 79.70 | 99.70 | 1/3 level (`R2` → `GND`) |
 | `S3` | Littelfuse `59170-1-S-00-D` (`C315909`) | +27.0 | 133.70 | 153.70 | 2/3 level (`R3` → `GND`) |
 | `S4` | Littelfuse `59170-1-S-00-D` (`C315909`) | +81.0 | 187.70 | 207.70 | Full (`R4` → `GND`) |
-| `J1` | Megastar `ZX-XH2.54-5PWT` (`C7429674`) | +44.0 | 150.70 | 170.70 | 5-pin RA SMD JST-XH (mouth `+Z` up) |
+| `J1` | Megastar `ZX-XH2.54-5PWT` (`C7429674`) | +44.0 | 150.70 | 170.70 | 5-pin RA SMD JST-XH (mouth `+Z` up; mated mouth and pads sealed flush with GE Advanced Silicone 2 before the pour) |
 
 ### `J1` pinout (monotonic, uncrossed to both `J6` and `J7`)
 

@@ -64,7 +64,7 @@
     "HSM-0330": "neofit-ATEU44W",
     "HSM-0331": "pisco-RVFUP1/4-1/4-0.3",
     "HSM-0332": "yzmsz-B0CGS34P93",
-    "HSM-0359": "svling-B0GHNNYVDH",
+    "HSM-0359": "svling-B0GHN4VRPH",
     "HSM-0362": "uxcell-B0F9KKJ22M",
     "HSM-0452": "B0G2XJGZMQ",
     "HSM-0453": "John Guest PI4512F6S female flare adapter, 3/8\" tube × 3/8\" FFL",
@@ -3241,6 +3241,25 @@
         }
       ],
       "href": "https://www.amazon.com/dp/B0GHNNYVDH",
+      "planning": {
+        "root": "HSM-0340",
+        "perUnit": 0,
+        "materialAllowance": 0
+      }
+    },
+    {
+      "id": "svling-B0GHN4VRPH",
+      "name": "SVLING M5 × 100 socket-head screw · 304 stainless",
+      "unit": "ea",
+      "onHand": 0,
+      "incoming": 0,
+      "reserved": 0,
+      "estimated": false,
+      "asOf": "2026-11-29",
+      "basis": "reported",
+      "note": "Selected 304 stainless M5 × 100 closure and Y-seam screws; not yet ordered (acquired black-oxide B0GHNNYVDH packs remain bench/prototype stock).",
+      "sources": [],
+      "href": "https://www.amazon.com/dp/B0GHN4VRPH",
       "planning": {
         "root": "HSM-0340",
         "perUnit": 0,

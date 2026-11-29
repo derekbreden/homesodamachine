@@ -105,10 +105,16 @@ later, at [`/hardware/assembly/cold-core.md`](/hardware/assembly/cold-core.md)
 step 5.
 
 The shroud keeps the discharge side port and spring-chamber bonnet windows
-clear of the foam. Its downward barrel bore opens into a short LLDPE tube,
-which turns once and crosses the cold core’s +Y flank. The tube mouth is cut
-flush with that flank and opens into the enclosure’s west-wall relief chase;
-the chase terminates outside the cabinet.
+clear of the foam. Its flush downward barrel bore opens into a short LLDPE
+tube seated flush with the inside cavity floor (no proud lip to trap
+condensate). The tube drops `2.00 mm` vertically, turns along its `R = 14.0 mm`
+bend arc across the `12.7 mm` west lane, and exits the cold core’s `+Y` flank
+`15.94 mm` below the shroud underside while still pitching `9.3%` (`5.3°`)
+downward at its flush-cut mouth. Across the `0.55 mm` gap it opens into the
+enclosure’s west-wall relief chase (`2.88 mm` below the tube bottom), which
+drops `50.0 mm` vertically and exits outside the cabinet down a `45°` ramp,
+giving a continuous downward path from the cold shroud cavity out of the
+machine.
 
 The cavity is vented during ordinary operation. Its pressure during a relief
 event, and the installed valve’s discharge capacity with this shroud, tube and

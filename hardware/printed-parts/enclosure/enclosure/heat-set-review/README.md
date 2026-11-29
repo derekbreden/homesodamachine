@@ -64,7 +64,7 @@ nominal and minimum thread engagement with the ±0.8 mm screw-length allowance.
 
 A seam-opening load puts the screws in shear at the faces between knuckles: two per lower
 corner and two per upper corner. All four screws are fully threaded
-[SVLING M5×0.8×100, B0GHNNYVDH](https://www.amazon.com/dp/B0GHNNYVDH/).
+[SVLING M5×0.8×100 304 stainless, B0GHN4VRPH](https://www.amazon.com/dp/B0GHN4VRPH).
 Thread crests bear against the printed passages when a joint takes shear. At both heights,
 the head and insert belong to one enclosure half and capture the other half's middle block;
 the screw does not directly compress the middle block axially. The Ø5.6 mm
