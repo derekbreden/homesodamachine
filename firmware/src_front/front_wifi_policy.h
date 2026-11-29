@@ -76,4 +76,65 @@ constexpr const char *kWifiLayerChars[4] = {
     "[]{}#%^*+=_\\|~<>`$&@.,?!'-/",
 };
 
+// Floating key-indicator lifecycle so rapid taps and repeated same-key presses
+// always show a crisp visual pulse above the pressed keycap.
+enum class KeyPopVisual : uint8_t { Hidden, Held, PulseA, PulseB, Linger };
+
+constexpr uint32_t kKeyPopPulseMs = 55;
+constexpr uint32_t kKeyPopLingerMs = 135;
+
+struct KeyPopState {
+  bool visible = false;
+  bool held = false;
+  bool pulseAlt = false;
+  uint16_t keyId = 0xFFFF;
+  uint32_t pulseUntilMs = 0;
+  uint32_t hideAtMs = 0;
+
+  void reset() {
+    visible = false;
+    held = false;
+    keyId = 0xFFFF;
+    pulseUntilMs = 0;
+    hideAtMs = 0;
+  }
+
+  void press(uint16_t id) {
+    visible = true;
+    held = true;
+    keyId = id;
+  }
+
+  void commit(uint16_t id, uint32_t nowMs) {
+    visible = true;
+    held = false;
+    keyId = id;
+    pulseAlt = !pulseAlt;
+    pulseUntilMs = nowMs + kKeyPopPulseMs;
+    hideAtMs = nowMs + kKeyPopLingerMs;
+  }
+
+  void cancelIfHeld() {
+    if (held) reset();
+  }
+
+  KeyPopVisual visual(uint32_t nowMs) const {
+    if (!visible) return KeyPopVisual::Hidden;
+    if (held) return KeyPopVisual::Held;
+    if (int32_t(nowMs - hideAtMs) >= 0) return KeyPopVisual::Hidden;
+    if (int32_t(nowMs - pulseUntilMs) < 0) {
+      return pulseAlt ? KeyPopVisual::PulseA : KeyPopVisual::PulseB;
+    }
+    return KeyPopVisual::Linger;
+  }
+
+  bool tick(uint32_t nowMs) {
+    if (visible && !held && int32_t(nowMs - hideAtMs) >= 0) {
+      reset();
+      return true;
+    }
+    return false;
+  }
+};
+
 }  // namespace front_ui
