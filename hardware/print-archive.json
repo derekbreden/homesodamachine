@@ -1920,6 +1920,12 @@
       "offset": 1322112,
       "sha256": "f70870f90d729cd208fe57f4b71137e3f6845160238b914478b4653e86db3965"
     },
+    "3542cb426c8fb863172f89191221c4bdf563c171": {
+      "archive": "reservoir-potting-well-mark1-ead3fccfc0e72e63.zip",
+      "bytes": 24624452,
+      "offset": 509735,
+      "sha256": "51585810989ff251d7e53da1c708054ab9bce50dfba0a5d9bfba85820d623941"
+    },
     "358a1b070606e9b2d34e69bc63a4b39673ed1d53": {
       "archive": "legacy-print-1-96fff246bf8249b5.zip",
       "offset": 1059027764,
@@ -3011,6 +3017,12 @@
       "offset": 420677548,
       "bytes": 75663,
       "sha256": "1fed4f2de9cb4156c8e23cb700e180efbcfcf4eb1db72e9e31a1aaed52323d5c"
+    },
+    "56f6717cc5a637431f3da8a4cb7835574fc21042": {
+      "archive": "reservoir-potting-well-mark1-ead3fccfc0e72e63.zip",
+      "bytes": 509587,
+      "offset": 74,
+      "sha256": "a4c8083b5055c75ebf9c15981dbcf5576de43a0a1c5fe137b5d82ba6703c7c16"
     },
     "56fcf3479bcda7f6b3509e7338e669b1b9f754a3": {
       "archive": "legacy-print-2-85eb212155f93ace.zip",
@@ -8999,8 +9011,8 @@
     "hardware/printed-parts/cold-core/magnetic-float/all-aero/mark2-print/v2/all-aero-float.3mf": "66954ac45836101d72d2c7d3964db54fd5da05ea",
     "hardware/printed-parts/cold-core/magnetic-float/magnetic-float-aero.3mf": "e4fe27cc38e23710fe276e42efe7e76a1d20f78b",
     "hardware/printed-parts/cold-core/magnetic-float/magnetic-float.3mf": "5c25b6f8d98a54cb5bd503d6f6308512ecf80def",
-    "hardware/printed-parts/cold-core/reservoir/prints/2026-11-28-foiled-seats-mark1/reservoir.gcode.3mf": "c2a42c2f1df5d6c61681b6cb5c4889092e39c7d4",
-    "hardware/printed-parts/cold-core/reservoir/reservoir.3mf": "f412d8af00da811659e2cc24ab2d37e602aae767",
+    "hardware/printed-parts/cold-core/reservoir/prints/2026-11-28-foiled-seats-mark1/reservoir.gcode.3mf": "3542cb426c8fb863172f89191221c4bdf563c171",
+    "hardware/printed-parts/cold-core/reservoir/reservoir.3mf": "56f6717cc5a637431f3da8a4cb7835574fc21042",
     "hardware/printed-parts/drain-readiness/prints/2026-10-10-current-back-top-bridge50-mark1/2026-10-10-current-back-top-tree-bridge50-black-z018-mark1.3mf": "7d3ed9f3606774fcaf426b0579c134c62bf75069",
     "hardware/printed-parts/drain-readiness/prints/2026-10-11-back-top-groove-supports-mark1/2026-10-11-back-top-solid-hosts-local-groove-ribbons-black-z018-mark1.3mf": "a9413e96436e6ca2c13474318e68a78d3a9dd809",
     "hardware/printed-parts/drain-readiness/projects/labels-black-z004-mark2.3mf": "e335b12efd3f97ca1932fb223d39ba4dc1af20f4",
