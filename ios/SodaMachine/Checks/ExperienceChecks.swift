@@ -19,6 +19,7 @@ enum ExperienceChecks {
         runHistoryChecks(check)
         runNoticeChecks(check)
         runCoolingChecks(check)
+        LanProtocolChecks.run(check)
 
         for failure in failures { print("FAIL: \(failure)") }
         print("\(count - failures.count)/\(count) experience checks passed")

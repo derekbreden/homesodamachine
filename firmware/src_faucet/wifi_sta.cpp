@@ -10,6 +10,8 @@
 #include <string.h>
 
 #include "base_link.h"
+#include "ble_link.h"
+#include "lan_link.h"
 #include "wifi_policy.h"
 
 namespace {
@@ -93,6 +95,10 @@ TaskHandle_t workerHandle = nullptr;
 bool workerStarting = false;
 bool eventsRegistered = false;
 
+// Last Wi-Fi reachability hint pushed to connected BLE peers (Core 1 only).
+bool lastHintUp = false;
+uint32_t lastHintIp = 0;
+
 void markStatusDirtyLocked() {
   ++s.statusSeq;
   s.statusDirty = true;
@@ -143,6 +149,7 @@ uint8_t mapAuthMode(wifi_auth_mode_t mode) {
 }
 
 void powerOffRadio() {
+  lanLinkStopSync();
   if (WiFi.getMode() != WIFI_OFF) {
     esp_wifi_scan_stop();
     WiFi.scanDelete();
@@ -336,6 +343,8 @@ void runConnect() {
   markStatusDirtyLocked();
   portEXIT_CRITICAL(&stateMux);
 
+  lanLinkStopSync();
+
   WiFi.persistent(false);
   WiFi.setAutoReconnect(false);
   WiFi.mode(WIFI_STA);
@@ -447,6 +456,7 @@ void runConnect() {
     const uint8_t ch = static_cast<uint8_t>(WiFi.channel());
     const uint32_t now = millis();
 
+    bool enteredConnected = false;
     portENTER_CRITICAL(&stateMux);
     s.attemptTracking = false;
     if (!s.suspended && !s.forgetPending && s.cmdSeq == startSeq) {
@@ -461,8 +471,12 @@ void runConnect() {
       s.lastMonitorMs = now;
       s.lastRssiReportMs = now;
       markStatusDirtyLocked();
+      enteredConnected = true;
     }
     portEXIT_CRITICAL(&stateMux);
+    if (enteredConnected && ip != 0) {
+      lanLinkStart(ip);
+    }
     return;
   }
 
@@ -544,6 +558,7 @@ void monitorConnected() {
     portEXIT_CRITICAL(&stateMux);
 
     if (dropped) {
+      lanLinkStopSync();
       powerOffRadio();
     }
     return;
@@ -552,9 +567,11 @@ void monitorConnected() {
   const int8_t newRssi = static_cast<int8_t>(WiFi.RSSI());
   const uint8_t newCh = static_cast<uint8_t>(WiFi.channel());
 
+  bool ipChanged = false;
   portENTER_CRITICAL(&stateMux);
   if (s.state == WIFI_STATE_CONNECTED) {
     s.lastMonitorMs = now;
+    ipChanged = (ip != s.ip && ip != 0);
     const int delta = abs(static_cast<int>(newRssi) - static_cast<int>(s.rssi));
     if (delta >= kRssiReportDeltaDbm || newCh != s.channel || ip != s.ip ||
         (now - s.lastRssiReportMs >= kRssiPeriodicMs)) {
@@ -566,6 +583,9 @@ void monitorConnected() {
     }
   }
   portEXIT_CRITICAL(&stateMux);
+  if (ipChanged) {
+    lanLinkStart(ip);
+  }
 }
 
 void workerTask(void *) {
@@ -603,6 +623,7 @@ void workerTask(void *) {
 
     if (isSuspended) {
       if (needSuspendCleanup) {
+        lanLinkStopSync();
         if (WiFi.getMode() != WIFI_OFF) {
           esp_wifi_scan_stop();
           WiFi.scanDelete();
@@ -1033,6 +1054,18 @@ void wifiStaOnLinkConnected() {
 }
 
 void wifiStaService() {
+  {
+    WifiStatusPayload cur{};
+    wifiStaFillStatus(cur);
+    const bool wifiUp = (cur.state == WIFI_STATE_CONNECTED && cur.ip != 0);
+    const uint32_t curIp = wifiUp ? cur.ip : 0;
+    if (wifiUp != lastHintUp || curIp != lastHintIp) {
+      lastHintUp = wifiUp;
+      lastHintIp = curIp;
+      bleLinkOnWifiHint(wifiUp, curIp);
+    }
+  }
+
   // Drain completed scan items before publishing the status frame that carries
   // the matching scanGen, retrying across ticks if TinyProto's window fills.
   for (;;) {

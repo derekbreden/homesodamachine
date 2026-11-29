@@ -115,6 +115,10 @@ final class KnownMachine: Identifiable {
     /// A name given while the machine was out of earshot, sent when it is next
     /// in it.
     var pendingName: String?
+    /// Last LAN address seen for this machine, cached to speed up Wi-Fi
+    /// reconnects alongside Bonjour discovery.
+    var lastLanHost: String?
+    var lastLanPort: UInt16?
 
     /// The peripheral id the system lists this machine under, once it has
     /// handed the machine to this app: added through its sheet, or carried
@@ -243,6 +247,8 @@ struct MachineRecord: Codable {
     var lastSeen: Date?
     var lastConnected: Date?
     var pendingName: String?
+    var lastLanHost: String?
+    var lastLanPort: UInt16?
     var accessoryID: String?
     var accessoryName: String?
     var versions: MachineVersions
@@ -268,6 +274,8 @@ struct MachineRecord: Codable {
         lastSeen = m.lastSeen
         lastConnected = m.lastConnected
         pendingName = m.pendingName
+        lastLanHost = m.lastLanHost
+        lastLanPort = m.lastLanPort
         accessoryID = m.accessoryID
         accessoryName = m.accessoryName
         versions = m.versions
@@ -287,6 +295,8 @@ struct MachineRecord: Codable {
         m.lastSeen = lastSeen
         m.lastConnected = lastConnected
         m.pendingName = pendingName
+        m.lastLanHost = lastLanHost
+        m.lastLanPort = lastLanPort
         m.accessoryID = accessoryID
         m.accessoryName = accessoryName
         m.versions = versions
@@ -457,6 +467,12 @@ final class MachineDirectory {
             twin.lastSeen = later(m.lastSeen, twin.lastSeen)
             twin.lastConnected = later(m.lastConnected, twin.lastConnected)
             twin.pendingName = m.pendingName ?? twin.pendingName
+            if let host = m.lastLanHost, !host.isEmpty {
+                twin.lastLanHost = host
+                twin.lastLanPort = m.lastLanPort ?? twin.lastLanPort
+            } else if twin.lastLanPort == nil {
+                twin.lastLanPort = m.lastLanPort
+            }
             // The system's listing goes with the record that is kept: a
             // machine handed over again is the newer listing.
             if let listed = m.accessoryID {

@@ -124,7 +124,8 @@ struct MachineNotices: View {
             Notice(title: "Turn on Bluetooth", message: "Bluetooth connects this device to your machine.",
                    icon: "antenna.radiowaves.left.and.right.slash")
         } else if !ble.linked && !ble.demoMode && ble.appliance.status != nil {
-            Notice(title: "Last known readings", message: "Bring your device near the machine to make changes.")
+            Notice(title: "Last known readings",
+                   message: LanTransportDecision.offlineNoticeMessage(hasLanCredential: ble.hasLanCredential(for: ble.current)))
         }
         if ble.linked && ble.bridgeMissing {
             VStack(spacing: 12) {

@@ -15,6 +15,7 @@ extension BLEManager {
         guard let report = TrustReport(payload) else { return }
         let previous = trust
         trust = report.standing
+        defer { maybeRequestLanCredential() }
         // Trust itself is authoritative even if an acknowledgement was lost.
         if report.standing == .trusted {
             if trustAsk != nil { completeTrust(.trusted) }
@@ -60,7 +61,7 @@ extension BLEManager {
     /// Matching callers share one request; repeated edits never restart its timer.
     func requestTrust(_ reason: TrustReason, channel: Int? = nil, quiet: Bool = false) async -> TrustOutcome {
         if demoMode || trust == .trusted { return .trusted }
-        guard linked, connectedPeripheral != nil else { return .lostLink }
+        guard linked, hasActiveLink else { return .lostLink }
         guard trustForeground, trustContext != nil else { return .canceled }
         if let ask = trustAsk,
            ask.machine == current?.id, ask.link == linkGeneration, ask.context == trustContext {

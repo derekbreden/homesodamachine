@@ -7,8 +7,11 @@
 #include "ble_ota.h"
 #include "ble_image.h"
 #include "fw_version.h"
+#include "lan_link.h"
+#include "lan_protocol.h"
 #include "phone_bridge.h"
 #include "phone_trust.h"
+#include "wifi_sta.h"
 
 // NimBLE's own permission for every subscription it registers.
 extern "C" void ble_gatts_set_clt_cfg_perm_flags(uint8_t flags);
@@ -32,8 +35,10 @@ static const uint8_t BLE_TEXT = 0x01;
 
 static NimBLEServer         *server = nullptr;
 static NimBLECharacteristic *txChar = nullptr;
-/// Any phone on. loop()'s, from the links below.
-static bool                  connected = false;
+/// Any phone on (BLE or LAN). loop()'s, from the links below.
+static bool                  anyConnected = false;
+/// Any BLE phone on. Drives BLE advertising interval and status.
+static bool                  bleConnected = false;
 /// What `adv->start()` last said, which is not the same as the stack existing.
 static bool                  advertising = false;
 /// A radio-bench run has BLE off the air, and nothing here puts it back.
@@ -70,15 +75,53 @@ static uint32_t        versionsAskedAtMs = 0;
 // board that is usually keeping up.
 static const uint16_t RX_FRAME = 560;   // one full MTU's worth, and room over
 static const uint8_t  RX_RING  = 12;
+static_assert(RX_FRAME == LAN_MAX_FRAME, "RX_FRAME must match LAN_MAX_FRAME");
 struct RxFrame {
   uint16_t len;
   uint16_t conn;   // the link it arrived on
   uint8_t  data[RX_FRAME];
 };
+static portMUX_TYPE rxMux = portMUX_INITIALIZER_UNLOCKED;
 static RxFrame ring[RX_RING];
-static volatile uint8_t rxHead = 0;   // the radio task writes here
+static volatile uint8_t rxHead = 0;   // NimBLE and Core-0 LAN write here
 static volatile uint8_t rxTail = 0;   // loop() reads from here
 static uint32_t stageDrops = 0;
+
+static bool stageRxFrame(uint16_t conn, const uint8_t *data, uint16_t len) {
+  if ((len && !data) || len > RX_FRAME) {
+    portENTER_CRITICAL(&rxMux);
+    ++stageDrops;
+    portEXIT_CRITICAL(&rxMux);
+    return false;
+  }
+  bool ok = false;
+  portENTER_CRITICAL(&rxMux);
+  const uint8_t next = static_cast<uint8_t>((rxHead + 1) % RX_RING);
+  if (next != rxTail) {
+    if (len) memcpy(ring[rxHead].data, data, len);
+    ring[rxHead].len = len;
+    ring[rxHead].conn = conn;
+    rxHead = next;
+    ok = true;
+  } else {
+    ++stageDrops;
+  }
+  portEXIT_CRITICAL(&rxMux);
+  return ok;
+}
+
+uint8_t bleLinkRxSpace() {
+  portENTER_CRITICAL(&rxMux);
+  const uint8_t used = static_cast<uint8_t>((rxHead + RX_RING - rxTail) % RX_RING);
+  portEXIT_CRITICAL(&rxMux);
+  const uint8_t cap = static_cast<uint8_t>(RX_RING - 1);
+  return used < cap ? static_cast<uint8_t>(cap - used) : 0;
+}
+
+bool bleLinkLanStageRx(uint16_t handle, const uint8_t *data, uint16_t len) {
+  if (!lan_policy::isLanHandle(handle)) return false;
+  return stageRxFrame(handle, data, len);
+}
 
 // ── The links, and the one that is the session ───────────────────────────
 //
@@ -103,11 +146,13 @@ struct Link {
   bool     bonded;   // encrypted under a bond, so `id` names the phone
   PhoneId  id;       // the phone's identity address, which a bond resolves
 };
+static constexpr size_t MAX_LINKS = CONFIG_BT_NIMBLE_MAX_CONNECTIONS + LAN_MAX_LINKS;
 static portMUX_TYPE linksMux = portMUX_INITIALIZER_UNLOCKED;
-static Link         links[CONFIG_BT_NIMBLE_MAX_CONNECTIONS];
+static Link         links[MAX_LINKS];
 static uint32_t     linkGen = 0;
 
-static uint8_t  linkCount = 0;   // loop()'s, from settleLinks
+static uint8_t  bleLinkCount = 0;    // loop()'s, BLE-only (for advertising room)
+static uint8_t  totalLinkCount = 0;  // loop()'s, BLE + LAN
 static uint16_t session = BLE_HS_CONN_HANDLE_NONE;
 static uint32_t sessionGen = 0;
 /// The link whose frame is being handled, while dispatchFrame runs.
@@ -122,8 +167,39 @@ static void linkUp(uint16_t handle) {
   portENTER_CRITICAL(&linksMux);
   for (Link &l : links) {
     if (l.handle != BLE_HS_CONN_HANDLE_NONE) continue;
-    l = {handle, 23, ++linkGen, false, false, {}};
+    uint32_t gen = ++linkGen;
+    if (gen == 0) gen = ++linkGen;
+    l = {handle, 23, gen, false, false, {}};
     break;
+  }
+  portEXIT_CRITICAL(&linksMux);
+}
+
+uint32_t bleLinkLanUp(uint16_t handle, const PhoneId &id) {
+  if (!lan_policy::isLanHandle(handle)) return 0;
+  uint32_t gen = 0;
+  portENTER_CRITICAL(&linksMux);
+  for (Link &l : links) {
+    if (l.handle == handle) l.handle = BLE_HS_CONN_HANDLE_NONE;
+  }
+  for (Link &l : links) {
+    if (l.handle != BLE_HS_CONN_HANDLE_NONE) continue;
+    gen = ++linkGen;
+    if (gen == 0) gen = ++linkGen;
+    l = {handle, LAN_LINK_MTU, gen, true, true, id};
+    break;
+  }
+  portEXIT_CRITICAL(&linksMux);
+  return gen;
+}
+
+void bleLinkLanDown(uint16_t handle, uint32_t gen) {
+  if (!lan_policy::isLanHandle(handle)) return;
+  portENTER_CRITICAL(&linksMux);
+  for (Link &l : links) {
+    if (l.handle == handle && l.gen == gen) {
+      l.handle = BLE_HS_CONN_HANDLE_NONE;
+    }
   }
   portEXIT_CRITICAL(&linksMux);
 }
@@ -194,7 +270,7 @@ struct Standing {
   uint32_t sinceMs;   // when this connection came up
   uint8_t  trustTag;  // its last admitted client attempt, for unsolicited state
 };
-static Standing standing[CONFIG_BT_NIMBLE_MAX_CONNECTIONS];
+static Standing standing[MAX_LINKS];
 
 static uint8_t standingOf(uint16_t handle, uint32_t gen) {
   for (const Standing &s : standing)
@@ -204,19 +280,49 @@ static uint8_t standingOf(uint16_t handle, uint32_t gen) {
 
 static bool fits(uint16_t len, uint16_t mtu);
 
+static bool sendFrameToLink(const Link &l, const uint8_t *frame, uint16_t frameLen) {
+  if (l.handle == BLE_HS_CONN_HANDLE_NONE || frameLen < 3) return false;
+  if (!fits(static_cast<uint16_t>(frameLen - 3), l.mtu)) return false;
+  if (lan_policy::isLanHandle(l.handle)) {
+    return lanLinkSend(l.handle, l.gen, frame, frameLen);
+  }
+  if (!txChar) return false;
+  txChar->setValue(frame, frameLen);
+  return txChar->notify(l.handle);
+}
+
 // One frame to one link, while it is still the same connection.
 static bool notifyLink(uint16_t handle, uint32_t gen, uint8_t type, const void *data, uint16_t len) {
-  if (!txChar) return false;
   Link l;
-  if (!linkFind(handle, l) || l.gen != gen || !fits(len, l.mtu)) return false;
-  uint8_t frame[3 + 16];
+  if (!linkFind(handle, l) || l.gen != gen) return false;
+  uint8_t frame[3 + 64];
   if (len > sizeof(frame) - 3) return false;
   frame[0] = type;
   frame[1] = (uint8_t)(len & 0xFF);
   frame[2] = (uint8_t)(len >> 8);
-  memcpy(frame + 3, data, len);
-  txChar->setValue(frame, 3 + len);
-  return txChar->notify(handle);
+  if (len) memcpy(frame + 3, data, len);
+  return sendFrameToLink(l, frame, (uint16_t)(3 + len));
+}
+
+static void sendLanHintTo(uint16_t handle, uint32_t gen, bool wifiUp, uint32_t ip) {
+  BleLanHintPayload hint{};
+  hint.flags = (wifiUp && ip != 0) ? LAN_HINT_F_WIFI_UP : 0;
+  hint.protoVer = LAN_PROTO_VER;
+  hint.port = LAN_TCP_PORT;
+  hint.ip = (wifiUp && ip != 0) ? ip : 0;
+  notifyLink(handle, gen, BLE_FRAME_LAN_HINT, &hint, sizeof(hint));
+}
+
+void bleLinkOnWifiHint(bool wifiUp, uint32_t ip) {
+  Link now[MAX_LINKS];
+  portENTER_CRITICAL(&linksMux);
+  memcpy(now, links, sizeof(now));
+  portEXIT_CRITICAL(&linksMux);
+  for (const Link &l : now) {
+    if (l.handle == BLE_HS_CONN_HANDLE_NONE) continue;
+    if (lan_policy::isLanHandle(l.handle)) continue;
+    sendLanHintTo(l.handle, l.gen, wifiUp, ip);
+  }
 }
 
 static void rememberTrustTag(uint16_t handle, uint32_t gen, uint8_t tag) {
@@ -245,7 +351,7 @@ static void sendTrust(uint16_t handle, uint32_t gen, uint8_t outcome, int incomi
 
 static void settleStanding(const Link *now) {
   const uint32_t trustGen = phoneTrustGeneration();
-  for (size_t i = 0; i < CONFIG_BT_NIMBLE_MAX_CONNECTIONS; i++) {
+  for (size_t i = 0; i < MAX_LINKS; i++) {
     const Link &l = now[i];
     Standing &s = standing[i];
     if (l.handle == BLE_HS_CONN_HANDLE_NONE) {
@@ -254,12 +360,21 @@ static void settleStanding(const Link *now) {
     }
     const bool fresh = s.handle != l.handle || s.gen != l.gen;
     if (!fresh && s.secured == l.secured && s.bonded == l.bonded && s.trustGen == trustGen) continue;
+    const bool isLan = lan_policy::isLanHandle(l.handle);
+    if (!isLan && l.secured && l.bonded && (fresh || !s.secured || !s.bonded)) {
+      phoneTrustSyncBond(l.id);
+    }
     if (l.secured && (fresh || !s.secured)) {
       char line[64];
-      snprintf(line, sizeof(line), "BLE: phone %02X%02X%02X%02X%02X%02X %s after %lu ms",
-               l.id.addr[5], l.id.addr[4], l.id.addr[3], l.id.addr[2], l.id.addr[1], l.id.addr[0],
-               l.bonded ? "bonded" : "did not bond",
-               (unsigned long)(fresh ? 0 : millis() - s.sinceMs));
+      if (isLan) {
+        snprintf(line, sizeof(line), "LAN: phone %02X%02X%02X%02X%02X%02X connected",
+                 l.id.addr[5], l.id.addr[4], l.id.addr[3], l.id.addr[2], l.id.addr[1], l.id.addr[0]);
+      } else {
+        snprintf(line, sizeof(line), "BLE: phone %02X%02X%02X%02X%02X%02X %s after %lu ms",
+                 l.id.addr[5], l.id.addr[4], l.id.addr[3], l.id.addr[2], l.id.addr[1], l.id.addr[0],
+                 l.bonded ? "bonded" : "did not bond",
+                 (unsigned long)(fresh ? 0 : millis() - s.sinceMs));
+      }
       baseLinkSay(line);
     }
     const uint8_t state = !l.bonded ? TRUST_STATE_UNPAIRED
@@ -291,21 +406,24 @@ void bleLinkTrustEnded(uint16_t handle, uint32_t gen, uint8_t outcome) {
 // Once a pass, before anything is sent: which links are up, whether the
 // session is still one of them, and the MTU frames are sized to.
 static void settleLinks() {
-  Link now[CONFIG_BT_NIMBLE_MAX_CONNECTIONS];
+  Link now[MAX_LINKS];
   portENTER_CRITICAL(&linksMux);
   memcpy(now, links, sizeof(now));
   portEXIT_CRITICAL(&linksMux);
 
   const Link *first = nullptr;
   const Link *held = nullptr;
-  linkCount = 0;
+  bleLinkCount = 0;
+  totalLinkCount = 0;
   for (const Link &l : now) {
     if (l.handle == BLE_HS_CONN_HANDLE_NONE) continue;
-    ++linkCount;
+    ++totalLinkCount;
+    if (!lan_policy::isLanHandle(l.handle)) ++bleLinkCount;
     if (!first) first = &l;
     if (l.handle == session && l.gen == sessionGen) held = &l;
   }
-  connected = first != nullptr;
+  bleConnected = bleLinkCount > 0;
+  anyConnected = totalLinkCount > 0;
 
   if (session != BLE_HS_CONN_HANDLE_NONE && !held) {
     // What was in flight was the phone's that left, and no one else's.
@@ -387,41 +505,42 @@ static void readAskedOn(uint16_t handle) {
 static bool fits(uint16_t len, uint16_t mtu) { return (uint32_t)len + 3 <= (uint32_t)mtu - 3; }
 
 static bool notify(uint8_t type, const void *data, uint16_t len) {
-  if (!txChar) return false;
   uint8_t frame[3 + 560];
   if (len > sizeof(frame) - 3) return false;
   frame[0] = type;
   frame[1] = (uint8_t)(len & 0xFF);
   frame[2] = (uint8_t)(len >> 8);
   if (len) memcpy(frame + 3, data, len);
-  txChar->setValue(frame, 3 + len);
+  const uint16_t frameLen = (uint16_t)(3 + len);
 
   if (replyTo != BLE_HS_CONN_HANDLE_NONE && !everyoneFrame(type)) {
     Link l;
-    if (!linkFind(replyTo, l) || !fits(len, l.mtu)) return false;
-    return txChar->notify(replyTo);
+    if (!linkFind(replyTo, l)) return false;
+    return sendFrameToLink(l, frame, frameLen);
   }
 
   if (type == BLE_FRAME_IMG_PIX) {
     Link l;
-    if (!linkFind(reader, l) || l.gen != readerGen || !fits(len, l.mtu)) return false;
-    return txChar->notify(reader);
+    if (!linkFind(reader, l) || l.gen != readerGen) return false;
+    return sendFrameToLink(l, frame, frameLen);
   }
 
   if (sessionFrame(type)) {
-    if (session == BLE_HS_CONN_HANDLE_NONE || !fits(len, linkMtu)) return false;
-    return txChar->notify(session);
+    if (session == BLE_HS_CONN_HANDLE_NONE) return false;
+    Link l;
+    if (!linkFind(session, l) || l.gen != sessionGen) return false;
+    return sendFrameToLink(l, frame, frameLen);
   }
 
-  Link now[CONFIG_BT_NIMBLE_MAX_CONNECTIONS];
+  Link now[MAX_LINKS];
   portENTER_CRITICAL(&linksMux);
   memcpy(now, links, sizeof(now));
   portEXIT_CRITICAL(&linksMux);
   bool took = false;
   for (const Link &l : now) {
-    if (l.handle == BLE_HS_CONN_HANDLE_NONE || !fits(len, l.mtu)) continue;
-    const bool sent = txChar->notify(l.handle);
-    if (l.handle == session) took = sent;
+    if (l.handle == BLE_HS_CONN_HANDLE_NONE) continue;
+    const bool sent = sendFrameToLink(l, frame, frameLen);
+    if (l.handle == session && l.gen == sessionGen) took = sent;
   }
   return took;
 }
@@ -431,32 +550,31 @@ static void sayToPhone(const char *text) { notify(BLE_TEXT, text, (uint16_t)strl
 
 bool bleLinkDeliver(uint16_t handle, uint32_t gen, uint8_t reqId, uint8_t type,
                     const void *body, uint16_t len) {
-  if (!txChar) return false;
   uint8_t frame[3 + sizeof(BridgeHeader) + 64];
   if (len > sizeof(frame) - 3 - sizeof(BridgeHeader)) return false;
   const uint16_t plen = (uint16_t)(sizeof(BridgeHeader) + len);
+  const uint16_t frameLen = (uint16_t)(3 + plen);
   frame[0] = BLE_FRAME_MACHINE;
   frame[1] = (uint8_t)(plen & 0xFF);
   frame[2] = (uint8_t)(plen >> 8);
   frame[3] = reqId;
   frame[4] = type;
   if (len) memcpy(frame + 3 + sizeof(BridgeHeader), body, len);
-  txChar->setValue(frame, 3 + plen);
 
   if (handle != BLE_LINK_EVERY) {
     Link l;
-    if (!linkFind(handle, l) || l.gen != gen || !fits(plen, l.mtu)) return false;
-    return txChar->notify(handle);
+    if (!linkFind(handle, l) || l.gen != gen) return false;
+    return sendFrameToLink(l, frame, frameLen);
   }
 
-  Link now[CONFIG_BT_NIMBLE_MAX_CONNECTIONS];
+  Link now[MAX_LINKS];
   portENTER_CRITICAL(&linksMux);
   memcpy(now, links, sizeof(now));
   portEXIT_CRITICAL(&linksMux);
   bool took = false;
   for (const Link &l : now) {
-    if (l.handle == BLE_HS_CONN_HANDLE_NONE || !fits(plen, l.mtu)) continue;
-    took = txChar->notify(l.handle) || took;
+    if (l.handle == BLE_HS_CONN_HANDLE_NONE) continue;
+    took = sendFrameToLink(l, frame, frameLen) || took;
   }
   return took;
 }
@@ -585,8 +703,8 @@ static bool pushPayloads() {
 static void applyAdvertising() {
   NimBLEAdvertising *adv = NimBLEDevice::getAdvertising();
   adv->stop();
-  adv->setMinInterval(connected ? 640 : 0);   // 0.625 ms units; 0 is the stack's default
-  adv->setMaxInterval(connected ? 800 : 0);
+  adv->setMinInterval(bleConnected ? 640 : 0);   // 0.625 ms units; 0 is the stack's default
+  adv->setMaxInterval(bleConnected ? 800 : 0);
 
   char name[32];
   advertisedName(name, sizeof(name));
@@ -606,6 +724,9 @@ void bleLinkOnIdentity(const IdentityPayload &id) {
                   id.model, id.unit[0], id.unit[1], id.unit[2],
                   id.name[0] ? id.name : "(unset)");
     applyAdvertising();
+    char advName[32];
+    advertisedName(advName, sizeof(advName));
+    lanLinkUpdateIdentity(id.unit, id.model, advName);
   }
   // Every answer reaches the phone, not only a changed one: a name it just sent
   // is confirmed whether or not it differs from the one the machine had.
@@ -635,12 +756,7 @@ class RxCB : public NimBLECharacteristicCallbacks {
   void onWrite(NimBLECharacteristic *chr, NimBLEConnInfo &info) override {
     secureFrom(info);
     NimBLEAttValue raw = chr->getValue();
-    const uint8_t next = (uint8_t)((rxHead + 1) % RX_RING);
-    if (raw.length() > RX_FRAME || next == rxTail) { ++stageDrops; return; }
-    memcpy(ring[rxHead].data, raw.data(), raw.length());
-    ring[rxHead].len = (uint16_t)raw.length();
-    ring[rxHead].conn = info.getConnHandle();
-    rxHead = next;   // last, so a reader never sees a frame before its bytes
+    stageRxFrame(info.getConnHandle(), raw.data(), (uint16_t)raw.length());
   }
 };
 
@@ -678,11 +794,12 @@ class ServerCB : public NimBLEServerCallbacks {
 void bleLinkBegin() {
   for (Link &l : links) l.handle = BLE_HS_CONN_HANDLE_NONE;
   for (Standing &s : standing) s.handle = BLE_HS_CONN_HANDLE_NONE;
-  phoneTrustBegin();
 
   char name[32];
   advertisedName(name, sizeof(name));
   NimBLEDevice::init(name);
+  // Load trusted phones and prune stale LAN keys only after NimBLE's bond store is live.
+  phoneTrustBegin();
   NimBLEDevice::setMTU(517);
   NimBLEDevice::setPower(ESP_PWR_LVL_P9);
   // Bonded, Secure Connections, and no passkey: the faucet has no keypad and
@@ -824,23 +941,55 @@ static void dispatchFrame(const uint8_t *work, uint16_t len) {
   if (3 + plen > len) return;
   const uint8_t *payload = work + 3;
 
-  // THE PHONE IS A FINGER ON THIS MACHINE. Someone holding it is someone using
-  // the machine, so anything it says holds both glasses lit exactly the way a
-  // touch does. The main board owns the only sleep clock either display has,
-  // and MSG_TOUCH is already what it reads as presence — so this needs no new
-  // message and no phone change, only for the traffic to be counted.
-  //
-  // Once a second. An upload delivers hundreds of frames a second down this
-  // same wire, and the window one touch holds open is sixty.
-  const uint32_t now = millis();
-  if (now - lastTouchTxMs >= 1000) {
-    lastTouchTxMs = now;
-    baseLinkTouched();
-  }
-
   Link from;
   if (!linkFind(replyTo, from)) return;
-  if (changesMachine(type, payload, plen) &&
+  const bool fromLan = lan_policy::isLanHandle(from.handle);
+
+  // Keepalive echo on either transport; never wakes the kitchen displays.
+  if (type == BLE_FRAME_PING) {
+    const uint16_t echoLen = plen > 16 ? 16 : plen;
+    notifyLink(from.handle, from.gen, BLE_FRAME_PONG, payload, echoLen);
+    return;
+  }
+
+  const bool mutates = changesMachine(type, payload, plen);
+
+  // THE PHONE IS A FINGER ON THIS MACHINE. Over BLE anything it says holds both
+  // glasses lit; over LAN only interactive mutations and trust prompts wake the
+  // kitchen displays so passive reads across the house leave them dim.
+  const bool shouldWake = !fromLan ||
+      lan_policy::shouldWakeDisplayOnLan(type, mutates, BLE_FRAME_TRUST_ASK, BLE_FRAME_IMG_ABORT);
+  if (shouldWake) {
+    const uint32_t now = millis();
+    if (now - lastTouchTxMs >= 1000) {
+      lastTouchTxMs = now;
+      baseLinkTouched();
+    }
+  }
+
+  // Provision per-bond LAN credentials exclusively over an encrypted, bonded BLE link.
+  if (type == BLE_FRAME_LAN_CRED_REQ) {
+    if (fromLan) return;
+    BleLanCredPayload resp{};
+    resp.protoVer = LAN_PROTO_VER;
+    resp.port = LAN_TCP_PORT;
+    if (from.secured && from.bonded &&
+        phoneTrustLanKeyForBond(from.id, resp.keyId, resp.secret)) {
+      resp.flags = LAN_CRED_F_VALID;
+      WifiStatusPayload wst{};
+      wifiStaFillStatus(wst);
+      if (wst.state == WIFI_STATE_CONNECTED && wst.ip != 0) {
+        resp.flags |= LAN_CRED_F_WIFI_UP;
+        resp.ip = wst.ip;
+      }
+    }
+    notifyLink(from.handle, from.gen, BLE_FRAME_LAN_CRED, &resp, sizeof(resp));
+    volatile uint8_t *p = reinterpret_cast<volatile uint8_t *>(&resp);
+    for (size_t i = 0; i < sizeof(resp); ++i) p[i] = 0;
+    return;
+  }
+
+  if (mutates &&
       standingOf(from.handle, from.gen) != TRUST_STATE_TRUSTED) {
     refuseUntrusted(from, type, payload, plen);
     return;
@@ -859,6 +1008,11 @@ static void dispatchFrame(const uint8_t *work, uint16_t len) {
     sendVersions();
     sendBridgeVersion();
     sendTrust(from.handle, from.gen, TRUST_OUTCOME_NONE);
+    WifiStatusPayload wst{};
+    wifiStaFillStatus(wst);
+    if (wst.state == WIFI_STATE_CONNECTED && wst.ip != 0) {
+      sendLanHintTo(from.handle, from.gen, true, wst.ip);
+    }
     versionsAskedAtMs = 0;   // and ask the main board again, in case it has news
     return;
   }
@@ -920,7 +1074,7 @@ void bleLinkService() {
   // leaves behind: the controller stopped advertising to take the connection,
   // and the host told nobody about either the connection or its end.
   if (!quiet) {
-    const bool room = linkCount < CONFIG_BT_NIMBLE_MAX_CONNECTIONS;
+    const bool room = bleLinkCount < CONFIG_BT_NIMBLE_MAX_CONNECTIONS;
     const bool onAir = !room || NimBLEDevice::getAdvertising()->isAdvertising();
     if (onAir) offAirSinceMs = 0;
     else if (!offAirSinceMs) offAirSinceMs = millis() | 1;
@@ -932,7 +1086,7 @@ void bleLinkService() {
       // Through applyAdvertising even when already on air: a phone arriving or
       // leaving changes the pace it advertises at.
       if (room) applyAdvertising();
-      if (room && stranded && !connected) {
+      if (room && stranded && !bleConnected) {
         char line[64];
         snprintf(line, sizeof(line), "BLE: found off air with no phone, advertising again (%lu)",
                  (unsigned long)++offAirRestarts);
@@ -950,32 +1104,56 @@ void bleLinkService() {
   }
 
   // Boards reboot into new images, so this is asked for again rather than once.
-  if (millis() - versionsAskedAtMs >= (connected ? 5000UL : 30000UL)) {
+  if (millis() - versionsAskedAtMs >= (anyConnected ? 5000UL : 30000UL)) {
     versionsAskedAtMs = millis();
     baseLinkSendOtaSrc(MSG_VERSIONS_QUERY, nullptr, 0);
   }
 
-  // Everything the radio left, not one frame. Draining one per pass is what
+  // Everything the radio or LAN left, not one frame. Draining one per pass is what
   // made this board's own loop the ceiling on how fast a picture could arrive.
-  while (rxTail != rxHead) {
-    const RxFrame &f = ring[rxTail];
-    const bool owns = heardFrom(f.conn);
-    replyTo = f.conn;
-    if (owns || f.len < 3 || !transferFrame(f.data[0])) {
+  // Re-settle links right before draining so a Core-0 LAN client that finished
+  // authentication since line 1062 already has its standing settled before its
+  // first frame (e.g. IDENTITY) is dispatched.
+  {
+    bool hasRx = false;
+    portENTER_CRITICAL(&rxMux);
+    hasRx = (rxTail != rxHead);
+    portEXIT_CRITICAL(&rxMux);
+    if (hasRx) settleLinks();
+  }
+  for (;;) {
+    static uint8_t work[RX_FRAME];
+    uint16_t conn = BLE_HS_CONN_HANDLE_NONE;
+    uint16_t flen = 0;
+    bool have = false;
+    portENTER_CRITICAL(&rxMux);
+    if (rxTail != rxHead) {
+      const RxFrame &f = ring[rxTail];
+      conn = f.conn;
+      flen = f.len;
+      if (flen) memcpy(work, f.data, flen);
+      rxTail = static_cast<uint8_t>((rxTail + 1) % RX_RING);
+      have = true;
+    }
+    portEXIT_CRITICAL(&rxMux);
+    if (!have) break;
+
+    const bool owns = heardFrom(conn);
+    replyTo = conn;
+    if (owns || flen < 3 || !transferFrame(work[0])) {
       // A read the board refused leaves the one already running where it was.
       const uint32_t readsBefore = bleImageReadsBegun();
-      dispatchFrame(f.data, f.len);
-      if (bleImageReadsBegun() != readsBefore) readAskedOn(f.conn);
-    } else if (f.data[0] == BLE_FRAME_IMG_BEGIN && f.len >= 4) {
+      dispatchFrame(work, flen);
+      if (bleImageReadsBegun() != readsBefore) readAskedOn(conn);
+    } else if (work[0] == BLE_FRAME_IMG_BEGIN && flen >= 4) {
       // FAILED rather than TAKING: the phone reads TAKING as "send from here".
-      BleImgAck ack{f.data[3], BLE_IMG_FAILED, BLE_IMG_ERR_BUSY, 0};
+      BleImgAck ack{work[3], BLE_IMG_FAILED, BLE_IMG_ERR_BUSY, 0};
       notify(BLE_FRAME_IMG_ACK, &ack, sizeof(ack));
-    } else if (f.data[0] == BLE_FRAME_OTA_BEGIN) {
+    } else if (work[0] == BLE_FRAME_OTA_BEGIN) {
       OtaStatePayload st{OTA_STATE_FAILED, OTA_ERR_BUSY, 0};
       notify(BLE_FRAME_OTA_END, &st, sizeof(st));
     }
     replyTo = BLE_HS_CONN_HANDLE_NONE;
-    rxTail = (uint8_t)((rxTail + 1) % RX_RING);
   }
 }
 
@@ -991,18 +1169,21 @@ void bleLinkQuiet(bool off) {
   }
 }
 
-bool bleLinkConnected() { return connected; }
+bool bleLinkConnected() { return anyConnected; }
 
 void bleLinkFillStatus(BleStatusPayload &out) {
   // ON AIR, which is what a phone in the room can act on. A stack that exists
   // is not a radio that is advertising.
-  const bool onAir = connected || (server && NimBLEDevice::getAdvertising()->isAdvertising());
+  const bool onAir = bleConnected || (server && NimBLEDevice::getAdvertising()->isAdvertising());
   out.flags = (uint8_t)((onAir ? BLE_ST_UP : 0) |
-                        (connected ? BLE_ST_CONNECTED : 0) |
+                        (anyConnected ? BLE_ST_CONNECTED : 0) |
                         (haveIdentity ? BLE_ST_IDENTITY : 0));
   out.target = bleOtaTarget();
   out.owed = bleOtaOwed();
-  out.dropped = bleOtaDropped() + stageDrops;
+  portENTER_CRITICAL(&rxMux);
+  const uint32_t drops = stageDrops;
+  portEXIT_CRITICAL(&rxMux);
+  out.dropped = bleOtaDropped() + drops;
   memset(out.advertised, 0, sizeof(out.advertised));
   char name[32];
   advertisedName(name, sizeof(name));
@@ -1012,13 +1193,19 @@ void bleLinkFillStatus(BleStatusPayload &out) {
 void bleLinkReport() {
   char name[32];
   advertisedName(name, sizeof(name));
+  portENTER_CRITICAL(&rxMux);
+  const uint32_t drops = stageDrops;
+  portEXIT_CRITICAL(&rxMux);
   Serial.printf("BLE: %s as '%s', identity %s, session target=%u owed=%u dropped=%lu\n",
-                connected ? "connected"
-                          : NimBLEDevice::getAdvertising()->isAdvertising() ? "advertising"
-                                                                           : "OFF AIR", name,
+                bleConnected ? "connected"
+                             : NimBLEDevice::getAdvertising()->isAdvertising() ? "advertising"
+                                                                               : "OFF AIR",
+                name,
                 haveIdentity ? "known" : "unanswered",
-                bleOtaTarget(), bleOtaOwed(), (unsigned long)(bleOtaDropped() + stageDrops));
+                bleOtaTarget(), bleOtaOwed(), (unsigned long)(bleOtaDropped() + drops));
   Serial.printf("     payloads written %lu ms ago, refused %lu times%s\n",
                 (unsigned long)(millis() - payloadPushedAtMs), (unsigned long)payloadRefusals,
                 quiet ? ", quiet for a bench run" : "");
+  const uint8_t lanCount = lanLinkActiveCount();
+  Serial.printf("LAN: %u client%s\n", lanCount, lanCount == 1 ? "" : "s");
 }

@@ -172,7 +172,7 @@ void setup() {
     enableLoopWDT();
 }
 
-static void relayOwe(uint8_t slot);
+static void relayOwe(uint8_t slot, bool immediate = false);
 static void relayService();
 static void reconcileService();
 static void removePicture(uint8_t slot, bool tellFaucet);
@@ -899,18 +899,19 @@ static bool relayImageOnce(uint8_t slot) {
 // the loop runs normally: the enclosure reboots whenever its panel came down,
 // and asking a board that is still in its bootloader is how a transient failure
 // becomes a permanent one.
-constexpr uint8_t  RELAY_TRIES    = 4;
-constexpr uint32_t RELAY_RETRY_MS = 20000;
+constexpr uint8_t  RELAY_TRIES     = 4;
+constexpr uint32_t RELAY_RETRY_MS  = 20000;
+constexpr uint32_t RELAY_SETTLE_MS = 4000;
 
 static uint8_t relayOwed = 0;                       // bit per custom slot
 static uint8_t relayTries[FLAVOR_ART_CUSTOM] = {0};
 static unsigned long relayDueAt = 0;
 
-static void relayOwe(uint8_t slot) {
+static void relayOwe(uint8_t slot, bool immediate) {
     if (slot >= FLAVOR_ART_CUSTOM) return;
     relayOwed |= (uint8_t)(1u << slot);
     relayTries[slot] = 0;
-    relayDueAt = millis();
+    relayDueAt = millis() + (immediate ? 0UL : RELAY_SETTLE_MS);
 }
 
 // ── The two stores telling the same story ─────────────────────────────────
@@ -1328,7 +1329,7 @@ static void console(const String &line) {
             Serial.printf("\nrefused — the machine is %s\n", machineStateName());
             return;
         }
-        relayOwe(slot);
+        relayOwe(slot, true);
         relayService();
         return;
     }

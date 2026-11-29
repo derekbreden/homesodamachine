@@ -31,6 +31,7 @@ pub fn checks(root: &Path, args: &[String]) -> Result<()> {
         "MachineModel",
         "Firmware",
         "MachineHistory",
+        "LanProtocol",
     ] {
         compiler.arg(core.join(format!("{name}.swift")));
     }
@@ -41,6 +42,7 @@ pub fn checks(root: &Path, args: &[String]) -> Result<()> {
         "Mix",
         "Trust",
         "History",
+        "LanProtocol",
         "Experience",
     ] {
         compiler.arg(checks.join(format!("{name}Checks.swift")));

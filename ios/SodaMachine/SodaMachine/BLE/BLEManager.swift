@@ -1,5 +1,6 @@
 import Foundation
 import CoreBluetooth
+import Network
 import UIKit
 import SwiftUI
 import os
@@ -21,6 +22,12 @@ enum ConnectionState: Equatable {
     case connected
 }
 
+enum LinkTransport: Equatable {
+    case none
+    case bluetooth
+    case wifi
+}
+
 // ────────────────────────────────────────────────────────────
 // BLEManager — @Observable so SwiftUI only re-renders views
 // that read the specific property that changed.
@@ -29,6 +36,7 @@ enum ConnectionState: Equatable {
 @Observable
 class BLEManager {
     var connectionState: ConnectionState = .bluetoothOff
+    var activeTransport: LinkTransport = .none { didSet { updateTransferKeepAwake() } }
 
     // ── The machine this phone is pointed at ──────────────────────────────
     // Everything a machine has said lives on its record, which outlives the
@@ -37,11 +45,27 @@ class BLEManager {
     // the machine's own are the record's, reached through the link so that
     // every screen and every frame handler has one name for each.
     let directory: MachineDirectory
+    let lanCredentials = LanCredentialStore()
     var current: KnownMachine? { directory.current }
 
     /// Up, to the machine this phone is pointed at. The demo counts: it is
     /// always in range.
     var linked: Bool { connectionState == .connected }
+
+    /// True when the active transport has a live bidirectional channel open.
+    var hasActiveLink: Bool {
+        switch activeTransport {
+        case .bluetooth: return connectedPeripheral != nil && rxCharacteristic != nil
+        case .wifi:      return lanSession?.isOpen == true
+        case .none:      return false
+        }
+    }
+
+    func hasLanCredential(for machine: KnownMachine?) -> Bool {
+        _ = lanCredentials.version
+        guard let machine, !machine.isDemo, !machine.unit.isEmpty else { return false }
+        return lanCredentials.load(unit: machine.unit) != nil
+    }
 
     // ── The bridge to the main board (MachineBridge.swift) ───────────────
     /// What the faucet said it carries, answering IDENTITY on this link; nil
@@ -139,7 +163,7 @@ class BLEManager {
     @ObservationIgnored var artAssigning: [Int: Int] = [:]
     /// When the machine last said which face each flavor wears.
     @ObservationIgnored var artHeardAt: Date?
-    var imageUploadState: ImageUploadState = .idle
+    var imageUploadState: ImageUploadState = .idle { didSet { updateTransferKeepAwake() } }
     @ObservationIgnored var imageBundle = Data()
     @ObservationIgnored var imageSlotSending = 0
     @ObservationIgnored var imageSentOffset = 0
@@ -184,7 +208,7 @@ class BLEManager {
     // The board pulls. It asks for an offset and a length, this sends exactly
     // that, and nothing moves until it asks again — so the phone never has to
     // guess a rate, and a frame that goes missing costs one re-ask.
-    var otaProgress: OTAProgress? = nil
+    var otaProgress: OTAProgress? = nil { didSet { updateTransferKeepAwake() } }
     /// What the board with the radio says it is running, from BLE_IDENTITY.
     var radioBoardVersion: String {
         get { current?.radioBoardVersion ?? "" }
@@ -201,7 +225,7 @@ class BLEManager {
 
     /// What one tap of Update still owes. A board reboots into its new image and
     /// the link comes back before the next one starts, so these go one at a time.
-    var otaQueue: [FirmwareImage] = []
+    var otaQueue: [FirmwareImage] = [] { didSet { updateTransferKeepAwake() } }
     var otaQueueDone: Int = 0
 
     /// A run has sent its last image and the machine is going down into it.
@@ -213,7 +237,7 @@ class BLEManager {
     /// readings this phone holds describe the machine as it was, they are
     /// dropped here, and what is said next is decided by what the boards report
     /// when they answer again.
-    var otaSettlingSince: Date? = nil
+    var otaSettlingSince: Date? = nil { didSet { updateTransferKeepAwake() } }
 
     /// How long to keep asking. A machine that has not answered by here is not
     /// going to inside a screen anyone is still watching, and saying so is
@@ -254,12 +278,25 @@ class BLEManager {
     /// Which link's identity is being waited on.
     @ObservationIgnored fileprivate var identityAsk = 0
     /// Which connection attempt watchConnecting is timing.
+    fileprivate enum LanEndpointKind { case none, cachedHost, bonjour }
+
     @ObservationIgnored fileprivate var connectingWatch = 0
     @ObservationIgnored fileprivate var reconnectTimer: Timer?
+    @ObservationIgnored fileprivate let lanDiscovery = LanDiscovery()
+    @ObservationIgnored var lanSession: LanSession?
+    @ObservationIgnored fileprivate var lanSessionEndpointKind: LanEndpointKind = .none
+    @ObservationIgnored fileprivate var lanCredRequestedGen = -1
+    @ObservationIgnored fileprivate var lanCredRetryWork: DispatchWorkItem?
+    @ObservationIgnored fileprivate var lanRetryWork: DispatchWorkItem?
+    @ObservationIgnored fileprivate var lanGraceTimer: Timer?
+    @ObservationIgnored fileprivate var lanBackgroundTask: UIBackgroundTaskIdentifier = .invalid
 
     init(directory: MachineDirectory) {
         self.directory = directory
         cbAdapter = CBDelegateAdapter(self)
+        lanDiscovery.onChange = { [weak self] endpoints in
+            self?.handleLanDiscovery(endpoints)
+        }
     }
 
     /// Turn the radio toward the machine this phone is pointed at, bringing
@@ -273,12 +310,12 @@ class BLEManager {
     }
 
     /// Called when the app returns to foreground after being backgrounded.
-    /// Restarts scanning if not connected: iOS silently stops scans while
-    /// backgrounded.
+    /// Restarts scanning / LAN discovery if not connected: iOS silently stops
+    /// scans and drops local sockets while backgrounded.
     func handleReturnToForeground() {
-        guard !demoMode, centralManager != nil else { return }
+        guard !demoMode, radioAllowed, current != nil else { return }
 
-        if connectionState == .searching || connectionState == .searchingLong, current != nil {
+        if connectionState == .searching || connectionState == .searchingLong || connectionState == .bluetoothOff {
             // Looking: iOS may have stopped the scan while the app was away, so
             // it looks again. A connection on its way is left to land — it was
             // asked for by peripheral id or by a sighting, and either one waits
@@ -297,8 +334,32 @@ class BLEManager {
     /// again when the app returns.
     func handleEnterBackground() {
         setTrustContext(trustContext, foreground: false)
-        guard !demoMode, centralManager != nil, current != nil, !transferInFlight else { return }
+        guard !demoMode, current != nil, !transferInFlight else { return }
+        guard centralManager != nil || lanSession != nil || lanDiscovery.isRunning else { return }
         dropLink()
+    }
+
+    /// Keeps the phone awake and holds a background task while an OTA or custom
+    /// image transfer is crossing Wi-Fi so iOS does not suspend the TCP socket.
+    func updateTransferKeepAwake() {
+        let keepAwake = activeTransport == .wifi && transferInFlight
+        if UIApplication.shared.isIdleTimerDisabled != keepAwake {
+            UIApplication.shared.isIdleTimerDisabled = keepAwake
+        }
+        if keepAwake {
+            if lanBackgroundTask == .invalid {
+                lanBackgroundTask = UIApplication.shared.beginBackgroundTask(withName: "LanMachineTransfer") { [weak self] in
+                    MainActor.assumeIsolated {
+                        guard let self, self.lanBackgroundTask != .invalid else { return }
+                        UIApplication.shared.endBackgroundTask(self.lanBackgroundTask)
+                        self.lanBackgroundTask = .invalid
+                    }
+                }
+            }
+        } else if lanBackgroundTask != .invalid {
+            UIApplication.shared.endBackgroundTask(lanBackgroundTask)
+            lanBackgroundTask = .invalid
+        }
     }
 
     /// An update on its way, or the machine restarting into it.
@@ -331,16 +392,19 @@ class BLEManager {
         log.debug("TX: \(text)")
     }
 
-    /// Send a framed BLE message: [type(1B)][len(2B LE)][payload...]
+    /// Send a framed message over the active link: [type(1B)][len(2B LE)][payload...]
     // withResponse costs a round trip per frame, which is the right price for a
     // command and the wrong one for a stream: it is what holds the firmware
     // path to one frame per connection interval. A picture's data frames go
     // without it and are steered by the offsets the board reports instead.
     func sendBLEFrame(type: UInt8, payload: Data, withResponse: Bool = true) {
-        guard let rx = rxCharacteristic, let p = connectedPeripheral else { return }
         var frame = Data([type, UInt8(payload.count & 0xFF), UInt8((payload.count >> 8) & 0xFF)])
         frame.append(payload)
-        p.writeValue(frame, for: rx, type: withResponse ? .withResponse : .withoutResponse)
+        if activeTransport == .wifi {
+            lanSession?.sendFrame(frame)
+        } else if let rx = rxCharacteristic, let p = connectedPeripheral {
+            p.writeValue(frame, for: rx, type: withResponse ? .withResponse : .withoutResponse)
+        }
     }
 
     // MARK: - Your machines
@@ -378,21 +442,26 @@ class BLEManager {
     /// phone points at nothing until a person chooses another.
     func forget(_ machine: KnownMachine) {
         let wasCurrent = current?.id == machine.id
+        let unit = machine.unit
         if wasCurrent {
             dropLink()
             clearTrustContext()
         }
         directory.forget(machine)
+        if !unit.isEmpty, directory.machine(unit: unit) == nil {
+            lanCredentials.delete(unit: unit)
+        }
         if wasCurrent { point() }
     }
 
-    /// Turn the radio toward the machine this phone is pointed at: the demo is
-    /// simply up, anything else is listened for, and nothing means the radio
-    /// rests until a machine is added.
+    /// Turn the radio and LAN discovery toward the machine this phone is
+    /// pointed at: the demo is simply up, anything else is listened for, and
+    /// nothing means the radio rests until a machine is added.
     fileprivate func point() {
         guard let m = current else {
             centralManager?.stopScan()
             scanTimer?.invalidate()
+            stopLan()
             connectionState = radioDown ? .bluetoothOff : .searching
             return
         }
@@ -400,6 +469,7 @@ class BLEManager {
             centralManager?.stopScan()
             scanTimer?.invalidate()
             reconnectTimer?.invalidate()
+            stopLan()
             seedDemo(m)
             connectionState = .connected
             return
@@ -409,14 +479,37 @@ class BLEManager {
             centralManager?.stopScan()
             scanTimer?.invalidate()
             reconnectTimer?.invalidate()
+            stopLan()
             connectionState = radioDown ? .bluetoothOff : .searching
             return
         }
+        if connectionState == .connected && hasActiveLink { return }
+
         // A real machine is the first thing that needs the radio, which comes
         // up once the system has said which machines this app may reach.
         ensureRadio()
-        connectionState = radioDown ? .bluetoothOff : .searching
+        let cred = m.unit.isEmpty ? nil : lanCredentials.load(unit: m.unit)
+        let lanEligible = LanTransportDecision.shouldUseLan(
+            isDemo: m.isDemo, supported: m.supported, unit: m.unit, hasCredential: cred != nil
+        )
+        let idleDisplay = LanTransportDecision.initialStateWhenPointing(
+            radioDown: radioDown, lanEligible: lanEligible
+        )
+        if connectionState != .connecting {
+            connectionState = idleDisplay == .bluetoothOff ? .bluetoothOff : .searching
+        }
+        if radioDown && lanEligible {
+            startLanGraceTimer()
+        } else {
+            lanGraceTimer?.invalidate()
+            lanGraceTimer = nil
+        }
         startScan()
+        if radioAllowed, lanEligible, let cred {
+            startLanSearch(for: m, credential: cred)
+        } else {
+            stopLan()
+        }
     }
 
     // ── The radio, and the system's say over it ──────────────────────────
@@ -469,6 +562,7 @@ class BLEManager {
         centralManager?.stopScan()
         scanTimer?.invalidate()
         reconnectTimer?.invalidate()
+        stopLan()
         stopFacePump()
         // The peripheral is let go before it is cancelled, so what the cancel
         // says back is not this link's any more.
@@ -477,6 +571,7 @@ class BLEManager {
         rxCharacteristic = nil
         nusReady = false
         if let peripheral { centralManager?.cancelPeripheralConnection(peripheral) }
+        activeTransport = .none
         if connectionState != .bluetoothOff { connectionState = .searching }
         namePushed = false
         abandonBridgeRequests()
@@ -494,6 +589,297 @@ class BLEManager {
         facePixels = Data()
         faceHave.removeAll()
         faceReceived = 0
+        updateTransferKeepAwake()
+    }
+
+    fileprivate func resetPerLinkState() {
+        faceSlot = -1
+        facePixels = Data()
+        faceHave.removeAll()
+        faceReceived = 0
+        stopFacePump()
+        namePushed = false
+        abandonBridgeRequests()
+        abandonTrust()
+        interruptUploads()
+    }
+
+    fileprivate func dropBleOnRadioDown() {
+        let hadActiveBle = activeTransport == .bluetooth
+        connectedPeripheral = nil
+        rxCharacteristic = nil
+        nusReady = false
+        unverified = false
+        lanCredRetryWork?.cancel()
+        lanCredRetryWork = nil
+        guard hadActiveBle else { return }
+        linkGeneration += 1
+        activeTransport = .none
+        resetPerLinkState()
+    }
+
+    // ── Wi-Fi LAN discovery, session racing, and silent key provisioning ──
+
+    /// Requests a per-bond LAN credential once per BLE link after the machine
+    /// has identified itself and confirmed bonding (trusted or viewer).
+    func maybeRequestLanCredential() {
+        let bondedOrTrusted = trust == .trusted || trust == .viewer
+        let unit = current?.unit ?? ""
+        let alreadyHave = !unit.isEmpty && lanCredentials.load(unit: unit) != nil
+        guard LanTransportDecision.shouldRequestCredential(
+            transportIsBluetooth: activeTransport == .bluetooth,
+            trustStandingIsBondedOrTrusted: bondedOrTrusted,
+            unit: unit,
+            hasCredential: alreadyHave,
+            alreadyRequestedOnLink: lanCredRequestedGen == linkGeneration
+        ) else { return }
+
+        lanCredRequestedGen = linkGeneration
+        let gen = linkGeneration
+        sendBLEFrame(type: LanProtocol.lanCredReq, payload: Data())
+        log.info("Requested LAN credential for unit \(unit)")
+
+        lanCredRetryWork?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self, self.linkGeneration == gen,
+                      self.activeTransport == .bluetooth,
+                      self.trust == .trusted || self.trust == .viewer,
+                      let unit = self.current?.unit, !unit.isEmpty,
+                      self.lanCredentials.load(unit: unit) == nil else { return }
+                self.sendBLEFrame(type: LanProtocol.lanCredReq, payload: Data())
+                log.info("Retried LAN credential request for unit \(unit)")
+            }
+        }
+        lanCredRetryWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3, execute: work)
+    }
+
+    fileprivate func handleLanCred(_ payload: Data) {
+        guard let reply = LanCredReply(payload: payload),
+              let m = current, !m.isDemo, !m.unit.isEmpty else { return }
+        if let host = reply.host {
+            m.lastLanHost = host
+            m.lastLanPort = reply.effectivePort
+            directory.touch()
+        }
+        if let cred = reply.credential {
+            lanCredentials.save(cred, unit: m.unit)
+            lanCredRetryWork?.cancel()
+            lanCredRetryWork = nil
+            log.info("Stored LAN credential for unit \(m.unit) (wifiUp=\(reply.wifiUp), host=\(reply.host ?? "none"))")
+        }
+    }
+
+    fileprivate func handleLanHint(_ payload: Data) {
+        guard let hint = LanHint(payload: payload),
+              let m = current, !m.isDemo else { return }
+        if let host = hint.host {
+            let port = hint.effectivePort
+            if m.lastLanHost != host || m.lastLanPort != port {
+                m.lastLanHost = host
+                m.lastLanPort = port
+                directory.touch()
+            }
+        } else if !hint.wifiUp, m.lastLanHost != nil {
+            m.lastLanHost = nil
+            directory.touch()
+        }
+    }
+
+    private func startLanGraceTimer() {
+        guard lanGraceTimer == nil else { return }
+        lanGraceTimer = Timer.scheduledTimer(withTimeInterval: 3.5, repeats: false) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.lanGraceTimer = nil
+                if LanTransportDecision.stateAfterLanGraceExpired(
+                    radioDown: self.radioDown,
+                    connected: self.connectionState == .connected
+                ) == .bluetoothOff {
+                    self.connectionState = .bluetoothOff
+                }
+            }
+        }
+    }
+
+    private func startLanSearch(for machine: KnownMachine, credential: LanCredential) {
+        guard !inBackground else { return }
+        lanDiscovery.start()
+        let unit = machine.unit.uppercased()
+        if let existing = lanSession, existing.unit == unit {
+            if lanSessionEndpointKind == .cachedHost, !existing.isOpen,
+               let bonjourEndpoint = lanDiscovery.endpoint(for: unit) {
+                openLanSession(endpoint: bonjourEndpoint, kind: .bonjour, unit: unit, credential: credential)
+            }
+            return
+        }
+        if let bonjourEndpoint = lanDiscovery.endpoint(for: unit) {
+            openLanSession(endpoint: bonjourEndpoint, kind: .bonjour, unit: unit, credential: credential)
+        } else if let host = machine.lastLanHost, !host.isEmpty {
+            openLanSession(host: host, port: machine.lastLanPort ?? LanProtocol.tcpPort,
+                           unit: unit, credential: credential)
+        }
+    }
+
+    private func handleLanDiscovery(_ endpoints: [String: NWEndpoint]) {
+        let now = Date()
+        for unit in endpoints.keys {
+            if let known = directory.machine(unit: unit) {
+                known.lastSeen = now
+            }
+        }
+        guard !inBackground, radioAllowed,
+              let m = current, !m.isDemo, m.supported, !m.unit.isEmpty,
+              connectionState != .connected,
+              let endpoint = endpoints[m.unit.uppercased()],
+              let cred = lanCredentials.load(unit: m.unit) else { return }
+
+        if let existing = lanSession, existing.unit == m.unit.uppercased() {
+            if lanSessionEndpointKind == .cachedHost && !existing.isOpen {
+                openLanSession(endpoint: endpoint, kind: .bonjour, unit: m.unit, credential: cred)
+            }
+            return
+        }
+        openLanSession(endpoint: endpoint, kind: .bonjour, unit: m.unit, credential: cred)
+    }
+
+    private func openLanSession(host: String, port: UInt16, unit: String, credential: LanCredential) {
+        guard let session = LanSession(host: host, port: port, unit: unit, credential: credential) else { return }
+        attachAndStartLanSession(session, kind: .cachedHost)
+    }
+
+    private func openLanSession(endpoint: NWEndpoint, kind: LanEndpointKind, unit: String, credential: LanCredential) {
+        let session = LanSession(endpoint: endpoint, unit: unit, credential: credential)
+        attachAndStartLanSession(session, kind: kind)
+    }
+
+    private func attachAndStartLanSession(_ session: LanSession, kind: LanEndpointKind) {
+        lanRetryWork?.cancel()
+        lanRetryWork = nil
+        cancelLanSession()
+        lanSession = session
+        lanSessionEndpointKind = kind
+        session.onOpen = { [weak self, weak session] in
+            guard let self, let session else { return }
+            self.lanSessionOpened(session)
+        }
+        session.onFrame = { [weak self, weak session] frame in
+            guard let self, let session, self.lanSession === session, self.activeTransport == .wifi else { return }
+            self.handleIncomingFrames(frame)
+        }
+        session.onReadyToSend = { [weak self, weak session] in
+            guard let self, let session, self.lanSession === session, self.activeTransport == .wifi else { return }
+            self.pumpImageFrames()
+        }
+        session.onClose = { [weak self, weak session] reason in
+            guard let self, let session else { return }
+            self.lanSessionClosed(session, reason: reason)
+        }
+        session.start()
+        log.info("Opening LAN session to unit \(session.unit)")
+    }
+
+    private func lanSessionOpened(_ session: LanSession) {
+        guard lanSession === session else { return }
+        if connectionState == .connected && activeTransport == .bluetooth {
+            cancelLanSession()
+            lanDiscovery.stop()
+            return
+        }
+        guard let m = current, !m.isDemo, m.supported,
+              m.unit.uppercased() == session.unit else {
+            cancelLanSession()
+            return
+        }
+        log.info("LAN session open for unit \(session.unit)")
+        scanTimer?.invalidate()
+        reconnectTimer?.invalidate()
+        lanGraceTimer?.invalidate()
+        lanGraceTimer = nil
+        lanRetryWork?.cancel()
+        lanRetryWork = nil
+        if !browsing { centralManager?.stopScan() }
+        if let peripheral = connectedPeripheral {
+            connectedPeripheral = nil
+            rxCharacteristic = nil
+            nusReady = false
+            centralManager?.cancelPeripheralConnection(peripheral)
+        }
+        lanDiscovery.stop()
+        unverified = false
+        activeTransport = .wifi
+        linkReady()
+    }
+
+    private func lanSessionClosed(_ session: LanSession, reason: LanCloseReason) {
+        guard lanSession === session else { return }
+        let wasActive = activeTransport == .wifi
+        let failedKind = lanSessionEndpointKind
+        let unit = session.unit
+        lanSession = nil
+        lanSessionEndpointKind = .none
+
+        if reason == .authRejected {
+            log.info("LAN auth rejected for unit \(unit); deleting stale credential")
+            lanCredentials.delete(unit: unit)
+        } else {
+            log.info("LAN session closed for unit \(unit): \(String(describing: reason))")
+        }
+
+        if wasActive {
+            linkGeneration += 1
+            activeTransport = .none
+            resetPerLinkState()
+            let lanEligible = current.map { hasLanCredential(for: $0) } ?? false
+            connectionState = (radioDown && !lanEligible) ? .bluetoothOff : .searching
+            scheduleReconnect()
+            return
+        }
+
+        guard !inBackground, radioAllowed, connectionState != .connected,
+              let m = current, m.unit.uppercased() == unit,
+              let cred = lanCredentials.load(unit: unit) else { return }
+
+        if failedKind == .cachedHost, let bonjour = lanDiscovery.endpoint(for: unit) {
+            openLanSession(endpoint: bonjour, kind: .bonjour, unit: unit, credential: cred)
+            return
+        }
+
+        let work = DispatchWorkItem { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self, !self.inBackground, self.radioAllowed,
+                      self.connectionState != .connected, self.lanSession == nil,
+                      let m = self.current, m.unit.uppercased() == unit,
+                      let cred = self.lanCredentials.load(unit: unit) else { return }
+                if let bonjour = self.lanDiscovery.endpoint(for: unit) {
+                    self.openLanSession(endpoint: bonjour, kind: .bonjour, unit: unit, credential: cred)
+                } else if let host = m.lastLanHost, !host.isEmpty {
+                    self.openLanSession(host: host, port: m.lastLanPort ?? LanProtocol.tcpPort,
+                                        unit: unit, credential: cred)
+                }
+            }
+        }
+        lanRetryWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4, execute: work)
+    }
+
+    private func cancelLanSession() {
+        let session = lanSession
+        lanSession = nil
+        lanSessionEndpointKind = .none
+        session?.cancel()
+    }
+
+    private func stopLan() {
+        lanGraceTimer?.invalidate()
+        lanGraceTimer = nil
+        lanRetryWork?.cancel()
+        lanRetryWork = nil
+        lanCredRetryWork?.cancel()
+        lanCredRetryWork = nil
+        cancelLanSession()
+        lanDiscovery.stop()
     }
 
     // MARK: - Internal
@@ -621,6 +1007,14 @@ class BLEManager {
     /// board can be moved into another machine — so it says which machine it
     /// is in before anything is read off it or written to it.
     fileprivate func nusOpened() {
+        if connectionState == .connected && activeTransport == .wifi {
+            let peripheral = connectedPeripheral
+            connectedPeripheral = nil
+            rxCharacteristic = nil
+            nusReady = false
+            if let peripheral { centralManager?.cancelPeripheralConnection(peripheral) }
+            return
+        }
         if unverified, let machine = current, !machine.unit.isEmpty {
             identityAsk += 1
             send("IDENTITY")
@@ -628,7 +1022,7 @@ class BLEManager {
             return
         }
         unverified = false
-        linkReady()
+        bleLinkWon()
     }
 
     /// A board that has not answered is asked again; one that never answers is
@@ -645,9 +1039,23 @@ class BLEManager {
             } else {
                 log.info("No identity from \(self.current?.displayName ?? "?"); taking it at its id")
                 self.unverified = false
-                self.linkReady()
+                self.bleLinkWon()
             }
         }
+    }
+
+    fileprivate func bleLinkWon() {
+        if connectionState == .connected && activeTransport == .wifi {
+            let peripheral = connectedPeripheral
+            connectedPeripheral = nil
+            rxCharacteristic = nil
+            nusReady = false
+            if let peripheral { centralManager?.cancelPeripheralConnection(peripheral) }
+            return
+        }
+        stopLan()
+        activeTransport = .bluetooth
+        linkReady()
     }
 
     /// The machine this phone is pointed at is on the other end: say so, and
@@ -666,6 +1074,7 @@ class BLEManager {
             send("IDENTITY")
             directory.save()
         }
+        maybeRequestLanCredential()
         // A prototype is listed and can be removed. An appliance is asked
         // what pictures it holds and which one each channel wears; the rest
         // of what its pages show is read once the faucet says it carries the
@@ -907,8 +1316,9 @@ class BLEManager {
         defer {
             if unverified {
                 unverified = false
-                linkReady()
+                bleLinkWon()
             }
+            maybeRequestLanCredential()
         }
         // A name given while the machine was out of earshot stands until
         // the machine has answered the send — with that name, or with
@@ -978,7 +1388,78 @@ class BLEManager {
                 // From the background the link waits for the app to return:
                 // see handleEnterBackground.
                 guard let self, !self.inBackground else { return }
-                self.startScan()
+                guard self.connectionState != .connected && self.connectionState != .connecting else { return }
+                self.point()
+            }
+        }
+    }
+
+    /// Parses and dispatches one or more framed messages (`[type:1][len:2 LE][payload]`)
+    /// delivered over either BLE NUS notifications or an authenticated LAN session.
+    func handleIncomingFrames(_ value: Data) {
+        let gen = linkGeneration
+        var frameBuffer = value
+
+        // Parse all complete frames: [type(1B)][len(2B LE)][payload...]
+        // A frame that lets the link go — a board naming another machine —
+        // leaves the rest of this notification to the link that is gone.
+        while frameBuffer.count >= 3, gen == linkGeneration {
+            let type = frameBuffer[frameBuffer.startIndex]
+            let lenLo = frameBuffer[frameBuffer.startIndex + 1]
+            let lenHi = frameBuffer[frameBuffer.startIndex + 2]
+            let payloadLen = Int(lenLo) | (Int(lenHi) << 8)
+            let frameLen = 3 + payloadLen
+
+            // Short of what its own header claims: cut off in the radio, and
+            // nothing later can complete it. Dropped here, where it costs one
+            // frame instead of every frame after it.
+            guard frameBuffer.count >= frameLen else {
+                log.error("dropped a frame claiming \(payloadLen) bytes with \(frameBuffer.count - 3) delivered")
+                break
+            }
+
+            let payload = frameBuffer.subdata(in: (frameBuffer.startIndex + 3)..<(frameBuffer.startIndex + frameLen))
+            frameBuffer = frameBuffer.subdata(in: (frameBuffer.startIndex + frameLen)..<frameBuffer.endIndex)
+
+            switch type {
+            case 0x01: // TEXT — why a name did not reach the main board
+                if let text = String(data: payload, encoding: .utf8), text.hasPrefix("ERR:") {
+                    log.error("Error response: \(text)")
+                    // Not taken, so the name stands until the machine trusts this device.
+                    if text == "ERR:IDENTITY:UNTRUSTED" { namePushed = false }
+                }
+            case 0x11: // OTA_NEED — the board asking for its next piece
+                handleOtaNeed(payload)
+            case 0x13: // OTA_END
+                handleOtaEnd(payload)
+            case 0x14: // IDENTITY
+                handleIdentity(payload)
+            case 0x15: // VERSIONS
+                handleVersions(payload)
+            case 0x17: // IMG_STATE — which custom slots hold a picture
+                handleImageState(payload)
+            case 0x1A: // IMG_ACK — where the board has got to, and how it ended
+                handleImageAck(payload)
+            case 0x22: // IMG_PIX — a picture coming back off the machine
+                handleImagePix(payload)
+            case 0x1E: // ART_STATE — which face each channel wears
+                handleFlavorArt(payload)
+            case BridgeFrame.answer: // what the main board said, asked or not
+                handleBridgeAnswer(payload)
+            case BridgeFrame.version: // the faucet carries the bridge
+                handleBridgeVersion(payload)
+            case TrustFrame.state: // where this device stands with the machine
+                handleTrust(payload)
+            case LanProtocol.lanCred: // per-bond LAN credential provisioned over BLE
+                handleLanCred(payload)
+            case LanProtocol.lanHint: // current LAN address hint
+                handleLanHint(payload)
+            case LanProtocol.ping: // keepalive echo
+                sendBLEFrame(type: LanProtocol.pong, payload: Data(payload.prefix(16)))
+            case LanProtocol.pong:
+                break
+            default:
+                break
             }
         }
     }
@@ -1007,11 +1488,18 @@ private class CBDelegateAdapter: NSObject, CBCentralManagerDelegate, CBPeriphera
             // The radio is up: turned toward whatever the phone is pointed
             // at, and a list already open keeps looking too.
             ble.radioOff = false
-            ble.point()
+            if ble.connectionState != .connected && ble.connectionState != .connecting {
+                ble.point()
+            }
             if ble.browsing { ble.startScan() }
         } else {
-            // The radio is down. The page says so; the demo does not care.
+            // The radio is down. If a Wi-Fi session is active, keep it alive;
+            // otherwise let point() decide between LAN search and bluetoothOff.
             ble.radioOff = true
+            if ble.activeTransport == .wifi && ble.connectionState == .connected { return }
+            if ble.activeTransport == .bluetooth || ble.connectedPeripheral != nil {
+                ble.dropBleOnRadioDown()
+            }
             ble.point()
         }
     }
@@ -1061,6 +1549,11 @@ private class CBDelegateAdapter: NSObject, CBCentralManagerDelegate, CBPeriphera
     // drop, its services — and none of that is the link the phone holds now.
     func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
         guard peripheral === ble.connectedPeripheral else { return }
+        if ble.activeTransport == .wifi && ble.connectionState == .connected {
+            ble.connectedPeripheral = nil
+            central.cancelPeripheralConnection(peripheral)
+            return
+        }
         log.info("Connected to \(peripheral.name ?? "device")")
         peripheral.delegate = self
         peripheral.discoverServices([nusServiceUUID])
@@ -1079,7 +1572,8 @@ private class CBDelegateAdapter: NSObject, CBCentralManagerDelegate, CBPeriphera
         guard peripheral === ble.connectedPeripheral else { return }
         log.error("Connection failed: \(error?.localizedDescription ?? "unknown")")
         ble.connectedPeripheral = nil
-        ble.connectionState = ble.radioOff ? .bluetoothOff : .searching
+        let lanEligible = ble.hasLanCredential(for: ble.current)
+        ble.connectionState = (ble.radioOff && !lanEligible) ? .bluetoothOff : .searching
         ble.scheduleReconnect()
     }
 
@@ -1090,20 +1584,12 @@ private class CBDelegateAdapter: NSObject, CBCentralManagerDelegate, CBPeriphera
         ble.connectedPeripheral = nil
         ble.rxCharacteristic = nil
         ble.nusReady = false
-        // A read in flight cannot survive the link it was on, and the record of
-        // having asked must not either: `faceWanted` is what stops a picture
-        // being asked for twice, so leaving it set across a disconnect means a
-        // face that never arrived is never asked for again.
-        ble.faceSlot = -1
-        ble.facePixels = Data()
-        ble.faceHave.removeAll()
-        ble.faceReceived = 0
-        ble.stopFacePump()
-        ble.namePushed = false
-        ble.abandonBridgeRequests()
-        ble.abandonTrust()
-        ble.interruptUploads()
-        ble.connectionState = ble.radioOff ? .bluetoothOff : .searching
+        ble.lanCredRetryWork?.cancel()
+        ble.lanCredRetryWork = nil
+        ble.activeTransport = .none
+        ble.resetPerLinkState()
+        let lanEligible = ble.hasLanCredential(for: ble.current)
+        ble.connectionState = (ble.radioOff && !lanEligible) ? .bluetoothOff : .searching
         ble.scheduleReconnect()
     }
 
@@ -1156,62 +1642,6 @@ private class CBDelegateAdapter: NSObject, CBCentralManagerDelegate, CBPeriphera
         // A frame from a machine this phone has turned away from would land on
         // the record of the one it turned toward.
         guard peripheral === ble.connectedPeripheral else { return }
-        let gen = ble.linkGeneration
-        var frameBuffer = value
-
-        // Parse all complete frames: [type(1B)][len(2B LE)][payload...]
-        // A frame that lets the link go — a board naming another machine —
-        // leaves the rest of this notification to the link that is gone.
-        while frameBuffer.count >= 3, gen == ble.linkGeneration {
-            let type = frameBuffer[frameBuffer.startIndex]
-            let lenLo = frameBuffer[frameBuffer.startIndex + 1]
-            let lenHi = frameBuffer[frameBuffer.startIndex + 2]
-            let payloadLen = Int(lenLo) | (Int(lenHi) << 8)
-            let frameLen = 3 + payloadLen
-
-            // Short of what its own header claims: cut off in the radio, and
-            // nothing later can complete it. Dropped here, where it costs one
-            // frame instead of every frame after it.
-            guard frameBuffer.count >= frameLen else {
-                log.error("dropped a frame claiming \(payloadLen) bytes with \(frameBuffer.count - 3) delivered")
-                break
-            }
-
-            let payload = frameBuffer.subdata(in: (frameBuffer.startIndex + 3)..<(frameBuffer.startIndex + frameLen))
-            frameBuffer = frameBuffer.subdata(in: (frameBuffer.startIndex + frameLen)..<frameBuffer.endIndex)
-
-            switch type {
-            case 0x01: // TEXT — why a name did not reach the main board
-                if let text = String(data: payload, encoding: .utf8), text.hasPrefix("ERR:") {
-                    log.error("Error response: \(text)")
-                    // Not taken, so the name stands until the machine trusts this device.
-                    if text == "ERR:IDENTITY:UNTRUSTED" { ble.namePushed = false }
-                }
-            case 0x11: // OTA_NEED — the board asking for its next piece
-                ble.handleOtaNeed(payload)
-            case 0x13: // OTA_END
-                ble.handleOtaEnd(payload)
-            case 0x14: // IDENTITY
-                ble.handleIdentity(payload)
-            case 0x15: // VERSIONS
-                ble.handleVersions(payload)
-            case 0x17: // IMG_STATE — which custom slots hold a picture
-                ble.handleImageState(payload)
-            case 0x1A: // IMG_ACK — where the board has got to, and how it ended
-                ble.handleImageAck(payload)
-            case 0x22: // IMG_PIX — a picture coming back off the machine
-                ble.handleImagePix(payload)
-            case 0x1E: // ART_STATE — which face each channel wears
-                ble.handleFlavorArt(payload)
-            case BridgeFrame.answer: // what the main board said, asked or not
-                ble.handleBridgeAnswer(payload)
-            case BridgeFrame.version: // the faucet carries the bridge
-                ble.handleBridgeVersion(payload)
-            case TrustFrame.state: // where this device stands with the machine
-                ble.handleTrust(payload)
-            default:
-                break
-            }
-        }
+        ble.handleIncomingFrames(value)
     }
 }
