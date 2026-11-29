@@ -27,11 +27,11 @@ check. [Shop guide](https://homesodamachine.com/read/mold-guide/mold-guide.pdf) 
 | 17 | Set the flat-bottom shell upright and fit-check the rails |
 | 18 | Bubble-test the permanent carbonator elbows and tubes while both plates are visible |
 | 19 | Fill each vented reservoir and check its body, cap and grips through an overnight hold |
-| 20 | Wire the four corbeled seats on each dry reservoir, test, foil and retest |
-| 21 | Seat the carbonator and both closed reservoirs and route the free leads |
+| 20 | Slide one `HSM-0588` reed stick into each dry reservoir's C-rails, test all eight channels and seal `J1` flush |
+| 21 | Seat the carbonator and both closed reservoirs, stage the leads and seal Reservoir B's front-wall potting boss |
 | 22 | Verify the leak and electrical checks, seal the copper exits and dry-fit the B-fill locator |
 | 23 | Clamp both sides of each cap to the wall tops and pour with the lid off |
-| 24 | Lift the rails, pull the locator, check the floats, close the lid and feed B-fill |
+| 24 | Lift the rails, wrap the shell and lid underside in 3M 3340 foil, close the lid, feed B-fill and seal the bores |
 
 The shell stays upright throughout the pour. The shell’s open stands support
 each reservoir while the two removable rails hold its cap down during the rise.
@@ -93,11 +93,14 @@ silicone/pigment/release/post-process mixture still needs the
 
 Use the FSD closed-cell PU kit specified in the BOM. Establish the charge
 and distribution in the foam-fill trials. Follow the kit instructions for handling
-and cure. Test the eight reservoir reeds with the foil on and bring the leads to
-their exits. Seat both rails on the wall bosses and check all four feet on each
-cap. Pour with the shell upright, leaving the rim, riser openings, upper insert
-mouths and B-fill approach clear. After cure, remove the rails, pull the B-fill
-locator and retest the floats. Seat the lid before feeding the final tube.
+and cure. Slide each `HSM-0588` reed stick into its reservoir C-rails, verify all
+eight switches, seal `J1` flush with clear GE Advanced Silicone 2 and pot Reservoir B's
+front-wall exit boss before mixing foam. Seat both rails on the wall bosses and check
+all four feet on each cap. Pour with the shell upright, leaving the rim, riser openings,
+upper insert mouths and B-fill approach clear. After cure, remove the rails, pull the
+B-fill locator and retest the floats. Wrap the shell exterior and line the lid underside
+with 3M 3340 UL 181A-P foil tape, seat the lid with the ten upper M5 × 100 304 stainless
+screws, feed B-fill, pot the lid cable bores and lap the perimeter seam.
 [Cold-core procedure](../assembly/cold-core.md) · [Foam-fill trials](../print-tests/foam-fill/README.md)
 
 ## Manufacturer sources

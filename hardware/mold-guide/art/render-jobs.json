@@ -47,18 +47,18 @@
   },
   {
     "step": "cold-core-layout/cold-core-pour.step",
-    "out": "hardware/mold-guide/art/empty-reed-seat.png",
+    "out": "hardware/mold-guide/art/empty-reed-rails.png",
     "cam": [
       1,
-      0.27,
-      0.23
+      0.38,
+      0.34
     ],
     "target": [
-      133.4,
-      38,
-      133.7
+      131.5,
+      32.5,
+      168.0
     ],
-    "span": 16,
+    "span": 34,
     "only": [
       "reservoir-a"
     ],
@@ -82,22 +82,21 @@
   },
   {
     "step": "cold-core-layout/cold-core-pour.step",
-    "out": "hardware/mold-guide/art/seated-reed.png",
+    "out": "hardware/mold-guide/art/seated-reed-stick.png",
     "cam": [
       1,
-      0.27,
-      0.23
+      0.38,
+      0.34
     ],
     "target": [
-      133.4,
-      38,
-      133.7
+      131.5,
+      32.5,
+      168.0
     ],
-    "span": 16,
+    "span": 34,
     "only": [
       "reservoir-a",
-      "reed-a-3",
-      "reed-a-3-*-lead"
+      "reed-stick-a"
     ],
     "materials": [
       {
@@ -111,19 +110,12 @@
       },
       {
         "names": [
-          "reed-a-3"
+          "reed-stick-a",
+          "reed-stick-b"
         ],
-        "color": "#d75c2f",
-        "roughness": 0.72,
-        "metalness": 0.02
-      },
-      {
-        "names": [
-          "reed-a-3-*-lead"
-        ],
-        "color": "#344b6c",
-        "roughness": 0.72,
-        "metalness": 0.02
+        "color": "#3d8556",
+        "roughness": 0.58,
+        "metalness": 0.08
       }
     ],
     "context": "drop",
@@ -308,7 +300,7 @@
   },
   {
     "step": "cold-core-layout/cold-core-pour.step",
-    "out": "hardware/mold-guide/art/foiled-reservoir.png",
+    "out": "hardware/mold-guide/art/reservoir-reed-stick.png",
     "cam": [
       1,
       0.54,
@@ -317,12 +309,12 @@
     "target": [
       98,
       0,
-      99
+      104
     ],
     "span": 134,
     "only": [
       "reservoir-a",
-      "reservoir-a-reed-foil",
+      "reed-stick-a",
       "reservoir-a-cap"
     ],
     "materials": [
@@ -345,11 +337,12 @@
       },
       {
         "names": [
-          "reservoir-a-reed-foil"
+          "reed-stick-a",
+          "reed-stick-b"
         ],
-        "color": "#8098b6",
-        "roughness": 0.42,
-        "metalness": 0.38
+        "color": "#3d8556",
+        "roughness": 0.58,
+        "metalness": 0.08
       }
     ],
     "context": "drop",

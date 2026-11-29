@@ -1,6 +1,11 @@
 {
   "/hardware/ledger/bom.rs": {
     "BATCH_SIZE": "10",
+    "C14_SCREWS": "2",
+    "COND_SCREWS": "2",
+    "DISPLAY_COVER_SCREWS": "4",
+    "FLOOR_SCREWS": "4",
+    "FOAM_SCREWS": "20",
     "FUNNEL_DENSITY_G_ML": "1.13",
     "FUNNEL_FINISHED_G": "374",
     "FUNNEL_MIXED_G": "411",
@@ -41,6 +46,20 @@
     "LAB_USD6": "$225.00",
     "LAB_USD7": "$116.67",
     "LAB_USD8": "$283.33",
-    "LAB_USD9": "$91.67"
+    "LAB_USD9": "$91.67",
+    "NAMEPLATE_SCREWS": "4",
+    "RES_SCREWS": "12",
+    "ROOF_CLOSURE_SCREWS": "6",
+    "SEAM_INSERTS": "4",
+    "SEAM_RODS": "4",
+    "SHELF_SCREWS": "16",
+    "SOLENOIDS": "10",
+    "STATUS_PLATE_SCREWS": "4",
+    "TOTAL_INSERTS": "85",
+    "TOTAL_M2_INSERTS": "8",
+    "TOTAL_M3_INSERTS": "49",
+    "TOTAL_M5_INSERTS": "28",
+    "TOTAL_SCREWS": "85",
+    "TOUCHFLO_SCREWS": "3"
   }
 }

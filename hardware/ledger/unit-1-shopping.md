@@ -7,6 +7,7 @@ Checked November 10, 2026 against the current BOM, purchase ledger, stock record
 | Item | Order quantity | Purpose / evidence | Listed price before shipping/tax |
 |---|---:|---|---:|
 | [BelMetric WSE3SS, M3 DIN 6797-A A2 stainless external-tooth washer](https://belmetric.com/toothed-external-star-lock-washer-din-6797-a-stainless/?sku=WSE3SS) | 1; select M3 / 6 mm OD | Conditional on the acquired IEAWISL assortment: verify its M3 washer before buying separately. Earth-clamp specification remains 3.2 mm ID, 6 mm OD, 0.4 mm material thickness. Exact BelMetric variant in stock. BelMetric lists same-day weekday dispatch before its cutoff; freight is calculated at checkout. | $0.06 each |
+| [3M Aluminum Foil Tape 3340, 2.5" × 50 yd, 4.0 mil (UL 181A-P / 181B-FX) — Prime](https://www.amazon.com/dp/B091QCSQXK) | 1 roll (150 ft; ~29 ft per build) | Warm-side exterior vapor barrier on the cold core (`HSM-0557`: shell walls, floor, lid underside, and lid-to-shell perimeter seam per [`assembly/cold-core.md`](../assembly/cold-core.md#7-close-and-populate-the-top-lid)). Prime offer verified November 28; not yet ordered (`onHand: 0`). | $44.64 |
 
 The washer ships from BelMetric with freight at checkout.
 

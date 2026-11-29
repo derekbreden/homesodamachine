@@ -3,7 +3,7 @@
   "layout": "mold",
   "title": "Mold operations",
   "subtitle": "Shop guide - silicone funnel and cold-core insulation",
-  "sources": ["hardware/printed-parts/zone-c/funnel-mold/README.md", "hardware/printed-parts/zone-c/funnel-mold/silicone.md", "hardware/printed-parts/zone-c/funnel-mold/design.json", "hardware/printed-parts/zone-c/funnel-mold/print-log.md", "hardware/assembly/cold-core.md", "hardware/assembly/pressure-vessel.md", "hardware/printed-parts/cold-core/prv-shroud/README.md", "hardware/printed-parts/cold-core/foam-shell/README.md", "hardware/cold-core-layout/coil/numbers.rs", "hardware/printed-parts/cold-core/foam-cap/README.md", "hardware/cold-core-layout/layout/b_fill.rs", "hardware/printed-parts/cold-core/reservoir/wetted-surface-test.md", "hardware/printed-parts/cold-core/reservoir/level-sensing.md", "hardware/cold-core-layout/pour-and-floor-fit.json", "hardware/mold-guide/art/render-jobs.json", "hardware/mold-guide/art/empty-reed-seat.png", "hardware/mold-guide/art/foiled-reservoir.png", "hardware/mold-guide/art/seated-reed.png", "hardware/mold-guide/art/seated-vessels.png", "hardware/mold-guide/art/shell-stands.png", "hardware/mold-guide/art/wall-mounted-rails.png"],
+  "sources": ["hardware/printed-parts/zone-c/funnel-mold/README.md", "hardware/printed-parts/zone-c/funnel-mold/silicone.md", "hardware/printed-parts/zone-c/funnel-mold/design.json", "hardware/printed-parts/zone-c/funnel-mold/print-log.md", "hardware/assembly/cold-core.md", "hardware/assembly/pressure-vessel.md", "hardware/printed-parts/cold-core/prv-shroud/README.md", "hardware/printed-parts/cold-core/foam-shell/README.md", "hardware/cold-core-layout/coil/numbers.rs", "hardware/printed-parts/cold-core/foam-cap/README.md", "hardware/cold-core-layout/layout/b_fill.rs", "hardware/printed-parts/cold-core/reservoir/wetted-surface-test.md", "hardware/printed-parts/cold-core/reservoir/level-sensing.md", "hardware/pcb/reed-stick/README.md", "hardware/cold-core-layout/pour-and-floor-fit.json", "hardware/mold-guide/art/render-jobs.json", "hardware/mold-guide/art/empty-reed-rails.png", "hardware/mold-guide/art/reservoir-reed-stick.png", "hardware/mold-guide/art/seated-reed-stick.png", "hardware/mold-guide/art/seated-vessels.png", "hardware/mold-guide/art/shell-stands.png", "hardware/mold-guide/art/wall-mounted-rails.png"],
   "extra": {
     "manufacturer_sources": {
       "BBDINO 40A": "https://bbdino.com/products/bbdino-40a-clear-silicone-mold-making-trial-kit-gp-platinum-cure-high-hardness",
@@ -1154,41 +1154,41 @@
       "url": "https://github.com/derekbreden/homesodamachine/blob/main/hardware/assembly/cold-core.md#hold-both-reservoirs-overnight"
     },
     {
-      "title": "Seat and seal the reservoir reeds",
-      "subtitle": "Fit each switch on the dry face of the reservoir while the float and leads are accessible.",
+      "title": "Slide in and seal the reed sticks",
+      "subtitle": "Seat one populated HSM-0588 reed-stick PCBA in each dry reservoir’s C-rails and seal J1 flush.",
       "series": "MOLD OPERATIONS / COLD CORE",
       "illustration": {
         "origin": [51,172],
         "scale": 1,
         "panel": [32,155,547,326],
         "drawing": [
-          {"kind": "image", "path": "hardware/mold-guide/art/empty-reed-seat.png", "x": 0, "y": 15, "width": 154, "height": 212},
-          {"kind": "image", "path": "hardware/mold-guide/art/seated-reed.png", "x": 177, "y": 15, "width": 154, "height": 212},
-          {"kind": "image", "path": "hardware/mold-guide/art/foiled-reservoir.png", "x": 354, "y": 15, "width": 153, "height": 212},
-          {"kind": "label", "value": "Printed seat", "x": 77, "y": 250, "size": 12, "color": "#1749D1", "font": "PlexBold", "align": "center"},
-          {"kind": "label", "value": "Reed and leads", "x": 254, "y": 250, "size": 12, "color": "#1749D1", "font": "PlexBold", "align": "center"},
-          {"kind": "label", "value": "Foil on the lands", "x": 430, "y": 250, "size": 12, "color": "#1749D1", "font": "PlexBold", "align": "center"},
-          {"kind": "label", "value": "The 45° corbels print upright. The foil clears the wrapped glass by 0.75 mm nominal.", "x": 255, "y": 285, "size": 11, "color": "#202337", "font": "PlexSemi", "align": "center"}
+          {"kind": "image", "path": "hardware/mold-guide/art/empty-reed-rails.png", "x": 0, "y": 15, "width": 154, "height": 212},
+          {"kind": "image", "path": "hardware/mold-guide/art/seated-reed-stick.png", "x": 177, "y": 15, "width": 154, "height": 212},
+          {"kind": "image", "path": "hardware/mold-guide/art/reservoir-reed-stick.png", "x": 354, "y": 15, "width": 153, "height": 212},
+          {"kind": "label", "value": "Integral C-rails", "x": 77, "y": 250, "size": 12, "color": "#1749D1", "font": "PlexBold", "align": "center"},
+          {"kind": "label", "value": "HSM-0588 seated", "x": 254, "y": 250, "size": 12, "color": "#1749D1", "font": "PlexBold", "align": "center"},
+          {"kind": "label", "value": "Full stick on stop", "x": 430, "y": 250, "size": 12, "color": "#1749D1", "font": "PlexBold", "align": "center"},
+          {"kind": "label", "value": "Slide TOP up, components outward, to the bottom stop (1.95 mm below the rim).", "x": 255, "y": 285, "size": 11, "color": "#202337", "font": "PlexSemi", "align": "center"}
         ]
       },
       "actions": [
         {
-          "title": "Seat and wire four switches per reservoir",
-          "body": "Fit the reeds upright in the corbeled seats. Sleeve the solder joints and lay the four signals and shared common flat in the adjacent groove."
+          "title": "Slide one HSM-0588 stick into each rail",
+          "body": "Slide each stick down the integral C-rails (TOP up, parts outward) until it seats on the bottom stop shelf."
         },
         {
-          "title": "Check both directions before covering",
-          "body": "Move each float through all four stations on the bench. Confirm the intended crossings on rise and fall. Correct any missed signal before sealing."
+          "title": "Plug in J1 and verify all four stations",
+          "body": "Latch HSM-0348 (A) and HSM-0349 (B) into J1. Cycle each float through S1–S4 both ways and check all eight channels."
         },
         {
-          "title": "Foil the seats and wire groove",
-          "body": "Burnish 3M 425 onto the surrounding lands, leaving the foil clear of the glass. Keep the five free ends above the taped area."
+          "title": "Seal J1 flush with silicone",
+          "body": "Pack clear GE Advanced Silicone 2 over J1’s mouth, crimps and SH1/SH2 pads, struck flush with J1’s outer face."
         }
       ],
       "actions_y": 493,
       "result": {
-        "title": "BEFORE POTTING",
-        "body": "Repeat all eight switch checks with the foil on. Check electrical isolation from each conductor to the foil.",
+        "title": "BEFORE LOADING",
+        "body": "Let the flush J1 seal skin before loading the reservoirs into the shell. Keep the upper harness ends free.",
         "y": 682,
         "tone": "#1749D1"
       },
@@ -1211,15 +1211,15 @@
       "actions": [
         {
           "title": "Lower the instrumented carbonator",
-          "body": "Feed the copper tails through the shell. Seat the vessel on the four sectors and guide its bottom tubes through the slots. Check the tubing and exits."
+          "body": "Feed the copper tails through the shell, seat the vessel on the four sectors, guide its tubes and seat the relief vent flush."
         },
         {
           "title": "Locate both reservoirs",
           "body": "Lower each foot onto its five stands. Check contact at the two end stops, the flat outer face and the curved inner face. Keep the passages beneath open."
         },
         {
-          "title": "Stage the leads and risers",
-          "body": "Leave A’s five leads above the lid seat for threading. Bring B’s leads through the peaked fore window. Align the straight risers to their lid openings."
+          "title": "Stage the leads and seal B’s potting boss",
+          "body": "Leave A’s leads above the lid seat. Feed B’s leads out the front dovetailed boss, pack flush with silicone and let skin."
         }
       ],
       "actions_y": 493,
@@ -1355,22 +1355,22 @@
       },
       "actions": [
         {
-          "title": "Release the rails and locator",
-          "body": "Remove the eight screws and lift both rails. Pull the marked offcut from the front, remove the masks and trim below the lid seat. Recheck float switching."
+          "title": "Release the rails and wrap the exterior",
+          "body": "Lift both rails, pull the B-fill offcut and recheck floats. Wrap the dry shell walls/floor and line the lid underside with 3M 3340 foil."
         },
         {
-          "title": "Thread the lid and close it",
-          "body": "Thread A’s free leads, the shared loom, earth and risers through the lid. B’s wires exit the fore window. Seat the lid and fit all ten upper M5 screws."
+          "title": "Thread the lid and fasten with stainless M5",
+          "body": "Thread A’s leads, loom, earth and risers through the lined lid; dress B’s leads up outside the front boss. Fit all ten stainless M5 screws."
         },
         {
-          "title": "Feed the production tube",
-          "body": "Push B-fill through the seated lid and holder into the grip to the marked depth. Connect the valve end to V-I during plumbing assembly."
+          "title": "Feed B-fill and seal the penetrations",
+          "body": "Push B-fill to the mark. Pot A’s 5P and 7-core lid bores with silicone, then lap 3M 3340 around the lid seam under the wings."
         }
       ],
       "actions_y": 493,
       "result": {
         "title": "READY TO POPULATE",
-        "body": "Seal the lid perimeter and penetrations with foil. Keep the air and relief paths open.",
+        "body": "Keep the 3M 3340 wrap clear of the corner stops and floor boss seats. Leave the reservoir air lumens and relief outlet open.",
         "y": 682,
         "tone": "#1749D1"
       },

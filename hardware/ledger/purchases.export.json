@@ -11189,7 +11189,7 @@
       ]
     }
   ],
-  "input_fingerprint": "sha256:1f8ad93fe5bd89f38a881716f3490370949963d519bd33670d5ad6c229940dee",
+  "input_fingerprint": "sha256:515b070bbc392ff8bbe04da6ae639128ab21f93dbf51a2a3bd18ce62b2a3b253",
   "orders": [
     {
       "allocation_status": "all_project",
@@ -54260,7 +54260,7 @@
       "contributes": true,
       "currency": "USD",
       "delivery_date": null,
-      "description": "JLCPCB order W2026112915138906 — front-bay sump leak stick (pcb/leak-stick/leak-stick.tsx, HSM-0589), first assembled batch: 5× 2-layer 34.5 × 56.0 × 0.8 mm L-shape, green mask / white silk, Lead-Free HASL, tented vias, 1 oz copper, Single PCB, Remove Mark, Economic PCBA top-side SMT (1× Nexperia 74HC132D,653 C5601, 1× Megastar ZX-XH2.54-4PWT C7429673, 2× onsemi ESD9B3.3ST5G C96512, 7 Basic 0603 passives; 11/11 placements matched, 0 rotation fixes). Sub-orders: Y8-12927587A (PCB, $5.10, leak-stick.gerbers_Y8) + SMT026112960891 (Economic PCBA + parts, $23.62). $95.59 as-paid = $28.72 merch + $34.48 shipping (FedEx Express DDP) + $10.06 customs duties/taxes + $17.74 duty & tax disbursement fee + $4.59 sales tax = $19.12/board delivered. Placed and paid Nov 29, 2026; order parameters in pcb/leak-stick/order.md",
+      "description": "JLCPCB order W2026112915138906 — front-bay sump leak stick (pcb/leak-stick/leak-stick.tsx, HSM-0589), first assembled batch: 5× 2-layer 34.5 × 56.0 × 0.8 mm L-shape, green mask / white silk, Lead-Free HASL, tented vias, 1 oz copper, Single PCB, order-number mark removed, Economic PCBA top-side SMT (1× Nexperia 74HC132D,653 C5601, 1× Megastar ZX-XH2.54-4PWT C7429673, 2× onsemi ESD9B3.3ST5G C96512, 7 Basic 0603 passives; 11/11 placements matched, 0 rotation fixes). Sub-orders: Y8-12927587A (PCB, $5.10, leak-stick.gerbers_Y8) + SMT026112960891 (Economic PCBA + parts, $23.62). $95.59 as-paid = $28.72 merch + $34.48 shipping (FedEx Express DDP) + $10.06 customs duties/taxes + $17.74 duty & tax disbursement fee + $4.59 sales tax = $19.12/board delivered. Placed and paid Nov 29, 2026; order parameters in pcb/leak-stick/order.md",
       "event_ids": [
         "evt-bd7ea12f7c5648ffbe9c79402ff72ed7"
       ],
