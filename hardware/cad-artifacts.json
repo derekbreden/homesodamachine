@@ -31,9 +31,9 @@
     "hardware/assembly/scenes/glb/pump-cartridge.glb": "8329920973ebf1302d8a0d0e3053f8fbd41766bd3e5fe57909db932a2c1ecb2e",
     "hardware/assembly/scenes/glb/pump-mount.glb.mesh": "23da6b2725b577778dd6c37df17f7f5d0f9c8c861e6130fba414092c5e099baf",
     "hardware/carbonator-filming-guide/carbonator-filming-guide.pdf": "2736c5bff75bbb02c5f316c0fecc21923465f8618fd265e81161cff288cff2aa",
-    "hardware/cold-core-layout/cold-core-assembly.step": "dabdba72ac6bb54897eb762f34978c94d016ebf4947e06704e44c5317aee1557",
+    "hardware/cold-core-layout/cold-core-assembly.step": "3bd417e51882b8be148cb630dc3c9540ad4664eb5d2e2a14e71ba67d2afc6082",
     "hardware/cold-core-layout/cold-core-assembly.step.mesh": "4898fc21f2f55a39111e6b1cc070851fbf72ff883b6bf377a55fb5eabdd9c85a",
-    "hardware/cold-core-layout/cold-core-pour.step": "62f7cf020cd3cd37c2e251043d01aff12195c935bf4a8fdd3caf91dcbbc57e16",
+    "hardware/cold-core-layout/cold-core-pour.step": "d4244ca7cb0338d35839251151cc0dce13b31e7be067acb0b9d83dde56c830e8",
     "hardware/cold-core-layout/cold-core-pour.step.mesh": "e249926974ac2808757e469eb0bfa5cd08ca7dd9e634b48f750732c0ff42da5c",
     "hardware/cut-parts/carbonation/carbonator-tube/carbonator-tube.step": "360d0b80c538b44809405087d75429f55f368fe283f2ea515392232985f271f5",
     "hardware/cut-parts/carbonation/carbonator-tube/carbonator-tube.step.mesh": "62fbd6097b520a520cb0c84140d90f104b9d9ce4d927e5e054f8c39c8d8d1495",
@@ -116,7 +116,7 @@
     "hardware/install-guide/plumbing/modern/art/modern-water-off.png": "208d30cfa3bad79f7173b338a3fe1f6f9fd42f8c2d7aae402fa4720906752e9d",
     "hardware/install-guide/plumbing/modern/art/modern-water-on.png": "28ae8937a70f7a55571a37a303b38477bef45d5c4c9d2aef2c22fe58da4c34f8",
     "hardware/magnetic-float-guide/magnetic-float-guide.pdf": "a859dec2d803a66ba4801399af7366562be0f24813922d9e410b2b6895968341",
-    "hardware/manifold-layout/enclosure-assembly.facts.json": "b9b9d58a5adae53b8bec56a18d37d3b0e95924e2c06bb10bcd6a0e80b40d151a",
+    "hardware/manifold-layout/enclosure-assembly.facts.json": "dc08c8a53052867c93ac3f94ed67d247ec36679f0bd11292204e746b1e175b54",
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": "96be0d51a69a4bfce5f3984d9f08a82c5a97fa6c220bf7d72d389c15af217370",
     "hardware/manifold-layout/enclosure-assembly.step.mesh": "41e74101a21afbb1b9aeb5507758ae3a851acda6a0e159bee92460c0a6f9e7e3",
     "hardware/manifold-layout/manifold-layout.step": "3fd31ca1b78af2be4868175bb325370c9cfdebf1bb465778901b55c1912ec7eb",
@@ -917,9 +917,9 @@
       "hardware/assembly/scenes/glb/pump-cartridge.glb": "8329920973ebf1302d8a0d0e3053f8fbd41766bd3e5fe57909db932a2c1ecb2e",
       "hardware/assembly/scenes/glb/pump-mount.glb.mesh": "23da6b2725b577778dd6c37df17f7f5d0f9c8c861e6130fba414092c5e099baf",
       "hardware/carbonator-filming-guide/carbonator-filming-guide.pdf": "2736c5bff75bbb02c5f316c0fecc21923465f8618fd265e81161cff288cff2aa",
-      "hardware/cold-core-layout/cold-core-assembly.step": "dabdba72ac6bb54897eb762f34978c94d016ebf4947e06704e44c5317aee1557",
+      "hardware/cold-core-layout/cold-core-assembly.step": "3bd417e51882b8be148cb630dc3c9540ad4664eb5d2e2a14e71ba67d2afc6082",
       "hardware/cold-core-layout/cold-core-assembly.step.mesh": "4898fc21f2f55a39111e6b1cc070851fbf72ff883b6bf377a55fb5eabdd9c85a",
-      "hardware/cold-core-layout/cold-core-pour.step": "62f7cf020cd3cd37c2e251043d01aff12195c935bf4a8fdd3caf91dcbbc57e16",
+      "hardware/cold-core-layout/cold-core-pour.step": "d4244ca7cb0338d35839251151cc0dce13b31e7be067acb0b9d83dde56c830e8",
       "hardware/cold-core-layout/cold-core-pour.step.mesh": "e249926974ac2808757e469eb0bfa5cd08ca7dd9e634b48f750732c0ff42da5c",
       "hardware/cut-parts/carbonation/carbonator-tube/carbonator-tube.step": "360d0b80c538b44809405087d75429f55f368fe283f2ea515392232985f271f5",
       "hardware/cut-parts/carbonation/carbonator-tube/carbonator-tube.step.mesh": "62fbd6097b520a520cb0c84140d90f104b9d9ce4d927e5e054f8c39c8d8d1495",
@@ -989,7 +989,7 @@
       "hardware/gun-positioner-guide/gun-positioner-guide.pdf": "30312203b212860160e6abcc678521440e5652395b94f76c59354637cb6eb19b",
       "hardware/install-guide/install-guide.pdf": "ddfd116f90ab4dd8d106d00ac0febca12b102fc64475fbf01ed85ca80064cf2f",
       "hardware/magnetic-float-guide/magnetic-float-guide.pdf": "a859dec2d803a66ba4801399af7366562be0f24813922d9e410b2b6895968341",
-      "hardware/manifold-layout/enclosure-assembly.facts.json": "b9b9d58a5adae53b8bec56a18d37d3b0e95924e2c06bb10bcd6a0e80b40d151a",
+      "hardware/manifold-layout/enclosure-assembly.facts.json": "dc08c8a53052867c93ac3f94ed67d247ec36679f0bd11292204e746b1e175b54",
       "hardware/manifold-layout/enclosure-assembly.step.mesh": "41e74101a21afbb1b9aeb5507758ae3a851acda6a0e159bee92460c0a6f9e7e3",
       "hardware/mold-guide/mold-guide.pdf": "f04f59186fe01ec1e433a35cc2b783e742d86c246909df96bbcc18585063234c",
       "hardware/pcb/pcba/out/pcba.bom.csv": "8e50da9512f4775249bb0a81e7ef8dc1059fbd3ed31513aaae1511838bb65209",
@@ -3277,9 +3277,9 @@
     "hardware/assembly/scenes/glb/pump-cartridge.glb": 1792921613,
     "hardware/assembly/scenes/glb/pump-mount.glb.mesh": 1795912737.408759,
     "hardware/carbonator-filming-guide/carbonator-filming-guide.pdf": 1795765666.951245,
-    "hardware/cold-core-layout/cold-core-assembly.step": 1795891874.673911,
+    "hardware/cold-core-layout/cold-core-assembly.step": 1795912745.392786,
     "hardware/cold-core-layout/cold-core-assembly.step.mesh": 1795912706.925329,
-    "hardware/cold-core-layout/cold-core-pour.step": 1795892148.51526,
+    "hardware/cold-core-layout/cold-core-pour.step": 1795912745.392786,
     "hardware/cold-core-layout/cold-core-pour.step.mesh": 1795912706.925329,
     "hardware/cut-parts/carbonation/carbonator-tube/carbonator-tube.step": 1793626644,
     "hardware/cut-parts/carbonation/carbonator-tube/carbonator-tube.step.mesh": 1794030167,
@@ -3362,7 +3362,7 @@
     "hardware/install-guide/plumbing/modern/art/modern-water-off.png": 1793830497,
     "hardware/install-guide/plumbing/modern/art/modern-water-on.png": 1793830497,
     "hardware/magnetic-float-guide/magnetic-float-guide.pdf": 1795765666.951245,
-    "hardware/manifold-layout/enclosure-assembly.facts.json": 1795891969.40665,
+    "hardware/manifold-layout/enclosure-assembly.facts.json": 1795912745.392786,
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": 1793858653,
     "hardware/manifold-layout/enclosure-assembly.step.mesh": 1795912731.62873,
     "hardware/manifold-layout/manifold-layout.step": 1794269272.362814,
@@ -4199,8 +4199,8 @@
       "unproven": true
     },
     "hardware/cold-core-layout/cold-core-assembly.step": {
-      "commit": "e8de8057681e07cf6617e59201786e86aacb0bcf",
-      "inputs": "41f0e34dd383922f1d83c18f593a6d7c6d48c73ac1176b0425d4a6b598d93812",
+      "commit": "f1f66d22b1b306a14eb74867993aed1a6347e1f3",
+      "inputs": "40e44a30a3127c194a5e62c8ae652dcbba17e98077d7f49548da50b2aadef633",
       "unproven": true
     },
     "hardware/cold-core-layout/cold-core-assembly.step.mesh": {
@@ -4209,8 +4209,8 @@
       "unproven": true
     },
     "hardware/cold-core-layout/cold-core-pour.step": {
-      "commit": "49b1c3ae145cd1e9cd8586fffa65c3ad578d374f",
-      "inputs": "91c3faf112b67a5d38973deedbde60ec7162873f3a4b12a7830f2873ccd96881",
+      "commit": "f1f66d22b1b306a14eb74867993aed1a6347e1f3",
+      "inputs": "40e44a30a3127c194a5e62c8ae652dcbba17e98077d7f49548da50b2aadef633",
       "unproven": true
     },
     "hardware/cold-core-layout/cold-core-pour.step.mesh": {
@@ -4422,8 +4422,8 @@
       "unproven": true
     },
     "hardware/manifold-layout/enclosure-assembly.facts.json": {
-      "commit": "42eb4be1594840b4c24349678e417ccc00342211",
-      "inputs": "652596442b4ab3244a41912080eb4ea8775cf4b06d8376db07fbd804b18fcfb4",
+      "commit": "f1f66d22b1b306a14eb74867993aed1a6347e1f3",
+      "inputs": "3a24934331e0ae9da3a112508dd0808e4c68b61b58740ac4744c5f36eab7c490",
       "unproven": true
     },
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": {
