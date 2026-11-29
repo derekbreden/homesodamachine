@@ -28,7 +28,7 @@ alongside a `<filename>.sha256` sidecar.
 For each eligible file, `hsm-marketing offload`:
 
 1. Skips empty files and files newer than `--min-age-minutes` against the camera clock.
-2. Downloads to a hidden `.part` file (ignored by iCloud until complete), checks exact byte size, verifies video containers with `ffprobe`, computes SHA-256, and confirms remote metadata did not change during transfer.
+2. Downloads to a local staging file under `~/.config/canon-offload/staging/` (outside iCloud Drive, so FileProvider never marks in-flight files hidden), checks exact byte size, verifies video containers with `ffprobe`, computes SHA-256, and confirms remote metadata did not change during transfer.
 3. Atomically moves the file and its `.sha256` sidecar into place, flushes directory metadata with `O_EVTONLY | O_DIRECTORY` so offloaded siblings stay offloaded, and writes a local receipt under `~/.config/canon-offload/receipts/`.
 4. Waits for iCloud upload to complete and runs `brctl evict` until the file is dataless (`0` local disk blocks), bounding local SSD usage to one clip at a time.
 5. With `--delete`, verifies the file is unprotected (unless `--include-protected` is passed), confirms iCloud eviction (or `--allow-local-delete` for a non-iCloud `--archive-dir`), re-checks remote metadata, and issues HTTP `DELETE` to CCAPI.
@@ -80,8 +80,10 @@ archive copy afterward if it was materialized locally.
 ## Installed schedule
 
 The private runner `~/.config/canon-offload/run.sh` (mode `700`) invokes the
-installed `hsm-marketing offload --ignore-offline` so an offline camera is
-quietly skipped between shoots. Its macOS LaunchAgent is
+installed `hsm-marketing offload --ignore-offline --delete --limit 4` so an
+offline camera is quietly skipped between shoots and each unprotected file is
+removed from the SD card only after checksum/`ffprobe` verification and
+confirmed iCloud eviction. Its macOS LaunchAgent is
 `~/Library/LaunchAgents/com.homesodamachine.canon-offload.plist` (log at
 `~/.config/canon-offload/offload.log`).
 

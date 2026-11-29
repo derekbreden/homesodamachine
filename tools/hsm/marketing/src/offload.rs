@@ -512,6 +512,43 @@ fn sha256_file(path: &Path) -> Result<String> {
     Ok(format!("{:x}", hash.finalize()))
 }
 
+fn stage_into(staged: &Path, dest: &Path) -> Result<()> {
+    let parent = dest.parent().context("destination has no parent")?;
+    fs::create_dir_all(parent)?;
+    match fs::rename(staged, dest) {
+        Ok(()) => {}
+        Err(err) if err.raw_os_error() == Some(18) => {
+            let name = dest
+                .file_name()
+                .and_then(|n| n.to_str())
+                .context("destination has no filename")?;
+            let tmp = PartFile(parent.join(format!("tmp-{}-{name}", std::process::id())));
+            fs::copy(staged, &tmp.0)?;
+            File::open(&tmp.0)?.sync_all()?;
+            fs::rename(&tmp.0, dest)?;
+            let _ = fs::remove_file(staged);
+        }
+        Err(err) => return Err(err.into()),
+    }
+    sync_directory(parent)?;
+    Ok(())
+}
+
+fn write_staged_bytes(staging_dir: &Path, dest: &Path, bytes: &[u8]) -> Result<()> {
+    fs::create_dir_all(staging_dir)?;
+    let name = dest
+        .file_name()
+        .and_then(|n| n.to_str())
+        .context("destination has no filename")?;
+    let part = PartFile(staging_dir.join(format!("{name}.{}.part", std::process::id())));
+    {
+        let mut f = File::create(&part.0)?;
+        f.write_all(bytes)?;
+        f.sync_all()?;
+    }
+    stage_into(&part.0, dest)
+}
+
 fn write_atomic_bytes(path: &Path, bytes: &[u8]) -> Result<()> {
     let parent = path.parent().context("path has no parent")?;
     fs::create_dir_all(parent)?;
@@ -807,9 +844,10 @@ fn sync_camera(
                 protected_or_recent += 1;
                 continue;
             }
-            fs::create_dir_all(&dest_dir)?;
-            let part = PartFile(dest_dir.join(format!(
-                ".{}.{}.part",
+            let staging_dir = opts.state_dir.join("staging");
+            fs::create_dir_all(&staging_dir)?;
+            let part = PartFile(staging_dir.join(format!(
+                "{}.{}.part",
                 item.filename,
                 std::process::id()
             )));
@@ -830,9 +868,12 @@ fn sync_camera(
             if after.filesize != item.filesize || after.last_modified != item.last_modified {
                 bail!("camera item changed during download: {}", item.filename);
             }
-            write_atomic_bytes(&sidecar, format!("{sha}  {}\n", item.filename).as_bytes())?;
-            fs::rename(&part.0, &dest)?;
-            sync_directory(&dest_dir)?;
+            write_staged_bytes(
+                &staging_dir,
+                &sidecar,
+                format!("{sha}  {}\n", item.filename).as_bytes(),
+            )?;
+            stage_into(&part.0, &dest)?;
 
             let mut rec = Receipt {
                 purpose: "Verified Canon EOS R50 V archive receipt for idempotent offload.".into(),
