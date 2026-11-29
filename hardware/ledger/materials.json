@@ -10236,6 +10236,7 @@
             "unit": "ea",
             "bodies": [
               "../../terminal-J6",
+              "../../terminal-reed-stick-a",
               "../../wire-J6-GND",
               "../../wire-J6-RA1",
               "../../wire-J6-RA2",
@@ -10325,6 +10326,7 @@
             "unit": "ea",
             "bodies": [
               "../../terminal-J7",
+              "../../terminal-reed-stick-b",
               "../../wire-J7-GND",
               "../../wire-J7-RB1",
               "../../wire-J7-RB2",
