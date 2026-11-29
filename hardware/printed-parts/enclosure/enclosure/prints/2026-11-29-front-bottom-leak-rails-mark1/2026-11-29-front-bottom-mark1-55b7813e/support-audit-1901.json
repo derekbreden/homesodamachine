@@ -22,12 +22,12 @@
   },
   "first_layer_z_mm": 0.2,
   "inputs": {
-    "gcode": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-28-front-bottom-basin-mark1/2026-11-28-front-bottom-mark1-93b20b81/2026-11-28-front-bottom-mark1-93b20b81.gcode.3mf plate_1.gcode, object 1901",
-    "gcode_sha256": "3e6fac65a373d74ab1d18fbfa2b48cc0727ed65dac3e74c8de5ad6e6b0f14d16",
+    "gcode": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-leak-rails-mark1/2026-11-29-front-bottom-mark1-55b7813e/2026-11-29-front-bottom-mark1-55b7813e.gcode.3mf plate_1.gcode, object 1901",
+    "gcode_sha256": "a527062309d6c443d9cd3df41bfb09c7893871838aac0da8545357bbe7171fd5",
     "model": "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl",
-    "model_sha256": "c7c75df5c8a04710ecc0105f8633e47f71255ec69c7e1b1126460e27a93a35a3",
-    "profile": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-28-front-bottom-basin-mark1/2026-11-28-front-bottom-mark1-93b20b81/2026-11-28-front-bottom-mark1-93b20b81.3mf",
-    "profile_sha256": "4631ef32e7ee077a55fdd04819c5e6659d76528c1f5ea09e7659cd3510638fae"
+    "model_sha256": "b657479ace1501d5fbf61ca0f2c1ce73a16a662fce2e18d982cd6b6d0e667be3",
+    "profile": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-leak-rails-mark1/2026-11-29-front-bottom-mark1-55b7813e/2026-11-29-front-bottom-mark1-55b7813e.3mf",
+    "profile_sha256": "0ecee5540a3dbdb59a5c63380880b7ddbcea7b91b5e497ad4ee3c2b77d59845b"
   },
   "interface_feature_policy": "All support bodies are retained; unlabelled interfaces have unknown contact count and build-up.",
   "interfaces": [

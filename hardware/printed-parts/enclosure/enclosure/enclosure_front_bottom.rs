@@ -116,7 +116,8 @@ fn pipeline(g: &mut Graph, k: &Build) -> Shape {
     piece = g.scoped("y-joint-fasteners", "Front-back joint screw stations", &[], |g| y_stacks(g, piece, inner, k.silhouette, y_joint, q, None));
     piece = g.scoped("handholds", "Lifting handholds", &[], |g| finish_handholds(g, piece, inner));
     piece = g.scoped("joint-fit-reliefs", "Joint fit reliefs", &[], |g| seam_fit_reliefs(g, piece, b, q, &[]));
-    g.scoped("drainage-basin", "Front-bay drainage basin and sump", &[], |g| drainage_basin(g, piece, b))
+    piece = g.scoped("drainage-basin", "Front-bay drainage basin and sump", &[], |g| drainage_basin(g, piece, b));
+    g.scoped("leak-stick-rails", "Front-bay leak-stick slide-in C-rails", &[], |g| leak_stick_rails(g, piece, b))
 }
 
 fn zcone(g: &mut Graph, x: f64, y: f64, radii: P2, z0: f64, height: f64) -> Shape {
@@ -254,7 +255,150 @@ fn drainage_basin(g: &mut Graph, piece: Shape, b: &Box) -> Shape {
     g.cut(piece, &[west_cut, east_cut, sump_well])
 }
 
-/// The quadrant's STEP and fine model, and its fluted print.
+/// Leak-stick PCBA (HSM-0589, `hardware/pcb/leak-stick/leak-stick.tsx`) world pose constants:
+/// board (bx, by, bz) maps to world (X = 38.50 - bz, Y = 88.40 - bx, Z = 24.10 + by).
+const STICK_BACK_X: f64 = 38.50;
+const STICK_THICK: f64 = 0.80;
+const STICK_FRONT_X: f64 = STICK_BACK_X - STICK_THICK; // 37.70 (component face points -X west)
+const STICK_ORIGIN_Y: f64 = 88.40;
+const STICK_ORIGIN_Z: f64 = 24.10;
+const STICK_SLIP: f64 = 0.15;
+
+/// Integral support-free PET-GF C-rails rising vertically from the sump floor/rim (`Z -4.20..+26.00`)
+/// to capture the leak-stick PCBA (`X 37.70..38.50, Y 80.40..96.40, Z -3.90..+52.10`) with a
+/// 0.15 mm uniform slip fit, 13.80 mm open central comb window, 0.30 mm bottom stand-off ledges
+/// at Z -3.90, and 45-degree top lead-in bevels. Zero overhangs and zero added print supports.
+fn leak_stick_rails(g: &mut Graph, piece: Shape, b: &Box) -> Shape {
+    let sump_z = b.outer[4] + 1.80; // -4.20
+    let rail_z0 = sump_z - 0.30;    // fuses cleanly into solid floor under sump
+    let stop_z = sump_z + 0.30;     // -3.90 (bottom stop shelf for board edge)
+    let rail_z1 = 26.00;            // clears R1/R2 (Z 30.7) by 4.7 mm and tab step (Z 32.6) by 6.6 mm
+
+    let blade_y0 = STICK_ORIGIN_Y - 8.0; // 80.40
+    let blade_y1 = STICK_ORIGIN_Y + 8.0; // 96.40
+
+    let slot_x0 = STICK_FRONT_X - STICK_SLIP; // 37.55
+    let slot_x1 = STICK_BACK_X + STICK_SLIP;  // 38.65
+    let slot_y0 = blade_y0 - STICK_SLIP;      // 80.25
+    let slot_y1 = blade_y1 + STICK_SLIP;      // 96.55
+
+    let wall = 1.50;                          // 4 nozzle perimeters (0.4 mm nozzle)
+    let lip = 1.25;                           // overlaps board edge by 1.10 mm; window Y 81.50..95.30 (13.80 mm)
+    let outer_x0 = slot_x0 - wall;            // 36.05 (clears compressor X 33.8 by 2.25 mm)
+    let outer_x1 = slot_x1 + wall;            // 40.15 (clears condenser X 41.50 by 1.35 mm)
+    let outer_y0 = slot_y0 - wall;            // 78.75 (fuses into fore sump rim wall)
+    let outer_y1 = slot_y1 + wall;            // 98.05 (leaves 7.55 mm west & 2.35 mm east sump drain lanes)
+    let win_y0 = slot_y0 + lip;               // 81.50 (clears C_sense/C_ref Y 83.20 by 1.70 mm)
+    let win_y1 = slot_y1 - lip;               // 95.30 (clears C_sense/C_ref Y 93.20 by 1.70 mm)
+
+    // Fore C-rail (wraps Y 80.25 edge) + aft C-rail (wraps Y 96.55 edge) — pure vertical extrusion.
+    let fore_back = g.box_([outer_x0, outer_x1, outer_y0, slot_y0, rail_z0, rail_z1]);
+    let fore_east = g.box_([slot_x1, outer_x1, slot_y0, win_y0, rail_z0, rail_z1]);
+    let fore_west = g.box_([outer_x0, slot_x0, slot_y0, win_y0, rail_z0, rail_z1]);
+    let fore_stop = g.box_([slot_x0, slot_x1, slot_y0, win_y0, rail_z0, stop_z]);
+
+    let aft_back = g.box_([outer_x0, outer_x1, slot_y1, outer_y1, rail_z0, rail_z1]);
+    let aft_east = g.box_([slot_x1, outer_x1, win_y1, slot_y1, rail_z0, rail_z1]);
+    let aft_west = g.box_([outer_x0, slot_x0, win_y1, slot_y1, rail_z0, rail_z1]);
+    let aft_stop = g.box_([slot_x0, slot_x1, win_y1, slot_y1, rail_z0, stop_z]);
+
+    let rails_raw = g.union(
+        fore_back,
+        &[fore_east, fore_west, fore_stop, aft_back, aft_east, aft_west, aft_stop],
+    );
+
+    // 45-degree top lead-in bevels (Z 24.8..26.0) flaring both slot faces outward for blind drop-in.
+    let bev_h = 1.20;
+    let bev_z0 = rail_z1 - bev_h;
+    let x_lead = g.xz_prism(
+        outer_y0 - 0.1,
+        outer_y1 + 0.1,
+        vec![
+            [slot_x0, bev_z0],
+            [slot_x1, bev_z0],
+            [slot_x1 + bev_h, rail_z1 + 0.2],
+            [slot_x0 - bev_h, rail_z1 + 0.2],
+        ],
+    );
+    let y_lead = g.yz_prism(
+        outer_x0 - 0.1,
+        outer_x1 + 0.1,
+        vec![
+            [slot_y0, bev_z0],
+            [slot_y1, bev_z0],
+            [slot_y1 + bev_h, rail_z1 + 0.2],
+            [slot_y0 - bev_h, rail_z1 + 0.2],
+        ],
+    );
+    let rails = g.cut(rails_raw, &[x_lead, y_lead]);
+    g.union(piece, &[rails])
+}
+
+/// Populated leak-stick PCBA (HSM-0589) plan in enclosure world coordinates, matching
+/// `hardware/pcb/leak-stick/leak-stick.tsx` and verified EasyEDA 3D OBJ bounds.
+fn leak_stick_board() -> (Graph, Shape) {
+    let mut g = Graph::new();
+    // 7-vertex L-shaped 0.80 mm FR4 substrate (X 37.70..38.50, Y 61.90..96.40, Z -3.90..+52.10).
+    let fr4 = g.yz_prism(
+        STICK_FRONT_X,
+        STICK_BACK_X,
+        vec![
+            [STICK_ORIGIN_Y + 8.0, STICK_ORIGIN_Z - 28.0],
+            [STICK_ORIGIN_Y - 8.0, STICK_ORIGIN_Z - 28.0],
+            [STICK_ORIGIN_Y - 8.0, STICK_ORIGIN_Z + 8.5],
+            [STICK_ORIGIN_Y - 11.0, STICK_ORIGIN_Z + 11.5],
+            [STICK_ORIGIN_Y - 26.5, STICK_ORIGIN_Z + 11.5],
+            [STICK_ORIGIN_Y - 26.5, STICK_ORIGIN_Z + 28.0],
+            [STICK_ORIGIN_Y + 8.0, STICK_ORIGIN_Z + 28.0],
+        ],
+    );
+    // U1 (Nexperia 74HC132D, C5601): 8.60 x 6.01 x 2.00 mm at bx=+0.5, by=+13.5.
+    let u1_y = STICK_ORIGIN_Y - 0.5;
+    let u1_z = STICK_ORIGIN_Z + 13.5;
+    let u1 = g.box_([
+        STICK_FRONT_X - 2.00,
+        STICK_FRONT_X + 0.05,
+        u1_y - 4.30,
+        u1_y + 4.30,
+        u1_z - 3.00,
+        u1_z + 3.00,
+    ]);
+    // J1 (Megastar ZX-XH2.54-4PWT, C7429673): 15.00 x 10.50 x 6.20 mm at bx=+17.5, by=+21.0.
+    let j1_y = STICK_ORIGIN_Y - 17.5;
+    let j1_z = STICK_ORIGIN_Z + 21.0;
+    let j1 = g.box_([
+        STICK_FRONT_X - 6.20,
+        STICK_FRONT_X + 0.05,
+        j1_y - 7.50,
+        j1_y + 7.50,
+        j1_z - 5.25,
+        j1_z + 5.25,
+    ]);
+    // 0603 passives (R1..R6, C1: 1.60 x 0.80 x 0.55 mm) & SOD-923 TVS (D1, D2: 1.00 x 0.60 x 0.42 mm).
+    let mut parts = vec![u1, j1];
+    for &(bx, by, h) in &[
+        (-1.8, 6.6, 0.55),
+        (2.4, 6.6, 0.55),
+        (-3.3, 20.2, 0.85),
+        (2.8, 19.8, 0.55),
+        (6.8, 18.8, 0.55),
+        (6.8, 22.2, 0.55),
+        (6.8, 25.4, 0.55),
+    ] {
+        let py = STICK_ORIGIN_Y - bx;
+        let pz = STICK_ORIGIN_Z + by;
+        parts.push(g.box_([STICK_FRONT_X - h, STICK_FRONT_X + 0.05, py - 0.80, py + 0.80, pz - 0.40, pz + 0.40]));
+    }
+    for &(bx, by) in &[(13.75, 13.4), (16.25, 13.4)] {
+        let py = STICK_ORIGIN_Y - bx;
+        let pz = STICK_ORIGIN_Z + by;
+        parts.push(g.box_([STICK_FRONT_X - 0.42, STICK_FRONT_X + 0.05, py - 0.50, py + 0.50, pz - 0.30, pz + 0.30]));
+    }
+    let board = g.union(fr4, &parts);
+    (g, board)
+}
+
+/// The quadrant's STEP and fine model, its fluted print, and the companion leak-stick PCBA model.
 fn write(
     dir: &Path,
     g: &Graph,
@@ -277,5 +421,20 @@ fn write(
     let printed = hsm_enclosure_solid::pieces::join_band(&ops::manifold(&printed_core)?, &band)?;
     let (stl, identities) = ops::print_stl_with_features(&printed);
     keep(&dir.join(format!("{name}.stl")), &stl)?;
-    payload(dir, name, color, &stl, &step, None, Some(identities))
+    payload(dir, name, color, &stl, &step, None, Some(identities))?;
+
+    // Companion populated leak-stick PCBA solid (HSM-0589) in enclosure world coordinates.
+    let stick_color: Color = [0.11, 0.11, 0.12];
+    let (stick_g, stick_shape) = leak_stick_board();
+    let [stick] = hsm_enclosure_solid::pieces::solids(&stick_g, [stick_shape], None)?;
+    hsm_kernel::part::write_shown(
+        dir,
+        "leak-stick-board",
+        &[hsm_kernel::Body {
+            name: "leak-stick-board",
+            color: Some(stick_color),
+            solid: &stick,
+        }],
+    )?;
+    Ok(())
 }

@@ -31,11 +31,11 @@ Every low-voltage run below names its board connector and pin labels; the labels
 | J1 | MANIFOLD A | `COM`, `OUT1`–`OUT8` | 8 solenoid valves (DC-6) |
 | J2 | MANIFOLD B | `COM`, `FAN`, `OUT1`–`OUT4` | 2 manifold solenoid valves (DC-7) + condenser fan (DC-8); `OUT3` → V-K water-supply valve (DC-9); `OUT4` spare |
 | J3 | FAUCET | 1 `IO33` TX, 2 `IO35` RX, 3 `V5`, 4 `GND` | faucet display UART up the umbilical (SIG-6); physical pin numbers include the wafer rotation |
-| J4 | SENSORS | `3V3`, `GND`, `V5`, `IO25`, `IO26`, `IO27`, `IO23` | DS18B20 bus (SIG-1), flow meter (SIG-4); IO23/IO27 reserved |
+| J4 | SENSORS | `3V3`, `GND`, `V5`, `IO25`, `IO26`, `IO27`, `IO23` | DS18B20 bus (SIG-1), flow meter (SIG-4), sump leak stick `SEL`/`FREQ` (SIG-13) |
 | J5 | RELAYS | `GND`, `V5`, `IO2`, `IO19` | both Teyleten relay modules (LV-1/2/3) |
 | J6 | REEDS A | `GND`, `RA1`–`RA4` | reservoir A level reeds (SIG-10) |
 | J7 | REEDS B | `RB1`–`RB4`, `CLO`, `CHI`, `GND` | reservoir B level reeds (SIG-11) + carbonator reeds (SIG-2, SIG-3) |
-| J8 | I2C | `GND`, `3V3`, `SDA`, `SCL` | I²C expansion header; the bus's star point on the main board, no loom |
+| J8 | I2C | `GND`, `3V3`, `SDA`, `SCL` | pins 1–2 (`GND`, `3V3`) feed sump leak stick (SIG-13); cavities 3–4 (`SDA`, `SCL`) unpopulated |
 | J9 | DISPLAY | `B`, `A`, `GND`, `V12` | the enclosure display, RS485 + (SIG-7) |
 | J10 | 12V | `GND`, `V12` — 5.0 mm screw block | board power inlet (DC-4) |
 | J11 | GAS | `GND`, `V5`, `DOUT`, `AOUT` | MQ-6 gas / refrigerant-leak sensor (SIG-12) |
@@ -124,10 +124,11 @@ Three looms fan out from single connectors: SENSORS J4 carries SIG-1 / SIG-4 wit
 | SIG-4 | SENSORS J4 `IO25` + `V5` + `GND` | DIGITEN flow meter (on edge between pump and gas group, ports fore–aft and lead root downward) | pulse + + GND | | (internal, above the core lid) | Pulse interrupt; flow detection is internal — does not leave the enclosure. |
 | SIG-6 | FAUCET J3 (1 `IO33` TX / 2 `IO35` RX / 3 `V5` / 4 `GND`) | ESP32-S3-Touch-LCD-1.47 faucet display at the end of the gooseneck | UART + power | 22 in / 28 out | inboard + outboard | J3 → 22 AWG black ribbon → RiteAV CAT3 USOC jack at X−64/Z291.5 in the +Y wall of back-top → RJ11 6P4C plug → 28 AWG black ribbon to the display. **J3 3/V5 → jack 2 (white/orange) → C1/VBUS; J3 4/GND → jack 3 (blue) → C2/GND; J3 2/IO35 RX → jack 4 (white/blue) → C3/TXD; J3 1/IO33 TX → jack 5 (orange) → C4/RXD.** Colors name the jack's printed labels; C1 is the outboard ribbon edge marked white at both ends. Contacts 1 and 6 are unused. Direct 3.3 V TTL UART, with power across the joint. [Oriented plug and jack picture, page 15](https://homesodamachine.com/read/faucet-assembly-guide/faucet-assembly-guide.pdf#page=15). |
 | SIG-7 | DISPLAY J9 (`B` / `A` / `GND` / `V12`) | ESP32-S3-Touch-LCD-4.3B enclosure display on the front face (fixed) | RS485 pair + + GND | | (flat PCB → front face, internal) | One 22 AWG 4P ribbon (`bom.md` §11). The RS485 transceiver is on-board (U7, COS13487 auto-direction; SM712 ESD array at the connector): A/B on a twisted pair to the 4.3B's onboard SP3485, and the display's 7–36 V screw input takes off `V12` on the same loom. Fixed mount in the 30° display facet per [`/hardware/printed-parts/enclosure/enclosure/README.md`](/hardware/printed-parts/enclosure/enclosure/README.md). Its ribbon shares front-top's rear electrical mouth with DC-5 and rises through the internal chimney to the display pocket. Keep it bare inside the print and finish the PET braid aft of the common mouth; land the display terminals while the facet is open. |
-| SIG-9 | SENSORS J4 `IO23` + `IO27` | Reserved, unpopulated | No cable | — | — | ASSE discharge is visible at the separate faucet outlet. |
+| SIG-9 | — | Retired | No cable | — | — | ASSE discharge is visible at the separate faucet outlet; J4 `IO23`/`IO27` serve `SIG-13`. |
 | SIG-10 | REEDS A J6 (`GND` + `RA1`–`RA4`) | Reservoir A level reeds (4) | 4 switches + shared GND | | | MCP23017 0x20 PB0–3, INPUT_PULLUP; one continuous `GND` from J6 with insulated taps at the reeds. See [`/hardware/printed-parts/cold-core/reservoir/level-sensing.md`](/hardware/printed-parts/cold-core/reservoir/level-sensing.md). |
 | SIG-11 | REEDS B J7 `RB1`–`RB4` + shared GND | Reservoir B level reeds (4) | 4 switches | | | MCP23017 0x21 PB0–3, INPUT_PULLUP; shares the J7 loom and its cold-core-end Wago 221-413 `GND` with SIG-2 / SIG-3. |
 | SIG-12 | GAS J11 (`GND` / `V5` / `DOUT` / `AOUT`) | MQ-6 combustible-gas / refrigerant-leak sensor, rear cabinet floor | analog + trip + + GND | | | One 22 AWG 4P ribbon (`bom.md` §11). `AOUT` (analog level) and `DOUT` (LM393 comparator trip) swing 0–5 V and are divided to 3.3 V on-board before IO39 / IO36, so a plain sensor cable is safe. The sensor heater runs on `V5`. Mounted low — R-600a is heavier than air. |
+| SIG-13 | J8 (`GND` / `3V3`) + J4 (`IO23` / `IO27`) | Front-bay sump leak stick (`HSM-0589`, `J1`) | power + `SEL` + `FREQ` | 22 | 600 mm blank | One 22 AWG 4P ribbon (`bom.md` §9): `XHP-4` at `leak-stick J1` (`[1:GND, 2:3V3, 3:SEL, 4:FREQ]`), `GND`/`3V3` in `J8` `XHP-4` cavities 1–2 (`SDA`/`SCL` empty), and `IO23`/`IO27` loose contacts in `J4` cavities 7/6. See [`pcb/leak-stick/README.md`](/hardware/pcb/leak-stick/README.md). |
 
 ## Loom terminations
 

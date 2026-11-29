@@ -12,6 +12,7 @@ hsm-enclosure-front = { path = "../enclosure-front" }
 hsm-enclosure-numbers = { path = "../enclosure-numbers" }
 hsm-enclosure-quadrants = { path = "../enclosure-quadrants" }
 hsm-enclosure-solid = { path = "../enclosure-solid" }
+hsm-kernel = { path = "../kernel" }
 
 [[bin]]
 name = "enclosure-front-bottom"

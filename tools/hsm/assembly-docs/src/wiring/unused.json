@@ -1,8 +1,7 @@
 {
   "J2.OUT4": "Spare driver; no contact in XHP-6 cavity 3",
-  "J4.IO23": "Reserved; no cable",
-  "J4.IO27": "Reserved; no cable",
-  "J8": "I2C expansion, unused",
+  "J8.SDA": "I2C expansion; cavity 3 left empty in leak-stick XHP-4 housing",
+  "J8.SCL": "I2C expansion; cavity 4 left empty in leak-stick XHP-4 housing",
   "J14": "USB programming, no permanent harness",
   "relay-1.NC": "Normally-closed contact unused",
   "relay-2.NC": "Normally-closed contact unused",

@@ -363,6 +363,25 @@ pub fn connections() -> Vec<Connection> {
             "",
         );
     }
+    for (id, owner, net, start, end) in [
+        ("J8-GND", "J8", "GND", "J8.GND", "leak-stick.GND"),
+        ("J8-3V3", "J8", "3V3", "J8.3V3", "leak-stick.3V3"),
+        ("J4-IO23", "J4", "IO23", "J4.IO23", "leak-stick.SEL"),
+        ("J4-IO27", "J4", "IO27", "J4.IO27", "leak-stick.FREQ"),
+    ] {
+        wire(
+            &mut out,
+            id,
+            owner,
+            net,
+            start,
+            end,
+            "ribbon22",
+            "SIG-13",
+            "fixed",
+            "Front-bay sump leak-stick PCBA (HSM-0589) 4P ribbon: J8 pins 1–2 (GND/3V3, cavities 3–4 SDA/SCL empty) and J4 pins 1–2 (IO23/IO27) to stick J1.",
+        );
+    }
     for (id, target, schedule) in [
         ("temp-GND", "temp-coil.GND", "SIG-1"),
         ("flow-GND", "flow.GND", "SIG-4"),
@@ -564,7 +583,7 @@ pub fn owner(part: &str) -> &str {
     if ["pump-a-motor", "pump-b-motor"].contains(&part) {
         return "front-top";
     }
-    if ["compressor", "condenser+fan", "thermal-fuse", "mq6-sensor"].contains(&part) {
+    if ["compressor", "condenser+fan", "thermal-fuse", "mq6-sensor", "leak-stick"].contains(&part) {
         return "front-bottom";
     }
     if (part.starts_with("coil-v-") && part != "coil-v-a")

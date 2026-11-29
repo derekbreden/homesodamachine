@@ -263,6 +263,7 @@ enters the connected refrigeration assembly.
 | HSM-0348 — Reservoir A reed harness · J6 | 5P silicone ribbon crimped to an XHP-5 plug for `reed-stick-a` `J1`, with free board ends | HSM-0557 insulated core, then board housing completion |
 | HSM-0349 — Reservoir B and carbonator reed harness · J7 | 5P silicone ribbon crimped to an XHP-5 plug for `reed-stick-b` `J1`, plus the free carbonator branch | HSM-0557 insulated core, joining the instrumented vessel's reed pair |
 | HSM-0588 — Flavor reservoir reed stick PCBA | Populated 20 × 187 × 0.8 mm SMD reed strip (4× Littelfuse `59170-1-S-00-D` + 5-pin RA JST-XH `J1`) | Drops into integral PETG C-rails on HSM-0555 and HSM-0556 |
+| HSM-0589 — Front-bay sump leak stick PCBA | Populated 34.5 × 56.0 × 0.8 mm L-shaped capacitive leak stick (`74HC132D` dual-comb oscillator + 4-pin RA JST-XH `J1`, upper circuit silicone conformal-coated) | Drops into integral PET-GF15 C-rails in the sump of HSM-0549 (`enclosure-front-bottom`) |
 | HSM-0557 — Insulated cold-core assembly | Cured insulation, instrumented carbonator, fitted reservoirs with seated reed sticks, routed tubing, free lead ends and closed casing | HSM-0003 equipped cold core |
 | HSM-0558 — Backflow-preventer threaded assembly | TAP connector, reducing coupling, ASSE body, flare adapter and stem reducer made up together | HSM-0547 back-top |
 | HSM-0559 — CO₂ secondary regulator and check assembly | PISCO regulator with its outlet stem check connected | HSM-0547 back-top |

@@ -17,6 +17,7 @@ const REPO_ROOT = path.resolve(__dirname, "..", "..");
 const BOARDS = [
   ["pcba", path.join(REPO_ROOT, "hardware", "pcb", "pcba", "out", "pcba.picks.json")],
   ["reed-stick", path.join(REPO_ROOT, "hardware", "pcb", "reed-stick", "out", "reed-stick.picks.json")],
+  ["leak-stick", path.join(REPO_ROOT, "hardware", "pcb", "leak-stick", "out", "leak-stick.picks.json")],
 ];
 
 const isNum = (v) => typeof v === "number";

@@ -1426,6 +1426,7 @@ dependencies = [
  "hsm-enclosure-numbers",
  "hsm-enclosure-quadrants",
  "hsm-enclosure-solid",
+ "hsm-kernel",
 ]
 
 [[package]]

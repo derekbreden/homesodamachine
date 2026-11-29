@@ -46,6 +46,7 @@ const partFraming = new Map([
   ["HSM-0108", { cam: [1, -0.18, 0.15], target: [0, -16, 188], span: 52 }],
   ["HSM-0537", { margin: 1.68 }],
   ["HSM-0588", { cam: [0.65, -0.95, 1.15], margin: 1.25 }],
+  ["HSM-0589", { cam: [0.65, -0.95, 1.15], margin: 1.25 }],
 ]);
 
 const finish = (names, color) => ({ names, color, roughness: 0.7 });

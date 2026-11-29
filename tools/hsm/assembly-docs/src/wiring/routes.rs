@@ -284,6 +284,21 @@ fn guide(
             }
         }
         "J4" => {
+            if end.starts_with("leak-stick.") {
+                let n = if end == "leak-stick.SEL" { 0. } else { 1. };
+                let z_top = 283. + n * 2.;
+                let x_rise = -78.2 + n * PITCH;
+                let y_rise = 180.8;
+                let z_low = 152. + n * PITCH;
+                return Ok(vec![
+                    [p[0], p[1], z_top],
+                    [x_rise, p[1], z_top],
+                    [x_rise, y_rise, z_top],
+                    [x_rise, y_rise, z_low],
+                    [q[0], y_rise, z_low],
+                    [q[0], q[1], z_low],
+                ]);
+            }
             if end.starts_with("wago-") {
                 return Ok(vec![
                     [p[0], p[1], 282. + lane],
@@ -332,6 +347,21 @@ fn guide(
                 return Ok(out);
             }
             bail!("Sensor lead missing its cap bundle: {id}")
+        }
+        "J8" => {
+            let n = if end == "leak-stick.GND" { 0. } else { 1. };
+            let z_top = 279. + n * 2.;
+            let x_rise = -80.4 + n * PITCH;
+            let y_rise = 179.0;
+            let z_low = 152. - (1. + n) * PITCH;
+            Ok(vec![
+                [p[0], p[1], z_top],
+                [x_rise, p[1], z_top],
+                [x_rise, y_rise, z_top],
+                [x_rise, y_rise, z_low],
+                [q[0], y_rise, z_low],
+                [q[0], q[1], z_low],
+            ])
         }
         "J3" => {
             let z = 303. + lane;

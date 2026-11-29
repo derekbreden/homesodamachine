@@ -79,6 +79,7 @@ export const ALIASES = {
   "pcba": "printed-parts/electronics/pcba-tray/pcba-board.step",
   "reed-stick-a": "printed-parts/cold-core/reservoir/reed-stick-board.step",
   "reed-stick-b": "printed-parts/cold-core/reservoir/reed-stick-board.step",
+  "leak-stick": "printed-parts/enclosure/enclosure/leak-stick-board.step",
   "bulkhead-ring-carb": "printed-parts/enclosure/rear-identification/rear-label-carb.step",
   "bulkhead-ring-carb-word": "printed-parts/enclosure/rear-identification/rear-label-carb.step",
   "bulkhead-ring-drain": "printed-parts/enclosure/rear-identification/rear-label-drain.step",
