@@ -72,10 +72,10 @@
     "scope": "machine",
     "material": "HSM-0026",
     "filament": "Translucent PETG",
-    "detail": "Two upright bodies with corbeled reed seats and one cap plate · Mark1",
+    "detail": "Two upright bodies with corbeled reed seats and top silicone potting wells, plus one cap plate · Mark1",
     "thumbnail": "/parts/plates/reservoirs.webp",
     "href": "/parts#material:HSM-0026?view=print",
-    "download": "/print-archive/f412d8af00da811659e2cc24ab2d37e602aae767/reservoir.3mf",
+    "download": "/print-archive/56f6717cc5a637431f3da8a4cb7835574fc21042/reservoir.3mf",
     "parts": [
       {
         "label": "Reservoir A",

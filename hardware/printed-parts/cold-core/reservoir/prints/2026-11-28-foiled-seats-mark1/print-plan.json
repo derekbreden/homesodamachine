@@ -1,12 +1,12 @@
 {
-  "purpose": "Print the two upright reservoirs with their integral foiled reed seats and matching caps on Mark1.",
-  "source_revision": "801819bec852fc917f6eadf9a396ee3c1f4e9677",
+  "purpose": "Print the two upright reservoirs with their integral foiled reed seats and top silicone potting wells, plus matching caps, on Mark1.",
+  "source_revision": "67556b81d82232c697025ac86e7cc90d804a3699",
   "project": "hardware/printed-parts/cold-core/reservoir/reservoir.3mf",
-  "project_sha256": "bb51fd4dc5ee2986f8c547ea1ed436dd3a952449402eff26921e04f8abd52556",
-  "project_download": "/print-archive/f412d8af00da811659e2cc24ab2d37e602aae767/reservoir.3mf",
+  "project_sha256": "a4c8083b5055c75ebf9c15981dbcf5576de43a0a1c5fe137b5d82ba6703c7c16",
+  "project_download": "/print-archive/56f6717cc5a637431f3da8a4cb7835574fc21042/reservoir.3mf",
   "archive": "reservoir.gcode.3mf",
-  "archive_sha256": "dfde2145e6d372267589a6268ed69496e02a1e92d32260560ffaf0e4166adea3",
-  "archive_download": "/print-archive/c2a42c2f1df5d6c61681b6cb5c4889092e39c7d4/reservoir.gcode.3mf",
+  "archive_sha256": "51585810989ff251d7e53da1c708054ab9bce50dfba0a5d9bfba85820d623941",
+  "archive_download": "/print-archive/3542cb426c8fb863172f89191221c4bdf563c171/reservoir.gcode.3mf",
   "project_record": "../../reservoir.print.json",
   "native_review": "../../slice-review.json",
   "plates": [
@@ -18,11 +18,12 @@
       "parts": [
         "reservoir-left"
       ],
-      "gcode_sha256": "4222c093142a3a0e869675c1453fcbf81b314435c6f574867a1a578192aafec0",
-      "replay_sha256": "1c7a19ce58edb0cb8d7f87154b678892f1462bdaf0131616ad794aeb2533a2d0",
+      "gcode_sha256": "111e4a2db4b03b3762e985c63b6c8a0ff9c4ba2408e90a391689364dc7b76735",
+      "replay_sha256": "7079f0154fba2690c66618cb6886bf4f5da634c4cfdca24970a07cb44b641344",
       "minimum_full_bead_edge_margin_mm": 89.75000299999999,
       "support_moves": 0,
-      "estimated_seconds": 19832.107
+      "estimated_seconds": 20233.074,
+      "replaced_replay_sha256": "1c7a19ce58edb0cb8d7f87154b678892f1462bdaf0131616ad794aeb2533a2d0"
     },
     {
       "plate": 2,
@@ -32,11 +33,12 @@
       "parts": [
         "reservoir-right"
       ],
-      "gcode_sha256": "5cd2eda72e3072923d3189cf6c812fe49bd903a9b1ec2653c6f747090e38e1cd",
-      "replay_sha256": "df7451d9f93a971902e24c4e57d82d7c9c62ab8ff1ef9458bdbb08c882808ae5",
+      "gcode_sha256": "2b6fefcd405162f0d26e1f8d13f4c73d47af07092c4ae209e4cb3e512e159905",
+      "replay_sha256": "526fa5b0514d24d17c72eace60a13db1ec0f89b14190aaac0a6746102a25bfd4",
       "minimum_full_bead_edge_margin_mm": 89.75000299999999,
       "support_moves": 0,
-      "estimated_seconds": 19797.732
+      "estimated_seconds": 20198.721,
+      "replaced_replay_sha256": "df7451d9f93a971902e24c4e57d82d7c9c62ab8ff1ef9458bdbb08c882808ae5"
     },
     {
       "plate": 3,
