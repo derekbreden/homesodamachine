@@ -44,6 +44,8 @@ export function signApnsJwt({ privateKey, keyId, teamId, nowSec }) {
 export function createApnsClient({
   keyP8 = process.env.APNS_KEY_P8,
   keyId = process.env.APNS_KEY_ID,
+  sandboxKeyP8 = process.env.APNS_SANDBOX_KEY_P8,
+  sandboxKeyId = process.env.APNS_SANDBOX_KEY_ID,
   teamId = process.env.APNS_TEAM_ID || DEFAULT_TEAM_ID,
   bundleId = process.env.APNS_BUNDLE_ID || DEFAULT_BUNDLE_ID,
   env = process.env.APNS_ENV || "production",
@@ -51,40 +53,51 @@ export function createApnsClient({
   now = () => Date.now(),
   timeoutMs = DEFAULT_TIMEOUT_MS,
 } = {}) {
-  const trimmedKeyId = typeof keyId === "string" ? keyId.trim() : "";
   const trimmedTeamId = typeof teamId === "string" ? teamId.trim() : "";
   const trimmedBundleId = typeof bundleId === "string" ? bundleId.trim() : "";
   const normalizedEnv = String(env || "production").trim().toLowerCase();
 
-  let privateKey = null;
-  const pem = decodePrivateKeyPem(keyP8);
-  if (pem) {
+  function loadCredential(rawP8, rawId, label) {
+    const id = typeof rawId === "string" ? rawId.trim() : "";
+    const pem = decodePrivateKeyPem(rawP8);
+    if (!id || !pem) return null;
     try {
-      privateKey = crypto.createPrivateKey(pem);
+      return { keyId: id, privateKey: crypto.createPrivateKey(pem) };
     } catch (err) {
-      console.error("[apns] invalid APNS_KEY_P8:", err.message);
+      console.error(`[apns] invalid ${label}:`, err.message);
+      return null;
     }
   }
 
-  let cachedJwt = null;
+  const prodCred = loadCredential(keyP8, keyId, "APNS_KEY_P8");
+  const sandboxCred = loadCredential(sandboxKeyP8, sandboxKeyId, "APNS_SANDBOX_KEY_P8");
+
+  const cachedJwts = new Map();
   const sessions = new Map();
 
-  function isConfigured() {
-    return Boolean(privateKey && trimmedKeyId && trimmedTeamId && trimmedBundleId);
+  function credentialFor(useSandbox) {
+    return useSandbox ? (sandboxCred || prodCred) : (prodCred || sandboxCred);
   }
 
-  function getJwt() {
+  function isConfigured() {
+    return Boolean((prodCred || sandboxCred) && trimmedTeamId && trimmedBundleId);
+  }
+
+  function getJwt(useSandbox = normalizedEnv === "development") {
+    const cred = credentialFor(useSandbox);
+    if (!cred) return null;
     const nowMs = now();
-    if (cachedJwt && nowMs - cachedJwt.issuedAtMs < JWT_TTL_MS) {
-      return cachedJwt.token;
+    const cached = cachedJwts.get(cred.keyId);
+    if (cached && nowMs - cached.issuedAtMs < JWT_TTL_MS) {
+      return cached.token;
     }
     const token = signApnsJwt({
-      privateKey,
-      keyId: trimmedKeyId,
+      privateKey: cred.privateKey,
+      keyId: cred.keyId,
       teamId: trimmedTeamId,
       nowSec: Math.floor(nowMs / 1000),
     });
-    cachedJwt = { token, issuedAtMs: nowMs };
+    cachedJwts.set(cred.keyId, { token, issuedAtMs: nowMs });
     return token;
   }
 
@@ -179,7 +192,7 @@ export function createApnsClient({
     const useSandbox = Boolean(sandbox) || normalizedEnv === "development";
     const origin = useSandbox ? SANDBOX_ORIGIN : PROD_ORIGIN;
     const reqPath = `/3/device/${deviceToken}`;
-    const jwt = getJwt();
+    const jwt = getJwt(useSandbox);
 
     const alert = { title, body };
     if (subtitle) alert.subtitle = subtitle;

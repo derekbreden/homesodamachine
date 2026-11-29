@@ -153,6 +153,52 @@ test("APNs client generates verifiable ES256 JWT, caches for 50 min, and selects
   assert.equal(skipped.skipped, true);
 });
 
+test("APNs client signs with separate topic-specific production and sandbox keys when both are configured", async () => {
+  const prodKey = makeEcKeyPair();
+  const sandboxKey = makeEcKeyPair();
+  const requests = [];
+
+  const apns = createApnsClient({
+    keyP8: prodKey.pem,
+    keyId: "PRODKEY123",
+    sandboxKeyP8: sandboxKey.pem,
+    sandboxKeyId: "SBOXKEY456",
+    teamId: "T5WDQ2QJCS",
+    bundleId: "com.derekbreden.SodaMachine",
+    env: "production",
+    transport: async (req) => {
+      requests.push(req);
+      return { status: 200, reason: null, apnsId: "dual-1" };
+    },
+  });
+
+  assert.equal(apns.isConfigured(), true);
+  const devToken = randomHex(32);
+
+  await apns.send({ deviceToken: devToken, title: "Prod", body: "P", sandbox: false });
+  await apns.send({ deviceToken: devToken, title: "Sandbox", body: "S", sandbox: true });
+
+  assert.equal(requests[0].origin, "https://api.push.apple.com");
+  assert.equal(requests[1].origin, "https://api.sandbox.push.apple.com");
+
+  const decodeHeader = (auth) =>
+    JSON.parse(Buffer.from(auth.replace(/^bearer /, "").split(".")[0], "base64url").toString("utf8"));
+  assert.equal(decodeHeader(requests[0].headers.authorization).kid, "PRODKEY123");
+  assert.equal(decodeHeader(requests[1].headers.authorization).kid, "SBOXKEY456");
+
+  // Verify signatures against their respective public keys
+  for (const [idx, pub] of [[0, prodKey.publicKey], [1, sandboxKey.publicKey]]) {
+    const parts = requests[idx].headers.authorization.replace(/^bearer /, "").split(".");
+    const ok = crypto.verify(
+      "sha256",
+      Buffer.from(`${parts[0]}.${parts[1]}`),
+      { key: pub, dsaEncoding: "ieee-p1363" },
+      Buffer.from(parts[2], "base64url"),
+    );
+    assert.equal(ok, true);
+  }
+});
+
 test("Postgres pool path initializes schema and persists machines, timezones, and subscriptions", async () => {
   const machineRows = new Map();
   const subRows = new Map();
