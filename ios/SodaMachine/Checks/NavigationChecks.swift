@@ -213,4 +213,17 @@ func runNavigationChecks(_ check: (Bool, String) -> Void) {
         check(nav.tab == .machine && AppTab.allCases.allSatisfy { nav.path(on: $0).isEmpty }, "Explicitly opening a machine returns all appliance navigation to the overview")
         check(edits.draft(key, as: Int.self) == 17, "A machine navigation reset does not discard machine-keyed edits")
     }
+
+    // Notifications route lives on the Settings stack independently of other tabs.
+    do {
+        let nav = Navigator()
+        nav.select(.settings)
+        let notif = nav.push(.notifications) ?? RouteEntry(.notifications)
+        check(nav.top == notif && nav.top?.route == .notifications, "Settings can push the Notifications route")
+        nav.select(.machine)
+        check(nav.path(on: .settings).last == notif, "Switching tabs preserves the Notifications route on Settings")
+        nav.select(.settings)
+        nav.finish(notif)
+        check(nav.top == nil, "Finishing Notifications returns to Settings home")
+    }
 }

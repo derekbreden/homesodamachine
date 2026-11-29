@@ -146,11 +146,14 @@ extension RootView {
     fileprivate func openDemoPage() {
         guard let page = UserDefaults.standard.string(forKey: "demoPage") else { return }
         let routes: [String: AppRoute] = [
-            "history": .history, "sound": .sound, "update": .update, "rename": .rename,
+            "history": .history, "sound": .sound, "notifications": .notifications, "update": .update, "rename": .rename,
             "sensors": .waterSensors,
             "flavor1": .flavor(0), "flavor2": .flavor(1),
         ]
-        let tabs: [String: AppTab] = ["machine": .machine, "care": .care, "settings": .settings, "sensors": .settings]
+        let tabs: [String: AppTab] = [
+            "machine": .machine, "care": .care, "settings": .settings,
+            "sensors": .settings, "notifications": .settings,
+        ]
         guard routes[page] != nil || tabs[page] != nil else { return }
         if !ble.demoMode { ble.addDemo() }
         Task {
@@ -193,6 +196,7 @@ extension RootView {
         switch route {
         case .fill(let ch): return hearing && runs.minding(RunLog.Key(machine: id, kind: .fill, channel: ch))
         case .clean(let ch): return hearing && runs.minding(RunLog.Key(machine: id, kind: .clean, channel: ch))
+        // Only phone-relayed updates lock navigation; direct machine-side OTA runs on the appliance.
         case .update: return ble.updateRunning
         default: return false
         }
@@ -345,6 +349,7 @@ struct RoutePage: View {
             case .clean(let ch): CleanView(channel: ch, width: width, entry: entry)
             case .prime(let ch): PrimeView(channel: ch, width: width, entry: entry)
             case .sound: SoundView(entry: entry)
+            case .notifications: NotificationsView(entry: entry)
             case .update: SoftwareUpdateView(entry: entry)
             case .rename: RenameView(entry: entry)
             case .history: HistoryView(entry: entry)
@@ -394,6 +399,7 @@ extension AppRoute {
         case .clean(let ch): "Clean Flavor \(ch + 1)"
         case .prime(let ch): "Prime Flavor \(ch + 1)"
         case .sound: "Sound"
+        case .notifications: "Notifications"
         case .update: "Software Update"
         case .rename: "Machine name"
         case .history: "History"
@@ -533,8 +539,9 @@ extension BLEManager {
         case .bluetoothOff: return "Bluetooth is off"
         case .searching: return "Looking for it…"
         case .searchingLong:
-            if let t = m.lastConnected { return "Out of range · last connected \(said(t))" }
-            return "Out of range"
+            let unavailable = hasRemoteTransport(for: m) ? "Offline" : "Out of range"
+            if let t = m.lastConnected { return "\(unavailable) · last connected \(said(t))" }
+            return unavailable
         }
     }
 }

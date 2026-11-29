@@ -4,6 +4,7 @@
 #include "../../src_front/front_temperature_unit.h"
 #include "../../src_front/front_touch_queue.h"
 #include "../../src_front/front_ui_policy.h"
+#include "../../src_front/front_updates_policy.h"
 #include "../../src_front/front_wifi_policy.h"
 using namespace front_ui;
 using machine_policy::ColdState;
@@ -510,6 +511,197 @@ static void wifi_summary_and_connected_detail_format_all_states(void) {
 
     wifiConnectedDetail(st, buf, sizeof(buf));
     TEST_ASSERT_EQUAL_STRING("Connected  \xE2\x80\xA2  192.168.1.42  \xE2\x80\xA2  Strong", buf);
+
+    wifiConnectedDetail(st, buf, sizeof(buf), true);
+    TEST_ASSERT_EQUAL_STRING("Connected  \xE2\x80\xA2  Cloud online  \xE2\x80\xA2  Strong", buf);
+
+    st.rssi = 0;
+    wifiConnectedDetail(st, buf, sizeof(buf), true);
+    TEST_ASSERT_EQUAL_STRING("Connected  \xE2\x80\xA2  Cloud online", buf);
+}
+
+static void updates_view_formats_every_direct_ota_phase(void) {
+    DirectOtaStatePayload st{};
+    UpdatesView v{};
+
+    // Unknown state before first reply defaults to Connect to Wi-Fi with button hidden.
+    formatUpdatesView(st, false, "2026.11.28", v);
+    TEST_ASSERT_EQUAL_STRING("Wi-Fi off", v.rowSummary);
+    TEST_ASSERT_EQUAL_STRING("Connect to Wi-Fi", v.headline);
+    TEST_ASSERT_EQUAL_STRING("Connect to Wi-Fi in Settings to update directly.", v.detail);
+    TEST_ASSERT_FALSE(v.showProgress);
+    TEST_ASSERT_FALSE(v.showButton);
+
+    // Idle with Wi-Fi off.
+    st.phase = DIRECT_OTA_PHASE_IDLE;
+    st.flags = 0;
+    formatUpdatesView(st, true, "2026.11.28", v);
+    TEST_ASSERT_EQUAL_STRING("Wi-Fi off", v.rowSummary);
+    TEST_ASSERT_EQUAL_STRING("Connect to Wi-Fi", v.headline);
+    TEST_ASSERT_FALSE(v.showButton);
+    TEST_ASSERT_FALSE(updatesPhaseBusy(st.phase));
+
+    // Idle with Wi-Fi up, already up to date.
+    st.flags = DIRECT_OTA_F_WIFI_UP | DIRECT_OTA_F_CAPABLE;
+    formatUpdatesView(st, true, "2026.11.28", v);
+    TEST_ASSERT_EQUAL_STRING("Up to date", v.rowSummary);
+    TEST_ASSERT_EQUAL_STRING("Up to date", v.headline);
+    TEST_ASSERT_EQUAL_STRING("Running 2026.11.28", v.detail);
+    TEST_ASSERT_TRUE(v.showButton);
+    TEST_ASSERT_FALSE(v.buttonDisabled);
+    TEST_ASSERT_EQUAL_STRING("Check for updates", v.buttonLabel);
+    TEST_ASSERT_EQUAL_UINT8(DIRECT_OTA_ACT_CHECK, v.buttonAction);
+
+    // Idle with update available.
+    st.flags = DIRECT_OTA_F_WIFI_UP | DIRECT_OTA_F_CAPABLE | DIRECT_OTA_F_UPDATE_AVAIL;
+    snprintf(st.availVersion, sizeof(st.availVersion), "2026.11.29 4f7b9e1");
+    formatUpdatesView(st, true, "2026.11.28", v);
+    TEST_ASSERT_EQUAL_STRING("Update available", v.rowSummary);
+    TEST_ASSERT_EQUAL_STRING("Update available", v.headline);
+    TEST_ASSERT_EQUAL_STRING("Version 2026.11.29 4f7b9e1 is ready to install.", v.detail);
+    TEST_ASSERT_TRUE(v.showButton);
+    TEST_ASSERT_FALSE(v.buttonDisabled);
+    TEST_ASSERT_TRUE(v.buttonAccent);
+    TEST_ASSERT_EQUAL_STRING("Update now", v.buttonLabel);
+    TEST_ASSERT_EQUAL_UINT8(DIRECT_OTA_ACT_INSTALL, v.buttonAction);
+    TEST_ASSERT_EQUAL(UpdatesTone::Accent, v.tone);
+
+    // Checking.
+    st.phase = DIRECT_OTA_PHASE_CHECKING;
+    TEST_ASSERT_TRUE(updatesPhaseBusy(st.phase));
+    formatUpdatesView(st, true, "2026.11.28", v);
+    TEST_ASSERT_EQUAL_STRING("Checking...", v.rowSummary);
+    TEST_ASSERT_EQUAL_STRING("Checking for updates...", v.headline);
+    TEST_ASSERT_FALSE(v.showProgress);
+    TEST_ASSERT_TRUE(v.showButton);
+    TEST_ASSERT_TRUE(v.buttonDisabled);
+
+    // Downloading.
+    st.phase = DIRECT_OTA_PHASE_DOWNLOADING;
+    st.percent = 42;
+    st.stepDone = 0;
+    st.stepTotal = 3;
+    TEST_ASSERT_TRUE(updatesPhaseBusy(st.phase));
+    formatUpdatesView(st, true, "2026.11.28", v);
+    TEST_ASSERT_EQUAL_STRING("Downloading 42%", v.rowSummary);
+    TEST_ASSERT_EQUAL_STRING("Downloading update...", v.headline);
+    TEST_ASSERT_EQUAL_STRING("Version 2026.11.29 4f7b9e1", v.detail);
+    TEST_ASSERT_TRUE(v.showProgress);
+    TEST_ASSERT_EQUAL_UINT8(42, v.percent);
+    TEST_ASSERT_EQUAL_STRING("42%  \xE2\x80\xA2  Board 1 of 3", v.progressNote);
+    TEST_ASSERT_TRUE(v.buttonDisabled);
+
+    // Verifying.
+    st.phase = DIRECT_OTA_PHASE_VERIFYING;
+    st.percent = 100;
+    st.stepDone = 1;
+    st.stepTotal = 3;
+    TEST_ASSERT_TRUE(updatesPhaseBusy(st.phase));
+    formatUpdatesView(st, true, "2026.11.28", v);
+    TEST_ASSERT_EQUAL_STRING("Verifying...", v.rowSummary);
+    TEST_ASSERT_EQUAL_STRING("Verifying...", v.headline);
+    TEST_ASSERT_TRUE(v.showProgress);
+    TEST_ASSERT_EQUAL_STRING("100%  \xE2\x80\xA2  Board 2 of 3", v.progressNote);
+    TEST_ASSERT_TRUE(v.buttonDisabled);
+
+    // Installing.
+    st.phase = DIRECT_OTA_PHASE_INSTALLING;
+    st.percent = 65;
+    st.stepDone = 2;
+    st.stepTotal = 3;
+    TEST_ASSERT_TRUE(updatesPhaseBusy(st.phase));
+    formatUpdatesView(st, true, "2026.11.28", v);
+    TEST_ASSERT_EQUAL_STRING("Installing 65%", v.rowSummary);
+    TEST_ASSERT_EQUAL_STRING("Installing update...", v.headline);
+    TEST_ASSERT_TRUE(v.showProgress);
+    TEST_ASSERT_EQUAL_UINT8(65, v.percent);
+    TEST_ASSERT_EQUAL_STRING("65%  \xE2\x80\xA2  Board 3 of 3", v.progressNote);
+    TEST_ASSERT_TRUE(v.buttonDisabled);
+
+    // Rebooting.
+    st.phase = DIRECT_OTA_PHASE_REBOOTING;
+    st.stepDone = 3;
+    st.stepTotal = 3;
+    TEST_ASSERT_TRUE(updatesPhaseBusy(st.phase));
+    formatUpdatesView(st, true, "2026.11.28", v);
+    TEST_ASSERT_EQUAL_STRING("Restarting...", v.rowSummary);
+    TEST_ASSERT_EQUAL_STRING("Restarting...", v.headline);
+    TEST_ASSERT_TRUE(v.showProgress);
+    TEST_ASSERT_EQUAL_UINT8(100, v.percent);
+    TEST_ASSERT_EQUAL_STRING("Board 3 of 3", v.progressNote);
+    TEST_ASSERT_TRUE(v.buttonDisabled);
+
+    // Done.
+    st.phase = DIRECT_OTA_PHASE_DONE;
+    TEST_ASSERT_FALSE(updatesPhaseBusy(st.phase));
+    formatUpdatesView(st, true, "2026.11.29", v);
+    TEST_ASSERT_EQUAL_STRING("Up to date", v.rowSummary);
+    TEST_ASSERT_EQUAL_STRING("Up to date", v.headline);
+    TEST_ASSERT_EQUAL_STRING("Running 2026.11.29", v.detail);
+    TEST_ASSERT_FALSE(v.showProgress);
+    TEST_ASSERT_TRUE(v.showButton);
+    TEST_ASSERT_FALSE(v.buttonDisabled);
+    TEST_ASSERT_EQUAL_STRING("Check for updates", v.buttonLabel);
+
+    // Failed with Wi-Fi up offers Check for updates; with Wi-Fi off hides button.
+    st.phase = DIRECT_OTA_PHASE_FAILED;
+    st.err = DIRECT_OTA_ERR_HTTP;
+    TEST_ASSERT_FALSE(updatesPhaseBusy(st.phase));
+    formatUpdatesView(st, true, "2026.11.28", v);
+    TEST_ASSERT_EQUAL_STRING("Update failed", v.rowSummary);
+    TEST_ASSERT_EQUAL_STRING("Update failed", v.headline);
+    TEST_ASSERT_EQUAL_STRING("Could not reach homesodamachine.com", v.detail);
+    TEST_ASSERT_EQUAL(UpdatesTone::Warn, v.tone);
+    TEST_ASSERT_TRUE(v.showButton);
+    TEST_ASSERT_FALSE(v.buttonDisabled);
+    TEST_ASSERT_EQUAL_STRING("Check for updates", v.buttonLabel);
+
+    st.flags = 0;
+    st.err = DIRECT_OTA_ERR_NO_WIFI;
+    formatUpdatesView(st, true, "2026.11.28", v);
+    TEST_ASSERT_EQUAL_STRING("Wi-Fi off", v.rowSummary);
+    TEST_ASSERT_EQUAL_STRING("Update failed", v.headline);
+    TEST_ASSERT_FALSE(v.showButton);
+}
+
+static void updates_view_formats_every_direct_ota_error(void) {
+    struct ErrCase { uint8_t err; const char *expected; };
+    const ErrCase cases[] = {
+        {DIRECT_OTA_ERR_NONE, "Update failed."},
+        {DIRECT_OTA_ERR_NO_WIFI, "Connect to Wi-Fi in Settings first."},
+        {DIRECT_OTA_ERR_HTTP, "Could not reach homesodamachine.com"},
+        {DIRECT_OTA_ERR_VERIFY, "Download verification failed."},
+        {DIRECT_OTA_ERR_BUSY, "Machine is busy. Try again when idle."},
+        {DIRECT_OTA_ERR_FLASH, "Could not write update to board."},
+        {DIRECT_OTA_ERR_UNTRUSTED, "Update request was not authorized."},
+        {DIRECT_OTA_ERR_NO_MEM, "Not enough memory to update."},
+        {99, "Update failed."},
+    };
+    TEST_ASSERT_EQUAL_STRING("", updatesErrorText(DIRECT_OTA_ERR_NONE));
+    for (const ErrCase &c : cases) {
+        DirectOtaStatePayload st{};
+        st.phase = DIRECT_OTA_PHASE_FAILED;
+        st.flags = DIRECT_OTA_F_WIFI_UP;
+        st.err = c.err;
+        UpdatesView v{};
+        formatUpdatesView(st, true, "2026.11.28", v);
+        TEST_ASSERT_EQUAL_STRING("Update failed", v.headline);
+        TEST_ASSERT_EQUAL_STRING(c.expected, v.detail);
+    }
+}
+
+static void settings_overview_five_rows_and_forgot_note_fit_viewport(void) {
+    namespace L = settings_overview_layout;
+    TEST_ASSERT_EQUAL_INT(418, L::kViewportH);
+    TEST_ASSERT_EQUAL_INT(5, L::kRowCount);
+    TEST_ASSERT_GREATER_OR_EQUAL_INT(44, L::kRowH);
+    TEST_ASSERT_GREATER_OR_EQUAL_INT(0, L::kCoolingY);
+    TEST_ASSERT_GREATER_OR_EQUAL_INT(L::kCoolingY + L::kCoolingH, L::kUnitY);
+    TEST_ASSERT_GREATER_OR_EQUAL_INT(L::kUnitY + L::kUnitH, L::kMenuY);
+    TEST_ASSERT_EQUAL_INT(L::kMenuY, L::rowY(0));
+    TEST_ASSERT_EQUAL_INT(L::menuBottom(), L::rowY(L::kRowCount - 1) + L::kRowH);
+    TEST_ASSERT_GREATER_OR_EQUAL_INT(L::menuBottom(), L::kForgotNoteY);
+    TEST_ASSERT_LESS_OR_EQUAL_INT(L::kViewportH, L::contentBottom());
 }
 
 int main() {
@@ -536,5 +728,8 @@ int main() {
     RUN_TEST(key_popover_alternates_pulses_on_repeated_same_key_taps);
     RUN_TEST(key_tick_pacer_spaces_rapid_triples_without_dropping_follow_through);
     RUN_TEST(wifi_summary_and_connected_detail_format_all_states);
+    RUN_TEST(updates_view_formats_every_direct_ota_phase);
+    RUN_TEST(updates_view_formats_every_direct_ota_error);
+    RUN_TEST(settings_overview_five_rows_and_forgot_note_fit_viewport);
     return UNITY_END();
 }

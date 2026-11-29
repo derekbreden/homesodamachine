@@ -272,6 +272,11 @@ void otaOnSrcData(const uint8_t *payload, uint16_t plen) {
     bytesHeld();
 }
 
+void otaOnSrcAbort() {
+    if (source != OTA_SRC_J3 || target == OTA_TGT_NONE) return;
+    endSession("ABORT", OTA_STATE_IDLE, OTA_ERR_NONE);
+}
+
 // ── What a receiver on either link asks for ───────────────────────────────
 bool otaOnRequest(OtaTarget from, const uint8_t *payload, uint16_t plen) {
     if (target == OTA_TGT_NONE || from != target) return false;
@@ -407,6 +412,7 @@ void otaConsole(const String &line) {
                           ? "a spare OTA slot is present — it can take an update"
                           : "SINGLE SLOT — no ota_1, so it cannot take an update");
         Serial.println("  ota <self|faucet|enclosure|art|logos|logos-faucet> <size> <crc32>");
+        Serial.println("  ota cloud [check|install]");
         if (target != OTA_TGT_NONE)
             Serial.printf("  a session to %s is open, %lu bytes\n",
                           targetName(target), (unsigned long)imgSize);
@@ -414,6 +420,50 @@ void otaConsole(const String &line) {
     }
 
     if (rest == "abort") { endSession("ABORT", OTA_STATE_IDLE, OTA_ERR_NONE); return; }
+
+    if (rest == "cloud" || rest.startsWith("cloud ")) {
+        String sub = rest.length() > 5 ? rest.substring(5) : String("");
+        sub.trim();
+        sub.toLowerCase();
+        if (sub.length() == 0 || sub == "status") {
+            if (!faucetLinkConnected()) {
+                Serial.println("\nOTA:CLOUD faucet link offline");
+                return;
+            }
+            faucetLinkSendDirectOtaCmd(DIRECT_OTA_ACT_QUERY, DIRECT_OTA_MASK_ALL);
+            DirectOtaStatePayload st{};
+            if (!faucetLinkReadDirectOtaState(st)) {
+                Serial.println("\nOTA:CLOUD status queried — no report from faucet yet");
+                return;
+            }
+            Serial.printf("\nOTA:CLOUD phase=%s percent=%u%% step=%u/%u wifi=%s capable=%s update=%s",
+                          faucetLinkDirectOtaPhaseName(st.phase), (unsigned)st.percent,
+                          (unsigned)st.stepDone, (unsigned)st.stepTotal,
+                          (st.flags & DIRECT_OTA_F_WIFI_UP) ? "up" : "down",
+                          (st.flags & DIRECT_OTA_F_CAPABLE) ? "yes" : "no",
+                          (st.flags & DIRECT_OTA_F_UPDATE_AVAIL) ? "available" : "none");
+            if (st.availVersion[0]) Serial.printf(" avail=%s", st.availVersion);
+            if (st.err != DIRECT_OTA_ERR_NONE)
+                Serial.printf(" err=%s", faucetLinkDirectOtaErrName(st.err));
+            Serial.println();
+            return;
+        }
+        if (sub == "check" || sub == "install") {
+            if (!faucetLinkConnected()) {
+                Serial.println("\nOTA:CLOUD faucet link offline");
+                return;
+            }
+            const uint8_t act = (sub == "install") ? DIRECT_OTA_ACT_INSTALL : DIRECT_OTA_ACT_CHECK;
+            if (!faucetLinkSendDirectOtaCmd(act, DIRECT_OTA_MASK_ALL)) {
+                Serial.println("\nOTA:CLOUD J3 would not take the request");
+                return;
+            }
+            Serial.printf("\nOTA:CLOUD %s requested\n", sub.c_str());
+            return;
+        }
+        Serial.println("\nusage: ota cloud [check|install]");
+        return;
+    }
 
     char who[16] = {0};
     unsigned long size = 0, crc = 0;

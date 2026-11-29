@@ -22,6 +22,8 @@ struct SettingsHomeView: View {
                     RowDivider()
                     SettingsRow(title: "Sound", icon: "speaker.wave.2") { nav.push(.sound) }
                     RowDivider()
+                    SettingsRow(title: "Notifications", detail: notificationsDetail, icon: "bell") { nav.push(.notifications) }
+                    RowDivider()
                     SettingsRow(title: "Software Update", icon: "arrow.down.circle") { nav.push(.update) }
                 }
             }
@@ -29,7 +31,24 @@ struct SettingsHomeView: View {
                 SectionTitle("This device")
                 GroupedPanel {
                     SettingsRow(title: "Your machines", icon: "square.stack") { nav.managing = true }
+                    RowDivider()
+                    Toggle(isOn: Binding(
+                        get: { ble.lanCredentials.localWifiEnabled },
+                        set: { ble.setLocalWifiEnabled($0) }
+                    )) {
+                        HStack(spacing: 12) {
+                            Image(systemName: "wifi")
+                                .dynamicTypeSize(...DynamicTypeSize.xLarge)
+                                .frame(width: 24)
+                                .foregroundStyle(Theme.textSecondary)
+                                .accessibilityHidden(true)
+                            Text("Local Wi-Fi (no cloud)").font(.body)
+                        }
+                    }
+                    .tint(Theme.accent)
+                    .frame(minHeight: 52)
                 }
+                Note("Connect directly on your home Wi-Fi without homesodamachine.com. iOS will ask for Local Network permission.")
                 if let unit = ble.current?.unit, !unit.isEmpty {
                     Text("Unit \(unit)").font(.caption).foregroundStyle(Theme.textSecondary).padding(.leading, 4)
                 }
@@ -52,6 +71,11 @@ struct SettingsHomeView: View {
     private var nameDetail: String? {
         guard let m = ble.current else { return nil }
         return m.pendingName.map { "\($0) · Pending" } ?? m.displayName
+    }
+
+    private var notificationsDetail: String? {
+        guard let m = ble.current, !m.isDemo, !m.unit.isEmpty else { return nil }
+        return ble.lanCredentials.pushPreference(unit: m.unit).enabled ? "On" : "Off"
     }
 }
 

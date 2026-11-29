@@ -33,9 +33,10 @@ void otaConsole(const String &line);
 bool otaAwaitingHostBytes();
 void otaFeedHostBytes();   // called from loop() ahead of line reading
 
-// A source on J3 opening a session, and feeding it.
+// A source on J3 opening a session, feeding it, or aborting it.
 void otaOnSrcBegin(const uint8_t *payload, uint16_t plen);
 void otaOnSrcData(const uint8_t *payload, uint16_t plen);
+void otaOnSrcAbort();
 
 // A receiver on either link asked for bytes. Returns true if a reply was put
 // on the link, which on J9 spends that turn's one reply.

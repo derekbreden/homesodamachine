@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#include "lan_protocol.h"
 #include "phone_trust.h"
 #include "proto_msg.h"
 
@@ -68,7 +69,7 @@ bool bleLinkUp(uint16_t link, uint32_t gen);
 // A phone's trust ask ended: it hears how, and where it now stands.
 void bleLinkTrustEnded(uint16_t link, uint32_t gen, uint8_t outcome);
 
-// Core-0 LAN transport hooks into the shared phone link table and RX ring.
+// Core-0 LAN and Cloud transport hooks into the shared phone link table and RX ring.
 uint32_t bleLinkLanUp(uint16_t handle, const PhoneId &id);
 void bleLinkLanDown(uint16_t handle, uint32_t gen);
 uint8_t bleLinkRxSpace();
@@ -76,3 +77,6 @@ bool bleLinkLanStageRx(uint16_t handle, const uint8_t *data, uint16_t len);
 
 // Push home Wi-Fi LAN reachability updates to connected BLE peers.
 void bleLinkOnWifiHint(bool wifiUp, uint32_t ip);
+
+// Broadcast direct-to-machine OTA status updates to every connected phone.
+void bleLinkBroadcastDirectOtaStatus(const BleDirectOtaStatusPayload &st);

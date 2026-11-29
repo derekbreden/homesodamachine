@@ -348,6 +348,37 @@ void linkFillStatus(StatusPayload &s) {
              | (th.refillRelay     ? STATUS_F_REFILL     : 0);
 }
 
+void linkFillCloudTelemetry(CloudTelemetryPayload &t) {
+    t = CloudTelemetryPayload{};
+    t.statusFlags = (machineGasTripped()  ? STATUS_F_GAS_TRIP : 0)
+                  | (machineIsPriming()   ? STATUS_F_PRIMING  : 0)
+                  | (machineIsFilling()   ? STATUS_F_FILLING  : 0)
+                  | (machineIsCleaning()  ? STATUS_F_CLEANING : 0)
+                  | (machineIsAiring()    ? STATUS_F_AIRING   : 0)
+                  | (machineIsPouring()   ? STATUS_F_POURING  : 0);
+    MachineThermal th;
+    machineThermal(th);
+    MachineLevels lv;
+    machineLevels(lv);
+    t.refillState     = th.refillState;
+    t.coldState       = th.coldState;
+    t.notice          = machineNotice();
+    t.tankCx10        = th.tankValid ? tenthsC(th.tankC) : TEMP_UNREAD;
+    t.startupCoolingS = th.startupCoolingS;
+    t.level[0]        = lv.level[0];
+    t.level[1]        = lv.level[1];
+    t.levelFlags      = (lv.valid     ? LEVEL_F_VALID      : 0)
+                      | (lv.carbLow   ? LEVEL_F_CARB_LOW   : 0)
+                      | (lv.carbHigh  ? LEVEL_F_CARB_HIGH  : 0)
+                      | (lv.carbBelow ? LEVEL_F_CARB_BELOW : 0)
+                      | (th.simulated ? LEVEL_F_SIMULATED  : 0);
+    t.statusFlags    |= (th.compressorRelay ? STATUS_F_COMPRESSOR : 0)
+                      | (th.refillRelay     ? STATUS_F_REFILL     : 0);
+    t.rtcFlags        = (rtcValid()          ? (1u << 0) : 0)
+                      | (soundInQuietHours() ? (1u << 1) : 0)
+                      | (idleAsleep()        ? (1u << 2) : 0);
+}
+
 static void dispatch(HdlcLink *link, const uint8_t *frame, uint16_t len);
 
 // The turn. A frame has landed, so the glass is listening rather than driving:
@@ -469,6 +500,43 @@ static void dispatch(HdlcLink *link, const uint8_t *frame, uint16_t len) {
         WifiStatusPayload st{};
         wifiStoreFillStatus(st);
         link->send(MSG_RESP_WIFI_STATUS, &st, sizeof(st));
+        return;
+    }
+
+    if (type == MSG_DIRECT_OTA_CMD && plen >= sizeof(DirectOtaCmdPayload)) {
+        DirectOtaCmdPayload req;
+        memcpy(&req, payload, sizeof(req));
+        DirectOtaStatePayload st{};
+        if (req.action == DIRECT_OTA_ACT_QUERY) {
+            faucetLinkReadDirectOtaState(st);
+            if (faucetLinkConnected()) {
+                const uint8_t mask = req.targetMask ? req.targetMask : DIRECT_OTA_MASK_ALL;
+                faucetLinkSendDirectOtaCmd(DIRECT_OTA_ACT_QUERY, mask);
+            }
+            link->send(MSG_DIRECT_OTA_STATE, &st, sizeof(st));
+            return;
+        }
+        if (req.action == DIRECT_OTA_ACT_CHECK || req.action == DIRECT_OTA_ACT_INSTALL) {
+            idleTouched();
+            const uint8_t mask = req.targetMask ? req.targetMask : DIRECT_OTA_MASK_ALL;
+            if (!faucetLinkConnected() || !faucetLinkSendDirectOtaCmd(req.action, mask)) {
+                st.phase = DIRECT_OTA_PHASE_FAILED;
+                st.err = DIRECT_OTA_ERR_NO_WIFI;
+                link->send(MSG_DIRECT_OTA_STATE, &st, sizeof(st));
+                return;
+            }
+            faucetLinkReadDirectOtaState(st);
+            link->send(MSG_DIRECT_OTA_STATE, &st, sizeof(st));
+            return;
+        }
+        link->sendResponse(MSG_ERR_SLOT_INVALID, req.action);
+        return;
+    }
+
+    if (type == MSG_CLOUD_STATUS) {
+        CloudStatusPayload st{};
+        faucetLinkReadCloudStatus(st);
+        link->send(MSG_CLOUD_STATUS, &st, sizeof(st));
         return;
     }
 

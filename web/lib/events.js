@@ -14,8 +14,14 @@ import { WebSocketServer } from "ws";
 import { WS } from "../contracts/ws-frames.js";
 
 export function mountEvents(server, { commit = "unknown" } = {}) {
-  const wss = new WebSocketServer({ server, path: "/ws" });
+  const wss = new WebSocketServer({ noServer: true });
   let recent = null;
+
+  function handleUpgrade(req, socket, head) {
+    wss.handleUpgrade(req, socket, head, (ws) => {
+      wss.emit("connection", ws, req);
+    });
+  }
 
   function setRecent(snapshot) {
     recent = snapshot;
@@ -79,17 +85,22 @@ export function mountEvents(server, { commit = "unknown" } = {}) {
   // exists to detect dead clients on an already-running server.
   heartbeat.unref?.();
 
-  wss.on("close", () => clearInterval(heartbeat));
-
   // On graceful shutdown (Render sends SIGTERM before SIGKILL on deploy),
   // close all WebSocket connections immediately so clients reconnect to
   // the new container without waiting for TCP RST when the process is
   // killed.
-  process.on("SIGTERM", () => {
+  const onSigterm = () => {
     for (const ws of wss.clients) {
       try { ws.close(1001, "shutdown"); } catch {}
     }
-  });
+  };
+  process.on("SIGTERM", onSigterm);
 
-  return { broadcast, setRecent, wss };
+  wss.on("close", () => {
+    clearInterval(heartbeat);
+    process.off("SIGTERM", onSigterm);
+  });
+  server?.on("close", () => wss.close());
+
+  return { broadcast, setRecent, wss, handleUpgrade };
 }

@@ -437,7 +437,8 @@ static void help() {
     Serial.println("  volume [0-100]    how loud everything but the alarm is (persisted)");
     Serial.println("  quiet [on|off] [start] [end] [pct]   quiet hours, off the DS3231 (persisted)");
     Serial.println("  rtc [set <YYYY-MM-DD> <HH:MM:SS>]    the clock quiet hours reads");
-    Serial.println("  ota [<self|faucet|enclosure|art> <size> <crc32>]   firmware over the link");
+    Serial.println("  ota [<self|faucet|enclosure|art> <size> <crc32> | cloud [check|install]]   firmware over link or Wi-Fi");
+    Serial.println("  cloud             cloud relay status, active phones, RTC sync and direct-OTA state");
     Serial.println("  versions          what each board on this machine is running");
     Serial.println("  identity [<name>] the model and unit a phone sees, and what to call it");
     Serial.println("  ble               the radio, asked of the display that has it");
@@ -761,6 +762,54 @@ static void cmdWifiConnect(const String &args) {
     Serial.printf("\n[wifi] joining '%s'%s...\n", req.ssid, passLen ? "" : " (open)");
 }
 
+static void cmdCloud() {
+    if (!faucetLinkConnected()) {
+        Serial.println("\ncloud: faucet link offline");
+        char when[48];
+        rtcStamp(when, sizeof(when));
+        Serial.printf("  rtc      %s (%s)\n", when, rtcValid() ? "valid" : "unset");
+        return;
+    }
+
+    CloudStatusPayload cs{};
+    const bool haveCloud = faucetLinkReadCloudStatus(cs);
+    DirectOtaStatePayload ota{};
+    const bool haveOta = faucetLinkReadDirectOtaState(ota);
+    char when[48];
+    rtcStamp(when, sizeof(when));
+
+    Serial.printf("\ncloud    %s",
+                  !haveCloud ? "no report from faucet yet"
+                             : (cs.flags & CLOUD_ST_F_CONNECTED) ? "connected" : "disconnected");
+    if (haveCloud) {
+        Serial.printf(" — active phones %u%s",
+                      (unsigned)cs.activePhones,
+                      (cs.flags & CLOUD_ST_F_UPDATE_AVAIL) ? ", update available" : "");
+    }
+    Serial.println();
+
+    const uint32_t lastSyncMs = faucetLinkLastRtcSyncMs();
+    Serial.printf("  rtc      %s (%s", when, rtcValid() ? "valid" : "unset");
+    if (haveCloud && (cs.flags & CLOUD_ST_F_RTC_SYNCED)) Serial.print(", cloud synced");
+    if (lastSyncMs) Serial.printf(", last synced %lu s ago", (unsigned long)((millis() - lastSyncMs) / 1000));
+    Serial.println(")");
+
+    if (!haveOta) {
+        Serial.println("  ota      no report from faucet yet");
+    } else {
+        Serial.printf("  ota      phase=%s, %u%%, step %u/%u, wifi=%s, capable=%s, update=%s",
+                      faucetLinkDirectOtaPhaseName(ota.phase), (unsigned)ota.percent,
+                      (unsigned)ota.stepDone, (unsigned)ota.stepTotal,
+                      (ota.flags & DIRECT_OTA_F_WIFI_UP) ? "up" : "down",
+                      (ota.flags & DIRECT_OTA_F_CAPABLE) ? "yes" : "no",
+                      (ota.flags & DIRECT_OTA_F_UPDATE_AVAIL) ? "available" : "none");
+        if (ota.availVersion[0]) Serial.printf(", avail=%s", ota.availVersion);
+        if (ota.err != DIRECT_OTA_ERR_NONE)
+            Serial.printf(", err=%s", faucetLinkDirectOtaErrName(ota.err));
+        Serial.println();
+    }
+}
+
 static void cmdWifi(const String &line) {
     String rest = line.substring(4);
     rest.trim();
@@ -995,7 +1044,7 @@ static void reconcileService() {
     // running at 921600, to the same two boards. A difference the machine sees
     // mid-update is one it is about to be told a new answer for anyway, so the
     // repair costs a firmware image and buys nothing.
-    if (otaBusy() || wifiStoreUserBusy()) return;
+    if (otaBusy() || wifiStoreUserBusy() || faucetLinkDirectOtaBusy()) return;
     if ((long)(millis() - reconcileAt) < 0) return;
 
     if (!reconcileAskedAt) {
@@ -1055,7 +1104,7 @@ static void reconcileService() {
 }
 
 static void relayService() {
-    if (!relayOwed || wifiStoreUserBusy() || (long)(millis() - relayDueAt) < 0) return;
+    if (!relayOwed || wifiStoreUserBusy() || faucetLinkDirectOtaBusy() || (long)(millis() - relayDueAt) < 0) return;
 
     uint8_t slot = 0;
     while (slot < FLAVOR_ART_CUSTOM && !(relayOwed & (1u << slot))) ++slot;
@@ -1299,6 +1348,7 @@ static void console(const String &line) {
     if (line.startsWith("quiet"))  { cmdQuiet(line);  return; }
     if (line.startsWith("rtc"))    { cmdRtc(line);    return; }
     if (line.startsWith("ota"))    { otaConsole(line); return; }
+    if (line == "cloud")           { cmdCloud();       return; }
     if (line.startsWith("identity")) { identityConsole(line); return; }
     if (line == "ble")             { faucetLinkBleReport(); return; }
     if (line == "trust")           { faucetLinkRelay(MSG_TRUST_REPORT, nullptr, 0); return; }

@@ -29,10 +29,12 @@ class WifiUi {
 
   void applyStatus(const WifiStatusPayload &st, uint32_t nowMs);
   void applyScanItem(const WifiScanItemPayload &item);
+  void applyCloudStatus(const CloudStatusPayload &st);
   void noteScanRequested(uint32_t nowMs);
 
   bool keyboardOpen() const { return step_ != WifiStep::Idle; }
   bool connected() const { return statusKnown_ && status_.state == WIFI_STATE_CONNECTED; }
+  bool cloudOnline() const { return cloudOnline_; }
   bool connecting() const {
     return step_ == WifiStep::Connecting ||
            (statusKnown_ && status_.state == WIFI_STATE_CONNECTING);
@@ -98,6 +100,7 @@ class WifiUi {
   bool kbRepeated_ = false;
   bool kbPressSounded_ = false;
   bool statusKnown_ = false;
+  bool cloudOnline_ = false;
   uint32_t nextToken_ = 1;
   uint32_t pendingToken_ = 0;
   uint32_t connectDeadlineMs_ = 0;

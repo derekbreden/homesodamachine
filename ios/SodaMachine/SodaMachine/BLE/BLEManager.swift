@@ -26,6 +26,7 @@ enum LinkTransport: Equatable {
     case none
     case bluetooth
     case wifi
+    case cloud
 }
 
 // ────────────────────────────────────────────────────────────
@@ -46,6 +47,7 @@ class BLEManager {
     // every screen and every frame handler has one name for each.
     let directory: MachineDirectory
     let lanCredentials = LanCredentialStore()
+    @ObservationIgnored weak var pushManager: CloudPushManager?
     var current: KnownMachine? { directory.current }
 
     /// Up, to the machine this phone is pointed at. The demo counts: it is
@@ -57,6 +59,7 @@ class BLEManager {
         switch activeTransport {
         case .bluetooth: return connectedPeripheral != nil && rxCharacteristic != nil
         case .wifi:      return lanSession?.isOpen == true
+        case .cloud:     return cloudSession?.isOpen == true
         case .none:      return false
         }
     }
@@ -65,6 +68,45 @@ class BLEManager {
         _ = lanCredentials.version
         guard let machine, !machine.isDemo, !machine.unit.isEmpty else { return false }
         return lanCredentials.load(unit: machine.unit) != nil
+    }
+
+    func hasCloudCredential(for machine: KnownMachine?) -> Bool {
+        _ = lanCredentials.version
+        guard let machine, !machine.isDemo, !machine.unit.isEmpty else { return false }
+        return lanCredentials.loadCloudToken(unit: machine.unit) != nil
+    }
+
+    func hasRemoteTransport(for machine: KnownMachine?) -> Bool {
+        _ = lanCredentials.version
+        guard let machine else { return false }
+        let hasLan = !machine.unit.isEmpty && lanCredentials.load(unit: machine.unit) != nil
+        let hasCloud = !machine.unit.isEmpty && lanCredentials.loadCloudToken(unit: machine.unit) != nil
+        return LanTransportDecision.hasRemoteTransport(
+            isDemo: machine.isDemo,
+            supported: machine.supported,
+            unit: machine.unit,
+            hasLanCredential: hasLan,
+            hasCloudCredential: hasCloud,
+            localWifiEnabled: lanCredentials.localWifiEnabled
+        )
+    }
+
+    func setLocalWifiEnabled(_ enabled: Bool) {
+        guard lanCredentials.localWifiEnabled != enabled else { return }
+        lanCredentials.localWifiEnabled = enabled
+        if !enabled {
+            let wasOnWifi = activeTransport == .wifi
+            stopLan()
+            if wasOnWifi {
+                linkGeneration += 1
+                activeTransport = .none
+                resetPerLinkState()
+                connectionState = .searching
+                point()
+            }
+        } else if connectionState != .connected && !demoMode {
+            point()
+        }
     }
 
     // ── The bridge to the main board (MachineBridge.swift) ───────────────
@@ -253,6 +295,21 @@ class BLEManager {
     @ObservationIgnored fileprivate var otaRun: [FirmwareImage] = []
     @ObservationIgnored fileprivate var otaFetch: ((FirmwareImage) async throws -> Data)? = nil
 
+    /// Live status reported by the machine's own Wi-Fi/cloud updater (`0x30`).
+    /// Kept separate from phone-relayed `otaProgress` so direct OTA never locks
+    /// navigation or requires keeping the phone awake/nearby.
+    var directOtaStatus: DirectOtaStatus? = nil
+
+    /// True when the connected machine supports direct Wi-Fi OTA and has Wi-Fi up.
+    var canDirectOta: Bool {
+        guard !demoMode, linked, let status = directOtaStatus else { return false }
+        return status.canDirectOta
+    }
+
+    var directOtaActive: Bool {
+        directOtaStatus?.isActive == true
+    }
+
     /// Which screens this machine gets. A machine whose advertisement carried
     /// no model byte is running firmware older than that, and every one of
     /// those is a prototype.
@@ -284,12 +341,16 @@ class BLEManager {
     @ObservationIgnored fileprivate var reconnectTimer: Timer?
     @ObservationIgnored fileprivate let lanDiscovery = LanDiscovery()
     @ObservationIgnored var lanSession: LanSession?
+    @ObservationIgnored var cloudSession: CloudSession?
     @ObservationIgnored fileprivate var lanSessionEndpointKind: LanEndpointKind = .none
     @ObservationIgnored fileprivate var lanCredRequestedGen = -1
+    @ObservationIgnored fileprivate var cloudCredRequestedGen = -1
     @ObservationIgnored fileprivate var lanCredRetryWork: DispatchWorkItem?
+    @ObservationIgnored fileprivate var cloudCredRetryWork: DispatchWorkItem?
     @ObservationIgnored fileprivate var lanRetryWork: DispatchWorkItem?
-    @ObservationIgnored fileprivate var lanGraceTimer: Timer?
-    @ObservationIgnored fileprivate var lanBackgroundTask: UIBackgroundTaskIdentifier = .invalid
+    @ObservationIgnored fileprivate var cloudRetryWork: DispatchWorkItem?
+    @ObservationIgnored fileprivate var remoteGraceTimer: Timer?
+    @ObservationIgnored fileprivate var streamBackgroundTask: UIBackgroundTaskIdentifier = .invalid
 
     init(directory: MachineDirectory) {
         self.directory = directory
@@ -335,30 +396,31 @@ class BLEManager {
     func handleEnterBackground() {
         setTrustContext(trustContext, foreground: false)
         guard !demoMode, current != nil, !transferInFlight else { return }
-        guard centralManager != nil || lanSession != nil || lanDiscovery.isRunning else { return }
+        guard centralManager != nil || lanSession != nil || cloudSession != nil || lanDiscovery.isRunning else { return }
         dropLink()
     }
 
-    /// Keeps the phone awake and holds a background task while an OTA or custom
-    /// image transfer is crossing Wi-Fi so iOS does not suspend the TCP socket.
+    /// Keeps the phone awake and holds a background task while a phone-relayed
+    /// OTA or custom image transfer is crossing Wi-Fi/Cloud so iOS does not
+    /// suspend the socket.
     func updateTransferKeepAwake() {
-        let keepAwake = activeTransport == .wifi && transferInFlight
+        let keepAwake = (activeTransport == .wifi || activeTransport == .cloud) && transferInFlight
         if UIApplication.shared.isIdleTimerDisabled != keepAwake {
             UIApplication.shared.isIdleTimerDisabled = keepAwake
         }
         if keepAwake {
-            if lanBackgroundTask == .invalid {
-                lanBackgroundTask = UIApplication.shared.beginBackgroundTask(withName: "LanMachineTransfer") { [weak self] in
+            if streamBackgroundTask == .invalid {
+                streamBackgroundTask = UIApplication.shared.beginBackgroundTask(withName: "RemoteMachineTransfer") { [weak self] in
                     MainActor.assumeIsolated {
-                        guard let self, self.lanBackgroundTask != .invalid else { return }
-                        UIApplication.shared.endBackgroundTask(self.lanBackgroundTask)
-                        self.lanBackgroundTask = .invalid
+                        guard let self, self.streamBackgroundTask != .invalid else { return }
+                        UIApplication.shared.endBackgroundTask(self.streamBackgroundTask)
+                        self.streamBackgroundTask = .invalid
                     }
                 }
             }
-        } else if lanBackgroundTask != .invalid {
-            UIApplication.shared.endBackgroundTask(lanBackgroundTask)
-            lanBackgroundTask = .invalid
+        } else if streamBackgroundTask != .invalid {
+            UIApplication.shared.endBackgroundTask(streamBackgroundTask)
+            streamBackgroundTask = .invalid
         }
     }
 
@@ -400,10 +462,15 @@ class BLEManager {
     func sendBLEFrame(type: UInt8, payload: Data, withResponse: Bool = true) {
         var frame = Data([type, UInt8(payload.count & 0xFF), UInt8((payload.count >> 8) & 0xFF)])
         frame.append(payload)
-        if activeTransport == .wifi {
+        switch activeTransport {
+        case .wifi:
             lanSession?.sendFrame(frame)
-        } else if let rx = rxCharacteristic, let p = connectedPeripheral {
-            p.writeValue(frame, for: rx, type: withResponse ? .withResponse : .withoutResponse)
+        case .cloud:
+            cloudSession?.sendFrame(frame)
+        case .bluetooth, .none:
+            if let rx = rxCharacteristic, let p = connectedPeripheral {
+                p.writeValue(frame, for: rx, type: withResponse ? .withResponse : .withoutResponse)
+            }
         }
     }
 
@@ -413,6 +480,7 @@ class BLEManager {
     /// nothing it said is, because that lives on its record.
     func select(_ machine: KnownMachine) {
         guard current?.id != machine.id else { return }
+        directOtaStatus = nil
         dropLink()
         clearTrustContext()
         directory.select(machine)
@@ -423,6 +491,7 @@ class BLEManager {
     /// and reached by the peripheral id the system gave it.
     @discardableResult
     func add(peripheralID: String) -> KnownMachine {
+        directOtaStatus = nil
         dropLink()
         clearTrustContext()
         let m = directory.add(peripheralID: peripheralID)
@@ -432,6 +501,7 @@ class BLEManager {
     }
 
     func addDemo() {
+        directOtaStatus = nil
         dropLink()
         clearTrustContext()
         directory.select(directory.addDemo())
@@ -444,24 +514,32 @@ class BLEManager {
         let wasCurrent = current?.id == machine.id
         let unit = machine.unit
         if wasCurrent {
+            directOtaStatus = nil
             dropLink()
             clearTrustContext()
         }
         directory.forget(machine)
         if !unit.isEmpty, directory.machine(unit: unit) == nil {
-            lanCredentials.delete(unit: unit)
+            let cloudToken = lanCredentials.loadCloudToken(unit: unit)
+            let lanCred = lanCredentials.load(unit: unit)
+            if let cloudToken, let keyId = lanCred?.keyId {
+                pushManager?.unregisterPush(unit: unit, cloudToken: cloudToken, keyId: keyId)
+            }
+            lanCredentials.deleteAll(unit: unit)
         }
         if wasCurrent { point() }
     }
 
-    /// Turn the radio and LAN discovery toward the machine this phone is
-    /// pointed at: the demo is simply up, anything else is listened for, and
-    /// nothing means the radio rests until a machine is added.
+    /// Turn the radio, Cloud Relay, and (if opted in) LAN discovery toward the
+    /// machine this phone is pointed at: the demo is simply up, anything else
+    /// is raced across enabled transports, and nothing means the radio rests
+    /// until a machine is added.
     fileprivate func point() {
         guard let m = current else {
             centralManager?.stopScan()
             scanTimer?.invalidate()
             stopLan()
+            stopCloud()
             connectionState = radioDown ? .bluetoothOff : .searching
             return
         }
@@ -470,6 +548,7 @@ class BLEManager {
             scanTimer?.invalidate()
             reconnectTimer?.invalidate()
             stopLan()
+            stopCloud()
             seedDemo(m)
             connectionState = .connected
             return
@@ -480,6 +559,7 @@ class BLEManager {
             scanTimer?.invalidate()
             reconnectTimer?.invalidate()
             stopLan()
+            stopCloud()
             connectionState = radioDown ? .bluetoothOff : .searching
             return
         }
@@ -488,25 +568,38 @@ class BLEManager {
         // A real machine is the first thing that needs the radio, which comes
         // up once the system has said which machines this app may reach.
         ensureRadio()
-        let cred = m.unit.isEmpty ? nil : lanCredentials.load(unit: m.unit)
+        let lanCred = m.unit.isEmpty ? nil : lanCredentials.load(unit: m.unit)
+        let cloudToken = m.unit.isEmpty ? nil : lanCredentials.loadCloudToken(unit: m.unit)
+        let localWifi = lanCredentials.localWifiEnabled
         let lanEligible = LanTransportDecision.shouldUseLan(
-            isDemo: m.isDemo, supported: m.supported, unit: m.unit, hasCredential: cred != nil
+            isDemo: m.isDemo, supported: m.supported, unit: m.unit,
+            hasCredential: lanCred != nil, localWifiEnabled: localWifi
         )
+        let cloudEligible = LanTransportDecision.shouldUseCloud(
+            isDemo: m.isDemo, supported: m.supported, unit: m.unit,
+            hasLanCredential: lanCred != nil, hasCloudCredential: cloudToken != nil
+        )
+        let remoteEligible = lanEligible || cloudEligible
         let idleDisplay = LanTransportDecision.initialStateWhenPointing(
-            radioDown: radioDown, lanEligible: lanEligible
+            radioDown: radioDown, remoteEligible: remoteEligible
         )
         if connectionState != .connecting {
             connectionState = idleDisplay == .bluetoothOff ? .bluetoothOff : .searching
         }
-        if radioDown && lanEligible {
-            startLanGraceTimer()
+        if radioDown && remoteEligible {
+            startRemoteGraceTimer()
         } else {
-            lanGraceTimer?.invalidate()
-            lanGraceTimer = nil
+            remoteGraceTimer?.invalidate()
+            remoteGraceTimer = nil
         }
         startScan()
-        if radioAllowed, lanEligible, let cred {
-            startLanSearch(for: m, credential: cred)
+        if radioAllowed, cloudEligible, let lanCred, let cloudToken {
+            startCloudSearch(for: m, credential: lanCred, cloudToken: cloudToken)
+        } else {
+            stopCloud()
+        }
+        if radioAllowed, lanEligible, let lanCred {
+            startLanSearch(for: m, credential: lanCred)
         } else {
             stopLan()
         }
@@ -562,7 +655,14 @@ class BLEManager {
         centralManager?.stopScan()
         scanTimer?.invalidate()
         reconnectTimer?.invalidate()
+        remoteGraceTimer?.invalidate()
+        remoteGraceTimer = nil
+        lanCredRetryWork?.cancel()
+        lanCredRetryWork = nil
+        cloudCredRetryWork?.cancel()
+        cloudCredRetryWork = nil
         stopLan()
+        stopCloud()
         stopFacePump()
         // The peripheral is let go before it is cancelled, so what the cancel
         // says back is not this link's any more.
@@ -583,6 +683,7 @@ class BLEManager {
         otaImage = nil
         otaData = Data()
         otaFetch = nil
+        if !directOtaActive { directOtaStatus = nil }
         imageBundle = Data()
         pendingCrc = [:]
         faceSlot = -1
@@ -612,17 +713,21 @@ class BLEManager {
         unverified = false
         lanCredRetryWork?.cancel()
         lanCredRetryWork = nil
+        cloudCredRetryWork?.cancel()
+        cloudCredRetryWork = nil
         guard hadActiveBle else { return }
         linkGeneration += 1
         activeTransport = .none
         resetPerLinkState()
     }
 
-    // ── Wi-Fi LAN discovery, session racing, and silent key provisioning ──
+    // ── Cloud Relay, opt-in Wi-Fi LAN, session racing & silent key provisioning ──
 
-    /// Requests a per-bond LAN credential once per BLE link after the machine
-    /// has identified itself and confirmed bonding (trusted or viewer).
+    /// Requests per-bond LAN (`0x28`) and per-machine Cloud Relay (`0x2D`)
+    /// credentials once per link after the machine identifies itself and
+    /// confirms bonding (trusted or viewer).
     func maybeRequestLanCredential() {
+        defer { maybeRequestCloudCredential() }
         let bondedOrTrusted = trust == .trusted || trust == .viewer
         let unit = current?.unit ?? ""
         let alreadyHave = !unit.isEmpty && lanCredentials.load(unit: unit) != nil
@@ -655,6 +760,43 @@ class BLEManager {
         DispatchQueue.main.asyncAfter(deadline: .now() + 3, execute: work)
     }
 
+    /// Requests the per-machine 32-byte Cloud Relay / Push token (`0x2D`) over
+    /// a bonded BLE link or an already-authenticated LAN link so existing
+    /// paired phones gain Cloud Relay and push silently.
+    func maybeRequestCloudCredential() {
+        let bondedOrTrusted = trust == .trusted || trust == .viewer
+        let unit = current?.unit ?? ""
+        let alreadyHave = !unit.isEmpty && lanCredentials.loadCloudToken(unit: unit) != nil
+        guard LanTransportDecision.shouldRequestCloudCredential(
+            transportIsBluetooth: activeTransport == .bluetooth,
+            transportIsLan: activeTransport == .wifi,
+            trustStandingIsBondedOrTrusted: bondedOrTrusted,
+            unit: unit,
+            hasCloudCredential: alreadyHave,
+            alreadyRequestedOnLink: cloudCredRequestedGen == linkGeneration
+        ) else { return }
+
+        cloudCredRequestedGen = linkGeneration
+        let gen = linkGeneration
+        sendBLEFrame(type: LanProtocol.cloudCredReq, payload: Data())
+        log.info("Requested Cloud credential for unit \(unit)")
+
+        cloudCredRetryWork?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self, self.linkGeneration == gen,
+                      self.activeTransport == .bluetooth || self.activeTransport == .wifi,
+                      self.activeTransport == .wifi || self.trust == .trusted || self.trust == .viewer,
+                      let unit = self.current?.unit, !unit.isEmpty,
+                      self.lanCredentials.loadCloudToken(unit: unit) == nil else { return }
+                self.sendBLEFrame(type: LanProtocol.cloudCredReq, payload: Data())
+                log.info("Retried Cloud credential request for unit \(unit)")
+            }
+        }
+        cloudCredRetryWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3, execute: work)
+    }
+
     fileprivate func handleLanCred(_ payload: Data) {
         guard let reply = LanCredReply(payload: payload),
               let m = current, !m.isDemo, !m.unit.isEmpty else { return }
@@ -668,6 +810,22 @@ class BLEManager {
             lanCredRetryWork?.cancel()
             lanCredRetryWork = nil
             log.info("Stored LAN credential for unit \(m.unit) (wifiUp=\(reply.wifiUp), host=\(reply.host ?? "none"))")
+            maybeRequestCloudCredential()
+            let unit = m.unit
+            Task { await self.pushManager?.syncIfNeeded(unit: unit) }
+        }
+    }
+
+    fileprivate func handleCloudCred(_ payload: Data) {
+        guard let reply = CloudCredReply(payload: payload),
+              let m = current, !m.isDemo, !m.unit.isEmpty else { return }
+        if let token = reply.cloudToken {
+            lanCredentials.saveCloudToken(token, unit: m.unit)
+            cloudCredRetryWork?.cancel()
+            cloudCredRetryWork = nil
+            log.info("Stored Cloud token for unit \(m.unit) (online=\(reply.cloudOnline), wifiUp=\(reply.wifiUp))")
+            let unit = m.unit
+            Task { await self.pushManager?.syncIfNeeded(unit: unit) }
         }
     }
 
@@ -687,13 +845,13 @@ class BLEManager {
         }
     }
 
-    private func startLanGraceTimer() {
-        guard lanGraceTimer == nil else { return }
-        lanGraceTimer = Timer.scheduledTimer(withTimeInterval: 3.5, repeats: false) { [weak self] _ in
+    private func startRemoteGraceTimer() {
+        guard remoteGraceTimer == nil else { return }
+        remoteGraceTimer = Timer.scheduledTimer(withTimeInterval: 5.0, repeats: false) { [weak self] _ in
             MainActor.assumeIsolated {
                 guard let self else { return }
-                self.lanGraceTimer = nil
-                if LanTransportDecision.stateAfterLanGraceExpired(
+                self.remoteGraceTimer = nil
+                if LanTransportDecision.stateAfterRemoteGraceExpired(
                     radioDown: self.radioDown,
                     connected: self.connectionState == .connected
                 ) == .bluetoothOff {
@@ -703,8 +861,144 @@ class BLEManager {
         }
     }
 
-    private func startLanSearch(for machine: KnownMachine, credential: LanCredential) {
+    // ── Cloud Relay session ──────────────────────────────────────────────
+
+    private func startCloudSearch(for machine: KnownMachine, credential: LanCredential, cloudToken: Data) {
         guard !inBackground else { return }
+        let unit = machine.unit.uppercased()
+        if let existing = cloudSession, existing.unit == unit {
+            return
+        }
+        cloudRetryWork?.cancel()
+        cloudRetryWork = nil
+        cancelCloudSession()
+
+        let session = CloudSession(
+            origin: FirmwareCatalog.origin,
+            unit: unit,
+            credential: credential,
+            cloudToken: cloudToken,
+            tzMin: CloudPushManager.currentTzMin
+        )
+        cloudSession = session
+        session.onOpen = { [weak self, weak session] in
+            guard let self, let session else { return }
+            self.cloudSessionOpened(session)
+        }
+        session.onFrame = { [weak self, weak session] frame in
+            guard let self, let session, self.cloudSession === session, self.activeTransport == .cloud else { return }
+            self.handleIncomingFrames(frame)
+        }
+        session.onReadyToSend = { [weak self, weak session] in
+            guard let self, let session, self.cloudSession === session, self.activeTransport == .cloud else { return }
+            self.pumpImageFrames()
+        }
+        session.onClose = { [weak self, weak session] reason in
+            guard let self, let session else { return }
+            self.cloudSessionClosed(session, reason: reason)
+        }
+        session.start()
+        log.info("Opening Cloud Relay session to unit \(unit)")
+    }
+
+    private func cloudSessionOpened(_ session: CloudSession) {
+        guard cloudSession === session else { return }
+        if connectionState == .connected && (activeTransport == .bluetooth || activeTransport == .wifi) {
+            cancelCloudSession()
+            return
+        }
+        guard let m = current, !m.isDemo, m.supported,
+              m.unit.uppercased() == session.unit else {
+            cancelCloudSession()
+            return
+        }
+        log.info("Cloud Relay session open for unit \(session.unit)")
+        scanTimer?.invalidate()
+        reconnectTimer?.invalidate()
+        remoteGraceTimer?.invalidate()
+        remoteGraceTimer = nil
+        cloudRetryWork?.cancel()
+        cloudRetryWork = nil
+        if !browsing { centralManager?.stopScan() }
+        if let peripheral = connectedPeripheral {
+            connectedPeripheral = nil
+            rxCharacteristic = nil
+            nusReady = false
+            centralManager?.cancelPeripheralConnection(peripheral)
+        }
+        stopLan()
+        unverified = false
+        activeTransport = .cloud
+        linkReady()
+    }
+
+    private func cloudSessionClosed(_ session: CloudSession, reason: CloudCloseReason) {
+        guard cloudSession === session else { return }
+        let wasActive = activeTransport == .cloud
+        let unit = session.unit
+        cloudSession = nil
+
+        switch reason {
+        case .relayAuthRejected:
+            log.info("Cloud Relay rejected token for unit \(unit); deleting stale cloud token")
+            lanCredentials.deleteCloudToken(unit: unit)
+        case .hsmlAuthRejected:
+            log.info("Cloud HSML auth rejected for unit \(unit); deleting stale LAN credential")
+            lanCredentials.delete(unit: unit)
+        case .machineOffline:
+            log.info("Cloud Relay reports unit \(unit) is offline")
+        default:
+            log.info("Cloud Relay session closed for unit \(unit): \(String(describing: reason))")
+        }
+
+        if wasActive {
+            linkGeneration += 1
+            cloudCredRetryWork?.cancel()
+            cloudCredRetryWork = nil
+            activeTransport = .none
+            resetPerLinkState()
+            let remoteEligible = hasRemoteTransport(for: current)
+            connectionState = (radioDown && !remoteEligible) ? .bluetoothOff : .searching
+            scheduleReconnect()
+            return
+        }
+
+        guard !inBackground, radioAllowed, connectionState != .connected,
+              let m = current, m.unit.uppercased() == unit,
+              lanCredentials.load(unit: unit) != nil,
+              lanCredentials.loadCloudToken(unit: unit) != nil else { return }
+
+        let delay: TimeInterval = reason == .machineOffline ? 8 : 5
+        let work = DispatchWorkItem { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self, !self.inBackground, self.radioAllowed,
+                      self.connectionState != .connected, self.cloudSession == nil,
+                      let m = self.current, m.unit.uppercased() == unit,
+                      let lanCred = self.lanCredentials.load(unit: unit),
+                      let cloudToken = self.lanCredentials.loadCloudToken(unit: unit) else { return }
+                self.startCloudSearch(for: m, credential: lanCred, cloudToken: cloudToken)
+            }
+        }
+        cloudRetryWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
+    }
+
+    private func cancelCloudSession() {
+        let session = cloudSession
+        cloudSession = nil
+        session?.cancel()
+    }
+
+    private func stopCloud() {
+        cloudRetryWork?.cancel()
+        cloudRetryWork = nil
+        cancelCloudSession()
+    }
+
+    // ── Opt-in Direct Local Wi-Fi LAN session ────────────────────────────
+
+    private func startLanSearch(for machine: KnownMachine, credential: LanCredential) {
+        guard !inBackground, lanCredentials.localWifiEnabled else { return }
         lanDiscovery.start()
         let unit = machine.unit.uppercased()
         if let existing = lanSession, existing.unit == unit {
@@ -723,6 +1017,7 @@ class BLEManager {
     }
 
     private func handleLanDiscovery(_ endpoints: [String: NWEndpoint]) {
+        guard lanCredentials.localWifiEnabled else { return }
         let now = Date()
         for unit in endpoints.keys {
             if let known = directory.machine(unit: unit) {
@@ -745,11 +1040,13 @@ class BLEManager {
     }
 
     private func openLanSession(host: String, port: UInt16, unit: String, credential: LanCredential) {
+        guard lanCredentials.localWifiEnabled else { return }
         guard let session = LanSession(host: host, port: port, unit: unit, credential: credential) else { return }
         attachAndStartLanSession(session, kind: .cachedHost)
     }
 
     private func openLanSession(endpoint: NWEndpoint, kind: LanEndpointKind, unit: String, credential: LanCredential) {
+        guard lanCredentials.localWifiEnabled else { return }
         let session = LanSession(endpoint: endpoint, unit: unit, credential: credential)
         attachAndStartLanSession(session, kind: kind)
     }
@@ -782,12 +1079,13 @@ class BLEManager {
 
     private func lanSessionOpened(_ session: LanSession) {
         guard lanSession === session else { return }
-        if connectionState == .connected && activeTransport == .bluetooth {
+        if connectionState == .connected && (activeTransport == .bluetooth || activeTransport == .cloud) {
             cancelLanSession()
             lanDiscovery.stop()
             return
         }
-        guard let m = current, !m.isDemo, m.supported,
+        guard lanCredentials.localWifiEnabled,
+              let m = current, !m.isDemo, m.supported,
               m.unit.uppercased() == session.unit else {
             cancelLanSession()
             return
@@ -795,10 +1093,11 @@ class BLEManager {
         log.info("LAN session open for unit \(session.unit)")
         scanTimer?.invalidate()
         reconnectTimer?.invalidate()
-        lanGraceTimer?.invalidate()
-        lanGraceTimer = nil
+        remoteGraceTimer?.invalidate()
+        remoteGraceTimer = nil
         lanRetryWork?.cancel()
         lanRetryWork = nil
+        stopCloud()
         if !browsing { centralManager?.stopScan() }
         if let peripheral = connectedPeripheral {
             connectedPeripheral = nil
@@ -829,15 +1128,18 @@ class BLEManager {
 
         if wasActive {
             linkGeneration += 1
+            cloudCredRetryWork?.cancel()
+            cloudCredRetryWork = nil
             activeTransport = .none
             resetPerLinkState()
-            let lanEligible = current.map { hasLanCredential(for: $0) } ?? false
-            connectionState = (radioDown && !lanEligible) ? .bluetoothOff : .searching
+            let remoteEligible = hasRemoteTransport(for: current)
+            connectionState = (radioDown && !remoteEligible) ? .bluetoothOff : .searching
             scheduleReconnect()
             return
         }
 
-        guard !inBackground, radioAllowed, connectionState != .connected,
+        guard !inBackground, radioAllowed, lanCredentials.localWifiEnabled,
+              connectionState != .connected,
               let m = current, m.unit.uppercased() == unit,
               let cred = lanCredentials.load(unit: unit) else { return }
 
@@ -849,6 +1151,7 @@ class BLEManager {
         let work = DispatchWorkItem { [weak self] in
             MainActor.assumeIsolated {
                 guard let self, !self.inBackground, self.radioAllowed,
+                      self.lanCredentials.localWifiEnabled,
                       self.connectionState != .connected, self.lanSession == nil,
                       let m = self.current, m.unit.uppercased() == unit,
                       let cred = self.lanCredentials.load(unit: unit) else { return }
@@ -872,12 +1175,8 @@ class BLEManager {
     }
 
     private func stopLan() {
-        lanGraceTimer?.invalidate()
-        lanGraceTimer = nil
         lanRetryWork?.cancel()
         lanRetryWork = nil
-        lanCredRetryWork?.cancel()
-        lanCredRetryWork = nil
         cancelLanSession()
         lanDiscovery.stop()
     }
@@ -1007,7 +1306,7 @@ class BLEManager {
     /// board can be moved into another machine — so it says which machine it
     /// is in before anything is read off it or written to it.
     fileprivate func nusOpened() {
-        if connectionState == .connected && activeTransport == .wifi {
+        if connectionState == .connected && (activeTransport == .wifi || activeTransport == .cloud) {
             let peripheral = connectedPeripheral
             connectedPeripheral = nil
             rxCharacteristic = nil
@@ -1045,7 +1344,7 @@ class BLEManager {
     }
 
     fileprivate func bleLinkWon() {
-        if connectionState == .connected && activeTransport == .wifi {
+        if connectionState == .connected && (activeTransport == .wifi || activeTransport == .cloud) {
             let peripheral = connectedPeripheral
             connectedPeripheral = nil
             rxCharacteristic = nil
@@ -1053,7 +1352,10 @@ class BLEManager {
             if let peripheral { centralManager?.cancelPeripheralConnection(peripheral) }
             return
         }
+        remoteGraceTimer?.invalidate()
+        remoteGraceTimer = nil
         stopLan()
+        stopCloud()
         activeTransport = .bluetooth
         linkReady()
     }
@@ -1081,6 +1383,7 @@ class BLEManager {
         // bridge.
         guard current?.supported == true else { return }
         saidStanding = ""   // a new session reports its own conditions
+        queryDirectOtaStatus()
         queryImageSlots()
         queryFlavorArt()
         startFacePump()
@@ -1106,6 +1409,54 @@ class BLEManager {
         unverified = true
         centralManager.connect(peripheral, options: nil)
         log.info("Waiting on \(machine.displayName) by its peripheral id")
+    }
+
+    // ── Direct-to-Machine Wi-Fi/Cloud OTA (0x2F..0x31) ──────────────────
+
+    /// Queries whether the machine supports direct Wi-Fi OTA and any active
+    /// machine-side update progress (`BLE_FRAME_DIRECT_OTA_QUERY = 0x31`).
+    func queryDirectOtaStatus() {
+        guard !demoMode, linked, hasActiveLink else { return }
+        sendBLEFrame(type: LanProtocol.directOtaQuery, payload: Data())
+    }
+
+    /// Asks the machine to check homesodamachine.com directly over Wi-Fi.
+    func checkDirectUpdate() {
+        guard !demoMode, linked, hasActiveLink else { return }
+        sendBLEFrame(
+            type: LanProtocol.directOtaStart,
+            payload: DirectOtaStatus.commandPayload(
+                action: LanProtocol.directOtaActCheck,
+                targetMask: LanProtocol.directOtaMaskAll
+            )
+        )
+        log.info("Requested direct OTA check")
+    }
+
+    /// Starts a machine-side Wi-Fi/cloud OTA download & install (`0x2F`).
+    func startDirectUpdate(targetMask: UInt8 = LanProtocol.directOtaMaskAll) {
+        guard !demoMode, linked, hasActiveLink else { return }
+        let mask = targetMask == 0 ? LanProtocol.directOtaMaskAll : targetMask
+        sendBLEFrame(
+            type: LanProtocol.directOtaStart,
+            payload: DirectOtaStatus.commandPayload(
+                action: LanProtocol.directOtaActInstall,
+                targetMask: mask
+            )
+        )
+        log.info("Started direct OTA install (mask=0x\(String(mask, radix: 16)))")
+    }
+
+    fileprivate func handleDirectOtaStatus(_ payload: Data) {
+        guard let status = DirectOtaStatus(payload: payload) else { return }
+        let prev = directOtaStatus
+        directOtaStatus = status
+        if prev?.phase != status.phase || prev?.err != status.err {
+            log.info("Direct OTA: phase=\(status.phase.rawValue) target=\(status.target) step=\(status.stepDone)/\(status.stepTotal) pct=\(status.percent)% err=\(status.err.rawValue) flags=0x\(String(status.flags, radix: 16))")
+        }
+        if status.phase == .done && prev?.phase != .done && linked {
+            send("IDENTITY")
+        }
     }
 
     // ── The image push ───────────────────────────────────────────────────
@@ -1454,6 +1805,10 @@ class BLEManager {
                 handleLanCred(payload)
             case LanProtocol.lanHint: // current LAN address hint
                 handleLanHint(payload)
+            case LanProtocol.cloudCred: // per-machine Cloud Relay/Push token
+                handleCloudCred(payload)
+            case LanProtocol.directOtaStatus: // machine-side direct OTA progress
+                handleDirectOtaStatus(payload)
             case LanProtocol.ping: // keepalive echo
                 sendBLEFrame(type: LanProtocol.pong, payload: Data(payload.prefix(16)))
             case LanProtocol.pong:
@@ -1493,10 +1848,11 @@ private class CBDelegateAdapter: NSObject, CBCentralManagerDelegate, CBPeriphera
             }
             if ble.browsing { ble.startScan() }
         } else {
-            // The radio is down. If a Wi-Fi session is active, keep it alive;
-            // otherwise let point() decide between LAN search and bluetoothOff.
+            // The radio is down. If a Cloud Relay or Wi-Fi session is active,
+            // keep it alive; otherwise let point() decide between remote search
+            // and bluetoothOff.
             ble.radioOff = true
-            if ble.activeTransport == .wifi && ble.connectionState == .connected { return }
+            if (ble.activeTransport == .wifi || ble.activeTransport == .cloud) && ble.connectionState == .connected { return }
             if ble.activeTransport == .bluetooth || ble.connectedPeripheral != nil {
                 ble.dropBleOnRadioDown()
             }
@@ -1549,7 +1905,7 @@ private class CBDelegateAdapter: NSObject, CBCentralManagerDelegate, CBPeriphera
     // drop, its services — and none of that is the link the phone holds now.
     func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
         guard peripheral === ble.connectedPeripheral else { return }
-        if ble.activeTransport == .wifi && ble.connectionState == .connected {
+        if (ble.activeTransport == .wifi || ble.activeTransport == .cloud) && ble.connectionState == .connected {
             ble.connectedPeripheral = nil
             central.cancelPeripheralConnection(peripheral)
             return
@@ -1572,8 +1928,8 @@ private class CBDelegateAdapter: NSObject, CBCentralManagerDelegate, CBPeriphera
         guard peripheral === ble.connectedPeripheral else { return }
         log.error("Connection failed: \(error?.localizedDescription ?? "unknown")")
         ble.connectedPeripheral = nil
-        let lanEligible = ble.hasLanCredential(for: ble.current)
-        ble.connectionState = (ble.radioOff && !lanEligible) ? .bluetoothOff : .searching
+        let remoteEligible = ble.hasRemoteTransport(for: ble.current)
+        ble.connectionState = (ble.radioOff && !remoteEligible) ? .bluetoothOff : .searching
         ble.scheduleReconnect()
     }
 
@@ -1586,10 +1942,12 @@ private class CBDelegateAdapter: NSObject, CBCentralManagerDelegate, CBPeriphera
         ble.nusReady = false
         ble.lanCredRetryWork?.cancel()
         ble.lanCredRetryWork = nil
+        ble.cloudCredRetryWork?.cancel()
+        ble.cloudCredRetryWork = nil
         ble.activeTransport = .none
         ble.resetPerLinkState()
-        let lanEligible = ble.hasLanCredential(for: ble.current)
-        ble.connectionState = (ble.radioOff && !lanEligible) ? .bluetoothOff : .searching
+        let remoteEligible = ble.hasRemoteTransport(for: ble.current)
+        ble.connectionState = (ble.radioOff && !remoteEligible) ? .bluetoothOff : .searching
         ble.scheduleReconnect()
     }
 

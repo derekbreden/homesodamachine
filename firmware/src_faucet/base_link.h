@@ -118,6 +118,11 @@ bool baseLinkSendTrust(uint8_t type, const void *data, uint16_t len);
 bool baseLinkSendWifiStatus(const WifiStatusPayload &status);
 bool baseLinkSendWifiScanItem(const WifiScanItemPayload &item);
 
+// Cloud relay status, DS3231 RTC time sync, and direct-OTA progress over J3.
+bool baseLinkSendRtcSet(const RtcSetPayload &rtc);
+bool baseLinkSendDirectOtaState(const DirectOtaStatePayload &st);
+bool baseLinkSendCloudStatus(const CloudStatusPayload &st);
+
 // One line to the main board's console, which is the only console this board
 // has once it is in a machine.
 void baseLinkSay(const char *text);

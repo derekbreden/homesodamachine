@@ -23,6 +23,8 @@ import { mountLatestRoutes } from "./lib/latest.js";
 import { mountStyleGuideRoutes } from "./lib/style-guide.js";
 import { mountFirmwareRoutes } from "./lib/firmware.js";
 import { mountEvents } from "./lib/events.js";
+import { mountCloudPush } from "./lib/cloud-push.js";
+import { mountCloudRelay } from "./lib/cloud-relay.js";
 import { lockOnMain, mountArtifactsLive } from "./lib/artifacts-live.js";
 import { mountObjectRoutes, mountObjectPrune } from "./lib/objects.js";
 import { fillStore, storeFromEnv } from "./lib/store.js";
@@ -136,7 +138,7 @@ function mountSiteIcons(app) {
     res.sendFile(path.join(PWA_ICONS_DIR, "favicon-64.png"), icon));
 }
 
-export async function start({ port, hardwareDir } = {}) {
+export async function start({ port, hardwareDir, apns, now } = {}) {
   // hardwareDir lets callers (e.g. the historical-render tools in
   // tools/render/) point the viewer at a git worktree's hardware/ subtree
   // instead of the live tree, so a render captures the source artifact as
@@ -166,7 +168,30 @@ export async function start({ port, hardwareDir } = {}) {
     if (deployed) mountObjectPrune({ store, pointersPath, mainPointers: lockOnMain });
   }
 
-  const { broadcast, setRecent } = mountEvents(server, { commit });
+  const events = mountEvents(server, { commit });
+  const { broadcast, setRecent } = events;
+  const cloudPush = mountCloudPush(app, { pool, apns, now });
+  const cloudRelay = mountCloudRelay(app, { server, cloudPush, now });
+  server.on("close", () => cloudPush.close());
+
+  server.on("upgrade", (req, socket, head) => {
+    let pathname;
+    try {
+      pathname = new URL(req.url || "/", "http://localhost").pathname;
+    } catch {
+      socket.write("HTTP/1.1 400 Bad Request\r\n\r\n");
+      socket.destroy();
+      return;
+    }
+    if (pathname === "/ws") {
+      events.handleUpgrade(req, socket, head);
+    } else if (pathname === "/ws/relay") {
+      cloudRelay.handleUpgrade(req, socket, head);
+    } else {
+      socket.write("HTTP/1.1 404 Not Found\r\n\r\n");
+      socket.destroy();
+    }
+  });
 
   mountViewerRoutes(app, { hardwareDir: HARDWARE_DIR, store, pointersPath });
   mountRetiredPushWorker(app);
@@ -236,7 +261,7 @@ export async function start({ port, hardwareDir } = {}) {
     console.log(`Listening on :${server.address().port}`);
   });
 
-  return { app, server, broadcast, hardwareDir: HARDWARE_DIR };
+  return { app, server, broadcast, hardwareDir: HARDWARE_DIR, cloudPush, cloudRelay };
 }
 
 // If run directly (i.e. by Render as `node server.js`), boot in production mode. A run that

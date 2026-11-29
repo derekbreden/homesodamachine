@@ -24,6 +24,10 @@ targets:
         SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
         SWIFT_APPROACHABLE_CONCURRENCY: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    entitlements:
+      path: SodaMachine/SodaMachine.entitlements
+      properties:
+        aps-environment: development
     # Written rather than generated from build settings: GENERATE_INFOPLIST_FILE
     # carries only the keys Xcode has an INFOPLIST_KEY_ for, and UIBackgroundModes
     # is not one of them — it is accepted as a setting and dropped from the plist.

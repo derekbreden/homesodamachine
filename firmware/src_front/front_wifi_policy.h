@@ -216,12 +216,22 @@ inline void wifiSummaryText(const WifiStatusPayload &st, bool known, char *out, 
   snprintf(out, outSize, "Not connected");
 }
 
-// Secondary line inside the connected ice card ("192.168.1.42 • Strong").
-inline void wifiConnectedDetail(const WifiStatusPayload &st, char *out, size_t outSize) {
+// Secondary line inside the connected ice card ("Connected • 192.168.1.42 • Strong",
+// or "Connected • Cloud online • Strong" when the cloud relay is up).
+inline void wifiConnectedDetail(const WifiStatusPayload &st, char *out, size_t outSize,
+                                bool cloudOnline = false) {
   if (!out || outSize == 0) return;
+  const char *sig = wifi_policy::signalWord(st.rssi);
+  if (cloudOnline) {
+    if (sig[0] != '\0') {
+      snprintf(out, outSize, "Connected  \xE2\x80\xA2  Cloud online  \xE2\x80\xA2  %s", sig);
+    } else {
+      snprintf(out, outSize, "Connected  \xE2\x80\xA2  Cloud online");
+    }
+    return;
+  }
   char ipStr[20] = {};
   formatIpv4(st.ip, ipStr, sizeof(ipStr));
-  const char *sig = wifi_policy::signalWord(st.rssi);
   if (ipStr[0] != '\0' && sig[0] != '\0') {
     snprintf(out, outSize, "Connected  \xE2\x80\xA2  %s  \xE2\x80\xA2  %s", ipStr, sig);
   } else if (ipStr[0] != '\0') {

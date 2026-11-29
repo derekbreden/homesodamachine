@@ -12,6 +12,7 @@
 #include "front_temperature_unit.h"
 #include "front_touch_queue.h"
 #include "front_ui_policy.h"
+#include "front_updates_policy.h"
 #include "front_wifi.h"
 #include "proto_link.h"
 #include "trust_text.h"
@@ -277,8 +278,11 @@ enum RailPage { RAIL_CHOOSE, RAIL_PRIME, RAIL_FILL, RAIL_CLEAN,
 static lv_obj_t *pageObj[PAGE_COUNT];
 static lv_obj_t *flavorRail, *heroPanel, *heroImage, *heroCaption;
 static lv_obj_t *taskHeader, *backRow, *systemBand, *systemBack, *systemBackLabel, *systemTitle;
-enum SettingsView { SET_OVERVIEW, SET_SENSORS, SET_WIFI };
-static lv_obj_t *settingsOverview, *sensorDetail, *wifiDetail, *wifiRowValue, *simulatedNote;
+enum SettingsView { SET_OVERVIEW, SET_SENSORS, SET_WIFI, SET_UPDATES };
+static lv_obj_t *settingsOverview, *sensorDetail, *wifiDetail, *updatesDetail;
+static lv_obj_t *wifiRowValue, *updatesRowValue, *simulatedNote;
+static lv_obj_t *updatesAccentBar, *updatesKicker, *updatesHeadline, *updatesDetailLbl;
+static lv_obj_t *updatesBar, *updatesProgressLbl, *updatesActionBtn, *updatesActionLbl, *updatesFooter;
 static SettingsView activeSettingsView = SET_OVERVIEW;
 static front_ui::WifiUi wifiUi;
 static lv_obj_t *homeGauge, *homeLevelCaption;
@@ -1980,6 +1984,8 @@ static void welcomeService();
 static void moveService();
 static void wifiOnStatus(const WifiStatusPayload &st);
 static void wifiOnScanItem(const WifiScanItemPayload &item);
+static void updatesOnState(const DirectOtaStatePayload &st);
+static void cloudOnStatus(const CloudStatusPayload &st);
 
 static void j9OnMessage(HdlcLink *link, const uint8_t *frame, uint16_t len) {
   awaitingAnswer = false;   // the main board has spoken; the wire is ours again
@@ -2221,6 +2227,21 @@ static void j9OnMessage(HdlcLink *link, const uint8_t *frame, uint16_t len) {
     WifiScanItemPayload item{};
     memcpy(&item, payload, sizeof(item));
     wifiOnScanItem(item);
+    return;
+  }
+
+  if (type == MSG_DIRECT_OTA_STATE && plen >= sizeof(DirectOtaStatePayload)) {
+    DirectOtaStatePayload st{};
+    memcpy(&st, payload, sizeof(st));
+    st.availVersion[sizeof(st.availVersion) - 1] = '\0';
+    updatesOnState(st);
+    return;
+  }
+
+  if (type == MSG_CLOUD_STATUS && plen >= sizeof(CloudStatusPayload)) {
+    CloudStatusPayload st{};
+    memcpy(&st, payload, sizeof(st));
+    cloudOnStatus(st);
     return;
   }
 
@@ -5424,8 +5445,122 @@ static void wifiAskForget(const char *ssid) {
   askShow(ASK_WIFI_FORGET, "Forget Wi-Fi?", body, "Cancel", "Forget");
 }
 
+static DirectOtaStatePayload directOtaState{};
+static bool directOtaKnown = false;
+static uint8_t directOtaButtonAction = DIRECT_OTA_ACT_CHECK;
+static unsigned long directOtaAskedMs = 0;
+static unsigned long directOtaFastUntilMs = 0;
+static CloudStatusPayload cloudStatus{};
+static bool cloudStatusKnown = false;
+static unsigned long cloudStatusAskedMs = 0;
+
+static void sendDirectOtaCmd(uint8_t action) {
+  DirectOtaCmdPayload cmd{action, DIRECT_OTA_MASK_ALL};
+  j9Post(MSG_DIRECT_OTA_CMD, &cmd, sizeof(cmd));
+}
+
+static void setObjTextColorIfChanged(lv_obj_t *obj, uint32_t hex) {
+  if (!obj) return;
+  const lv_color_t want = lv_color_hex(hex);
+  if (lv_obj_get_style_text_color(obj, 0).full != want.full)
+    lv_obj_set_style_text_color(obj, want, 0);
+}
+
+static void setObjBgColorIfChanged(lv_obj_t *obj, uint32_t hex, lv_style_selector_t sel = 0) {
+  if (!obj) return;
+  const lv_color_t want = lv_color_hex(hex);
+  if (lv_obj_get_style_bg_color(obj, sel).full != want.full)
+    lv_obj_set_style_bg_color(obj, want, sel);
+}
+
+static void refreshUpdatesUi() {
+  if (!updatesRowValue && !updatesHeadline) return;
+  front_ui::UpdatesView view;
+  front_ui::formatUpdatesView(directOtaState, directOtaKnown, FW_VERSION, view);
+
+  const uint32_t toneCol = view.tone == front_ui::UpdatesTone::Accent ? COL_ACCENT
+                         : view.tone == front_ui::UpdatesTone::Warn   ? COL_WARN
+                                                                      : COL_DIM;
+  if (updatesRowValue) {
+    updateReading(updatesRowValue, view.rowSummary);
+    setObjTextColorIfChanged(updatesRowValue, toneCol);
+  }
+  if (!updatesHeadline) return;
+
+  setObjBgColorIfChanged(updatesAccentBar, toneCol);
+  const bool cloudOnline = cloudStatusKnown && (cloudStatus.flags & CLOUD_ST_F_CONNECTED) != 0;
+  updateReading(updatesKicker,
+                cloudOnline ? "CLOUD ONLINE  " LV_SYMBOL_BULLET "  HOMESODAMACHINE.COM"
+                            : "SOFTWARE UPDATES");
+  updateReading(updatesHeadline, view.headline);
+  updateReading(updatesDetailLbl, view.detail);
+  setObjTextColorIfChanged(updatesDetailLbl,
+                           view.tone == front_ui::UpdatesTone::Warn ? COL_WARN : COL_DIM);
+
+  showIf(updatesBar, view.showProgress);
+  showIf(updatesProgressLbl, view.showProgress && view.progressNote[0] != '\0');
+  if (view.showProgress) {
+    if (lv_bar_get_value(updatesBar) != view.percent)
+      lv_bar_set_value(updatesBar, view.percent, LV_ANIM_OFF);
+    updateReading(updatesProgressLbl, view.progressNote);
+  }
+
+  directOtaButtonAction = view.buttonAction;
+  showIf(updatesActionBtn, view.showButton);
+  if (view.showButton) {
+    updateReading(updatesActionLbl, view.buttonLabel);
+    setObjBgColorIfChanged(updatesActionBtn, view.buttonAccent ? COL_ACCENT : COL_DIM);
+    setObjBgColorIfChanged(updatesActionBtn, view.buttonAccent ? COL_DIM : COL_TEXT, LV_STATE_PRESSED);
+    const bool wasDisabled = lv_obj_has_state(updatesActionBtn, LV_STATE_DISABLED);
+    if (view.buttonDisabled && !wasDisabled) {
+      lv_obj_add_state(updatesActionBtn, LV_STATE_DISABLED);
+      lv_obj_clear_flag(updatesActionBtn, LV_OBJ_FLAG_CLICKABLE);
+    } else if (!view.buttonDisabled && wasDisabled) {
+      lv_obj_clear_state(updatesActionBtn, LV_STATE_DISABLED);
+      lv_obj_add_flag(updatesActionBtn, LV_OBJ_FLAG_CLICKABLE);
+    }
+  }
+
+  char footer[72];
+  if (cloudOnline) {
+    snprintf(footer, sizeof(footer), "Enclosure firmware %s  " LV_SYMBOL_BULLET "  Cloud online", FW_VERSION);
+  } else {
+    snprintf(footer, sizeof(footer), "Enclosure firmware %s", FW_VERSION);
+  }
+  updateReading(updatesFooter, footer);
+}
+
+static void updatesOnState(const DirectOtaStatePayload &st) {
+  directOtaState = st;
+  directOtaKnown = true;
+  refreshUpdatesUi();
+}
+
+static void cloudOnStatus(const CloudStatusPayload &st) {
+  cloudStatus = st;
+  cloudStatusKnown = true;
+  wifiUi.applyCloudStatus(st);
+  refreshUpdatesUi();
+}
+
+static void updatesActionCb(lv_event_t *) {
+  if (!front_ui::allows(front_ui::Action::Edit, lockActive, holding)) return;
+  if (!updatesActionBtn || lv_obj_has_state(updatesActionBtn, LV_STATE_DISABLED)) return;
+  sendDirectOtaCmd(directOtaButtonAction);
+  const unsigned long now = millis();
+  directOtaAskedMs = now;
+  directOtaFastUntilMs = now + 2000UL;
+}
+
 static void wifiOnStatus(const WifiStatusPayload &st) {
+  const bool wasConnected = wifiUi.connected();
   wifiUi.applyStatus(st, millis());
+  if (!wifiUi.connected()) {
+    cloudStatus.flags &= ~CLOUD_ST_F_CONNECTED;
+    refreshUpdatesUi();
+  } else if (!wasConnected) {
+    cloudStatusAskedMs = 0;
+  }
   if (st.scanGen != 0 && st.scanGen != wifiScanFetchGen) {
     wifiScanFetchGen = st.scanGen;
     wifiScanFetchCount = st.scanCount <= WIFI_SCAN_MAX ? st.scanCount : WIFI_SCAN_MAX;
@@ -5471,6 +5606,29 @@ static void wifiLinkService() {
   if (wifiStatusAskedMs == 0 || now - wifiStatusAskedMs >= interval) {
     wifiStatusAskedMs = now;
     j9Post(MSG_WIFI_STATUS_REQ, nullptr, 0);
+    return;
+  }
+
+  const bool onUpdates = activePage == PAGE_SETUP && activeSettingsView == SET_UPDATES;
+  const bool onOverview = activePage == PAGE_SETUP && activeSettingsView == SET_OVERVIEW;
+  const bool onWifi = activePage == PAGE_SETUP && activeSettingsView == SET_WIFI;
+  const bool otaBusy = directOtaKnown && front_ui::updatesPhaseBusy(directOtaState.phase);
+  if (onUpdates || onOverview || otaBusy) {
+    const bool fastFollowUp = directOtaFastUntilMs != 0 && (long)(now - directOtaFastUntilMs) < 0;
+    const unsigned long otaInterval = fastFollowUp ? 350UL
+                                    : (onUpdates || otaBusy) ? 1000UL : 5000UL;
+    if (directOtaAskedMs == 0 || now - directOtaAskedMs >= otaInterval) {
+      directOtaAskedMs = now;
+      sendDirectOtaCmd(DIRECT_OTA_ACT_QUERY);
+      return;
+    }
+  }
+  if ((onWifi || onUpdates || onOverview) && wifiUi.connected()) {
+    const unsigned long cloudInterval = (onWifi || onUpdates) ? 3000UL : 5000UL;
+    if (cloudStatusAskedMs == 0 || now - cloudStatusAskedMs >= cloudInterval) {
+      cloudStatusAskedMs = now;
+      j9Post(MSG_CLOUD_STATUS, nullptr, 0);
+    }
   }
 }
 
@@ -5480,19 +5638,37 @@ static void showSettingsView(SettingsView view, bool autoScan = true) {
   showIf(settingsOverview, view == SET_OVERVIEW);
   showIf(sensorDetail, view == SET_SENSORS);
   showIf(wifiDetail, view == SET_WIFI);
+  showIf(updatesDetail, view == SET_UPDATES);
   updateReading(systemTitle, view == SET_SENSORS ? "Water & sensors"
                            : view == SET_WIFI    ? "Wi-Fi"
+                           : view == SET_UPDATES ? "Updates"
                                                  : "Settings");
   updateReading(systemBackLabel, view == SET_OVERVIEW ? "Back" : "Settings");
+  const unsigned long now = millis();
   if (view == SET_WIFI && autoScan) {
-    const uint32_t now = millis();
     wifiStatusAskedMs = now;
     j9Post(MSG_WIFI_STATUS_REQ, nullptr, 0);
+    if (wifiUi.connected()) {
+      cloudStatusAskedMs = now;
+      j9Post(MSG_CLOUD_STATUS, nullptr, 0);
+    }
     if (!wifiUi.connecting() && !wifiUi.scanning() &&
         (!wifiUi.hasScanResults() || wifiUi.lastScanAtMs() == 0 ||
          now - wifiUi.lastScanAtMs() >= 20000UL)) {
       wifiUi.noteScanRequested(now);
       wifiRequestScan();
+    }
+  } else if (view == SET_UPDATES) {
+    directOtaAskedMs = now;
+    directOtaFastUntilMs = now + 1500UL;
+    sendDirectOtaCmd(DIRECT_OTA_ACT_QUERY);
+    cloudStatusAskedMs = now;
+    j9Post(MSG_CLOUD_STATUS, nullptr, 0);
+    refreshUpdatesUi();
+  } else if (view == SET_OVERVIEW) {
+    if (directOtaAskedMs == 0 || now - directOtaAskedMs >= 2000UL) {
+      directOtaAskedMs = now;
+      sendDirectOtaCmd(DIRECT_OTA_ACT_QUERY);
     }
   }
 }
@@ -5503,6 +5679,10 @@ static void sensorDetailCb(lv_event_t *) {
 
 static void wifiDetailCb(lv_event_t *) {
   if (front_ui::allows(front_ui::Action::Settings, lockActive, holding)) showSettingsView(SET_WIFI);
+}
+
+static void updatesDetailCb(lv_event_t *) {
+  if (front_ui::allows(front_ui::Action::Settings, lockActive, holding)) showSettingsView(SET_UPDATES);
 }
 
 static void temperatureUnitCb(lv_event_t *e) {
@@ -5848,32 +6028,38 @@ static lv_coord_t buildStatusDiagram(lv_obj_t *card, lv_coord_t w, lv_coord_t to
 // The settings overview puts the two different questions side by side: the tank's
 // measured temperature and what the machine is doing about it.
 static void buildSettings(lv_obj_t *page) {
+  namespace L = front_ui::settings_overview_layout;
+  static_assert(SCREEN_H - HEADER_H == L::kViewportH, "settings viewport height drift");
+  static_assert(TEXT_H_20 == L::kForgotNoteH, "settings forgotNote height drift");
+
   lv_obj_set_pos(page, RAIL_W, HEADER_H);
   lv_obj_set_width(page, SETTINGS_W);
   lv_obj_set_style_pad_ver(page, 0, 0);
   settingsOverview = mkView(page);
   sensorDetail = mkView(page);
   wifiDetail = mkView(page);
+  updatesDetail = mkView(page);
 
-  lv_obj_t *card = mkFlat(settingsOverview, 0, 8, SETTINGS_CONTENT_W, 112, lv_color_hex(COL_DIM));
+  lv_obj_t *card = mkFlat(settingsOverview, 0, L::kCoolingY, SETTINGS_CONTENT_W, L::kCoolingH, lv_color_hex(COL_DIM));
   lv_obj_clear_flag(card, LV_OBJ_FLAG_CLICKABLE);
-  lv_obj_set_pos(mkText(card, "Tank wall", &lv_font_montserrat_20, COL_INK), 22, 10);
+  lv_obj_set_pos(mkText(card, "Tank wall", &lv_font_montserrat_20, COL_INK), 22, 8);
   tankValue = mkText(card, "--", &lv_font_montserrat_48, COL_INK);
-  lv_obj_set_pos(tankValue, 20, 38);
-  lv_obj_t *divider = mkFlat(card, 231, 12, 1, 88, lv_color_hex(0xa4b8e6));
+  lv_obj_set_pos(tankValue, 20, 32);
+  lv_obj_t *divider = mkFlat(card, 231, 10, 1, L::kCoolingH - 20, lv_color_hex(0xa4b8e6));
   lv_obj_clear_flag(divider, LV_OBJ_FLAG_CLICKABLE);
   const lv_coord_t coolingX = 254;
-  lv_obj_set_pos(mkText(card, "Cooling", &lv_font_montserrat_20, COL_INK), coolingX, 10);
+  lv_obj_set_pos(mkText(card, "Cooling", &lv_font_montserrat_20, COL_INK), coolingX, 8);
   coolingTitle = mkText(card, "Waiting for machine", &lv_font_montserrat_32, COL_INK);
-  lv_obj_set_pos(coolingTitle, coolingX, 32);
+  lv_obj_set_pos(coolingTitle, coolingX, 28);
   coolingDetail = mkText(card, "Waiting for a fresh reading.", &lv_font_montserrat_20, COL_INK);
-  lv_obj_set_width(coolingDetail, SETTINGS_CONTENT_W - coolingX - 18);
-  lv_obj_set_pos(coolingDetail, coolingX, 66);
+  lv_obj_set_width(coolingDetail, SETTINGS_CONTENT_W - coolingX - 14);
+  lv_label_set_long_mode(coolingDetail, LV_LABEL_LONG_DOT);
+  lv_obj_set_pos(coolingDetail, coolingX, 64);
 
-  const lv_coord_t unitY = 128, unitH = 46, segmentW = 76;
-  lv_obj_set_pos(mkText(settingsOverview, "Temperature unit", &lv_font_montserrat_28, COL_TEXT), 0, unitY + 7);
+  const lv_coord_t unitY = L::kUnitY, unitH = L::kUnitH, segmentW = 76;
+  lv_obj_set_pos(mkText(settingsOverview, "Temperature unit", &lv_font_montserrat_28, COL_TEXT), 0, unitY + 6);
   temperatureNote = mkText(settingsOverview, "", &lv_font_montserrat_20, COL_DIM);
-  lv_obj_align(temperatureNote, LV_ALIGN_TOP_RIGHT, -2 * segmentW - 16, unitY + 12);
+  lv_obj_align(temperatureNote, LV_ALIGN_TOP_RIGHT, -2 * segmentW - 16, unitY + 10);
   for (uint8_t i = 0; i < 2; ++i) {
     lv_obj_t *button = temperatureChoices[i] = mkBtn(settingsOverview, segmentW, unitH, COL_CARD);
     lv_obj_set_pos(button, SETTINGS_CONTENT_W - (2 - i) * segmentW, unitY);
@@ -5893,8 +6079,8 @@ static void buildSettings(lv_obj_t *page) {
     lv_obj_add_event_cb(button, temperatureUnitCb, ACT_EVENT, (void *)(uintptr_t)i);
   }
 
-  const lv_coord_t rowH = 52;
-  lv_obj_t *wifiRow = addMenuRow(settingsOverview, 0, 180, SETTINGS_CONTENT_W, "Wi-Fi",
+  const lv_coord_t rowH = L::kRowH;
+  lv_obj_t *wifiRow = addMenuRow(settingsOverview, 0, L::rowY(0), SETTINGS_CONTENT_W, "Wi-Fi",
                                  wifiDetailCb, nullptr, false, rowH);
   wifiRowValue = mkText(wifiRow, wifiUi.summaryText(), &lv_font_montserrat_20, COL_DIM);
   lv_obj_set_width(wifiRowValue, 280);
@@ -5902,14 +6088,24 @@ static void buildSettings(lv_obj_t *page) {
   lv_obj_set_style_text_align(wifiRowValue, LV_TEXT_ALIGN_RIGHT, 0);
   lv_obj_align(wifiRowValue, LV_ALIGN_RIGHT_MID, -34, 0);
   lv_obj_clear_flag(wifiRowValue, LV_OBJ_FLAG_CLICKABLE);
-  addMenuRow(settingsOverview, 0, 232, SETTINGS_CONTENT_W, "Water & sensors",
+
+  lv_obj_t *updatesRow = addMenuRow(settingsOverview, 0, L::rowY(1), SETTINGS_CONTENT_W, "Updates",
+                                    updatesDetailCb, nullptr, true, rowH);
+  updatesRowValue = mkText(updatesRow, "Wi-Fi off", &lv_font_montserrat_20, COL_DIM);
+  lv_obj_set_width(updatesRowValue, 280);
+  lv_label_set_long_mode(updatesRowValue, LV_LABEL_LONG_DOT);
+  lv_obj_set_style_text_align(updatesRowValue, LV_TEXT_ALIGN_RIGHT, 0);
+  lv_obj_align(updatesRowValue, LV_ALIGN_RIGHT_MID, -34, 0);
+  lv_obj_clear_flag(updatesRowValue, LV_OBJ_FLAG_CLICKABLE);
+
+  addMenuRow(settingsOverview, 0, L::rowY(2), SETTINGS_CONTENT_W, "Water & sensors",
              sensorDetailCb, nullptr, true, rowH);
-  addMenuRow(settingsOverview, 0, 292, SETTINGS_CONTENT_W, "Move the machine",
-             moveAskCb, nullptr, false, rowH);
-  addMenuRow(settingsOverview, 0, 344, SETTINGS_CONTENT_W, "Forget trusted phones",
+  addMenuRow(settingsOverview, 0, L::rowY(3), SETTINGS_CONTENT_W, "Move the machine",
+             moveAskCb, nullptr, true, rowH);
+  addMenuRow(settingsOverview, 0, L::rowY(4), SETTINGS_CONTENT_W, "Forget trusted phones",
              forgetAskCb, nullptr, true, rowH);
   forgotNote = mkText(settingsOverview, "", &lv_font_montserrat_20, COL_TEXT);
-  lv_obj_set_pos(forgotNote, 0, 396);
+  lv_obj_set_pos(forgotNote, 0, L::kForgotNoteY);
   showIf(forgotNote, false);
 
   lv_obj_set_pos(mkText(sensorDetail, "Level switches", &lv_font_montserrat_24, COL_TEXT), 0, 18);
@@ -5949,6 +6145,57 @@ static void buildSettings(lv_obj_t *page) {
                     wifiRequestConnect, wifiCancelOrRetrySaved, wifiAskForget,
                     wifiCancelOrRetrySaved});
   showIf(wifiDetail, false);
+
+  // Settings -> Updates card, progress bar, primary action button, and firmware note.
+  lv_obj_t *updatesCard = mkFlat(updatesDetail, 0, 16, SETTINGS_CONTENT_W, 216, lv_color_hex(COL_CARD));
+  lv_obj_clear_flag(updatesCard, LV_OBJ_FLAG_CLICKABLE);
+  updatesAccentBar = mkFlat(updatesCard, 0, 0, 6, 216, lv_color_hex(COL_DIM));
+  lv_obj_clear_flag(updatesAccentBar, LV_OBJ_FLAG_CLICKABLE);
+  updatesKicker = mkText(updatesCard, "SOFTWARE UPDATES", &lv_font_montserrat_20, COL_DIM);
+  lv_obj_set_pos(updatesKicker, 26, 18);
+  updatesHeadline = mkText(updatesCard, "Connect to Wi-Fi", &lv_font_montserrat_32, COL_TEXT);
+  lv_obj_set_width(updatesHeadline, SETTINGS_CONTENT_W - 52);
+  lv_label_set_long_mode(updatesHeadline, LV_LABEL_LONG_DOT);
+  lv_obj_set_pos(updatesHeadline, 26, 48);
+  updatesDetailLbl = mkText(updatesCard, "Connect to Wi-Fi in Settings to update directly.",
+                            &lv_font_montserrat_20, COL_DIM);
+  lv_obj_set_width(updatesDetailLbl, SETTINGS_CONTENT_W - 52);
+  lv_obj_set_pos(updatesDetailLbl, 26, 94);
+
+  updatesBar = lv_bar_create(updatesCard);
+  lv_obj_set_pos(updatesBar, 26, 152);
+  lv_obj_set_size(updatesBar, SETTINGS_CONTENT_W - 52, 12);
+  lv_bar_set_range(updatesBar, 0, 100);
+  lv_bar_set_value(updatesBar, 0, LV_ANIM_OFF);
+  lv_obj_set_style_bg_color(updatesBar, lv_color_hex(COL_OFF), LV_PART_MAIN);
+  lv_obj_set_style_bg_opa(updatesBar, LV_OPA_COVER, LV_PART_MAIN);
+  lv_obj_set_style_radius(updatesBar, 6, LV_PART_MAIN);
+  lv_obj_set_style_bg_color(updatesBar, lv_color_hex(COL_ACCENT), LV_PART_INDICATOR);
+  lv_obj_set_style_bg_opa(updatesBar, LV_OPA_COVER, LV_PART_INDICATOR);
+  lv_obj_set_style_radius(updatesBar, 6, LV_PART_INDICATOR);
+  showIf(updatesBar, false);
+
+  updatesProgressLbl = mkText(updatesCard, "", &lv_font_montserrat_20, COL_DIM);
+  lv_obj_set_width(updatesProgressLbl, SETTINGS_CONTENT_W - 52);
+  lv_obj_set_pos(updatesProgressLbl, 26, 174);
+  showIf(updatesProgressLbl, false);
+
+  updatesActionBtn = mkBtn(updatesDetail, 290, 62, COL_DIM);
+  lv_obj_set_pos(updatesActionBtn, 0, 252);
+  lv_obj_set_style_opa(updatesActionBtn, LV_OPA_50, LV_STATE_DISABLED);
+  lv_obj_set_style_color_filter_opa(updatesActionBtn, LV_OPA_TRANSP, LV_STATE_DISABLED);
+  lv_obj_clear_flag(updatesActionBtn, LV_OBJ_FLAG_PRESS_LOCK);
+  lv_obj_add_event_cb(updatesActionBtn, updatesActionCb, LV_EVENT_CLICKED, nullptr);
+  updatesActionLbl = mkText(updatesActionBtn, "Check for updates", &lv_font_montserrat_24, COL_INK);
+  lv_obj_center(updatesActionLbl);
+  showIf(updatesActionBtn, false);
+
+  updatesFooter = mkText(updatesDetail, "Enclosure firmware " FW_VERSION, &lv_font_montserrat_20, COL_DIM);
+  lv_obj_set_width(updatesFooter, SETTINGS_CONTENT_W);
+  lv_obj_set_pos(updatesFooter, 0, 342);
+
+  showIf(updatesDetail, false);
+  refreshUpdatesUi();
 }
 
 // GPIO43 reads RS485_RXD on Waveshare's table and is the S3's U0TXD. The pair is a
@@ -6410,18 +6657,20 @@ static void processTextLine(const char *line) {
   } else if (strncmp(line, "PAGE:", 5) == 0) {
     // Positive destinations beyond the flavor tasks are the two machine views.
     int p = atoi(line + 5);
-    if (p >= RAIL_PAGE_COUNT && p <= RAIL_PAGE_COUNT + 3) {
+    if (p >= RAIL_PAGE_COUNT && p <= RAIL_PAGE_COUNT + 4) {
       showPage(PAGE_SETUP);
       if (p == RAIL_PAGE_COUNT + 1) showSettingsView(SET_SENSORS);
       else if (p == RAIL_PAGE_COUNT + 2) showSettingsView(SET_WIFI);
       else if (p == RAIL_PAGE_COUNT + 3) {
         showSettingsView(SET_WIFI);
         wifiUi.openPreviewKeyboard();
+      } else if (p == RAIL_PAGE_COUNT + 4) {
+        showSettingsView(SET_UPDATES);
       }
     } else if (p >= 0 && p < RAIL_PAGE_COUNT) {
       showRail((RailPage)p);
     } else {
-      Serial.println("ERR:PAGE expects 0..7");
+      Serial.println("ERR:PAGE expects 0..8");
       return;
     }
     Serial.printf("OK:PAGE=%d\n", p);

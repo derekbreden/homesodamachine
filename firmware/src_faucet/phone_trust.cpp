@@ -31,6 +31,31 @@ lan_policy::LanKeyTable<TRUST_MAX> lanKeys;
 lan_policy::LanKeyTable<TRUST_MAX> lanKeysSnap;
 portMUX_TYPE lanKeysMux = portMUX_INITIALIZER_UNLOCKED;
 
+// Per-machine cloud relay / push token lives under "cloudtok" in NVS, separate
+// from "phones" and "lankeys". Core 1 loads or mints it once and mirrors it
+// into `cloudTokenSnap` so Core 0 never touches NVS.
+uint8_t      cloudTokenSnap[CLOUD_TOKEN_LEN] = {};
+bool         cloudTokenReady = false;
+portMUX_TYPE cloudTokenMux = portMUX_INITIALIZER_UNLOCKED;
+
+bool tokenIsNonZero(const uint8_t tok[CLOUD_TOKEN_LEN]) {
+  uint8_t acc = 0;
+  for (size_t i = 0; i < CLOUD_TOKEN_LEN; ++i) acc |= tok[i];
+  return acc != 0;
+}
+
+void publishCloudTokenSnapshot(const uint8_t tok[CLOUD_TOKEN_LEN], bool valid) {
+  portENTER_CRITICAL(&cloudTokenMux);
+  if (valid && tok) {
+    memcpy(cloudTokenSnap, tok, CLOUD_TOKEN_LEN);
+    cloudTokenReady = true;
+  } else {
+    memset(cloudTokenSnap, 0, CLOUD_TOKEN_LEN);
+    cloudTokenReady = false;
+  }
+  portEXIT_CRITICAL(&cloudTokenMux);
+}
+
 void secureZero(void *ptr, size_t len) {
   volatile uint8_t *p = static_cast<volatile uint8_t *>(ptr);
   while (len--) *p++ = 0;
@@ -148,6 +173,7 @@ void phoneTrustBegin() {
   if (!storeOpen) {
     lanKeys.clear();
     publishLanKeysSnapshot();
+    publishCloudTokenSnapshot(nullptr, false);
     return;
   }
   const size_t n = store.getBytesLength("phones");
@@ -176,6 +202,24 @@ void phoneTrustBegin() {
     if (pruned) saveLanKeys();
   }
   publishLanKeysSnapshot();
+
+  uint8_t tok[CLOUD_TOKEN_LEN] = {};
+  bool haveTok = false;
+  if (store.getBytesLength("cloudtok") == CLOUD_TOKEN_LEN &&
+      store.getBytes("cloudtok", tok, CLOUD_TOKEN_LEN) == CLOUD_TOKEN_LEN &&
+      tokenIsNonZero(tok)) {
+    haveTok = true;
+  }
+  if (!haveTok) {
+    for (uint8_t tries = 0; tries < 4 && !tokenIsNonZero(tok); ++tries) {
+      esp_fill_random(tok, CLOUD_TOKEN_LEN);
+    }
+    if (tokenIsNonZero(tok) && store.putBytes("cloudtok", tok, CLOUD_TOKEN_LEN) == CLOUD_TOKEN_LEN) {
+      haveTok = true;
+    }
+  }
+  publishCloudTokenSnapshot(tok, haveTok);
+  secureZero(tok, sizeof(tok));
 }
 
 bool phoneTrustKnows(const PhoneId &id) {
@@ -340,4 +384,16 @@ bool phoneTrustLookupLanKey(const uint8_t keyId[LAN_KEY_ID_LEN],
   }
   portEXIT_CRITICAL(&lanKeysMux);
   return found;
+}
+
+bool phoneTrustCloudToken(uint8_t out[CLOUD_TOKEN_LEN]) {
+  if (!out) return false;
+  bool ok = false;
+  portENTER_CRITICAL(&cloudTokenMux);
+  if (cloudTokenReady) {
+    memcpy(out, cloudTokenSnap, CLOUD_TOKEN_LEN);
+    ok = true;
+  }
+  portEXIT_CRITICAL(&cloudTokenMux);
+  return ok;
 }

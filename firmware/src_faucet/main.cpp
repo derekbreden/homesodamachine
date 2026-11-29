@@ -9,6 +9,8 @@
 #include "image_store.h"
 #include "ble_image.h"
 #include "ble_link.h"
+#include "cloud_link.h"
+#include "cloud_ota.h"
 #include "wifi_sta.h"
 #include "phone_trust.h"
 #include "trust_text.h"
@@ -1656,6 +1658,7 @@ void setup() {
   }
 
   bleLinkBegin();
+  cloudOtaBegin();
 
   lastInputTime = millis();
   Serial.printf("Ready — flavor %d (%s). Tap to switch.\n",
@@ -1686,6 +1689,8 @@ void loop() {
   // the touch callback itself.
   baseLinkService();
   bleLinkService();
+  cloudLinkService();
+  cloudOtaService();
   BaseLinkStatus liveLink;
   baseLinkReadStatus(liveLink);
   primeService(liveLink);
