@@ -339,7 +339,7 @@
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-tube-setting-jig.stl": "8cca75083a601ffa081cf3ef05e672c1f17bbc4e5e7f32cb4bb9e70298d6dcf9",
     "hardware/printed-parts/enclosure/enclosure/enclosure.step.mesh": "140505d306e50179649a2d81df28b2b738e42663f18df9470d8ee71f888e3bea",
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step": "60c5ec9470d3818ae87e78aa3a7c43864e201dc3870a470a7bca9d52045ceaa9",
-    "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": "b827441c3500a5e76195b5dbe4f1558b9e086ef2d47dc5736570ed7b1896329d",
+    "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": "3886d621f76e4caeb052fe9fbca3931e658b315ede0a14bbfcb156b6b0d48f3c",
     "hardware/printed-parts/enclosure/equipment-clamps/equipment-clamps-installed.step": "8bc611ff92d8e673c1538e62e2a0991a5230478cccdda3cb8aca0edaff66ba3f",
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step": "71483ed7b5cdce12ef4834fb98ab541df4ca7c09568a862e282966da992a76bf",
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step.mesh": "a94edcbe8039f21a121dccc0cec0fef87e93f0faf759826dac1924d77692d736",
@@ -1171,7 +1171,7 @@
       "hardware/printed-parts/enclosure/enclosure/enclosure-pump-tube-setting-jig.step.mesh": "dd3c00a8529d368cbbc75c55032086674c5500ec528e039125d5a085b3a66a00",
       "hardware/printed-parts/enclosure/enclosure/enclosure-pump-tube-setting-jig.stl": "8cca75083a601ffa081cf3ef05e672c1f17bbc4e5e7f32cb4bb9e70298d6dcf9",
       "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step": "60c5ec9470d3818ae87e78aa3a7c43864e201dc3870a470a7bca9d52045ceaa9",
-      "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": "b827441c3500a5e76195b5dbe4f1558b9e086ef2d47dc5736570ed7b1896329d",
+      "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": "3886d621f76e4caeb052fe9fbca3931e658b315ede0a14bbfcb156b6b0d48f3c",
       "hardware/printed-parts/enclosure/nameplate/nameplate-001.step": "71483ed7b5cdce12ef4834fb98ab541df4ca7c09568a862e282966da992a76bf",
       "hardware/printed-parts/enclosure/nameplate/nameplate-001.step.mesh": "a94edcbe8039f21a121dccc0cec0fef87e93f0faf759826dac1924d77692d736",
       "hardware/printed-parts/enclosure/nameplate/nameplate-001.stl": "f3dd94fcc1c1082139286c1d8da2cf962a566394d4b3be8a548e269c82fb59c6",
@@ -3798,7 +3798,7 @@
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-tube-setting-jig.stl": 1794162814,
     "hardware/printed-parts/enclosure/enclosure/enclosure.step.mesh": 1795934856.71631,
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step": 1795934865.052423,
-    "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": 1795934856.71631,
+    "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": 1795996676.395651,
     "hardware/printed-parts/enclosure/equipment-clamps/equipment-clamps-installed.step": 1795290093.565653,
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step": 1794805059.108448,
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step.mesh": 1794805049.729284,
@@ -5395,7 +5395,7 @@
       "unproven": true
     },
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": {
-      "commit": "0b89589d926eadbfe45e571a944ae998b544601e",
+      "commit": "338c5ef8b937323bf831610be86cb81ce1fd463d",
       "unproven": true
     },
     "hardware/printed-parts/enclosure/equipment-clamps/equipment-clamps-installed.step": {
