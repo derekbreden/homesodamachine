@@ -124,7 +124,7 @@ The soda inlet bend holder is PET-GF with the accepted 2 mm wall, 3 mm legs and 
 | Part | Qty | Material | Mass (kg) | $ |
 |---|---:|---|---:|---:|
 | Cold-core inner shell (foam-shell) | 1 | PET-GF | 1.253 | $31.34 <!--@printed--><!--parts HSM-0018--> |
-| Cold-core foam cap lid — top | 1 | PET-GF | 0.328 | $8.20 <!--@printed--><!--parts HSM-0020--> |
+| Cold-core foam cap lid — top | 1 | PET-GF | 0.347 | $8.69 <!--@printed--><!--parts HSM-0020--> |
 | Reservoir B fill bend holder | 1 | PET-GF | 0.003 | $0.07 <!--@printed--><!--parts HSM-0454--> |
 | PRV shroud | 1 | PETG | 0.008 | $0.09 <!--@printed--><!--parts HSM-0024--> |
 | Flavor reservoir body — left | 1 | PETG (translucent) | 0.381 | $4.27 <!--@printed--><!--parts HSM-0025--> |
@@ -160,9 +160,9 @@ The soda inlet bend holder is PET-GF with the accepted 2 mm wall, 3 mm legs and 
 | ASSE drain adapter | 1 | Siraya TPU 85A (clear) | 0.005709 | $0.19 <!--@printed--><!--parts HSM-0088--> |
 | Faucet tube sealing thimble | 1 | Bambu TPU 85A | 0.000449 | $0.02 <!--@printed--><!--parts HSM-0090--> |
 | Sculpted faucet mounting gasket | 1 | Bambu TPU 90A | 0.005959 | $0.27 <!--@printed--><!--parts HSM-0093--> |
-| **Printed parts total** | | | **~6.47** | **[$147.47](BOM_SEC7)** |
+| **Printed parts total** | | | **~6.49** | **[$147.96](BOM_SEC7)** |
 
-By material: PETG ≈ 1.09 kg / $12.17 — of which the four translucent reservoir parts are ≈ 0.88 kg / $9.82 — and PET-GF ≈ 5.36 kg / $134.16. Bambu TPU 85A ≈ 0.011551 kg / $0.56. Bambu TPU 90A ≈ 0.008301 kg / $0.37. Siraya TPU 85A ≈ 0.005709 kg / $0.19.
+By material: PETG ≈ 1.09 kg / $12.17 — of which the four translucent reservoir parts are ≈ 0.88 kg / $9.82 — and PET-GF ≈ 5.38 kg / $134.65. Bambu TPU 85A ≈ 0.011551 kg / $0.56. Bambu TPU 90A ≈ 0.008301 kg / $0.37. Siraya TPU 85A ≈ 0.005709 kg / $0.19.
 
 These geometry-based estimates use the shared wall and sparse-infill recipes.
 They exclude the additional material in the enclosure's
@@ -298,7 +298,7 @@ trial articles have no pressure-life or wetted-service acceptance record.
 
 | Part | Notes | Qty | Unit $ | Line $ |
 |---|---|---:|---:|---:|
-| Front-bay sump leak stick — JLCPCB-assembled ([order.md](/hardware/pcb/leak-stick/order.md)) | Populated 2-layer 34.5 × 56.0 × 0.8 mm L-shaped single-sided SMD PCBA (`pcb/leak-stick/leak-stick.tsx`), ordered assembled from JLCPCB Economic PCBA (green mask, Lead-Free HASL, tented vias, zero via-in-pad): Nexperia `74HC132D,653` (`C5601`) dual-oscillator ratio-metric capacitive sense/reference IC, 2× onsemi `ESD9B3.3ST5G` (`C96512`) TVS clamps, 1× Megastar `ZX-XH2.54-4PWT` (`C7429673`) 4-pin RA SMD JST-XH header (`J1`), and 7 Basic 0603 passives over matched dual-face soldermask-sealed sense and reference combs (`0.000 mm²` exposed copper in the sump). Slides into integral PET-GF15 C-rails on `enclosure-front-bottom`. Estimated qty-10 delivered batch cost (`~$48.00 / 10` including PCB, Economic PCBA setup, 3 Extended feeders, BOM and DDP shipping; unpurchased). Full inventory and drop-in second sources in [`pcb/leak-stick/jlcpcb-parts.md`](/hardware/pcb/leak-stick/jlcpcb-parts.md) + `pcb/leak-stick/out/leak-stick.bom.csv`. | 1 | $4.80 | $4.80 <!--@sensors--><!--parts HSM-0589--> |
+| Front-bay sump leak stick — JLCPCB-assembled ([order.md](/hardware/pcb/leak-stick/order.md)) | Populated 2-layer 34.5 × 56.0 × 0.8 mm L-shaped single-sided SMD PCBA (`pcb/leak-stick/leak-stick.tsx`), ordered assembled from JLCPCB Economic PCBA (green mask, Lead-Free HASL, tented vias, zero via-in-pad): Nexperia `74HC132D,653` (`C5601`) dual-oscillator ratio-metric capacitive sense/reference IC, 2× onsemi `ESD9B3.3ST5G` (`C96512`) TVS clamps, 1× Megastar `ZX-XH2.54-4PWT` (`C7429673`) 4-pin RA SMD JST-XH header (`J1`), and 7 Basic 0603 passives over matched dual-face soldermask-sealed sense and reference combs (`0.000 mm²` exposed copper in the sump). Slides into integral PET-GF15 C-rails on `enclosure-front-bottom`. As-billed at the qty-5 prototype batch (order W2026112915138906, Nov 29, 2026 — [purchases.md](/hardware/ledger/purchases.md)): $95.59 all-in ($28.72 merch + $34.48 FedEx Express DDP + $10.06 customs + $17.74 disbursement fee + $4.59 tax) ÷ 5 = **$19.12/stick delivered**. Full inventory and drop-in second sources in [`pcb/leak-stick/jlcpcb-parts.md`](/hardware/pcb/leak-stick/jlcpcb-parts.md) + `pcb/leak-stick/out/leak-stick.bom.csv`. | 1 | $19.12 | $19.12 <!--@sensors--><!--parts HSM-0589--> |
 | [1DFAUL clear silicone conformal coating, 100 mL brush bottle](https://www.amazon.com/dp/B0FH22F8SB) | Applied over the upper active circuit (`by > +6 mm`) and cut FR4 board edges of `HSM-0589` with `J1`'s mouth masked, sealing the electronics zone against condensation and splash while leaving the soldermask-sealed sensing combs bare for nominal wet-film dielectric coupling. Current Amazon Prime listing: $14.99 + $1.09 estimated tax = $16.08 ÷ ~50 sticks (~1.5–2 mL/stick) = $0.32/unit; unpurchased. | ~2 mL (of 100 mL) | $0.32 | $0.32 <!--@consumables--><!--parts HSM-0549--> |
 
 ## 13. Mechanical attach hardware
@@ -363,16 +363,16 @@ The papers packed with each machine ([`assembly/finish-pack-ship.md`](/hardware/
 | 4. CO2 subsystem | [$134.94](BOM_SEC4) |
 | 5. Refrigeration | [$124.40](BOM_SEC5) |
 | 6. Cold core insulation | [$25.46](BOM_SEC6) |
-| 7. Printed parts (PETG + PET-GF) | [$147.47](BOM_SEC7) |
+| 7. Printed parts (PETG + PET-GF) | [$147.96](BOM_SEC7) |
 | 8. Flavor subsystem | [$257.17](BOM_SEC8) |
 | 9. Dispensing | [$79.53](BOM_SEC9) |
 | 10. UI | [$0.00](BOM_SEC10) |
 | 11. Wiring | [$35.61](BOM_SEC11) |
-| 12. Level sensing | [$65.60](BOM_SEC12) |
+| 12. Level sensing | [$79.92](BOM_SEC12) |
 | 13. Mechanical attach hardware | [$29.00](BOM_SEC13) |
 | 14. Cold kit | [$4.29](BOM_SEC14) |
 | 15. Customer documentation | [$25.14](BOM_SEC15) |
-| **Total** | **[$1,467.46](BOM_GRAND)** |
+| **Total** | **[$1,482.27](BOM_GRAND)** |
 
 ## External / user-supplied (not shipped)
 

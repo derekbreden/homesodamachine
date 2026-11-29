@@ -5,8 +5,8 @@
   },
   "native_artifact_sha256": {
     "foam-cap-lid-top": {
-      ".step": "c0a900366933814ed234d24fa746a9506b9b725d7b5a8bfca18523a92d3fd01c",
-      ".stl": "838143ce7a7b260e9c732ba3913a35f341f8420807d14bab43eec988e4e57919"
+      ".step": "a88d4e280f48db57cf33655fdc0bdffdff14bd5cc94f9966652d9d2563bb5b7c",
+      ".stl": "135989100f89723a03f4b9f34d4d05510cec8af06cb2a27a020c0cd51f68cb0b"
     },
     "foam-shell": {
       ".step": "f5b952c44b9840623f3e3aa7a189c9097015403c0958fc0afe0032370d7ece7f",
@@ -334,7 +334,7 @@
           -52.5,
           -37.5,
           76.9,
-          90.19999694824219,
+          91.9,
           0.0,
           7.4
         ],
@@ -354,7 +354,7 @@
         "applied_source_bounds_mm": [
           -52.5,
           -37.5,
-          -90.19999694824219,
+          -91.9,
           -76.9,
           0.0,
           7.4
@@ -376,7 +376,7 @@
           -117.5,
           -102.5,
           76.9,
-          90.19999694824219,
+          91.9,
           0.0,
           7.4
         ],
@@ -396,7 +396,7 @@
         "applied_source_bounds_mm": [
           -117.5,
           -102.5,
-          -90.19999694824219,
+          -91.9,
           -76.9,
           0.0,
           7.4
@@ -731,7 +731,7 @@
     "hardware/printed-parts/enclosure/enclosure/numbers/shell.rs": "225cc3b273dafd90374131982909398a8e48594f7c4505ed65ea210d4637e20f",
     "hardware/printed-parts/valve-seat/numbers.rs": "b9beaf21e5f4ca81fc087fd921e64ea87babc7d2ab634e8df4a33ddabd7937ca"
   },
-  "source_stl_sha256": "838143ce7a7b260e9c732ba3913a35f341f8420807d14bab43eec988e4e57919",
+  "source_stl_sha256": "135989100f89723a03f4b9f34d4d05510cec8af06cb2a27a020c0cd51f68cb0b",
   "support_free_regions": [
     {
       "bounds_source_mm": [

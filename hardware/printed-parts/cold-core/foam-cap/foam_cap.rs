@@ -645,6 +645,166 @@ fn a_seats() -> Result<Solid> {
     Ok(Solid::union_all(&[aft.transformed(&t), base.transformed(&t)])?)
 }
 
+// --- Watershed eaves, cofferdam and gravity drainage channels ------------------------------------
+
+/// Sloped cutter whose floor rises linearly along Y from `(y0, z0)` to `(y1, z1)`, up to `z_top`.
+fn slope_y(x: [f64; 2], y0: f64, z0: f64, y1: f64, z1: f64, z_top: f64) -> Result<Solid> {
+    let s = Plane::YZ.at(v3(x[0], 0., 0.)).extrude(
+        &Profile::polygon(&[v2(y0, z0), v2(y1, z1), v2(y1, z_top), v2(y0, z_top)]),
+        x[1] - x[0],
+    )?;
+    let b = s.bounds();
+    if (b.min.x - x[0]).abs() > 0.01 || (b.max.x - x[1]).abs() > 0.01
+        || (b.min.y - y0).abs() > 0.01 || (b.max.y - y1).abs() > 0.01
+    {
+        bail!("slope_y bounds mismatch: got {:?}, expected X={x:?} Y=[{y0},{y1}]", b);
+    }
+    Ok(s)
+}
+
+/// Sloped cutter whose floor rises linearly along X from `(x0, z0)` to `(x1, z1)`, up to `z_top`.
+/// `Plane::XZ` normal is `-Y`, so extrude from `y[1]` in `-Y` to cover `[y[0], y[1]]`.
+fn slope_x(y: [f64; 2], x0: f64, z0: f64, x1: f64, z1: f64, z_top: f64) -> Result<Solid> {
+    let s = Plane::XZ.at(v3(0., y[1], 0.)).extrude(
+        &Profile::polygon(&[v2(x0, z0), v2(x1, z1), v2(x1, z_top), v2(x0, z_top)]),
+        y[1] - y[0],
+    )?;
+    let b = s.bounds();
+    if (b.min.x - x0).abs() > 0.01 || (b.max.x - x1).abs() > 0.01
+        || (b.min.y - y[0]).abs() > 0.01 || (b.max.y - y[1]).abs() > 0.01
+    {
+        bail!("slope_x bounds mismatch: got {:?}, expected X=[{x0},{x1}] Y={y:?}", b);
+    }
+    Ok(s)
+}
+
+/// Integral above-core watershed drainage in appliance world coordinates, transformed into the
+/// cap's native frame: outboard east/west gutter wings (`|X| = 90.2 -> 97.8`, flat on `Z246.0`),
+/// side M5 counterbore dams, a 2.5 mm PCB cofferdam curb, monotonically sloped recessed channels
+/// and wet-deck aprons leaving every conduit bore on a dry `Z253.4` island, discharging through
+/// one front scupper (`X51.25..54.25, Y182.6, Z247.2`) onto the front-bottom watershed basin.
+fn apply_watershed(body: Solid, h: f64) -> Result<Solid> {
+    let t = world_to_cap();
+    let z_top = cap_face_z();
+    let z_bot = z_top - h;
+    let z_cut_top = z_top + 2.0;
+
+    // 1. Outboard east & west gutter wings (flat print underside at Z = 246.0, 0.7 mm inside
+    //    enclosure-back-top's ±98.5 mm walls, tapered aft to clear its R12 rear corners).
+    let east_wing = Plane::XY.at(v3(0., 0., z_bot)).extrude(
+        &Profile::polygon(&[
+            v2(88.9, 222.0),
+            v2(97.8, 222.0),
+            v2(97.8, 456.8),
+            v2(93.8, 461.0),
+            v2(88.9, 461.0),
+        ]),
+        252.0 - z_bot,
+    )?;
+    let west_wing = Plane::XY.at(v3(0., 0., z_bot)).extrude(
+        &Profile::polygon(&[
+            v2(-97.8, 285.5),
+            v2(-88.9, 285.5),
+            v2(-88.9, 461.0),
+            v2(-93.8, 461.0),
+            v2(-97.8, 456.8),
+        ]),
+        250.0 - z_bot,
+    )?;
+
+    // Seal the open outward slots of the four side M5 head pockets with 2.3 mm walls while
+    // preserving their full Ø9.0 mm counterbores and vertical driver paths.
+    let cbore_r = core::HEAD_CBORE_RADIUS;
+    let mut additions = vec![east_wing, west_wing];
+    for sy in [368.8_f64, 433.8] {
+        additions.push(
+            box3(88.5, 91.2, sy - 6.0, sy + 6.0, z_bot, z_top)
+                .cut(&cylinder(v2(84.4, sy), z_bot - 1., z_top + 1., cbore_r)?)?,
+        );
+        additions.push(
+            box3(-91.2, -88.5, sy - 6.0, sy + 6.0, z_bot, z_top)
+                .cut(&cylinder(v2(-84.4, sy), z_bot - 1., z_top + 1., cbore_r)?)?,
+        );
+    }
+
+    // 2. Integral 2.5 mm PCB cofferdam curb shielding the controller PCB and front-west WAGO wells.
+    let pcb_back_curb = box3(-90.0, 21.5, 284.0, 286.0, z_top - 0.3, z_top + 2.5);
+    let pcb_east_curb = box3(19.5, 21.5, 215.0, 286.0, z_top - 0.3, z_top + 2.5);
+    additions.push(pcb_back_curb.union(&pcb_east_curb)?);
+
+    let added = Solid::union_all(&additions)?.transformed(&t);
+    let body = body.union(&added)?;
+
+    // 3. Monotonically gravity-sloped recessed drainage channels (Z251.2 -> Z247.2 at front scupper).
+    let east_trough_rear = slope_y([91.2, 96.4], 290.0, 247.8, 455.2, 250.2, z_cut_top)?;
+    let east_trough_fore = slope_y([91.2, 96.4], 223.4, 247.5, 290.5, 247.8, z_cut_top)?;
+    let east_spill_1 = slope_y([89.2, 91.5], 223.4, 247.5, 362.5, 248.9, z_cut_top)?;
+    let east_spill_2 = slope_y([89.2, 91.5], 375.0, 249.1, 427.5, 249.8, z_cut_top)?;
+    let east_spill_3 = slope_y([89.2, 91.5], 440.0, 250.0, 455.2, 250.2, z_cut_top)?;
+
+    let west_trough = slope_y([-96.4, -91.2], 286.9, 248.4, 455.2, 249.0, z_cut_top)?;
+    let west_spill_1 = slope_y([-91.5, -89.2], 286.9, 248.4, 362.5, 248.7, z_cut_top)?;
+    let west_spill_2 = slope_y([-91.5, -89.2], 375.0, 248.75, 427.5, 248.9, z_cut_top)?;
+    let west_spill_3 = slope_y([-91.5, -89.2], 440.0, 248.95, 455.2, 249.0, z_cut_top)?;
+
+    let transverse = slope_x([286.5, 293.5], -92.0, 248.4, 92.0, 247.8, z_cut_top)?;
+    let pump_drain = slope_y([-18.0, -12.0], 292.5, 248.1, 349.0, 250.6, z_cut_top)?;
+    // Rear collector clears the pump cradle (X21.40), Res-A air hole (Y446.4) and leaves a
+    // 1.90 mm solid wall ahead of rear M5 #4's counterbore (Y454.70).
+    let rear_trench = slope_x([449.5, 452.8], 23.0, 251.2, 92.0, 250.2, z_cut_top)?;
+
+    let east_turn = slope_x([223.4, 229.0], 74.0, 247.50, 92.0, 247.55, z_cut_top)?;
+    let collector_basin = slope_y([74.0, 88.0], 201.4, 247.30, 229.0, 247.55, z_cut_top)?;
+    let front_cross = slope_x([201.4, 205.0], 51.25, 247.25, 75.0, 247.32, z_cut_top)?;
+    // Front scupper centers in the 5.45 mm gap between wago-sensors (X50.05) and M5 #1 (X55.50).
+    let front_scupper = slope_y([51.25, 54.25], 182.0, 247.20, 205.0, 247.25, z_cut_top)?;
+
+    // 4. Shallow sloped wet-deck aprons keeping all conduit bores and side M5 bosses on proud
+    //    Z253.4 dry islands so water runs away from passages.
+    let dry_islands = Solid::union_all(&[
+        cylinder(v2(59.10, 354.66), z_bot, z_cut_top, 6.5)?,  // co2-in
+        cylinder(v2(77.50, 359.51), z_bot, z_cut_top, 6.5)?,  // soda-out
+        cylinder(v2(45.00, 408.00), z_bot, z_cut_top, 7.0)?,  // reservoir-a draw
+        cylinder(v2(56.00, 426.30), z_bot, z_cut_top, 7.0)?,  // reservoir-a fill
+        cylinder(v2(-78.00, 320.00), z_bot, z_cut_top, 6.5)?, // sensor-cable
+        cylinder(v2(-82.50, 420.00), z_bot, z_cut_top, 6.5)?, // water-in
+        box3(77.0, 90.2, 362.0, 375.5, z_bot, z_cut_top),
+        box3(77.0, 90.2, 427.0, 440.5, z_bot, z_cut_top),
+        box3(-90.2, -77.0, 362.0, 375.5, z_bot, z_cut_top),
+        box3(-90.2, -77.0, 427.0, 440.5, z_bot, z_cut_top),
+    ])?;
+    let apron_east_mid = slope_x([293.5, 350.0], 26.0, 253.2, 90.0, 252.0, z_cut_top)?.cut(&dry_islands)?;
+    let apron_east_aft = slope_x([375.5, 449.5], 64.0, 253.2, 90.0, 252.0, z_cut_top)?.cut(&dry_islands)?;
+    let apron_west_mid = slope_x([293.5, 360.0], -90.0, 252.0, -55.0, 253.2, z_cut_top)?.cut(&dry_islands)?;
+    let apron_vb = slope_x([229.0, 261.0], 62.0, 253.2, 90.0, 252.2, z_cut_top)?;
+
+    let cuts = Solid::union_all(&[
+        east_trough_rear,
+        east_trough_fore,
+        east_spill_1,
+        east_spill_2,
+        east_spill_3,
+        west_trough,
+        west_spill_1,
+        west_spill_2,
+        west_spill_3,
+        transverse,
+        pump_drain,
+        rear_trench,
+        east_turn,
+        collector_basin,
+        front_cross,
+        front_scupper,
+        apron_east_mid,
+        apron_east_aft,
+        apron_west_mid,
+        apron_vb,
+    ])?
+    .transformed(&t);
+
+    body.cut(&cuts)
+}
+
 // --- The lid -------------------------------------------------------------------------------------
 
 /// The equipment lid: one uniform plate on its flat underside, the clamp screws' recessed heads,
@@ -758,7 +918,8 @@ fn top_lid() -> Result<Solid> {
         }
     }
     let body = body.cut(&Solid::union_all(&air)?)?.cut(&recess)?.cut_all(&tips)?;
-    body.cut_all(&host_recesses(&outline(0., h, 0.)?, h - head_depth, head_depth)?)
+    let body = body.cut_all(&host_recesses(&outline(0., h, 0.)?, h - head_depth, head_depth)?)?;
+    apply_watershed(body, h)
 }
 
 // --- The numbers the machine reads -------------------------------------------------------------------

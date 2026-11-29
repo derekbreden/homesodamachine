@@ -4,10 +4,35 @@ The PET-GF equipment lid closes the single-piece shell. Its deck is at appliance
 
 ## Top lid
 
-The uniform 7.4 mm plate spans 282.4 × 180.4 mm. Its flat underside is its print face.
-In the appliance it occupies Z246.0–253.4 mm; the shell rim is at Z245.85 mm,
-leaving the 0.15 mm printed-face fit allowance. The lid installs with its specified
-180° half-turn. Ten recessed M5 × 100 screws engage RX-M5×9.5 inserts in the shell.
+The 7.4 mm main plate spans 282.4 × 180.4 mm (`World X ±90.2 mm, Y 182.6–465.0 mm`),
+widened across the wet rear/side bay to 195.6 mm (`|X| = 97.8 mm`) by integral outboard
+east and west watershed gutter wings. Its flat underside at `Z246.0 mm` is its print face;
+the shell rim sits at `Z245.85 mm`, leaving the 0.15 mm printed-face fit allowance. The lid
+installs with its specified 180° half-turn. Ten recessed M5 × 100 screws engage RX-M5×9.5
+inserts in the shell.
+
+### Above-core watershed drainage
+
+Integral support-free watershed geometry routes all 29 above-core wet points away from the
+electronics and side lanes toward the front-bottom drainage basin:
+
+- **Outboard gutter wings (`|X| = 90.2 → 97.8 mm`, flat on `Z246.0`):** Close the two
+  `8.3 mm` side lanes beneath V-A (west, `Y 285.5–461.0`, outer height `Z250.0`) and V-K +
+  the DIGITEN soda meter (east, `Y 222.0–461.0`, outer height `Z252.0`), maintaining
+  `0.7 mm` lateral clearance to `enclosure-back-top`'s `±98.5 mm` walls and tapering aft of
+  `Y 456.8` for its R12 rear corners. Four `2.3 mm` solid dams isolate the side M5 screw
+  counterbores from the troughs while preserving full `Ø9.0 mm` vertical driver access.
+- **PCB cofferdam & gravity channels:** A `2.5 mm` raised curb (`Z253.4 → 255.9`) along
+  `Y 284–286` and `X 19.5–21.5` shields the main PCB and front-west WAGO wells, backed by a
+  transverse interceptor trench (`Y 286.5–293.5`), pump-cradle drain slot (`X −18..−12`),
+  rear bulkhead collector (`Y 449.5–452.8`, leaving a `1.90 mm` solid wall ahead of rear
+  M5 #4), and shallow sloped wet-deck aprons leaving all six conduit bores on proud `Z253.4`
+  dry islands.
+- **Front drain scupper:** All troughs fall monotonically (`Z251.2 → 247.2 mm`) through the
+  front-east collector basin (`X 74–88, Y 201.4–229.0`) to a single front scupper
+  (`X 51.25–54.25, Y 182.6, Z247.2`), centered between `wago-sensors` and front M5 #1 and
+  discharging down the front core face onto `enclosure-front-bottom`'s east coaxial cone
+  into the `HSM-0589` sump.
 
 The PCB, pump bearing, V-B socket, junction wells and tube/cable retainers belong to
 the lid. The PCB uses integral posts with regular M3 inserts and the short screws
@@ -26,13 +51,14 @@ the dip sections inside the closed reservoirs remain free. The shell mouth remai
 The separate Reservoir B fill guide has a flush rectangular top and a lower
 exit over the reservoir's TPU grip. Locate the guide with a removable tube
 offcut and keep its approach clear during the pour. Before closing the core,
-line the lid's flat underside with single-layer 3M 3340 UL 181A-P foil tape
-trimmed ~2.5 mm inside the outer edge so the 2.38 mm rim seats directly on
-the shell rim. Once the lid seats around the guide, feed the final tube
-lengthwise through the fore entry and into the TPU grip, pot Reservoir A's
-reed ribbon and the shared sensor/earth loom at their lid exits with GE
-Advanced Silicone 2, and seal the outer lid-to-shell perimeter, B-fill seam
-and tube penetrations with foil tape, leaving the air-tube lumens open.
+line the lid's flat underside inside the shell footprint (`|X| ≤ 87.7 mm`) with
+single-layer 3M 3340 UL 181A-P foil tape trimmed ~2.5 mm inside the shell perimeter so the
+2.38 mm rim seats directly on the shell rim. Once the lid seats around the guide, feed the
+final tube lengthwise through the fore entry and into the TPU grip, pot Reservoir A's reed
+ribbon and the shared sensor/earth loom at their lid exits with GE Advanced Silicone 2, and
+seal the outer lid-to-shell perimeter (folding in a 90° inside L-lap onto the flat
+underside of the outboard gutter wings along the `±X` flanks), B-fill seam and tube
+penetrations with foil tape, leaving the air-tube lumens open.
 [Cold-core assembly](../../../assembly/cold-core.md#7-close-and-populate-the-top-lid)
 
 The guide and its rectangular top grow from the flat print face, with a

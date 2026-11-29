@@ -1,15 +1,111 @@
-//! Keep newly bridged foundations cool while the neighboring ordinary paths retain their native recipe.
+//! Keep newly bridged external foundations cool while suppressing spurious part-cooling fan on
+//! internal top-shell bridges over sparse infill and retaining the native recipe on ordinary paths.
 use anyhow::{Context, Result};
 use serde_json::{json, Value};
 use std::collections::{HashMap, HashSet, VecDeque};
-use std::f64::consts::TAU;
+use std::f64::consts::{PI, TAU};
 use std::fs::File;
 use std::io::{BufRead, BufReader, BufWriter, Read, Seek, SeekFrom, Write};
 
 const MARKER: &str = "; HSM bridge-foundation cooling";
 const RESULT: &str = "; HSM bridge-foundation result: ";
+/// Maximum speed (mm/s) and volumetric cap (mm³/s) restored on internal bridges over sparse infill.
+const INTERNAL_BRIDGE_SPEED_MM_S: f64 = 50.0;
+const INTERNAL_BRIDGE_MAX_VOL_MM3_S: f64 = 12.0;
+const FILAMENT_AREA_MM2: f64 = PI * 0.875 * 0.875;
+/// Anchor inset (mm) excluded from each end of a bridge road when testing against the previous
+/// layer's closed contour.
+const BRIDGE_ANCHOR_MARGIN_MM: f64 = 0.45;
 type Key = (i64, i32, i32);
 type Pending = (String, Option<f64>);
+
+struct ContourIndex {
+    buckets: HashMap<i32, Vec<[f64; 4]>>,
+}
+
+impl ContourIndex {
+    /// Stitch outer/overhang wall segments from one layer into closed contours (bridging small
+    /// seam-wipe gaps up to 2.5 mm) and index them by integer Y buckets for fast even-odd tests.
+    fn build(segs: Vec<[f64; 4]>) -> Self {
+        let mut chains: Vec<Vec<[f64; 4]>> = Vec::new();
+        for s in segs {
+            if let Some(last) = chains.last_mut() {
+                let tail = *last.last().unwrap();
+                if (tail[2] - s[0]).hypot(tail[3] - s[1]) < 0.05 {
+                    last.push(s);
+                    continue;
+                }
+            }
+            chains.push(vec![s]);
+        }
+        // Greedily merge open chains split across Outer wall / Overhang wall blocks.
+        let mut merged = true;
+        while merged && chains.len() > 1 {
+            merged = false;
+            'outer: for i in 0..chains.len() {
+                let tail = *chains[i].last().unwrap();
+                let mut best = None;
+                let mut best_d = 0.25;
+                for j in 0..chains.len() {
+                    if i == j {
+                        continue;
+                    }
+                    let head = chains[j][0];
+                    let d = (head[0] - tail[2]).hypot(head[1] - tail[3]);
+                    if d < best_d {
+                        best_d = d;
+                        best = Some(j);
+                    }
+                }
+                if let Some(j) = best {
+                    let other = chains.remove(j);
+                    let dst = if j < i { i - 1 } else { i };
+                    chains[dst].extend(other);
+                    merged = true;
+                    break 'outer;
+                }
+            }
+        }
+        let mut buckets: HashMap<i32, Vec<[f64; 4]>> = HashMap::new();
+        let mut insert_seg = |s: [f64; 4]| {
+            let lo = s[1].min(s[3]).floor() as i32;
+            let hi = s[1].max(s[3]).floor() as i32;
+            for b in lo..=hi {
+                buckets.entry(b).or_default().push(s);
+            }
+        };
+        for ch in chains {
+            let head = ch[0];
+            let tail = *ch.last().unwrap();
+            for s in ch {
+                insert_seg(s);
+            }
+            let gap = (tail[2] - head[0]).hypot(tail[3] - head[1]);
+            if gap > 1e-6 && gap <= 2.5 {
+                insert_seg([tail[2], tail[3], head[0], head[1]]);
+            }
+        }
+        Self { buckets }
+    }
+
+    fn contains(&self, p: [f64; 2]) -> bool {
+        let yy = p[1] + 1.37e-5;
+        let bin = yy.floor() as i32;
+        let Some(segs) = self.buckets.get(&bin) else {
+            return false;
+        };
+        let mut inside = false;
+        for s in segs {
+            if (s[1] > yy) != (s[3] > yy) {
+                let x_int = s[0] + (yy - s[1]) * (s[2] - s[0]) / (s[3] - s[1]);
+                if x_int > p[0] {
+                    inside = !inside;
+                }
+            }
+        }
+        inside
+    }
+}
 
 fn words(line: &str) -> HashMap<char, f64> {
     line.split_whitespace().skip(1).filter_map(|s| {
@@ -124,23 +220,32 @@ pub fn process(r: &Value) -> Result<Value> {
     writeln!(out,"{MARKER}")?;
     let mut source = std::iter::once(Ok(first)).chain(source.lines());
     let mut pos=[0.;2]; let mut e=0.; let mut absolute=true; let mut relative=true;
-    let mut z=f64::NEG_INFINITY; let mut feature=String::new(); let mut object=-1;
+    let mut z=f64::NEG_INFINITY; let mut feature=String::new(); let mut object=-1i64;
     let mut filament=0; let mut native_fan=0.; let mut emitted_fan=0.;
     let mut native_feed=0.; let mut emitted_feed=0.; let mut width=0.42;
-    let mut pending: Vec<Pending>=Vec::new(); let mut pending_fan=0.;
+    let mut pending: Vec<Pending>=Vec::new();
     let mut active:HashMap<Key,f64>=HashMap::new();
     let mut expiry:VecDeque<(f64,Key)>=VecDeque::new();
     let mut seeds:HashSet<Key>=HashSet::new();
+    let mut cur_contours:HashMap<i64,Vec<[f64;4]>>=HashMap::new();
+    let mut prev_contours:HashMap<i64,ContourIndex>=HashMap::new();
     let mut counts:HashMap<String,[f64;3]>=HashMap::new();
     let mut changed_moves=0u64; let mut limited_moves=0u64; let mut added_seconds=0.;
     let mut seed_moves=0u64; let mut ordinary_moves=0u64;
+    let mut internal_bridge_moves=0u64; let mut internal_bridge_length=0.; let mut internal_bridge_saved_seconds=0.;
     while let Some(line)=source.next() {
         let line=line?; let line=line.trim_end_matches(['\r','\n']);
-        if pending.is_empty() { pending_fan=native_fan; }
         if let Some(comment)=line.strip_prefix(';').map(str::trim) {
             if let Some(value)=comment.strip_prefix("Z_HEIGHT:") {
                 let next:f64=value.trim().parse()?;
-                if next<z-1e-6 { active.clear();expiry.clear();seeds.clear(); }
+                if next<z-1e-6 {
+                    active.clear();expiry.clear();seeds.clear();
+                    cur_contours.clear();prev_contours.clear();
+                } else if next>z+1e-6 {
+                    prev_contours = cur_contours.drain()
+                        .map(|(obj, segs)| (obj, ContourIndex::build(segs)))
+                        .collect();
+                }
                 for key in seeds.drain() { active.insert(key,z+depth);expiry.push_back((z+depth,key)); }
                 z=next;
                 while expiry.front().is_some_and(|(end,_)| *end<z-1e-6) {
@@ -169,6 +274,19 @@ pub fn process(r: &Value) -> Result<Value> {
         if let Some(v)=w.get(&'E') {if relative {e+=v;} else {e=*v;}}
         let moving=(next[0]-pos[0]).hypot(next[1]-pos[1])>1e-9 || matches!(command,"G2"|"G3");
         if de<=0. || !moving {pos=next;pending.push((line.into(),Some(native_feed)));continue;}
+        // Record this layer's outer/overhang wall boundary so the next layer can distinguish
+        // internal top-shell bridges over sparse infill from external bridges over air or support.
+        if object>=0 && matches!(feature.as_str(),"Outer wall"|"Overhang wall") {
+            let entry = cur_contours.entry(object).or_default();
+            if matches!(command,"G2"|"G3") && (w.contains_key(&'I') || w.contains_key(&'J')) {
+                let (pts, _) = samples(pos, next, &w, command, 0.5);
+                for win in pts.windows(2) {
+                    entry.push([win[0][0], win[0][1], win[1][0], win[1][1]]);
+                }
+            } else {
+                entry.push([pos[0], pos[1], next[0], next[1]]);
+            }
+        }
         let wanted=object>=0 && model(&feature) && selected.contains(&filament);
         let cooling = scalar(settings,"overhang_fan_speed",filament,70.) * 255. / 100.;
         let speed = scalar(settings,"filament_bridge_speed",filament,
@@ -176,14 +294,52 @@ pub fn process(r: &Value) -> Result<Value> {
         let (points,length)=if wanted && (native_fan>0. || !active.is_empty()) {
             samples(pos,next,&w,command,grid/2.)
         } else {(Vec::new(),(next[0]-pos[0]).hypot(next[1]-pos[1]))};
+        let is_bridge = matches!(feature.as_str(),"Bridge"|"Internal Bridge");
+        let internal_bridge = wanted && is_bridge && native_fan>0. && prev_contours.get(&object).is_some_and(|idx| {
+            if length <= 2. * BRIDGE_ANCHOR_MARGIN_MM || points.len() < 2 {
+                idx.contains([(pos[0] + next[0]) * 0.5, (pos[1] + next[1]) * 0.5])
+            } else {
+                let step_len = length / (points.len() - 1) as f64;
+                let mut checked = 0usize;
+                for (i, p) in points.iter().enumerate() {
+                    let d = i as f64 * step_len;
+                    if d >= BRIDGE_ANCHOR_MARGIN_MM && d <= length - BRIDGE_ANCHOR_MARGIN_MM {
+                        checked += 1;
+                        if !idx.contains(*p) {
+                            return false;
+                        }
+                    }
+                }
+                if checked == 0 {
+                    idx.contains([(pos[0] + next[0]) * 0.5, (pos[1] + next[1]) * 0.5])
+                } else {
+                    true
+                }
+            }
+        });
         let recovery=wanted && !points.is_empty() && points.iter().all(|p| {
             active.get(&(object,(p[0]/grid).floor() as i32,(p[1]/grid).floor() as i32))
                 .is_some_and(|end| *end>=z-1e-6)
         });
-        let target_fan=if recovery {native_fan.max(cooling)} else {pending_fan};
-        if (emitted_fan-target_fan).abs()>1e-6 {writeln!(out,"M106 P1 S{target_fan:.3}")?;emitted_fan=target_fan;}
-        flush_pending(&mut out,&mut pending,recovery,&mut emitted_fan,&mut emitted_feed)?;
-        let target_feed=if recovery {native_feed.min(speed*60.)} else {native_feed};
+        let suppress_internal = internal_bridge && !recovery;
+        if recovery || suppress_internal {
+            let target_fan = if recovery { native_fan.max(cooling) } else { 0.0 };
+            if (emitted_fan-target_fan).abs()>1e-6 {writeln!(out,"M106 P1 S{target_fan:.3}")?;emitted_fan=target_fan;}
+            flush_pending(&mut out,&mut pending,true,&mut emitted_fan,&mut emitted_feed)?;
+        } else {
+            flush_pending(&mut out,&mut pending,false,&mut emitted_fan,&mut emitted_feed)?;
+            if (emitted_fan-native_fan).abs()>1e-6 {writeln!(out,"M106 P1 S{native_fan:.3}")?;emitted_fan=native_fan;}
+        }
+        let target_feed=if recovery {
+            native_feed.min(speed*60.)
+        } else if suppress_internal {
+            let cross_section = if length > 1e-6 { de * FILAMENT_AREA_MM2 / length } else { 0.25 };
+            let vol_cap = if cross_section > 1e-6 { INTERNAL_BRIDGE_MAX_VOL_MM3_S / cross_section } else { INTERNAL_BRIDGE_SPEED_MM_S };
+            let ib_feed = INTERNAL_BRIDGE_SPEED_MM_S.min(vol_cap) * 60.0;
+            native_feed.max(ib_feed)
+        } else {
+            native_feed
+        };
         if recovery {
             changed_moves+=1;
             let row=counts.entry(feature.clone()).or_insert([0.;3]);row[0]+=1.;row[1]+=length;
@@ -191,12 +347,18 @@ pub fn process(r: &Value) -> Result<Value> {
                 limited_moves+=1;let seconds=length*60.*(1./target_feed-1./native_feed);
                 added_seconds+=seconds;row[2]+=seconds;
             }
+        } else if suppress_internal {
+            internal_bridge_moves+=1;
+            internal_bridge_length+=length;
+            if target_feed>native_feed+1e-6 && native_feed>1e-6 {
+                internal_bridge_saved_seconds+=length*60.*(1./native_feed-1./target_feed);
+            }
         } else if wanted {ordinary_moves+=1;}
         let rewritten=if (target_feed-emitted_feed).abs()>1e-6 || w.get(&'F').is_some_and(|f| (*f-target_feed).abs()>1e-6) {
             feed_line(line,target_feed)
         } else {line.into()};
         writeln!(out,"{rewritten}")?;emitted_feed=target_feed;
-        if wanted && native_fan>0. {
+        if wanted && native_fan>0. && !internal_bridge {
             seed_moves+=1;
             let reach=(width/2.+grid*2f64.sqrt()/2.)/grid;let cells=reach.ceil() as i32;
             for p in &points {
@@ -209,14 +371,15 @@ pub fn process(r: &Value) -> Result<Value> {
         }
         pos=next;
     }
-    if (emitted_fan-pending_fan).abs()>1e-6 {writeln!(out,"M106 P1 S{pending_fan:.3}")?;}
     flush_pending(&mut out,&mut pending,false,&mut emitted_fan,&mut emitted_feed)?;
+    if (emitted_fan-native_fan).abs()>1e-6 {writeln!(out,"M106 P1 S{native_fan:.3}")?;}
     let mut slots:Vec<_>=selected.into_iter().collect();slots.sort_unstable();
-    let report=json!({"changed":changed_moves>0,"policy":policy,"petgf_slots":slots,
+    let report=json!({"changed":changed_moves>0 || internal_bridge_moves>0,"policy":policy,"petgf_slots":slots,
         "native_cooled_seed_moves":seed_moves,"recovery_moves":changed_moves,"speed_limited_moves":limited_moves,
         "ordinary_model_moves":ordinary_moves,"recovery_fan_percent":settings["overhang_fan_speed"],
         "recovery_speed_limit_mm_s":settings["filament_bridge_speed"],"added_commanded_motion_seconds":added_seconds,
-        "recovery_by_feature":counts,"scope":"The complete centerline lies in a recent native-cooled model footprint. Motion coordinates and extrusion words are retained; only local part cooling and recovery feed rates change."});
+        "internal_bridges_suppressed":[internal_bridge_moves,internal_bridge_length,internal_bridge_saved_seconds],
+        "recovery_by_feature":counts,"scope":"The complete centerline lies in a recent native-cooled external bridge or overhang footprint; internal bridges over sparse infill inside the previous layer's outer contour keep part cooling off. Motion coordinates and extrusion words are retained; only local part cooling and bridge/recovery feed rates change."});
     writeln!(out,"{RESULT}{report}")?;out.flush()?;
     Ok(report)
 }

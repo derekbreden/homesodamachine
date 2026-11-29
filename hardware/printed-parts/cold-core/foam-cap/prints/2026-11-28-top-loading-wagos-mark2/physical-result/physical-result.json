@@ -1,0 +1,27 @@
+{
+  "reported_date": "2026-11-29",
+  "reported_by": "Derek",
+  "original_quote": "It again failed on bed adhesion, this time in the exact same corner, but also a mid point along the edge near there - all caused likely related to our tube relief feature I am pretty sure.",
+  "observation": "Lifted and curled front-west corner beside the front-west PCB mounting post and M5 screw pocket (same corner as job 1496130170), plus edge separation near the midpoint along the adjacent perimeter.",
+  "printer": "Mark2",
+  "printer_task_id": "1498460691",
+  "launch_record": "../print-job.json",
+  "photos": [
+    "corner-top.jpg",
+    "corner-side.jpg",
+    "edge-lift.jpg",
+    "edge-1.jpg",
+    "edge-2.jpg"
+  ],
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.0,
+  "stock_textured_pei_compensation_mm": -0.02,
+  "emitted_gcode_before_layer_one": "G29.1 Z-0.02",
+  "nominal_first_layer_height_mm": 0.2,
+  "gcode_audit": {
+    "total_part_fan_on_extrusion_seconds": 19220.4,
+    "internal_bridge_layer27_fan_seconds": 4713.6,
+    "cooling_recovery_layers28_to_30_fan_seconds": 9165.3,
+    "finding": "Bambu Studio tagged the internal top-shell layer over 15% gyroid sparse infill (Layer 27, Z 6.44 mm) as Bridge with 70% fan at 15 mm/s (78.6 min), and the cooling_foundation stage extended 70% fan at 15 mm/s across Layers 28-30 (3.25 hr) over the entire 282 x 180 mm plate. Combined with the 53 mm deep b_fill underside slot isolating the front-west 53 x 43 mm corner peninsula, the prolonged full-slab cooling pulled the corner and adjacent edge off textured PEI even at 0.00 mm added Z trim."
+  }
+}

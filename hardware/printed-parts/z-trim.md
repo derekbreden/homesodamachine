@@ -10,8 +10,7 @@ Derek: *"No. That should be documented as for pet-gf on textured plate."*
 
 [`pieces.json`](enclosure/trial-preparation/pieces.json) owns the PET-GF trims. On textured
 PEI with the enclosure hotend, both printers use `textured_pei_z_trim` when every part on
-the plate qualifies by its large contact area on the print bed. Zero added trim keeps
-Bambu's stock textured-plate compensation. The list includes the
+the plate qualifies by its large contact area on the print bed. The list includes the
 funnel frame, the enclosure quadrants, the flat-bottom cold-core shell and the equipment lid. Other jobs on this setup take their printer's `z_trim_mm`. Glued Engineering
 Plate jobs take `engineering_plate_z_trim_mm`. [The printer runbook](../../tools/bambu-printers.md#z-trim)
 describes how to read the command in a native slice.

@@ -41,10 +41,14 @@ ordinary process speeds and temperatures retain their selected values.
 
 ## Recovery foundations
 
-The shared output stage follows the model footprint of native-cooled bridge
-and overhang paths into the immediately following courses. Within that
+The shared output stage follows the model footprint of native-cooled external
+bridge and overhang paths into the immediately following courses. Within that
 footprint it retains underside cooling and limits deposition to the selected
-bridge speed. The depth and footprint resolution belong to the shared
+bridge speed. Internal top-shell bridges over sparse infill (whose interior lies
+inside the previous layer's closed outer-wall contour) keep part cooling off,
+restore internal-bridge speed up to 50 mm/s within a 12 mm³/s volumetric cap,
+and do not seed recovery cooling on the courses above them. The depth and
+footprint resolution belong to the shared
 [cooling catalog](../../../tools/hsm/shared-data/catalog/scalars.json).
 The rule follows each object's actual paths, including curved paths and
 filament changes. A floating-shell label alone does not request cooling.

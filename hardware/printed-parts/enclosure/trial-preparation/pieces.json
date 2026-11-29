@@ -27,7 +27,7 @@
     }
   },
   "textured_pei_z_trim": {
-    "value": 0.00,
+    "value": 0.04,
     "pieces": [
       "front-top",
       "front-bottom",
@@ -37,7 +37,7 @@
       "foam-shell",
       "foam-cap-lid-top"
     ],
-    "reason": "Use the stock textured PEI compensation for PET-GF parts with a large contact area on the print bed."
+    "reason": "A large contact area on the print bed calls for the lower PET-GF trim on textured PEI."
   },
   "filament_mapping": {
     "extruder_ams_count": [
