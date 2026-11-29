@@ -116,7 +116,7 @@
     "hardware/install-guide/plumbing/modern/art/modern-water-off.png": "208d30cfa3bad79f7173b338a3fe1f6f9fd42f8c2d7aae402fa4720906752e9d",
     "hardware/install-guide/plumbing/modern/art/modern-water-on.png": "28ae8937a70f7a55571a37a303b38477bef45d5c4c9d2aef2c22fe58da4c34f8",
     "hardware/magnetic-float-guide/magnetic-float-guide.pdf": "a859dec2d803a66ba4801399af7366562be0f24813922d9e410b2b6895968341",
-    "hardware/manifold-layout/enclosure-assembly.facts.json": "dc08c8a53052867c93ac3f94ed67d247ec36679f0bd11292204e746b1e175b54",
+    "hardware/manifold-layout/enclosure-assembly.facts.json": "b9b9d58a5adae53b8bec56a18d37d3b0e95924e2c06bb10bcd6a0e80b40d151a",
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": "96be0d51a69a4bfce5f3984d9f08a82c5a97fa6c220bf7d72d389c15af217370",
     "hardware/manifold-layout/enclosure-assembly.step.mesh": "0d40cd2671cd06886d0e7d1d6b443c67a8abefc143800b822235b04a6629dc88",
     "hardware/manifold-layout/manifold-layout.step": "3fd31ca1b78af2be4868175bb325370c9cfdebf1bb465778901b55c1912ec7eb",
@@ -989,7 +989,7 @@
       "hardware/gun-positioner-guide/gun-positioner-guide.pdf": "30312203b212860160e6abcc678521440e5652395b94f76c59354637cb6eb19b",
       "hardware/install-guide/install-guide.pdf": "ddfd116f90ab4dd8d106d00ac0febca12b102fc64475fbf01ed85ca80064cf2f",
       "hardware/magnetic-float-guide/magnetic-float-guide.pdf": "a859dec2d803a66ba4801399af7366562be0f24813922d9e410b2b6895968341",
-      "hardware/manifold-layout/enclosure-assembly.facts.json": "dc08c8a53052867c93ac3f94ed67d247ec36679f0bd11292204e746b1e175b54",
+      "hardware/manifold-layout/enclosure-assembly.facts.json": "b9b9d58a5adae53b8bec56a18d37d3b0e95924e2c06bb10bcd6a0e80b40d151a",
       "hardware/manifold-layout/enclosure-assembly.step.mesh": "0d40cd2671cd06886d0e7d1d6b443c67a8abefc143800b822235b04a6629dc88",
       "hardware/mold-guide/mold-guide.pdf": "f04f59186fe01ec1e433a35cc2b783e742d86c246909df96bbcc18585063234c",
       "hardware/pcb/pcba/out/pcba.bom.csv": "8e50da9512f4775249bb0a81e7ef8dc1059fbd3ed31513aaae1511838bb65209",
@@ -3372,7 +3372,7 @@
     "hardware/install-guide/plumbing/modern/art/modern-water-off.png": 1793830497,
     "hardware/install-guide/plumbing/modern/art/modern-water-on.png": 1793830497,
     "hardware/magnetic-float-guide/magnetic-float-guide.pdf": 1795765666.951245,
-    "hardware/manifold-layout/enclosure-assembly.facts.json": 1795912745.392786,
+    "hardware/manifold-layout/enclosure-assembly.facts.json": 1795912831.54969,
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": 1793858653,
     "hardware/manifold-layout/enclosure-assembly.step.mesh": 1795912822.385616,
     "hardware/manifold-layout/manifold-layout.step": 1794269272.362814,
@@ -4432,8 +4432,8 @@
       "unproven": true
     },
     "hardware/manifold-layout/enclosure-assembly.facts.json": {
-      "commit": "f1f66d22b1b306a14eb74867993aed1a6347e1f3",
-      "inputs": "3a24934331e0ae9da3a112508dd0808e4c68b61b58740ac4744c5f36eab7c490",
+      "commit": "8277d3b1a1c1b9ffc2c7289499fc85156f8eb882",
+      "inputs": "b6aaa2b0d230d775287c893d0372ca8baa88164e22d8c264f23db68fbe3aca0b",
       "unproven": true
     },
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": {
