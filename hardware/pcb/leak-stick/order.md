@@ -18,9 +18,10 @@ files that must be selected on the JLCPCB order form.
 | PCB Thickness | **0.8 mm** | **Required** (not 1.6 mm) — matches the `1.10 mm` C-rail slip slot (`0.15 mm` per side) and keeps `J1` + mated `XHP-4` plug clear of the compressor. \$0 standard 2-layer option at JLCPCB |
 | Outer copper | **1 oz** | Standard 2-layer weight |
 | Surface finish | **Lead-Free HASL** | Coarse `1.27 mm` (`U1`) and `2.50 mm` (`J1`) pitch, **zero via-in-pad** — no ENIG needed |
-| Solder mask / Silk | **Black / White** (or Green / White) | Matte-black mask matches main board and reed stick; covers 100% of `C_sense` and `C_ref` combs (`0.000 mm²` mask opening in comb zone) |
+| Solder mask / Silk | **Green / White** | **Required for Economic PCBA** at `0.8 mm` — selecting Black disables Economic PCBA and forces Standard PCBA plus mandatory `70.5 × 70 mm` edge rails. Covers 100% of `C_sense` and `C_ref` combs (`0.000 mm²` mask opening in comb zone) |
 | Via covering | **Tented** | **Required** — tents all 18 `Ø0.30 mm` through-vias (including the 6 vias at the edges of `C_sense` and `C_ref`) so no bare copper or solder is exposed to sump liquid. Zero via-in-pad → no POFV needed |
 | Min trace / space | **0.30 mm** trace / **0.346 mm** realized Gerber floor | Nearly 3× JLCPCB's `0.127 mm` standard process |
+| Mark on PCB | **Remove Mark** | Keeps the top face free of order-number silk over the combs and `GND` pour |
 | Edge / Panelization | **Single PCB** (depaneled) | Must arrive depaneled to the routed `Edge_Cuts.gbr` outline with **no side break-away rails attached** so the `16.0 mm` lower blade slides straight into the `16.30 mm` PET-GF C-rails with zero trimming |
 
 ## Assembly parameters
@@ -30,9 +31,8 @@ files that must be selected on the JLCPCB order form.
 - **Tooling holes:** Added by JLCPCB (Economic shared carrier). Three non-collinear
   global vision fiducials (`FID1`–`FID3`, 1.0 mm copper / 2.0 mm mask opening) are
   present on the top layer.
-- **Confirm Parts Placement:** Optional (\$1.50). Recommended on the first order
-  to visually verify `U1` pin-1 orientation and `J1`'s upward-facing mating mouth
-  in JLCPCB's 3D preview before reflow.
+- **Confirm Parts Placement:** **Yes** (`$0.45`). Visually confirms `U1` pin-1 orientation and `J1`'s upward-facing mating mouth in JLCPCB's 3D preview before reflow.
+- **Product Description:** `Sensor\Controller\Precision Instrument / Liquid Level Sensor - HS Code 902690`.
 
 ## Orientation check in JLCPCB's 3D / DFM viewer
 
@@ -59,5 +59,15 @@ files that must be selected on the JLCPCB order form.
 ## Quick sanity check in JLCPCB's Gerber & BOM viewer
 
 1. **BOM match:** 8 unique lines totaling 11 placements (`C5601` ×1, `C7429673` ×1, `C96512` ×2, `C23024` ×1, `C25811` ×1, `C25803` ×1, `C22962` ×3, `C14663` ×1). Zero folded or unmatched rows.
-2. **Board thickness:** Confirm **`0.8 mm`** (order form defaults to `1.6 mm`).
+2. **Board thickness & mask:** Confirm **`0.8 mm`** and **Green / White** with **Economic PCBA** active (not Standard).
 3. **Drill & mask check:** `drill.drl` has **18 plated hits** (all `Ø0.30 mm`, zero via-in-pad); `drill_npth.drl` has **0 hits**; `F_Mask.gbr` and `B_Mask.gbr` have **zero openings** in the lower sensing-comb region (`y < +1.8 mm`).
+
+## As ordered
+
+**First batch (prototype)** — order **W2026112915138906** (2026-11-29, qty 5, `$95.59` all-in = `$19.12/stick` delivered — full as-paid breakdown in [`ledger/purchases.md`](/hardware/ledger/purchases.md)):
+
+- **Fab set:** commit `0b89589d9`'s clean-SHA `out/leak-stick.{gerbers.zip,bom.csv,cpl.csv}` (rev silk `0B89589D9`, 18/18 plated drills, 0 NPTH, 0 via-in-pad, `0.000 mm²` comb mask openings).
+- **PCB sub-order `Y8-12927587A` (`$5.10`):** 5 pcs, `leak-stick.gerbers_Y8`, FR-4 TG135, 2-layer, `34.5 × 56.0 mm`, `0.8 mm`, Single PCB, Green mask / White silkscreen, Lead-Free HASL, 1 oz outer Cu, Tented vias, Remove Mark, Flying Probe Fully Test, IPC Class 2, Require Full Quantity, 24 h PCBA-only build time (`$4.00` special offer + `$1.10` surface finish).
+- **Economic-PCBA sub-order `SMT026112960891` (`$23.62`):** 5 pcs, Top Side, Tooling holes **Added by JLCPCB** (no edge rails), **Confirm Parts Placement: Yes** (`$0.45`), 1–2 days build time (`$8.24` setup + `$1.55` stencil + `$2.83` components [8 unique lines: `C5601`, `C7429673`, `C96512`, `C23024`, `C25811`, `C25803`, `C22962`, `C14663`] + `$9.27` 3× Extended fee + `$0.37` SMT assembly + `$0.45` placement confirmation + `$0.91` N₂ reflow).
+- **BOM & 3D placement verification:** `11/11` placements matched automatically (`0` unselected); JLCPCB's live 3D Component Placements preview showed `U1` (`C5601`) pin-1 dot aligned bottom-left with its silk circle, `J1` (`C7429673`) white mating mouth pointing `+Y` (up) with tails downward and anchor tabs centered on `SH1`/`SH2`, and `D1`/`D2`/`R1`–`R6`/`C1` centered on pads (`0` manual rotations needed).
+- **Shipping & total paid:** `$28.72` merch + `$34.48` FedEx Express (DDP) + `$10.06` customs duties & taxes + `$17.74` duty & tax disbursement fee + `$4.59` sales tax = **`$95.59`** (paid 2026-11-29 01:14:17; Product Description `Sensor\Controller\Precision Instrument / Liquid Level Sensor - HS Code 902690`).

@@ -136,6 +136,30 @@
       }
     },
     {
+      "id": "Front-bay sump leak stick — JLCPCB-assembled (order.md)",
+      "name": "Front-bay sump leak stick — JLCPCB-assembled (order.md)",
+      "unit": "pieces",
+      "href": "https://jlcpcb.com/",
+      "onHand": 0,
+      "incoming": 5,
+      "reserved": 0,
+      "estimated": false,
+      "asOf": "2026-11-29",
+      "basis": "reported",
+      "note": "Five assembled boards ordered Nov 29, 2026 (JLCPCB W2026112915138906, Y8-12927587A + SMT026112960891, In Production, $95.59 delivered via FedEx Express DDP). One board per machine.",
+      "sources": [
+        {
+          "path": "hardware/ledger/purchases.md",
+          "line": 365
+        }
+      ],
+      "planning": {
+        "root": "HSM-0340",
+        "perUnit": 1.0,
+        "materialAllowance": 0
+      }
+    },
+    {
       "id": "B0C15WJXL2",
       "name": "Duracell CR2032 3 V lithium cell (9-ct)",
       "unit": "pieces",

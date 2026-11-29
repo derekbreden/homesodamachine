@@ -10386,6 +10386,19 @@
         "src-5cb083f0de764bd48ed3bd0fe8696ea7"
       ],
       "row_date_basis": "order_date"
+    },
+    "pur-e7c4895c90354218bfaca6447544cc4c": {
+      "vendor": "JLCPCB",
+      "purpose": "components",
+      "amount_evidence": "final_vendor_amount",
+      "order_ids": [
+        "jlcpcb:W2026112915138906"
+      ],
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-e3f347aad9394b69acc8b3e83fdf79d5"
+      ],
+      "row_date_basis": "order_date"
     }
   },
   "orders": {
@@ -16877,6 +16890,18 @@
       "source_ids": [
         "src-5cb083f0de764bd48ed3bd0fe8696ea7"
       ]
+    },
+    "jlcpcb:W2026112915138906": {
+      "vendor": "JLCPCB",
+      "reference": "W2026112915138906",
+      "order_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-e3f347aad9394b69acc8b3e83fdf79d5"
+      ]
     }
   },
   "events": [
@@ -21528,6 +21553,27 @@
         "jlcpcb:W2026112914027678"
       ],
       "service_period": null
+    },
+    {
+      "event_id": "evt-bd7ea12f7c5648ffbe9c79402ff72ed7",
+      "vendor": "JLCPCB",
+      "event_type": "charge",
+      "confirmation": "confirmed",
+      "event_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "amount_minor": 9559,
+      "currency": "USD",
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-e3f347aad9394b69acc8b3e83fdf79d5"
+      ],
+      "verified_at": "2026-11-29",
+      "order_ids": [
+        "jlcpcb:W2026112915138906"
+      ],
+      "service_period": null
     }
   ],
   "allocations": [
@@ -23449,6 +23495,14 @@
       "purchase_id": "pur-dbc71b375de04d3ea5faf605fd2d6f54",
       "order_id": "jlcpcb:W2026112914027678",
       "amount_minor": 10584,
+      "currency": "USD"
+    },
+    {
+      "allocation_id": "alloc-09f071ff9455443b9e44bddcd0699843",
+      "event_id": "evt-bd7ea12f7c5648ffbe9c79402ff72ed7",
+      "purchase_id": "pur-e7c4895c90354218bfaca6447544cc4c",
+      "order_id": "jlcpcb:W2026112915138906",
+      "amount_minor": 9559,
       "currency": "USD"
     }
   ],
@@ -36293,6 +36347,27 @@
         "value": "2026-11-29"
       },
       "note": "JLCPCB Order Details for batch W2026112914027678 (sub-orders Y7-12927587A 5x 2-layer 20x187x0.8mm Green Lead-Free HASL Single PCB $7.00 and SMT026112960753 5x Economic PCBA Top Side $28.84): submitted 2026-11-29, payment received 2026-11-29, status In Production (Data Preparation). Total $105.84 USD = $35.84 merchandise + $34.61 FedEx Express DDP shipping + $12.55 customs duties & taxes + $17.74 duty & tax disbursement fee + $5.10 sales tax."
+    },
+    "src-e3f347aad9394b69acc8b3e83fdf79d5": {
+      "vendor": "JLCPCB",
+      "document_type": "merchant_order_details",
+      "reference": "W2026112915138906",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "proves": [
+        "price",
+        "order_date",
+        "charge",
+        "merchant_event_date"
+      ],
+      "verified_at": "2026-11-29",
+      "merchant_event_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "note": "JLCPCB Order Details for batch W2026112915138906 (sub-orders Y8-12927587A 5x 2-layer 34.5x56x0.8mm Green Lead-Free HASL Single PCB $5.10 and SMT026112960891 5x Economic PCBA Top Side $23.62): submitted 2026-11-29, payment received 2026-11-29 01:14:17, status In Production (Data Preparation). Total $95.59 USD = $28.72 merchandise + $34.48 FedEx Express DDP shipping + $10.06 customs duties & taxes + $17.74 duty & tax disbursement fee + $4.59 sales tax."
     }
   },
   "coverage": [
@@ -38852,6 +38927,26 @@
         "jlcpcb:W2026112914027678"
       ],
       "note": "Scoped to named JLCPCB order W2026112914027678 verified in JLCPCB Order Details; no claim of complete JLCPCB account payment coverage."
+    },
+    {
+      "coverage_id": "coverage-c3000d21734b4f739b9894c20f45c9ef",
+      "vendor": "JLCPCB",
+      "stream": "project procurement records",
+      "evidence_type": "order_and_merchant_transactions",
+      "checked_at": "2026-11-29",
+      "examined_period": {
+        "start": "2026-11-29",
+        "end": "2026-11-29"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-e3f347aad9394b69acc8b3e83fdf79d5"
+      ],
+      "order_ids": [
+        "jlcpcb:W2026112915138906"
+      ],
+      "note": "Scoped to named JLCPCB order W2026112915138906 verified in JLCPCB Order Details; no claim of complete JLCPCB account payment coverage."
     }
   ],
   "gaps": [

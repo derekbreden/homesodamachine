@@ -18,8 +18,8 @@ patterns. Stock and unit prices are point-in-time snapshots dated 2026-11-28.
 | `R3`, `R5`, `R6` — series damping & `3V3` filter | 3 | UNI-ROYAL `0603WAF2200T5E` | 0603 `220 Ω` ±1%, 100 mW | `C22962` | **Basic** | 2,571,489 | \$0.0016 / \$0.0013 / \$0.0011 |
 | `C1` — `U1.VCC` HF bypass | 1 | YAGEO `CC0603KRX7R9BB104` | 0603 `100 nF` 50 V X7R ±10% | `C14663` | **Basic** | 43,474,437 | \$0.0048 / \$0.0037 / \$0.0032 |
 
-- **Total unique Extended parts:** 3 (three \$3 Extended feeder fees = \$9 one-time per assembly order; all 5 passive SKUs are Basic at \$0 feeder fee).
-- **Per-stick component BOM at qty 10:** `\$0.2184 + \$0.0663 + 2×\$0.0350 + \$0.0129 ≈ \$0.37` in parts (`~\$4.80/stick` delivered at qty 10 under JLCPCB Economic PCBA including bare 2-layer `0.8 mm` PCB, assembly, stencil, 3 Extended feeders, and DDP shipping).
+- **Total unique Extended parts:** 3 (`$9.27` combined Extended feeder fee on `W2026112915138906`; all 5 passive SKUs are Basic at `$0` feeder fee).
+- **Delivered cost (first prototype batch `W2026112915138906`):** `$2.83` total components across 5 boards (`$28.72` merch + `$34.48` FedEx Express DDP + `$10.06` customs + `$17.74` disbursement fee + `$4.59` tax = **`$95.59` / 5 = `$19.12/stick` delivered**).
 - **All SMD, top-side only:** zero through-hole parts, zero bottom placements, zero wave/hand soldering surcharge.
 
 ## Verified 3D body bounds and pin-1 orientation (from imported EasyEDA/JLCPCB OBJs)

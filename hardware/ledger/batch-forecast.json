@@ -186,6 +186,25 @@
       "stock": "Flavor reservoir reed stick \u2014 JLCPCB-assembled (order.md)"
     },
     {
+      "id": "Front-bay sump leak stick \u2014 JLCPCB-assembled (order.md)",
+      "name": "Front-bay sump leak stick \u2014 JLCPCB-assembled (order.md)",
+      "unit": "pieces",
+      "supplier": "jlc",
+      "priceBasis": "delivered",
+      "status": "estimate",
+      "note": "Delivered repeat-order allowance from the qty-5 prototype order W2026112915138906 ($95.59 all-in via FedEx Express DDP, Economic PCBA, green mask, 0.8 mm). One stick per machine.",
+      "options": [
+        {
+          "quantity": 5,
+          "priceCents": 9559,
+          "label": "5 assembled leak sticks",
+          "available": true
+        }
+      ],
+      "sourceUrl": "https://jlcpcb.com/",
+      "stock": "Front-bay sump leak stick \u2014 JLCPCB-assembled (order.md)"
+    },
+    {
       "id": "B0C15WJXL2",
       "name": "Duracell CR2032 3 V lithium cell (9-ct)",
       "unit": "pieces",

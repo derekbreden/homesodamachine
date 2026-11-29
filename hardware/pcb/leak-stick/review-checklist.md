@@ -67,7 +67,8 @@ Verified against the rendered fabrication set, automated audits
 All static, 3D, and independent Shapely Gerber checks pass (`13/13` scorecard
 gates, `100%` manual routing, `12/12` copper nets verified in Gerber polygons,
 `0` floating copper islands, `0` via-in-pad, `0` orientation flags, `0` silk
-overlaps, `0.000 mm²` mask openings over the combs). Remaining physical check:
-verify `U1` pin-1 dot and `J1` upward mouth direction in JLCPCB's 3D preview
-before confirming the first order, and confirm dry/wet frequency ratio on the
-bench after silicone edge coating.
+overlaps, `0.000 mm²` mask openings over the combs). JLCPCB live BOM match
+(`11/11`) and 3D placement preview (`U1` pin-1 bottom-left, `J1` mouth `+Y` up,
+`0` rotation fixes) verified on batch `W2026112915138906` (2026-11-29).
+Remaining physical check: confirm dry/wet frequency ratio on the bench after
+silicone edge coating.
