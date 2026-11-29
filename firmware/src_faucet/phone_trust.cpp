@@ -3,6 +3,7 @@
 #include <Arduino.h>
 #include <NimBLEDevice.h>
 #include <Preferences.h>
+#include <esp_random.h>
 #include <string.h>
 
 #include "base_link.h"
@@ -23,6 +24,32 @@ struct Trusted {
 Trusted  trusted[TRUST_MAX];   // oldest first
 uint8_t  trustedCount = 0;
 uint32_t generation = 1;
+
+// Per-bond LAN credentials live under "lankeys" in NVS, separate from "phones".
+// Core 1 mutates `lanKeys` and mirrors it into `lanKeysSnap` for Core-0 handshakes.
+lan_policy::LanKeyTable<TRUST_MAX> lanKeys;
+lan_policy::LanKeyTable<TRUST_MAX> lanKeysSnap;
+portMUX_TYPE lanKeysMux = portMUX_INITIALIZER_UNLOCKED;
+
+void secureZero(void *ptr, size_t len) {
+  volatile uint8_t *p = static_cast<volatile uint8_t *>(ptr);
+  while (len--) *p++ = 0;
+}
+
+void publishLanKeysSnapshot() {
+  portENTER_CRITICAL(&lanKeysMux);
+  lanKeysSnap = lanKeys;
+  portEXIT_CRITICAL(&lanKeysMux);
+}
+
+void saveLanKeys() {
+  if (!storeOpen) return;
+  if (lanKeys.count()) {
+    store.putBytes("lankeys", lanKeys.data(), lanKeys.byteSize());
+  } else {
+    store.remove("lankeys");
+  }
+}
 
 struct Ask {
   uint8_t  id;       // 0 while no ask is up
@@ -118,12 +145,37 @@ void end(uint8_t outcome, bool tellPhone) {
 
 void phoneTrustBegin() {
   storeOpen = store.begin("trust");
-  if (!storeOpen) return;
+  if (!storeOpen) {
+    lanKeys.clear();
+    publishLanKeysSnapshot();
+    return;
+  }
   const size_t n = store.getBytesLength("phones");
   if (n && n % sizeof(Trusted) == 0 && n <= sizeof(trusted)) {
     store.getBytes("phones", trusted, n);
     trustedCount = (uint8_t)(n / sizeof(Trusted));
   }
+
+  lanKeys.clear();
+  const size_t ln = store.getBytesLength("lankeys");
+  if (ln && ln % sizeof(lan_policy::LanKeyRecord) == 0 &&
+      ln <= sizeof(lan_policy::LanKeyRecord) * TRUST_MAX) {
+    lan_policy::LanKeyRecord buf[TRUST_MAX];
+    if (store.getBytes("lankeys", buf, ln) == ln) {
+      if (!lanKeys.load(buf, ln)) lanKeys.clear();
+    }
+    secureZero(buf, sizeof(buf));
+  }
+  if (NimBLEDevice::isInitialized()) {
+    const bool pruned = lanKeys.pruneStale([](uint8_t addrType, const uint8_t addr[6]) -> uint32_t {
+      PhoneId id{};
+      id.type = addrType;
+      memcpy(id.addr, addr, sizeof(id.addr));
+      return pairingOf(id);
+    });
+    if (pruned) saveLanKeys();
+  }
+  publishLanKeysSnapshot();
 }
 
 bool phoneTrustKnows(const PhoneId &id) {
@@ -225,8 +277,67 @@ uint8_t phoneTrustForget() {
 }
 
 void phoneTrustReport() {
-  char line[80];
-  snprintf(line, sizeof(line), "trust: %u trusted phone%s, %d bonded%s", trustedCount,
-           trustedCount == 1 ? "" : "s", NimBLEDevice::getNumBonds(), ask.id ? "; an ask is up" : "");
+  char line[104];
+  const uint8_t lk = lanKeys.count();
+  snprintf(line, sizeof(line), "trust: %u trusted phone%s, %d bonded, %u lan key%s%s",
+           trustedCount, trustedCount == 1 ? "" : "s",
+           NimBLEDevice::getNumBonds(),
+           lk, lk == 1 ? "" : "s",
+           ask.id ? "; an ask is up" : "");
   baseLinkSay(line);
+}
+
+bool phoneTrustLanKeyForBond(const PhoneId &id,
+                             uint8_t outKeyId[LAN_KEY_ID_LEN],
+                             uint8_t outSecret[LAN_SECRET_LEN]) {
+  const uint32_t p = pairingOf(id);
+  if (p == 0) return false;
+  if (const lan_policy::LanKeyRecord *existing = lanKeys.findByPhone(id.type, id.addr, p)) {
+    memcpy(outKeyId, existing->keyId, LAN_KEY_ID_LEN);
+    memcpy(outSecret, existing->secret, LAN_SECRET_LEN);
+    return true;
+  }
+
+  uint8_t keyId[LAN_KEY_ID_LEN];
+  uint8_t secret[LAN_SECRET_LEN];
+  for (uint8_t tries = 0; tries < 8; ++tries) {
+    esp_fill_random(keyId, sizeof(keyId));
+    if (!lanKeys.findByKeyId(keyId)) break;
+  }
+  esp_fill_random(secret, sizeof(secret));
+
+  if (!lanKeys.upsert(id.type, id.addr, p, keyId, secret)) {
+    secureZero(secret, sizeof(secret));
+    return false;
+  }
+  saveLanKeys();
+  publishLanKeysSnapshot();
+  memcpy(outKeyId, keyId, LAN_KEY_ID_LEN);
+  memcpy(outSecret, secret, LAN_SECRET_LEN);
+  secureZero(secret, sizeof(secret));
+  return true;
+}
+
+void phoneTrustSyncBond(const PhoneId &id) {
+  const uint32_t p = pairingOf(id);
+  if (p != 0 && lanKeys.findByPhone(id.type, id.addr, p)) return;
+  if (lanKeys.removeByAddr(id.type, id.addr)) {
+    saveLanKeys();
+    publishLanKeysSnapshot();
+  }
+}
+
+bool phoneTrustLookupLanKey(const uint8_t keyId[LAN_KEY_ID_LEN],
+                            PhoneId &outId,
+                            uint8_t outSecret[LAN_SECRET_LEN]) {
+  bool found = false;
+  portENTER_CRITICAL(&lanKeysMux);
+  if (const lan_policy::LanKeyRecord *r = lanKeysSnap.findByKeyId(keyId)) {
+    outId.type = r->addrType;
+    memcpy(outId.addr, r->addr, sizeof(outId.addr));
+    memcpy(outSecret, r->secret, LAN_SECRET_LEN);
+    found = true;
+  }
+  portEXIT_CRITICAL(&lanKeysMux);
+  return found;
 }

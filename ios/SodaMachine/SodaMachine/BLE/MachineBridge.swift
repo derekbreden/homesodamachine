@@ -315,7 +315,7 @@ extension BLEManager {
 
     func request(_ type: UInt8, _ body: [UInt8]) async -> Result<BridgeAnswer, BridgeError> {
         if demoMode { return demoAnswer(type, body) }
-        guard linked, connectedPeripheral != nil else { return .failure(.offline) }
+        guard linked, hasActiveLink else { return .failure(.offline) }
         guard bridgeReady else { return .failure(bridgeMissing ? .needsUpdate : .offline) }
         bridgeNextID = bridgeNextID == 255 ? 1 : bridgeNextID + 1
         let id = bridgeNextID

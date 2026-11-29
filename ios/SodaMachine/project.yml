@@ -48,6 +48,9 @@ targets:
         # the prompt. CoreBluetooth still carries every word to the machine, and
         # a phone that gave an earlier build Bluetooth access keeps it.
         NSBluetoothAlwaysUsageDescription: "This app uses Bluetooth to connect to your soda machine for managing display images, maintenance, and usage statistics."
+        NSLocalNetworkUsageDescription: "Soda Machine uses your local network to stay connected to your machine over Wi-Fi across your home."
+        NSBonjourServices:
+          - "_sodamachine._tcp"
         UILaunchStoryboardName: LaunchScreen
         # An update is minutes of pulling one chunk at a time, and a phone whose
         # screen has gone off is a suspended app with a stalled transfer behind

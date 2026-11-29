@@ -716,26 +716,54 @@ extension BLEManager {
     }
 
     /// Fill the link as far as it will take, then stop. iOS calls
-    /// `peripheralIsReady` when it drains, which comes back here.
+    /// `peripheralIsReady` (or the LAN session's write callback) when it
+    /// drains, which comes back here.
     func pumpImageFrames() {
-        guard let p = connectedPeripheral, rxCharacteristic != nil, !imageBundle.isEmpty else { return }
-        let mtu = p.maximumWriteValueLength(for: .withoutResponse)
-        let body = max(64, mtu - 3 - 4)          // our header, then the offset
+        guard !imageBundle.isEmpty else { return }
 
-        while imageSentOffset < imageBundle.count {
-            guard p.canSendWriteWithoutResponse else { return }
-            let end = min(imageSentOffset + body, imageBundle.count)
-            var payload = Data()
-            payload.append(contentsOf: withUnsafeBytes(of: UInt32(imageSentOffset).littleEndian, Array.init))
-            payload.append(imageBundle[imageSentOffset..<end])
-            sendBLEFrame(type: ImageFrame.data, payload: payload, withResponse: false)
-            imageSentOffset = end
-            imageUploadState = .sending(sent: imageSentOffset, total: imageBundle.count)
+        switch activeTransport {
+        case .wifi:
+            guard let session = lanSession, session.isOpen else { return }
+            let mtu = LanProtocol.mtu - 3
+            let body = max(64, mtu - 3 - 4)          // our header, then the offset
+
+            while imageSentOffset < imageBundle.count {
+                guard session.canSendStreamFrame else { return }
+                let end = min(imageSentOffset + body, imageBundle.count)
+                var payload = Data()
+                payload.append(contentsOf: withUnsafeBytes(of: UInt32(imageSentOffset).littleEndian, Array.init))
+                payload.append(imageBundle[imageSentOffset..<end])
+                sendBLEFrame(type: ImageFrame.data, payload: payload, withResponse: false)
+                imageSentOffset = end
+                imageUploadState = .sending(sent: imageSentOffset, total: imageBundle.count)
+            }
+
+            // Everything is queued on the stream. END makes the board verify and commit it.
+            sendBLEFrame(type: ImageFrame.end, payload: Data(), withResponse: true)
+
+        case .bluetooth:
+            guard let p = connectedPeripheral, rxCharacteristic != nil else { return }
+            let mtu = p.maximumWriteValueLength(for: .withoutResponse)
+            let body = max(64, mtu - 3 - 4)          // our header, then the offset
+
+            while imageSentOffset < imageBundle.count {
+                guard p.canSendWriteWithoutResponse else { return }
+                let end = min(imageSentOffset + body, imageBundle.count)
+                var payload = Data()
+                payload.append(contentsOf: withUnsafeBytes(of: UInt32(imageSentOffset).littleEndian, Array.init))
+                payload.append(imageBundle[imageSentOffset..<end])
+                sendBLEFrame(type: ImageFrame.data, payload: payload, withResponse: false)
+                imageSentOffset = end
+                imageUploadState = .sending(sent: imageSentOffset, total: imageBundle.count)
+            }
+
+            // Everything is on the air. END is the one frame worth an acknowledged
+            // write: it is what makes the board check the whole picture and keep it.
+            sendBLEFrame(type: ImageFrame.end, payload: Data(), withResponse: true)
+
+        case .none:
+            return
         }
-
-        // Everything is on the air. END is the one frame worth an acknowledged
-        // write: it is what makes the board check the whole picture and keep it.
-        sendBLEFrame(type: ImageFrame.end, payload: Data(), withResponse: true)
     }
 }
 

@@ -2,6 +2,7 @@
 
 #include <stdint.h>
 
+#include "lan_protocol.h"
 #include "proto_msg.h"
 
 // ════════════════════════════════════════════════════════════
@@ -88,6 +89,16 @@ void phoneTrustService();                              // the minute, and a phon
 
 uint8_t phoneTrustForget();   // every trusted phone; how many there were
 void phoneTrustReport();      // one line on the main board's console
+
+// Per-bond LAN credentials, stored separately from trusted phones.
+// Core-1 callers mint/sync against NimBLE bonds; Core 0 looks up from a RAM snapshot.
+bool phoneTrustLanKeyForBond(const PhoneId &id,
+                             uint8_t outKeyId[LAN_KEY_ID_LEN],
+                             uint8_t outSecret[LAN_SECRET_LEN]);
+void phoneTrustSyncBond(const PhoneId &id);
+bool phoneTrustLookupLanKey(const uint8_t keyId[LAN_KEY_ID_LEN],
+                            PhoneId &outId,
+                            uint8_t outSecret[LAN_SECRET_LEN]);
 
 // The ask on this board's own glass. Defined in main.cpp, where the display lives.
 void faucetTrustShow(const TrustShowPayload &ask);
