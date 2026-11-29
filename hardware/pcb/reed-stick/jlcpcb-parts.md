@@ -12,7 +12,7 @@ patterns. Stock and unit prices are point-in-time snapshots dated 2026-11-28.
 | `S1`–`S4` — level reed switches | 4 | Littelfuse `59170-1-S-00-D` | SMD thermoset overmolded SPST-NO, 10–15 AT, −40..+125 °C, `16.25 × 2.29 × 2.42 mm` (body `11.43 mm`), 200 VDC / 0.5 A / 10 W | `C315909` | Extended | 18,963 | \$0.6414 / \$0.5430 / \$0.4741 / \$0.4167 |
 | `J1` — 5-pin harness wafer | 1 | Megastar `ZX-XH2.54-5PWT` | SMD right-angle 5P JST-XH (`2.5 mm` pitch) + 2 SMD anchor tabs, `17.50 × 10.50 × 6.20 mm` | `C7429674` | Extended | 12,595 | \$0.0844 (1+) / \$0.0680 (10+) |
 
-- **Total unique Extended parts:** 2 (two \$3 Extended feeder fees = \$6 one-time per assembly order).
+- **Total unique Extended parts:** 2 (`$6.18` Extended components fee on JLCPCB Economic PCBA, verified on order `W2026112914027678`).
 - **Per-stick BOM at qty 10 (5 machines):** `4 × $0.4741 + 1 × $0.0680 ≈ $1.96` in components (~`\$3.93` per machine for both sticks).
 - **All SMD, top-side only:** zero through-hole parts, zero wave/hand soldering surcharge.
 

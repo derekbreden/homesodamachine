@@ -167,6 +167,25 @@
       "stock": "Main board \u2014 JLCPCB-assembled, delivered (order.md)"
     },
     {
+      "id": "Flavor reservoir reed stick \u2014 JLCPCB-assembled (order.md)",
+      "name": "Flavor reservoir reed stick \u2014 JLCPCB-assembled (order.md)",
+      "unit": "pieces",
+      "supplier": "jlc",
+      "priceBasis": "delivered",
+      "status": "estimate",
+      "note": "Delivered repeat-order allowance from the qty-5 prototype order W2026112914027678 ($105.84 all-in via FedEx Express DDP, Economic PCBA, green mask, 0.8 mm). Two sticks per machine.",
+      "options": [
+        {
+          "quantity": 5,
+          "priceCents": 10584,
+          "label": "5 assembled reed sticks",
+          "available": true
+        }
+      ],
+      "sourceUrl": "https://jlcpcb.com/",
+      "stock": "Flavor reservoir reed stick \u2014 JLCPCB-assembled (order.md)"
+    },
+    {
       "id": "B0C15WJXL2",
       "name": "Duracell CR2032 3 V lithium cell (9-ct)",
       "unit": "pieces",
@@ -1420,7 +1439,7 @@
     },
     {
       "id": "B091QCSQXK",
-      "name": "3M Aluminum Foil Tape 3340, 2.5\" × 50 yd, 4.0 mil (UL 181A-P / 181B-FX)",
+      "name": "3M Aluminum Foil Tape 3340, 2.5\" \u00d7 50 yd, 4.0 mil (UL 181A-P / 181B-FX)",
       "unit": "ft",
       "supplier": "amazon",
       "priceBasis": "merchandise",
@@ -2198,7 +2217,7 @@
       "supplier": "mouser",
       "priceBasis": "merchandise",
       "status": "estimate",
-      "note": "Ten switches per machine. The BOM 40 denotes a stock reference, not a supplier pack. Current USD pricing and availability unconfirmed; $1.45/switch budget.",
+      "note": "Two switches per machine (carbonator bridge only; reservoir level stations use HSM-0588 reed sticks). The BOM 40 denotes a stock reference, not a supplier pack. Current USD pricing and availability unconfirmed; $1.45/switch budget.",
       "options": [
         {
           "quantity": 1,

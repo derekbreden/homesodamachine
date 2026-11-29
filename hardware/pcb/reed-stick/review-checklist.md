@@ -56,7 +56,7 @@ the rendered fabrication set and automated audits (`render-board.ts` scorecard,
 
 - [x] **Every part sourced** — `5/5` placements carry verified JLCPCB part numbers (`C315909` ×4, `C7429674` ×1).
 - [x] **Stock & lifecycle risk** — Verified live 2026-11-28: `C315909` = 18,963 in stock, `C7429674` = 12,595 in stock. Drop-in second sources verified and imported (`C2681547` 10,309 stock, `C2905027` 4,888 stock, `C3029479` 905 stock). See [`jlcpcb-parts.md`](jlcpcb-parts.md).
-- [x] **Basic vs. Extended** — 2 unique Extended parts (`$6` total feeder setup fee per order).
+- [x] **Basic vs. Extended** — 2 unique Extended parts (`$6.18` total Extended fee on Economic PCBA, verified on `W2026112914027678`).
 - [x] **Footprint matches the real part** — Both footprints imported verbatim via `tsci import C315909` and `tsci import C7429674` (`0` hand-drawn footprints gate). 3D OBJ bounds verified against physical datasheets and cold-core clearances (`J1` `6.20 mm` tall clears Reservoir B's inward potting boss by `0.62 mm`).
 - [x] **Polarity & pin-1 orientation** — `hsm-pcb orientation`: **5 placed parts, 0 flagged**. Verified `J1` at `pcbRotation={180}` points mating mouth `+Y` (up) with monotonic pin order `[1:GND, 2:R4, 3:R3, 4:R2, 5:R1]`.
 - [x] **Voltage / temp / tolerance ratings** — `C315909` 10–15 AT, −40..+125 °C, 200 VDC; `C7429674` −25..+85 °C, 250 V / 3 A.
@@ -73,4 +73,4 @@ the rendered fabrication set and automated audits (`render-board.ts` scorecard,
 
 ## Sign-off
 
-All static checks pass (`12/12` scorecard gates, `100%` manual routing, `0` orientation flags, `0` silk overlaps, `0` via-in-pad). Remaining physical validation: run a wet float pull-in/drop-out height test in a printed cup before locking a larger production batch, and verify `J1` mating mouth direction (`+Y`, toward `TOP`) in JLCPCB's 3D placement preview before confirming the first order.
+All static checks pass (`12/12` scorecard gates, `100%` manual routing, `0` orientation flags, `0` silk overlaps, `0` via-in-pad). Live JLCPCB 3D placement preview verified `J1` mouth direction (`+Y`, toward `TOP`) and `S1`–`S4` alignment (`0` manual rotation changes) on first batch `W2026112914027678`. Remaining physical validation: run a wet float pull-in/drop-out height test in a printed cup before locking a larger production batch.

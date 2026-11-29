@@ -361,6 +361,7 @@ Ice-maker donor units and copper coil for the chill loop.
 | <!--purchase:pur-6f026c64ba934cfa86597b5748ded272--> JLCPCB order W2026062715518432 — controller carrier PCB (`mini.tsx`), 4-layer, 128 × 99 mm through-hole carrier; gerber set `mini.gerbers_Y2` (sub-order Y2-12927587A). $122.17 as-paid = $48.07 merch + $50.15 shipping + $16.82 customs duties/taxes + $7.13 sales tax. Placed Jun 27, 2026 | [jlcpcb.com](https://jlcpcb.com/) | 10 | $122.17 | W2026062715518432 | 2026-06-27 | 2026-07-03 | ACQUIRED |
 | <!--purchase:pur-9f0ca1264dc0427cba5c860ff9421148--> JLCPCB order W2026071513250534 — main board (`pcb/pcba/pcba.tsx`), the first assembled batch: 10× 4-layer 85 × 72.8 mm, black mask / white silk, ENIG, POFV epoxy-filled-&-capped vias, Standard PCBA top-side SMT + wave-soldered THT, fabbed 85 × 82.8 with JLC-added N/S edge rails and **depaneled before delivery**. All 50 BOM lines matched (0 unselected), 94 placements/board. Sub-orders: Y5-12927587A (PCB, $60.13) + SMT026071560539 (assembly + parts, $377.79). $702.00 as-paid = $437.92 merch + $80.39 shipping (FedEx DDP) + $149.78 customs duties/taxes + $37.33 sales tax + $6.58 PayPal fee − $10.00 discount = **$70.20/board delivered**. Placed Jul 15, 2026; order parameters in [`pcb/pcba/order.md`](/hardware/pcb/pcba/order.md) | [jlcpcb.com](https://jlcpcb.com/) | 10 | $702.00 | W2026071513250534 | 2026-07-15 | — | ACQUIRED |
 | <!--purchase:pur-e565ec8b14d741c7923c8b701723bd8f--> JLCPCB order W2026080412059985 — main board (`pcb/pcba/pcba.tsx`), second assembled batch: batch 1's board plus the four batch-2 deltas ([`pcb/pcba/bench-log.md`](/hardware/pcb/pcba/bench-log.md) — all 152 vias drilled, inner rings on the three barrels, D2/ERR anode-east, U13 = CH340B `C81010`) and R22 on `C100444` (`C25900` read a 20-piece shortfall on the order form). 10× 4-layer 85 × 72.8 mm, black mask / white silk, ENIG, POFV epoxy-filled-&-capped vias, Standard PCBA top-side SMT + wave-soldered THT, JLC-added N/S edge rails, depaneled before delivery. All 50 BOM lines matched (0 unselected), 94 placements/board. Sub-orders: Y6-12927587A (PCB, $60.13) + SMT026080460464 (assembly + parts, $368.98). $702.11 as-paid = $429.11 merch + $85.49 shipping (FedEx Express DDP) + $150.20 customs duties/taxes + $37.31 sales tax = **$70.21/board delivered**. Placed Aug 3, 2026; order parameters in [`pcb/pcba/order.md`](/hardware/pcb/pcba/order.md) | [jlcpcb.com](https://jlcpcb.com/) | 10 | $702.11 | W2026080412059985 | 2026-08-03 | 2026-08-17 | ACQUIRED |
+| <!--purchase:pur-dbc71b375de04d3ea5faf605fd2d6f54--> JLCPCB order W2026112914027678 — flavor reservoir reed stick (`pcb/reed-stick/reed-stick.tsx`, `HSM-0588`), first assembled batch: 5× 2-layer 20.0 × 187.0 × 0.8 mm, green mask / white silk, Lead-Free HASL, tented vias, 1 oz copper, Single PCB, Economic PCBA top-side SMT (4× Littelfuse `59170-1-S-00-D` `C315909` + 1× Megastar `ZX-XH2.54-5PWT` `C7429674`; 5/5 placements matched, 0 rotation fixes). Sub-orders: Y7-12927587A (PCB, $7.00, `reed-stick.gerbers_Y7`) + SMT026112960753 (Economic PCBA + parts, $28.84). $105.84 as-paid = $35.84 merch + $34.61 shipping (FedEx Express DDP) + $12.55 customs duties/taxes + $17.74 duty & tax disbursement fee + $5.10 sales tax = **$21.17/board delivered**. Placed and paid Nov 29, 2026; order parameters in [`pcb/reed-stick/order.md`](/hardware/pcb/reed-stick/order.md) | [jlcpcb.com](https://jlcpcb.com/) | 5 | $105.84 | W2026112914027678 | 2026-11-29 | — | ON-ORDER |
 
 ## 9. Electronics — I/O, drivers, sensors, power, DIN rail, connectors
 
@@ -875,16 +876,16 @@ Printed copies of the [install guide](/hardware/install-guide/README.md). Lulu o
 | Acquired hardware valuation — includes replaced/returned originals | [$44,006.99](LEDGER_ACQUIRED_HW) |
 | Engineering services (§18) | [$7,120.94](LEDGER_LABOR) |
 | Acquired procurement valuation (combined) | [$51,127.93](LEDGER_ACQUIRED_COMBINED) |
-| ON-ORDER | [$79.97](LEDGER_ON_ORDER) |
+| ON-ORDER | [$185.81](LEDGER_ON_ORDER) |
 | MISSING — not in hand | [$53.07](LEDGER_MISSING) |
 | LIKELY-TO-BUY | $0.00 |
-| **Recorded procurement valuation — includes commitments** | [$51,260.97](LEDGER_GRAND_TOTAL) |
+| **Recorded procurement valuation — includes commitments** | [$51,366.81](LEDGER_GRAND_TOTAL) |
 
 Price evidence within the procurement valuation:
 
 | Amount basis | USD |
 |---|---|
-| Final vendor amounts | [$29,536.22](LEDGER_FINAL_VENDOR) |
+| Final vendor amounts | [$29,642.06](LEDGER_FINAL_VENDOR) |
 | Estimated amounts | [$2,741.67](LEDGER_ESTIMATES) |
 | Legacy / unverified amounts | [$18,983.08](LEDGER_LEGACY_UNVERIFIED) |
 
@@ -892,9 +893,9 @@ Merchant-evidenced payments (project shares; includes the undated bucket):
 
 | Event basis | USD |
 |---|---|
-| Completed charges | [$26,450.64](LEDGER_MERCHANT_CHARGES) |
+| Completed charges | [$26,556.48](LEDGER_MERCHANT_CHARGES) |
 | Issued monetary refunds | [$0.00](LEDGER_MERCHANT_REFUNDS) |
-| Charges less monetary refunds | [$26,450.64](LEDGER_MERCHANT_NET) |
+| Charges less monetary refunds | [$26,556.48](LEDGER_MERCHANT_NET) |
 
 The retrieved records have partial vendor coverage. An empty month or refund total is not evidence of account-wide zero activity. Authorizations, pending charges and noncash credit do not enter this view.
 

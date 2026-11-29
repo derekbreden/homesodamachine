@@ -9,50 +9,69 @@ files that must be selected on the JLCPCB order form.
 - `hardware/pcb/reed-stick/out/reed-stick.bom.csv` (5 placements, 2 unique JLCPCB parts)
 - `hardware/pcb/reed-stick/out/reed-stick.cpl.csv` (pick-and-place centroids & rotations)
 
-## Before ordering — one bench check
+## Before ordering a production batch — wet bench check
 
 Confirm the wet float magnet pull-in/drop-out heights on the printed reservoir
-before placing a production batch. `S1`–`S4` are placed on the exact current
-54.0 mm stations (`shell Z = 25.70, 79.70, 133.70, 187.70 mm`, worst-case
-magnet-edge-to-reed-center distance `7.97 mm` vs the 10–15 AT reed's `~18 mm`
-operating envelope). A 5-piece prototype order (`$2` bare PCB + Economic PCBA)
-is inexpensive enough to validate live in a wet cup with the actual foam shell.
+before ordering a larger batch. `S1`–`S4` sit on the 54.0 mm stations
+(`shell Z = 25.70, 79.70, 133.70, 187.70 mm`, worst-case magnet-edge-to-reed-center
+distance `7.97 mm` vs the 10–15 AT reed's `~18 mm` operating envelope). The
+5-piece prototype order (`W2026112914027678`, `$7.00` bare PCB + `$28.84`
+Economic PCBA = `$35.84` merch, `$105.84` delivered via FedEx Express DDP)
+validates live crossings in a wet cup with the actual foam shell.
 
 ## Fab parameters
 
 | Parameter | Value | Why |
 |---|---|---|
 | Layers | **2** | Top signals + `GND` pour; bottom `GND` return spines |
-| Dimensions | **20.0 × 187.0 mm** | Fits integral reservoir C-rails (`20.30 mm` slot width, `1.10 mm` slot depth); stops `1.95 mm` below cup rim |
-| PCB Thickness | **0.8 mm** | **Required** (not 1.6 mm) — keeps `J1` (`6.20 mm` tall) at `|shell X| = 136.40 mm`, clearing Reservoir B's inward potting boss (`137.02 mm`) by `0.62 mm` on vertical drop-in. \$0 standard 2-layer option at JLCPCB |
+| Dimensions | **20.0 × 187.0 mm** | Fits integral reservoir C-rails (`20.30 mm` slot width, `1.10 mm` slot depth); stops `1.95 mm` below cup rim. Exceeds 100 mm in Y, so bare-board pricing is above JLCPCB's `$2` 100×100 mm tier (`$7.00` for 5 boards at 0.8 mm Lead-Free HASL) |
+| Delivery Format | **Single PCB** | Leaves both `187 mm` long edges cleanly routed at `20.0 mm` nominal width to slide freely into the `20.30 mm` reservoir C-rails |
+| PCB Thickness | **0.8 mm** | **Required** (not 1.6 mm) — keeps `J1` (`6.20 mm` tall) at `|shell X| = 136.40 mm`, clearing Reservoir B's inward potting boss (`137.02 mm`) by `0.62 mm` on vertical drop-in |
 | Outer copper | **1 oz** | Standard 2-layer weight |
-| Surface finish | **Lead-Free HASL** | All pads are coarse pitch (`2.5 mm` on `J1`, `1.8 × 2.8 mm` on `S1`–`S4`) with **zero via-in-pad** — no ENIG needed |
-| Solder mask / Silk | **Black / White** (or Green / White) | Black matte mask matches main board; Green saves \$0–\$2 if preferred |
-| Via covering | **Tented** | **No POFV needed** — all 12 vias (`0.6 mm` pad / `0.3 mm` drill, `0.15 mm` ring) sit clear of SMD pads (`via-in-pad count = 0`) |
+| Surface finish | **Lead-Free HASL** | All pads are coarse pitch (`1.5 × 3.5 mm` on `2.5 mm` pitch for `J1`, `1.2 × 2.5 mm` for `S1`–`S4`) with **zero via-in-pad** — no ENIG needed |
+| Solder mask / Silk | **Green / White** | **Required for Economic PCBA** at `0.8 mm` — selecting Black disables Economic PCBA and forces Standard PCBA plus 5 mm carrier rails |
+| Via covering | **Tented** | **No POFV needed** — all 12 vias (`0.60 mm` pad / `0.30 mm` drill, `0.15 mm` ring) sit clear of SMD pads (`via-in-pad count = 0`) |
 | Min trace / space | **0.35 mm** trace / **1.000 mm** realized floor | Far above JLCPCB's 0.127 mm standard process |
-| Edge / Panelization | **Single PCB** (or JLCPCB mouse-bite panel) | Because width is `20.0 mm` (`< 70 mm` V-cut minimum), JLCPCB Economic PCBA mounts singles on their shared carrier with routed mouse-bites (no V-cut). Do **not** leave side rails attached — the stick must arrive depaneled at `20.0 mm` nominal width to slide freely into the `20.30 mm` reservoir C-rails |
+| Mark on PCB | **Remove Mark** | Keeps the `20 mm` face free of order-number silk over the `GND` pour |
 
 ## Assembly parameters
 
-- **PCBA Type:** **Economic** (2-layer, single-sided top SMT, 0 THT parts, 2 Extended parts).
+- **PCBA Type:** **Economic** (2-layer, `0.8 mm`, Green mask, single-sided top SMT, 0 THT parts, 2 unique Extended parts at `$6.18` total Extended fee).
 - **Assembly Side:** **Top Side** only (bottom has zero placements and empty paste).
-- **Tooling holes:** Added by JLCPCB (Economic shared panel). Three on-board
-  global fiducials (`FID1`–`FID3`, 1 mm copper / 2 mm mask opening) are also
-  present on the top layer.
-- **Confirm Parts Placement:** Optional (\$1.50). Worth selecting on the very
-  first batch to eyeball `J1`'s mating mouth direction in JLCPCB's 3D preview
-  before reflow.
+- **Tooling holes:** **Added by JLCPCB** on the prototype revision (see [Tooling holes, edge rails, and assembly tier](#tooling-holes-edge-rails-and-assembly-tier) below). Three on-board global fiducials (`FID1`–`FID3`, 1.0 mm copper / 2.0 mm mask opening) are present on the top layer.
+- **Depanel boards & edge rail before delivery:** **Unticked** (no edge rails are added on Economic PCBA).
+- **Confirm Parts Placement:** **Yes** (`$0.45` on Economic PCBA). Unlike Standard PCBA — where engineering file review sends a free polarity query — Economic PCBA does not guarantee one, so `$0.45` is the pre-reflow orientation sign-off checkpoint.
+- **Product Description (customs):** `Sensor\Controller\Precision Instrument / Liquid Level Sensor - HS Code 902690`.
+
+## Tooling holes, edge rails, and assembly tier
+
+What the live JLCPCB checkout actually does on this `20.0 × 187.0 × 0.8 mm` outline depends on the solder-mask / assembly-tier combination:
+
+- **Standard PCBA (forced if Black mask is selected):** disables Economic PCBA, raises the 5-board bare PCB quote from `$7.10` to `$11.70`, and auto-adds two 5 mm carrier rails along the `187 mm` long edges (*"The board size is modified to be 70mm\*187mm due to adding two 5mm edge rails on the shorter sides"* — extending the 20 mm dimension). Those long edges are the exact edges that slide into the `20.30 mm` reservoir C-rails, so Standard requires paid depaneling and leaves breakaway stubs along the rail edges.
+- **Economic PCBA (unlocked by Green mask at `0.8 mm`):** keeps the board as a `20.0 × 187.0 mm` Single PCB with **no edge rails** (`Depanel boards & edge rail before delivery` stays unticked) and cleanly routed long edges.
+- **What arrives physically with "Tooling holes: Added by JLCPCB":** because `drill_npth.drl` has 0 hits (the prototype board does not include JLCPCB's Ø1.152 mm non-plated tooling holes), JLCPCB adds its own tooling holes (Ø1.152 mm with 2 mm clearance) directly inside the `20.0 × 187.0 mm` board perimeter in open ground copper clear of traces and pads. **The delivered boards therefore carry JLCPCB-added tooling holes that do not appear in the drawing.** They are harmless on this test batch (solid ground pour, low-speed passive switches).
+- **Next revision:** once wet float crossing heights are confirmed, design the Ø1.152 mm customer tooling holes explicitly into `reed-stick.tsx` and switch the form to **Added by Customer** so the delivered stick matches the drawing verbatim.
 
 ## Orientation check in JLCPCB's 3D / DFM viewer
 
 | Ref | LCSC | `cpl.csv` Rotation | What JLCPCB's 3D preview must show |
 |---|---|---|---|
-| `S1`–`S4` | `C315909` | `90°` | Black rectangular thermoset body aligned vertically along the board's long axis (`Y`), gull-wing leads landing centered on the top and bottom `1.8 × 2.8 mm` pads. Non-polarized (90° and 270° are electrically identical) |
-| `J1` | `C7429674` | `180°` | White right-angle JST-XH shroud **open mouth pointing UP (`+Y`, toward `TOP` and `S4`)**, five horizontal solder tails extending downward (`−Y`, toward `S3`), two side hold-down tabs centered on `SH1`/`SH2`. If JLCPCB's preview shows the mouth pointing DOWN toward `S3`, rotate `J1` by `180°` in the JLCPCB placement viewer before confirming |
+| `S1`–`S4` | `C315909` | `90°` | Black rectangular thermoset body aligned vertically along the board's long axis (`Y`), gull-wing leads landing centered on the top and bottom `1.2 × 2.5 mm` pads. Non-polarized (90° and 270° are electrically identical) |
+| `J1` | `C7429674` | `180°` | White right-angle JST-XH shroud **open mouth pointing UP (`+Y`, toward `TOP` and `S4`)**, five horizontal solder tails extending downward (`−Y`, toward `S3`) onto the `1.5 × 3.5 mm` pads, two side hold-down tabs centered on `SH1`/`SH2`, Pin 1 dot on Pin 1 (`GND`). If JLCPCB's preview ever shows the mouth pointing DOWN toward `S3`, rotate `J1` by `180°` before confirming |
 
 ## Quick sanity check in JLCPCB's Gerber & BOM viewer
 
 1. **BOM match:** 2 unique lines — `S1,S2,S3,S4` → `C315909` (qty 4/board), `J1` → `C7429674` (qty 1/board). Zero unmatched or folded rows (`Comment` and `Value` are populated on every line).
-2. **Board thickness:** Double-check the form reads **`0.8 mm`** (default on the order page resets to `1.6 mm` if changed late).
-3. **Drill file:** `drill.drl` has exactly **12 plated hits** (all `⌀0.30 mm` through-vias, zero via-in-pad). `drill_npth.drl` is empty (0 non-plated holes).
-4. **No edge rails delivered:** Confirm boards ship depaneled to `20.0 × 187.0 mm` so the strip drops straight into the reservoir C-rails with zero trimming.
+2. **Board thickness & mask:** Confirm **`0.8 mm`** and **Green / White** with **Economic PCBA** active (not Standard).
+3. **Drill file:** `drill.drl` has exactly **12 plated hits** (all `⌀0.30 mm` through-vias, zero via-in-pad). `drill_npth.drl` is empty (0 non-plated holes on this revision).
+4. **No edge rails:** Confirm **Single PCB** (`20 × 187 mm`) with no added edge-rail note on the quote summary.
+
+## As ordered
+
+**First batch (prototype)** — order **W2026112914027678** (2026-11-29, qty 5, `$105.84` all-in = `$21.17/stick` delivered — full as-paid breakdown in [`ledger/purchases.md`](/hardware/ledger/purchases.md)):
+
+- **Fab set:** commit `bca311bf6`'s `out/reed-stick.{gerbers.zip,bom.csv,cpl.csv}` (12/12 plated drills, 0 NPTH, 0 via-in-pad).
+- **PCB sub-order `Y7-12927587A` (`$7.00`):** 5 pcs, `reed-stick.gerbers_Y7`, FR-4 TG135, 2-layer, `20 × 187 mm`, `0.8 mm`, Single PCB, Green mask / White silkscreen, Lead-Free HASL, 1 oz outer Cu, Tented vias, Remove Mark, Flying Probe Fully Test, IPC Class 2, Require Full Quantity, 24 h PCBA-only build time (`$4.00` eng + `$1.80` board + `$1.20` surface finish).
+- **Economic-PCBA sub-order `SMT026112960753` (`$28.84`):** 5 pcs, Top Side, Tooling holes **Added by JLCPCB** (no edge rails, depaneling unticked), **Confirm Parts Placement: Yes** (`$0.45`), 1–2 days build time (`$8.24` setup + `$1.55` stencil + `$11.37` parts [`C315909` ×20 `$10.86`, `C7429674` ×6 `$0.51`] + `$6.18` 2× Extended fee + `$0.14` SMT assembly + `$0.45` placement confirmation + `$0.91` N₂ reflow).
+- **BOM & 3D placement verification:** `5/5` placements matched automatically (`0` unselected); JLCPCB's live 3D Component Placements preview showed `J1` (`C7429674`) with its white mating mouth pointing `+Y` (up toward `TOP`/`S4`), tails centered downward on pads, hold-down tabs centered on `SH1`/`SH2`, and `S1`–`S4` (`C315909`) centered vertically on their `1.2 × 2.5 mm` pads (`0` manual rotations needed).
+- **Shipping & total paid:** `$35.84` merch + `$34.61` FedEx Express (DDP) + `$12.55` customs duties & taxes + `$17.74` duty & tax disbursement fee + `$5.10` sales tax = **`$105.84`** (paid 2026-11-29; Product Description `Liquid Level Sensor - HS Code 902690`).
