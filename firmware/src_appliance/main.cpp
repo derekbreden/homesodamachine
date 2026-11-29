@@ -18,6 +18,8 @@
 #include "rtc.h"
 #include "sound.h"
 #include "settings.h"
+#include "wifi_policy.h"
+#include "wifi_store.h"
 #include "proto_msg.h"   // the channel numbers and the prime ceiling the glass uses
 
 // ════════════════════════════════════════════════════════════
@@ -125,6 +127,7 @@ void setup() {
     versionsBegin();
     flavorBegin();
     settingsBegin();
+    wifiStoreBegin();
     idleBegin();
 
     // The clock quiet hours reads. Without it soundInQuietHours() is false for
@@ -186,6 +189,7 @@ void loop() {
     linkService();      // J9 frames in, replies out
     faucetLinkService();// J3 frames in, replies out
     settingsService(); // stamped changes out; value snapshots persist only idle and quiet
+    wifiStoreService(machineState() == ST_IDLE && !soundBusy());
     versionsService();  // ask each display what it is running
     soundService();     // U8's step boundaries — nothing here blocks, and it must
                         // run every pass: LEDC keeps oscillating on its own, so a
@@ -277,7 +281,7 @@ void loop() {
         if (c == '\r' || c == '\n') {
             if (line.length()) { console(line); Serial.print("\n> "); }
             line = "";
-        } else if (line.length() < 64) {
+        } else if (line.length() < 128) {
             line += c;
         }
     }
@@ -441,7 +445,8 @@ static void help() {
     Serial.println("  trust yes|no      answer the trust ask that is up, as a tap on a display would");
     Serial.println("  images            what pictures each display holds; 'images sync' reconciles now,");
     Serial.println("                    'images erase|relay|test <slot>' act on one");
-    Serial.println("  wifi [on|off|<KB>[q]]   the radio bench: the enclosure sinks, the faucet sends");
+    Serial.println("  wifi [status|scan|connect <ssid> [pass]|forget]   home Wi-Fi over the faucet radio");
+    Serial.println("  wifi on|off|live|<KB>[q]   the radio bench: the enclosure sinks, the faucet sends");
     Serial.println("  bench j3 [<KB>]   push at J3 as fast as its window will take frames");
     Serial.println("  help              this");
     Serial.println("\n  The enclosure opens prime mode for one flavor. Either display can then");
@@ -678,14 +683,99 @@ static void cmdRtc(const String &line) {
     Serial.printf("  quiet hours %s read this clock\n", rtcValid() ? "can" : "CANNOT");
 }
 
-// ── The radio bench ───────────────────────────────────────────────────────
-// Both displays carry a WiFi radio that no product path uses, and the wired
-// links carry every image the machine has to move. This measures the one
-// against the other: the enclosure sinks, the faucet sends, and the main board
-// is not on the path it is timing.
+// ── Home Wi-Fi and the radio bench ────────────────────────────────────────
+// Home Wi-Fi uses the faucet display's 2.4 GHz radio with durable credentials
+// held on this board; the bench subcommands (on|off|live|<KB>[q]) stand up the
+// enclosure SoftAP and time a direct faucet-to-enclosure transfer.
+static uint32_t nextConsoleWifiToken() {
+    static uint32_t token = 0x80000000UL;
+    if (++token == 0) token = 0x80000001UL;
+    return token;
+}
+
+static void cmdWifiConnect(const String &args) {
+    const char *s = args.c_str();
+    const size_t n = args.length();
+    size_t pos = 0;
+    while (pos < n && s[pos] == ' ') ++pos;
+    if (pos >= n) {
+        Serial.println("\nusage: wifi connect <ssid|\"ssid with spaces\"> [password]");
+        return;
+    }
+
+    size_t ssidStart = 0;
+    size_t ssidLen = 0;
+    if (s[pos] == '"') {
+        ++pos;
+        ssidStart = pos;
+        while (pos < n && s[pos] != '"') ++pos;
+        if (pos >= n) {
+            Serial.println("\n[wifi] missing closing quote on SSID");
+            return;
+        }
+        ssidLen = pos - ssidStart;
+        ++pos;
+        if (pos < n && s[pos] != ' ') {
+            Serial.println("\nusage: wifi connect <ssid|\"ssid with spaces\"> [password]");
+            return;
+        }
+    } else {
+        ssidStart = pos;
+        while (pos < n && s[pos] != ' ') ++pos;
+        ssidLen = pos - ssidStart;
+    }
+
+    if (ssidLen == 0 || ssidLen > WIFI_SSID_MAX) {
+        Serial.printf("\n[wifi] SSID must be 1..%u characters\n", static_cast<unsigned>(WIFI_SSID_MAX));
+        return;
+    }
+
+    while (pos < n && s[pos] == ' ') ++pos;
+    const size_t passLen = n - pos;
+    if (passLen > WIFI_PASS_MAX) {
+        Serial.printf("\n[wifi] password must be at most %u characters\n", static_cast<unsigned>(WIFI_PASS_MAX));
+        return;
+    }
+
+    WifiConnectPayload req{};
+    req.token = nextConsoleWifiToken();
+    req.flags = 0;
+    memcpy(req.ssid, s + ssidStart, ssidLen);
+    req.ssid[ssidLen] = '\0';
+    if (passLen > 0) {
+        memcpy(req.pass, s + pos, passLen);
+        req.pass[passLen] = '\0';
+    }
+
+    if (!wifi_policy::validSsid(req.ssid) || !wifi_policy::validPassword(req.pass)) {
+        Serial.println("\n[wifi] invalid SSID or password characters");
+        return;
+    }
+
+    if (!wifiStoreConnect(req)) {
+        Serial.println(faucetLinkConnected()
+                           ? "\n[wifi] J3 would not take connect request"
+                           : "\n[wifi] faucet radio offline — cannot connect");
+        return;
+    }
+    Serial.printf("\n[wifi] joining '%s'%s...\n", req.ssid, passLen ? "" : " (open)");
+}
+
 static void cmdWifi(const String &line) {
     String rest = line.substring(4);
     rest.trim();
+
+    if (!rest.length() || rest == "status") { wifiStorePrintStatus(); return; }
+    if (rest == "scan") { wifiStoreConsoleScan(); return; }
+    if (rest == "forget") {
+        wifiStoreForget(WIFI_FORGET_ALL);
+        Serial.println("\n[wifi] credentials cleared; Wi-Fi off");
+        return;
+    }
+    if (rest == "connect" || rest.startsWith("connect ")) {
+        cmdWifiConnect(rest.length() > 7 ? rest.substring(7) : String(""));
+        return;
+    }
 
     // Raising the AP is a main-board-originated frame on J9 and it retries, so
     // this call can hold the loop for seconds. Nothing that stops a pump runs
@@ -704,8 +794,11 @@ static void cmdWifi(const String &line) {
     bool quiet = rest.endsWith("q");
     if (quiet) { rest = rest.substring(0, rest.length() - 1); rest.trim(); }
 
-    uint32_t kb = rest.length() ? (uint32_t)rest.toInt() : 1024;
-    if (kb < 1 || kb > 16384) { Serial.println("\nusage: wifi [on|off|<KB>[q]]"); return; }
+    uint32_t kb = (quiet && !rest.length()) ? 1024 : (uint32_t)rest.toInt();
+    if (kb < 1 || kb > 16384) {
+        Serial.println("\nusage: wifi [status|scan|connect <ssid> [pass]|forget|on|off|live|<KB>[q]]");
+        return;
+    }
     const uint32_t bytes = kb * 1024UL;
 
     if (!linkWifiAp(true)) return;
@@ -901,7 +994,7 @@ static void reconcileService() {
     // running at 921600, to the same two boards. A difference the machine sees
     // mid-update is one it is about to be told a new answer for anyway, so the
     // repair costs a firmware image and buys nothing.
-    if (otaBusy()) return;
+    if (otaBusy() || wifiStoreUserBusy()) return;
     if ((long)(millis() - reconcileAt) < 0) return;
 
     if (!reconcileAskedAt) {
@@ -961,7 +1054,7 @@ static void reconcileService() {
 }
 
 static void relayService() {
-    if (!relayOwed || (long)(millis() - relayDueAt) < 0) return;
+    if (!relayOwed || wifiStoreUserBusy() || (long)(millis() - relayDueAt) < 0) return;
 
     uint8_t slot = 0;
     while (slot < FLAVOR_ART_CUSTOM && !(relayOwed & (1u << slot))) ++slot;
@@ -1264,7 +1357,7 @@ static void console(const String &line) {
         reconcileAt = millis();
         return;
     }
-    if (line.startsWith("wifi"))   { cmdWifi(line); return; }
+    if (line == "wifi" || line.startsWith("wifi ")) { cmdWifi(line); return; }
     if (line.startsWith("bench"))  { cmdBench(line); return; }
     if (line == "versions")        { versionsConsole(); return; }
 

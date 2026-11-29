@@ -394,9 +394,11 @@ the pane's one control.
 
 **Settings** opens to the right of the flavor rail. **Temperature unit** offers **°F** and
 **°C** directly below the cooling card. Its Back band returns to On tap.
-**Wi-Fi** opens a typing preview of network selection and full-screen text entry while leaving the
-Wi-Fi radio off. **Water & sensors** opens the detail view, where **‹ Settings** returns to the
-overview. All three views keep the live rail button highlighted.
+**Wi-Fi** scans nearby 2.4 GHz networks on the faucet display's radio, joins secured or open
+networks through the full-screen keyboard (or **Other network...**), shows live connection status,
+IP address and signal strength, and lets the user forget a saved network. **Water & sensors**
+opens the detail view, where **‹ Settings** returns to the overview. All three views keep the live
+rail button highlighted.
 
 | Page | Contents |
 |---|---|
@@ -407,7 +409,7 @@ overview. All three views keep the live rail button highlighted.
 | Prime | shared main-board session and Hold to prime |
 | Clean | three rinse cycles, authoritative progress and Stop |
 | Settings | tank wall temperature, cooling state, temperature unit, Wi-Fi, Water & sensors, Move the machine, and Forget trusted phones |
-| Wi-Fi | sample network list, Other network entry, and a full-screen QWERTY/number/symbol keyboard preview |
+| Wi-Fi | live 2.4 GHz network list with signal bars and locks, connected IP/signal card, Other network entry, Forget confirmation, and full-screen QWERTY/number/symbol keyboard |
 | Water & sensors | labeled level-switch diagram, tank wall and cooling coil readings, probe count, and water refill status |
 
 Ratios appear only on the Ratio page. Image assignments and ratios are saved by the

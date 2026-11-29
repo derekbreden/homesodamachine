@@ -6,6 +6,7 @@
 #include "base_link.h"
 #include "ble_link.h"
 #include "image_store.h"
+#include "wifi_sta.h"
 
 // The bytes themselves are not the point, so they are never allocated: one 8 KB
 // pattern buffer is written over and over. What is measured is the link, and a
@@ -15,6 +16,7 @@ static const size_t SEND_BUF = 8192;
 static TaskHandle_t pushTask = nullptr;
 static volatile bool running = false;
 static volatile bool ready = false;
+static volatile bool radioOwned = false;
 static WifiPushResultPayload result;
 static uint32_t wantBytes = 0;
 static bool quietBle = false;
@@ -39,6 +41,15 @@ static void pushLoop(void *) {
   WifiPushResultPayload r{};
   r.channel = WIFI_BENCH_CHANNEL;
 
+  wifiStaSuspend(true);
+  {
+    const uint32_t suspendWaitStart = millis();
+    while (!wifiStaIsSuspendedReady() && millis() - suspendWaitStart < 2000) {
+      vTaskDelay(pdMS_TO_TICKS(10));
+    }
+  }
+  radioOwned = true;
+
   const uint32_t t0 = millis();
   WiFi.mode(WIFI_STA);
   WiFi.setSleep(false);   // power save adds beacon-interval latency to every write
@@ -48,6 +59,8 @@ static void pushLoop(void *) {
     if (millis() - t0 > 20000) {
       WiFi.disconnect(true);
       WiFi.mode(WIFI_OFF);
+      radioOwned = false;
+      wifiStaSuspend(false);
       finish(WIFI_BENCH_ERR_JOIN, r);
       vTaskDelete(nullptr);
       return;
@@ -61,6 +74,8 @@ static void pushLoop(void *) {
   if (!buf) {
     WiFi.disconnect(true);
     WiFi.mode(WIFI_OFF);
+    radioOwned = false;
+    wifiStaSuspend(false);
     finish(WIFI_BENCH_ERR_WRITE, r);
     vTaskDelete(nullptr);
     return;
@@ -74,6 +89,8 @@ static void pushLoop(void *) {
     free(buf);
     WiFi.disconnect(true);
     WiFi.mode(WIFI_OFF);
+    radioOwned = false;
+    wifiStaSuspend(false);
     r.connectMs = millis() - tc;
     finish(WIFI_BENCH_ERR_CONNECT, r);
     vTaskDelete(nullptr);
@@ -202,8 +219,12 @@ void wifiBenchTakeResult(WifiPushResultPayload &out) {
 
 void wifiBenchRelease() {
   if (running) return;
-  WiFi.disconnect(true);
-  WiFi.mode(WIFI_OFF);
+  if (radioOwned) {
+    WiFi.disconnect(true);
+    WiFi.mode(WIFI_OFF);
+    radioOwned = false;
+  }
+  wifiStaSuspend(false);
   if (quietBle) { bleLinkQuiet(false); quietBle = false; }
   sendImage = false;
 }

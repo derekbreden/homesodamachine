@@ -1155,6 +1155,98 @@ struct __attribute__((packed)) RatioSessionStatePayload {
 static_assert(sizeof(RatioSessionRequestPayload) == 6, "ratio session request wire layout drift");
 static_assert(sizeof(RatioSessionStatePayload) == 8, "ratio session state wire layout drift");
 
+// ── Home Wi-Fi ───────────────────────────────────────────────────────────
+// The faucet display carries the 2.4 GHz radio in open air above the counter.
+// The main board keeps the durable credentials in NVS, caches radio state and
+// scan results, and bridges J9 (enclosure Settings UI) to J3 (faucet radio).
+constexpr uint8_t MSG_WIFI_STATUS_REQ     = 0x7F;  // empty: request WifiStatusPayload
+constexpr uint8_t MSG_RESP_WIFI_STATUS    = 0x80;  // WifiStatusPayload
+constexpr uint8_t MSG_WIFI_SCAN_REQ       = 0x81;  // empty: start fresh 2.4 GHz scan
+constexpr uint8_t MSG_WIFI_SCAN_GET       = 0x82;  // WifiScanGetPayload: fetch scan item i
+constexpr uint8_t MSG_RESP_WIFI_SCAN_ITEM = 0x83;  // WifiScanItemPayload
+constexpr uint8_t MSG_WIFI_CONNECT        = 0x84;  // WifiConnectPayload
+constexpr uint8_t MSG_WIFI_FORGET         = 0x85;  // WifiForgetPayload
+
+constexpr uint8_t WIFI_SSID_MAX = 32;
+constexpr uint8_t WIFI_PASS_MAX = 63;
+constexpr uint8_t WIFI_SCAN_MAX = 8;
+
+constexpr uint8_t WIFI_STATE_OFF        = 0;  // unconfigured / radio powered off
+constexpr uint8_t WIFI_STATE_CONNECTING = 1;  // associating or waiting for DHCP
+constexpr uint8_t WIFI_STATE_CONNECTED  = 2;  // associated with IPv4 address
+constexpr uint8_t WIFI_STATE_FAILED     = 3;  // attempt failed (see err)
+constexpr uint8_t WIFI_STATE_SUSPENDED  = 4;  // paused briefly for custom-image relay
+
+constexpr uint8_t WIFI_ERR_NONE           = 0;
+constexpr uint8_t WIFI_ERR_WRONG_PASSWORD = 1;
+constexpr uint8_t WIFI_ERR_NOT_FOUND      = 2;
+constexpr uint8_t WIFI_ERR_NO_IP          = 3;
+constexpr uint8_t WIFI_ERR_UNSUPPORTED    = 4;
+constexpr uint8_t WIFI_ERR_JOIN_FAILED    = 5;
+constexpr uint8_t WIFI_ERR_NO_RADIO       = 6;  // faucet display offline on J3
+constexpr uint8_t WIFI_ERR_BUSY           = 7;  // radio busy with picture transfer
+
+constexpr uint8_t WIFI_SEC_OPEN       = 0;
+constexpr uint8_t WIFI_SEC_PSK        = 1;  // WPA / WPA2 / WPA3-PSK
+constexpr uint8_t WIFI_SEC_ENTERPRISE = 2;  // 802.1X enterprise (unsupported)
+
+constexpr uint8_t WIFI_ST_F_RADIO_UP    = 1 << 0;  // faucet radio reachable on J3
+constexpr uint8_t WIFI_ST_F_CONFIGURED  = 1 << 1;  // main board holds saved credentials
+constexpr uint8_t WIFI_ST_F_SCANNING    = 1 << 2;  // 2.4 GHz scan running
+constexpr uint8_t WIFI_ST_F_RECONNECT   = 1 << 3;  // auto-reconnecting saved network
+constexpr uint8_t WIFI_ST_F_STORAGE_ERR = 1 << 4;  // main board NVS write failed
+
+constexpr uint8_t WIFI_CONN_F_AUTO = 1 << 0;  // silent boot/reconnect push from main board
+
+constexpr uint8_t WIFI_FORGET_ALL         = 0;  // clear saved creds & power off Wi-Fi
+constexpr uint8_t WIFI_FORGET_CANCEL_ONLY = 1;  // cancel active attempt; restore saved if any
+
+struct __attribute__((packed)) WifiStatusPayload {
+  uint8_t  state;                     // WIFI_STATE_*
+  uint8_t  err;                       // WIFI_ERR_*
+  uint8_t  flags;                     // WIFI_ST_F_*
+  int8_t   rssi;                      // dBm when connected, else 0
+  uint8_t  channel;                   // 1..14 when connected, else 0
+  uint8_t  scanGen;                   // increments on each completed scan
+  uint8_t  scanCount;                 // 0..WIFI_SCAN_MAX valid items for scanGen
+  uint8_t  reserved;
+  uint32_t ip;                        // IPv4 address (network order, as IPAddress uint32_t)
+  uint32_t attemptToken;              // echoes WifiConnectPayload::token
+  char     ssid[WIFI_SSID_MAX + 1];   // active/connected/saved SSID, NUL-terminated
+};
+
+struct __attribute__((packed)) WifiScanGetPayload {
+  uint8_t index;
+};
+
+struct __attribute__((packed)) WifiScanItemPayload {
+  uint8_t scanGen;
+  uint8_t index;
+  uint8_t count;
+  uint8_t auth;                       // WIFI_SEC_*
+  int8_t  rssi;
+  uint8_t channel;
+  char    ssid[WIFI_SSID_MAX + 1];    // NUL-terminated
+};
+
+struct __attribute__((packed)) WifiConnectPayload {
+  uint32_t token;                     // non-zero user attempt id; 0 for silent auto-connect
+  uint8_t  flags;                     // WIFI_CONN_F_*
+  uint8_t  reserved[3];
+  char     ssid[WIFI_SSID_MAX + 1];   // NUL-terminated
+  char     pass[WIFI_PASS_MAX + 1];   // NUL-terminated (empty for open networks)
+};
+
+struct __attribute__((packed)) WifiForgetPayload {
+  uint8_t mode;                       // WIFI_FORGET_*
+};
+
+static_assert(sizeof(WifiStatusPayload) == 49, "wifi status wire layout drift");
+static_assert(sizeof(WifiScanGetPayload) == 1, "wifi scan get wire layout drift");
+static_assert(sizeof(WifiScanItemPayload) == 39, "wifi scan item wire layout drift");
+static_assert(sizeof(WifiConnectPayload) == 105, "wifi connect wire layout drift");
+static_assert(sizeof(WifiForgetPayload) == 1, "wifi forget wire layout drift");
+
 // ── The radio bench ──────────────────────────────────────────────────────
 // The enclosure display raises the access point and sinks the bytes; the
 // faucet joins it and sends them. Both ends carry the same credentials rather

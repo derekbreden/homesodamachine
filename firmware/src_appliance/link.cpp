@@ -15,6 +15,7 @@
 #include "rs485_echo.h"
 #include "sound.h"
 #include "settings.h"
+#include "wifi_store.h"
 
 // The wire ids in proto_msg.h and the SoundId enum in lib/sound are two halves of
 // one contract, and this is the seam that translates between them. Asserting the
@@ -421,7 +422,55 @@ static void dispatch(HdlcLink *link, const uint8_t *frame, uint16_t len) {
     // next — a refusal, a chime — outranks PRIO_UI and pre-empts it.
     if (isUserAction(type)) soundPlay(SND_TICK);
     // A press is presence whether or not it also asked for something.
-    if (isUserAction(type) || type == MSG_SOUND_PLAY || type == MSG_TOUCH) idleTouched();
+    if (isUserAction(type) || type == MSG_SOUND_PLAY || type == MSG_TOUCH ||
+        type == MSG_WIFI_SCAN_REQ || type == MSG_WIFI_CONNECT || type == MSG_WIFI_FORGET)
+        idleTouched();
+
+    if (type == MSG_WIFI_STATUS_REQ) {
+        WifiStatusPayload st{};
+        wifiStoreFillStatus(st);
+        link->send(MSG_RESP_WIFI_STATUS, &st, sizeof(st));
+        return;
+    }
+
+    if (type == MSG_WIFI_SCAN_REQ) {
+        wifiStoreRequestScan();
+        WifiStatusPayload st{};
+        wifiStoreFillStatus(st);
+        link->send(MSG_RESP_WIFI_STATUS, &st, sizeof(st));
+        return;
+    }
+
+    if (type == MSG_WIFI_SCAN_GET && plen >= sizeof(WifiScanGetPayload)) {
+        WifiScanGetPayload req;
+        memcpy(&req, payload, sizeof(req));
+        WifiScanItemPayload item{};
+        wifiStoreGetScanItem(req.index, item);
+        link->send(MSG_RESP_WIFI_SCAN_ITEM, &item, sizeof(item));
+        return;
+    }
+
+    if (type == MSG_WIFI_CONNECT && plen >= sizeof(WifiConnectPayload)) {
+        WifiConnectPayload req;
+        memcpy(&req, payload, sizeof(req));
+        req.ssid[WIFI_SSID_MAX] = '\0';
+        req.pass[WIFI_PASS_MAX] = '\0';
+        wifiStoreConnect(req);
+        WifiStatusPayload st{};
+        wifiStoreFillStatus(st);
+        link->send(MSG_RESP_WIFI_STATUS, &st, sizeof(st));
+        return;
+    }
+
+    if (type == MSG_WIFI_FORGET && plen >= sizeof(WifiForgetPayload)) {
+        WifiForgetPayload req;
+        memcpy(&req, payload, sizeof(req));
+        wifiStoreForget(req.mode);
+        WifiStatusPayload st{};
+        wifiStoreFillStatus(st);
+        link->send(MSG_RESP_WIFI_STATUS, &st, sizeof(st));
+        return;
+    }
 
     if (type == MSG_SETTING_GET || type == MSG_SETTING_SET_IF) {
         uint8_t answer[SETTING_STATE_HEADER_SIZE + SETTING_VALUE_MAX];

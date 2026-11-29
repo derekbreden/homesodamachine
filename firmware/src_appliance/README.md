@@ -378,7 +378,7 @@ pio device monitor -e appliance
 | `identity [<name>]` | the model and unit a scanning phone sees, and what to call this one |
 | `ble` | the radio, asked of the display that has it |
 | `images` | what pictures each display holds; `images sync` reconciles now, `images erase\|relay\|test <slot>` act on one |
-| `wifi [on\|off\|<KB>[q]]` | the radio bench: the enclosure sinks, the faucet sends |
+| `wifi [status\|scan\|connect <ssid> [pass]\|forget]` | home Wi-Fi state, 2.4 GHz scan, join (persisted in NVS on success), and forget via the faucet radio; `wifi on\|off\|live\|<KB>[q]` runs the inter-display radio bench |
 | `bench j3 [<KB>]` | push at J3 as fast as its window will take frames |
 
 `ping` separates the main board's half of J9 from the far end. U7's `/RE` is tied to GND, so a
