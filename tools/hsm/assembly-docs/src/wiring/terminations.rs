@@ -65,12 +65,36 @@ pub fn inputs(
         colour: Colour::Srgb([0.32, 0.55, 0.30]),
     });
     records.insert(name.into(), json!({"kind":"M3 closed-ring earth terminal for solid 16 AWG","terminal_ids":["carbonator.PE"],"attachment":"cold-core/carbonator-tube","status":"Nominal ring envelope and rim clamp datums; terminal selection and physical fit pending","tongue_thickness_mm":bond.ring_tongue_thickness_mm,"barrel_diameter_mm":bond.ring_barrel_diameter_mm,"barrel_length_mm":bond.ring_barrel_length_mm}));
-    for header in ["J1", "J2", "J3", "J4", "J5", "J6", "J7", "J9", "J11", "J13"] {
-        let mut pins = terminals
-            .iter()
-            .filter(|(id, _)| id.starts_with(&format!("{header}.")))
-            .map(|(_, v)| v)
-            .collect::<Vec<_>>();
+    let mut xh_headers: BTreeMap<String, Vec<&terminals::Terminal>> = BTreeMap::new();
+    for (id, terminal) in terminals {
+        if terminal.kind != "JST-XH" {
+            continue;
+        }
+        let header = id
+            .split_once('.')
+            .with_context(|| format!("JST-XH terminal id missing header prefix: {id}"))?
+            .0;
+        xh_headers
+            .entry(header.to_owned())
+            .or_default()
+            .push(terminal);
+    }
+    let mut xh_headers = xh_headers.into_iter().collect::<Vec<_>>();
+    xh_headers.sort_by(|(a, _), (b, _)| {
+        let board_num = |h: &str| h.strip_prefix('J').and_then(|s| s.parse::<u32>().ok());
+        match (board_num(a), board_num(b)) {
+            (Some(na), Some(nb)) => na.cmp(&nb),
+            (Some(_), None) => std::cmp::Ordering::Less,
+            (None, Some(_)) => std::cmp::Ordering::Greater,
+            (None, None) => a.cmp(b),
+        }
+    });
+    for (header, mut pins) in xh_headers {
+        ensure!(
+            pins.len() >= 2,
+            "JST-XH header {header} has fewer than 2 pins ({})",
+            pins.len()
+        );
         pins.sort_by_key(|p| p.pin.parse::<i64>().unwrap());
         let first = pins.first().context("connector pins")?;
         let last = pins.last().unwrap();
@@ -97,8 +121,30 @@ pub fn inputs(
             },
             colour: Colour::Srgb([0.86, 0.85, 0.79]),
         });
-        let mating=pins.iter().map(|p|(p.id.as_str(),json!({"part":p.part,"point":p.point,"outward":p.outward,"pin":p.pin}))).collect::<BTreeMap<_,_>>();
-        records.insert(name, json!({"kind":"JST-XH housing envelope","housing":format!("XHP-{}",pins.len()),"dimensions_mm":[width,5.7,7.5],"assembled_height_above_board_mm":9.8,"source":"https://www.jst-mfg.com/product/pdf/eng/eXH.pdf","status":"nominal envelope; latch detail and on-hand clone fit unqualified","terminal_ids":pins.iter().map(|p|p.id.clone()).collect::<Vec<_>>(),"mating_terminals":mating}));
+        let mating = pins
+            .iter()
+            .map(|p| {
+                (
+                    p.id.as_str(),
+                    json!({"part":p.part,"point":p.point,"outward":p.outward,"pin":p.pin}),
+                )
+            })
+            .collect::<BTreeMap<_, _>>();
+        let mut record = json!({
+            "kind": "JST-XH housing envelope",
+            "housing": format!("XHP-{}", pins.len()),
+            "dimensions_mm": [width, 5.7, 7.5],
+            "source": "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf",
+            "status": "nominal envelope; latch detail and on-hand clone fit unqualified",
+            "terminal_ids": pins.iter().map(|p| p.id.clone()).collect::<Vec<_>>(),
+            "mating_terminals": mating,
+        });
+        if first.part == "pcba" {
+            record["assembled_height_above_board_mm"] = json!(9.8);
+        } else {
+            record["assembled_depth_mm"] = json!(14.3);
+        }
+        records.insert(name, record);
     }
     for (label, lead) in &at.fuse_leads {
         let segments = model::rounded(&lead.points_mm, lead.bend_radius_mm, true, 0.44)?;

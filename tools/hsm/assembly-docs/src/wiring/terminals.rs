@@ -827,7 +827,7 @@ fn sensors(src: &Sources, at: &mut State, root: &Path) -> Result<()> {
         let (lo, hi) = at.part(&name)?.bounds()?;
         let c = at.part(&name)?.centre()?;
         let wire_y = if side_sign > 0. { lo[1] + 4.30 } else { hi[1] - 4.30 };
-        let wire_z = lo[2] + 149.30; // shell Z = 13.20 + 149.30 = 162.50 mm (mated XHP-5 exit)
+        let wire_z = lo[2] + 145.55; // shell Z = 13.20 + 145.55 = 158.75 mm (mated XHP-5 exit: 2.80 mm past J1 mouth, 4.70 mm seated)
         for &(label, board_x, pin) in &STICK_PINS {
             put(
                 at,

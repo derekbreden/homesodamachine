@@ -41,11 +41,13 @@ the screw-head direction. The tilted display and vertical pump motors retain
 their own reference frames. Their terminal locations remain explicitly
 unlocated; the shared passage describes proposed installed wire dressing.
 
-The ten XH housings use nominal dimensions from the
+The twelve XH housings (`J1`–`J7`, `J9`, `J11`, `J13` on `pcba`, plus `J1` on
+`reed-stick-a` and `reed-stick-b`) use nominal dimensions from the
 [JST XH drawing](https://www.jst-mfg.com/product/pdf/eng/eXH.pdf): 2.5 mm pitch,
-5.7 mm depth, 7.5 mm housing height and 9.8 mm assembled height above the board.
-Their outer profiles and wire throats are layout envelopes; latch details and the
-on-hand copies' fit are unmeasured.
+5.7 mm depth, 7.5 mm housing length, 9.8 mm assembled height above the board on
+vertical main-board headers and 14.3 mm mated length on the right-angle
+reed-stick headers. Their outer profiles and wire throats are layout envelopes;
+latch details and the on-hand copies' fit are unmeasured.
 
 The four J13 conductors leave the board stacked 1.9 mm apart, over the J6 leads
 and west of the Y-B stem elbow. They cross front-top's common rear electrical
@@ -87,12 +89,19 @@ allowances do not establish a reason to change the surrounding hardware.
 
 The two temperature probes' bare leads and the carbonator reeds' leads terminate
 at proposed insulated splice regions outside the coil. Their detailed bare-lead
-dressing remains part of device integration. The reservoir columns carry four
-signals and one continuous common, with insulated local taps. The carbonator's
-reed pair also shares one common. Each reservoir column's common is a straight
-spine beside the reeds, with short local soldered taps.
+dressing remains part of device integration. The carbonator's reed pair shares
+one common.
 
-Each reservoir carries four switches in corbeled seats and five insulated conductors in the neighbouring groove. The sleeved taps, glass and groove sit under 3M 425. The free conductors rise through the foam. A’s leads pass through the equipment lid and turn above it. B’s leads exit the fore shell window and rise outside the shell. Its four signals terminate at J7 and its common at `wago-reeds-b`. [Reservoir seats and exits](../printed-parts/cold-core/reservoir/level-sensing.md)
+Each flavor reservoir carries a drop-in SMD reed-stick PCBA (`HSM-0588`) seated
+in integral PETG C-rails on its dry wall, with a right-angle 5-pin SMD JST-XH
+header (`J1`, `C7429674`) pointing upward. Five insulated 22 AWG conductors crimp
+into a mated `XHP-5` housing (`terminal-reed-stick-a`, `terminal-reed-stick-b`)
+carrying four level signals and one common return directly from each stick. The
+free conductors rise through the foam. A's leads pass through the equipment lid
+to `J6`. B's leads exit through the flush-front dovetailed potting boss in the
+fore shell wall (sealed with GE Advanced Silicone 2 before pouring) and rise
+outside the shell; its four signals terminate at `J7` and its common at
+`wago-reeds-b`. [Reservoir level sensing](../printed-parts/cold-core/reservoir/level-sensing.md)
 
 The temperature bus has one shared three-conductor path between probes.
 The incoming V/DATA/GND leads feed the coil probe first, then continue to the
@@ -100,14 +109,11 @@ carbonator-wall probe. The coil-side route turns aft below the PRV vent at
 world Z184, then rises at Y347 to the shared riser. Its tangential splice rows
 are proposed harness joints; they do not specify the TO-92 package pin order.
 
-Reservoir B's fore side window has a nominal 8 × 6 mm clear cable opening at
-appliance Z227.4–233.4. Its self-supporting roof peaks at Z241.65, below the
-Z245.85 shell rim. Mask the complete opening for the pour. Feed its individual
-free wire ends
-through the window before fitting their lid-side terminations. For column
-service, free those conductors from their lid-side terminations and feed the
-ends back through the window before lifting the column from its dry channel.
-The column does not pass through the side window.
+Reservoir B's fore shell wall carries a flush-front dovetailed potting boss at
+appliance Z227.4–233.4. Feed the five free lead ends through the boss and pack
+its interior with silicone before pouring the foam; fit the lid-side `J7`
+housing and `wago-reeds-b` junction after threading. The reed sticks and harness
+runs below the foam surface are permanent after cure.
 
 The shared west-side `sensor-cable` loom at world X−48/Y347 carries seven
 conductors: the three temperature-bus leads, CLO, CHI, their continuous common
@@ -196,7 +202,7 @@ hsm where wire-
 The returned identities locate conductor bodies for `hsm gap`, `hsm overlap` or a saved
 `tools/inspect-part.mjs` inspection. These run when the current question needs them.
 
-The installed graph contains 100 conductor routes. Its twelve WAGOs comprise
+The installed graph contains 94 conductor routes. Its twelve WAGOs comprise
 ten 221-413 connectors and the two manifold commons, one 221-415 and one
 221-420. Three 221-413 joins finish the compressor hot, compressor neutral and
 pump-positive branches beneath the removable funnel frame. Each has two
