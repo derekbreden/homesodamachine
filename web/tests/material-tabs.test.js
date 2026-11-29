@@ -30,3 +30,12 @@ test("fitted clearances have a Fit material view route with host and legacy alia
   assert.equal(materialHash("HSM-0050", { view: "clearances" }), "material:HSM-0050?view=fit");
   assert.equal(materialHash("HSM-0050", { tab: "clearances" }), "material:HSM-0050?view=fit");
 });
+
+test("physics simulations carry Sim view routes with optional event and scenario", () => {
+  assert.equal(materialHash("HSM-0042", { view: "sim" }), "material:HSM-0042?view=sim");
+  assert.equal(
+    materialHash("HSM-0020", { view: "sim", simId: "condensation", simCase: "post_pour" }),
+    "material:HSM-0020?view=sim&sim=condensation&case=post_pour",
+  );
+  assert.equal(materialHash("HSM-0020", { simId: "condensation" }), "material:HSM-0020");
+});

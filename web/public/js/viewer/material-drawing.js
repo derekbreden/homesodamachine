@@ -4,6 +4,7 @@ import { HSM_EVENTS } from "/contracts/client-events.js";
 import { materialHash, openMaterial } from "./material-nav.js";
 import { mountMaterialBench } from "./material-bench.js";
 import { modelForMaterial } from "/contracts/materials.js";
+import { simsForMaterial } from "/contracts/material-sims.js";
 import { clearSurfaceViews } from "./surface-actions.js";
 
 const button = (text, label) => {
@@ -23,7 +24,8 @@ export function mountMaterialDrawing(wrapper, { hideMaterials, recordOnly = fals
   const model = button(recordOnly ? "Material" : "3D"), drawing = button("Drawing"), print = button("Print"), pcb = button("PCB");
   const bench = button("Bench", "Bench photos");
   const clearances = button("Fit", "Fitted clearances"); clearances.className = "clearances-mode";
-  const modes = { model, drawing, print, pcb, bench, fit: clearances };
+  const sim = button("Sim", "Physics simulation"); sim.className = "sim-mode";
+  const modes = { model, drawing, print, pcb, bench, fit: clearances, sim };
   for (const [name, control] of Object.entries(modes)) control.setAttribute("aria-pressed", String(name === "model"));
   switcher.append(model);
   workspace.querySelector(".cad-view-slot").append(switcher);
@@ -60,7 +62,8 @@ export function mountMaterialDrawing(wrapper, { hideMaterials, recordOnly = fals
   let board = null, boardView = null;
   let benchMaterial = null, benchView = null;
   let fitMaterial = null, fitCatalog = null, fits = [], wagoFit = null, fitView = null, fitRequest = null;
-  const syncSwitcher = () => { switcher.hidden = !selected && !replay && !board && !benchMaterial && !fits.length && !wagoFit; };
+  let simMaterial = null, simEntries = [], simView = null, simRequest = null;
+  const syncSwitcher = () => { switcher.hidden = !selected && !replay && !board && !benchMaterial && !fits.length && !wagoFit && !simEntries.length; };
   const usesLiveScene = () => mode === "model" || mode === "bench" || (mode === "fit" && !!wagoFit);
   const command = (command, extra = {}) => frame?.contentWindow?.postMessage({
     type: HSM_EVENTS.DOCUMENT_COMMAND, command, ...extra,
@@ -73,7 +76,7 @@ export function mountMaterialDrawing(wrapper, { hideMaterials, recordOnly = fals
   function show(nextMode) {
     if (mode === nextMode) return false;
     clearSurfaceViews();
-    const linkedMaterial = mode === "fit" ? fitMaterial : mode === "bench" ? benchMaterial : null;
+    const linkedMaterial = mode === "fit" ? fitMaterial : mode === "bench" ? benchMaterial : mode === "sim" ? simMaterial : null;
     if (linkedMaterial) {
       const [identity, query] = location.hash.slice(1).split("?");
       const currentView = new URLSearchParams(query).get("view");
@@ -86,6 +89,9 @@ export function mountMaterialDrawing(wrapper, { hideMaterials, recordOnly = fals
       fitView?.dispose(); fitView = null;
     } else if (mode === "bench") {
       benchView?.dispose(); benchView = null;
+    } else if (mode === "sim") {
+      simRequest?.abort(); simRequest = null;
+      simView?.dispose(); simView = null;
     }
     mode = nextMode;
     menu.open = false;
@@ -97,6 +103,7 @@ export function mountMaterialDrawing(wrapper, { hideMaterials, recordOnly = fals
     wrapper.classList.toggle("print-open", mode === "print");
     wrapper.classList.toggle("pcb-open", mode === "pcb");
     wrapper.classList.toggle("clearances-open", mode === "fit" && !wagoFit);
+    wrapper.classList.toggle("sim-open", mode === "sim");
     for (const [name, control] of Object.entries(modes)) control.setAttribute("aria-pressed", String(name === mode));
     if (!usesLiveScene()) stopAnimate();
     else if (!recordOnly && wrapper.isConnected) startAnimate();
@@ -256,12 +263,53 @@ export function mountMaterialDrawing(wrapper, { hideMaterials, recordOnly = fals
       console.warn("Fit view:", error);
     }
   }
+  function setSim(material) {
+    const next = material ? simsForMaterial(material.id) : [];
+    if (simMaterial?.id === material?.id && next.length === simEntries.length) return;
+    if (mode === "sim") show("model");
+    simMaterial = next.length ? material : null;
+    simEntries = next;
+    if (simEntries.length) switcher.append(sim);
+    else sim.remove();
+    syncSwitcher();
+  }
+  async function showSim(options = {}) {
+    if (!simEntries.length || !simMaterial) return;
+    if (mode === "sim") {
+      simView?.go?.(options);
+      return;
+    }
+    const targetFile = modelForMaterial(state.materialCatalog, simMaterial.id)?.file;
+    if (!recordOnly && targetFile && state.currentDetail?.file !== targetFile) {
+      await openMaterial(simMaterial.id, true, { view: "sim", ...options });
+      return;
+    }
+    hideMaterials(); show("sim");
+    history.replaceState(history.state, "", "#" + materialHash(simMaterial.id, {
+      view: "sim", simId: options.simId || null, simCase: options.simCase || null,
+    }));
+    const request = new AbortController(); simRequest = request;
+    try {
+      const version = state.codeVersion ? `?v=${encodeURIComponent(state.codeVersion)}` : "";
+      const { mountMaterialSim } = await import(`./material-sim.js${version}`);
+      if (!request.signal.aborted && mode === "sim" && wrapper.isConnected) {
+        simView = mountMaterialSim(wrapper, simMaterial, simEntries, state.materialCatalog, options);
+      }
+    } catch (error) {
+      if (request.signal.aborted) return;
+      const status = button("Retry loading simulation"); status.className = "fit-load-error";
+      status.addEventListener("click", () => { show("model"); showSim(options); });
+      wrapper.append(status); simView = { dispose: () => status.remove() };
+      console.warn("Sim view:", error);
+    }
+  }
   function applyRoute(view, options) {
     if (view === "fit" || view === "clearances") showClearances(options);
+    else if (view === "sim") showSim(options);
     else if (view === "pcb") showPcb();
     else if (view === "print") showPrint();
     else if (view === "bench") showBench(options);
-    else if (mode === "pcb" || mode === "print" || mode === "bench" || mode === "fit") show("model");
+    else if (mode === "pcb" || mode === "print" || mode === "bench" || mode === "fit" || mode === "sim") show("model");
   }
   function closeView() {
     if (mode === "pcb" || mode === "print") {
@@ -309,10 +357,11 @@ export function mountMaterialDrawing(wrapper, { hideMaterials, recordOnly = fals
   bench.addEventListener("click", () => { if (mode !== "bench") showBench(); });
   pcb.addEventListener("click", showPcb);
   clearances.addEventListener("click", () => showClearances());
+  sim.addEventListener("click", () => showSim());
   window.addEventListener(HSM_EVENTS.STEP_MOUNTED, mounted); window.addEventListener("message", message);
-  return { setDrawing, setPrint, setPcb, setBench, setClearances, showDrawing, applyRoute, drawingPath: () => selected?.path, closeView,
-    closeInspection: () => { if (mode === "bench" || mode === "fit") closeView(); }, dispose: () => {
+  return { setDrawing, setPrint, setPcb, setBench, setClearances, setSim, showDrawing, applyRoute, drawingPath: () => selected?.path, closeView,
+    closeInspection: () => { if (mode === "bench" || mode === "fit" || mode === "sim") closeView(); }, dispose: () => {
     window.removeEventListener(HSM_EVENTS.STEP_MOUNTED, mounted); window.removeEventListener("message", message);
-    fitRequest?.abort(); fitView?.dispose(); benchView?.dispose(); removeBoardView(); frame?.remove(); printFrame?.remove(); switcher.remove(); tools.remove();
+    fitRequest?.abort(); fitView?.dispose(); simRequest?.abort(); simView?.dispose(); benchView?.dispose(); removeBoardView(); frame?.remove(); printFrame?.remove(); switcher.remove(); tools.remove();
   } };
 }

@@ -19,6 +19,8 @@ export function materialHash(id, {
   benchCase = null,
   landmark = null,
   fitHost = null,
+  simId = null,
+  simCase = null,
 } = {}) {
   if (tab === "clearances" || tab === "fit") { tab = null; view ||= "fit"; }
   if (view === "clearances") view = "fit";
@@ -26,9 +28,11 @@ export function materialHash(id, {
   if (materialTab(tab).tab) query.set("tab", tab);
   if (panel === "materials") query.set("panel", panel);
   if (instance) query.set("instance", instance);
-  if (["pcb", "print", "bench", "fit"].includes(view)) query.set("view", view);
+  if (["pcb", "print", "bench", "fit", "sim"].includes(view)) query.set("view", view);
   if (view === "bench" && benchCase) query.set("case", benchCase);
   if (view === "bench" && landmark) query.set("landmark", landmark);
   if (view === "fit" && fitHost) query.set("host", fitHost);
+  if (view === "sim" && simId) query.set("sim", simId);
+  if (view === "sim" && simCase) query.set("case", simCase);
   return "material:" + encodeURIComponent(id) + (query.size ? "?" + query : "");
 }

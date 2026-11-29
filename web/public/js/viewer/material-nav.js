@@ -3,6 +3,7 @@ import { materialIndex, modelForMaterial } from "/contracts/materials.js";
 import { parseStepHash, walkDepth } from "./step-nav.js";
 import { dismissViewerHistory } from "./viewer-history.js";
 import { materialHash } from "/contracts/material-tabs.js";
+import { hasMaterialSim } from "/contracts/material-sims.js";
 export { materialHash } from "/contracts/material-tabs.js";
 
 export async function openMaterial(id, pushHistory = true, options = {}) {
@@ -52,7 +53,7 @@ export async function openMaterial(id, pushHistory = true, options = {}) {
     const workspace = document.createElement("div");
     workspace.className = "material-record-workspace";
     let actions;
-    if (state.materialCatalog.fittedClearances?.records.some(fit => fit.host === id || fit.mate === id)) {
+    if (state.materialCatalog.fittedClearances?.records.some(fit => fit.host === id || fit.mate === id) || hasMaterialSim(id)) {
       const { mountWorkspaceHeader } = await import("./cad-detail.js");
       workspace.classList.add("cad-record-views");
       actions = mountWorkspaceHeader(workspace);

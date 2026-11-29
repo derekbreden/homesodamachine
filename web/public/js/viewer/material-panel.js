@@ -342,6 +342,7 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
     drawingView?.setBench(current);
     drawingView?.setPcb(current?.pcb);
     drawingView?.setClearances(current, state.materialCatalog.fittedClearances, state.materialCatalog.wagoFits?.[current?.id] || null);
+    drawingView?.setSim(current);
     const title = current?.description || (selectedBody || stepLabel(lastFile)).replace(/[-_]/g, " ") || "Material explorer";
     if (deferDetails) {
       // The selected identity and toolbar are immediate. Build the record tree when its pane can use it.
@@ -848,7 +849,7 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
   window.addEventListener(HSM_EVENTS.FAUCET_OPTIONS, sync);
   // Visibility belongs to this navigation. Manual toggles last for this view;
   // model links start closed, and material lookups open the pane.
-  function applyRoute({ panel = null, tab: requestedTab = null, instance = null, view = null, fly = true, benchCase = null, landmark = null, fitHost = null } = {}) {
+  function applyRoute({ panel = null, tab: requestedTab = null, instance = null, view = null, fly = true, benchCase = null, landmark = null, fitHost = null, simId = null, simCase = null } = {}) {
     stopLocations();
     pendingInstance = instance ? { name: instance, fly } : null;
     if (requestedTab === "clearances" || requestedTab === "fit") view ||= "fit";
@@ -858,7 +859,7 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
     setOpen(panel === "materials" || !!tab);
     render();
     showInstalled();
-    drawingView?.applyRoute(view, { benchCase, landmark, fitHost });
+    drawingView?.applyRoute(view, { benchCase, landmark, fitHost, simId, simCase });
   }
   const handle = { select, setRoot, sync, applyRoute, leave, closeView: () => drawingView?.closeView(), dispose: () => {
     disposed = true;
