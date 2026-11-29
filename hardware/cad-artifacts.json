@@ -4834,9 +4834,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/reservoir/reservoir-left.step": {
-      "commit": "b2b79dc8c3f8ac0ec98374afb69a104931684cac",
-      "inputs": "637d3191d1965874956e0bdaf424ebfdad967a17fb1b8ebd1881784ca3ef0932",
-      "unproven": true
+      "commit": "67556b81d82232c697025ac86e7cc90d804a3699",
+      "inputs": "637d3191d1965874956e0bdaf424ebfdad967a17fb1b8ebd1881784ca3ef0932"
     },
     "hardware/printed-parts/cold-core/reservoir/reservoir-left.step.mesh": {
       "commit": "fe86e2ad502750a27dc52fe0eefbdd6b3fb0fc3c",
@@ -4844,14 +4843,12 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/reservoir/reservoir-left.stl": {
-      "commit": "b2b79dc8c3f8ac0ec98374afb69a104931684cac",
-      "inputs": "637d3191d1965874956e0bdaf424ebfdad967a17fb1b8ebd1881784ca3ef0932",
-      "unproven": true
+      "commit": "67556b81d82232c697025ac86e7cc90d804a3699",
+      "inputs": "637d3191d1965874956e0bdaf424ebfdad967a17fb1b8ebd1881784ca3ef0932"
     },
     "hardware/printed-parts/cold-core/reservoir/reservoir-right.step": {
-      "commit": "b2b79dc8c3f8ac0ec98374afb69a104931684cac",
-      "inputs": "637d3191d1965874956e0bdaf424ebfdad967a17fb1b8ebd1881784ca3ef0932",
-      "unproven": true
+      "commit": "67556b81d82232c697025ac86e7cc90d804a3699",
+      "inputs": "637d3191d1965874956e0bdaf424ebfdad967a17fb1b8ebd1881784ca3ef0932"
     },
     "hardware/printed-parts/cold-core/reservoir/reservoir-right.step.mesh": {
       "commit": "fe86e2ad502750a27dc52fe0eefbdd6b3fb0fc3c",
@@ -4859,9 +4856,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/reservoir/reservoir-right.stl": {
-      "commit": "b2b79dc8c3f8ac0ec98374afb69a104931684cac",
-      "inputs": "637d3191d1965874956e0bdaf424ebfdad967a17fb1b8ebd1881784ca3ef0932",
-      "unproven": true
+      "commit": "67556b81d82232c697025ac86e7cc90d804a3699",
+      "inputs": "637d3191d1965874956e0bdaf424ebfdad967a17fb1b8ebd1881784ca3ef0932"
     },
     "hardware/printed-parts/cold-core/reservoir/reservoir-tube-grip.step": {
       "commit": "e6ac95a40b5a9eec325494505d6b08167f012ae6",
