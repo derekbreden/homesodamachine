@@ -33,9 +33,25 @@ public:
     size_t write(uint8_t b) override { matcher.sent(&b, 1); return ser.write(b); }
     size_t write(const uint8_t *b, size_t n) override { matcher.sent(b, n); return ser.write(b, n); }
 
-    int available() override { drain(); return ser.available(); }
-    int read() override      { drain(); return ser.read(); }
-    int peek() override      { drain(); return ser.peek(); }
+    int available() override {
+        drain();
+        if (pendingCount_ > 0) return (int)pendingCount_;
+        return ser.available();
+    }
+    int read() override {
+        drain();
+        if (pendingCount_ == 0) refill();
+        if (pendingCount_ == 0) return -1;
+        const uint8_t b = pending_[pendingHead_++];
+        --pendingCount_;
+        if (pendingCount_ == 0) pendingHead_ = 0;
+        return b;
+    }
+    int peek() override {
+        drain();
+        if (pendingCount_ == 0) refill();
+        return pendingCount_ ? pending_[pendingHead_] : -1;
+    }
     void flush() override    { ser.flush(); }
 
     size_t echoOutstanding() const { return matcher.outstanding(); }
@@ -50,14 +66,46 @@ private:
     static_assert(echo_policy::EchoMatcher::kCapacity >= 2 * (size_t)(J9_MAX_PAYLOAD + 8),
                   "a stuffed J9 frame has to fit the echo the sender must swallow");
 
-    // A byte that is not our echo is left where it is, for the framer.
+    // Drain hardware RX in bulk chunks so a 1 KB OTA echo does not pay per-byte
+    // UART driver locking and flash instruction-cache overhead. Any byte that is
+    // not our echo is kept in pending_[] in arrival order for the framer.
     void drain() {
-        while (matcher.expecting() && ser.available()) {
-            if (!matcher.consumeEcho((uint8_t)ser.peek())) return;
-            ser.read();
+        while (matcher.expecting() && pendingCount_ > 0) {
+            if (!matcher.consumeEcho(pending_[pendingHead_])) return;
+            ++pendingHead_;
+            --pendingCount_;
+            if (pendingCount_ == 0) pendingHead_ = 0;
         }
+        while (matcher.expecting() && pendingCount_ == 0) {
+            const int avail = ser.available();
+            if (avail <= 0) return;
+            size_t want = (size_t)avail;
+            if (want > matcher.outstanding()) want = matcher.outstanding();
+            if (want > sizeof(pending_)) want = sizeof(pending_);
+            const size_t got = ser.read(pending_, want);
+            if (got == 0) return;
+            for (size_t i = 0; i < got; ++i) {
+                if (!matcher.consumeEcho(pending_[i])) {
+                    pendingHead_ = i;
+                    pendingCount_ = got - i;
+                    return;
+                }
+            }
+        }
+    }
+
+    void refill() {
+        if (pendingCount_ != 0 || matcher.expecting()) return;
+        const int avail = ser.available();
+        if (avail <= 0) return;
+        const size_t want = (size_t)avail < sizeof(pending_) ? (size_t)avail : sizeof(pending_);
+        pendingHead_ = 0;
+        pendingCount_ = ser.read(pending_, want);
     }
 
     HardwareSerial &ser;
     echo_policy::EchoMatcher matcher;
+    uint8_t pending_[256] = {};
+    size_t pendingHead_ = 0;
+    size_t pendingCount_ = 0;
 };
