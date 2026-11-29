@@ -4678,7 +4678,8 @@
     },
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step": {
       "commit": "99a1848a4b05ac7d178d1485bf743fe832972845",
-      "inputs": "bb56d3d234f9fe4c723e22906d0611c2715e7520c5d851f724bf3b30b8492f71"
+      "inputs": "bb56d3d234f9fe4c723e22906d0611c2715e7520c5d851f724bf3b30b8492f71",
+      "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.mesh": {
       "commit": "66069e23a1018ea997b2e1f0e6db2507d05eb034",
@@ -4687,7 +4688,8 @@
     },
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.stl": {
       "commit": "99a1848a4b05ac7d178d1485bf743fe832972845",
-      "inputs": "bb56d3d234f9fe4c723e22906d0611c2715e7520c5d851f724bf3b30b8492f71"
+      "inputs": "bb56d3d234f9fe4c723e22906d0611c2715e7520c5d851f724bf3b30b8492f71",
+      "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step": {
       "commit": "49b1c3ae145cd1e9cd8586fffa65c3ad578d374f",
@@ -4879,7 +4881,8 @@
     },
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step": {
       "commit": "99a1848a4b05ac7d178d1485bf743fe832972845",
-      "inputs": "65de7db882b9cd89c8ea84d821de4645dde7df44c028f581918a044a5399ddcf"
+      "inputs": "65de7db882b9cd89c8ea84d821de4645dde7df44c028f581918a044a5399ddcf",
+      "unproven": true
     },
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step.mesh": {
       "commit": "84237756bdd396577e1f1582fac015ac52659ff4",
@@ -4888,7 +4891,8 @@
     },
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.stl": {
       "commit": "99a1848a4b05ac7d178d1485bf743fe832972845",
-      "inputs": "65de7db882b9cd89c8ea84d821de4645dde7df44c028f581918a044a5399ddcf"
+      "inputs": "65de7db882b9cd89c8ea84d821de4645dde7df44c028f581918a044a5399ddcf",
+      "unproven": true
     },
     "hardware/printed-parts/cold-core/reservoir/reed-stick-board.step.mesh": {
       "commit": "19f5cc62d503ae6eebb67ec8ff9238562780833e",
@@ -4955,9 +4959,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/reservoir/reservoir-left.step": {
-      "commit": "b1e026fd25717998706ee27d5721e4fe609c76f2",
-      "inputs": "70551c489a75f707ef74432082564da5abfbbe8b56e718548967f548314b4df5",
-      "unproven": true
+      "commit": "bca311bf60cd3455e0021713220dfe6aee5ce623",
+      "inputs": "70551c489a75f707ef74432082564da5abfbbe8b56e718548967f548314b4df5"
     },
     "hardware/printed-parts/cold-core/reservoir/reservoir-left.step.mesh": {
       "commit": "19f5cc62d503ae6eebb67ec8ff9238562780833e",
@@ -4965,14 +4968,12 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/reservoir/reservoir-left.stl": {
-      "commit": "b1e026fd25717998706ee27d5721e4fe609c76f2",
-      "inputs": "70551c489a75f707ef74432082564da5abfbbe8b56e718548967f548314b4df5",
-      "unproven": true
+      "commit": "bca311bf60cd3455e0021713220dfe6aee5ce623",
+      "inputs": "70551c489a75f707ef74432082564da5abfbbe8b56e718548967f548314b4df5"
     },
     "hardware/printed-parts/cold-core/reservoir/reservoir-right.step": {
-      "commit": "b1e026fd25717998706ee27d5721e4fe609c76f2",
-      "inputs": "70551c489a75f707ef74432082564da5abfbbe8b56e718548967f548314b4df5",
-      "unproven": true
+      "commit": "bca311bf60cd3455e0021713220dfe6aee5ce623",
+      "inputs": "70551c489a75f707ef74432082564da5abfbbe8b56e718548967f548314b4df5"
     },
     "hardware/printed-parts/cold-core/reservoir/reservoir-right.step.mesh": {
       "commit": "19f5cc62d503ae6eebb67ec8ff9238562780833e",
@@ -4980,9 +4981,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/reservoir/reservoir-right.stl": {
-      "commit": "b1e026fd25717998706ee27d5721e4fe609c76f2",
-      "inputs": "70551c489a75f707ef74432082564da5abfbbe8b56e718548967f548314b4df5",
-      "unproven": true
+      "commit": "bca311bf60cd3455e0021713220dfe6aee5ce623",
+      "inputs": "70551c489a75f707ef74432082564da5abfbbe8b56e718548967f548314b4df5"
     },
     "hardware/printed-parts/cold-core/reservoir/reservoir-tube-grip.step": {
       "commit": "e6ac95a40b5a9eec325494505d6b08167f012ae6",
