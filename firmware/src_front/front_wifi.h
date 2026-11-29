@@ -39,6 +39,8 @@ class WifiUi {
   void updateFieldGeometry();
   void startConnect();
   void handleKeyAction(uint16_t id, bool repeating);
+  void positionPopForKey(uint16_t id, const char *txt);
+  void renderPop(uint32_t nowMs);
 
   static void networkRowCb(lv_event_t *e);
   static void otherNetworkCb(lv_event_t *e);
@@ -48,6 +50,8 @@ class WifiUi {
   static void togglePasswordCb(lv_event_t *e);
   static void fieldChangedCb(lv_event_t *e);
   static void kbPressedCb(lv_event_t *e);
+  static void kbPressingCb(lv_event_t *e);
+  static void kbReleasedCb(lv_event_t *e);
   static void kbValueChangedCb(lv_event_t *e);
   static void kbDrawPartBeginCb(lv_event_t *e);
   static void kbDrawPartEndCb(lv_event_t *e);
@@ -56,6 +60,11 @@ class WifiUi {
 
   Hooks hooks_{};
   KeyboardState kbState_{};
+  KeyPopState pop_{};
+  KeyPopVisual popShown_ = KeyPopVisual::Hidden;
+  lv_coord_t popX_ = 0;
+  lv_coord_t popBaseY_ = 0;
+  char popText_[4] = {};
   WifiStep step_ = WifiStep::Idle;
   bool customNetwork_ = false;
   bool passwordHidden_ = false;
@@ -87,6 +96,8 @@ class WifiUi {
   lv_obj_t *eyeBtn_ = nullptr;
   lv_obj_t *eyeLabel_ = nullptr;
   lv_obj_t *keyboard_ = nullptr;
+  lv_obj_t *keyPop_ = nullptr;
+  lv_obj_t *keyPopLabel_ = nullptr;
 };
 
 }  // namespace front_ui

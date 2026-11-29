@@ -410,6 +410,34 @@ static void touch_queue_bridges_long_hold_drops_and_releases_on_timeout() {
     TEST_ASSERT_FALSE(ev.pressed);
 }
 
+static void key_popover_alternates_pulses_on_repeated_same_key_taps() {
+    KeyPopState pop;
+    TEST_ASSERT_EQUAL(KeyPopVisual::Hidden, pop.visual(100));
+
+    // Tap 1: press shows Held, commit flashes PulseA, settles to Linger, then hides.
+    pop.press(4);
+    TEST_ASSERT_EQUAL(KeyPopVisual::Held, pop.visual(100));
+    pop.commit(4, 120);
+    TEST_ASSERT_EQUAL(KeyPopVisual::PulseA, pop.visual(120));
+    TEST_ASSERT_EQUAL(KeyPopVisual::PulseA, pop.visual(174));
+    TEST_ASSERT_EQUAL(KeyPopVisual::Linger, pop.visual(175));
+    TEST_ASSERT_EQUAL(KeyPopVisual::Linger, pop.visual(254));
+    TEST_ASSERT_TRUE(pop.tick(255));
+    TEST_ASSERT_EQUAL(KeyPopVisual::Hidden, pop.visual(255));
+
+    // Rapid repeated tap on the exact same key toggles PulseB -> PulseA even mid-pulse.
+    pop.commit(4, 300);
+    TEST_ASSERT_EQUAL(KeyPopVisual::PulseB, pop.visual(310));
+    pop.commit(4, 330);
+    TEST_ASSERT_EQUAL(KeyPopVisual::PulseA, pop.visual(340));
+
+    // Slide-off cancel hides a held popover without flashing a commit.
+    pop.press(4);
+    TEST_ASSERT_EQUAL(KeyPopVisual::Held, pop.visual(500));
+    pop.cancelIfHeld();
+    TEST_ASSERT_EQUAL(KeyPopVisual::Hidden, pop.visual(500));
+}
+
 int main() {
     UNITY_BEGIN();
     RUN_TEST(queued_and_running_operations_allow_only_stop);
@@ -431,5 +459,6 @@ int main() {
     RUN_TEST(touch_queue_preserves_rapid_single_finger_349_burst);
     RUN_TEST(touch_queue_commits_two_finger_rollover_without_phantom_repress);
     RUN_TEST(touch_queue_bridges_long_hold_drops_and_releases_on_timeout);
+    RUN_TEST(key_popover_alternates_pulses_on_repeated_same_key_taps);
     return UNITY_END();
 }

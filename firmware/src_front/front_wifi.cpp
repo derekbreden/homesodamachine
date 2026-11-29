@@ -18,13 +18,15 @@ constexpr lv_coord_t kScreenW = 800;
 constexpr lv_coord_t kScreenH = 480;
 constexpr lv_coord_t kHeaderH = 58;
 constexpr lv_coord_t kFieldX = 20;
-constexpr lv_coord_t kFieldY = 98;
-constexpr lv_coord_t kFieldH = 64;
+constexpr lv_coord_t kFieldY = 92;
+constexpr lv_coord_t kFieldH = 62;
 constexpr lv_coord_t kToolBtnW = 62;
 constexpr lv_coord_t kToolGap = 8;
-constexpr lv_coord_t kKbY = 188;
+constexpr lv_coord_t kKbY = 186;
 constexpr lv_coord_t kKbH = kScreenH - kKbY;
 constexpr lv_coord_t kHomeRowInset = 37;
+constexpr lv_coord_t kPopW = 78;
+constexpr lv_coord_t kPopH = 56;
 
 constexpr const char *kDemoNetworks[] = {
     "Home-5G",
@@ -50,9 +52,9 @@ constexpr uint16_t kSymRightId = 32;
 constexpr uint16_t kSymActionId = 33;
 
 constexpr lv_btnmatrix_ctrl_t kCharKey =
-    2 | LV_BTNMATRIX_CTRL_POPOVER | LV_BTNMATRIX_CTRL_NO_REPEAT;
+    2 | LV_BTNMATRIX_CTRL_CLICK_TRIG | LV_BTNMATRIX_CTRL_NO_REPEAT;
 constexpr lv_btnmatrix_ctrl_t kEdgeCharKey =
-    3 | LV_BTNMATRIX_CTRL_POPOVER | LV_BTNMATRIX_CTRL_NO_REPEAT;
+    3 | LV_BTNMATRIX_CTRL_CLICK_TRIG | LV_BTNMATRIX_CTRL_NO_REPEAT;
 constexpr lv_btnmatrix_ctrl_t kModKey =
     3 | LV_BTNMATRIX_CTRL_CLICK_TRIG | LV_BTNMATRIX_CTRL_NO_REPEAT;
 constexpr lv_btnmatrix_ctrl_t kBackKey =
@@ -193,6 +195,10 @@ bool isActionKey(KeyboardLayer layer, uint16_t id) {
 
 bool isSpaceKey(KeyboardLayer layer, uint16_t id) {
   return id == (isLetterLayer(layer) ? kLetterSpaceId : kSymSpaceId);
+}
+
+bool isCharacterKey(KeyboardLayer layer, uint16_t id) {
+  return !isModifierKey(layer, id) && !isActionKey(layer, id) && !isSpaceKey(layer, id);
 }
 
 void drawShiftGlyph(lv_draw_ctx_t *ctx, const lv_area_t *area, ShiftState state, bool pressed) {
@@ -374,10 +380,10 @@ void WifiUi::buildKeyboard(lv_obj_t *screen) {
   lv_obj_clear_flag(rule, LV_OBJ_FLAG_CLICKABLE);
 
   promptLabel_ = mkText(keyScreen_, "Password", &lv_font_montserrat_20, kColDim);
-  lv_obj_set_pos(promptLabel_, kFieldX, 68);
+  lv_obj_set_pos(promptLabel_, kFieldX, 64);
 
   statusLabel_ = mkText(keyScreen_, "", &lv_font_montserrat_20, kColDim);
-  lv_obj_align(statusLabel_, LV_ALIGN_TOP_RIGHT, -kFieldX, 68);
+  lv_obj_align(statusLabel_, LV_ALIGN_TOP_RIGHT, -kFieldX, 64);
 
   field_ = lv_textarea_create(keyScreen_);
   lv_obj_set_pos(field_, kFieldX, kFieldY);
@@ -433,7 +439,7 @@ void WifiUi::buildKeyboard(lv_obj_t *screen) {
   lv_obj_set_style_shadow_width(keyboard_, 0, LV_PART_MAIN);
   lv_obj_set_style_pad_left(keyboard_, 8, LV_PART_MAIN);
   lv_obj_set_style_pad_right(keyboard_, 8, LV_PART_MAIN);
-  lv_obj_set_style_pad_top(keyboard_, 12, LV_PART_MAIN);
+  lv_obj_set_style_pad_top(keyboard_, 13, LV_PART_MAIN);
   lv_obj_set_style_pad_bottom(keyboard_, 8, LV_PART_MAIN);
   lv_obj_set_style_pad_column(keyboard_, 6, LV_PART_MAIN);
   lv_obj_set_style_pad_row(keyboard_, 7, LV_PART_MAIN);
@@ -456,9 +462,23 @@ void WifiUi::buildKeyboard(lv_obj_t *screen) {
   lv_obj_set_style_color_filter_opa(keyboard_, LV_OPA_TRANSP, itemDisabled);
 
   lv_obj_add_event_cb(keyboard_, kbPressedCb, LV_EVENT_PRESSED, this);
+  lv_obj_add_event_cb(keyboard_, kbPressingCb, LV_EVENT_PRESSING, this);
+  lv_obj_add_event_cb(keyboard_, kbReleasedCb, LV_EVENT_RELEASED, this);
+  lv_obj_add_event_cb(keyboard_, kbReleasedCb, LV_EVENT_PRESS_LOST, this);
   lv_obj_add_event_cb(keyboard_, kbValueChangedCb, LV_EVENT_VALUE_CHANGED, this);
   lv_obj_add_event_cb(keyboard_, kbDrawPartBeginCb, LV_EVENT_DRAW_PART_BEGIN, this);
   lv_obj_add_event_cb(keyboard_, kbDrawPartEndCb, LV_EVENT_DRAW_PART_END, this);
+
+  // Floating keycap indicator drawn above keyboard_ so rapid taps and repeated
+  // same-key presses always visibly pulse above the hit key.
+  keyPop_ = mkFlat(keyScreen_, 0, 0, kPopW, kPopH, kColDim);
+  lv_obj_set_style_radius(keyPop_, 6, 0);
+  lv_obj_set_style_border_width(keyPop_, 2, 0);
+  lv_obj_set_style_border_color(keyPop_, lv_color_hex(kColCard), 0);
+  lv_obj_clear_flag(keyPop_, LV_OBJ_FLAG_CLICKABLE);
+  keyPopLabel_ = mkText(keyPop_, "", &lv_font_montserrat_36, kColInk);
+  lv_obj_center(keyPopLabel_);
+  lv_obj_add_flag(keyPop_, LV_OBJ_FLAG_HIDDEN);
 
   applyKeyboardMap();
 }
@@ -472,11 +492,17 @@ void WifiUi::closeKeyboard() {
   step_ = WifiStep::Idle;
   connectUntilMs_ = 0;
   kbRepeated_ = false;
+  pop_.reset();
+  renderPop(lv_tick_get());
   if (field_) lv_obj_clear_state(field_, LV_STATE_FOCUSED);
   showIf(keyScreen_, false);
 }
 
 void WifiUi::service(uint32_t nowMs) {
+  if (step_ != WifiStep::Idle) {
+    pop_.tick(nowMs);
+    renderPop(nowMs);
+  }
   if (step_ != WifiStep::Connecting) return;
   if (int32_t(nowMs - connectUntilMs_) < 0) return;
 
@@ -510,6 +536,8 @@ void WifiUi::enterStep(WifiStep step) {
   connectUntilMs_ = 0;
   kbRepeated_ = false;
   kbState_.reset();
+  pop_.reset();
+  renderPop(lv_tick_get());
 
   if (step == WifiStep::NetworkName) {
     lv_textarea_set_max_length(field_, kWifiSsidMaxLen);
@@ -639,11 +667,74 @@ void WifiUi::refreshList() {
 void WifiUi::startConnect() {
   step_ = WifiStep::Connecting;
   connectUntilMs_ = lv_tick_get() + kConnectPreviewMs;
+  pop_.reset();
+  renderPop(lv_tick_get());
   lv_obj_clear_state(field_, LV_STATE_FOCUSED);
   lv_obj_add_state(keyboard_, LV_STATE_DISABLED);
   updateFieldGeometry();
   refreshInputHeader();
   refreshSubmitState();
+}
+
+void WifiUi::positionPopForKey(uint16_t id, const char *txt) {
+  if (!keyboard_ || !keyPop_ || !txt) return;
+  const auto *bm = reinterpret_cast<const lv_btnmatrix_t *>(keyboard_);
+  if (id >= bm->btn_cnt || !bm->button_areas) return;
+
+  lv_area_t a = bm->button_areas[id];
+  if (isLetterLayer(kbState_.layer)) {
+    if (id == 10) a.x1 += kHomeRowInset;
+    else if (id == 18) a.x2 -= kHomeRowInset;
+  }
+  const lv_coord_t cx = (a.x1 + a.x2 + 1) / 2;
+  lv_coord_t x = cx - kPopW / 2;
+  if (x < 4) x = 4;
+  if (x + kPopW > kScreenW - 4) x = kScreenW - 4 - kPopW;
+  popX_ = x;
+  popBaseY_ = kKbY + a.y1 - kPopH - 4;
+  snprintf(popText_, sizeof(popText_), "%s", txt);
+  updateLabel(keyPopLabel_, popText_);
+}
+
+void WifiUi::renderPop(uint32_t nowMs) {
+  if (!keyPop_) return;
+  const KeyPopVisual v = pop_.visual(nowMs);
+  if (v == KeyPopVisual::Hidden) {
+    if (popShown_ != KeyPopVisual::Hidden) {
+      lv_obj_add_flag(keyPop_, LV_OBJ_FLAG_HIDDEN);
+      popShown_ = KeyPopVisual::Hidden;
+    }
+    return;
+  }
+
+  lv_coord_t y = popBaseY_;
+  uint32_t bg = kColDim;
+  uint32_t border = kColCard;
+  lv_coord_t bw = 2;
+  if (v == KeyPopVisual::PulseA) {
+    bg = kColAccent;
+    border = kColCard;
+    bw = 2;
+    y -= 4;
+  } else if (v == KeyPopVisual::PulseB) {
+    bg = kColText;
+    border = kColAccent;
+    bw = 3;
+    y -= 6;
+  }
+
+  const bool wasHidden = popShown_ == KeyPopVisual::Hidden;
+  const bool styleChanged = v != popShown_;
+  if (lv_obj_get_x(keyPop_) != popX_ || lv_obj_get_y(keyPop_) != y) {
+    lv_obj_set_pos(keyPop_, popX_, y);
+  }
+  if (styleChanged) {
+    lv_obj_set_style_bg_color(keyPop_, lv_color_hex(bg), 0);
+    lv_obj_set_style_border_color(keyPop_, lv_color_hex(border), 0);
+    lv_obj_set_style_border_width(keyPop_, bw, 0);
+    popShown_ = v;
+  }
+  if (wasHidden) lv_obj_clear_flag(keyPop_, LV_OBJ_FLAG_HIDDEN);
 }
 
 void WifiUi::handleKeyAction(uint16_t id, bool repeating) {
@@ -704,6 +795,10 @@ void WifiUi::handleKeyAction(uint16_t id, bool repeating) {
 
   const char *txt = lv_btnmatrix_get_btn_text(keyboard_, id);
   if (!txt || txt[0] == '\0') return;
+  const uint32_t nowMs = lv_tick_get();
+  positionPopForKey(id, txt);
+  pop_.commit(id, nowMs);
+  renderPop(nowMs);
   lv_textarea_add_text(field_, txt);
   const uint8_t before = kbState_.mapIndex();
   kbState_.typedCharacter();
@@ -771,7 +866,47 @@ void WifiUi::kbPressedCb(lv_event_t *e) {
   if (!self || !self->keyboard_) return;
   self->kbRepeated_ = false;
   const uint16_t id = lv_btnmatrix_get_selected_btn(self->keyboard_);
-  if (id != LV_BTNMATRIX_BTN_NONE && self->hooks_.onPressSound) self->hooks_.onPressSound();
+  if (id == LV_BTNMATRIX_BTN_NONE) return;
+  if (self->hooks_.onPressSound) self->hooks_.onPressSound();
+  if (isCharacterKey(self->kbState_.layer, id)) {
+    const char *txt = lv_btnmatrix_get_btn_text(self->keyboard_, id);
+    if (txt && txt[0] != '\0') {
+      self->positionPopForKey(id, txt);
+      self->pop_.press(id);
+      self->renderPop(lv_tick_get());
+    }
+  } else {
+    self->pop_.reset();
+    self->renderPop(lv_tick_get());
+  }
+}
+
+void WifiUi::kbPressingCb(lv_event_t *e) {
+  auto *self = static_cast<WifiUi *>(lv_event_get_user_data(e));
+  if (!self || !self->keyboard_) return;
+  const uint16_t id = lv_btnmatrix_get_selected_btn(self->keyboard_);
+  if (id != LV_BTNMATRIX_BTN_NONE && isCharacterKey(self->kbState_.layer, id)) {
+    if (!self->pop_.held || self->pop_.keyId != id) {
+      const char *txt = lv_btnmatrix_get_btn_text(self->keyboard_, id);
+      if (txt && txt[0] != '\0') {
+        self->positionPopForKey(id, txt);
+        self->pop_.press(id);
+        self->renderPop(lv_tick_get());
+      }
+    }
+  } else if (self->pop_.held) {
+    self->pop_.cancelIfHeld();
+    self->renderPop(lv_tick_get());
+  }
+}
+
+void WifiUi::kbReleasedCb(lv_event_t *e) {
+  auto *self = static_cast<WifiUi *>(lv_event_get_user_data(e));
+  if (!self) return;
+  if (self->pop_.held) {
+    self->pop_.cancelIfHeld();
+    self->renderPop(lv_tick_get());
+  }
 }
 
 void WifiUi::kbValueChangedCb(lv_event_t *e) {
@@ -856,10 +991,7 @@ void WifiUi::kbDrawPartBeginCb(lv_event_t *e) {
 
   if (pressed) {
     dsc->rect_dsc->bg_color = lv_color_hex(kColDim);
-    dsc->rect_dsc->border_width = 2;
-    dsc->rect_dsc->border_color = lv_color_hex(kColCard);
     dsc->label_dsc->color = lv_color_hex(kColInk);
-    dsc->label_dsc->font = &lv_font_montserrat_36;
   }
 }
 

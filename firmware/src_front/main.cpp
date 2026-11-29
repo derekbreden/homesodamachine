@@ -1421,18 +1421,27 @@ static void touchpadRead(lv_indev_drv_t *drv, lv_indev_data_t *data) {
 // copied and the driver has selected color_p for the next one.
 //
 // The 100 ms timeout (not portMAX) means a missed completion degrades, never deadlocks.
+static void flushKeyTicksTx();
+
 static void lvglFlush(lv_disp_drv_t *disp, const lv_area_t *area, lv_color_t *color_p) {
   if (!lv_disp_flush_is_last(disp)) { lv_disp_flush_ready(disp); return; }
+  flushKeyTicksTx();
   const esp_err_t drawn = esp_lcd_panel_draw_bitmap(panel, 0, 0, SCREEN_W, SCREEN_H, color_p);
   if (drawn != ESP_OK) {
     panelDrawErrors++;
     lv_disp_flush_ready(disp);
     return;
   }
-  // Drain after submission. If completion raced the call, deliberately wait for
-  // one more complete frame; reusing a framebuffer late is safe, early is not.
+  // Drain after submission. Wait in short slices so queued keyboard ticks can
+  // reach J9 on their turnaround spacing without waiting for the panel frame.
   xSemaphoreTake(frameDoneSem, 0);
-  if (xSemaphoreTake(frameDoneSem, pdMS_TO_TICKS(100)) == pdTRUE) flushCount++;
+  bool done = false;
+  const unsigned long waitStart = millis();
+  while (millis() - waitStart < 100) {
+    if (xSemaphoreTake(frameDoneSem, pdMS_TO_TICKS(6)) == pdTRUE) { done = true; break; }
+    flushKeyTicksTx();
+  }
+  if (done) flushCount++;
   else frameDoneTimeouts++;
   lv_disp_flush_ready(disp);
 }
@@ -1743,6 +1752,23 @@ static void j9Pump() {
   // the question is how long the far end has been unreachable, not how much
   // has been said into it since.
   if (!j9SilentSinceMs) j9SilentSinceMs = lastTxMs ? lastTxMs : 1;
+}
+
+static uint8_t keyTickPending = 0;
+static bool keyTickSentThisPass = false;
+
+// TX-only drain for queued keyboard clicks so rapid presses tick 1-for-1 at J9's
+// turnaround spacing even while lvglFlush() waits on the panel.
+static void flushKeyTicksTx() {
+  if (!keyTickPending) return;
+  if (awaitingAnswer && millis() - lastTxMs < TURNAROUND_MS) return;
+  if (outCount == 0) {
+    SoundPlayPayload p{SND_WIRE_TICK};
+    j9Post(MSG_SOUND_PLAY, &p, sizeof(p));
+    keyTickPending--;
+    keyTickSentThisPass = true;
+  }
+  j9Pump();
 }
 
 static uint32_t nextFlavorToken() {
@@ -5248,8 +5274,7 @@ static void settingsCb(lv_event_t *e) {
 
 static void wifiPressSound() {
   if (!clickSend) return;
-  clickPending = true;
-  framesTxAtPress = j9.framesTx;
+  if (keyTickPending < 6) keyTickPending++;
 }
 
 static void refreshWifiSummary() {
@@ -6407,7 +6432,8 @@ void setup() {
   // copies them across in refr_sync_areas() before drawing the next — but only
   // because both buf1 and buf2 are set. A single-buffer direct_mode would tear.
   disp_drv.direct_mode = 1;
-  lv_disp_drv_register(&disp_drv);
+  lv_disp_t *disp = lv_disp_drv_register(&disp_drv);
+  if (disp && disp->refr_timer) lv_timer_set_period(disp->refr_timer, 8);
 
   // Touch — GT911 on the shared I2C bus (reset already released via CH422G
   // EXIO1). Probe its address, then register an LVGL pointer indev.
@@ -6487,11 +6513,13 @@ void loop() {
   // it goes out here rather than from inside the LVGL callback, so one press can
   // never put two frames on the pair back to back. The main board reads either
   // frame as presence, so only a silent press has to report itself.
-  const bool pressSpoke = clickPending;
+  const bool pressSpoke = clickPending || keyTickPending > 0 || keyTickSentThisPass;
+  keyTickSentThisPass = false;
   if (clickPending) {
     clickPending = false;
     if (j9.framesTx == framesTxAtPress) sendSound(SND_WIRE_TICK);
   }
+  flushKeyTicksTx();
   if (touchPending) {
     touchPending = false;
     if (!pressSpoke) j9Post(MSG_TOUCH, nullptr, 0);
@@ -6702,11 +6730,18 @@ void loop() {
   // would otherwise wait out the rest of the pass before the top of the next one
   // ever looked at the queue. Servicing here as well halves that wait, and costs
   // nothing when the queue is empty.
+  flushKeyTicksTx();
   j9Pump();
   j9.service();
 
   unsigned long loopMs = millis() - loopStart;
   if (loopMs > maxLoopMs) maxLoopMs = loopMs;
 
-  delay(5);
+  bool activeInput = keyTickPending > 0 || wifiUi.keyboardOpen();
+  if (!activeInput) {
+    portENTER_CRITICAL(&touchTrackerMux);
+    activeInput = touchTracker.queued() > 0;
+    portEXIT_CRITICAL(&touchTrackerMux);
+  }
+  delay(activeInput ? 1 : 5);
 }
