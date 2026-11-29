@@ -22,12 +22,12 @@
   },
   "first_layer_z_mm": 0.2,
   "inputs": {
-    "gcode": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-28-front-core-anchors-mark1/2026-11-28-front-bottom-mark1-fa95b005/2026-11-28-front-bottom-mark1-fa95b005.gcode.3mf plate_1.gcode, object 1901",
-    "gcode_sha256": "acfa489a860271091881eee0381a09a14ade94665ba447c24f4c40029447c3f5",
+    "gcode": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-28-front-bottom-basin-mark1/2026-11-28-front-bottom-mark1-93b20b81/2026-11-28-front-bottom-mark1-93b20b81.gcode.3mf plate_1.gcode, object 1901",
+    "gcode_sha256": "3e6fac65a373d74ab1d18fbfa2b48cc0727ed65dac3e74c8de5ad6e6b0f14d16",
     "model": "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl",
-    "model_sha256": "c279b6bfdecfdd8848db3937f4698eca554e0c01ea08333565320fee4794d883",
-    "profile": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-28-front-core-anchors-mark1/2026-11-28-front-bottom-mark1-fa95b005/2026-11-28-front-bottom-mark1-fa95b005.3mf",
-    "profile_sha256": "df226f971f22a955cdd2ed08ba6576f794ffa1d4e1e1f1b41ca63fc7d3a7149f"
+    "model_sha256": "c7c75df5c8a04710ecc0105f8633e47f71255ec69c7e1b1126460e27a93a35a3",
+    "profile": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-28-front-bottom-basin-mark1/2026-11-28-front-bottom-mark1-93b20b81/2026-11-28-front-bottom-mark1-93b20b81.3mf",
+    "profile_sha256": "4631ef32e7ee077a55fdd04819c5e6659d76528c1f5ea09e7659cd3510638fae"
   },
   "interface_feature_policy": "All support bodies are retained; unlabelled interfaces have unknown contact count and build-up.",
   "interfaces": [

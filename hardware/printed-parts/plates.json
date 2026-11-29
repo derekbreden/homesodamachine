@@ -29,8 +29,8 @@
     "scope": "machine",
     "material": "HSM-0078",
     "filament": "PET-GF",
-    "detail": "Three printed cold-core counterbores \u00b7 Mark1",
-    "download": "/print-archive/fcc5442dceeb3b36175003f604dec42fe63aa29c/enclosure-front-bottom.3mf",
+    "detail": "Front-bay watershed basin & sump · three cold-core counterbores · Mark1",
+    "download": "/print-archive/32b9ff33c243e31e10de9a4d790675d4e8f18bf2/enclosure-front-bottom.3mf",
     "thumbnail": "/parts/plates/front-bottom.webp",
     "href": "/parts#material:HSM-0078?view=print",
     "parts": [
