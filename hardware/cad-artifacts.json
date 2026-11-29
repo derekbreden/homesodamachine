@@ -4596,9 +4596,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step": {
-      "commit": "2e3a44998f653b156994f8e49e8a54d06a2905ed",
-      "inputs": "bb56d3d234f9fe4c723e22906d0611c2715e7520c5d851f724bf3b30b8492f71",
-      "unproven": true
+      "commit": "99a1848a4b05ac7d178d1485bf743fe832972845",
+      "inputs": "bb56d3d234f9fe4c723e22906d0611c2715e7520c5d851f724bf3b30b8492f71"
     },
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.mesh": {
       "commit": "66069e23a1018ea997b2e1f0e6db2507d05eb034",
@@ -4606,9 +4605,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.stl": {
-      "commit": "2e3a44998f653b156994f8e49e8a54d06a2905ed",
-      "inputs": "bb56d3d234f9fe4c723e22906d0611c2715e7520c5d851f724bf3b30b8492f71",
-      "unproven": true
+      "commit": "99a1848a4b05ac7d178d1485bf743fe832972845",
+      "inputs": "bb56d3d234f9fe4c723e22906d0611c2715e7520c5d851f724bf3b30b8492f71"
     },
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step": {
       "commit": "49b1c3ae145cd1e9cd8586fffa65c3ad578d374f",
@@ -4799,9 +4797,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step": {
-      "commit": "7aa11dbbb54654c1d3167e51173bd049b863f2e5",
-      "inputs": "65de7db882b9cd89c8ea84d821de4645dde7df44c028f581918a044a5399ddcf",
-      "unproven": true
+      "commit": "99a1848a4b05ac7d178d1485bf743fe832972845",
+      "inputs": "65de7db882b9cd89c8ea84d821de4645dde7df44c028f581918a044a5399ddcf"
     },
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step.mesh": {
       "commit": "84237756bdd396577e1f1582fac015ac52659ff4",
@@ -4809,9 +4806,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.stl": {
-      "commit": "7aa11dbbb54654c1d3167e51173bd049b863f2e5",
-      "inputs": "65de7db882b9cd89c8ea84d821de4645dde7df44c028f581918a044a5399ddcf",
-      "unproven": true
+      "commit": "99a1848a4b05ac7d178d1485bf743fe832972845",
+      "inputs": "65de7db882b9cd89c8ea84d821de4645dde7df44c028f581918a044a5399ddcf"
     },
     "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.step": {
       "commit": "e6ac95a40b5a9eec325494505d6b08167f012ae6",
