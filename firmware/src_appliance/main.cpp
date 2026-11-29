@@ -1416,13 +1416,14 @@ static void console(const String &line) {
             char which = tail[0] | 0x20;
             if ((which == 'a' || which == 'b') && (tail.length() == 1 || tail[1] == ' '))
                 channel = which == 'a' ? PUMP_CHANNEL_A : PUMP_CHANNEL_B;
-            act = rail != UI_RAIL_SETTINGS && tail.endsWith("go") ? UI_ACT_COMMIT : UI_ACT_NONE;
+            act = tail.endsWith("go") ? UI_ACT_COMMIT : UI_ACT_NONE;
             if (rail == UI_RAIL_NOTICE && tail == "no") act = UI_ACT_DECLINE;
         }
         idleTouched();
         const uint8_t notice = machineNotice();
         const char *pressed =
             !act                               ? ""
+            : rail == UI_RAIL_SETTINGS         ? ", and started the preview burst"
             : rail != UI_RAIL_NOTICE           ? ", and pressed START"
             : notice == NOTICE_NO_WATER        ? (act == UI_ACT_COMMIT ? ", and pressed Try again" : ", and pressed Not now")
             : notice == NOTICE_MOVE            ? (act == UI_ACT_DECLINE ? ", and pressed Cancel" : ", which answers only to Cancel")
