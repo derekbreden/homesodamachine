@@ -86,9 +86,10 @@ uint32_t linkUiShowAsk(uint8_t rail, uint8_t channel, uint8_t act);
 bool linkUiShowAnswered(uint32_t askedAt, bool &shown);
 
 // What the enclosure is told, built for whichever link is asking: the main
-// board's status, its sound settings, and the fill's and the clean cycle's
-// complete state.
+// board's status, its compact cloud telemetry, its sound settings, and the
+// fill's and the clean cycle's complete state.
 void linkFillStatus(StatusPayload &s);
+void linkFillCloudTelemetry(CloudTelemetryPayload &t);
 void linkFillSoundCfg(SoundCfgPayload &c);
 void linkReadFillState(FillStatePayload &p);
 void linkReadCleanState(CleanStatePayload &p);

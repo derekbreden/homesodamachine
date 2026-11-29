@@ -2,11 +2,13 @@ import CryptoKit
 import Foundation
 
 // ════════════════════════════════════════════════════════════
-//  Authenticated Wi-Fi LAN phone transport — shared wire spec
+//  Authenticated Wi-Fi LAN & Cloud Relay phone transport — shared wire spec
 // ════════════════════════════════════════════════════════════
 //
-// Byte-for-byte Swift counterpart to firmware/lib/wifi_policy/lan_protocol.h.
-// Kept free of UIKit, Security and Network so host checks compile it directly.
+// Byte-for-byte Swift counterpart to firmware/lib/wifi_policy/lan_protocol.h
+// and the direct-OTA constants in firmware/lib/proto_link/proto_msg.h.
+// Kept free of UIKit, Security, Network and UserNotifications so host checks
+// compile it directly.
 
 nonisolated enum LanProtocol {
     static let tcpPort: UInt16 = 47382
@@ -15,21 +17,49 @@ nonisolated enum LanProtocol {
     static let magic = Data([0x48, 0x53, 0x4D, 0x4C])  // "HSML"
     static let hkdfInfoPrefix = Data("hsm-lan-v1".utf8)
 
-    // BLE / LAN control frame types ([type:1][len:2 LE][payload])
+    // BLE / LAN / Cloud control frame types ([type:1][len:2 LE][payload])
     static let lanCredReq: UInt8 = 0x28
     static let lanCred: UInt8 = 0x29
     static let lanHint: UInt8 = 0x2A
     static let ping: UInt8 = 0x2B
     static let pong: UInt8 = 0x2C
+    static let cloudCredReq: UInt8 = 0x2D
+    static let cloudCred: UInt8 = 0x2E
+    static let directOtaStart: UInt8 = 0x2F
+    static let directOtaStatus: UInt8 = 0x30
+    static let directOtaQuery: UInt8 = 0x31
 
     // Credential and hint flags
     static let credValid: UInt8 = 0x01
     static let credWifiUp: UInt8 = 0x02
     static let hintWifiUp: UInt8 = 0x01
 
+    // Cloud credential flags (CLOUD_CRED_F_*)
+    static let cloudCredValid: UInt8 = 0x01
+    static let cloudCredOnline: UInt8 = 0x02
+    static let cloudCredWifiUp: UInt8 = 0x04
+
+    // Direct OTA actions (DIRECT_OTA_ACT_*)
+    static let directOtaActQuery: UInt8 = 0
+    static let directOtaActCheck: UInt8 = 1
+    static let directOtaActInstall: UInt8 = 2
+
+    // Direct OTA target bitmasks (DIRECT_OTA_MASK_*)
+    static let directOtaMaskSelf: UInt8 = 1 << 0
+    static let directOtaMaskFaucet: UInt8 = 1 << 1
+    static let directOtaMaskEnclosure: UInt8 = 1 << 2
+    static let directOtaMaskArt: UInt8 = 1 << 3
+    static let directOtaMaskAll: UInt8 = 0x0F
+
+    // Direct OTA status flags (DIRECT_OTA_F_*)
+    static let directOtaFlagUpdateAvail: UInt8 = 1 << 0
+    static let directOtaFlagCapable: UInt8 = 1 << 1
+    static let directOtaFlagWifiUp: UInt8 = 1 << 2
+
     // Wire sizes
     static let keyIdLen = 8
     static let secretLen = 32
+    static let cloudTokenLen = 32
     static let nonceLen = 32
     static let macLen = 32
     static let tagLen = 16
@@ -52,6 +82,10 @@ nonisolated enum LanProtocol {
     static let helloAuthFail: UInt8 = 2
     static let helloNotReady: UInt8 = 3
     static let helloBusy: UInt8 = 4
+
+    static func hexLower(_ data: Data) -> String {
+        data.map { String(format: "%02x", $0) }.joined()
+    }
 }
 
 nonisolated struct LanCredential: Codable, Equatable, Sendable {
@@ -122,6 +156,235 @@ nonisolated struct LanHint: Equatable, Sendable {
         self.protoVer = b[1]
         self.port = port
         self.host = (wifiUp && ipSet) ? "\(b[4]).\(b[5]).\(b[6]).\(b[7])" : nil
+    }
+}
+
+/// Packed 36-byte reply to BLE_FRAME_CLOUD_CRED_REQ (BleCloudCredPayload).
+nonisolated struct CloudCredReply: Equatable, Sendable {
+    let flags: UInt8
+    let protoVer: UInt8
+    let cloudToken: Data?
+
+    var isValid: Bool { (flags & LanProtocol.cloudCredValid) != 0 && cloudToken != nil }
+    var cloudOnline: Bool { (flags & LanProtocol.cloudCredOnline) != 0 }
+    var wifiUp: Bool { (flags & LanProtocol.cloudCredWifiUp) != 0 }
+
+    init?(payload: Data) {
+        guard payload.count >= 36 else { return nil }
+        let b = [UInt8](payload)
+        guard b[1] == LanProtocol.version else { return nil }
+        let flags = b[0]
+        self.flags = flags
+        self.protoVer = b[1]
+        if (flags & LanProtocol.cloudCredValid) != 0 {
+            self.cloudToken = Data(b[4..<36])
+        } else {
+            self.cloudToken = nil
+        }
+    }
+}
+
+/// Direct-to-machine OTA phase (DIRECT_OTA_PHASE_* in proto_msg.h).
+nonisolated enum DirectOtaPhase: UInt8, Equatable, Sendable {
+    case idle = 0
+    case checking = 1
+    case downloading = 2
+    case verifying = 3
+    case installing = 4
+    case rebooting = 5
+    case done = 6
+    case failed = 7
+
+    var isActive: Bool {
+        switch self {
+        case .checking, .downloading, .verifying, .installing, .rebooting: return true
+        case .idle, .done, .failed: return false
+        }
+    }
+}
+
+/// Direct-to-machine OTA failure code (DIRECT_OTA_ERR_* in proto_msg.h).
+nonisolated enum DirectOtaError: UInt8, Equatable, Sendable {
+    case none = 0
+    case noWifi = 1
+    case http = 2
+    case verify = 3
+    case busy = 4
+    case flash = 5
+    case untrusted = 6
+    case noMem = 7
+
+    var message: String {
+        switch self {
+        case .none:      return "The update stopped. Your machine is unchanged."
+        case .noWifi:    return "Your machine isn’t connected to Wi-Fi right now."
+        case .http:      return "Your machine couldn’t download the update. Check its internet connection and try again."
+        case .verify:    return "The downloaded update didn’t verify cleanly. Your machine is unchanged."
+        case .busy:      return "Another update is already running on this machine."
+        case .flash:     return "Something went wrong installing the update. Your machine is unchanged."
+        case .untrusted: return "The machine doesn’t trust this device yet. Nothing changed."
+        case .noMem:     return "The machine ran low on memory while updating. Try again."
+        }
+    }
+}
+
+/// Packed 12-byte machine-side OTA status (BleDirectOtaStatusPayload).
+nonisolated struct DirectOtaStatus: Equatable, Sendable {
+    let phase: DirectOtaPhase
+    let target: UInt8
+    let kind: UInt8
+    let percent: UInt8
+    let stepDone: UInt8
+    let stepTotal: UInt8
+    let err: DirectOtaError
+    let flags: UInt8
+    let bytesDone: UInt32
+
+    var updateAvailable: Bool { (flags & LanProtocol.directOtaFlagUpdateAvail) != 0 }
+    var capable: Bool { (flags & LanProtocol.directOtaFlagCapable) != 0 }
+    var wifiUp: Bool { (flags & LanProtocol.directOtaFlagWifiUp) != 0 }
+    var canDirectOta: Bool { capable && wifiUp }
+    var isActive: Bool { phase.isActive }
+
+    init(
+        phase: DirectOtaPhase,
+        target: UInt8 = 0,
+        kind: UInt8 = 0,
+        percent: UInt8 = 0,
+        stepDone: UInt8 = 0,
+        stepTotal: UInt8 = 0,
+        err: DirectOtaError = .none,
+        flags: UInt8 = 0,
+        bytesDone: UInt32 = 0
+    ) {
+        self.phase = phase
+        self.target = target
+        self.kind = kind
+        self.percent = min(percent, 100)
+        self.stepDone = stepDone
+        self.stepTotal = stepTotal
+        self.err = err
+        self.flags = flags
+        self.bytesDone = bytesDone
+    }
+
+    init?(payload: Data) {
+        guard payload.count >= 12 else { return nil }
+        let b = [UInt8](payload)
+        guard let phase = DirectOtaPhase(rawValue: b[0]) else { return nil }
+        self.phase = phase
+        self.target = b[1]
+        self.kind = b[2]
+        self.percent = min(b[3], 100)
+        self.stepDone = b[4]
+        self.stepTotal = b[5]
+        self.err = DirectOtaError(rawValue: b[6]) ?? .none
+        self.flags = b[7]
+        self.bytesDone = UInt32(b[8])
+            | (UInt32(b[9]) << 8)
+            | (UInt32(b[10]) << 16)
+            | (UInt32(b[11]) << 24)
+    }
+
+    /// 2-byte DirectOtaCmdPayload for BLE_FRAME_DIRECT_OTA_START (0x2F).
+    static func commandPayload(action: UInt8, targetMask: UInt8 = LanProtocol.directOtaMaskAll) -> Data {
+        Data([action, targetMask])
+    }
+
+    /// Maps published FirmwareImage target names to DIRECT_OTA_MASK_* bits.
+    static func targetMask(forTargets targets: [String]) -> UInt8 {
+        var mask: UInt8 = 0
+        for target in targets {
+            switch target {
+            case "appliance": mask |= LanProtocol.directOtaMaskSelf
+            case "faucet":    mask |= LanProtocol.directOtaMaskFaucet
+            case "enclosure": mask |= LanProtocol.directOtaMaskEnclosure
+            case "art":       mask |= LanProtocol.directOtaMaskArt
+            default: break
+            }
+        }
+        return mask == 0 ? LanProtocol.directOtaMaskAll : mask
+    }
+}
+
+/// JSON control messages exchanged on wss://<origin>/ws/relay before the HSML stream starts.
+nonisolated enum CloudRelayServerEvent: Equatable, Sendable {
+    case ok
+    case error(code: String, message: String?)
+    case other(type: String)
+}
+
+nonisolated enum CloudRelayMessage {
+    struct AuthRequest: Codable, Equatable, Sendable {
+        let t: String
+        let role: String
+        let unit: String
+        let token: String
+        let keyId: String
+        let tzMin: Int
+
+        init(unit: String, cloudToken: Data, keyId: Data, tzMin: Int) {
+            self.t = "auth"
+            self.role = "phone"
+            self.unit = unit.uppercased()
+            self.token = LanProtocol.hexLower(cloudToken)
+            self.keyId = LanProtocol.hexLower(keyId)
+            self.tzMin = tzMin
+        }
+    }
+
+    private struct ServerEnvelope: Decodable {
+        let t: String?
+        let code: String?
+        let message: String?
+        let err: String?
+    }
+
+    static func encodeAuth(unit: String, cloudToken: Data, keyId: Data, tzMin: Int) -> String? {
+        guard cloudToken.count == LanProtocol.cloudTokenLen,
+              keyId.count == LanProtocol.keyIdLen,
+              LanCrypto.unitBytes(from: unit) != nil else {
+            return nil
+        }
+        let req = AuthRequest(unit: unit, cloudToken: cloudToken, keyId: keyId, tzMin: tzMin)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        guard let data = try? encoder.encode(req) else { return nil }
+        return String(data: data, encoding: .utf8)
+    }
+
+    static func decodeServerEvent(_ text: String) -> CloudRelayServerEvent? {
+        guard let data = text.data(using: .utf8),
+              let env = try? JSONDecoder().decode(ServerEnvelope.self, from: data),
+              let t = env.t else {
+            return nil
+        }
+        switch t {
+        case "ok":
+            return .ok
+        case "err":
+            return .error(code: env.code ?? env.err ?? "unknown", message: env.message)
+        default:
+            return .other(type: t)
+        }
+    }
+
+    /// Maps an HTTP(S) origin URL (e.g. https://homesodamachine.com) to wss://<host>/ws/relay.
+    static func relayURL(from origin: URL) -> URL? {
+        guard var comps = URLComponents(url: origin, resolvingAgainstBaseURL: false) else {
+            return nil
+        }
+        switch comps.scheme?.lowercased() {
+        case "https", "wss": comps.scheme = "wss"
+        case "http", "ws":   comps.scheme = "ws"
+        default: return nil
+        }
+        var path = comps.path
+        while path.hasSuffix("/") { path.removeLast() }
+        comps.path = path + "/ws/relay"
+        comps.query = nil
+        comps.fragment = nil
+        return comps.url
     }
 }
 
@@ -351,7 +614,7 @@ nonisolated enum LanCrypto {
     }
 }
 
-/// Stateful TCP stream deframer for [plainLen:2 LE][ciphertext:plainLen][tag:16].
+/// Stateful stream deframer for [plainLen:2 LE][ciphertext:plainLen][tag:16].
 nonisolated struct LanRecordStream: Sendable {
     private var buffer = Data()
 
@@ -394,27 +657,76 @@ nonisolated enum LanTransportDecision {
         case searching
     }
 
-    static func shouldUseLan(isDemo: Bool, supported: Bool, unit: String, hasCredential: Bool) -> Bool {
-        !isDemo && supported && !unit.isEmpty && hasCredential
+    /// Direct local LAN (Bonjour + TCP) is strictly opt-in so default users never
+    /// trigger iOS's Local Network permission prompt.
+    static func shouldUseLan(
+        isDemo: Bool,
+        supported: Bool,
+        unit: String,
+        hasCredential: Bool,
+        localWifiEnabled: Bool
+    ) -> Bool {
+        localWifiEnabled && !isDemo && supported && !unit.isEmpty && hasCredential
     }
 
-    /// When Bluetooth is off but this machine has a Wi-Fi credential, show
-    /// "searching" briefly so a home-network connection lands without flashing
-    /// a Bluetooth-off notice.
-    static func initialStateWhenPointing(radioDown: Bool, lanEligible: Bool) -> IdleLinkDisplay {
-        if !radioDown || lanEligible { return .searching }
+    /// Zero-knowledge cloud relay is the default remote transport alongside BLE
+    /// once both the per-bond HSML credential and per-machine cloud token are stored.
+    static func shouldUseCloud(
+        isDemo: Bool,
+        supported: Bool,
+        unit: String,
+        hasLanCredential: Bool,
+        hasCloudCredential: Bool
+    ) -> Bool {
+        !isDemo && supported && !unit.isEmpty && hasLanCredential && hasCloudCredential
+    }
+
+    static func hasRemoteTransport(
+        isDemo: Bool,
+        supported: Bool,
+        unit: String,
+        hasLanCredential: Bool,
+        hasCloudCredential: Bool,
+        localWifiEnabled: Bool
+    ) -> Bool {
+        shouldUseCloud(
+            isDemo: isDemo,
+            supported: supported,
+            unit: unit,
+            hasLanCredential: hasLanCredential,
+            hasCloudCredential: hasCloudCredential
+        ) || shouldUseLan(
+            isDemo: isDemo,
+            supported: supported,
+            unit: unit,
+            hasCredential: hasLanCredential,
+            localWifiEnabled: localWifiEnabled
+        )
+    }
+
+    /// When Bluetooth is off but this machine can connect remotely (Cloud Relay
+    /// or opted-in Local Wi-Fi), show "searching" briefly so a remote connection
+    /// lands without flashing a Bluetooth-off notice.
+    static func initialStateWhenPointing(radioDown: Bool, remoteEligible: Bool) -> IdleLinkDisplay {
+        if !radioDown || remoteEligible { return .searching }
         return .bluetoothOff
     }
 
-    /// After the LAN grace window expires while Bluetooth is still off, surface
-    /// Bluetooth-off unless LAN already connected (LAN discovery stays active).
-    static func stateAfterLanGraceExpired(radioDown: Bool, connected: Bool) -> IdleLinkDisplay? {
+    /// After the remote grace window expires while Bluetooth is still off, surface
+    /// Bluetooth-off unless a remote transport already connected.
+    static func stateAfterRemoteGraceExpired(radioDown: Bool, connected: Bool) -> IdleLinkDisplay? {
         guard !connected else { return nil }
         return radioDown ? .bluetoothOff : nil
     }
 
-    static func offlineNoticeMessage(hasLanCredential: Bool) -> String {
-        hasLanCredential
+    static func offlineNoticeMessage(
+        hasLanCredential: Bool,
+        hasCloudCredential: Bool,
+        localWifiEnabled: Bool
+    ) -> String {
+        let remoteEligible = (hasLanCredential && hasCloudCredential)
+            || (localWifiEnabled && hasLanCredential)
+        return remoteEligible
             ? "Connect to the machine to make changes."
             : "Bring your device near the machine to make changes."
     }
@@ -430,6 +742,23 @@ nonisolated enum LanTransportDecision {
             && trustStandingIsBondedOrTrusted
             && !unit.isEmpty
             && !hasCredential
+            && !alreadyRequestedOnLink
+    }
+
+    /// Cloud relay token can be requested over a bonded BLE link or an already
+    /// mutually-authenticated LAN session so already-paired phones upgrade silently.
+    static func shouldRequestCloudCredential(
+        transportIsBluetooth: Bool,
+        transportIsLan: Bool,
+        trustStandingIsBondedOrTrusted: Bool,
+        unit: String,
+        hasCloudCredential: Bool,
+        alreadyRequestedOnLink: Bool
+    ) -> Bool {
+        let authorizedTransport = (transportIsBluetooth && trustStandingIsBondedOrTrusted) || transportIsLan
+        return authorizedTransport
+            && !unit.isEmpty
+            && !hasCloudCredential
             && !alreadyRequestedOnLink
     }
 }

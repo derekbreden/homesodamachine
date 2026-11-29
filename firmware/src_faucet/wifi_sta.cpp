@@ -11,6 +11,7 @@
 
 #include "base_link.h"
 #include "ble_link.h"
+#include "cloud_link.h"
 #include "lan_link.h"
 #include "wifi_policy.h"
 
@@ -149,6 +150,7 @@ uint8_t mapAuthMode(wifi_auth_mode_t mode) {
 }
 
 void powerOffRadio() {
+  cloudLinkStopSync();
   lanLinkStopSync();
   if (WiFi.getMode() != WIFI_OFF) {
     esp_wifi_scan_stop();
@@ -343,6 +345,7 @@ void runConnect() {
   markStatusDirtyLocked();
   portEXIT_CRITICAL(&stateMux);
 
+  cloudLinkStopSync();
   lanLinkStopSync();
 
   WiFi.persistent(false);
@@ -476,6 +479,7 @@ void runConnect() {
     portEXIT_CRITICAL(&stateMux);
     if (enteredConnected && ip != 0) {
       lanLinkStart(ip);
+      cloudLinkStart(ip);
     }
     return;
   }
@@ -558,6 +562,7 @@ void monitorConnected() {
     portEXIT_CRITICAL(&stateMux);
 
     if (dropped) {
+      cloudLinkStopSync();
       lanLinkStopSync();
       powerOffRadio();
     }
@@ -585,6 +590,7 @@ void monitorConnected() {
   portEXIT_CRITICAL(&stateMux);
   if (ipChanged) {
     lanLinkStart(ip);
+    cloudLinkStart(ip);
   }
 }
 
@@ -623,6 +629,7 @@ void workerTask(void *) {
 
     if (isSuspended) {
       if (needSuspendCleanup) {
+        cloudLinkStopSync();
         lanLinkStopSync();
         if (WiFi.getMode() != WIFI_OFF) {
           esp_wifi_scan_stop();

@@ -722,13 +722,20 @@ extension BLEManager {
         guard !imageBundle.isEmpty else { return }
 
         switch activeTransport {
-        case .wifi:
-            guard let session = lanSession, session.isOpen else { return }
+        case .wifi, .cloud:
+            let canSend: () -> Bool
+            if activeTransport == .wifi {
+                guard let session = lanSession, session.isOpen else { return }
+                canSend = { session.canSendStreamFrame }
+            } else {
+                guard let session = cloudSession, session.isOpen else { return }
+                canSend = { session.canSendStreamFrame }
+            }
             let mtu = LanProtocol.mtu - 3
             let body = max(64, mtu - 3 - 4)          // our header, then the offset
 
             while imageSentOffset < imageBundle.count {
-                guard session.canSendStreamFrame else { return }
+                guard canSend() else { return }
                 let end = min(imageSentOffset + body, imageBundle.count)
                 var payload = Data()
                 payload.append(contentsOf: withUnsafeBytes(of: UInt32(imageSentOffset).littleEndian, Array.init))

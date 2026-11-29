@@ -10,10 +10,12 @@
 #include "flavor_link_policy.h"
 #include "j9_query_policy.h"
 #include "machine.h"
+#include "machine_log.h"
 #include "pins.h"
 #include "proto_link.h"
 #include "proto_msg.h"
 #include "recorder.h"
+#include "rtc.h"
 #include "sound.h"
 #include "settings.h"
 #include "wifi_store.h"
@@ -21,6 +23,8 @@
 namespace {
 
 constexpr uint32_t kStateHeartbeatMs = 500;
+constexpr uint32_t kCloudTelemetryDebounceMs = 1000;
+constexpr uint32_t kCloudTelemetryHeartbeatMs = 30000;
 
 ProtoLink faucet;
 bool synchronized = false;
@@ -58,6 +62,16 @@ bool artPublished = false;
 RatioSessionStatePayload ratioSent{};
 uint32_t ratioSentMs = 0;
 bool ratioSentOnce = false;
+// Compact alert telemetry pushed over J3 to the faucet cloud relay, plus cached
+// cloud and direct-OTA status returned from the faucet.
+CloudTelemetryPayload cloudTelemetrySent{};
+uint32_t cloudTelemetrySentMs = 0;
+bool cloudTelemetrySentOnce = false;
+DirectOtaStatePayload directOtaState{};
+bool haveDirectOtaState = false;
+CloudStatusPayload cloudStatus{};
+bool haveCloudStatus = false;
+uint32_t lastRtcSyncMs = 0;
 // What phones have asked, and a Prime one of them is waiting on (onBridge).
 uint32_t bridgeRequests = 0;
 uint32_t bridgeRefused = 0;
@@ -84,6 +98,11 @@ void observeConnectionEpoch() {
     synchronized = false;
     artPublished = false;
     ratioSentOnce = false;
+    cloudTelemetrySentOnce = false;
+    directOtaState = DirectOtaStatePayload{};
+    haveDirectOtaState = false;
+    cloudStatus = CloudStatusPayload{};
+    haveCloudStatus = false;
     handledTokens.reset();
     phoneTokens.reset();
     primeOpen.waiting = false;
@@ -480,6 +499,52 @@ void onMessage(ProtoLink *link, const uint8_t *frame, uint16_t len) {
     // The faucet holds the radio, so it is also where an image arrives from.
     if (type == MSG_OTA_SRC_BEGIN) { otaOnSrcBegin(payload, plen); return; }
     if (type == MSG_OTA_SRC_DATA)  { otaOnSrcData(payload, plen);  return; }
+    if (type == MSG_OTA_ABORT)     { otaOnSrcAbort();              return; }
+
+    if (type == MSG_RTC_SET) {
+        if (plen < sizeof(RtcSetPayload)) { ++invalidRequests; return; }
+        RtcSetPayload p;
+        memcpy(&p, payload, sizeof(p));
+        if (p.year < 2024 || p.year > 2099 || p.month < 1 || p.month > 12 ||
+            p.day < 1 || p.day > 31 || p.hour > 23 || p.minute > 59 || p.second > 59) {
+            ++invalidRequests;
+            return;
+        }
+        if (!rtcPresent()) return;
+        const uint32_t incoming = machine_log::clockFromCivil(
+            p.year, p.month, p.day, p.hour, p.minute, p.second);
+        if (incoming == 0) return;
+        const bool valid = rtcValid();
+        const uint32_t current = valid ? rtcClock() : 0;
+        const uint32_t diff = current == 0
+                                  ? UINT32_MAX
+                                  : (incoming >= current ? incoming - current : current - incoming);
+        if (!valid || current == 0 || diff > 60u) {
+            if (rtcSet(p.year, p.month, p.day, p.hour, p.minute, p.second)) {
+                const uint32_t nowMs = millis();
+                lastRtcSyncMs = nowMs ? nowMs : 1;
+                Serial.printf("\nrtc: synced from cloud %04u-%02u-%02u %02u:%02u:%02u\n",
+                              (unsigned)p.year, (unsigned)p.month, (unsigned)p.day,
+                              (unsigned)p.hour, (unsigned)p.minute, (unsigned)p.second);
+            }
+        }
+        return;
+    }
+
+    if (type == MSG_DIRECT_OTA_STATE) {
+        if (plen < sizeof(DirectOtaStatePayload)) { ++invalidRequests; return; }
+        memcpy(&directOtaState, payload, sizeof(directOtaState));
+        directOtaState.availVersion[sizeof(directOtaState.availVersion) - 1] = '\0';
+        haveDirectOtaState = true;
+        return;
+    }
+
+    if (type == MSG_CLOUD_STATUS) {
+        if (plen < sizeof(CloudStatusPayload)) { ++invalidRequests; return; }
+        memcpy(&cloudStatus, payload, sizeof(cloudStatus));
+        haveCloudStatus = true;
+        return;
+    }
 
     // A trust ask showing or closing on the faucet, and what forgetting found:
     // the enclosure shows the same ask, so each goes on to it.
@@ -808,6 +873,28 @@ void faucetLinkService() {
         }
     }
 
+    // Compact alert telemetry for the faucet's cloud relay: immediate on a new
+    // gas trip or no-water notice, 1 s debounced on any other change, and a
+    // 30 s heartbeat while J3 is connected.
+    {
+        CloudTelemetryPayload telemetry;
+        linkFillCloudTelemetry(telemetry);
+        const bool changed = !cloudTelemetrySentOnce ||
+                             memcmp(&telemetry, &cloudTelemetrySent, sizeof(telemetry)) != 0;
+        const uint32_t elapsed = static_cast<uint32_t>(now - cloudTelemetrySentMs);
+        const bool urgentGas = (telemetry.statusFlags & STATUS_F_GAS_TRIP) != 0 &&
+                               (!cloudTelemetrySentOnce ||
+                                (cloudTelemetrySent.statusFlags & STATUS_F_GAS_TRIP) == 0);
+        const bool urgentNoWater = (telemetry.notice == NOTICE_NO_WATER) &&
+                                   (!cloudTelemetrySentOnce ||
+                                    cloudTelemetrySent.notice != NOTICE_NO_WATER);
+        const bool due = !cloudTelemetrySentOnce ||
+                         urgentGas || urgentNoWater ||
+                         (changed && elapsed >= kCloudTelemetryDebounceMs) ||
+                         elapsed >= kCloudTelemetryHeartbeatMs;
+        if (due && faucetLinkSendCloudTelemetry(telemetry)) faucet.service();
+    }
+
     const bool revisionPending = flavorRevision() != lastSentRevision;
     if (flavor_link_policy::mainBoardStatePublicationDue(
             connected, flavorEstablished(), revisionPending,
@@ -983,6 +1070,82 @@ bool faucetLinkSendWifiForget(uint8_t mode) {
     if (faucet.trySend(MSG_WIFI_FORGET, &req, sizeof(req)) < 0) return false;
     ++framesTx;
     return true;
+}
+
+bool faucetLinkSendCloudTelemetry(const CloudTelemetryPayload &telemetry) {
+    if (!faucet.isConnected()) return false;
+    if (faucet.trySend(MSG_CLOUD_TELEMETRY, &telemetry, sizeof(telemetry)) < 0) return false;
+    ++framesTx;
+    cloudTelemetrySent = telemetry;
+    cloudTelemetrySentMs = millis();
+    cloudTelemetrySentOnce = true;
+    return true;
+}
+
+bool faucetLinkSendDirectOtaCmd(uint8_t action, uint8_t targetMask) {
+    if (!faucet.isConnected()) return false;
+    DirectOtaCmdPayload cmd{action, targetMask};
+    if (faucet.trySend(MSG_DIRECT_OTA_CMD, &cmd, sizeof(cmd)) < 0) return false;
+    ++framesTx;
+    return true;
+}
+
+bool faucetLinkReadDirectOtaState(DirectOtaStatePayload &out) {
+    if (!faucet.isConnected() || !haveDirectOtaState) {
+        out = DirectOtaStatePayload{};
+        return false;
+    }
+    out = directOtaState;
+    return true;
+}
+
+bool faucetLinkReadCloudStatus(CloudStatusPayload &out) {
+    if (!faucet.isConnected() || !haveCloudStatus) {
+        out = CloudStatusPayload{};
+        return false;
+    }
+    out = cloudStatus;
+    return true;
+}
+
+bool faucetLinkDirectOtaBusy() {
+    if (!faucet.isConnected() || !haveDirectOtaState) return false;
+    const uint8_t p = directOtaState.phase;
+    return p == DIRECT_OTA_PHASE_CHECKING ||
+           p == DIRECT_OTA_PHASE_DOWNLOADING ||
+           p == DIRECT_OTA_PHASE_VERIFYING ||
+           p == DIRECT_OTA_PHASE_INSTALLING ||
+           p == DIRECT_OTA_PHASE_REBOOTING;
+}
+
+uint32_t faucetLinkLastRtcSyncMs() { return lastRtcSyncMs; }
+
+const char *faucetLinkDirectOtaPhaseName(uint8_t phase) {
+    switch (phase) {
+        case DIRECT_OTA_PHASE_IDLE:        return "idle";
+        case DIRECT_OTA_PHASE_CHECKING:    return "checking";
+        case DIRECT_OTA_PHASE_DOWNLOADING: return "downloading";
+        case DIRECT_OTA_PHASE_VERIFYING:   return "verifying";
+        case DIRECT_OTA_PHASE_INSTALLING:  return "installing";
+        case DIRECT_OTA_PHASE_REBOOTING:   return "rebooting";
+        case DIRECT_OTA_PHASE_DONE:        return "done";
+        case DIRECT_OTA_PHASE_FAILED:      return "failed";
+        default:                           return "unknown";
+    }
+}
+
+const char *faucetLinkDirectOtaErrName(uint8_t err) {
+    switch (err) {
+        case DIRECT_OTA_ERR_NONE:      return "none";
+        case DIRECT_OTA_ERR_NO_WIFI:   return "no_wifi";
+        case DIRECT_OTA_ERR_HTTP:      return "http";
+        case DIRECT_OTA_ERR_VERIFY:    return "verify";
+        case DIRECT_OTA_ERR_BUSY:      return "busy";
+        case DIRECT_OTA_ERR_FLASH:     return "flash";
+        case DIRECT_OTA_ERR_UNTRUSTED: return "untrusted";
+        case DIRECT_OTA_ERR_NO_MEM:    return "no_mem";
+        default:                       return "unknown";
+    }
 }
 
 bool faucetLinkWifiPush(uint32_t bytes, bool quietBle) {

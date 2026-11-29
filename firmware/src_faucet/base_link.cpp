@@ -3,6 +3,8 @@
 #include "base_link.h"
 #include "logos_sink.h"
 #include "ble_link.h"
+#include "cloud_link.h"
+#include "cloud_ota.h"
 #include "phone_bridge.h"
 #include "phone_trust.h"
 #include "fw_version.h"
@@ -402,7 +404,7 @@ void onMessage(ProtoLink *link, const uint8_t *frame, uint16_t len) {
   if (type == MSG_WIFI_BENCH_PUSH && plen >= sizeof(WifiPushPayload)) {
     WifiPushPayload req;
     memcpy(&req, payload, sizeof(req));
-    if (!wifiBenchPush(req.bytes, req.channel, req.flags)) {
+    if (cloudOtaActive() || !wifiBenchPush(req.bytes, req.channel, req.flags)) {
       WifiPushResultPayload busy{};
       busy.err = WIFI_BENCH_ERR_BUSY;
       base.trySend(MSG_RESP_WIFI_PUSH, &busy, sizeof(busy));
@@ -442,6 +444,20 @@ void onMessage(ProtoLink *link, const uint8_t *frame, uint16_t len) {
     return;
   }
 
+  // Cloud telemetry (alerts) and direct-to-machine OTA commands from main board.
+  if (type == MSG_CLOUD_TELEMETRY && plen >= sizeof(CloudTelemetryPayload)) {
+    CloudTelemetryPayload telemetry;
+    memcpy(&telemetry, payload, sizeof(telemetry));
+    cloudLinkOnTelemetry(telemetry);
+    return;
+  }
+  if (type == MSG_DIRECT_OTA_CMD && plen >= sizeof(DirectOtaCmdPayload)) {
+    DirectOtaCmdPayload cmd;
+    memcpy(&cmd, payload, sizeof(cmd));
+    cloudOtaOnCmd(cmd.action, cmd.targetMask);
+    return;
+  }
+
   if (type == MSG_IMAGE_SYNTH && plen >= sizeof(ImageSlotPayload)) {
     ImageSlotPayload req;
     memcpy(&req, payload, sizeof(req));
@@ -466,7 +482,7 @@ void onMessage(ProtoLink *link, const uint8_t *frame, uint16_t len) {
     ImageSlotPayload req;
     memcpy(&req, payload, sizeof(req));
     char line[64];
-    const bool started = wifiImagePush(req.slot);
+    const bool started = !cloudOtaActive() && wifiImagePush(req.slot);
     snprintf(line, sizeof(line), "relay slot %u %s", req.slot,
              started ? "pushing" : "REFUSED");
     base.trySend(MSG_TEXT, line, (uint16_t)strlen(line));
@@ -850,6 +866,27 @@ bool baseLinkSendWifiStatus(const WifiStatusPayload &status) {
 
 bool baseLinkSendWifiScanItem(const WifiScanItemPayload &item) {
   if (!base.isConnected() || base.trySend(MSG_RESP_WIFI_SCAN_ITEM, &item, sizeof(item)) < 0)
+    return false;
+  ++framesTx;
+  return true;
+}
+
+bool baseLinkSendRtcSet(const RtcSetPayload &rtc) {
+  if (!base.isConnected() || base.trySend(MSG_RTC_SET, &rtc, sizeof(rtc)) < 0)
+    return false;
+  ++framesTx;
+  return true;
+}
+
+bool baseLinkSendDirectOtaState(const DirectOtaStatePayload &st) {
+  if (!base.isConnected() || base.trySend(MSG_DIRECT_OTA_STATE, &st, sizeof(st)) < 0)
+    return false;
+  ++framesTx;
+  return true;
+}
+
+bool baseLinkSendCloudStatus(const CloudStatusPayload &st) {
+  if (!base.isConnected() || base.trySend(MSG_CLOUD_STATUS, &st, sizeof(st)) < 0)
     return false;
   ++framesTx;
   return true;

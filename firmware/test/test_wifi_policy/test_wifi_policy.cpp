@@ -1,6 +1,7 @@
 #include <unity.h>
 #include <string.h>
 
+#include "alert_policy.h"
 #include "lan_protocol.h"
 #include "wifi_policy.h"
 
@@ -369,6 +370,244 @@ static void lan_key_table_crud_eviction_load_and_prune(void) {
   TEST_ASSERT_EQUAL_UINT8(1, tbl.count());
 }
 
+static CloudTelemetryPayload healthyTelemetry() {
+  CloudTelemetryPayload t{};
+  t.statusFlags = 0;
+  t.refillState = 1;  // Normal / Idle
+  t.coldState = 2;    // Ready / Cooling
+  t.notice = NOTICE_NONE;
+  t.tankCx10 = 35;    // 3.5 C
+  t.startupCoolingS = 0;
+  t.level[0] = 4;
+  t.level[1] = 4;
+  t.levelFlags = LEVEL_F_VALID;
+  t.rtcFlags = 1;
+  return t;
+}
+
+static inline uint8_t alertBit(alert_policy::AlertId id) {
+  return static_cast<uint8_t>(1u << static_cast<uint8_t>(id));
+}
+
+static void alert_gas_no_water_refill_and_cold_fault(void) {
+  alert_policy::AlertTracker tr;
+  CloudTelemetryPayload t = healthyTelemetry();
+
+  alert_policy::AlertEvalResult r = tr.evaluate(t, 1000u);
+  TEST_ASSERT_EQUAL_UINT8(0, r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(0, r.newlyActiveMask);
+  TEST_ASSERT_EQUAL_UINT8(0, r.newlyClearedMask);
+
+  // Gas alarm triggers and clears immediately.
+  t.statusFlags = STATUS_F_GAS_TRIP;
+  r = tr.evaluate(t, 2000u);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_GAS), r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_GAS), r.newlyActiveMask);
+  TEST_ASSERT_EQUAL_UINT8(0, r.newlyClearedMask);
+  TEST_ASSERT_EQUAL_STRING("gas_alarm", alert_policy::alertCode(alert_policy::ALERT_GAS));
+
+  t.statusFlags = 0;
+  r = tr.evaluate(t, 3000u);
+  TEST_ASSERT_EQUAL_UINT8(0, r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_GAS), r.newlyClearedMask);
+
+  // No-water notice collapses refill timeout / fault (never duplicates refill_fault).
+  t.notice = NOTICE_NO_WATER;
+  t.refillState = 4;
+  r = tr.evaluate(t, 4000u);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_NO_WATER), r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_NO_WATER), r.newlyActiveMask);
+
+  // Refill timeout (state 3) alone also maps to no_water.
+  t.notice = NOTICE_NONE;
+  t.refillState = 3;
+  r = tr.evaluate(t, 5000u);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_NO_WATER), r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(0, r.newlyActiveMask);
+  TEST_ASSERT_EQUAL_UINT8(0, r.newlyClearedMask);
+
+  // Dedicated refill_fault when refillState == 4 without no_water.
+  t.refillState = 4;
+  r = tr.evaluate(t, 6000u);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_REFILL_FAULT), r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_REFILL_FAULT), r.newlyActiveMask);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_NO_WATER), r.newlyClearedMask);
+
+  t.refillState = 1;
+  r = tr.evaluate(t, 7000u);
+  TEST_ASSERT_EQUAL_UINT8(0, r.activeMask);
+
+  // Cold fault (coldState == 0) and freeze cutoff (coldState == 4).
+  t.coldState = 0;
+  r = tr.evaluate(t, 8000u);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_COLD_FAULT), r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_COLD_FAULT), r.newlyActiveMask);
+
+  t.coldState = 4;
+  r = tr.evaluate(t, 9000u);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_COLD_FAULT), r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(0, r.newlyActiveMask);
+  TEST_ASSERT_EQUAL_UINT8(0, r.newlyClearedMask);
+
+  t.coldState = 2;
+  r = tr.evaluate(t, 10000u);
+  TEST_ASSERT_EQUAL_UINT8(0, r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_COLD_FAULT), r.newlyClearedMask);
+}
+
+static void alert_warm_tank_hold_and_hysteresis(void) {
+  alert_policy::AlertTracker tr;
+  CloudTelemetryPayload t = healthyTelemetry();
+
+  // Warm temperature during startup cooling must NOT arm the timer.
+  t.tankCx10 = 120;
+  t.startupCoolingS = 300;
+  alert_policy::AlertEvalResult r = tr.evaluate(t, 1000u);
+  TEST_ASSERT_EQUAL_UINT8(0, r.activeMask);
+  r = tr.evaluate(t, 1000u + alert_policy::kWarmTankHoldMs + 1000u);
+  TEST_ASSERT_EQUAL_UINT8(0, r.activeMask);
+
+  // Once startupCoolingS == 0, >= 9.0 C must hold for full 10 min (600000 ms).
+  t.startupCoolingS = 0;
+  t.tankCx10 = 90;
+  r = tr.evaluate(t, 10000u);
+  TEST_ASSERT_EQUAL_UINT8(0, r.activeMask);
+  r = tr.evaluate(t, 10000u + alert_policy::kWarmTankHoldMs - 1u);
+  TEST_ASSERT_EQUAL_UINT8(0, r.activeMask);
+  r = tr.evaluate(t, 10000u + alert_policy::kWarmTankHoldMs);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_WARM_TANK), r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_WARM_TANK), r.newlyActiveMask);
+
+  // Hysteresis: stays active above 5.5 C (56), clears at <= 5.5 C (55).
+  t.tankCx10 = 56;
+  r = tr.evaluate(t, 700000u);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_WARM_TANK), r.activeMask);
+
+  t.tankCx10 = 55;
+  r = tr.evaluate(t, 701000u);
+  TEST_ASSERT_EQUAL_UINT8(0, r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_WARM_TANK), r.newlyClearedMask);
+}
+
+static void alert_low_flavor_validity_hold_and_clear(void) {
+  alert_policy::AlertTracker tr;
+  CloudTelemetryPayload t = healthyTelemetry();
+
+  // Invalid level flags must not trigger low-flavor alerts.
+  t.levelFlags = 0;
+  t.level[0] = 0;
+  t.level[1] = 1;
+  alert_policy::AlertEvalResult r = tr.evaluate(t, 1000u);
+  TEST_ASSERT_EQUAL_UINT8(0, r.activeMask);
+  r = tr.evaluate(t, 20000u);
+  TEST_ASSERT_EQUAL_UINT8(0, r.activeMask);
+
+  // Valid levels <= 1 must be sustained for 15 s.
+  t.levelFlags = LEVEL_F_VALID;
+  t.level[0] = 1;
+  t.level[1] = 0;
+  r = tr.evaluate(t, 30000u);
+  TEST_ASSERT_EQUAL_UINT8(0, r.activeMask);
+  r = tr.evaluate(t, 30000u + alert_policy::kLowFlavorHoldMs - 1u);
+  TEST_ASSERT_EQUAL_UINT8(0, r.activeMask);
+  r = tr.evaluate(t, 30000u + alert_policy::kLowFlavorHoldMs);
+  const uint8_t bothLow =
+      static_cast<uint8_t>(alertBit(alert_policy::ALERT_LOW_FLAVOR_A) |
+                           alertBit(alert_policy::ALERT_LOW_FLAVOR_B));
+  TEST_ASSERT_EQUAL_UINT8(bothLow, r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(bothLow, r.newlyActiveMask);
+  TEST_ASSERT_TRUE(alert_policy::isOptionalLowFlavor(alert_policy::ALERT_LOW_FLAVOR_A));
+  TEST_ASSERT_TRUE(alert_policy::isOptionalLowFlavor(alert_policy::ALERT_LOW_FLAVOR_B));
+  TEST_ASSERT_FALSE(alert_policy::isOptionalLowFlavor(alert_policy::ALERT_GAS));
+
+  // Transient unread holds active state instead of clearing prematurely.
+  t.level[0] = LEVEL_UNKNOWN;
+  r = tr.evaluate(t, 50000u);
+  TEST_ASSERT_EQUAL_UINT8(bothLow, r.activeMask);
+
+  // Refilling flavor A to >= 2 clears only A; B stays active at 1 until >= 2.
+  t.level[0] = 2;
+  t.level[1] = 1;
+  r = tr.evaluate(t, 51000u);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_LOW_FLAVOR_B), r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_LOW_FLAVOR_A), r.newlyClearedMask);
+
+  t.level[1] = 2;
+  r = tr.evaluate(t, 52000u);
+  TEST_ASSERT_EQUAL_UINT8(0, r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_LOW_FLAVOR_B), r.newlyClearedMask);
+}
+
+static void cloud_utc_epoch_to_civil_local_and_helpers(void) {
+  RtcSetPayload rtc{};
+
+  // Reject invalid epoch / timezone bounds.
+  TEST_ASSERT_FALSE(alert_policy::utcEpochToCivilLocal(1600000000LL, 0, rtc));
+  TEST_ASSERT_FALSE(alert_policy::utcEpochToCivilLocal(1709164800LL, -721, rtc));
+  TEST_ASSERT_FALSE(alert_policy::utcEpochToCivilLocal(1709164800LL, 841, rtc));
+
+  // Leap day 2024-02-29 23:30:00 UTC -> UTC, UTC+1, UTC+5:30.
+  const int64_t leapLate = 1709249400LL;
+  TEST_ASSERT_TRUE(alert_policy::utcEpochToCivilLocal(leapLate, 0, rtc));
+  TEST_ASSERT_EQUAL_UINT16(2024, rtc.year);
+  TEST_ASSERT_EQUAL_UINT8(2, rtc.month);
+  TEST_ASSERT_EQUAL_UINT8(29, rtc.day);
+  TEST_ASSERT_EQUAL_UINT8(23, rtc.hour);
+  TEST_ASSERT_EQUAL_UINT8(30, rtc.minute);
+  TEST_ASSERT_EQUAL_UINT8(0, rtc.second);
+
+  TEST_ASSERT_TRUE(alert_policy::utcEpochToCivilLocal(leapLate, 60, rtc));
+  TEST_ASSERT_EQUAL_UINT16(2024, rtc.year);
+  TEST_ASSERT_EQUAL_UINT8(3, rtc.month);
+  TEST_ASSERT_EQUAL_UINT8(1, rtc.day);
+  TEST_ASSERT_EQUAL_UINT8(0, rtc.hour);
+  TEST_ASSERT_EQUAL_UINT8(30, rtc.minute);
+  TEST_ASSERT_EQUAL_UINT8(0, rtc.second);
+
+  TEST_ASSERT_TRUE(alert_policy::utcEpochToCivilLocal(leapLate, 330, rtc));
+  TEST_ASSERT_EQUAL_UINT16(2024, rtc.year);
+  TEST_ASSERT_EQUAL_UINT8(3, rtc.month);
+  TEST_ASSERT_EQUAL_UINT8(1, rtc.day);
+  TEST_ASSERT_EQUAL_UINT8(5, rtc.hour);
+  TEST_ASSERT_EQUAL_UINT8(0, rtc.minute);
+  TEST_ASSERT_EQUAL_UINT8(0, rtc.second);
+
+  // 2024-03-01 02:15:30 UTC in UTC-6 (CST) rolls back into leap day 2024-02-29 20:15:30.
+  TEST_ASSERT_TRUE(alert_policy::utcEpochToCivilLocal(1709259330LL, -360, rtc));
+  TEST_ASSERT_EQUAL_UINT16(2024, rtc.year);
+  TEST_ASSERT_EQUAL_UINT8(2, rtc.month);
+  TEST_ASSERT_EQUAL_UINT8(29, rtc.day);
+  TEST_ASSERT_EQUAL_UINT8(20, rtc.hour);
+  TEST_ASSERT_EQUAL_UINT8(15, rtc.minute);
+  TEST_ASSERT_EQUAL_UINT8(30, rtc.second);
+
+  // Non-leap 2025-02-28 23:00:00 UTC in UTC+2 rolls straight to 2025-03-01 01:00:00.
+  TEST_ASSERT_TRUE(alert_policy::utcEpochToCivilLocal(1740783600LL, 120, rtc));
+  TEST_ASSERT_EQUAL_UINT16(2025, rtc.year);
+  TEST_ASSERT_EQUAL_UINT8(3, rtc.month);
+  TEST_ASSERT_EQUAL_UINT8(1, rtc.day);
+  TEST_ASSERT_EQUAL_UINT8(1, rtc.hour);
+  TEST_ASSERT_EQUAL_UINT8(0, rtc.minute);
+  TEST_ASSERT_EQUAL_UINT8(0, rtc.second);
+
+  // isCloudHandle / isStreamHandle / formatHexLower.
+  TEST_ASSERT_FALSE(lan_policy::isCloudHandle(static_cast<uint16_t>(CLOUD_HANDLE_BASE - 1)));
+  TEST_ASSERT_TRUE(lan_policy::isCloudHandle(CLOUD_HANDLE_BASE));
+  TEST_ASSERT_TRUE(lan_policy::isCloudHandle(static_cast<uint16_t>(CLOUD_HANDLE_BASE + CLOUD_MAX_LINKS - 1)));
+  TEST_ASSERT_FALSE(lan_policy::isCloudHandle(static_cast<uint16_t>(CLOUD_HANDLE_BASE + CLOUD_MAX_LINKS)));
+  TEST_ASSERT_FALSE(lan_policy::isCloudHandle(LAN_HANDLE_BASE));
+
+  TEST_ASSERT_FALSE(lan_policy::isStreamHandle(0x0000));
+  TEST_ASSERT_TRUE(lan_policy::isStreamHandle(LAN_HANDLE_BASE));
+  TEST_ASSERT_TRUE(lan_policy::isStreamHandle(CLOUD_HANDLE_BASE));
+  TEST_ASSERT_FALSE(lan_policy::isStreamHandle(0xFFFF));
+
+  const uint8_t sample[4] = {0x00, 0x0A, 0xBC, 0xFF};
+  char hex[9];
+  lan_policy::formatHexLower(sample, sizeof(sample), hex);
+  TEST_ASSERT_EQUAL_STRING("000abcff", hex);
+}
+
 int main(void) {
   UNITY_BEGIN();
   RUN_TEST(validates_ssid_and_password_bounds);
@@ -380,5 +619,9 @@ int main(void) {
   RUN_TEST(lan_golden_handshake_vector);
   RUN_TEST(lan_wire_helpers_and_wake_policy);
   RUN_TEST(lan_key_table_crud_eviction_load_and_prune);
+  RUN_TEST(alert_gas_no_water_refill_and_cold_fault);
+  RUN_TEST(alert_warm_tank_hold_and_hysteresis);
+  RUN_TEST(alert_low_flavor_validity_hold_and_clear);
+  RUN_TEST(cloud_utc_epoch_to_civil_local_and_helpers);
   return UNITY_END();
 }

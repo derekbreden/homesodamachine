@@ -16,16 +16,29 @@
 // an already-bonded BLE link so a phone already connected to the machine gains
 // home-wide Wi-Fi reach as soon as Wi-Fi is configured on the enclosure.
 
-// New BLE/LAN control frames (same [type:1][len:2 LE][payload] framing).
-constexpr uint8_t BLE_FRAME_LAN_CRED_REQ = 0x28;  // phone → board (BLE bonded only): empty
-constexpr uint8_t BLE_FRAME_LAN_CRED     = 0x29;  // board → phone: BleLanCredPayload
-constexpr uint8_t BLE_FRAME_LAN_HINT     = 0x2A;  // board → phone: BleLanHintPayload
-constexpr uint8_t BLE_FRAME_PING         = 0x2B;  // either → either: up to 16 B opaque echo
-constexpr uint8_t BLE_FRAME_PONG         = 0x2C;  // either → either: echoes PING payload
+// New BLE/LAN/Cloud control frames (same [type:1][len:2 LE][payload] framing).
+constexpr uint8_t BLE_FRAME_LAN_CRED_REQ     = 0x28;  // phone → board (BLE bonded only): empty
+constexpr uint8_t BLE_FRAME_LAN_CRED         = 0x29;  // board → phone: BleLanCredPayload
+constexpr uint8_t BLE_FRAME_LAN_HINT         = 0x2A;  // board → phone: BleLanHintPayload
+constexpr uint8_t BLE_FRAME_PING             = 0x2B;  // either → either: up to 16 B opaque echo
+constexpr uint8_t BLE_FRAME_PONG             = 0x2C;  // either → either: echoes PING payload
+constexpr uint8_t BLE_FRAME_CLOUD_CRED_REQ   = 0x2D;  // phone → board (bonded BLE / auth stream): empty
+constexpr uint8_t BLE_FRAME_CLOUD_CRED       = 0x2E;  // board → phone: BleCloudCredPayload
+constexpr uint8_t BLE_FRAME_DIRECT_OTA_START = 0x2F;  // phone → board (trusted): DirectOtaCmdPayload
+constexpr uint8_t BLE_FRAME_DIRECT_OTA_STATUS= 0x30;  // board → phone: BleDirectOtaStatusPayload
+constexpr uint8_t BLE_FRAME_DIRECT_OTA_QUERY = 0x31;  // phone → board: empty
 
 constexpr uint8_t LAN_CRED_F_VALID   = 0x01;
 constexpr uint8_t LAN_CRED_F_WIFI_UP = 0x02;
 constexpr uint8_t LAN_HINT_F_WIFI_UP = 0x01;
+
+constexpr uint8_t CLOUD_CRED_F_VALID   = 0x01;
+constexpr uint8_t CLOUD_CRED_F_ONLINE  = 0x02;
+constexpr uint8_t CLOUD_CRED_F_WIFI_UP = 0x04;
+
+constexpr size_t   CLOUD_TOKEN_LEN    = 32;
+constexpr uint16_t CLOUD_HANDLE_BASE  = 0x0200;
+constexpr uint8_t  CLOUD_MAX_LINKS    = 3;
 
 constexpr uint16_t LAN_TCP_PORT       = 47382;
 constexpr uint8_t  LAN_PROTO_VER      = 1;
@@ -72,14 +85,53 @@ struct __attribute__((packed)) BleLanHintPayload {
   uint32_t ip;                       // IPv4 octets [a,b,c,d] in memory (LE uint32)
 };
 
+struct __attribute__((packed)) BleCloudCredPayload {
+  uint8_t  flags;                         // CLOUD_CRED_F_*
+  uint8_t  protoVer;                      // LAN_PROTO_VER
+  uint16_t reserved;
+  uint8_t  cloudToken[CLOUD_TOKEN_LEN];   // per-machine relay/push token
+};
+
+struct __attribute__((packed)) BleDirectOtaStatusPayload {
+  uint8_t  phase;      // DIRECT_OTA_PHASE_*
+  uint8_t  target;     // OTA_TGT_*
+  uint8_t  kind;       // OTA_KIND_*
+  uint8_t  percent;    // 0..100
+  uint8_t  stepDone;
+  uint8_t  stepTotal;
+  uint8_t  err;        // DIRECT_OTA_ERR_*
+  uint8_t  flags;      // DIRECT_OTA_F_*
+  uint32_t bytesDone;  // LE
+};
+
 static_assert(sizeof(BleLanCredPayload) == 48, "BleLanCredPayload size");
 static_assert(sizeof(BleLanHintPayload) == 8, "BleLanHintPayload size");
+static_assert(sizeof(BleCloudCredPayload) == 36, "BleCloudCredPayload size");
+static_assert(sizeof(BleDirectOtaStatusPayload) == 12, "BleDirectOtaStatusPayload size");
 
 namespace lan_policy {
 
 inline bool isLanHandle(uint16_t handle) {
   return handle >= LAN_HANDLE_BASE &&
          handle < static_cast<uint16_t>(LAN_HANDLE_BASE + LAN_MAX_LINKS);
+}
+
+inline bool isCloudHandle(uint16_t handle) {
+  return handle >= CLOUD_HANDLE_BASE &&
+         handle < static_cast<uint16_t>(CLOUD_HANDLE_BASE + CLOUD_MAX_LINKS);
+}
+
+inline bool isStreamHandle(uint16_t handle) {
+  return isLanHandle(handle) || isCloudHandle(handle);
+}
+
+inline void formatHexLower(const uint8_t *bytes, size_t len, char *out) {
+  static const char kHex[] = "0123456789abcdef";
+  for (size_t i = 0; i < len; ++i) {
+    out[i * 2]     = kHex[(bytes[i] >> 4) & 0x0Fu];
+    out[i * 2 + 1] = kHex[bytes[i] & 0x0Fu];
+  }
+  out[len * 2] = '\0';
 }
 
 inline bool ctEqual(const uint8_t *a, const uint8_t *b, size_t len) {

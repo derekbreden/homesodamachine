@@ -644,6 +644,7 @@ void WifiUi::applyStatus(const WifiStatusPayload &st, uint32_t nowMs) {
   status_ = st;
   status_.ssid[WIFI_SSID_MAX] = '\0';
   statusKnown_ = true;
+  if (st.state != WIFI_STATE_CONNECTED) cloudOnline_ = false;
 
   if ((st.flags & WIFI_ST_F_SCANNING) == 0 && st.scanGen != 0 && lastScanAtMs_ == 0) {
     lastScanAtMs_ = nowMs ? nowMs : 1;
@@ -708,6 +709,13 @@ void WifiUi::applyScanItem(const WifiScanItemPayload &item) {
   }
   if (scanCount_ > clampedCount) scanCount_ = clampedCount;
   if (listPage_ * kRowsPerPage >= scanCount_) listPage_ = 0;
+  refreshList();
+}
+
+void WifiUi::applyCloudStatus(const CloudStatusPayload &st) {
+  const bool online = (st.flags & CLOUD_ST_F_CONNECTED) != 0;
+  if (online == cloudOnline_) return;
+  cloudOnline_ = online;
   refreshList();
 }
 
@@ -915,7 +923,7 @@ void WifiUi::refreshList() {
     snprintf(title, sizeof(title), LV_SYMBOL_WIFI "  %s", status_.ssid);
     updateLabel(connectedTitle_, title);
     char detail[72];
-    wifiConnectedDetail(status_, detail, sizeof(detail));
+    wifiConnectedDetail(status_, detail, sizeof(detail), cloudOnline_);
     updateLabel(connectedDetail_, detail);
   } else if (showActivity) {
     const bool reconnecting = (status_.flags & WIFI_ST_F_RECONNECT) != 0;

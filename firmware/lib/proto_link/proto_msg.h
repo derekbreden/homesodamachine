@@ -1247,6 +1247,105 @@ static_assert(sizeof(WifiScanItemPayload) == 39, "wifi scan item wire layout dri
 static_assert(sizeof(WifiConnectPayload) == 105, "wifi connect wire layout drift");
 static_assert(sizeof(WifiForgetPayload) == 1, "wifi forget wire layout drift");
 
+// ── Cloud relay, direct-to-machine OTA, alerts & RTC sync (0x86..) ────────
+// The faucet display maintains an outbound TLS WebSocket to homesodamachine.com
+// when home Wi-Fi is up. The main board pushes compact alert telemetry over J3,
+// accepts civil local time updates for its DS3231 RTC, and relays direct-OTA
+// commands/status between the enclosure Settings UI and the faucet.
+constexpr uint8_t MSG_CLOUD_TELEMETRY  = 0x86;  // CloudTelemetryPayload: main → faucet
+constexpr uint8_t MSG_RTC_SET          = 0x87;  // RtcSetPayload: faucet → main
+constexpr uint8_t MSG_DIRECT_OTA_CMD   = 0x88;  // DirectOtaCmdPayload: enclosure → main → faucet
+constexpr uint8_t MSG_DIRECT_OTA_STATE = 0x89;  // DirectOtaStatePayload: faucet → main → enclosure
+constexpr uint8_t MSG_CLOUD_STATUS     = 0x8A;  // CloudStatusPayload: faucet → main → enclosure
+
+constexpr uint8_t DIRECT_OTA_ACT_QUERY   = 0;
+constexpr uint8_t DIRECT_OTA_ACT_CHECK   = 1;
+constexpr uint8_t DIRECT_OTA_ACT_INSTALL = 2;
+
+constexpr uint8_t DIRECT_OTA_MASK_SELF      = 1 << 0;  // appliance
+constexpr uint8_t DIRECT_OTA_MASK_FAUCET    = 1 << 1;  // esp32s3_faucet
+constexpr uint8_t DIRECT_OTA_MASK_ENCLOSURE = 1 << 2;  // esp32s3_front
+constexpr uint8_t DIRECT_OTA_MASK_ART       = 1 << 3;  // enclosure art partition
+constexpr uint8_t DIRECT_OTA_MASK_ALL       = 0x0F;
+
+constexpr uint8_t DIRECT_OTA_PHASE_IDLE        = 0;
+constexpr uint8_t DIRECT_OTA_PHASE_CHECKING    = 1;
+constexpr uint8_t DIRECT_OTA_PHASE_DOWNLOADING = 2;
+constexpr uint8_t DIRECT_OTA_PHASE_VERIFYING   = 3;
+constexpr uint8_t DIRECT_OTA_PHASE_INSTALLING  = 4;
+constexpr uint8_t DIRECT_OTA_PHASE_REBOOTING   = 5;
+constexpr uint8_t DIRECT_OTA_PHASE_DONE        = 6;
+constexpr uint8_t DIRECT_OTA_PHASE_FAILED      = 7;
+
+constexpr uint8_t DIRECT_OTA_ERR_NONE          = 0;
+constexpr uint8_t DIRECT_OTA_ERR_NO_WIFI       = 1;
+constexpr uint8_t DIRECT_OTA_ERR_HTTP          = 2;
+constexpr uint8_t DIRECT_OTA_ERR_VERIFY        = 3;
+constexpr uint8_t DIRECT_OTA_ERR_BUSY          = 4;
+constexpr uint8_t DIRECT_OTA_ERR_FLASH         = 5;
+constexpr uint8_t DIRECT_OTA_ERR_UNTRUSTED     = 6;
+constexpr uint8_t DIRECT_OTA_ERR_NO_MEM        = 7;
+
+constexpr uint8_t DIRECT_OTA_F_UPDATE_AVAIL = 1 << 0;
+constexpr uint8_t DIRECT_OTA_F_CAPABLE      = 1 << 1;
+constexpr uint8_t DIRECT_OTA_F_WIFI_UP      = 1 << 2;
+
+constexpr uint8_t CLOUD_ST_F_CONNECTED    = 1 << 0;
+constexpr uint8_t CLOUD_ST_F_UPDATE_AVAIL = 1 << 1;
+constexpr uint8_t CLOUD_ST_F_RTC_SYNCED   = 1 << 2;
+
+struct __attribute__((packed)) CloudTelemetryPayload {
+  uint8_t  statusFlags;      // STATUS_F_*
+  uint8_t  refillState;      // RefillState (0..4)
+  uint8_t  coldState;        // ColdState (0..4)
+  uint8_t  notice;           // NOTICE_*
+  int16_t  tankCx10;         // tenths °C, TEMP_UNREAD if unavailable
+  uint16_t startupCoolingS;  // 0 once cooled
+  uint8_t  level[2];         // 0..4 or LEVEL_UNKNOWN
+  uint8_t  levelFlags;       // LEVEL_F_*
+  uint8_t  rtcFlags;         // bit0=rtcValid, bit1=quietNow, bit2=idleAsleep
+};
+
+struct __attribute__((packed)) RtcSetPayload {
+  uint16_t year;    // full year, e.g. 2026
+  uint8_t  month;   // 1..12
+  uint8_t  day;     // 1..31
+  uint8_t  hour;    // 0..23 (local civil time)
+  uint8_t  minute;  // 0..59
+  uint8_t  second;  // 0..59
+  uint8_t  reserved;
+};
+
+struct __attribute__((packed)) DirectOtaCmdPayload {
+  uint8_t action;      // DIRECT_OTA_ACT_*
+  uint8_t targetMask;  // DIRECT_OTA_MASK_*
+};
+
+struct __attribute__((packed)) DirectOtaStatePayload {
+  uint8_t  phase;             // DIRECT_OTA_PHASE_*
+  uint8_t  target;            // OTA_TGT_*
+  uint8_t  kind;              // OTA_KIND_*
+  uint8_t  percent;           // 0..100
+  uint8_t  stepDone;
+  uint8_t  stepTotal;
+  uint8_t  err;               // DIRECT_OTA_ERR_*
+  uint8_t  flags;             // DIRECT_OTA_F_*
+  uint32_t bytesDone;         // LE
+  char     availVersion[20];  // NUL-terminated short version string when available
+};
+
+struct __attribute__((packed)) CloudStatusPayload {
+  uint8_t flags;         // CLOUD_ST_F_*
+  uint8_t activePhones;  // currently open cloud sessions
+  uint8_t reserved[2];
+};
+
+static_assert(sizeof(CloudTelemetryPayload) == 12, "cloud telemetry wire layout drift");
+static_assert(sizeof(RtcSetPayload) == 8, "rtc set wire layout drift");
+static_assert(sizeof(DirectOtaCmdPayload) == 2, "direct ota cmd wire layout drift");
+static_assert(sizeof(DirectOtaStatePayload) == 32, "direct ota state wire layout drift");
+static_assert(sizeof(CloudStatusPayload) == 4, "cloud status wire layout drift");
+
 // ── The radio bench ──────────────────────────────────────────────────────
 // The enclosure display raises the access point and sinks the bytes; the
 // faucet joins it and sends them. Both ends carry the same credentials rather

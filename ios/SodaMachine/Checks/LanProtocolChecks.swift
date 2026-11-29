@@ -17,6 +17,7 @@ enum LanProtocolChecks {
         runRecordCryptoChecks(check)
         runRecordStreamChecks(check)
         runPayloadParsingChecks(check)
+        runCloudAndDirectOtaChecks(check)
         runPolicyChecks(check)
     }
 
@@ -299,27 +300,197 @@ enum LanProtocolChecks {
               "unitBytes parses 6-char hex units and rejects zero/malformed values")
     }
 
+    private static func runCloudAndDirectOtaChecks(_ check: (Bool, String) -> Void) {
+        // CloudCredReply (36 bytes: BleCloudCredPayload)
+        let token = Data((0xA0...0xBF).map { UInt8($0) })
+        var cloudCredBytes = Data([
+            LanProtocol.cloudCredValid | LanProtocol.cloudCredOnline | LanProtocol.cloudCredWifiUp,
+            LanProtocol.version,
+            0x00, 0x00,
+        ])
+        cloudCredBytes.append(token)
+        check(cloudCredBytes.count == 36, "BleCloudCredPayload wire length is 36 bytes")
+        let cloudReply = CloudCredReply(payload: cloudCredBytes)
+        check(cloudReply?.isValid == true
+              && cloudReply?.cloudOnline == true
+              && cloudReply?.wifiUp == true
+              && cloudReply?.cloudToken == token,
+              "CloudCredReply decodes valid token, online and wifiUp flags")
+
+        var offlineCredBytes = cloudCredBytes
+        offlineCredBytes[0] = LanProtocol.cloudCredValid
+        let offlineReply = CloudCredReply(payload: offlineCredBytes)
+        check(offlineReply?.isValid == true && offlineReply?.cloudOnline == false
+              && offlineReply?.wifiUp == false && offlineReply?.cloudToken == token,
+              "CloudCredReply preserves a valid token even when machine Wi-Fi/cloud is offline")
+
+        var invalidCloudCred = cloudCredBytes
+        invalidCloudCred[0] = LanProtocol.cloudCredWifiUp
+        let invalidReply = CloudCredReply(payload: invalidCloudCred)
+        check(invalidReply != nil && invalidReply?.isValid == false && invalidReply?.cloudToken == nil,
+              "CloudCredReply without cloudCredValid yields nil token")
+        check(CloudCredReply(payload: cloudCredBytes.prefix(35)) == nil,
+              "Truncated CloudCredReply is rejected")
+        var badVerCloud = cloudCredBytes
+        badVerCloud[1] = 2
+        check(CloudCredReply(payload: badVerCloud) == nil,
+              "Unsupported CloudCredReply protocol version is rejected")
+
+        // DirectOtaStatus (12 bytes: BleDirectOtaStatusPayload)
+        let otaBytes = Data([
+            DirectOtaPhase.installing.rawValue,
+            OTATarget.mainBoard.rawValue,
+            OTAKind.app.rawValue,
+            64,       // percent
+            1,        // stepDone
+            3,        // stepTotal
+            DirectOtaError.none.rawValue,
+            LanProtocol.directOtaFlagUpdateAvail | LanProtocol.directOtaFlagCapable | LanProtocol.directOtaFlagWifiUp,
+            0x78, 0x56, 0x34, 0x12,  // bytesDone LE = 0x12345678
+        ])
+        let ota = DirectOtaStatus(payload: otaBytes)
+        check(ota?.phase == .installing
+              && ota?.isActive == true
+              && ota?.target == OTATarget.mainBoard.rawValue
+              && ota?.kind == OTAKind.app.rawValue
+              && ota?.percent == 64
+              && ota?.stepDone == 1
+              && ota?.stepTotal == 3
+              && ota?.err == DirectOtaError.none
+              && ota?.updateAvailable == true
+              && ota?.capable == true
+              && ota?.wifiUp == true
+              && ota?.canDirectOta == true
+              && ota?.bytesDone == 0x12345678,
+              "DirectOtaStatus decodes all 12 wire bytes including LE bytesDone and flags")
+
+        // Capable without Wi-Fi up cannot start direct OTA
+        var noWifiOta = otaBytes
+        noWifiOta[0] = DirectOtaPhase.idle.rawValue
+        noWifiOta[7] = LanProtocol.directOtaFlagCapable
+        let idleNoWifi = DirectOtaStatus(payload: noWifiOta)
+        check(idleNoWifi?.capable == true && idleNoWifi?.wifiUp == false
+              && idleNoWifi?.canDirectOta == false && idleNoWifi?.isActive == false,
+              "DirectOtaStatus requires both capable and wifiUp for canDirectOta")
+
+        // Error decoding + percent clamping + invalid payloads
+        var failedOta = otaBytes
+        failedOta[0] = DirectOtaPhase.failed.rawValue
+        failedOta[3] = 150
+        failedOta[6] = DirectOtaError.verify.rawValue
+        let failed = DirectOtaStatus(payload: failedOta)
+        check(failed?.phase == .failed && failed?.isActive == false
+              && failed?.percent == 100 && failed?.err == .verify
+              && !(failed?.err.message.isEmpty ?? true),
+              "DirectOtaStatus decodes failure phase, error reason, and clamps percent to 100")
+
+        check(DirectOtaStatus(payload: otaBytes.prefix(11)) == nil,
+              "Truncated DirectOtaStatus is rejected")
+        var unknownPhase = otaBytes
+        unknownPhase[0] = 99
+        check(DirectOtaStatus(payload: unknownPhase) == nil,
+              "Unknown DirectOtaStatus phase is rejected")
+
+        check(DirectOtaStatus.commandPayload(action: LanProtocol.directOtaActInstall, targetMask: 0x05) == Data([2, 5]),
+              "DirectOtaStatus.commandPayload packs [action, targetMask]")
+        check(DirectOtaStatus.targetMask(forTargets: ["appliance", "art"])
+              == (LanProtocol.directOtaMaskSelf | LanProtocol.directOtaMaskArt)
+              && DirectOtaStatus.targetMask(forTargets: []) == LanProtocol.directOtaMaskAll,
+              "DirectOtaStatus.targetMask maps firmware target names to DIRECT_OTA_MASK bits")
+
+        // CloudRelayMessage JSON & URL helpers
+        let keyId = Data([0x01, 0x23, 0x45, 0x67, 0x89, 0xAB, 0xCD, 0xEF])
+        let authJSON = CloudRelayMessage.encodeAuth(unit: "7afc20", cloudToken: token, keyId: keyId, tzMin: -360)
+        check(authJSON != nil
+              && authJSON?.contains("\"t\":\"auth\"") == true
+              && authJSON?.contains("\"role\":\"phone\"") == true
+              && authJSON?.contains("\"unit\":\"7AFC20\"") == true
+              && authJSON?.contains("\"keyId\":\"0123456789abcdef\"") == true
+              && authJSON?.contains("\"token\":\"\(LanProtocol.hexLower(token))\"") == true
+              && authJSON?.contains("\"tzMin\":-360") == true,
+              "CloudRelayMessage.encodeAuth formats relay auth JSON with uppercase unit, lower hex token/keyId and signed tzMin")
+        check(CloudRelayMessage.encodeAuth(unit: "000000", cloudToken: token, keyId: keyId, tzMin: 0) == nil
+              && CloudRelayMessage.encodeAuth(unit: "7AFC20", cloudToken: Data([1, 2]), keyId: keyId, tzMin: 0) == nil
+              && CloudRelayMessage.encodeAuth(unit: "7AFC20", cloudToken: token, keyId: Data([1]), tzMin: 0) == nil,
+              "CloudRelayMessage.encodeAuth rejects unset unit or malformed token/keyId")
+
+        check(CloudRelayMessage.decodeServerEvent("{\"t\":\"ok\",\"machineOnline\":true}") == .ok
+              && CloudRelayMessage.decodeServerEvent("{\"t\":\"err\",\"code\":\"auth_failed\"}") == .error(code: "auth_failed", message: nil)
+              && CloudRelayMessage.decodeServerEvent("{\"t\":\"err\",\"code\":\"machine_offline\"}") == .error(code: "machine_offline", message: nil)
+              && CloudRelayMessage.decodeServerEvent("{\"t\":\"err\",\"code\":\"busy\"}") == .error(code: "busy", message: nil)
+              && CloudRelayMessage.decodeServerEvent("{\"t\":\"peer_closed\"}") == .other(type: "peer_closed")
+              && CloudRelayMessage.decodeServerEvent("not json") == nil,
+              "CloudRelayMessage.decodeServerEvent decodes ok, auth_failed, machine_offline, busy, and peer_closed")
+
+        check(CloudRelayMessage.relayURL(from: URL(string: "https://homesodamachine.com")!)?.absoluteString == "wss://homesodamachine.com/ws/relay"
+              && CloudRelayMessage.relayURL(from: URL(string: "http://192.168.1.10:3000/")!)?.absoluteString == "ws://192.168.1.10:3000/ws/relay"
+              && CloudRelayMessage.relayURL(from: URL(string: "ftp://example.com")!) == nil,
+              "CloudRelayMessage.relayURL maps https/http origins to wss/ws /ws/relay")
+    }
+
     private static func runPolicyChecks(_ check: (Bool, String) -> Void) {
-        check(LanTransportDecision.shouldUseLan(isDemo: false, supported: true, unit: "7AFC20", hasCredential: true),
-              "Supported machine with unit and credential is LAN-eligible")
-        check(!LanTransportDecision.shouldUseLan(isDemo: true, supported: true, unit: "7AFC20", hasCredential: true)
-              && !LanTransportDecision.shouldUseLan(isDemo: false, supported: false, unit: "7AFC20", hasCredential: true)
-              && !LanTransportDecision.shouldUseLan(isDemo: false, supported: true, unit: "", hasCredential: true)
-              && !LanTransportDecision.shouldUseLan(isDemo: false, supported: true, unit: "7AFC20", hasCredential: false),
-              "Demo, unsupported, unidentified or unprovisioned machines skip LAN")
+        // Direct LAN is strictly opt-in (default false -> NEVER triggers Local Network prompt)
+        check(!LanTransportDecision.shouldUseLan(isDemo: false, supported: true, unit: "7AFC20",
+                                                 hasCredential: true, localWifiEnabled: false),
+              "Direct LAN stays off by default even with a stored credential so iOS never shows Local Network prompt")
+        check(LanTransportDecision.shouldUseLan(isDemo: false, supported: true, unit: "7AFC20",
+                                                hasCredential: true, localWifiEnabled: true),
+              "Opted-in supported machine with unit and credential is LAN-eligible")
+        check(!LanTransportDecision.shouldUseLan(isDemo: true, supported: true, unit: "7AFC20",
+                                                 hasCredential: true, localWifiEnabled: true)
+              && !LanTransportDecision.shouldUseLan(isDemo: false, supported: false, unit: "7AFC20",
+                                                    hasCredential: true, localWifiEnabled: true)
+              && !LanTransportDecision.shouldUseLan(isDemo: false, supported: true, unit: "",
+                                                    hasCredential: true, localWifiEnabled: true)
+              && !LanTransportDecision.shouldUseLan(isDemo: false, supported: true, unit: "7AFC20",
+                                                    hasCredential: false, localWifiEnabled: true),
+              "Demo, unsupported, unidentified or unprovisioned machines skip LAN even when opted in")
 
-        check(LanTransportDecision.initialStateWhenPointing(radioDown: true, lanEligible: true) == .searching,
-              "Bluetooth off with a LAN key starts in searching during the LAN grace window")
-        check(LanTransportDecision.initialStateWhenPointing(radioDown: true, lanEligible: false) == .bluetoothOff,
-              "Bluetooth off without a LAN key surfaces Bluetooth off immediately")
-        check(LanTransportDecision.stateAfterLanGraceExpired(radioDown: true, connected: false) == .bluetoothOff
-              && LanTransportDecision.stateAfterLanGraceExpired(radioDown: true, connected: true) == nil
-              && LanTransportDecision.stateAfterLanGraceExpired(radioDown: false, connected: false) == nil,
-              "LAN grace timer only transitions to bluetoothOff if still disconnected with radio down")
+        // Cloud Relay is the default remote transport once both HSML key and cloud token exist
+        check(LanTransportDecision.shouldUseCloud(isDemo: false, supported: true, unit: "7AFC20",
+                                                  hasLanCredential: true, hasCloudCredential: true),
+              "Supported machine with HSML credential and cloud token uses Cloud Relay by default")
+        check(!LanTransportDecision.shouldUseCloud(isDemo: true, supported: true, unit: "7AFC20",
+                                                   hasLanCredential: true, hasCloudCredential: true)
+              && !LanTransportDecision.shouldUseCloud(isDemo: false, supported: false, unit: "7AFC20",
+                                                      hasLanCredential: true, hasCloudCredential: true)
+              && !LanTransportDecision.shouldUseCloud(isDemo: false, supported: true, unit: "",
+                                                      hasLanCredential: true, hasCloudCredential: true)
+              && !LanTransportDecision.shouldUseCloud(isDemo: false, supported: true, unit: "7AFC20",
+                                                      hasLanCredential: false, hasCloudCredential: true)
+              && !LanTransportDecision.shouldUseCloud(isDemo: false, supported: true, unit: "7AFC20",
+                                                      hasLanCredential: true, hasCloudCredential: false),
+              "Cloud Relay requires a real supported machine with unit, HSML credential, and cloud token")
 
-        check(LanTransportDecision.offlineNoticeMessage(hasLanCredential: true) == "Connect to the machine to make changes."
-              && LanTransportDecision.offlineNoticeMessage(hasLanCredential: false) == "Bring your device near the machine to make changes.",
-              "Offline notice drops proximity wording once a machine has Wi-Fi access")
+        check(LanTransportDecision.hasRemoteTransport(isDemo: false, supported: true, unit: "7AFC20",
+                                                      hasLanCredential: true, hasCloudCredential: true,
+                                                      localWifiEnabled: false)
+              && LanTransportDecision.hasRemoteTransport(isDemo: false, supported: true, unit: "7AFC20",
+                                                         hasLanCredential: true, hasCloudCredential: false,
+                                                         localWifiEnabled: true)
+              && !LanTransportDecision.hasRemoteTransport(isDemo: false, supported: true, unit: "7AFC20",
+                                                          hasLanCredential: true, hasCloudCredential: false,
+                                                          localWifiEnabled: false),
+              "hasRemoteTransport reflects Cloud Relay OR opted-in Local Wi-Fi")
+
+        check(LanTransportDecision.initialStateWhenPointing(radioDown: true, remoteEligible: true) == .searching,
+              "Bluetooth off with remote transport starts in searching during the grace window")
+        check(LanTransportDecision.initialStateWhenPointing(radioDown: true, remoteEligible: false) == .bluetoothOff,
+              "Bluetooth off without remote transport surfaces Bluetooth off immediately")
+        check(LanTransportDecision.stateAfterRemoteGraceExpired(radioDown: true, connected: false) == .bluetoothOff
+              && LanTransportDecision.stateAfterRemoteGraceExpired(radioDown: true, connected: true) == nil
+              && LanTransportDecision.stateAfterRemoteGraceExpired(radioDown: false, connected: false) == nil,
+              "Remote grace timer only transitions to bluetoothOff if still disconnected with radio down")
+
+        check(LanTransportDecision.offlineNoticeMessage(hasLanCredential: true, hasCloudCredential: true, localWifiEnabled: false)
+              == "Connect to the machine to make changes."
+              && LanTransportDecision.offlineNoticeMessage(hasLanCredential: true, hasCloudCredential: false, localWifiEnabled: true)
+              == "Connect to the machine to make changes."
+              && LanTransportDecision.offlineNoticeMessage(hasLanCredential: true, hasCloudCredential: false, localWifiEnabled: false)
+              == "Bring your device near the machine to make changes."
+              && LanTransportDecision.offlineNoticeMessage(hasLanCredential: false, hasCloudCredential: false, localWifiEnabled: false)
+              == "Bring your device near the machine to make changes.",
+              "Offline notice drops proximity wording whenever Cloud Relay or opted-in Local Wi-Fi is available")
 
         check(LanTransportDecision.shouldRequestCredential(
             transportIsBluetooth: true, trustStandingIsBondedOrTrusted: true,
@@ -337,6 +508,27 @@ enum LanProtocolChecks {
               && !LanTransportDecision.shouldRequestCredential(
                 transportIsBluetooth: true, trustStandingIsBondedOrTrusted: true,
                 unit: "7AFC20", hasCredential: false, alreadyRequestedOnLink: true),
-              "Credential provisioning never fires over Wi-Fi, before bonding, when present, or twice per link")
+              "LAN credential provisioning never fires off BLE, before bonding, when present, or twice per link")
+
+        check(LanTransportDecision.shouldRequestCloudCredential(
+            transportIsBluetooth: true, transportIsLan: false, trustStandingIsBondedOrTrusted: true,
+            unit: "7AFC20", hasCloudCredential: false, alreadyRequestedOnLink: false)
+              && LanTransportDecision.shouldRequestCloudCredential(
+                transportIsBluetooth: false, transportIsLan: true, trustStandingIsBondedOrTrusted: false,
+                unit: "7AFC20", hasCloudCredential: false, alreadyRequestedOnLink: false),
+              "Cloud token provisioning fires silently over bonded BLE or an already-authenticated LAN link")
+        check(!LanTransportDecision.shouldRequestCloudCredential(
+            transportIsBluetooth: true, transportIsLan: false, trustStandingIsBondedOrTrusted: false,
+            unit: "7AFC20", hasCloudCredential: false, alreadyRequestedOnLink: false)
+              && !LanTransportDecision.shouldRequestCloudCredential(
+                transportIsBluetooth: true, transportIsLan: false, trustStandingIsBondedOrTrusted: true,
+                unit: "7AFC20", hasCloudCredential: true, alreadyRequestedOnLink: false)
+              && !LanTransportDecision.shouldRequestCloudCredential(
+                transportIsBluetooth: true, transportIsLan: false, trustStandingIsBondedOrTrusted: true,
+                unit: "7AFC20", hasCloudCredential: false, alreadyRequestedOnLink: true)
+              && !LanTransportDecision.shouldRequestCloudCredential(
+                transportIsBluetooth: false, transportIsLan: false, trustStandingIsBondedOrTrusted: true,
+                unit: "7AFC20", hasCloudCredential: false, alreadyRequestedOnLink: false),
+              "Cloud token provisioning skips unbonded BLE, already-stored tokens, duplicate requests, and non-BLE/LAN links")
     }
 }

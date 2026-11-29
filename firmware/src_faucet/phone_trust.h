@@ -100,6 +100,10 @@ bool phoneTrustLookupLanKey(const uint8_t keyId[LAN_KEY_ID_LEN],
                             PhoneId &outId,
                             uint8_t outSecret[LAN_SECRET_LEN]);
 
+// Per-machine cloud relay / push token ("cloudtok" in NVS namespace "trust").
+// Generated once and mirrored into a spinlock-protected snapshot for Core 0.
+bool phoneTrustCloudToken(uint8_t out[CLOUD_TOKEN_LEN]);
+
 // The ask on this board's own glass. Defined in main.cpp, where the display lives.
 void faucetTrustShow(const TrustShowPayload &ask);
 void faucetTrustHide();

@@ -38,6 +38,7 @@ enum AppRoute: Hashable {
     case clean(Int)
     case prime(Int)
     case sound
+    case notifications
     case update
     case rename
     case history

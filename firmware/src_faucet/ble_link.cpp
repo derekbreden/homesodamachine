@@ -6,6 +6,8 @@
 #include "base_link.h"
 #include "ble_ota.h"
 #include "ble_image.h"
+#include "cloud_link.h"
+#include "cloud_ota.h"
 #include "fw_version.h"
 #include "lan_link.h"
 #include "lan_protocol.h"
@@ -119,7 +121,7 @@ uint8_t bleLinkRxSpace() {
 }
 
 bool bleLinkLanStageRx(uint16_t handle, const uint8_t *data, uint16_t len) {
-  if (!lan_policy::isLanHandle(handle)) return false;
+  if (!lan_policy::isStreamHandle(handle)) return false;
   return stageRxFrame(handle, data, len);
 }
 
@@ -146,13 +148,14 @@ struct Link {
   bool     bonded;   // encrypted under a bond, so `id` names the phone
   PhoneId  id;       // the phone's identity address, which a bond resolves
 };
-static constexpr size_t MAX_LINKS = CONFIG_BT_NIMBLE_MAX_CONNECTIONS + LAN_MAX_LINKS;
+static constexpr size_t MAX_LINKS =
+    CONFIG_BT_NIMBLE_MAX_CONNECTIONS + LAN_MAX_LINKS + CLOUD_MAX_LINKS;
 static portMUX_TYPE linksMux = portMUX_INITIALIZER_UNLOCKED;
 static Link         links[MAX_LINKS];
 static uint32_t     linkGen = 0;
 
 static uint8_t  bleLinkCount = 0;    // loop()'s, BLE-only (for advertising room)
-static uint8_t  totalLinkCount = 0;  // loop()'s, BLE + LAN
+static uint8_t  totalLinkCount = 0;  // loop()'s, BLE + LAN + Cloud
 static uint16_t session = BLE_HS_CONN_HANDLE_NONE;
 static uint32_t sessionGen = 0;
 /// The link whose frame is being handled, while dispatchFrame runs.
@@ -176,7 +179,7 @@ static void linkUp(uint16_t handle) {
 }
 
 uint32_t bleLinkLanUp(uint16_t handle, const PhoneId &id) {
-  if (!lan_policy::isLanHandle(handle)) return 0;
+  if (!lan_policy::isStreamHandle(handle)) return 0;
   uint32_t gen = 0;
   portENTER_CRITICAL(&linksMux);
   for (Link &l : links) {
@@ -194,7 +197,7 @@ uint32_t bleLinkLanUp(uint16_t handle, const PhoneId &id) {
 }
 
 void bleLinkLanDown(uint16_t handle, uint32_t gen) {
-  if (!lan_policy::isLanHandle(handle)) return;
+  if (!lan_policy::isStreamHandle(handle)) return;
   portENTER_CRITICAL(&linksMux);
   for (Link &l : links) {
     if (l.handle == handle && l.gen == gen) {
@@ -286,6 +289,9 @@ static bool sendFrameToLink(const Link &l, const uint8_t *frame, uint16_t frameL
   if (lan_policy::isLanHandle(l.handle)) {
     return lanLinkSend(l.handle, l.gen, frame, frameLen);
   }
+  if (lan_policy::isCloudHandle(l.handle)) {
+    return cloudLinkSend(l.handle, l.gen, frame, frameLen);
+  }
   if (!txChar) return false;
   txChar->setValue(frame, frameLen);
   return txChar->notify(l.handle);
@@ -320,8 +326,19 @@ void bleLinkOnWifiHint(bool wifiUp, uint32_t ip) {
   portEXIT_CRITICAL(&linksMux);
   for (const Link &l : now) {
     if (l.handle == BLE_HS_CONN_HANDLE_NONE) continue;
-    if (lan_policy::isLanHandle(l.handle)) continue;
+    if (lan_policy::isStreamHandle(l.handle)) continue;
     sendLanHintTo(l.handle, l.gen, wifiUp, ip);
+  }
+}
+
+void bleLinkBroadcastDirectOtaStatus(const BleDirectOtaStatusPayload &st) {
+  Link now[MAX_LINKS];
+  portENTER_CRITICAL(&linksMux);
+  memcpy(now, links, sizeof(now));
+  portEXIT_CRITICAL(&linksMux);
+  for (const Link &l : now) {
+    if (l.handle == BLE_HS_CONN_HANDLE_NONE) continue;
+    notifyLink(l.handle, l.gen, BLE_FRAME_DIRECT_OTA_STATUS, &st, sizeof(st));
   }
 }
 
@@ -360,13 +377,16 @@ static void settleStanding(const Link *now) {
     }
     const bool fresh = s.handle != l.handle || s.gen != l.gen;
     if (!fresh && s.secured == l.secured && s.bonded == l.bonded && s.trustGen == trustGen) continue;
-    const bool isLan = lan_policy::isLanHandle(l.handle);
-    if (!isLan && l.secured && l.bonded && (fresh || !s.secured || !s.bonded)) {
+    const bool isStream = lan_policy::isStreamHandle(l.handle);
+    if (!isStream && l.secured && l.bonded && (fresh || !s.secured || !s.bonded)) {
       phoneTrustSyncBond(l.id);
     }
     if (l.secured && (fresh || !s.secured)) {
       char line[64];
-      if (isLan) {
+      if (lan_policy::isCloudHandle(l.handle)) {
+        snprintf(line, sizeof(line), "Cloud: phone %02X%02X%02X%02X%02X%02X connected",
+                 l.id.addr[5], l.id.addr[4], l.id.addr[3], l.id.addr[2], l.id.addr[1], l.id.addr[0]);
+      } else if (lan_policy::isLanHandle(l.handle)) {
         snprintf(line, sizeof(line), "LAN: phone %02X%02X%02X%02X%02X%02X connected",
                  l.id.addr[5], l.id.addr[4], l.id.addr[3], l.id.addr[2], l.id.addr[1], l.id.addr[0]);
       } else {
@@ -418,7 +438,7 @@ static void settleLinks() {
   for (const Link &l : now) {
     if (l.handle == BLE_HS_CONN_HANDLE_NONE) continue;
     ++totalLinkCount;
-    if (!lan_policy::isLanHandle(l.handle)) ++bleLinkCount;
+    if (!lan_policy::isStreamHandle(l.handle)) ++bleLinkCount;
     if (!first) first = &l;
     if (l.handle == session && l.gen == sessionGen) held = &l;
   }
@@ -614,6 +634,7 @@ static void sendVersions() {
 void bleLinkOnVersions(const VersionsPayload &all) {
   versions = all;
   haveVersions = true;
+  cloudOtaOnVersions(all);
   // Sent on every answer rather than on a change. This frame is larger than the
   // default MTU carries, so the first one after a connection may not fit; the
   // poll behind it is what makes that heal instead of stranding the phone on a
@@ -727,14 +748,22 @@ void bleLinkOnIdentity(const IdentityPayload &id) {
     char advName[32];
     advertisedName(advName, sizeof(advName));
     lanLinkUpdateIdentity(id.unit, id.model, advName);
+    cloudLinkUpdateIdentity(id.unit, id.model, advName);
   }
   // Every answer reaches the phone, not only a changed one: a name it just sent
   // is confirmed whether or not it differs from the one the machine had.
   sendIdentity();
 }
 
-void bleLinkOnSrcNeed(uint32_t offset, uint16_t len) { bleOtaOnSrcNeed(offset, len); }
-void bleLinkOnSrcEnd(const OtaStatePayload &state)   { bleOtaOnSrcEnd(state); }
+void bleLinkOnSrcNeed(uint32_t offset, uint16_t len) {
+  if (cloudOtaActive() && cloudOtaOnSrcNeed(offset, len)) return;
+  bleOtaOnSrcNeed(offset, len);
+}
+
+void bleLinkOnSrcEnd(const OtaStatePayload &state) {
+  if (cloudOtaActive() && cloudOtaOnSrcEnd(state)) return;
+  bleOtaOnSrcEnd(state);
+}
 
 // ── NimBLE callbacks ──────────────────────────────────────────────────────
 // Whatever a link carries says how it is secured, so a phone is known by its
@@ -870,6 +899,7 @@ static bool changesMachine(uint8_t type, const uint8_t *payload, uint16_t plen) 
     case BLE_FRAME_IMG_END:
     case BLE_FRAME_IMG_ERASE:
     case BLE_FRAME_ART_SET:
+    case BLE_FRAME_DIRECT_OTA_START:
       return true;
     case BLE_FRAME_MACHINE_REQ:
       return plen < sizeof(BridgeHeader) || !bridgeReads(payload[1]);
@@ -898,6 +928,14 @@ static void refuseUntrusted(const Link &l, uint8_t type, const uint8_t *payload,
     case BLE_FRAME_OTA_BEGIN: {
       OtaStatePayload st{OTA_STATE_FAILED, OTA_ERR_UNTRUSTED, 0};
       notify(BLE_FRAME_OTA_END, &st, sizeof(st));
+      return;
+    }
+    case BLE_FRAME_DIRECT_OTA_START: {
+      BleDirectOtaStatusPayload st{};
+      cloudOtaFillBleStatus(st);
+      st.phase = DIRECT_OTA_PHASE_FAILED;
+      st.err = DIRECT_OTA_ERR_UNTRUSTED;
+      notifyLink(l.handle, l.gen, BLE_FRAME_DIRECT_OTA_STATUS, &st, sizeof(st));
       return;
     }
     case BLE_TEXT:
@@ -943,9 +981,9 @@ static void dispatchFrame(const uint8_t *work, uint16_t len) {
 
   Link from;
   if (!linkFind(replyTo, from)) return;
-  const bool fromLan = lan_policy::isLanHandle(from.handle);
+  const bool fromStream = lan_policy::isStreamHandle(from.handle);
 
-  // Keepalive echo on either transport; never wakes the kitchen displays.
+  // Keepalive echo on any transport; never wakes the kitchen displays.
   if (type == BLE_FRAME_PING) {
     const uint16_t echoLen = plen > 16 ? 16 : plen;
     notifyLink(from.handle, from.gen, BLE_FRAME_PONG, payload, echoLen);
@@ -955,9 +993,9 @@ static void dispatchFrame(const uint8_t *work, uint16_t len) {
   const bool mutates = changesMachine(type, payload, plen);
 
   // THE PHONE IS A FINGER ON THIS MACHINE. Over BLE anything it says holds both
-  // glasses lit; over LAN only interactive mutations and trust prompts wake the
-  // kitchen displays so passive reads across the house leave them dim.
-  const bool shouldWake = !fromLan ||
+  // glasses lit; over LAN or Cloud only interactive mutations and trust prompts
+  // wake the kitchen displays so passive reads leave them dim.
+  const bool shouldWake = !fromStream ||
       lan_policy::shouldWakeDisplayOnLan(type, mutates, BLE_FRAME_TRUST_ASK, BLE_FRAME_IMG_ABORT);
   if (shouldWake) {
     const uint32_t now = millis();
@@ -969,7 +1007,7 @@ static void dispatchFrame(const uint8_t *work, uint16_t len) {
 
   // Provision per-bond LAN credentials exclusively over an encrypted, bonded BLE link.
   if (type == BLE_FRAME_LAN_CRED_REQ) {
-    if (fromLan) return;
+    if (fromStream) return;
     BleLanCredPayload resp{};
     resp.protoVer = LAN_PROTO_VER;
     resp.port = LAN_TCP_PORT;
@@ -989,9 +1027,46 @@ static void dispatchFrame(const uint8_t *work, uint16_t len) {
     return;
   }
 
+  // Provision per-machine cloud relay token over bonded BLE or authenticated LAN/Cloud.
+  if (type == BLE_FRAME_CLOUD_CRED_REQ) {
+    BleCloudCredPayload resp{};
+    resp.protoVer = LAN_PROTO_VER;
+    if (from.secured && from.bonded && phoneTrustCloudToken(resp.cloudToken)) {
+      resp.flags = CLOUD_CRED_F_VALID;
+      if (cloudLinkConnected()) resp.flags |= CLOUD_CRED_F_ONLINE;
+      WifiStatusPayload wst{};
+      wifiStaFillStatus(wst);
+      if (wst.state == WIFI_STATE_CONNECTED && wst.ip != 0) {
+        resp.flags |= CLOUD_CRED_F_WIFI_UP;
+      }
+    }
+    notifyLink(from.handle, from.gen, BLE_FRAME_CLOUD_CRED, &resp, sizeof(resp));
+    volatile uint8_t *p = reinterpret_cast<volatile uint8_t *>(&resp);
+    for (size_t i = 0; i < sizeof(resp); ++i) p[i] = 0;
+    return;
+  }
+
+  if (type == BLE_FRAME_DIRECT_OTA_QUERY) {
+    BleDirectOtaStatusPayload st{};
+    cloudOtaFillBleStatus(st);
+    notifyLink(from.handle, from.gen, BLE_FRAME_DIRECT_OTA_STATUS, &st, sizeof(st));
+    return;
+  }
+
   if (mutates &&
       standingOf(from.handle, from.gen) != TRUST_STATE_TRUSTED) {
     refuseUntrusted(from, type, payload, plen);
+    return;
+  }
+  if (type == BLE_FRAME_DIRECT_OTA_START) {
+    if (plen >= sizeof(DirectOtaCmdPayload)) {
+      DirectOtaCmdPayload cmd{};
+      memcpy(&cmd, payload, sizeof(cmd));
+      cloudOtaOnCmd(cmd.action, cmd.targetMask);
+    }
+    BleDirectOtaStatusPayload st{};
+    cloudOtaFillBleStatus(st);
+    notifyLink(from.handle, from.gen, BLE_FRAME_DIRECT_OTA_STATUS, &st, sizeof(st));
     return;
   }
   if (type == BLE_FRAME_TRUST_ASK && plen >= BLE_TRUST_ASK_PREFIX) {
@@ -1001,6 +1076,11 @@ static void dispatchFrame(const uint8_t *work, uint16_t len) {
     return;
   }
 
+  if (type == BLE_FRAME_OTA_BEGIN && cloudOtaActive()) {
+    OtaStatePayload st{OTA_STATE_FAILED, OTA_ERR_BUSY, 0};
+    notify(BLE_FRAME_OTA_END, &st, sizeof(st));
+    return;
+  }
   if (bleOtaHandleFrame(type, payload, plen)) return;
   if (bleImageHandleFrame(type, payload, plen)) return;
   if (type == BLE_TEXT && plen == 8 && !memcmp(payload, "IDENTITY", 8)) {
@@ -1013,6 +1093,9 @@ static void dispatchFrame(const uint8_t *work, uint16_t len) {
     if (wst.state == WIFI_STATE_CONNECTED && wst.ip != 0) {
       sendLanHintTo(from.handle, from.gen, true, wst.ip);
     }
+    BleDirectOtaStatusPayload otaSt{};
+    cloudOtaFillBleStatus(otaSt);
+    notifyLink(from.handle, from.gen, BLE_FRAME_DIRECT_OTA_STATUS, &otaSt, sizeof(otaSt));
     versionsAskedAtMs = 0;   // and ask the main board again, in case it has news
     return;
   }
@@ -1207,5 +1290,9 @@ void bleLinkReport() {
                 (unsigned long)(millis() - payloadPushedAtMs), (unsigned long)payloadRefusals,
                 quiet ? ", quiet for a bench run" : "");
   const uint8_t lanCount = lanLinkActiveCount();
-  Serial.printf("LAN: %u client%s\n", lanCount, lanCount == 1 ? "" : "s");
+  const uint8_t cloudCount = cloudLinkActiveCount();
+  Serial.printf("LAN: %u client%s; Cloud: %s, %u client%s\n",
+                lanCount, lanCount == 1 ? "" : "s",
+                cloudLinkConnected() ? "online" : "offline",
+                cloudCount, cloudCount == 1 ? "" : "s");
 }

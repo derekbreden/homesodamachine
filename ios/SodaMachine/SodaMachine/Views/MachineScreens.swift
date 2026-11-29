@@ -125,7 +125,11 @@ struct MachineNotices: View {
                    icon: "antenna.radiowaves.left.and.right.slash")
         } else if !ble.linked && !ble.demoMode && ble.appliance.status != nil {
             Notice(title: "Last known readings",
-                   message: LanTransportDecision.offlineNoticeMessage(hasLanCredential: ble.hasLanCredential(for: ble.current)))
+                   message: LanTransportDecision.offlineNoticeMessage(
+                       hasLanCredential: ble.hasLanCredential(for: ble.current),
+                       hasCloudCredential: ble.hasCloudCredential(for: ble.current),
+                       localWifiEnabled: ble.lanCredentials.localWifiEnabled
+                   ))
         }
         if ble.linked && ble.bridgeMissing {
             VStack(spacing: 12) {
