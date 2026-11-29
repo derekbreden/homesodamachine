@@ -10,6 +10,7 @@
 #include "fw_version.h"
 #include "front_cooling_strip.h"
 #include "front_temperature_unit.h"
+#include "front_touch_queue.h"
 #include "front_ui_policy.h"
 #include "front_wifi.h"
 #include "proto_link.h"
@@ -131,6 +132,7 @@ extern "C" uint32_t home_soda_rgb_restart_count(void);
 #define GT911_ADDR_A 0x5D
 #define GT911_ADDR_B 0x14
 #define GT911_REG_STATUS 0x814E  // buffer-status / touch-count
+#define GT911_REG_TRACK1 0x814F  // up to 5 points x 8 bytes: trackId, xL,xH, yL,yH, sizeL,sizeH, rsv
 #define GT911_REG_POINT1 0x8150  // point 1: xL,xH, yL,yH, sizeL,sizeH (the track ID is 0x814F)
 
 // ── RS485 to the base ESP32 (J9 / SIG-7) ──────────────────────
@@ -1157,52 +1159,60 @@ static uint8_t gt911Probe() {
   return found;
 }
 
-// Reads the first touch point. Returns true if a finger is down; fills x,y.
+// Reads every active touch point from one GT911 scan frame.
 //
 // Bit 7 of 0x814E is raised when the GT911 has a NEW frame and cleared by the read below.
-// Between frames the last one stands, so a poll that finds the flag clear — or that fails
-// on the bus — has learned nothing, and answers with the state it last read. A tap needs
-// one PRESSED sample and survives either reading; a hold is PRESSED across every poll it
-// spans, and reporting "no finger" on the polls that carry no news ends it.
-static uint16_t heldX = 0, heldY = 0;
-static bool     heldDown = false;
+// A background task polls at 200 Hz so rapid taps and two-finger keyboard rollover are
+// queued even while lvglFlush() waits for the panel's bounce-buffer completion.
 static uint32_t gt911Stale = 0;   // polls that carried no new frame
+static front_ui::TouchTracker touchTracker;
+static portMUX_TYPE touchTrackerMux = portMUX_INITIALIZER_UNLOCKED;
+static volatile bool touchRolloverWanted = false;
+static volatile bool touchPollPaused = false;
+static TaskHandle_t touchPollTaskHandle = nullptr;
+static uint32_t touchBridged = 0;   // polls carried across a dropped report
 
-static bool gt911ReadTouch(uint16_t *x, uint16_t *y) {
-  *x = heldX; *y = heldY;
+static bool gt911PollFrame(front_ui::TouchPoint *pts, uint8_t *countOut) {
   if (!gt911Addr) return false;
-  if (!i2cTake(portMAX_DELAY)) { gt911Stale++; return heldDown; }
-  uint8_t status;
+  if (!i2cTake(pdMS_TO_TICKS(2))) { gt911Stale++; return false; }
+  uint8_t status = 0;
   if (!gt911ReadBytes(GT911_REG_STATUS, &status, 1)) {
     gt911Stale++;
     i2cGive();
-    return heldDown;
+    return false;
   }
   if (!(status & 0x80)) {
     gt911Stale++;
     i2cGive();
-    return heldDown;
+    return false;
   }
 
-  if ((status & 0x0F) > 0) {
-    uint8_t p[8];
-    if (gt911ReadBytes(GT911_REG_POINT1, p, 8)) {
-      memcpy(lastRaw, p, 8);
+  uint8_t count = status & 0x0F;
+  bool ok = true;
+  if (count > 0 && count <= front_ui::kTouchMaxPoints) {
+    uint8_t raw[front_ui::kTouchMaxPoints * 8];
+    if (gt911ReadBytes(GT911_REG_TRACK1, raw, (size_t)count * 8)) {
+      memcpy(lastRaw, raw + 1, 7);
+      lastRaw[7] = 0;
       lastStatus = status;
-      // 0x814F is the track ID; POINT1 (0x8150) is already X-low, so the coordinates
-      // start at p[0] — x low/high, then y low/high, then a 16-bit touch size.
-      heldX = *x = (uint16_t)p[0] | ((uint16_t)p[1] << 8);
-      heldY = *y = (uint16_t)p[2] | ((uint16_t)p[3] << 8);
-      heldDown = true;
+      for (uint8_t i = 0; i < count; ++i) {
+        const uint8_t *p = raw + i * 8;
+        pts[i].id = p[0];
+        pts[i].x = (uint16_t)p[1] | ((uint16_t)p[2] << 8);
+        pts[i].y = (uint16_t)p[3] | ((uint16_t)p[4] << 8);
+      }
     } else {
       gt911Stale++;   // the frame was there and the point read failed — keep the state
+      ok = false;
     }
-  } else {
-    heldDown = false;
+  } else if (count > front_ui::kTouchMaxPoints) {
+    count = 0;
   }
   gt911WriteByte(GT911_REG_STATUS, 0);  // clear buffer-ready for the next frame
   i2cGive();
-  return heldDown;
+  if (!ok) return false;
+  *countOut = count;
+  return true;
 }
 
 // This tree's local RGB driver preserves DMA state through normal VSYNCs. Buffer
@@ -1299,76 +1309,103 @@ static void wake() {
 // that finger lifts. Every widget on this panel inherits it from here.
 static bool touchWakesOnly = false;
 
-// A lift has to be reported for this long before it reaches a widget. One poll finding no
-// finger, between two that do, is a dropped report — every widget on this panel inherits
-// the bridge from here, the same way it inherits the wake suppression above.
-// A lift is bridged only once a press has outlasted a tap. Bridging exists so one dropped
-// report cannot end a hold; on a tap it is pure delay, and an expensive one — LVGL sees the
-// release this much later, and the click and its repaint follow that.
-#define TOUCH_RELEASE_MS 150
-#define TOUCH_TAP_MS     300   // a press shorter than this is a tap, and lifts at once
-
-static uint32_t touchBridged = 0;   // polls carried across a dropped report
+static void touchPollTask(void *arg) {
+  (void)arg;
+  for (;;) {
+    const uint32_t now = millis();
+    if (gt911Addr && !touchPollPaused && !kickStage &&
+        panelVsyncAction == PANEL_VSYNC_NONE) {
+      front_ui::TouchPoint pts[front_ui::kTouchMaxPoints];
+      uint8_t count = 0;
+      if (gt911PollFrame(pts, &count)) {
+        portENTER_CRITICAL(&touchTrackerMux);
+        touchTracker.feedFrame(pts, count, now, touchRolloverWanted);
+        if (touchTracker.bridged()) touchBridged++;
+        portEXIT_CRITICAL(&touchTrackerMux);
+      } else {
+        portENTER_CRITICAL(&touchTrackerMux);
+        touchTracker.serviceTimeout(now);
+        if (touchTracker.bridged()) touchBridged++;
+        portEXIT_CRITICAL(&touchTrackerMux);
+      }
+    }
+    vTaskDelay(pdMS_TO_TICKS(5));
+  }
+}
 
 // Every press edge, including one that only wakes the glass or lands on nothing.
 // The main board keeps the clock for both glasses; this is what it counts.
 static bool touchPending = false;
 
-// The live point goes to LVGL, so a drag is still a drag. Which objects hold a press that
-// slides off them is LV_OBJ_FLAG_PRESS_LOCK's job, per object — see mkBtn().
+// Drains queued touch edges from touchPollTask via LVGL continue_reading so rapid
+// taps and keyboard rollover are never dropped during a display flush.
 static void touchpadRead(lv_indev_drv_t *drv, lv_indev_data_t *data) {
-  static bool prevTouch = false;
-  static unsigned long lastDownMs = 0, pressStartMs = 0;
-  static uint32_t bridgedRun = 0;
-  uint16_t x = 0, y = 0;
-  bool now = gt911ReadTouch(&x, &y);
-  bool wasHeld = pressStartMs && (lastDownMs - pressStartMs) >= TOUCH_TAP_MS;
+  (void)drv;
+  touchRolloverWanted = wifiUi.keyboardOpen();
 
-  if (now) {
-    lastDownMs = millis();
-    if (!prevTouch && bridgedRun == 0) {
-      pressStartMs = lastDownMs;
-      touchCount++;  // count press edges
+  // Fallback to synchronous polling only if the background task could not be created.
+  if (!touchPollTaskHandle && gt911Addr && !touchPollPaused && !kickStage) {
+    front_ui::TouchPoint pts[front_ui::kTouchMaxPoints];
+    uint8_t count = 0;
+    const uint32_t now = millis();
+    if (gt911PollFrame(pts, &count)) touchTracker.feedFrame(pts, count, now, touchRolloverWanted);
+    else touchTracker.serviceTimeout(now);
+  }
+
+  front_ui::TouchEvent ev{};
+  bool hasEvent = false;
+  bool more = false;
+  bool liveDown = false;
+  uint16_t liveX = 0, liveY = 0;
+
+  portENTER_CRITICAL(&touchTrackerMux);
+  hasEvent = touchTracker.pop(ev, more);
+  liveDown = touchTracker.liveDown();
+  liveX = touchTracker.liveX();
+  liveY = touchTracker.liveY();
+  portEXIT_CRITICAL(&touchTrackerMux);
+
+  if (hasEvent) {
+    data->continue_reading = more;
+    if (ev.pressed) {
+      touchCount++;
       touchPending = true;
       touchWakesOnly = screenIdle || !backlightOn;
-      lastTouchX = x;
-      lastTouchY = y;
-      Serial.printf("[touch] x=%u y=%u  status=0x%02X raw=%02X %02X %02X %02X %02X %02X %02X %02X%s\n",
-                    x, y, lastStatus, lastRaw[0], lastRaw[1], lastRaw[2], lastRaw[3],
-                    lastRaw[4], lastRaw[5], lastRaw[6], lastRaw[7],
-                    touchWakesOnly ? " (dark — wakes only)" : "");
+      lastTouchX = curTouchX = ev.x;
+      lastTouchY = curTouchY = ev.y;
+      touchIsDown = true;
+      wake();
+      data->point.x = ev.x;
+      data->point.y = ev.y;
+      data->state = touchWakesOnly ? LV_INDEV_STATE_RELEASED : LV_INDEV_STATE_PRESSED;
+    } else {
+      curTouchX = ev.x;
+      curTouchY = ev.y;
+      touchIsDown = false;
+      touchWakesOnly = false;
+      data->point.x = ev.x;
+      data->point.y = ev.y;
+      data->state = LV_INDEV_STATE_RELEASED;
     }
-    bridgedRun = 0;
-    curTouchX = x;
-    curTouchY = y;
+    return;
+  }
+
+  data->continue_reading = false;
+  if (liveDown) {
+    curTouchX = liveX;
+    curTouchY = liveY;
     touchIsDown = true;
     wake();
-    data->point.x = x;
-    data->point.y = y;
-    data->state = touchWakesOnly ? LV_INDEV_STATE_RELEASED : LV_INDEV_STATE_PRESSED;
-  } else if (wasHeld && millis() - lastDownMs < TOUCH_RELEASE_MS) {
-    // gt911ReadTouch leaves x,y at the last point it actually saw. lastTouchX/Y is where
-    // the press began, which a tap never leaves and a drag leaves entirely: reporting it
-    // here teleports the finger back to the start of the drag, and the scroll follows.
-    bridgedRun++;
-    touchBridged++;
-    data->point.x = x;
-    data->point.y = y;
+    data->point.x = liveX;
+    data->point.y = liveY;
     data->state = touchWakesOnly ? LV_INDEV_STATE_RELEASED : LV_INDEV_STATE_PRESSED;
   } else {
-    if (lastDownMs) {
-      Serial.printf("[touch] up after %lu ms  (%lu poll(s) bridged, %lu stale)\n",
-                    (unsigned long)(lastDownMs - pressStartMs),
-                    (unsigned long)bridgedRun, (unsigned long)gt911Stale);
-      lastDownMs = 0;
-      pressStartMs = 0;
-      bridgedRun = 0;
-    }
-    touchWakesOnly = false;   // finger lifted — the next press is the user's own
+    touchWakesOnly = false;
     touchIsDown = false;
+    data->point.x = curTouchX;
+    data->point.y = curTouchY;
     data->state = LV_INDEV_STATE_RELEASED;
   }
-  prevTouch = now;
 }
 
 // ════════════════════════════════════════════════════════════
@@ -1526,6 +1563,7 @@ static void j9Reinit(const char *why);
 static void otaStopPanel() {
   if (otaPanelStopped) return;
   otaPanelStopped = true;
+  touchPollPaused = true;
   setBacklight(false);
   // Deleted, not blanked. disp_on_off only stops light reaching the glass; the
   // scan-out DMA keeps refilling its bounce buffer out of PSRAM, and a flash
@@ -6381,6 +6419,15 @@ void setup() {
   indev_drv.type = LV_INDEV_TYPE_POINTER;
   indev_drv.read_cb = touchpadRead;
   touchInput = lv_indev_drv_register(&indev_drv);
+  if (touchInput && touchInput->driver && touchInput->driver->read_timer) {
+    lv_timer_set_period(touchInput->driver->read_timer, 8);
+  }
+  if (gt911Addr && i2cMutex) {
+    if (xTaskCreatePinnedToCore(touchPollTask, "touchpoll", 3072, nullptr, 4,
+                                &touchPollTaskHandle, 0) != pdPASS) {
+      touchPollTaskHandle = nullptr;
+    }
+  }
 
   buildUi();
 
@@ -6576,6 +6623,7 @@ void loop() {
   welcomeService();
   moveService();
   wifiUi.service(millis());
+  touchRolloverWanted = wifiUi.keyboardOpen();
 
   // The status request keeps main board truth fresh once a second whenever a
   // shared prime hold does not own the pair.
