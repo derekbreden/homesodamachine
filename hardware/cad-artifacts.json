@@ -131,7 +131,6 @@
     "hardware/manifold-layout/studies/wall-supported/parts/left-wall.step": "d4525cd07c7aae4404c52829232388609cb527596e9bc267b392a9989d2e6d7b",
     "hardware/manifold-layout/studies/wall-supported/parts/right-wall.step": "4fa37d08a2c66d14e1cba2d81cd4c04f3ead3cbcbfec25f4d0c594db77c9664a",
     "hardware/mold-guide/mold-guide.pdf": "f04f59186fe01ec1e433a35cc2b783e742d86c246909df96bbcc18585063234c",
-    "hardware/pcb/leak-stick/out/_build-leak-stick.backsilk.tmp.zip": "3b8251f5273a465c357b1b2f5e5e6eed4b440af63400be00806597c541c8df5d",
     "hardware/pcb/leak-stick/out/leak-stick.bom.csv": "79c2d23908cc753ab592501aca5013219dab8e7b165ba0f32b13d71032c49efd",
     "hardware/pcb/leak-stick/out/leak-stick.bottom.png": "8b7e03545eacfbb2142f1d5fd800ccd51c5d278c04de1570b8f0e0a7aca695d7",
     "hardware/pcb/leak-stick/out/leak-stick.bottom.svg": "d3f640ce881df05260e0dceefbaebc6ec1524ce7abf6307b1a62b4a5793db616",
@@ -1027,7 +1026,6 @@
       "hardware/manifold-layout/enclosure-assembly.facts.json": "af2506d44e08b7a38878e2999772e40ce3ce6bab7000af920bc922baec854ffd",
       "hardware/manifold-layout/enclosure-assembly.step.mesh": "530e8d01da5fd891a6ba834ec1c72dced8e755678ebd0609cf96d9470985277b",
       "hardware/mold-guide/mold-guide.pdf": "f04f59186fe01ec1e433a35cc2b783e742d86c246909df96bbcc18585063234c",
-      "hardware/pcb/leak-stick/out/_build-leak-stick.backsilk.tmp.zip": "3b8251f5273a465c357b1b2f5e5e6eed4b440af63400be00806597c541c8df5d",
       "hardware/pcb/leak-stick/out/leak-stick.bom.csv": "79c2d23908cc753ab592501aca5013219dab8e7b165ba0f32b13d71032c49efd",
       "hardware/pcb/leak-stick/out/leak-stick.bottom.png": "8b7e03545eacfbb2142f1d5fd800ccd51c5d278c04de1570b8f0e0a7aca695d7",
       "hardware/pcb/leak-stick/out/leak-stick.bottom.svg": "d3f640ce881df05260e0dceefbaebc6ec1524ce7abf6307b1a62b4a5793db616",
@@ -3550,7 +3548,6 @@
     "hardware/manifold-layout/studies/wall-supported/parts/left-wall.step": 1792813354,
     "hardware/manifold-layout/studies/wall-supported/parts/right-wall.step": 1792813354,
     "hardware/mold-guide/mold-guide.pdf": 1795900257.797239,
-    "hardware/pcb/leak-stick/out/_build-leak-stick.backsilk.tmp.zip": 1795934873.516002,
     "hardware/pcb/leak-stick/out/leak-stick.bom.csv": 1795934865.052423,
     "hardware/pcb/leak-stick/out/leak-stick.bottom.png": 1795934879.936982,
     "hardware/pcb/leak-stick/out/leak-stick.bottom.svg": 1795934873.516002,
@@ -4650,9 +4647,6 @@
     "hardware/manifold-layout/manifold-layout.step.mesh": {
       "commit": "d70461c417f80ecbf69fda3a403b7d81f02a5659",
       "inputs": "359f18605d6b815c17a22902d06622fa924eb95a8585bd5dd5deb65a524f289e",
-      "unproven": true
-    },
-    "hardware/pcb/leak-stick/out/_build-leak-stick.backsilk.tmp.zip": {
       "unproven": true
     },
     "hardware/pcb/leak-stick/out/leak-stick.glb": {
