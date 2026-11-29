@@ -2,6 +2,7 @@
 #include <initializer_list>
 #include "../../src_front/front_cooling.h"
 #include "../../src_front/front_temperature_unit.h"
+#include "../../src_front/front_touch_queue.h"
 #include "../../src_front/front_ui_policy.h"
 #include "../../src_front/front_wifi_policy.h"
 using namespace front_ui;
@@ -331,6 +332,84 @@ static void wifi_submit_requires_ssid_and_enforces_wpa_limits() {
     TEST_ASSERT_FALSE(wifiCanSubmit(WifiStep::Password, false, kWifiPasswordMaxLen + 1));
 }
 
+static void touch_queue_preserves_rapid_single_finger_349_burst() {
+    TouchTracker t;
+    const TouchPoint p3[] = {{0, 200, 230}};
+    const TouchPoint p4[] = {{0, 280, 230}};
+    const TouchPoint p9[] = {{0, 680, 230}};
+
+    // Entire "349" sequence completes before LVGL drains a single event.
+    t.feedFrame(p3, 1, 100, true);
+    t.feedFrame(nullptr, 0, 135, true);
+    t.feedFrame(p4, 1, 160, true);
+    t.feedFrame(nullptr, 0, 195, true);
+    t.feedFrame(p9, 1, 220, true);
+    t.feedFrame(nullptr, 0, 255, true);
+
+    TEST_ASSERT_EQUAL_UINT8(6, t.queued());
+    const uint16_t wantX[6] = {200, 200, 280, 280, 680, 680};
+    const bool wantDown[6] = {true, false, true, false, true, false};
+    for (int i = 0; i < 6; ++i) {
+        TouchEvent ev{};
+        bool more = false;
+        TEST_ASSERT_TRUE(t.pop(ev, more));
+        TEST_ASSERT_EQUAL(wantDown[i], ev.pressed);
+        TEST_ASSERT_EQUAL_UINT16(wantX[i], ev.x);
+        TEST_ASSERT_EQUAL(i < 5, more);
+    }
+}
+
+static void touch_queue_commits_two_finger_rollover_without_phantom_repress() {
+    TouchTracker t;
+    const TouchPoint f3[] = {{0, 200, 230}};
+    const TouchPoint f34[] = {{0, 200, 230}, {1, 280, 230}};
+    const TouchPoint f4[] = {{1, 280, 230}};
+    const TouchPoint f49[] = {{1, 280, 230}, {2, 680, 230}};
+
+    t.feedFrame(f3, 1, 100, true);
+    t.feedFrame(f34, 2, 130, true);   // Finger 1 hits '4' before finger 0 leaves '3'.
+    t.feedFrame(f4, 1, 145, true);    // Finger 0 finishes lifting.
+    t.feedFrame(f49, 2, 165, true);   // Finger 2 hits '9' before finger 1 leaves '4'.
+    t.feedFrame(f4, 1, 185, true);    // Finger 2 lifts while finger 1 is still resting.
+    t.feedFrame(nullptr, 0, 205, true);
+
+    TEST_ASSERT_EQUAL_UINT8(6, t.queued());
+    const uint16_t wantX[6] = {200, 200, 280, 280, 680, 680};
+    const bool wantDown[6] = {true, false, true, false, true, false};
+    for (int i = 0; i < 6; ++i) {
+        TouchEvent ev{};
+        bool more = false;
+        TEST_ASSERT_TRUE(t.pop(ev, more));
+        TEST_ASSERT_EQUAL(wantDown[i], ev.pressed);
+        TEST_ASSERT_EQUAL_UINT16(wantX[i], ev.x);
+    }
+}
+
+static void touch_queue_bridges_long_hold_drops_and_releases_on_timeout() {
+    TouchTracker t;
+    const TouchPoint hold[] = {{0, 500, 350}};
+    t.feedFrame(hold, 1, 1000, false);
+    t.feedFrame(hold, 1, 1350, false);   // Held > 300 ms.
+    TouchEvent ev{};
+    bool more = false;
+    TEST_ASSERT_TRUE(t.pop(ev, more));
+    TEST_ASSERT_TRUE(ev.pressed);
+
+    // One dropped frame at 1360 ms is bridged without releasing.
+    t.feedFrame(nullptr, 0, 1360, false);
+    TEST_ASSERT_TRUE(t.liveDown());
+    TEST_ASSERT_TRUE(t.bridged());
+    TEST_ASSERT_EQUAL_UINT8(0, t.queued());
+
+    // After 150 ms with no new frames, serviceTimeout emits the release.
+    t.serviceTimeout(1499);
+    TEST_ASSERT_TRUE(t.liveDown());
+    t.serviceTimeout(1500);
+    TEST_ASSERT_FALSE(t.liveDown());
+    TEST_ASSERT_TRUE(t.pop(ev, more));
+    TEST_ASSERT_FALSE(ev.pressed);
+}
+
 int main() {
     UNITY_BEGIN();
     RUN_TEST(queued_and_running_operations_allow_only_stop);
@@ -349,5 +428,8 @@ int main() {
     RUN_TEST(wifi_keyboard_shift_cycles_and_drops_after_one_letter);
     RUN_TEST(wifi_keyboard_layers_toggle_and_cover_printable_ascii);
     RUN_TEST(wifi_submit_requires_ssid_and_enforces_wpa_limits);
+    RUN_TEST(touch_queue_preserves_rapid_single_finger_349_burst);
+    RUN_TEST(touch_queue_commits_two_finger_rollover_without_phantom_repress);
+    RUN_TEST(touch_queue_bridges_long_hold_drops_and_releases_on_timeout);
     return UNITY_END();
 }

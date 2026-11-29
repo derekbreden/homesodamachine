@@ -226,10 +226,10 @@ ladder above). The difference from the faucet display is the backlight itself:
   INT is GPIO4. It's registered as an LVGL pointer indev, so it's ready for the
   real UX, not just wake. The first touch while idle is consumed (wake only).
 - Bit 7 of `0x814E` is raised when the GT911 has a new frame and cleared by reading it.
-  Between frames the last one stands, so a poll finding the flag clear answers with the
-  state it last read, and a lift must be reported for 150 ms before it reaches a widget —
-  a tap needs one PRESSED sample, a hold needs every poll it spans. `GET_DIAG` counts
-  these as `stale=` and `bridged=`.
+  A 200 Hz background task reads all active touch points and queues edges into LVGL via
+  `continue_reading`, so rapid taps and two-finger keyboard rollover are not lost during a
+  panel flush. A lift after a hold (`>= 300 ms`) is bridged for 150 ms across dropped
+  reports; shorter taps lift at once. `GET_DIAG` counts these as `stale=` and `bridged=`.
 - A changed flavor arriving from the faucet returns flavor tasks to **On tap** and
   leaves machine settings open. It wakes the panel when needed. Repeated publication
   of the flavor already shown does not reset the idle timer. Active operation locks

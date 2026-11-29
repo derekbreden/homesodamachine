@@ -22,7 +22,7 @@ constexpr lv_coord_t kFieldY = 98;
 constexpr lv_coord_t kFieldH = 64;
 constexpr lv_coord_t kToolBtnW = 62;
 constexpr lv_coord_t kToolGap = 8;
-constexpr lv_coord_t kKbY = 196;
+constexpr lv_coord_t kKbY = 188;
 constexpr lv_coord_t kKbH = kScreenH - kKbY;
 constexpr lv_coord_t kHomeRowInset = 37;
 
@@ -433,10 +433,11 @@ void WifiUi::buildKeyboard(lv_obj_t *screen) {
   lv_obj_set_style_shadow_width(keyboard_, 0, LV_PART_MAIN);
   lv_obj_set_style_pad_left(keyboard_, 8, LV_PART_MAIN);
   lv_obj_set_style_pad_right(keyboard_, 8, LV_PART_MAIN);
-  lv_obj_set_style_pad_top(keyboard_, 8, LV_PART_MAIN);
+  lv_obj_set_style_pad_top(keyboard_, 12, LV_PART_MAIN);
   lv_obj_set_style_pad_bottom(keyboard_, 8, LV_PART_MAIN);
   lv_obj_set_style_pad_column(keyboard_, 6, LV_PART_MAIN);
   lv_obj_set_style_pad_row(keyboard_, 7, LV_PART_MAIN);
+  lv_obj_set_ext_click_area(keyboard_, 12);
   const lv_style_selector_t kbDisabled = lv_style_selector_t(LV_PART_MAIN) | LV_STATE_DISABLED;
   const lv_style_selector_t itemPressed = lv_style_selector_t(LV_PART_ITEMS) | LV_STATE_PRESSED;
   const lv_style_selector_t itemDisabled = lv_style_selector_t(LV_PART_ITEMS) | LV_STATE_DISABLED;
@@ -537,21 +538,26 @@ void WifiUi::updateFieldGeometry() {
   const bool isPwd = step_ == WifiStep::Password;
   const bool hasText = field_ && lv_textarea_get_text(field_)[0] != '\0';
   const bool editing = step_ == WifiStep::NetworkName || step_ == WifiStep::Password;
-  const bool showClear = editing && hasText;
 
   showIf(eyeBtn_, isPwd && editing);
-  showIf(clearBtn_, showClear);
+  showIf(clearBtn_, editing);
 
+  // Keep the field width fixed across empty and non-empty text so the first keystroke
+  // never triggers a textarea relayout.
   lv_coord_t rightEdge = kScreenW - kFieldX;
   if (isPwd && editing) {
     lv_obj_set_pos(eyeBtn_, rightEdge - kToolBtnW, kFieldY);
     rightEdge -= kToolBtnW + kToolGap;
   }
-  if (showClear) {
+  if (editing) {
     lv_obj_set_pos(clearBtn_, rightEdge - kToolBtnW, kFieldY);
+    lv_obj_set_style_opa(clearBtn_, hasText ? LV_OPA_COVER : LV_OPA_30, 0);
+    if (hasText) lv_obj_add_flag(clearBtn_, LV_OBJ_FLAG_CLICKABLE);
+    else lv_obj_clear_flag(clearBtn_, LV_OBJ_FLAG_CLICKABLE);
     rightEdge -= kToolBtnW + kToolGap;
   }
-  lv_obj_set_width(field_, rightEdge - kFieldX);
+  const lv_coord_t wantW = rightEdge - kFieldX;
+  if (lv_obj_get_width(field_) != wantW) lv_obj_set_width(field_, wantW);
 
   if (eyeLabel_) {
     updateLabel(eyeLabel_, passwordHidden_ ? LV_SYMBOL_EYE_CLOSE : LV_SYMBOL_EYE_OPEN);
