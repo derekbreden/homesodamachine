@@ -20,7 +20,7 @@
  * the copper.
  */
 import { execFileSync } from "node:child_process"
-import { readFileSync, writeFileSync, rmSync } from "node:fs"
+import { readFileSync, writeFileSync, rmSync, existsSync } from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 import { analyzeClearance } from "./clearance"
@@ -42,7 +42,8 @@ if (!arg) {
 const boardFile = path.resolve(arg)
 const dir = path.dirname(boardFile)
 const board = path.basename(boardFile).replace(/\.tsx$/, "")
-const tsci = path.join(dir, "node_modules", ".bin", "tsci")
+const localTsci = path.join(dir, "node_modules", ".bin", "tsci")
+const tsci = existsSync(localTsci) ? localTsci : path.join(import.meta.dir, "node_modules", ".bin", "tsci")
 
 // Use a caller-supplied circuit-json if given (render-board already exported
 // one); else export transiently. tsci resolves -o relative to cwd and mangles

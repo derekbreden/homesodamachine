@@ -31,7 +31,7 @@ import { convertSoupToGerberCommands, stringifyGerberCommandLayers, convertSoupT
 import { convertCircuitJsonToBomRows, convertBomRowsToCsv } from "circuit-json-to-bom-csv"
 import { convertCircuitJsonToPickAndPlaceCsv } from "circuit-json-to-pnp-csv"
 import { spawn, type ChildProcess } from "node:child_process"
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, utimesSync } from "node:fs"
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, rmSync, utimesSync, existsSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { Resvg } from "@resvg/resvg-js"
@@ -194,7 +194,8 @@ const zip = path.join(outDir, `${board}.gerbers.zip`)
 // tsci writes -o relative to cwd (and mangles an absolute path), so hand it a
 // cwd-relative target; we keep the absolute `zip` for the unzip step.
 const zipRel = path.join("out", `${board}.gerbers.zip`)
-const tsci = path.join(dir, "node_modules", ".bin", "tsci")
+const localTsci = path.join(dir, "node_modules", ".bin", "tsci")
+const tsci = existsSync(localTsci) ? localTsci : path.join(import.meta.dir, "node_modules", ".bin", "tsci")
 
 // Temp files/dirs to remove on clean exit, tracked as they're created so cleanup
 // needs no scope. A forced interruption skips this handler, so the start-of-render
@@ -239,11 +240,14 @@ function sh(cmd: string, args: string[], opts: { cwd?: string; inherit?: boolean
 }
 
 // Write the composed copper and mask views as SVG and PNG.
-const writeViews = (svgs: Record<string, string>) => {
+const writeViews = (svgs: Record<string, string>, widthMm: number, heightMm: number) => {
+  const fitTo = widthMm >= heightMm
+    ? { mode: "width" as const, value: 1600 }
+    : { mode: "height" as const, value: 2400 }
   for (const v of Object.keys(svgs)) {
     writeFileSync(path.join(outDir, `${board}.${v}.svg`), svgs[v])
-    // PNG width tracks the board's aspect so neither view is squashed.
-    writeFileSync(path.join(outDir, `${board}.${v}.png`), new Resvg(svgs[v], { fitTo: { mode: "width", value: 1600 } }).render().asPng())
+    // PNG dimension tracks the board's longest axis so tall strips stay sharp without huge textures.
+    writeFileSync(path.join(outDir, `${board}.${v}.png`), new Resvg(svgs[v], { fitTo }).render().asPng())
   }
 }
 
@@ -286,9 +290,11 @@ try {
   // hole only on the layers it lists; see inner-rings.ts), then check they landed.
   spliceInnerRings(circuit, layers as Record<string, string>)
   assertInnerRinged(circuit, layers as Record<string, string>)
-  // Splice the LED knockout badges into the front silk (filled D + text/pad antipads — not
-  // expressible in circuit-json; see led-knockout.ts).
-  if (layers["F_SilkScreen"]) layers["F_SilkScreen"] = layers["F_SilkScreen"].replace(/M02\*/, `${ledKnockoutGerber(circuit, layers["F_SilkScreen"])}\nM02*`)
+  // Splice the LED knockout badges into the front silk when the board carries them
+  // (filled D + text/pad antipads — not expressible in circuit-json; see led-knockout.ts).
+  if (board === "pcba" && layers["F_SilkScreen"]) {
+    layers["F_SilkScreen"] = layers["F_SilkScreen"].replace(/M02\*/, `${ledKnockoutGerber(circuit, layers["F_SilkScreen"])}\nM02*`)
+  }
   for (const [name, txt] of Object.entries(layers)) writeFileSync(path.join(scratch, `${name}.gbr`), txt as string)
   const pth = convertSoupToExcellonDrillCommands({ circuitJson: throughDrilled(circuit), is_plated: true, flip_y_axis: false })
   const pthTxt = stringifyExcellonDrill(pth)
@@ -363,7 +369,7 @@ try {
   const svgs: Record<string, string> = { top, bottom, overlay, ...inners }
   if (topmask) svgs.topmask = topmask
   if (bottommask) svgs.bottommask = bottommask
-  writeViews(svgs)
+  writeViews(svgs, widthMm, heightMm)
   const views = Object.keys(svgs)
   console.log(`[${board}] ${widthMm} × ${heightMm} mm — wrote ${board}.{${views.join(",")}}.{svg,png} (${schemeName})`)
   // Surface the assembly BOM + CPL as first-class out/ files: the JLCPCB part numbers and
@@ -392,7 +398,7 @@ if (circuit) {
   const picksTmp = `_build-${board}.picks-input.tmp.json`
   writeFileSync(path.join(dir, picksTmp), JSON.stringify(circuit))
   try {
-    await sh("bun", [path.join(dir, "pick-data.ts"), `${board}.tsx`, picksTmp], { cwd: dir, inherit: true })
+    await sh("bun", [path.join(import.meta.dir, "pick-data.ts"), boardFile, path.join(dir, picksTmp)], { cwd: dir, inherit: true })
   } catch {
     console.error(`[${board}] pick-data failed — picks.json not refreshed (views still written)`)
   }

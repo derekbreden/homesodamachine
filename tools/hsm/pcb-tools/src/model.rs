@@ -627,11 +627,16 @@ pub fn run(root: &Path, args: &[String]) -> Result<()> {
             .collect::<Vec<_>>();
         nodes.push(json!({"name":p.name,"matrix":matrix,"children":children}));
     }
+    let default_out = path
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .map(Path::to_path_buf)
+        .unwrap_or_else(|| root.join("hardware/pcb/pcba/out"));
     let out = args
         .windows(2)
         .find(|p| p[0] == "--out-dir")
         .map(|p| PathBuf::from(&p[1]))
-        .unwrap_or_else(|| root.join("hardware/pcb/pcba/out"));
+        .unwrap_or(default_out);
     fs::create_dir_all(&out)?;
     let glb = out.join(format!("{name}.glb"));
     let bytes = glb_bytes(&meshes, nodes, &pinned.manifest["material_names"])?;
@@ -645,9 +650,20 @@ pub fn run(root: &Path, args: &[String]) -> Result<()> {
         bytes.len()
     );
     if !args.iter().any(|arg| arg == "--out-dir") {
+        let board_dir = out
+            .parent()
+            .filter(|p| !p.as_os_str().is_empty())
+            .map(Path::to_path_buf)
+            .unwrap_or_else(|| root.join("hardware/pcb/pcba"));
+        let board_dir = if board_dir.is_relative() {
+            root.join(board_dir)
+        } else {
+            board_dir
+        };
         let textures = Command::new("bun")
             .current_dir(root.join("hardware/pcb/pcba"))
             .args(["board-texture.ts", &name])
+            .arg(&board_dir)
             .status();
         if !textures.is_ok_and(|status| status.success()) {
             eprintln!("[{name}] board-texture skipped; run bun board-texture.ts {name}");

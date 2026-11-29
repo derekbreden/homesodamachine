@@ -34,9 +34,9 @@ const buildDate = () => {
 const SOURCE_PATHSPEC = '. ":(exclude)out" ":(exclude)*.circuit.json"'
 const REGENERATED = /(^|\/)out\/|\.circuit\.json$/
 
-export function boardVersion(): string {
+export function boardVersion(dir: string = import.meta.dir): string {
   const run = (args: string) =>
-    execSync(`git ${args}`, { cwd: import.meta.dir, stdio: ["ignore", "pipe", "ignore"] })
+    execSync(`git ${args}`, { cwd: dir, stdio: ["ignore", "pipe", "ignore"] })
       .toString()
       .trim()
   try {
@@ -66,8 +66,8 @@ export function boardVersion(): string {
  * stacks them under "HOME SODA MACHINE"; upper-case to match the rest of the
  * board's silk and read clean at a glance.
  */
-export function boardVersionParts(): { date: string; rev: string } {
-  const v = boardVersion()
+export function boardVersionParts(dir: string = import.meta.dir): { date: string; rev: string } {
+  const v = boardVersion(dir)
   const sp = v.indexOf(" ")
   return sp < 0
     ? { date: v.toUpperCase(), rev: "" }

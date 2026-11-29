@@ -260,9 +260,10 @@ enters the connected refrigeration assembly.
 | HSM-0569 — Flavor reservoir cap assembly · channel B | Cap with captured liquid and air grips | HSM-0556 fitted reservoir B |
 | HSM-0555 — Fitted flavor reservoir assembly · channel A | Closed reservoir with its gasket, float, guide, tube grips and closure hardware | HSM-0557 insulated core |
 | HSM-0556 — Fitted flavor reservoir assembly · channel B | Closed reservoir with its gasket, float, guide, tube grips and closure hardware | HSM-0557 insulated core |
-| HSM-0348 — Reservoir A reed harness · J6 | Four soldered and sleeved reservoir reeds with a common return and free board ends | HSM-0557 insulated core, then board housing completion |
-| HSM-0349 — Reservoir B and carbonator reed harness · J7 | Four soldered and sleeved reservoir B reeds with their common return, ribbon and free carbonator branch | HSM-0557 insulated core, joining the instrumented vessel's reed pair |
-| HSM-0557 — Insulated cold-core assembly | Cured insulation, instrumented carbonator, fitted reservoirs, routed tubing, reservoir-mounted reeds under foil, free lead ends and closed casing | HSM-0003 equipped cold core |
+| HSM-0348 — Reservoir A reed harness · J6 | 5P silicone ribbon crimped to an XHP-5 plug for `reed-stick-a` `J1`, with free board ends | HSM-0557 insulated core, then board housing completion |
+| HSM-0349 — Reservoir B and carbonator reed harness · J7 | 5P silicone ribbon crimped to an XHP-5 plug for `reed-stick-b` `J1`, plus the free carbonator branch | HSM-0557 insulated core, joining the instrumented vessel's reed pair |
+| HSM-0588 — Flavor reservoir reed stick PCBA | Populated 20 × 187 × 0.8 mm SMD reed strip (4× Littelfuse `59170-1-S-00-D` + 5-pin RA JST-XH `J1`) | Drops into integral PETG C-rails on HSM-0555 and HSM-0556 |
+| HSM-0557 — Insulated cold-core assembly | Cured insulation, instrumented carbonator, fitted reservoirs with seated reed sticks, routed tubing, free lead ends and closed casing | HSM-0003 equipped cold core |
 | HSM-0558 — Backflow-preventer threaded assembly | TAP connector, reducing coupling, ASSE body, flare adapter and stem reducer made up together | HSM-0547 back-top |
 | HSM-0559 — CO₂ secondary regulator and check assembly | PISCO regulator with its outlet stem check connected | HSM-0547 back-top |
 | HSM-0560 — Water-pump discharge joint assembly | Reinforced cuff, trimmed reducer, stem clamp, fold and check | HSM-0003 equipped cold core, after the bare pump is seated |

@@ -198,25 +198,11 @@ fn bodies() -> Result<Vec<Piece>> {
     for r in &numbers::RESERVOIRS {
         let name = format!("reservoir-{}", r.letter);
         add(&name, reservoir::cup_colour(), placed(r.body, &Placement::default(), false, None)?);
-        let face = r.side * reservoir::pad_face();
-        let outer = face + r.side * 0.12; // Single thickness of 3M 425 as installed.
-        let [y0, y1] = reservoir::pad_sides();
-        let tape_bottom = reservoir::reed_centres_z()[0] - reservoir::seat_length() / 2. - reservoir::FOIL_LAND;
-        let foil = Solid::cuboid(v3(face.min(outer), y0, tape_bottom),
-                                 v3(face.max(outer), y1, reservoir::pad_top()));
-        add(&format!("{name}-reed-foil"), catalog::aluminium(), vec![foil]);
-        for (index, centre) in reservoir::reed_centres_z().iter().enumerate() {
-            for (label, signal, sign) in [("signal", true, 1.), ("common", false, -1.)] {
-                let z = centre + sign * (reservoir::seat_length() / 2. - 1.);
-                let across = reservoir::wire_lane(index, signal);
-                let x = r.side * reservoir::switch_lead_x();
-                let radius = reservoir::SWITCH_LEAD_RADIUS;
-                let lead = Solid::cylinder(v3(x, reservoir::ROD_Y, z), V3::Y, radius, across - reservoir::ROD_Y)?;
-                let tap = Solid::cylinder(v3(x, across, z), V3::X * r.side, radius,
-                                          reservoir::wire_axis_x() - reservoir::switch_lead_x())?;
-                add(&format!("reed-{}-{}-{label}-lead", r.letter, index + 1), catalog::donor_black(), vec![lead.union(&tap)?]);
-            }
-        }
+        add(
+            &format!("reed-stick-{}", r.letter),
+            reservoir::stick_colour(),
+            placed(numbers::REED_STICK, &r.reed_stick(), false, None)?,
+        );
         let cap = Placement { shift: [0., 0., reservoir::cap_assembly_lift()], ..Placement::default() };
         add(&format!("{name}-cap"), reservoir::cap_colour(), placed(r.cap, &cap, false, None)?);
         let gasket = placed(numbers::GASKET, &Placement::default(), r.side < 0., Some(r.gasket_lift()))?;
@@ -255,9 +241,6 @@ fn bodies() -> Result<Vec<Piece>> {
     for r in &numbers::RESERVOIRS {
         add(&format!("float-rod-{}", r.letter), steel, vec![stand_ins::reservoir_rod(r.rod_foot())?]);
         add(&format!("float-{}", r.letter), aero, stand_ins::float_capsule(r.float())?.into());
-        for (i, at) in r.reeds().into_iter().enumerate() {
-            add(&format!("reed-{}-{}", r.letter, i + 1), glass, vec![stand_ins::reed(at)?]);
-        }
     }
     for (name, contact, roll) in [
         ("probe-carbonator-ds18b20", numbers::carbonator_probe_contact(), numbers::to92::WALL_PROBE_ROLL),

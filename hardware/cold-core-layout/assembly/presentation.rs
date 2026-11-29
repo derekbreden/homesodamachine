@@ -8,10 +8,12 @@ use hsm_cold_core_catalog::Colour;
 pub const SIMPLIFICATION_FRACTION: f64 = 0.5;
 
 /// Small pieces drawn at their own viewer budget to retain their profile.
-pub const PART_BUDGET: [&str; 3] = [
+pub const PART_BUDGET: [&str; 5] = [
     "reservoir-b-fill-guide",
     "probe-carbonator-ds18b20",
     "probe-coil-ds18s20",
+    "reed-stick-a",
+    "reed-stick-b",
 ];
 
 /// The printed casing pieces the core draws with the surfaces their own print payloads cut, each

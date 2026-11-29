@@ -4,7 +4,10 @@ import { execFileSync } from "node:child_process";
 import { materialHash } from "../contracts/material-tabs.js";
 
 // Associates published board views with their material workspaces.
-const PCB_MATERIALS = new Map([["HSM-0048", "pcb/pcba/pcba.tsx"]]);
+const PCB_MATERIALS = new Map([
+  ["HSM-0048", "pcb/pcba/pcba.tsx"],
+  ["HSM-0588", "pcb/reed-stick/reed-stick.tsx"],
+]);
 
 export function readMaterialCatalog(hardwareDir) {
   const catalog = JSON.parse(fs.readFileSync(path.join(hardwareDir, "ledger/materials.json"), "utf8"));

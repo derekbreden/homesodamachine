@@ -17,8 +17,8 @@ import { mkdtempSync, writeFileSync, existsSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 
-const dir = process.cwd()
-const board = process.argv[2] || path.basename(dir)
+const board = process.argv[2] || path.basename(process.cwd())
+const dir = process.argv[3] ? path.resolve(process.argv[3]) : process.cwd()
 const zip = path.join(dir, "out", `${board}.gerbers.zip`)
 if (!existsSync(zip)) {
   console.error(`[${board}] no ${path.relative(dir, zip)} — render the board first (render-board.ts)`)
@@ -29,9 +29,11 @@ const scratch = mkdtempSync(path.join(tmpdir(), `tex-${board}-`))
 try {
   spawnSync("unzip", ["-o", "-q", zip, "-d", scratch])
   const { top, bottom, widthMm, heightMm } = await composeViews(scratch, SCHEMES.board3d)
-  const px = 2048 // texture width; height follows the board aspect
+  const fitTo = widthMm >= heightMm
+    ? { mode: "width" as const, value: 2048 }
+    : { mode: "height" as const, value: 4096 } // keep ~22 px/mm on tall strips within WebGL texture limits
   for (const [name, svg] of [["top3d", top], ["bottom3d", bottom]] as const) {
-    const png = new Resvg(svg, { fitTo: { mode: "width", value: px } }).render().asPng()
+    const png = new Resvg(svg, { fitTo }).render().asPng()
     writeFileSync(path.join(dir, "out", `${board}.${name}.png`), png)
   }
   console.log(`[${board}] wrote out/${board}.{top3d,bottom3d}.png — ${widthMm} × ${heightMm} mm`)

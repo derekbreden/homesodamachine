@@ -348,61 +348,6 @@
     "route_status": "selected_layout",
     "note": "Selected installed route through its native terminals and retained cable supports."
   },
-  "J6-earth-1": {
-    "stations": [],
-    "end_lands_mm": [
-      0.0,
-      0.0
-    ],
-    "bend_radius_mm": 2.0,
-    "preserve_stations": true,
-    "route_status": "selected_layout",
-    "note": "Continuous common spine between nominal insulated reed taps; local bare lead dressing remains within the reed column."
-  },
-  "J6-earth-2": {
-    "stations": [],
-    "end_lands_mm": [
-      0.0,
-      0.0
-    ],
-    "bend_radius_mm": 2.0,
-    "preserve_stations": true,
-    "route_status": "selected_layout",
-    "note": "Continuous common spine between nominal insulated reed taps; local bare lead dressing remains within the reed column."
-  },
-  "J6-earth-3": {
-    "stations": [],
-    "end_lands_mm": [
-      0.0,
-      0.0
-    ],
-    "bend_radius_mm": 2.0,
-    "preserve_stations": true,
-    "route_status": "selected_layout",
-    "note": "Continuous common spine between nominal insulated reed taps; local bare lead dressing remains within the reed column."
-  },
-  "J7-earth-1": {
-    "stations": [],
-    "end_lands_mm": [
-      0.0,
-      0.0
-    ],
-    "bend_radius_mm": 2.0,
-    "preserve_stations": true,
-    "route_status": "selected_layout",
-    "note": "Continuous common spine between nominal insulated reed taps; local bare lead dressing remains within the reed column."
-  },
-  "J7-earth-2": {
-    "stations": [],
-    "end_lands_mm": [
-      0.0,
-      0.0
-    ],
-    "bend_radius_mm": 2.0,
-    "preserve_stations": true,
-    "route_status": "selected_layout",
-    "note": "Continuous common spine between nominal insulated reed taps; local bare lead dressing remains within the reed column."
-  },
   "J7-carb-earth-1": {
     "stations": [],
     "end_lands_mm": [
@@ -413,17 +358,6 @@
     "preserve_stations": true,
     "route_status": "selected_layout",
     "note": "Continuous common spine between nominal insulated carbonator-reed taps; local bare lead dressing remains within the sensor installation."
-  },
-  "J7-earth-3": {
-    "stations": [],
-    "end_lands_mm": [
-      0.0,
-      0.0
-    ],
-    "bend_radius_mm": 2.0,
-    "preserve_stations": true,
-    "route_status": "selected_layout",
-    "note": "Continuous common spine between nominal insulated reed taps; local bare lead dressing remains within the reed column."
   },
   "J1-OUT3": {
     "stations": [

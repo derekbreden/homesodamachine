@@ -102,6 +102,7 @@ struct Colors {
     M_JG_BLACK_PP: Swatch,
     M_NEOFIT_ACETAL: Swatch,
     M_DONOR_BLACK: Swatch,
+    C_PCBA: Swatch,
 }
 
 #[derive(Deserialize)]
@@ -227,4 +228,9 @@ pub fn neofit_acetal() -> Colour {
 /// The black of a donor part's moulding.
 pub fn donor_black() -> Colour {
     colour(&colors().M_DONOR_BLACK)
+}
+
+/// Matte-black solder mask for assembled circuit boards.
+pub fn pcba() -> Colour {
+    colour(&colors().C_PCBA)
 }

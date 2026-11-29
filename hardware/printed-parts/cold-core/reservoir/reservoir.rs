@@ -9,7 +9,7 @@
 use anyhow::{Context, Result, bail, ensure};
 use hsm_cold_core_interface as core;
 use hsm_kernel::math::{TAU, cos, sin};
-use hsm_kernel::part::write_part;
+use hsm_kernel::part::{write_part, write_shown};
 use hsm_kernel::rule::ring_count;
 use hsm_kernel::write::PrintOutput;
 use hsm_kernel::*;
@@ -43,12 +43,23 @@ fn main() -> Result<()> {
     for (name, grip_of) in [("reservoir-tube-grip", &res::LIQUID_GRIP), ("reservoir-air-grip", &res::AIR_GRIP)] {
         println!("{}", write_printed(&out, name, res::grip_colour().linear, &grip(grip_of)?)?);
     }
+    let stick = reed_stick_board()?;
+    one_body("reed-stick-board", &stick)?;
+    println!(
+        "{}",
+        write_shown(&out, "reed-stick-board", &[Body {
+            name: "reed-stick-board",
+            color: Some(res::stick_colour().linear),
+            solid: &stick,
+        }])?
+    );
     Ok(())
 }
 
 /// The side +1 cup: the outline's walls and floor round the cavity, a boss under the rim at each
-/// station with its flat underneath and its insert's pocket from above, and the rod's anchor boss
-/// on the floor with the rod's blind seat.
+/// station with its flat underneath and its insert's pocket from above, the rod's anchor boss on
+/// the floor with the rod's blind seat, and integral support-free C-rails on the outer far wall
+/// that receive the drop-in reed-stick PCBA.
 fn cup() -> Result<Solid> {
     let [bottom, rim] = res::outer_z();
     let [floor, top] = res::inner_z();
@@ -71,119 +82,92 @@ fn cup() -> Result<Solid> {
     let anchor_top = floor + res::ROD_ANCHOR_HEIGHT;
     cup = cup.union(&cylinder(rod, floor, anchor_top, res::rod_boss_diameter() / 2.)?)?;
     cup.cut(&cylinder(rod, floor + res::ROD_ANCHOR_FLOOR, anchor_top + OVERCUT, res::rod_bore() / 2.)?)?
-        .union(&reed_pad()?)
+        .union(&reed_stick_rails()?)
 }
 
-/// The taped face on the dry side of the cup. Pocket ceilings corbel toward the open face as
-/// the cup prints upright. Each switch bears on the flat behind it at its float's station, and
-/// a dovetailed top well holds the silicone seal around the exiting 5P ribbon.
-fn reed_pad() -> Result<Solid> {
-    let [y0, y1] = res::pad_sides();
-    let [groove, edge] = res::lead_groove();
-    let [bottom, rim] = res::outer_z();
-    let face = res::pad_face();
-    let wall = res::outer_far_x();
-    let upper_back = wall + res::WELL_CAP_CLEARANCE;
-    let seat = core::REED_COLUMN_AXIS_X - core::REED_DIAMETER / 2.;
-    let well_floor = res::well_floor_z();
-    let top = res::pad_top();
-    let xz = |y: f64, width: f64, outline: &[V2]| {
-        Plane::XZ.at(v3(0., y + width, 0.)).extrude(&Profile::polygon(outline), width)
-    };
-    let pad = xz(y0, y1 - y0, &[
-        v2(wall - OVERCUT, bottom),
-        v2(wall, bottom),
-        v2(face, bottom + face - wall),
-        v2(face, top),
-        v2(upper_back, top),
-        v2(upper_back, rim),
-        v2(wall, rim),
-        v2(wall - OVERCUT, rim - OVERCUT),
-    ])?;
-    let mut cuts = Vec::new();
-    // Each blind end rises at 45 degrees towards the open, taped face.
-    let notch = |x: f64, y: f64, width: f64, lo: f64, hi: f64| {
-        xz(y, width, &[v2(x, lo), v2(face + OVERCUT, lo),
-                       v2(face + OVERCUT, hi + face + OVERCUT - x), v2(x, hi)])
-    };
-    let half = res::seat_width() / 2.;
-    let stations = res::reed_centres_z();
-    for (index, z) in stations.iter().enumerate() {
-        let low = z - res::seat_length() / 2.;
-        let high = z + res::seat_length() / 2.;
-        cuts.push(notch(seat, res::ROD_Y - half, 2. * half, low, high)?);
-        for (signal, start) in [(false, low), (true, high - core::REED_LEAD_NOTCH)] {
-            let width = res::wire_lane(index, signal) + res::LEAD_PITCH / 2. - res::ROD_Y;
-            cuts.push(notch(seat, res::ROD_Y, width, start, start + core::REED_LEAD_NOTCH)?);
-        }
+/// Integral support-free PETG C-rails on the cup's dry outer wall (`outer_far_x()`): a 45°-corbeled
+/// bottom stop shelf beneath two vertical L-shaped rails that hold the 20 × 187 × 0.8 mm reed-stick
+/// PCBA at a 0.15 mm slip fit, open at the top (`Z = 200.20 mm`, 1.95 mm below the cup rim) and open
+/// across the middle 19.00 mm front window so `J1` (17.50 mm wide) slides straight in.
+fn reed_stick_rails() -> Result<Solid> {
+    let [slot_x0, slot_x1] = res::rail_slot_x();
+    let outer_x = res::rail_outer_x();
+    let [slot_y0, slot_y1] = res::rail_slot_y();
+    let [outer_y0, outer_y1] = res::rail_outer_y();
+    let stop_top = res::rail_stop_top_z();
+    let [_, rail_top] = res::stick_z();
+    let reach = outer_x - slot_x0;
+    let corbel_top = stop_top - res::RAIL_STOP_THICKNESS;
+    let corbel_bottom = corbel_top - reach;
+
+    // Full-width bottom stop shelf rising at 45° off the cup's outer flat wall.
+    let stop = Plane::XZ
+        .at(v3(0., outer_y1, 0.))
+        .extrude(
+            &Profile::polygon(&[
+                v2(slot_x0 - OVERCUT, corbel_bottom),
+                v2(slot_x0, corbel_bottom),
+                v2(outer_x, corbel_top),
+                v2(outer_x, stop_top),
+                v2(slot_x0 - OVERCUT, stop_top),
+            ]),
+            outer_y1 - outer_y0,
+        )?;
+
+    // Two vertical L-shaped C-rails seated on top of the stop shelf, running up to `rail_top`.
+    let lip_y0 = slot_y0 + res::RAIL_LIP_OVERHANG;
+    let lip_y1 = slot_y1 - res::RAIL_LIP_OVERHANG;
+    let rail_h = rail_top - (stop_top - OVERCUT);
+    let left_rail = Plane::XY.at(v3(0., 0., stop_top - OVERCUT)).extrude(
+        &Profile::polygon(&[
+            v2(slot_x0 - OVERCUT, outer_y0),
+            v2(outer_x, outer_y0),
+            v2(outer_x, lip_y0),
+            v2(slot_x1, lip_y0),
+            v2(slot_x1, slot_y0),
+            v2(slot_x0 - OVERCUT, slot_y0),
+        ]),
+        rail_h,
+    )?;
+    let right_rail = Plane::XY.at(v3(0., 0., stop_top - OVERCUT)).extrude(
+        &Profile::polygon(&[
+            v2(slot_x0 - OVERCUT, slot_y1),
+            v2(slot_x1, slot_y1),
+            v2(slot_x1, lip_y1),
+            v2(outer_x, lip_y1),
+            v2(outer_x, outer_y1),
+            v2(slot_x0 - OVERCUT, outer_y1),
+        ]),
+        rail_h,
+    )?;
+    stop.union(&left_rail)?.union(&right_rail)
+}
+
+/// The populated reed-stick PCBA in its own board-centered frame (`X ∈ [-10, 10]`, `Y ∈ [-93.5, 93.5]`,
+/// `Z ∈ [0, 0.8]` slab with four overmolded Littelfuse 59170 reed switches and the right-angle 5-pin
+/// JST-XH header rising on `+Z`, matching `hardware/pcb/reed-stick/out/reed-stick.glb`).
+fn reed_stick_board() -> Result<Solid> {
+    let hw = res::STICK_WIDTH / 2.;
+    let hl = res::STICK_LENGTH / 2.;
+    let t = res::STICK_THICKNESS;
+    let mut parts = vec![Solid::cuboid(v3(-hw, -hl, 0.), v3(hw, hl, t))];
+    let rw = res::STICK_REED_WIDTH / 2.;
+    let rl = res::STICK_REED_LENGTH / 2.;
+    for z in res::reed_centres_z() {
+        let y = z - res::STICK_MID_Z;
+        parts.push(Solid::cuboid(
+            v3(-rw, y - rl, t - OVERCUT),
+            v3(rw, y + rl, t + res::STICK_REED_HEIGHT),
+        ));
     }
-    cuts.push(Solid::cuboid(
-        v3(face - res::LEAD_GROOVE_DEPTH, groove, stations[0] - res::seat_length() / 2.),
-        v3(face + OVERCUT, edge, well_floor + OVERCUT),
+    let jw = res::STICK_J1_WIDTH / 2.;
+    let jl = res::STICK_J1_LENGTH / 2.;
+    let jy = res::STICK_J1_BOARD_Y;
+    parts.push(Solid::cuboid(
+        v3(-jw, jy - jl, t - OVERCUT),
+        v3(jw, jy + jl, t + res::STICK_J1_HEIGHT),
     ));
-    cuts.push(potting_well(face, groove, edge, well_floor, top, y0, y1)?);
-    pad.cut_all(&cuts)
-}
-
-/// Three-axis mechanically locked potting well at the top of the lead groove: flat floor stop,
-/// vertical XY dovetail cheeks, and 45-degree support-free top retention corbels.
-fn potting_well(face: f64, groove: f64, edge: f64, floor: f64, top: f64, pad_y0: f64, pad_y1: f64) -> Result<Solid> {
-    let front_x = face + OVERCUT;
-    let top_z = top + OVERCUT;
-    let back_x = face - res::WELL_DEPTH;
-    let cheek_x = face - res::WELL_MOUTH_CHEEK;
-    let well_y0 = groove - res::WELL_FLARE_REED_SIDE;
-    let well_y1 = edge + res::WELL_FLARE_OUTER_SIDE;
-    let xy_profile = Profile::polygon(&[
-        v2(front_x, groove),
-        v2(front_x, edge),
-        v2(cheek_x, edge),
-        v2(cheek_x - res::WELL_FLARE_OUTER_SIDE, well_y1),
-        v2(back_x, well_y1),
-        v2(back_x, well_y0),
-        v2(cheek_x - res::WELL_FLARE_REED_SIDE, well_y0),
-        v2(cheek_x, groove),
-    ]);
-    let well = Plane::XY.at(v3(0., 0., floor)).extrude(&xy_profile, top_z - floor)?;
-
-    let top_back_x = back_x + res::WELL_TOP_BACK_CORBEL;
-    let back_z0 = top - res::WELL_TOP_BACK_CORBEL;
-    let back_wedge = Plane::XZ
-        .at(v3(0., pad_y1 + 1., 0.))
-        .extrude(
-            &Profile::polygon(&[
-                v2(back_x - 1., back_z0),
-                v2(back_x, back_z0),
-                v2(top_back_x + OVERCUT, top_z),
-                v2(back_x - 1., top_z),
-            ]),
-            (pad_y1 - pad_y0) + 2.,
-        )?;
-    let y0_z0 = top - res::WELL_FLARE_REED_SIDE;
-    let y0_wedge = Plane::YZ
-        .at(v3(back_x - 1., 0., 0.))
-        .extrude(
-            &Profile::polygon(&[
-                v2(well_y0 - 1., y0_z0),
-                v2(well_y0, y0_z0),
-                v2(groove + OVERCUT, top_z),
-                v2(well_y0 - 1., top_z),
-            ]),
-            (front_x - back_x) + 2.,
-        )?;
-    let y1_z0 = top - res::WELL_FLARE_OUTER_SIDE;
-    let y1_wedge = Plane::YZ
-        .at(v3(back_x - 1., 0., 0.))
-        .extrude(
-            &Profile::polygon(&[
-                v2(well_y1 + 1., y1_z0),
-                v2(well_y1, y1_z0),
-                v2(edge - OVERCUT, top_z),
-                v2(well_y1 + 1., top_z),
-            ]),
-            (front_x - back_x) + 2.,
-        )?;
-    well.cut(&back_wedge)?.cut(&y0_wedge)?.cut(&y1_wedge)
+    Solid::union_all(&parts)
 }
 
 /// One side's cap, its wall's foot at Z = 0: the plate over the outline and the wall round it, a

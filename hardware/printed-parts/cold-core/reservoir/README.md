@@ -5,7 +5,7 @@ Current bodies and matching caps carry the ASA Aero float guide at
 **20 mm inward from the wet far wall**. Use a 36 × 28 mm ASA Aero float with
 a midplane RC62 on the 3.175 mm rod.
 
-Five lipped stands support each flat 3 mm reservoir floor. Four corbeled reed seats, a five-conductor groove and a dovetailed top potting well print on the outside wall. Sleeve the switch connections, check switching with the actual float, pack the top well around the exiting 5P ribbon with GE Advanced Silicone 2, and cover the pad with 3M 425 before the foam pour. The fixed 0.8 mm left nozzle prints both bodies mouth up with supports off. [Current slice review](slice-review.json)
+Five lipped stands support each flat 3 mm reservoir floor. Integral support-free PETG C-rails on the dry outer wall receive a drop-in JLCPCB-assembled `HSM-0588` reed-stick PCBA (`20.0 × 187.0 × 0.8 mm`, stopping `1.95 mm` below the cup rim) with its 5-pin JST-XH harness plugged into `J1`. The fixed 0.8 mm left nozzle prints both bodies mouth up with supports off. [Current slice review](slice-review.json) · [Reed stick PCBA](/hardware/pcb/reed-stick/README.md)
 
 [Float installation and reed calibration](../magnetic-float/all-aero/installation.md) ·
 [Level sensing](level-sensing.md) · [Floor and dip tube](floor-and-dip-tube.md) ·
@@ -99,7 +99,7 @@ and [native source](https://github.com/derekbreden/homesodamachine/blob/eca139d1
 identify this 30% print through Mark1's left **0.8 mm Standard** nozzle. The completed
 left water-hold article used Textured PEI.
 
-The [current Mark1 project](https://homesodamachine.com/print-archive/56f6717cc5a637431f3da8a4cb7835574fc21042/reservoir.3mf) contains the left body, right body and cap pair on three plates. The [sliced archive](https://homesodamachine.com/print-archive/3542cb426c8fb863172f89191221c4bdf563c171/reservoir.gcode.3mf) uses the saved per-plate settings. The earlier 265/270 °C reference article, task **1365626370**, had a reported one-hour hold on October 23 and still held water on October 25.
+The [current Mark1 project](https://homesodamachine.com/print-archive/7f693173b87a4376a3b9cab1dbc2686a30fa2afc/reservoir.3mf) contains the left body, right body and cap pair on three plates. The [sliced archive](https://homesodamachine.com/print-archive/c97457aa244ada19839dfb65e83ed1365f1f43fd/reservoir.gcode.3mf) uses the saved per-plate settings. The earlier 265/270 °C reference article, task **1365626370**, had a reported one-hour hold on October 23 and still held water on October 25.
 [Physical result](https://github.com/derekbreden/homesodamachine/blob/eca139d1b8d5b45c1e6e73a818144b5683fae003/hardware/printed-parts/cold-core/reservoir/prints/2026-10-22-mark1-flow105-overlap30-right08-z000/physical-result/physical-result.json) ·
 [Wall-count comparison and installed presets](https://github.com/derekbreden/homesodamachine/blob/2fe626524a2af57d1b057789d2359bd71bab89c9/hardware/printed-parts/cold-core/reservoir/recipe-reviews/2026-10-22-flow105-overlap30/README.md).
 The [255/260 °C comparison](https://github.com/derekbreden/homesodamachine/blob/eca139d1b8d5b45c1e6e73a818144b5683fae003/hardware/printed-parts/cold-core/reservoir/prints/2026-10-24-mark1-flow105-overlap30-temp260-right08-z000/native-review.json)
@@ -125,7 +125,7 @@ The Engineering Plate trial emits **`G29.1 Z0`**; the Textured PEI reference
 emits stock **`G29.1 Z-0.02`** compensation.
 [Complete settings](print-settings.json) · [Printing guide](watertight-petg.md) ·
 [Project verification](reservoir.print.json) · [Native slice review](slice-review.json).
-The left and right body estimates are **5 h 37 min / 415 g** and **5 h 37 min / 414 g** (845 layers, 0 supports). The cap pair takes **1 h 38 min / 119 g**. The smallest full-bead bed margin is 89.75 mm for either body and 80.52 mm for the caps.
+The left and right body estimates are **4 h 59 min / 387 g** and **4 h 58 min / 386 g** (833 layers, 0 supports). The cap pair takes **1 h 38 min / 119 g**. The smallest full-bead bed margin is 89.75 mm for either body and 80.52 mm for the caps.
 
 The 59° walls-only article, task **1364550539**, has [reported bottom leakage
 and a vertical-edge strand defect](https://github.com/derekbreden/homesodamachine/blob/eca139d1b8d5b45c1e6e73a818144b5683fae003/hardware/printed-parts/cold-core/reservoir/prints/2026-10-22-mark1-walls-t59-right08-z000/physical-result/physical-result.json).

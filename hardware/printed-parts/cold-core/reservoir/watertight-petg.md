@@ -1,6 +1,6 @@
 # Printing the reservoir in PETG
 
-The current three-plate Mark1 project prints each upright body with its corbeled reed seats and top silicone potting well on a separate plate. The two caps share the third plate. Water-hold results below belong to the earlier articles. [Current print plan](prints/2026-11-28-foiled-seats-mark1/print-plan.json)
+The current three-plate Mark1 project prints each upright body with its integral slide-in reed-stick C-rails on a separate plate. The two caps share the third plate. Water-hold results below belong to the earlier articles. [Current print plan](prints/2026-11-28-foiled-seats-mark1/print-plan.json)
 
 ## Earlier print trials
 

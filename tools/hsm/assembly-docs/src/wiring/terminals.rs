@@ -812,57 +812,70 @@ fn sensors(src: &Sources, at: &mut State, root: &Path) -> Result<()> {
             );
         }
     }
-    for (bank, count) in [("a", 4), ("b", 4), ("carb", 2)] {
-        for i in 1..=count {
-            let name = format!("reed-{bank}-{i}");
-            let (lo, hi) = at.part(&name)?.bounds()?;
-            let c = at.part(&name)?.centre()?;
-            for (label, z, mut axis) in [
-                ("signal", hi[2], [0., 0., 1.]),
-                ("GND", lo[2], [0., 0., -1.]),
-            ] {
-                let mut p = [c[0], c[1], z];
-                let mut basis = "Reed capture-envelope ends; soldered lead extensions and insulation are proposed";
-                if bank == "carb" {
-                    let tank = at.part("carbonator-tube")?.centre()?;
-                    let radial = unit([c[0] - tank[0], c[1] - tank[1], 0.]);
-                    let tangent = [-radial[1], radial[0], 0.];
-                    p = add(p, mul(radial, 8.));
-                    axis = radial;
-                    basis = "Proposed insulated splice outside the coil; the 14 mm reed capture envelope includes lead/tape room, not measured glass ends";
-                    if label == "GND" {
-                        p = add(
-                            add([c[0], c[1], z - 3.], mul(radial, 8.)),
-                            mul(tangent, 2.8),
-                        );
-                        axis = [0., 0., 1.];
-                        basis = "Proposed insulated tap on the continuous carbonator-reed common, 2.8 mm beside the signal splice row and 3 mm below its capture envelope; local bare lead dressing nominal";
-                    }
-                } else {
-                    let branch = if label == "GND" { "common" } else { "signal" };
-                    let (low, high) = at.part(&format!("{name}-{branch}-lead"))?.bounds()?;
-                    // The splice is the outward end of the horizontal sleeved lead.
-                    let radius = (high[2] - low[2]) / 2.;
-                    p = [low[0] + radius, if bank == "a" { high[1] } else { low[1] }, low[2] + radius];
-                    axis = [0., 0., 1.];
-                    basis = "Insulated splice in the reservoir's foil-covered ribbon groove; its location follows the printed seat and sleeved switch lead.";
-                }
-                put(
-                    at,
-                    &format!("{name}.{label}"),
-                    &format!("cold-core/{name}"),
-                    p,
-                    axis,
-                    if label == "GND" {
-                        "insulated-splice"
-                    } else {
-                        "reed-lead"
-                    },
-                    basis,
-                    "nominal",
-                    "",
+    // Reservoir A and B reed-stick PCBAs: 5-pin right-angle SMD JST-XH (J1) pointing +Z up.
+    // Same board on both sides (rotated 180° around Z on Reservoir B): board +X maps to world -X
+    // on side A and world +X on side B; board +Z (component face) points +Y on A and -Y on B.
+    const STICK_PINS: [(&str, f64, &str); 5] = [
+        ("GND", 5.0, "1"),
+        ("R4", 2.5, "2"),
+        ("R3", 0.0, "3"),
+        ("R2", -2.5, "4"),
+        ("R1", -5.0, "5"),
+    ];
+    for (bank, side_sign) in [("a", 1.0_f64), ("b", -1.0_f64)] {
+        let name = format!("reed-stick-{bank}");
+        let (lo, hi) = at.part(&name)?.bounds()?;
+        let c = at.part(&name)?.centre()?;
+        let wire_y = if side_sign > 0. { lo[1] + 4.30 } else { hi[1] - 4.30 };
+        let wire_z = lo[2] + 149.30; // shell Z = 13.20 + 149.30 = 162.50 mm (mated XHP-5 exit)
+        for &(label, board_x, pin) in &STICK_PINS {
+            put(
+                at,
+                &format!("{name}.{label}"),
+                &format!("cold-core/{name}"),
+                [c[0] - side_sign * board_x, wire_y, wire_z],
+                [0., 0., 1.],
+                "JST-XH",
+                "Reed-stick PCBA J1 (C7429674) mated XHP-5 vertical wire exit; pin pitch 2.5 mm from reed-stick.tsx",
+                "nominal",
+                pin,
+            );
+        }
+    }
+    for i in 1..=2 {
+        let name = format!("reed-carb-{i}");
+        let (lo, hi) = at.part(&name)?.bounds()?;
+        let c = at.part(&name)?.centre()?;
+        let tank = at.part("carbonator-tube")?.centre()?;
+        let radial = unit([c[0] - tank[0], c[1] - tank[1], 0.]);
+        let tangent = [-radial[1], radial[0], 0.];
+        for (label, z) in [("signal", hi[2]), ("GND", lo[2])] {
+            let mut p = add([c[0], c[1], z], mul(radial, 8.));
+            let mut axis = radial;
+            let mut basis = "Proposed insulated splice outside the coil; the 14 mm reed capture envelope includes lead/tape room, not measured glass ends";
+            if label == "GND" {
+                p = add(
+                    add([c[0], c[1], z - 3.], mul(radial, 8.)),
+                    mul(tangent, 2.8),
                 );
+                axis = [0., 0., 1.];
+                basis = "Proposed insulated tap on the continuous carbonator-reed common, 2.8 mm beside the signal splice row and 3 mm below its capture envelope; local bare lead dressing nominal";
             }
+            put(
+                at,
+                &format!("{name}.{label}"),
+                &format!("cold-core/{name}"),
+                p,
+                axis,
+                if label == "GND" {
+                    "insulated-splice"
+                } else {
+                    "reed-lead"
+                },
+                basis,
+                "nominal",
+                "",
+            );
         }
     }
     let pose = frame(
