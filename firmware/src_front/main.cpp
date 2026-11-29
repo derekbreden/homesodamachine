@@ -11,6 +11,7 @@
 #include "front_cooling_strip.h"
 #include "front_temperature_unit.h"
 #include "front_ui_policy.h"
+#include "front_wifi.h"
 #include "proto_link.h"
 #include "trust_text.h"
 #include <driver/gpio.h>
@@ -274,8 +275,10 @@ enum RailPage { RAIL_CHOOSE, RAIL_PRIME, RAIL_FILL, RAIL_CLEAN,
 static lv_obj_t *pageObj[PAGE_COUNT];
 static lv_obj_t *flavorRail, *heroPanel, *heroImage, *heroCaption;
 static lv_obj_t *taskHeader, *backRow, *systemBand, *systemBack, *systemBackLabel, *systemTitle;
-static lv_obj_t *settingsOverview, *sensorDetail, *simulatedNote;
-static bool viewingSensors = false;
+enum SettingsView { SET_OVERVIEW, SET_SENSORS, SET_WIFI };
+static lv_obj_t *settingsOverview, *sensorDetail, *wifiDetail, *wifiRowValue, *simulatedNote;
+static SettingsView activeSettingsView = SET_OVERVIEW;
+static front_ui::WifiUi wifiUi;
 static lv_obj_t *homeGauge, *homeLevelCaption;
 static lv_obj_t *homeLevelSegments[LEVEL_SEGMENTS];
 // The highlight sits behind the flavor buttons so the whole card stays tappable.
@@ -3669,6 +3672,7 @@ static void buildLockScreen(lv_obj_t *scr) {
 
 static void lockScreenShow(const char *kicker, const char *title, const char *body) {
   if (!lockScreen) return;
+  wifiUi.closeKeyboard();
   askHide();   // the lock takes the glass; the nonmodal inbox retains its request
   welcomeHide();
   moveHide();
@@ -4599,6 +4603,7 @@ static void buildAsk(lv_obj_t *scr) {
 static void askShow(AskMode mode, const char *title, const char *body,
                     const char *no, const char *yes) {
   if (!askScreen) return;
+  wifiUi.closeKeyboard();
   // A finger already down pressed something else, or the ask this one
   // replaces. It answers nothing here, and chooses no picture beneath: an ask
   // takes a press that begins on it.
@@ -4878,6 +4883,7 @@ static void welcomeDress(uint8_t kind) {
 
 static void welcomeShow(uint8_t kind) {
   if (!welcomeScreen) return;
+  wifiUi.closeKeyboard();
   // A finger already down pressed something else. It answers nothing here, and chooses no
   // picture beneath: the welcome takes a press that begins on it.
   if (touchInput) lv_indev_wait_release(touchInput);
@@ -5030,6 +5036,7 @@ static void moveDressTank() {
 
 static void moveShow() {
   if (!moveScreen) return;
+  wifiUi.closeKeyboard();
   // A finger already down pressed something else. It answers nothing here, and chooses no
   // picture beneath.
   if (touchInput) lv_indev_wait_release(touchInput);
@@ -5201,16 +5208,34 @@ static void settingsCb(lv_event_t *e) {
   showPage(PAGE_SETUP);
 }
 
-static void showSettingsView(bool sensors) {
-  viewingSensors = sensors;
-  showIf(settingsOverview, !sensors);
-  showIf(sensorDetail, sensors);
-  updateReading(systemTitle, sensors ? "Water & sensors" : "Settings");
-  updateReading(systemBackLabel, sensors ? "Settings" : "Back");
+static void wifiPressSound() {
+  if (!clickSend) return;
+  clickPending = true;
+  framesTxAtPress = j9.framesTx;
+}
+
+static void refreshWifiSummary() {
+  if (wifiRowValue) updateReading(wifiRowValue, wifiUi.summaryText());
+}
+
+static void showSettingsView(SettingsView view) {
+  wifiUi.closeKeyboard();
+  activeSettingsView = view;
+  showIf(settingsOverview, view == SET_OVERVIEW);
+  showIf(sensorDetail, view == SET_SENSORS);
+  showIf(wifiDetail, view == SET_WIFI);
+  updateReading(systemTitle, view == SET_SENSORS ? "Water & sensors"
+                           : view == SET_WIFI    ? "Wi-Fi"
+                                                 : "Settings");
+  updateReading(systemBackLabel, view == SET_OVERVIEW ? "Back" : "Settings");
 }
 
 static void sensorDetailCb(lv_event_t *) {
-  if (front_ui::allows(front_ui::Action::Settings, lockActive, holding)) showSettingsView(true);
+  if (front_ui::allows(front_ui::Action::Settings, lockActive, holding)) showSettingsView(SET_SENSORS);
+}
+
+static void wifiDetailCb(lv_event_t *) {
+  if (front_ui::allows(front_ui::Action::Settings, lockActive, holding)) showSettingsView(SET_WIFI);
 }
 
 static void temperatureUnitCb(lv_event_t *e) {
@@ -5226,7 +5251,7 @@ static void temperatureUnitCb(lv_event_t *e) {
 
 static void settingsBackCb(lv_event_t *) {
   if (!front_ui::allows(front_ui::Action::Dismiss, lockActive, holding)) return;
-  if (viewingSensors) showSettingsView(false);
+  if (activeSettingsView != SET_OVERVIEW) showSettingsView(SET_OVERVIEW);
   else showPage(PAGE_HOME);
 }
 
@@ -5300,9 +5325,10 @@ static lv_obj_t *buildPane(lv_obj_t *scr) {
 }
 
 // Menu rows use the same full-width touch target and chevron on the flavor and machine pages.
-static void addMenuRow(lv_obj_t *parent, lv_coord_t x, lv_coord_t y, lv_coord_t w,
-                       const char *label, lv_event_cb_t cb, void *data = nullptr, bool ruled = false) {
-  lv_obj_t *row = mkBtn(parent, w, REST_ROW_H, COL_BLUE);
+static lv_obj_t *addMenuRow(lv_obj_t *parent, lv_coord_t x, lv_coord_t y, lv_coord_t w,
+                            const char *label, lv_event_cb_t cb, void *data = nullptr,
+                            bool ruled = false, lv_coord_t h = REST_ROW_H) {
+  lv_obj_t *row = mkBtn(parent, w, h, COL_BLUE);
   lv_obj_set_pos(row, x, y);
   lv_obj_add_event_cb(row, cb, ACT_EVENT, data);
   lv_obj_align(mkText(row, label, &lv_font_montserrat_28, COL_DIM), LV_ALIGN_LEFT_MID, 0, 0);
@@ -5311,6 +5337,7 @@ static void addMenuRow(lv_obj_t *parent, lv_coord_t x, lv_coord_t y, lv_coord_t 
     lv_obj_t *rule = mkFlat(row, 0, 0, w, 1, lv_color_hex(COL_OFF));
     lv_obj_clear_flag(rule, LV_OBJ_FLAG_CLICKABLE);
   }
+  return row;
 }
 
 // The resting pane runs the glass's full height: the selected reservoir's reading at the top,
@@ -5559,28 +5586,29 @@ static void buildSettings(lv_obj_t *page) {
   lv_obj_set_style_pad_ver(page, 0, 0);
   settingsOverview = mkView(page);
   sensorDetail = mkView(page);
+  wifiDetail = mkView(page);
 
-  lv_obj_t *card = mkFlat(settingsOverview, 0, 10, SETTINGS_CONTENT_W, 125, lv_color_hex(COL_DIM));
+  lv_obj_t *card = mkFlat(settingsOverview, 0, 8, SETTINGS_CONTENT_W, 112, lv_color_hex(COL_DIM));
   lv_obj_clear_flag(card, LV_OBJ_FLAG_CLICKABLE);
-  lv_obj_set_pos(mkText(card, "Tank wall", &lv_font_montserrat_20, COL_INK), 22, 14);
+  lv_obj_set_pos(mkText(card, "Tank wall", &lv_font_montserrat_20, COL_INK), 22, 10);
   tankValue = mkText(card, "--", &lv_font_montserrat_48, COL_INK);
-  lv_obj_set_pos(tankValue, 20, 43);
-  lv_obj_t *divider = mkFlat(card, 231, 14, 1, 97, lv_color_hex(0xa4b8e6));
+  lv_obj_set_pos(tankValue, 20, 38);
+  lv_obj_t *divider = mkFlat(card, 231, 12, 1, 88, lv_color_hex(0xa4b8e6));
   lv_obj_clear_flag(divider, LV_OBJ_FLAG_CLICKABLE);
   const lv_coord_t coolingX = 254;
-  lv_obj_set_pos(mkText(card, "Cooling", &lv_font_montserrat_20, COL_INK), coolingX, 14);
+  lv_obj_set_pos(mkText(card, "Cooling", &lv_font_montserrat_20, COL_INK), coolingX, 10);
   coolingTitle = mkText(card, "Waiting for machine", &lv_font_montserrat_32, COL_INK);
-  lv_obj_set_pos(coolingTitle, coolingX, 39);
+  lv_obj_set_pos(coolingTitle, coolingX, 32);
   coolingDetail = mkText(card, "Waiting for a fresh reading.", &lv_font_montserrat_20, COL_INK);
   lv_obj_set_width(coolingDetail, SETTINGS_CONTENT_W - coolingX - 18);
-  lv_obj_set_pos(coolingDetail, coolingX, 75);
+  lv_obj_set_pos(coolingDetail, coolingX, 66);
 
-  const lv_coord_t unitY = 144, segmentW = 76;
-  lv_obj_set_pos(mkText(settingsOverview, "Temperature unit", &lv_font_montserrat_28, COL_TEXT), 0, unitY + 9);
+  const lv_coord_t unitY = 128, unitH = 46, segmentW = 76;
+  lv_obj_set_pos(mkText(settingsOverview, "Temperature unit", &lv_font_montserrat_28, COL_TEXT), 0, unitY + 7);
   temperatureNote = mkText(settingsOverview, "", &lv_font_montserrat_20, COL_DIM);
-  lv_obj_align(temperatureNote, LV_ALIGN_TOP_RIGHT, -2 * segmentW - 16, unitY + 14);
+  lv_obj_align(temperatureNote, LV_ALIGN_TOP_RIGHT, -2 * segmentW - 16, unitY + 12);
   for (uint8_t i = 0; i < 2; ++i) {
-    lv_obj_t *button = temperatureChoices[i] = mkBtn(settingsOverview, segmentW, 52, COL_CARD);
+    lv_obj_t *button = temperatureChoices[i] = mkBtn(settingsOverview, segmentW, unitH, COL_CARD);
     lv_obj_set_pos(button, SETTINGS_CONTENT_W - (2 - i) * segmentW, unitY);
     lv_obj_set_style_border_width(button, 1, 0);
     lv_obj_set_style_border_color(button, lv_color_hex(COL_DIM), 0);
@@ -5598,11 +5626,23 @@ static void buildSettings(lv_obj_t *page) {
     lv_obj_add_event_cb(button, temperatureUnitCb, ACT_EVENT, (void *)(uintptr_t)i);
   }
 
-  addMenuRow(settingsOverview, 0, 198, SETTINGS_CONTENT_W, "Water & sensors", sensorDetailCb);
-  addMenuRow(settingsOverview, 0, 266, SETTINGS_CONTENT_W, "Move the machine", moveAskCb);
-  addMenuRow(settingsOverview, 0, 326, SETTINGS_CONTENT_W, "Forget trusted phones", forgetAskCb, nullptr, true);
+  const lv_coord_t rowH = 52;
+  lv_obj_t *wifiRow = addMenuRow(settingsOverview, 0, 180, SETTINGS_CONTENT_W, "Wi-Fi",
+                                 wifiDetailCb, nullptr, false, rowH);
+  wifiRowValue = mkText(wifiRow, wifiUi.summaryText(), &lv_font_montserrat_20, COL_DIM);
+  lv_obj_set_width(wifiRowValue, 280);
+  lv_label_set_long_mode(wifiRowValue, LV_LABEL_LONG_DOT);
+  lv_obj_set_style_text_align(wifiRowValue, LV_TEXT_ALIGN_RIGHT, 0);
+  lv_obj_align(wifiRowValue, LV_ALIGN_RIGHT_MID, -34, 0);
+  lv_obj_clear_flag(wifiRowValue, LV_OBJ_FLAG_CLICKABLE);
+  addMenuRow(settingsOverview, 0, 232, SETTINGS_CONTENT_W, "Water & sensors",
+             sensorDetailCb, nullptr, true, rowH);
+  addMenuRow(settingsOverview, 0, 292, SETTINGS_CONTENT_W, "Move the machine",
+             moveAskCb, nullptr, false, rowH);
+  addMenuRow(settingsOverview, 0, 344, SETTINGS_CONTENT_W, "Forget trusted phones",
+             forgetAskCb, nullptr, true, rowH);
   forgotNote = mkText(settingsOverview, "", &lv_font_montserrat_20, COL_TEXT);
-  lv_obj_set_pos(forgotNote, 0, 389);
+  lv_obj_set_pos(forgotNote, 0, 396);
   showIf(forgotNote, false);
 
   lv_obj_set_pos(mkText(sensorDetail, "Level switches", &lv_font_montserrat_24, COL_TEXT), 0, 18);
@@ -5636,6 +5676,9 @@ static void buildSettings(lv_obj_t *page) {
   sensorRefill = mkText(sensorDetail, "--", &lv_font_montserrat_32, COL_DIM);
   lv_obj_set_pos(sensorRefill, fieldsX, 289);
   showIf(sensorDetail, false);
+
+  wifiUi.buildList(wifiDetail, SETTINGS_CONTENT_W, {wifiPressSound, refreshWifiSummary});
+  showIf(wifiDetail, false);
 }
 
 // GPIO43 reads RS485_RXD on Waveshare's table and is the S3's U0TXD. The pair is a
@@ -5735,8 +5778,10 @@ static void idleReset(uint8_t stage) {
       }
     }
     else if (activePage == PAGE_FLAVOR) showPage(PAGE_HOME);
-    else if (activePage == PAGE_SETUP && viewingSensors) showSettingsView(false);
+    else if (activePage == PAGE_SETUP && (activeSettingsView != SET_OVERVIEW || wifiUi.keyboardOpen()))
+      showSettingsView(SET_OVERVIEW);
   } else if (stage == 3) {
+    wifiUi.closeKeyboard();
     showPage(PAGE_HOME);
   }
 }
@@ -5753,6 +5798,7 @@ static RailPage railForPage(Page p) {
 
 static void showPage(Page p) {
   tileDisarm();
+  wifiUi.closeKeyboard();
   if (operationResultVisible) {
     operationResultVisible = false;
     fillLockShown = cleanLockShown = airLockShown = false;
@@ -5774,7 +5820,7 @@ static void showPage(Page p) {
   if (p == PAGE_FLAVOR)  showFlavor(FLV_DETAIL);
   if (p == PAGE_SERVICE) { activeSvc = SVC_PRIME_PICK; showOnly(svcView, SVC_COUNT, -1); }
   if (p == PAGE_SETUP) {
-    showSettingsView(false);
+    showSettingsView(SET_OVERVIEW);
     refreshStatusReeds();
   }
   refreshStatusThermal();
@@ -5840,6 +5886,10 @@ static bool uiShow(const UiShowPayload &req) {
       return true;
     case UI_RAIL_SETTINGS:
       showPage(PAGE_SETUP);
+      if (hasChannel) {
+        showSettingsView(SET_WIFI);
+        if (channel == PUMP_CHANNEL_B) wifiUi.openPreviewKeyboard();
+      }
       return true;
     case UI_RAIL_NOTICE:
       // The notice as it puts itself up, the no-water ask, the welcome or the move, and its
@@ -5907,6 +5957,7 @@ static void buildUi() {
   // After the panes so it draws above them, before the lock so that still covers it.
   buildSettingsButton(scr);
   buildTrustInbox(scr);
+  wifiUi.buildKeyboard(scr);
   buildLockScreen(scr);
   buildAsk(scr);          // local confirmations
   buildWelcome(scr);      // a new machine's first start
@@ -6085,13 +6136,18 @@ static void processTextLine(const char *line) {
   } else if (strncmp(line, "PAGE:", 5) == 0) {
     // Positive destinations beyond the flavor tasks are the two machine views.
     int p = atoi(line + 5);
-    if (p == RAIL_PAGE_COUNT || p == RAIL_PAGE_COUNT + 1) {
+    if (p >= RAIL_PAGE_COUNT && p <= RAIL_PAGE_COUNT + 3) {
       showPage(PAGE_SETUP);
-      if (p == RAIL_PAGE_COUNT + 1) showSettingsView(true);
+      if (p == RAIL_PAGE_COUNT + 1) showSettingsView(SET_SENSORS);
+      else if (p == RAIL_PAGE_COUNT + 2) showSettingsView(SET_WIFI);
+      else if (p == RAIL_PAGE_COUNT + 3) {
+        showSettingsView(SET_WIFI);
+        wifiUi.openPreviewKeyboard();
+      }
     } else if (p >= 0 && p < RAIL_PAGE_COUNT) {
       showRail((RailPage)p);
     } else {
-      Serial.println("ERR:PAGE expects 0..5");
+      Serial.println("ERR:PAGE expects 0..7");
       return;
     }
     Serial.printf("OK:PAGE=%d\n", p);
@@ -6519,6 +6575,7 @@ void loop() {
   noWaterService();
   welcomeService();
   moveService();
+  wifiUi.service(millis());
 
   // The status request keeps main board truth fresh once a second whenever a
   // shared prime hold does not own the pair.

@@ -3,6 +3,7 @@
 #include "../../src_front/front_cooling.h"
 #include "../../src_front/front_temperature_unit.h"
 #include "../../src_front/front_ui_policy.h"
+#include "../../src_front/front_wifi_policy.h"
 using namespace front_ui;
 using machine_policy::ColdState;
 
@@ -258,6 +259,78 @@ static void damaged_or_unrelated_setting_frames_do_not_change_the_unit() {
     TEST_ASSERT_FALSE(s.canChange(1020));
 }
 
+static void wifi_keyboard_shift_cycles_and_drops_after_one_letter() {
+    KeyboardState kb;
+    TEST_ASSERT_EQUAL(KeyboardLayer::Letters, kb.layer);
+    TEST_ASSERT_EQUAL(ShiftState::Off, kb.shift);
+    TEST_ASSERT_EQUAL_UINT8(0, kb.mapIndex());
+
+    kb.pressShift();
+    TEST_ASSERT_EQUAL(ShiftState::Once, kb.shift);
+    TEST_ASSERT_TRUE(kb.uppercase());
+    TEST_ASSERT_EQUAL_UINT8(1, kb.mapIndex());
+
+    kb.typedCharacter();
+    TEST_ASSERT_EQUAL(ShiftState::Off, kb.shift);
+    TEST_ASSERT_FALSE(kb.uppercase());
+
+    kb.pressShift();
+    kb.pressShift();
+    TEST_ASSERT_EQUAL(ShiftState::Lock, kb.shift);
+    kb.typedCharacter();
+    TEST_ASSERT_EQUAL(ShiftState::Lock, kb.shift);
+
+    kb.pressShift();
+    TEST_ASSERT_EQUAL(ShiftState::Off, kb.shift);
+}
+
+static void wifi_keyboard_layers_toggle_and_cover_printable_ascii() {
+    KeyboardState kb;
+    kb.pressShift();
+    kb.pressNumbersToggle();
+    TEST_ASSERT_EQUAL(KeyboardLayer::Numbers, kb.layer);
+    TEST_ASSERT_EQUAL(ShiftState::Off, kb.shift);
+    TEST_ASSERT_EQUAL_UINT8(2, kb.mapIndex());
+
+    kb.pressSymbolsToggle();
+    TEST_ASSERT_EQUAL(KeyboardLayer::Symbols, kb.layer);
+    TEST_ASSERT_EQUAL_UINT8(3, kb.mapIndex());
+
+    kb.pressSymbolsToggle();
+    TEST_ASSERT_EQUAL(KeyboardLayer::Numbers, kb.layer);
+
+    kb.pressNumbersToggle();
+    TEST_ASSERT_EQUAL(KeyboardLayer::Letters, kb.layer);
+    TEST_ASSERT_EQUAL_UINT8(0, kb.mapIndex());
+
+    bool seen[128] = {};
+    seen[' '] = true;
+    for (uint8_t layer = 0; layer < 4; ++layer) {
+        for (const char *p = kWifiLayerChars[layer]; *p; ++p) {
+            const unsigned char c = static_cast<unsigned char>(*p);
+            if (c < 128) seen[c] = true;
+        }
+    }
+    for (int c = 0x20; c <= 0x7E; ++c) {
+        TEST_ASSERT_TRUE(seen[c]);
+    }
+}
+
+static void wifi_submit_requires_ssid_and_enforces_wpa_limits() {
+    TEST_ASSERT_FALSE(wifiCanSubmit(WifiStep::Idle, false, 8));
+    TEST_ASSERT_FALSE(wifiCanSubmit(WifiStep::Connecting, false, 8));
+    TEST_ASSERT_FALSE(wifiCanSubmit(WifiStep::NetworkName, true, 0));
+    TEST_ASSERT_TRUE(wifiCanSubmit(WifiStep::NetworkName, true, 1));
+    TEST_ASSERT_TRUE(wifiCanSubmit(WifiStep::NetworkName, true, kWifiSsidMaxLen));
+    TEST_ASSERT_FALSE(wifiCanSubmit(WifiStep::NetworkName, true, kWifiSsidMaxLen + 1));
+
+    TEST_ASSERT_FALSE(wifiCanSubmit(WifiStep::Password, false, 0));
+    TEST_ASSERT_TRUE(wifiCanSubmit(WifiStep::Password, false, 1));
+    TEST_ASSERT_TRUE(wifiCanSubmit(WifiStep::Password, true, 0));
+    TEST_ASSERT_TRUE(wifiCanSubmit(WifiStep::Password, false, kWifiPasswordMaxLen));
+    TEST_ASSERT_FALSE(wifiCanSubmit(WifiStep::Password, false, kWifiPasswordMaxLen + 1));
+}
+
 int main() {
     UNITY_BEGIN();
     RUN_TEST(queued_and_running_operations_allow_only_stop);
@@ -273,5 +346,8 @@ int main() {
     RUN_TEST(unit_changes_need_a_fresh_machine_revision);
     RUN_TEST(lost_unit_acknowledgments_reconcile_without_overwriting_a_phone_change);
     RUN_TEST(damaged_or_unrelated_setting_frames_do_not_change_the_unit);
+    RUN_TEST(wifi_keyboard_shift_cycles_and_drops_after_one_letter);
+    RUN_TEST(wifi_keyboard_layers_toggle_and_cover_printable_ascii);
+    RUN_TEST(wifi_submit_requires_ssid_and_enforces_wpa_limits);
     return UNITY_END();
 }

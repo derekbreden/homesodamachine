@@ -285,7 +285,7 @@ Newline-terminated, 115200 baud over the native USB CDC:
 - `LIGHT:0` / `LIGHT:1` → status light off / on (drives CH422G OC0, the board's DOUT0)
 - `IDLE:0`..`IDLE:3` → wake, or take a rung of the idle ladder without waiting it out
 - `PAGE:0`..`PAGE:3` → On tap, Prime, Fill, Clean;
-  `PAGE:4` → Settings, `PAGE:5` → Water & sensors
+  `PAGE:4` → Settings, `PAGE:5` → Water & sensors, `PAGE:6` → Wi-Fi, `PAGE:7` → Wi-Fi keyboard preview
 - `FLAVOR:0` / `FLAVOR:1` → select through the same main-board-owned path as a card tap
 - `EDIT:<1|2>[,<image 0..3>]` → open a flavor's own page, and take one of its logos:
   the same ratio and image-assignment handlers the screen uses
@@ -394,8 +394,9 @@ the pane's one control.
 
 **Settings** opens to the right of the flavor rail. **Temperature unit** offers **°F** and
 **°C** directly below the cooling card. Its Back band returns to On tap.
-**Water & sensors** opens the detail view, where **‹ Settings** returns to the overview.
-Both views keep the live rail button highlighted.
+**Wi-Fi** opens a typing preview of network selection and full-screen text entry while leaving the
+Wi-Fi radio off. **Water & sensors** opens the detail view, where **‹ Settings** returns to the
+overview. All three views keep the live rail button highlighted.
 
 | Page | Contents |
 |---|---|
@@ -405,7 +406,8 @@ Both views keep the live rail button highlighted.
 | Fill | instructions, Start filling, authoritative progress and Stop |
 | Prime | shared main-board session and Hold to prime |
 | Clean | three rinse cycles, authoritative progress and Stop |
-| Settings | tank wall temperature, cooling state, temperature unit, Water & sensors, Move the machine, and Forget trusted phones |
+| Settings | tank wall temperature, cooling state, temperature unit, Wi-Fi, Water & sensors, Move the machine, and Forget trusted phones |
+| Wi-Fi | sample network list, Other network entry, and a full-screen QWERTY/number/symbol keyboard preview |
 | Water & sensors | labeled level-switch diagram, tank wall and cooling coil readings, probe count, and water refill status |
 
 Ratios appear only on the Ratio page. Image assignments and ratios are saved by the
@@ -443,6 +445,8 @@ ui fill a           # Fill instructions; no actuator
 ui prime a          # shared prime-ready session; pump waits for a hold
 ui clean a          # Clean instructions; no actuator
 ui settings         # Settings overview
+ui settings a       # Settings -> Wi-Fi network list
+ui settings b       # Settings -> Wi-Fi password keyboard preview
 ui notice           # the notice standing: No water, Welcome, or Moving the machine
 ui notice no        # Welcome's Skip, which asks first; then go is Skip and no is Cancel;
                     # on Moving the machine, its Cancel
