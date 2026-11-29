@@ -1,21 +1,21 @@
 {
   "_": "Written by hsm-publish-firmware. The images are fetched, not committed — web/scripts/fetch-firmware.mjs reads this at deploy and /api/firmware serves it.",
   "bundle": {
-    "bytes": 2328853,
+    "bytes": 2489512,
     "images": 4,
-    "sha256": "3fcfb22fd01e2c18cbe6b672ecd2dd145558d6e75a7d5648c15b2dc73c654bbd"
+    "sha256": "079f92bfbab2135b007baf7eeeb54fefe62728a42f2940ed654f5143e2f8de83"
   },
   "images": {
     "appliance": {
-      "build_epoch": 1795930146,
-      "bytes": 535984,
-      "crc32": 236694739,
+      "build_epoch": 1795933429,
+      "bytes": 540064,
+      "crc32": 3579829404,
       "env": "appliance",
       "file": "appliance.bin",
       "kind": "app",
       "machine": "appliance",
-      "sha256": "1fc4dd472c6975b7bad3877e2da1f9bbfa73ac668e8b52c906ac98dac7c96d88",
-      "version": "2026.11.28 4f7b9e167",
+      "sha256": "8615faf6027bc080bb5ae702ca6e6e8d2c93beed81d464b9cb19f1b8d2e0acee",
+      "version": "2026.11.29 72fc5c786",
       "what": "the main board's own firmware"
     },
     "art": {
@@ -32,36 +32,36 @@
       "what": "the machine display's loading animation"
     },
     "enclosure": {
-      "build_epoch": 1795930146,
-      "bytes": 1679200,
-      "crc32": 1819284041,
+      "build_epoch": 1795933429,
+      "bytes": 1684000,
+      "crc32": 3329224658,
       "env": "esp32s3_front",
       "file": "enclosure.bin",
       "kind": "app",
       "machine": "appliance",
-      "sha256": "4ce9143b1f7c12cc6ac1e4accbf7bea49a09ba510b3bd30fa80bb939ba82ab1a",
-      "version": "2026.11.28 4f7b9e167",
+      "sha256": "731f4c1a8e6e61a544fca47f1aa2dca85ec779ee9f5551d89dc634494cdbec41",
+      "version": "2026.11.29 72fc5c786",
       "what": "the 4.3\" machine display"
     },
     "faucet": {
-      "build_epoch": 1795930146,
-      "bytes": 1647424,
-      "crc32": 876983986,
+      "build_epoch": 1795933429,
+      "bytes": 1864496,
+      "crc32": 4101808442,
       "env": "esp32s3_faucet",
       "file": "faucet.bin",
       "kind": "app",
       "machine": "appliance",
-      "sha256": "e0337e7cc92352c34b7c565286055af79c1e1dd5051943f708316da8177c6d6e",
-      "version": "2026.11.28 4f7b9e167",
+      "sha256": "f5696c6cc89eb18c26d79e745cff52aa30bf81323788f81fffbffc5e01be72d8",
+      "version": "2026.11.29 72fc5c786",
       "what": "the 1.47\" faucet display"
     }
   },
   "release": {
-    "asset": "fw-3fcfb22fd01e2c18.tar.gz",
+    "asset": "fw-079f92bfbab2135b.tar.gz",
     "tag": "firmware",
-    "url": "https://github.com/derekbreden/homesodamachine/releases/download/firmware/fw-3fcfb22fd01e2c18.tar.gz"
+    "url": "https://github.com/derekbreden/homesodamachine/releases/download/firmware/fw-079f92bfbab2135b.tar.gz"
   },
   "source": {
-    "commit": "4f7b9e167a39ef2fa16f8fe0cda91fa77cb4c72e"
+    "commit": "72fc5c78647ce7eeebc2c78f7ebe273a50da2f85"
   }
 }
