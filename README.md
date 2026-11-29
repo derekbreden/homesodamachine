@@ -21,6 +21,7 @@ The product under development is an integrated under-counter soda machine — cu
 | [`business/`](/business/) | The safety and regulatory basis: [`regulatory.md`](/business/regulatory.md) |
 | [`future/`](/future/) | Where the project is going — the vision and the plan in [`README.md`](/future/README.md), and the desires not yet committed to plans in [`pie-in-the-sky/`](/future/pie-in-the-sky/) |
 | [`tools/`](/tools/) | [The `hsm` kernel, build and geometry queries](tools/hsm/README.md), render scripts, printer and bench utilities |
+| [`calibration/`](/calibration/) | Working calibration between Derek and agents — principles, glossary, editing guidance, and the [four-way model comparison](calibration/model-comparison/README.md) |
 
 The [project instructions](AGENTS.md) cover working in this shared checkout.
 
