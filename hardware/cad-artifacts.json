@@ -4907,6 +4907,10 @@
       "inputs": "65de7db882b9cd89c8ea84d821de4645dde7df44c028f581918a044a5399ddcf",
       "unproven": true
     },
+    "hardware/printed-parts/cold-core/reservoir/reed-stick-board.step": {
+      "commit": "5eec3ec736af28ade1a880296bc7cbf0991734f1",
+      "unproven": true
+    },
     "hardware/printed-parts/cold-core/reservoir/reed-stick-board.step.mesh": {
       "commit": "19f5cc62d503ae6eebb67ec8ff9238562780833e",
       "unproven": true
