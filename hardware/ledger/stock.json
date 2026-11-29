@@ -1415,7 +1415,26 @@
       ],
       "planning": {
         "root": "HSM-0340",
-        "perUnit": 15,
+        "perUnit": 16,
+        "materialAllowance": 0
+      }
+    },
+    {
+      "id": "B091QCSQXK",
+      "name": "3M Aluminum Foil Tape 3340, 2.5\" × 50 yd, 4.0 mil (UL 181A-P / 181B-FX)",
+      "unit": "ft",
+      "href": "https://www.amazon.com/dp/B091QCSQXK",
+      "onHand": 0,
+      "incoming": 0,
+      "reserved": 0,
+      "estimated": false,
+      "asOf": "2026-11-28",
+      "basis": "reported",
+      "note": "Selected exterior cold-core vapor-barrier foil tape; not yet ordered.",
+      "sources": [],
+      "planning": {
+        "root": "HSM-0340",
+        "perUnit": 29,
         "materialAllowance": 0
       }
     },

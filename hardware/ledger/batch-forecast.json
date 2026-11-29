@@ -1419,6 +1419,25 @@
       "stock": "B07BTW7C2N"
     },
     {
+      "id": "B091QCSQXK",
+      "name": "3M Aluminum Foil Tape 3340, 2.5\" × 50 yd, 4.0 mil (UL 181A-P / 181B-FX)",
+      "unit": "ft",
+      "supplier": "amazon",
+      "priceBasis": "merchandise",
+      "status": "listed",
+      "note": "Prime Two-Day offer (Shipped & Sold by Amazon.com) verified on November 28; full-batch stock not reserved.",
+      "options": [
+        {
+          "quantity": 150,
+          "priceCents": 4464,
+          "label": "150 ft roll",
+          "available": true
+        }
+      ],
+      "sourceUrl": "https://www.amazon.com/dp/B091QCSQXK",
+      "stock": "B091QCSQXK"
+    },
+    {
       "id": "B00004Z4CP",
       "name": "3M ScotchBlue Original 2090-24NC masking tape, 0.94 in \u00d7 60 yd roll",
       "unit": "ft",

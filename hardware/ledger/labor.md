@@ -97,7 +97,8 @@ Foam fills the open cold-core shell around the carbonator and both reservoirs. T
 | Mix and pour the body foam around the carbonator | [cold-core](/hardware/assembly/cold-core.md) | Around seven penetrations and the PRV shroud's protected air cavity | 15 <!--parts HSM-0557--> |
 | Foam-sleeve the carbonated-water umbilical tube | [faucet-and-umbilical](/hardware/assembly/faucet-and-umbilical.md) | Only the carbonated line is insulated | 5 <!--parts HSM-0002 HSM-0007--> |
 | Trim the overflow; clean rims, cups and sticks | [cold-core](/hardware/assembly/cold-core.md) | Foam does not wait for you to find a scraper | 5 <!--parts HSM-0557--> |
-| **Foam pouring** | | | **[35](LAB_SEC5)** |
+| Wrap shell exterior and lid underside in vapor-barrier foil; pot lid cable exits | [cold-core](/hardware/assembly/cold-core.md#7-close-and-populate-the-top-lid) | 3M 3340 shingled on four walls, flat floor, lid underside and perimeter seam; GE Silicone 2 at A-reed and sensor-loom lid bores | 5 <!--parts HSM-0557--> |
+| **Foam pouring** | | | **[40](LAB_SEC5)** |
 
 ## 6. Wiring
 
@@ -253,15 +254,15 @@ The unit passed. Empty it, clean it up, name it, box it.
 | 2. Welding & brazing | [1 h 2 m](LAB_HM2) | [$103.33](LAB_USD2) |
 | 3. Pressure, leak & flow checks | [1 h](LAB_HM3) | [$100.00](LAB_USD3) |
 | 4. Silicone casting | [35 m](LAB_HM4) | [$58.33](LAB_USD4) |
-| 5. Foam pouring | [35 m](LAB_HM5) | [$58.33](LAB_USD5) |
+| 5. Foam pouring | [40 m](LAB_HM5) | [$66.67](LAB_USD5) |
 | 6. Wiring | [2 h 10 m](LAB_HM6) | [$216.67](LAB_USD6) |
 | 7. Plumbing | [1 h 10 m](LAB_HM7) | [$116.67](LAB_USD7) |
 | 8. Assembly | [2 h 45 m](LAB_HM8) | [$275.00](LAB_USD8) |
 | 9. Power-on & testing | [55 m](LAB_HM9) | [$91.67](LAB_USD9) |
 | 10. Finishing & packing | [35 m](LAB_HM10) | [$58.33](LAB_USD10) |
-| **Per-unit total** | **[11 h 42 m](LAB_HM)** | **[$1,170.00](LAB_USD)** |
+| **Per-unit total** | **[11 h 47 m](LAB_HM)** | **[$1,178.33](LAB_USD)** |
 
-The target is 10 hours attended per unit. The current estimate is [11 h 42 m](LAB_HM), including 20 minutes of unmeasured recurring jet work. The largest attended-time categories are:
+The target is 10 hours attended per unit. The current estimate is [11 h 47 m](LAB_HM), including 20 minutes of unmeasured recurring jet work. The largest attended-time categories are:
 
 - **Assembly** ([2 h 45 m](LAB_HM8), the largest category) — [1 h 10 m](LAB_HM_PRINTED) of it is the printed parts, most of that the plate turns of the large parts that fill a plate each. More printers shorten the print, not the plate turns.
 - **Wiring** ([2 h 10 m](LAB_HM6)) — 90 minutes for eleven finished bench harnesses and 50 minutes for installation and AC checks. Ready maps, a cut list and staged crimping and soldering tools support the practiced unit-25 estimates.
