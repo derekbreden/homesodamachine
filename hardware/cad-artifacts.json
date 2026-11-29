@@ -118,7 +118,7 @@
     "hardware/magnetic-float-guide/magnetic-float-guide.pdf": "a859dec2d803a66ba4801399af7366562be0f24813922d9e410b2b6895968341",
     "hardware/manifold-layout/enclosure-assembly.facts.json": "b9b9d58a5adae53b8bec56a18d37d3b0e95924e2c06bb10bcd6a0e80b40d151a",
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": "96be0d51a69a4bfce5f3984d9f08a82c5a97fa6c220bf7d72d389c15af217370",
-    "hardware/manifold-layout/enclosure-assembly.step.mesh": "737890ecceeeba635c9db4c59ed04e8c55cf37a8bc714eea5dad0621cc9b5c2a",
+    "hardware/manifold-layout/enclosure-assembly.step.mesh": "7ad0f45868b5e91f47b92670734ad0813caccaf875a0cb3b13d58cc3514dc014",
     "hardware/manifold-layout/manifold-layout.step": "3fd31ca1b78af2be4868175bb325370c9cfdebf1bb465778901b55c1912ec7eb",
     "hardware/manifold-layout/manifold-layout.step.mesh": "bab8b49406c2fc510d46d51e99acfcc8bd70c6e1608564d3e03e6dbd0f4dafbe",
     "hardware/manifold-layout/studies/east-feed/parts/east-feed-ceiling.step": "e95046f067ee746da9528bfea02b503cede9a75098f6b1b513dab1bbaa2f058c",
@@ -990,7 +990,7 @@
       "hardware/install-guide/install-guide.pdf": "ddfd116f90ab4dd8d106d00ac0febca12b102fc64475fbf01ed85ca80064cf2f",
       "hardware/magnetic-float-guide/magnetic-float-guide.pdf": "a859dec2d803a66ba4801399af7366562be0f24813922d9e410b2b6895968341",
       "hardware/manifold-layout/enclosure-assembly.facts.json": "b9b9d58a5adae53b8bec56a18d37d3b0e95924e2c06bb10bcd6a0e80b40d151a",
-      "hardware/manifold-layout/enclosure-assembly.step.mesh": "737890ecceeeba635c9db4c59ed04e8c55cf37a8bc714eea5dad0621cc9b5c2a",
+      "hardware/manifold-layout/enclosure-assembly.step.mesh": "7ad0f45868b5e91f47b92670734ad0813caccaf875a0cb3b13d58cc3514dc014",
       "hardware/mold-guide/mold-guide.pdf": "f04f59186fe01ec1e433a35cc2b783e742d86c246909df96bbcc18585063234c",
       "hardware/pcb/pcba/out/pcba.bom.csv": "8e50da9512f4775249bb0a81e7ef8dc1059fbd3ed31513aaae1511838bb65209",
       "hardware/pcb/pcba/out/pcba.bottom.png": "9daeef19d29ef35ba7c6d0f04a7090ca88bb2d3795f5a9470c4447f6f3207f5a",
@@ -3364,7 +3364,7 @@
     "hardware/magnetic-float-guide/magnetic-float-guide.pdf": 1795765666.951245,
     "hardware/manifold-layout/enclosure-assembly.facts.json": 1795891969.40665,
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": 1793858653,
-    "hardware/manifold-layout/enclosure-assembly.step.mesh": 1795912706.925329,
+    "hardware/manifold-layout/enclosure-assembly.step.mesh": 1795912719.396152,
     "hardware/manifold-layout/manifold-layout.step": 1794269272.362814,
     "hardware/manifold-layout/manifold-layout.step.mesh": 1794445929.08732,
     "hardware/manifold-layout/studies/east-feed/parts/east-feed-ceiling.step": 1792828088,
@@ -4431,7 +4431,7 @@
       "unproven": true
     },
     "hardware/manifold-layout/enclosure-assembly.step.mesh": {
-      "commit": "6fe2ea1ec3f8282e91e1cc35fc88f2d157fd6b83",
+      "commit": "39810fa31aa88df2ef60b257ca5a4fb0c1e1b134",
       "unproven": true
     },
     "hardware/manifold-layout/manifold-layout.step": {
