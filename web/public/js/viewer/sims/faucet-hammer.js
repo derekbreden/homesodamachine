@@ -1,12 +1,19 @@
-// Westbrass Touch-Flo faucet dispense water-hammer, gooseneck suction & umbilical whip simulation.
+// High-fidelity Westbrass Touch-Flo faucet water-hammer & umbilical whip simulation on real faucet CAD meshes.
 import * as THREE from "three";
-import { clamp, lerp, makeTubeMesh, pressureColor } from "./common.js";
+import {
+  clamp,
+  lerp,
+  loadCadMeshes,
+  makeHelixSpring,
+  makeTubeMesh,
+  pressureColor,
+} from "./common.js";
 
 const PA_PER_PSI = 6894.757;
 const RHO = 1001.0;
 const D_ID = 0.00432;
-const AREA = Math.PI * D_ID * D_ID / 4;
-const WAVE_A = 364.0; // Cold carbonated water in 1/4" blue LLDPE (m/s)
+const AREA = (Math.PI * D_ID * D_ID) / 4;
+const WAVE_A = 364.0; // Cold carbonated soda in 1/4" blue LLDPE (m/s)
 const F_DARCY = 0.031;
 
 const SCENARIOS = [
@@ -16,16 +23,18 @@ const SCENARIOS = [
   { id: "lever_press", label: "Lever Press", closeScale: 0.67, opening: true },
 ];
 
+// Cameras in exact faucet-assembly coordinates (+Z up, Z=0 above-counter plate top, -Y front spout)
 const CAMERAS = [
-  { id: "hero", label: "Full Faucet", pos: [240, -340, 125], target: [0, -18, 12] },
-  { id: "valve", label: "Valve Cutaway", pos: [88, -108, 42], target: [0, 0, 26] },
-  { id: "loop", label: "Service Loop", pos: [148, -225, -92], target: [0, -10, -108] },
-  { id: "tip", label: "Gooseneck Tip", pos: [115, -155, 222], target: [0, -68, 198] },
+  { id: "hero", label: "Full Faucet", pos: [295, -345, 92], target: [0, -25, 18] },
+  { id: "valve", label: "Valve Cutaway", pos: [108, -72, 34], target: [0, 4, 22] },
+  { id: "loop", label: "Service Loop", pos: [165, -210, -108], target: [0, 32, -125] },
+  { id: "tip", label: "Gooseneck Tip", pos: [122, -172, 224], target: [0, -112, 204] },
 ];
 
 const PARAMS = [
   { id: "co2Psi", label: "Carbonator CO₂ pressure", min: 35, max: 60, step: 0.5, value: 43.5, format: (v) => `${v.toFixed(1)} psi` },
   { id: "releaseMs", label: "Normal lever release time", min: 15, max: 90, step: 1, value: 36, format: (v) => `${v} ms` },
+  { id: "cutaway", type: "toggle", quick: true, label: "Cutaway", value: true },
 ];
 
 function solveFaucet(scenarioId, params) {
@@ -36,16 +45,13 @@ function solveFaucet(scenarioId, params) {
   const tAct = Math.max(0.010, ((params.releaseMs ?? 36) * sc.closeScale) / 1000);
   const tTotal = 0.24;
 
-  // 1.89 m 1/4" blue LLDPE run (1.54 m umbilical + 0.35 m internal carbonator -> DIGITEN -> bulkhead)
-  // Left boundary = carbonator ~400 mL CO2 headspace accumulator (no check valve!)
-  const N = 19;
-  const L = 1.89;
+  const N = 20;
+  const L = 1.89; // 1.54 m umbilical + 0.35 m internal run
   const dx = L / N;
   const dt = dx / WAVE_A;
   const B = WAVE_A / (9.81 * AREA);
   const R = (F_DARCY * dx) / (2 * 9.81 * D_ID * AREA * AREA);
   const hTank = pCo2 / (RHO * 9.81);
-  // Full-blast flow scales with sqrt(P_co2) around 1.9 L/min at 43.5 psi
   const qFull = (1.9 * Math.sqrt(pCo2Psi / 43.5)) / 60000;
   const qInit = sc.opening ? 0 : qFull;
 
@@ -62,11 +68,9 @@ function solveFaucet(scenarioId, params) {
   }
   const Hn = new Float64Array(N + 1), Qn = new Float64Array(N + 1);
 
-  // Downstream gooseneck fluid column (330 mm of 3/8" tube, ID 6.35 mm, ~10.2 g)
   let qGoose = qInit;
   let pThimblePsi = sc.opening ? 0 : 3.55;
 
-  // Structural modes: hanging umbilical loop (11 Hz), organizer puck (18 Hz), countertop tower (78 Hz)
   let xLoop = 0, vLoop = 0, xPuck = 0, vPuck = 0, xTip = 0, vTip = 0;
   const wLoop = 2 * Math.PI * 11.0, zLoop = 0.14;
   const wPuck = 2 * Math.PI * 18.5, zPuck = 0.18;
@@ -97,7 +101,7 @@ function solveFaucet(scenarioId, params) {
     if (qMeterLpm < minMeterLpm) minMeterLpm = qMeterLpm;
 
     if (step % 2 === 0 || step === steps) {
-      const pipePsi = [0, 3, 6, 9, 12, 15, 17, 19].map((k) => (H[k] * RHO * 9.81) / PA_PER_PSI);
+      const pipePsi = Array.from(H, (h) => (h * RHO * 9.81) / PA_PER_PSI);
       frames.push({
         tMs: t * 1000,
         tau,
@@ -113,19 +117,17 @@ function solveFaucet(scenarioId, params) {
       });
     }
 
-    // MOC interior
     for (let i = 1; i < N; i++) {
       const Cp = H[i - 1] + B * Q[i - 1] - R * Q[i - 1] * Math.abs(Q[i - 1]);
       const Cm = H[i + 1] - B * Q[i + 1] + R * Q[i + 1] * Math.abs(Q[i + 1]);
       Hn[i] = 0.5 * (Cp + Cm);
       Qn[i] = (Cp - Cm) / (2 * B);
     }
-    // Left boundary: carbonator CO2 headspace accumulator (constant pressure reservoir)
+    // Carbonator CO2 headspace accumulator (constant pressure reservoir — no check valve!)
     Hn[0] = hTank;
     const Cm0 = H[1] - B * Q[1] + R * Q[1] * Math.abs(Q[1]);
     Qn[0] = (Hn[0] - Cm0) / B;
 
-    // Right boundary: Westbrass spring poppet
     const CpN = H[N - 1] + B * Q[N - 1] - R * Q[N - 1] * Math.abs(Q[N - 1]);
     if (tau < 1e-4) {
       Qn[N] = 0;
@@ -142,23 +144,18 @@ function solveFaucet(scenarioId, params) {
       Hn[N] = CpN - B * qV;
     }
 
-    // Gooseneck column inertia -> post-closure suction dip in TPU thimble
     const qPrev = Q[N];
     H.set(Hn); Q.set(Qn);
     const dqDt = (Q[N] - qPrev) / dt;
-    // Gooseneck inertance L_g / A_g = 0.33 / (3.17e-5) = 1.04e4 m^-1
     const rawThimblePsi = (3.55 * (Q[N] / Math.max(1e-9, qFull)) ** 2) + (RHO * 1.04e4 * dqDt) / PA_PER_PSI;
-    // CO2 outgassing clamps vacuum dip near -2.25 psig as bubbles nucleate
     const clampedThimble = clamp(rawThimblePsi, -2.25, 4.5);
     pThimblePsi += (clampedThimble - pThimblePsi) * Math.min(1, dt / 0.0045);
     qGoose += (Q[N] - qGoose) * Math.min(1, dt / 0.012);
 
-    // Structural dynamics: Bourdon-tube bend uncurling on the hanging 180° under-counter loop
-    const dpLoopPsi = ((H[10] + H[14]) * 0.5 * RHO * 9.81) / PA_PER_PSI - pCo2Psi;
+    const dpLoopPsi = ((H[10] + H[15]) * 0.5 * RHO * 9.81) / PA_PER_PSI - pCo2Psi;
     const dpValvePsi = (H[N] * RHO * 9.81) / PA_PER_PSI - pCo2Psi;
-    // Loop target static flex ~0.078 mm per psi differential + velocity-change momentum kick
-    const fLoopTarget = dpLoopPsi * 0.088 - (Q[N] - qPrev) / dt * 42.0;
-    const fPuckTarget = fLoopTarget * 0.62 + dpValvePsi * 0.022;
+    const fLoopTarget = dpLoopPsi * 0.095 - (Q[N] - qPrev) / dt * 44.0;
+    const fPuckTarget = fLoopTarget * 0.58 + dpValvePsi * 0.018;
     const fTipTarget = dpValvePsi * 0.00055;
 
     const aLoop = (fLoopTarget - xLoop) * wLoop * wLoop - 2 * zLoop * wLoop * vLoop;
@@ -182,6 +179,7 @@ function solveFaucet(scenarioId, params) {
     peakPuckMm,
     peakTipMm,
     minMeterLpm,
+    cutaway: !!params.cutaway,
     markers: [
       { label: "Steady", progress: 0.04 },
       { label: sc.opening ? "Inlet dip" : "Poppet peak", progress: clamp(peakTMs / (tTotal * 1000), 0.10, 0.50) },
@@ -206,183 +204,217 @@ function solveFaucet(scenarioId, params) {
       { color: "#f43f5e", label: ">110 psi snap" },
     ],
     facts: [
-      { source: "repo", label: "Carbonated soda run (blue 1/4″)", value: "1.89 m (1.54 + 0.35 m)" },
-      { source: "repo", label: "CO₂ headspace accumulator", value: "~400 mL · no check" },
-      { source: "repo", label: "Gooseneck column (3/8″ tube)", value: "330 mm (~10.2 g)" },
-      { source: "repo", label: "Countertop clamp stack", value: "2 mm TPU + 316 SS plate" },
+      { source: "repo", label: "Geometry source", value: "Sculpted faucet + Westbrass CAD" },
+      { source: "repo", label: "Carbonated soda run", value: "1.89 m (1.54 + 0.35 m blue 1/4″)" },
+      { source: "repo", label: "CO₂ headspace accumulator", value: "~400 mL · no check valve" },
+      { source: "repo", label: "Gooseneck 3/8″ column", value: "330 mm (~10.2 g soda)" },
       { source: "model", label: "Carbonated wave speed", value: `${WAVE_A} m/s (2L/a = 10.4 ms)` },
     ],
   };
 }
 
-export async function createSim(root) {
-  // Countertop slab (Z = -28..0)
-  const counterMat = new THREE.MeshStandardMaterial({ color: 0x1c3163, roughness: 0.72, transparent: true, opacity: 0.62 });
-  const counter = new THREE.Mesh(new THREE.BoxGeometry(220, 150, 28), counterMat);
-  counter.position.set(0, -10, -14);
+// Build a continuous vertex-colored procedural TubeGeometry along a spline so pressure waves travel smoothly!
+function buildWaveTubeGeo(curve, segs, radius, radialSegs, pressureFn) {
+  const geo = new THREE.TubeGeometry(curve, segs, radius, radialSegs, false);
+  const pos = geo.attributes.position;
+  const ringVerts = radialSegs + 1;
+  const cols = new Float32Array(pos.count * 3);
+  const c = new THREE.Color();
+  for (let i = 0; i <= segs; i++) {
+    const u = i / segs;
+    pressureFn(u, c);
+    for (let j = 0; j < ringVerts; j++) {
+      const idx = (i * ringVerts + j) * 3;
+      if (idx + 2 < cols.length) {
+        cols[idx] = c.r; cols[idx + 1] = c.g; cols[idx + 2] = c.b;
+      }
+    }
+  }
+  geo.setAttribute("color", new THREE.BufferAttribute(cols, 3));
+  return geo;
+}
+
+export async function createSim(root, { signal }) {
+  // GPU cutaway clipping plane slicing open the east (+X) side of the faucet shell base & Westbrass body
+  const valveClip = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0.2);
+
+  // Load REAL published faucet CAD meshes in parallel!
+  const [
+    westbrass,
+    tpuRing,
+    lever,
+    plate,
+    gasket,
+    shellBase,
+    shellTip,
+    displayCover,
+    organizer,
+  ] = await Promise.all([
+    loadCadMeshes("reference/touch-flo-faucet/westbrass-reference/westbrass-reference.step", signal, {
+      color: 0xc99c42, metalness: 0.72, roughness: 0.30, clippingPlanes: [valveClip],
+    }),
+    loadCadMeshes("printed-parts/faucet/tpu-o-ring/tpu-o-ring.step", signal, {
+      color: 0x34d399, roughness: 0.55, emissive: 0x059669, emissiveIntensity: 0.28,
+    }),
+    loadCadMeshes("printed-parts/faucet/lever-replica/lever-replica.step", signal, {
+      color: 0xe2e8f0, roughness: 0.36, metalness: 0.1,
+    }),
+    loadCadMeshes("printed-parts/faucet/above-counter-plate/above-counter-plate.step", signal, {
+      color: 0x94a3b8, roughness: 0.45, metalness: 0.2,
+    }),
+    loadCadMeshes("printed-parts/faucet/above-counter-gasket/above-counter-gasket.step", signal, {
+      color: 0x1f2937, roughness: 0.85,
+    }),
+    loadCadMeshes("printed-parts/faucet/faucet-shell/faucet-shell-base.step", signal, {
+      color: 0xdbeafe, roughness: 0.35, opacity: 0.28, clippingPlanes: [valveClip],
+    }),
+    loadCadMeshes("printed-parts/faucet/faucet-shell/faucet-shell-tip.step", signal, {
+      color: 0xdbeafe, roughness: 0.35, opacity: 0.55,
+    }),
+    loadCadMeshes("printed-parts/faucet/faucet-display-cover/faucet-display-cover.step", signal, {
+      color: 0x334155, roughness: 0.45,
+    }),
+    loadCadMeshes("printed-parts/faucet/umbilical-organizer/umbilical-organizer.step", signal, {
+      color: 0xff9152, roughness: 0.42, metalness: 0.12,
+    }),
+  ]);
+
+  // Countertop slab (Z = -38..-8) + 316 SS under-counter plate (Z = -39.5..-38) matching faucet-assembly.step bounds
+  const counterMat = new THREE.MeshStandardMaterial({ color: 0x1c3163, roughness: 0.72, transparent: true, opacity: 0.48, depthWrite: false });
+  const counter = new THREE.Mesh(new THREE.BoxGeometry(150, 130, 30), counterMat);
+  counter.position.set(0, -4, -23);
   const counterWire = new THREE.LineSegments(
     new THREE.EdgesGeometry(counter.geometry),
-    new THREE.LineBasicMaterial({ color: 0x6b8fd6, transparent: true, opacity: 0.5 }),
+    new THREE.LineBasicMaterial({ color: 0x7da2e8, transparent: true, opacity: 0.48 }),
   );
   counterWire.position.copy(counter.position);
-  root.add(counter, counterWire);
-
-  // Under-counter 316 SS plate & above-counter TPU gasket
-  const ssPlate = new THREE.Mesh(
-    new THREE.BoxGeometry(62, 50, 2.2),
-    new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.28, metalness: 0.82 }),
+  const underPlate = new THREE.Mesh(
+    new THREE.BoxGeometry(54.2, 54.5, 1.6),
+    new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.26, metalness: 0.84 }),
   );
-  ssPlate.position.set(0, 0, -29.2);
-  const tpuGasket = new THREE.Mesh(
-    new THREE.CylinderGeometry(24, 24, 2.0, 28),
-    new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.85 }),
-  );
-  tpuGasket.rotation.x = Math.PI / 2;
-  tpuGasket.position.set(0, 0, 1.0);
-  root.add(ssPlate, tpuGasket);
+  underPlate.position.set(0, 3.2, -38.8);
+  root.add(counter, counterWire, underPlate);
 
-  // Above-counter faucet tower group (tiny deflection)
+  // Above-counter tower group (exact faucet-assembly coordinates!)
   const tower = new THREE.Group();
   root.add(tower);
 
-  // Translucent outer faucet base cutaway (opening faces -Y/+X camera!)
-  const shellMat = new THREE.MeshStandardMaterial({
-    color: 0xe2e8f0, roughness: 0.35, metalness: 0.08, transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite: false,
-  });
-  const baseShell = new THREE.Mesh(new THREE.CylinderGeometry(21, 23, 86, 28, 1, true, Math.PI * 0.45, Math.PI * 1.25), shellMat);
-  baseShell.rotation.x = Math.PI / 2;
-  baseShell.position.set(0, 0, 45);
-  tower.add(baseShell);
+  // Position tpu-o-ring at its exact installed faucet-assembly coordinates [0, 8.9, 21.9]
+  tpuRing.group.position.set(0, 8.9, 21.9);
 
-  // Westbrass R2031-NL brass body cutaway (Z = 2..52; opening faces -Y/+X camera so poppet & chambers shine!)
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a64a, roughness: 0.3, metalness: 0.72, side: THREE.DoubleSide });
-  const wbBody = new THREE.Mesh(
-    new THREE.CylinderGeometry(11.5, 11.5, 48, 24, 1, false, Math.PI * 0.50, Math.PI * 1.18),
-    brassMat,
+  // Position lever-replica at its exact faucet-assembly pivot (handle extends toward -Y front, top at Z=52)
+  const leverPivot = new THREE.Group();
+  leverPivot.position.set(0, 8.8, 46.5);
+  lever.group.rotation.z = Math.PI;
+  lever.group.position.set(0, 0, -2.5);
+  leverPivot.add(lever.group);
+
+  // Glowing faucet display screen inside displayCover (bounds X[-8.9,8.9], Y[-142,-120.6], Z[197.7,223.2])
+  const screen = new THREE.Mesh(
+    new THREE.PlaneGeometry(17.5, 29),
+    new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide }),
   );
-  wbBody.rotation.x = Math.PI / 2;
-  wbBody.position.set(0, 0, 26);
-  tower.add(wbBody);
+  screen.position.set(0, -131.5, 210.5);
+  screen.rotation.x = 0.68;
 
-  // Lower pressurized chamber vs. upper thimble chamber (isolated by silicone seat!)
+  tower.add(
+    plate.group,
+    gasket.group,
+    westbrass.group,
+    tpuRing.group,
+    leverPivot,
+    shellBase.group,
+    shellTip.group,
+    displayCover.group,
+    screen,
+  );
+
+  // Machined internal Westbrass Touch-Flo cutaway anatomy (visible inside real GPU-clipped westbrass.step!)
+  const wbInternal = new THREE.Group();
   const lowerChamberMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x1d4ed8, emissiveIntensity: 0.35, roughness: 0.25 });
-  const lowerChamber = new THREE.Mesh(new THREE.CylinderGeometry(7.2, 7.2, 22, 20), lowerChamberMat);
+  const lowerChamber = new THREE.Mesh(new THREE.CylinderGeometry(5.8, 5.8, 28, 20), lowerChamberMat);
   lowerChamber.rotation.x = Math.PI / 2;
-  lowerChamber.position.set(0, 0, 14);
+  lowerChamber.position.set(0, 0, -14);
   const upperChamberMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.3, roughness: 0.25 });
-  const upperChamber = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 6.8, 14, 20), upperChamberMat);
+  const upperChamber = new THREE.Mesh(new THREE.CylinderGeometry(4.4, 4.4, 14, 20), upperChamberMat);
   upperChamber.rotation.x = Math.PI / 2;
-  upperChamber.position.set(0, 0, 38);
-  tower.add(lowerChamber, upperChamber);
+  upperChamber.position.set(0, 8.9, 15.5);
 
-  // Silicone poppet seat + spring stem (animated with tau)
   const poppet = new THREE.Group();
   const stem = new THREE.Mesh(
-    new THREE.CylinderGeometry(2.2, 2.2, 28, 14),
-    new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.2 }),
+    new THREE.CylinderGeometry(1.8, 1.8, 42, 14),
+    new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.88, roughness: 0.18 }),
   );
   stem.rotation.x = Math.PI / 2;
-  stem.position.set(0, 0, 26);
-  const siliconeDisk = new THREE.Mesh(
-    new THREE.CylinderGeometry(7.6, 7.6, 3.6, 22),
-    new THREE.MeshStandardMaterial({ color: 0xff6b35, roughness: 0.65 }),
+  stem.position.set(0, 0, 22);
+  const siliconeSeat = new THREE.Mesh(
+    new THREE.CylinderGeometry(6.4, 6.4, 3.2, 22),
+    new THREE.MeshStandardMaterial({ color: 0xff6b35, roughness: 0.6 }),
   );
-  siliconeDisk.rotation.x = Math.PI / 2;
-  siliconeDisk.position.set(0, 0, 28);
-  poppet.add(stem, siliconeDisk);
-  tower.add(poppet);
+  siliconeSeat.rotation.x = Math.PI / 2;
+  siliconeSeat.position.set(0, 0, 4.5);
+  poppet.add(stem, siliconeSeat);
 
-  // Unbolted TPU 85A sealing thimble sitting ABOVE the Westbrass seat (Z = 47..58)
-  const thimbleMat = new THREE.MeshStandardMaterial({ color: 0x34d399, roughness: 0.55, emissive: 0x059669, emissiveIntensity: 0.22 });
-  const thimble = new THREE.Mesh(new THREE.CylinderGeometry(8.2, 9.2, 11, 24), thimbleMat);
-  thimble.rotation.x = Math.PI / 2;
-  thimble.position.set(0, 0, 52.5);
-  tower.add(thimble);
+  const returnSpring = makeHelixSpring(4.4, 18, 6.5, 0.55, 0xe2e8f0);
+  returnSpring.position.set(0, 0, -18);
+  wbInternal.add(lowerChamber, upperChamber, poppet, returnSpring);
+  tower.add(wbInternal);
 
-  // Side-down lever pivoting at Z = 42
-  const leverPivot = new THREE.Group();
-  leverPivot.position.set(16, 0, 42);
-  const leverArm = new THREE.Mesh(
-    new THREE.BoxGeometry(36, 7, 10),
-    new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.35 }),
-  );
-  leverArm.position.set(18, 0, 0);
-  leverPivot.add(leverArm);
-  tower.add(leverPivot);
-
-  // 330 mm gooseneck 3/8" soda tube + faucet display head at tip
+  // Real 3/8" soda gooseneck tube rising from tpu_o_ring [0, 8.9, 26] up inside shell_base + shell_tip to nozzle [0, -135, 195]
   const goosePts = [
-    [0, 0, 58], [0, 0, 148], [0, -8, 194], [0, -34, 224], [0, -68, 226], [0, -86, 206], [0, -88, 184],
+    [0, 8.9, 26], [0, 8.9, 145], [0, 2, 194], [0, -28, 226], [0, -78, 226], [0, -118, 212], [0, -136, 192],
   ];
-  const gooseMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3, emissive: 0x0284c7, emissiveIntensity: 0.25 });
-  const gooseneck = makeTubeMesh(goosePts, 4.8, gooseMat, 48, 14);
-  const gooseShell = makeTubeMesh(goosePts.slice(0, -1), 11.0, shellMat, 36, 16);
-  tower.add(gooseneck, gooseShell);
+  const gooseMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.3, roughness: 0.3 });
+  const gooseneckTube = makeTubeMesh(goosePts, 4.6, gooseMat, 48, 14);
+  tower.add(gooseneckTube);
 
-  // Glowing faucet display bezel at tip
-  const display = new THREE.Mesh(
-    new THREE.BoxGeometry(26, 10, 42),
-    new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3 }),
-  );
-  display.position.set(0, -66, 214);
-  display.rotation.x = 0.52;
-  const screen = new THREE.Mesh(
-    new THREE.PlaneGeometry(20, 34),
-    new THREE.MeshBasicMaterial({ color: 0x38bdf8 }),
-  );
-  screen.position.set(0, -5.2, 0);
-  screen.rotation.x = Math.PI / 2;
-  display.add(screen);
-  tower.add(display);
-
-  // Fizz / pour droplets below nozzle tip
-  const dropGeo = new THREE.SphereGeometry(2.2, 10, 10);
-  const dropMat = new THREE.MeshStandardMaterial({ color: 0x7dd3fc, emissive: 0x38bdf8, emissiveIntensity: 0.55 });
-  const drops = Array.from({ length: 8 }, () => {
+  // Micro-bubbles / fizz droplets inside & below gooseneck tip
+  const dropGeo = new THREE.SphereGeometry(2.0, 10, 10);
+  const dropMat = new THREE.MeshStandardMaterial({ color: 0x7dd3fc, emissive: 0x38bdf8, emissiveIntensity: 0.65 });
+  const drops = Array.from({ length: 10 }, () => {
     const m = new THREE.Mesh(dropGeo, dropMat);
     tower.add(m);
     return m;
   });
 
-  // Under-counter hanging blue umbilical service loop (deformed dynamically via vertex update!)
-  const loopSegs = 36;
-  const loopBasePts = [];
-  for (let i = 0; i <= loopSegs; i++) {
-    const u = i / loopSegs;
-    // Starts at Westbrass bottom (0, 0, -28), drops to service loop bend (Z = -152), turns back toward rear machine
-    const ang = u * Math.PI;
-    const x = -22 * Math.sin(ang);
-    const y = lerp(0, 118, Math.pow(u, 1.25));
-    const z = -28 - 122 * Math.sin(Math.min(Math.PI, u * Math.PI * 0.94));
-    loopBasePts.push(new THREE.Vector3(x, y, z));
-  }
-  const loopMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.35, emissive: 0x1d4ed8, emissiveIntensity: 0.25 });
-  let loopMesh = new THREE.Mesh(
-    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(loopBasePts), 40, 3.6, 10, false),
-    loopMat,
-  );
-  root.add(loopMesh);
+  // REAL umbilical-organizer puck (Z = -98..-88, centered at Y = +10.4 so its S bore is at X=0, Y=0!)
+  const puckGroup = new THREE.Group();
+  organizer.group.position.set(0, 10.4, -5.0); // centered vertically around Z=0 of puckGroup
+  puckGroup.add(organizer.group);
+  root.add(puckGroup);
 
-  // Floating PET-GF umbilical organizer puck (Ø32 × 10 mm) riding on the loop at Z = -82
-  const puck = new THREE.Mesh(
-    new THREE.CylinderGeometry(16, 16, 10, 28),
-    new THREE.MeshStandardMaterial({ color: 0xff9152, roughness: 0.45, metalness: 0.1 }),
-  );
-  puck.rotation.x = Math.PI / 2;
-  puck.position.set(-14, 24, -84);
-  root.add(puck);
+  // Dynamically coupled 4-tube under-counter umbilical bundle (ALL tubes pass strictly through the moving puck's exact bores!)
+  // Bore local offsets relative to soda bore (0, 0) in faucet frame:
+  // S: (0, 0) [blue 1/4" pressurized soda], F1: (+8.4, 15.8) [black 4mm], F2: (-8.4, 15.8) [black 4mm], D: (0, 16.5) [white 4mm]
+  const sodaLoopMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.32, metalness: 0.08 });
+  const flavorMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55 });
+  const drainMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.45 });
 
-  // Carbonator CO2 accumulator reference icon at far end of umbilical
+  let sodaLoopMesh = new THREE.Mesh(new THREE.BufferGeometry(), sodaLoopMat);
+  let flav1Mesh = new THREE.Mesh(new THREE.BufferGeometry(), flavorMat);
+  let flav2Mesh = new THREE.Mesh(new THREE.BufferGeometry(), flavorMat);
+  let drainMesh = new THREE.Mesh(new THREE.BufferGeometry(), drainMat);
+  root.add(sodaLoopMesh, flav1Mesh, flav2Mesh, drainMesh);
+
+  // Carbonator CO2 accumulator reference vessel at far end of the 1.89 m blue umbilical
   const tank = new THREE.Mesh(
-    new THREE.CylinderGeometry(28, 28, 66, 24),
-    new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.32, metalness: 0.72, transparent: true, opacity: 0.55 }),
+    new THREE.CylinderGeometry(32, 32, 82, 26),
+    new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.32, metalness: 0.72, transparent: true, opacity: 0.48 }),
   );
   tank.rotation.x = Math.PI / 2;
-  tank.position.set(0, 126, -54);
+  tank.position.set(0, 152, -72);
   root.add(tank);
 
   const tmpColor = new THREE.Color();
-  const deformedPts = loopBasePts.map((p) => p.clone());
+  const upVec = new THREE.Vector3(0, 0, -1);
+
+  function samplePipePsi(pipePsi, u) {
+    // u = 0 at Westbrass inlet (node N), u = 1 at carbonator tank (node 0)
+    const idxF = (1 - clamp(u, 0, 1)) * (pipePsi.length - 1);
+    const i0 = Math.floor(idxF);
+    const i1 = Math.min(pipePsi.length - 1, i0 + 1);
+    return lerp(pipePsi[i0], pipePsi[i1], idxF - i0);
+  }
 
   return {
     scenarios: SCENARIOS,
@@ -393,56 +425,92 @@ export async function createSim(root) {
     update(sol, progress, { exaggerated }) {
       const idx = clamp(Math.floor(progress * (sol.frames.length - 1)), 0, sol.frames.length - 1);
       const f = sol.frames[idx];
-      const whipScale = exaggerated ? 6.0 : 1.0;
+      const whip = exaggerated ? 6.0 : 1.0;
 
-      // Valve cutaway & pressure colors
+      // Toggle GPU cutaway planes cleanly
+      const cutOn = sol.cutaway;
+      for (const e of westbrass.entries) e.mat.clippingPlanes = cutOn ? [valveClip] : [];
+      for (const e of shellBase.entries) e.mat.clippingPlanes = cutOn ? [valveClip] : [];
+      wbInternal.visible = cutOn;
+
+      // Real lever pivots mechanically -> depresses stainless poppet stem & compresses helical return spring
+      leverPivot.rotation.x = -f.tau * 0.42;
+      poppet.position.z = -f.tau * 4.8;
+      returnSpring.scale.z = 1.0 - f.tau * 0.28;
+
+      // Chamber colors (pressurized below silicone seat vs. isolated TPU thimble above!)
       pressureColor(f.pValvePsi, -15, 130, tmpColor);
       lowerChamberMat.color.copy(tmpColor);
       lowerChamberMat.emissive.copy(tmpColor);
-      lowerChamberMat.emissiveIntensity = f.pValvePsi > 80 ? 0.55 : 0.25;
-      loopMat.color.copy(tmpColor);
-      loopMat.emissive.copy(tmpColor);
-
-      // Upper thimble & gooseneck stay isolated (low +3.5 to -2.2 psig)
       pressureColor(f.pThimblePsi, -4, 10, tmpColor);
       upperChamberMat.color.copy(tmpColor);
       upperChamberMat.emissive.copy(tmpColor);
       gooseMat.color.copy(tmpColor);
       gooseMat.emissive.copy(tmpColor);
 
-      // Lever & spring poppet animation
-      leverPivot.rotation.y = -f.tau * 0.48;
-      poppet.position.z = -f.tau * 5.2;
+      // Tiny countertop tower flex
+      tower.rotation.x = f.xTip * (exaggerated ? 0.05 : 0.005);
 
-      // Tower tiny flex + organizer puck & hanging loop whip
-      tower.rotation.x = f.xTip * (exaggerated ? 0.08 : 0.005);
-      puck.position.set(-14 + f.xPuck * whipScale * 0.9, 24 + f.xPuck * whipScale * 0.5, -84 - f.xPuck * whipScale * 0.35);
+      // Build the SINGLE coupled centerline curve from Westbrass bottom (0, 0, -48) through the moving puck to carbonator (0, 148, -72)
+      const dxPuck = f.xPuck * whip * 0.85;
+      const dyPuck = f.xPuck * whip * 0.45;
+      const dxLoop = f.xLoop * whip * 1.1;
+      const dyLoop = f.xLoop * whip * 0.55;
+      const dzLoop = -f.xLoop * whip * 0.7;
 
-      for (let i = 0; i <= loopSegs; i++) {
-        const u = i / loopSegs;
-        const env = Math.sin(u * Math.PI);
-        deformedPts[i].set(
-          loopBasePts[i].x + f.xLoop * whipScale * env * 0.85,
-          loopBasePts[i].y + f.xLoop * whipScale * env * 0.45,
-          loopBasePts[i].z - f.xLoop * whipScale * env * 0.55,
-        );
-      }
-      const nextGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(deformedPts), 40, 3.6, 10, false);
-      loopMesh.geometry.dispose();
-      loopMesh.geometry = nextGeo;
+      const sodaPts = [
+        new THREE.Vector3(0, 0, -48),                    // Locked into Westbrass inlet port!
+        new THREE.Vector3(0, 0, -68),                    // Straight rigid entry below under-counter plate
+        new THREE.Vector3(dxPuck, dyPuck, -93),          // Dead-center of moving umbilical-organizer S bore!
+        new THREE.Vector3(dxLoop * 0.75, 22 + dyLoop * 0.6, -156 + dzLoop * 0.7),
+        new THREE.Vector3(-18 + dxLoop, 68 + dyLoop, -182 + dzLoop),
+        new THREE.Vector3(-12 + dxLoop * 0.5, 118 + dyLoop * 0.3, -148 + dzLoop * 0.4),
+        new THREE.Vector3(0, 148, -72),                  // Locked into carbonator outlet!
+      ];
+      const sodaCurve = new THREE.CatmullRomCurve3(sodaPts);
 
-      // Nozzle stream / fizz droplets
+      // Lock the real umbilical-organizer puck onto the EXACT point & tangent of the moving bundle at Z = -93!
+      // Point 2 of sodaPts is the puck center; compute local tangent so the puck tilts smoothly with the tubes (ZERO clipping!)
+      const pPos = sodaCurve.getPointAt(0.16);
+      const pTan = sodaCurve.getTangentAt(0.16);
+      puckGroup.position.copy(pPos);
+      puckGroup.quaternion.setFromUnitVectors(upVec, pTan);
+
+      // Offset helper building parallel coupled tubes that pass strictly through F1, F2, and D bores of the moving puck
+      const buildOffsetCurve = (ox, oy, zTop) => new THREE.CatmullRomCurve3([
+        new THREE.Vector3(ox * 0.85, oy * 0.9, zTop),
+        new THREE.Vector3(ox, oy, -68),
+        new THREE.Vector3(pPos.x + ox, pPos.y + oy, pPos.z),
+        new THREE.Vector3(dxLoop * 0.75 + ox * 0.9, 22 + dyLoop * 0.6 + oy * 0.9, -156 + dzLoop * 0.7),
+        new THREE.Vector3(-18 + dxLoop + ox * 0.85, 68 + dyLoop + oy * 0.85, -182 + dzLoop),
+        new THREE.Vector3(-12 + dxLoop * 0.5 + ox * 0.7, 118 + dyLoop * 0.3 + oy * 0.7, -148 + dzLoop * 0.4),
+        new THREE.Vector3(ox * 0.6, 148, -72),
+      ]);
+
+      // Rebuild smooth vertex-colored soda loop + 3 companion bundle tubes cleanly
+      sodaLoopMesh.geometry.dispose();
+      sodaLoopMesh.geometry = buildWaveTubeGeo(sodaCurve, 44, 3.2, 10, (u, out) => {
+        pressureColor(samplePipePsi(f.pipePsi, u), -15, 130, out);
+      });
+      flav1Mesh.geometry.dispose();
+      flav1Mesh.geometry = new THREE.TubeGeometry(buildOffsetCurve(8.4, 15.8, -39), 34, 2.0, 8, false);
+      flav2Mesh.geometry.dispose();
+      flav2Mesh.geometry = new THREE.TubeGeometry(buildOffsetCurve(-8.4, 15.8, -39), 34, 2.0, 8, false);
+      drainMesh.geometry.dispose();
+      drainMesh.geometry = new THREE.TubeGeometry(buildOffsetCurve(0, 16.5, -39), 34, 2.0, 8, false);
+
+      // Nozzle pour stream / post-closure fizz droplets
       const pouring = f.qGooseLpm > 0.12;
       const fizzing = !pouring && f.pThimblePsi < -0.35;
       drops.forEach((m, i) => {
-        const u = ((progress * (pouring ? 10 : 3) + i / drops.length) % 1);
+        const u = (progress * (pouring ? 10 : 3) + i / drops.length) % 1;
         m.visible = pouring || (fizzing && i % 2 === 0);
         m.position.set(
-          Math.sin(i * 2.1) * (fizzing ? 1.8 : 0.8),
-          -88 + Math.cos(i * 1.7) * (fizzing ? 1.8 : 0.8),
-          180 - u * (pouring ? 110 : 52),
+          Math.sin(i * 2.3) * (fizzing ? 1.8 : 0.7),
+          -136 + Math.cos(i * 1.9) * (fizzing ? 1.8 : 0.7),
+          188 - u * (pouring ? 130 : 62),
         );
-        m.scale.setScalar(fizzing ? 0.65 : 1.0);
+        m.scale.setScalar(fizzing ? 0.62 : 1.0);
       });
 
       let phase;
@@ -451,7 +519,7 @@ export async function createSim(root) {
       else if (f.pThimblePsi < -0.8) phase = { label: "GOOSENECK SUCTION FIZZ", tone: "warn" };
       else phase = { label: "CO₂ ACCUMULATOR DAMP", tone: "ok" };
 
-      const note = `<strong>TPU thimble isolated:</strong> Westbrass seat shields the unbolted thimble (${f.pThimblePsi.toFixed(2)} psig) from the ${sol.peakValvePsi.toFixed(0)} psi inlet wave. The ~400 mL CO₂ headspace reflects the surge cleanly back to ${sol.pCo2Psi.toFixed(1)} psi; under-counter loop kicks <strong>${sol.peakLoopMm.toFixed(1)} mm</strong> while the faucet tip stays at ${sol.peakTipMm.toFixed(2)} mm.`;
+      const note = `<strong>TPU thimble isolated:</strong> Westbrass silicone seat shields the unbolted thimble (${f.pThimblePsi.toFixed(2)} psig) from the ${sol.peakValvePsi.toFixed(0)} psi inlet wave. The ~400 mL CO₂ headspace reflects the surge cleanly back to ${sol.pCo2Psi.toFixed(1)} psi; all four umbilical tubes move together through the floating organizer puck (<strong>${sol.peakLoopMm.toFixed(1)} mm</strong> loop whip, tip ${sol.peakTipMm.toFixed(2)} mm).`;
 
       return {
         phase,

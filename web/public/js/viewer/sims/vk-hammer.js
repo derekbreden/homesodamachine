@@ -1,11 +1,21 @@
-// V-K carbonator refill water-hammer simulation (1D two-reach MOC + 3-DOF structural response).
+// High-fidelity V-K refill water-hammer simulation using real enclosure-assembly CAD geometry,
+// GPU cutaway planes, 1D two-reach MOC acoustics, and Hermite-coupled elastic tube kinematics.
 import * as THREE from "three";
-import { clamp, lerp, makeForceArrow, makeTubeMesh, pressureColor } from "./common.js";
+import {
+  bindCoupledTube,
+  clamp,
+  lerp,
+  loadAssemblyParts,
+  makeForceArrow,
+  makeHelixSpring,
+  pressureColor,
+} from "./common.js";
 
+const ASSEMBLY = "manifold-layout/enclosure-assembly.step";
 const PA_PER_PSI = 6894.757;
 const RHO = 998.0;
 const D_ID = 0.00432;
-const AREA = Math.PI * D_ID * D_ID / 4;
+const AREA = (Math.PI * D_ID * D_ID) / 4;
 const WAVE_A = 385.0; // 1/4" LLDPE cold water wave speed (m/s)
 const F_DARCY = 0.032;
 
@@ -15,42 +25,50 @@ const SCENARIOS = [
   { id: "refill_start", label: "Refill Start", qLpm: 2.15, pOffsetPsi: 0, tCloseScale: 1.25, opening: true },
 ];
 
+// Cameras in real machine coordinates (mm): ASSE at (29, 412, 325), Water-Split at (28, 314, 333), V-K at (78, 325, 299)
 const CAMERAS = [
-  { id: "valve", label: "V-K Cutaway", pos: [88, -142, 82], target: [26, 0, 12] },
-  { id: "asse", label: "ASSE 1022", pos: [-96, -134, 78], target: [-56, 0, 10] },
-  { id: "split", label: "Water-Split", pos: [14, -135, 92], target: [-8, 0, 14] },
-  { id: "overview", label: "Rear Deck", pos: [18, -245, 138], target: [-6, 0, 10] },
+  { id: "valve", label: "V-K & Water-Split", pos: [148, 172, 386], target: [48, 322, 314] },
+  { id: "split", label: "Water-Split Tee", pos: [30, 212, 382], target: [28, 314, 332] },
+  { id: "asse", label: "ASSE 1022 Check", pos: [118, 376, 376], target: [29, 405, 326] },
+  { id: "overview", label: "Full Rear Deck", pos: [122, 128, 462], target: [16, 355, 302] },
 ];
 
 const PARAMS = [
   { id: "housePsi", label: "House tap pressure", min: 40, max: 80, step: 1, value: 58, format: (v) => `${v} psi` },
   { id: "closeMs", label: "Solenoid actuation time", min: 6, max: 32, step: 1, value: 14, format: (v) => `${v} ms` },
+  { id: "inletLimiter", type: "toggle", quick: true, label: "45 psi Limiter", value: false },
+  { id: "cutaway", type: "toggle", quick: true, label: "Cutaway", value: true },
 ];
 
 function solveVk(scenarioId, params) {
   const sc = SCENARIOS.find((s) => s.id === scenarioId) || SCENARIOS[0];
-  const pHousePsi = (params.housePsi ?? 58) + sc.pOffsetPsi;
+  const rawHousePsi = (params.housePsi ?? 58) + sc.pOffsetPsi;
+  const limited = !!params.inletLimiter;
+  const pHousePsi = limited ? Math.min(rawHousePsi, 45.0) : rawHousePsi;
   const pHouse = pHousePsi * PA_PER_PSI;
-  const tEvent = 0.015; // 15 ms steady lead-in
+  const tEvent = 0.015;
   const tAct = Math.max(0.005, ((params.closeMs ?? 14) * sc.tCloseScale) / 1000);
-  const tTotal = 0.14; // 140 ms window
+  const tTotal = 0.14;
 
-  // Two-reach MOC decoupled at the Multiplex ASSE 1022 check valve:
-  // Reach 1: house supply -> ASSE inlet (L1 = 2.00 m, N1 = 20)
-  // Reach 2: ASSE outlet -> PP0208E water-split -> V-K inlet (L2 = 0.30 m, N2 = 3)
-  const N1 = 20, N2 = 3;
-  const dx = 0.10; // 10 cm spatial step -> dt = 0.2597 ms
-  const dt = dx / WAVE_A;
+  // Reach 1: house supply -> TAP bulkhead -> ASSE 1022 inlet (L1 = 2.00 m, N1 = 20)
+  // Reach 2: ASSE outlet -> PP0208E water-split -> V-K inlet (L2 = 0.30 m, N2 = 6)
+  const N1 = 20, N2 = 6;
+  const dx1 = 2.0 / N1;
+  const dx2 = 0.30 / N2;
+  const dt = dx2 / WAVE_A; // 0.130 ms fine step
+  const sub1 = Math.max(1, Math.round(dx1 / dx2)); // 2:1 spatial ratio
   const B = WAVE_A / (9.81 * AREA);
-  const R = (F_DARCY * dx) / (2 * 9.81 * D_ID * AREA * AREA);
+  const R1 = (F_DARCY * dx1) / (2 * 9.81 * D_ID * AREA * AREA);
+  const R2 = (F_DARCY * dx2) / (2 * 9.81 * D_ID * AREA * AREA);
   const hRes = pHouse / (RHO * 9.81);
-  const qTarget = sc.qLpm / 60000;
+  // Inlet limiter trims refill peak flow slightly via lower inlet assist
+  const flowScale = limited ? Math.sqrt(pHousePsi / Math.max(45, rawHousePsi)) : 1.0;
+  const qTarget = (sc.qLpm * flowScale) / 60000;
   const qInit = sc.opening ? 0 : qTarget;
 
-  // Valve steady orifice loss coefficient at full open (~11 psi drop at 2.8 L/min)
   const dhValveOpen = (11.0 * PA_PER_PSI) / (RHO * 9.81);
   const cvBase = qTarget / Math.sqrt(Math.max(1e-6, dhValveOpen));
-  const hDownBase = Math.max(1.5, hRes - dhValveOpen - (N1 + N2) * R * qTarget * qTarget);
+  const hDownBase = Math.max(1.5, hRes - dhValveOpen - (N1 * R1 + N2 * R2) * qTarget * qTarget);
 
   const H1 = new Float64Array(N1 + 1);
   const Q1 = new Float64Array(N1 + 1);
@@ -58,29 +76,28 @@ function solveVk(scenarioId, params) {
   const Q2 = new Float64Array(N2 + 1);
   for (let i = 0; i <= N1; i++) {
     Q1[i] = qInit;
-    H1[i] = hRes - i * R * qInit * Math.abs(qInit);
+    H1[i] = hRes - i * R1 * qInit * Math.abs(qInit);
   }
-  const hAsseInit = H1[N1];
   for (let i = 0; i <= N2; i++) {
     Q2[i] = qInit;
-    H2[i] = hAsseInit - i * R * qInit * Math.abs(qInit);
+    H2[i] = H1[N1] - i * R2 * qInit * Math.abs(qInit);
   }
+  const H1n = new Float64Array(N1 + 1), Q1n = new Float64Array(N1 + 1);
+  const H2n = new Float64Array(N2 + 1), Q2n = new Float64Array(N2 + 1);
 
-  // 3-DOF structural modal states: [x, v] in mm, mm/s
+  // Coupled 3-DOF damped structural states (mm): water-split tee (free on 3 LLDPE tubes), V-K on rear posts, ASSE in snap-cap
   let xSplit = 0, vSplit = 0;
+  let ySplit = 0, vySplit = 0;
   let xVk = 0, vVk = 0;
-  let xAsse = 0, vAsse = 0;
-  const wSplit = 2 * Math.PI * 68, zSplit = 0.085, kSplit = 18.0; // N/mm effective tee/LLDPE stiffness
-  const wVk = 2 * Math.PI * 115, zVk = 0.095, kVk = 62.0; // N/mm rear tray post stiffness
-  const wAsse = 2 * Math.PI * 140, zAsse = 0.10, kAsse = 85.0;
+  let yAsse = 0, vyAsse = 0;
+  const wSplit = 2 * Math.PI * 64, zSplit = 0.09, kSplit = 18.0; // N/mm effective 3-tube clamp stiffness
+  const wVk = 2 * Math.PI * 115, zVk = 0.095, kVk = 64.0;
+  const wAsse = 2 * Math.PI * 145, zAsse = 0.11, kAsse = 92.0;
 
   const steps = Math.floor(tTotal / dt);
   const frames = [];
   let peakVkPsi = 0, peakSplitPsi = 0, peakSplitMm = 0, peakVkMm = 0, trappedPsi = pHousePsi;
-  let peakTMs = 0;
-
-  const H1n = new Float64Array(N1 + 1), Q1n = new Float64Array(N1 + 1);
-  const H2n = new Float64Array(N2 + 1), Q2n = new Float64Array(N2 + 1);
+  let peakTMs = 22, peakColletN = 0;
 
   for (let step = 0; step <= steps; step++) {
     const t = step * dt;
@@ -89,92 +106,88 @@ function solveVk(scenarioId, params) {
       tau = t < tEvent ? 0 : t > tEvent + tAct ? 1 : (1 - Math.cos(Math.PI * (t - tEvent) / tAct)) * 0.5;
     } else {
       const u = clamp((t - tEvent) / tAct, 0, 1);
-      // Fast solenoid spring snap (steeper final third)
       tau = Math.pow(1 - u, 1.45);
     }
 
     const pVkPsi = (H2[N2] * RHO * 9.81) / PA_PER_PSI;
-    const pSplitPsi = (H2[1] * RHO * 9.81) / PA_PER_PSI;
+    const pSplitPsi = (H2[3] * RHO * 9.81) / PA_PER_PSI;
+    const pAsseOutPsi = (H2[0] * RHO * 9.81) / PA_PER_PSI;
     const pUpPsi = (H1[N1] * RHO * 9.81) / PA_PER_PSI;
     const checkClosed = Q2[0] <= 1e-9 && H2[0] > H1[N1] + 0.05;
     const pDownPsi = sc.opening
       ? lerp(14.0, (hDownBase * RHO * 9.81) / PA_PER_PSI, tau)
-      : lerp((hDownBase * RHO * 9.81) / PA_PER_PSI, 4.5, 1 - tau);
+      : lerp((hDownBase * RHO * 9.81) / PA_PER_PSI, 3.8, 1 - tau);
 
+    // Axial blow-out load on a 1/4" OD (6.35 mm, 31.7 mm^2) collet inside PP0208E
+    const colletLoadN = Math.max(0, pSplitPsi * PA_PER_PSI) * 3.167e-5;
+    const splitDisp = Math.hypot(xSplit, ySplit);
     if (pVkPsi > peakVkPsi) { peakVkPsi = pVkPsi; peakTMs = t * 1000; }
     if (pSplitPsi > peakSplitPsi) peakSplitPsi = pSplitPsi;
-    if (Math.abs(xSplit) > peakSplitMm) peakSplitMm = Math.abs(xSplit);
+    if (splitDisp > peakSplitMm) peakSplitMm = splitDisp;
     if (Math.abs(xVk) > peakVkMm) peakVkMm = Math.abs(xVk);
+    if (colletLoadN > peakColletN) peakColletN = colletLoadN;
     if (t > tTotal * 0.72) trappedPsi = pSplitPsi;
 
-    if (step % 2 === 0 || step === steps) {
-      const pipePsi = [
-        pHousePsi,
-        (H1[Math.floor(N1 * 0.35)] * RHO * 9.81) / PA_PER_PSI,
-        (H1[Math.floor(N1 * 0.7)] * RHO * 9.81) / PA_PER_PSI,
-        pUpPsi,
-        (H2[0] * RHO * 9.81) / PA_PER_PSI,
-        pSplitPsi,
-        (H2[2] * RHO * 9.81) / PA_PER_PSI,
-        pVkPsi,
-      ];
+    if (step % 4 === 0 || step === steps) {
+      const r2Psi = Array.from(H2, (h) => (h * RHO * 9.81) / PA_PER_PSI);
       frames.push({
         tMs: t * 1000,
         tau,
         pVkPsi,
         pSplitPsi,
+        pAsseOutPsi,
         pUpPsi,
         pDownPsi,
         qLpm: Q2[N2] * 60000,
         checkClosed,
+        colletLoadN,
         xSplit,
+        ySplit,
         xVk,
-        xAsse,
-        pipePsi,
+        yAsse,
+        r2Psi,
       });
     }
 
-    // Advance Reach 1 interior
-    for (let i = 1; i < N1; i++) {
-      const Cp = H1[i - 1] + B * Q1[i - 1] - R * Q1[i - 1] * Math.abs(Q1[i - 1]);
-      const Cm = H1[i + 1] - B * Q1[i + 1] + R * Q1[i + 1] * Math.abs(Q1[i + 1]);
-      H1n[i] = 0.5 * (Cp + Cm);
-      Q1n[i] = (Cp - Cm) / (2 * B);
+    // Advance Reach 1 on its coarser CFL cadence (every sub1 steps)
+    if (step % sub1 === 0) {
+      for (let i = 1; i < N1; i++) {
+        const Cp = H1[i - 1] + B * Q1[i - 1] - R1 * Q1[i - 1] * Math.abs(Q1[i - 1]);
+        const Cm = H1[i + 1] - B * Q1[i + 1] + R1 * Q1[i + 1] * Math.abs(Q1[i + 1]);
+        H1n[i] = 0.5 * (Cp + Cm);
+        Q1n[i] = (Cp - Cm) / (2 * B);
+      }
+      H1n[0] = hRes;
+      const Cm10 = H1[1] - B * Q1[1] + R1 * Q1[1] * Math.abs(Q1[1]);
+      Q1n[0] = (H1n[0] - Cm10) / B;
+      H1n[N1] = H1[N1]; Q1n[N1] = Q1[N1];
+      H1.set(H1n); Q1.set(Q1n);
     }
-    // Reach 1 left boundary: house tap constant head
-    H1n[0] = hRes;
-    const Cm10 = H1[1] - B * Q1[1] + R * Q1[1] * Math.abs(Q1[1]);
-    Q1n[0] = (H1n[0] - Cm10) / B;
 
     // Advance Reach 2 interior
     for (let i = 1; i < N2; i++) {
-      const Cp = H2[i - 1] + B * Q2[i - 1] - R * Q2[i - 1] * Math.abs(Q2[i - 1]);
-      const Cm = H2[i + 1] - B * Q2[i + 1] + R * Q2[i + 1] * Math.abs(Q2[i + 1]);
+      const Cp = H2[i - 1] + B * Q2[i - 1] - R2 * Q2[i - 1] * Math.abs(Q2[i - 1]);
+      const Cm = H2[i + 1] - B * Q2[i + 1] + R2 * Q2[i + 1] * Math.abs(Q2[i + 1]);
       H2n[i] = 0.5 * (Cp + Cm);
       Q2n[i] = (Cp - Cm) / (2 * B);
     }
 
     // ASSE 1022 check valve junction between Reach 1 right (N1) and Reach 2 left (0)
-    const CpCheck = H1[N1 - 1] + B * Q1[N1 - 1] - R * Q1[N1 - 1] * Math.abs(Q1[N1 - 1]);
-    const CmCheck = H2[1] - B * Q2[1] + R * Q2[1] * Math.abs(Q2[1]);
+    const CpCheck = H1[N1 - 1] + B * Q1[N1 - 1] - R1 * Q1[N1 - 1] * Math.abs(Q1[N1 - 1]);
+    const CmCheck = H2[1] - B * Q2[1] + R2 * Q2[1] * Math.abs(Q2[1]);
     const qTry = (CpCheck - CmCheck) / (2 * B);
     if (qTry > 0) {
-      Q1n[N1] = qTry;
-      Q2n[0] = qTry;
+      Q1[N1] = qTry; Q2n[0] = qTry;
       const hJ = 0.5 * (CpCheck + CmCheck);
-      H1n[N1] = hJ;
-      H2n[0] = hJ;
+      H1[N1] = hJ; H2n[0] = hJ;
     } else {
-      // Check closed: zero flow across ASSE 1022, two reaches decouple!
-      Q1n[N1] = 0;
-      Q2n[0] = 0;
-      H1n[N1] = CpCheck;
-      // Tiny realistic O-ring/LLDPE viscoelastic bleed so trapped pressure settles cleanly
-      H2n[0] = Math.max(-9.2, CmCheck - 0.0018 * (H2[0] - hRes));
+      Q1[N1] = 0; Q2n[0] = 0;
+      H1[N1] = CpCheck;
+      H2n[0] = Math.max(-9.2, CmCheck - 0.0009 * (H2[0] - hRes));
     }
 
-    // V-K valve right boundary (Reach 2 node N2)
-    const CpV = H2[N2 - 1] + B * Q2[N2 - 1] - R * Q2[N2 - 1] * Math.abs(Q2[N2 - 1]);
+    // V-K valve right boundary
+    const CpV = H2[N2 - 1] + B * Q2[N2 - 1] - R2 * Q2[N2 - 1] * Math.abs(Q2[N2 - 1]);
     if (tau < 1e-4) {
       Q2n[N2] = 0;
       H2n[N2] = Math.max(-9.2, CpV);
@@ -190,43 +203,50 @@ function solveVk(scenarioId, params) {
       H2n[N2] = CpV - B * qV;
     }
 
-    H1.set(H1n); Q1.set(Q1n); H2.set(H2n); Q2.set(Q2n);
+    H2.set(H2n); Q2.set(Q2n);
 
-    // Structural forces (N) from transient pressure differential over 1/4" branch & seat bore
-    const dpSplitPa = Math.max(-pHouse, (H2[1] - hRes) * RHO * 9.81);
-    const dpVkPa = Math.max(-pHouse, (H2[N2] - hRes) * RHO * 9.81);
+    // Physical hydraulic thrust vectors (N):
+    // Water-split turns flow 90° from -Y (ASSE stub) into +X (to V-K), so surge kicks the tee toward (-Y, -X)!
+    const dpSplitPa = (H2[3] - hRes) * RHO * 9.81;
+    const dpVkPa = (H2[N2] - hRes) * RHO * 9.81;
     const dpAssePa = (H2[0] - H1[N1]) * RHO * 9.81;
-    // Effective bend thrust (2*P*A at 90° tee/elbow + solenoid plunger seat impact)
-    const fSplit = dpSplitPa * (2.2 * AREA);
-    const fVk = dpVkPa * (2.0 * AREA) + (!sc.opening && Math.abs(t - (tEvent + tAct)) < 0.002 ? 6.5 : 0);
-    const fAsse = dpAssePa * (2.2 * AREA);
 
-    // Semi-implicit Euler step for 3-DOF oscillators (displacement in mm)
-    const aSplit = (fSplit / kSplit - xSplit) * wSplit * wSplit - 2 * zSplit * wSplit * vSplit;
-    vSplit += aSplit * dt; xSplit += vSplit * dt;
-    const aVk = (fVk / kVk - xVk) * wVk * wVk - 2 * zVk * wVk * vVk;
-    vVk += aVk * dt; xVk += vVk * dt;
-    const aAsse = (fAsse / kAsse - xAsse) * wAsse * wAsse - 2 * zAsse * wAsse * vAsse;
-    vAsse += aAsse * dt; xAsse += vAsse * dt;
+    const fxSplit = -dpSplitPa * (1.25 * AREA);
+    const fySplit = -dpSplitPa * (1.45 * AREA);
+    // V-K turns flow 90° from +X (`tee-fold`) down into -Z (`vk-solenoid` top port) + plunger seat shock
+    const fxVk = dpVkPa * (1.35 * AREA) + (!sc.opening && Math.abs(t - (tEvent + tAct)) < 0.002 ? 5.5 : 0);
+    // ASSE check slam kicks along +Y toward rear wall bulkhead
+    const fyAsse = dpAssePa * (1.6 * AREA);
+
+    const axS = (fxSplit / kSplit - xSplit) * wSplit * wSplit - 2 * zSplit * wSplit * vSplit;
+    vSplit += axS * dt; xSplit += vSplit * dt;
+    const ayS = (fySplit / kSplit - ySplit) * wSplit * wSplit - 2 * zSplit * wSplit * vySplit;
+    vySplit += ayS * dt; ySplit += vySplit * dt;
+    const axV = (fxVk / kVk - xVk) * wVk * wVk - 2 * zVk * wVk * vVk;
+    vVk += axV * dt; xVk += vVk * dt;
+    const ayA = (fyAsse / kAsse - yAsse) * wAsse * wAsse - 2 * zAsse * wAsse * vyAsse;
+    vyAsse += ayA * dt; yAsse += vyAsse * dt;
   }
 
-  const yMax = Math.max(185, Math.ceil((peakVkPsi + 15) / 20) * 20);
+  const yMax = Math.max(180, Math.ceil((peakVkPsi + 18) / 20) * 20);
   return {
     sc,
     frames,
     tTotalMs: tTotal * 1000,
-    cycleSec: 5.2,
+    cycleSec: 5.4,
     peakVkPsi,
     peakSplitPsi,
     trappedPsi,
     peakSplitMm,
     peakVkMm,
+    peakColletN,
     pHousePsi,
-    tActMs: tAct * 1000,
+    limited,
+    cutaway: !!params.cutaway,
     markers: [
-      { label: "Steady", progress: 0.06 },
-      { label: sc.opening ? "Valve opens" : "Hammer peak", progress: clamp(peakTMs / (tTotal * 1000), 0.14, 0.55) },
-      { label: sc.opening ? "Flow settles" : "Trapped pocket", progress: 0.85 },
+      { label: "Steady", progress: 0.05 },
+      { label: sc.opening ? "Valve opens" : "Hammer peak", progress: clamp(peakTMs / (tTotal * 1000), 0.14, 0.50) },
+      { label: sc.opening ? "Flow settles" : "Trapped pocket", progress: 0.86 },
     ],
     chart: {
       title: "Line pressure vs. time (psi)",
@@ -241,221 +261,216 @@ function solveVk(scenarioId, params) {
       ],
     },
     legend: [
-      { color: "#38bdf8", label: "Low / vacuum" },
-      { color: "#3b82f6", label: "House (~60 psi)" },
-      { color: "#fbbf24", label: "100–140 psi" },
+      { color: "#38bdf8", label: "Low / suction" },
+      { color: "#3b82f6", label: "House (~58 psi)" },
+      { color: "#fbbf24", label: "100–145 psi" },
       { color: "#f43f5e", label: ">150 psi surge" },
     ],
     facts: [
-      { source: "repo", label: "Refill cycle volume (CLO→CHI)", value: "~330 mL (~1/glass)" },
-      { source: "repo", label: "Internal deck run (ASSE→V-K)", value: "0.30 m · 1/4″ LLDPE" },
-      { source: "repo", label: "Upstream check valve", value: "Multiplex ASSE 1022" },
-      { source: "model", label: "Wave speed (1/4″ LLDPE)", value: `${WAVE_A} m/s` },
-      { source: "model", label: "House tap / close time", value: `${pHousePsi.toFixed(0)} psi · ${(tAct * 1000).toFixed(0)} ms` },
+      { source: "repo", label: "Geometry source", value: "enclosure-assembly.step" },
+      { source: "repo", label: "Refill cycle (CLO→CHI)", value: "~338 mL (~1/glass)" },
+      { source: "repo", label: "Upstream check / split", value: "Multiplex 1022 → PP0208E" },
+      { source: "repo", label: "1/4″ collet pressure area", value: "31.7 mm² (OD 6.35 mm)" },
+      { source: "model", label: "Effective house supply", value: `${pHousePsi.toFixed(0)} psi${limited ? " (45 psi limiter)" : ""}` },
     ],
   };
 }
 
-export async function createSim(root) {
-  // Build Z-up 3D cutaway of the rear deck plumbing: TAP bulkhead -> ASSE 1022 -> PP0208E water-split -> Beduan V-K -> G Ganen suction
-  const deck = new THREE.Mesh(
-    new THREE.BoxGeometry(210, 96, 5),
-    new THREE.MeshStandardMaterial({ color: 0x1a2848, roughness: 0.75, metalness: 0.1 }),
-  );
-  deck.position.set(-4, 6, -24);
-  root.add(deck);
+export async function createSim(root, { signal }) {
+  // GPU cutaway clipping planes slicing open the real ASSE 1022 and Beduan V-K bodies toward the front viewer
+  const asseClip = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 28.8); // slices east half of ASSE open
+  const vkClip = new THREE.Plane(new THREE.Vector3(0, 1, 0), -309.5); // slices front (-Y) face of V-K open
 
-  // Subtle grid lines on rear deck
-  const deckEdge = new THREE.LineSegments(
-    new THREE.EdgesGeometry(deck.geometry),
-    new THREE.LineBasicMaterial({ color: 0x4768b0, transparent: true, opacity: 0.55 }),
-  );
-  deckEdge.position.copy(deck.position);
-  root.add(deckEdge);
+  // Load REAL published CAD parts straight from enclosure-assembly.step at their exact installed coordinates!
+  const parts = await loadAssemblyParts(ASSEMBLY, [
+    // Context deck & mounts
+    { key: "lid", name: "cold-core/foam-cap-lid-top", opacity: 0.34, color: 0x3b5288, preserveColor: false },
+    { key: "pump", name: "cold-core/g-ganen-pump", opacity: 0.45, color: 0x64748b, preserveColor: false },
+    { key: "pumpCap", name: "cold-core/pump-snap-cap", opacity: 0.35, color: 0x475569, preserveColor: false },
+    { key: "bulkhead", name: "bulkhead-water" },
+    { key: "gagira", name: "gagira-coupling", metalness: 0.65, roughness: 0.32 },
+    { key: "asseCap", name: "asse-snap-cap", opacity: 0.32, color: 0x475569, preserveColor: false },
+    { key: "asseDrain", name: "asse-drain-adapter", opacity: 0.72 },
+    { key: "reg", name: "flow-regulator", opacity: 0.78 },
+    { key: "regCap", name: "regulator-snap-cap", opacity: 0.30, color: 0x475569, preserveColor: false },
+    // Moving pressurized fitting assemblies
+    { key: "asse", name: "asse1022-assembly", metalness: 0.68, roughness: 0.30, clippingPlanes: [asseClip] },
+    { key: "pi45", name: "jg-pi4512f6s" },
+    { key: "pp06", name: "jg-pp061208w" },
+    { key: "split", name: "water-split", roughness: 0.38 },
+    { key: "teeFold", name: "tee-fold", roughness: 0.40 },
+    { key: "vk", name: "vk-solenoid", roughness: 0.45, clippingPlanes: [vkClip] },
+    { key: "lowValveElb", name: "lower-valve-elbow" },
+    { key: "lowPumpElb", name: "cold-core/lower-pump-elbow" },
+    { key: "suctionRed", name: "cold-core/suction-reducer", opacity: 0.85 },
+    // REAL published CAD tubes (deformed by clamped Hermite coupling + live MOC vertex pressure colors!)
+    { key: "stubTube", name: "tube-above-core-water-split-stub", keepBase: true, vertexColors: true, preserveColor: false, roughness: 0.32 },
+    { key: "vkLinkTube", name: "tube-above-core-tee-vk-link", keepBase: true, vertexColors: true, preserveColor: false, roughness: 0.32 },
+    { key: "regLinkTube", name: "tube-above-core-tee-regulator", keepBase: true, vertexColors: true, preserveColor: false, roughness: 0.32 },
+    { key: "suctionTube", name: "cold-core/suction-tube", keepBase: true, vertexColors: true, preserveColor: false, roughness: 0.35 },
+  ], signal);
 
-  // 1. Upstream supply tube (left -> ASSE 1022) in 3 pressure-colored segments
-  const pipeMats = Array.from({ length: 7 }, () => new THREE.MeshStandardMaterial({
-    color: 0x3b82f6, roughness: 0.35, metalness: 0.08, emissive: 0x000000, emissiveIntensity: 0.28,
-  }));
-  const segSpecs = [
-    [[-108, 12, 8], [-92, 10, 8], [-76, 4, 8]],
-    [[-76, 4, 8], [-64, 0, 8]],
-    [[-46, 0, 8], [-28, 0, 8]],
-    [[-28, 0, 8], [-12, 0, 8]],
-    [[-4, 0, 8], [14, 0, 8]],
-    [[14, 0, 8], [30, 0, 8]],
-    [[54, 0, 8], [76, 0, 8], [94, -8, 4]],
-  ];
-  const pipeMeshes = segSpecs.map((pts, i) => {
-    const m = makeTubeMesh(pts, 3.2, pipeMats[i], 20, 12);
-    root.add(m);
-    return m;
-  });
+  // Organize moving subassemblies so rigid assemblies translate cleanly together
+  const staticGroup = new THREE.Group();
+  for (const k of ["lid", "pump", "pumpCap", "bulkhead", "gagira", "asseCap", "asseDrain", "reg", "regCap", "suctionRed"]) {
+    staticGroup.add(parts[k].group);
+  }
+  root.add(staticGroup);
 
-  // 2. Multiplex ASSE 1022 cutaway group (X = -56)
   const asseGroup = new THREE.Group();
-  asseGroup.position.set(-56, 0, 8);
-  const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a64a, roughness: 0.32, metalness: 0.72 });
-  const brassCutMat = new THREE.MeshStandardMaterial({ color: 0x8f6b28, roughness: 0.45, metalness: 0.55, side: THREE.DoubleSide });
-  // Half-cylinder cutaway body so check poppet inside is visible from front (-Y)
-  const asseShell = new THREE.Mesh(
-    new THREE.CylinderGeometry(11.5, 11.5, 24, 24, 1, false, -Math.PI * 0.15, Math.PI * 1.3),
-    brassMat,
-  );
-  asseShell.rotation.z = Math.PI / 2;
-  const asseCavity = new THREE.Mesh(
-    new THREE.CylinderGeometry(7.2, 7.2, 20, 20, 1, false, -Math.PI * 0.15, Math.PI * 1.3),
-    brassCutMat,
-  );
-  asseCavity.rotation.z = Math.PI / 2;
-  const checkPoppetMat = new THREE.MeshStandardMaterial({ color: 0x34d399, roughness: 0.35, emissive: 0x10b981, emissiveIntensity: 0.3 });
-  const checkPoppet = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 4.2, 5.5, 18), checkPoppetMat);
-  checkPoppet.rotation.z = Math.PI / 2;
-  const ventPort = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 12, 14), brassMat);
-  ventPort.position.set(0, 0, -14);
-  asseGroup.add(asseShell, asseCavity, checkPoppet, ventPort);
+  asseGroup.add(parts.asse.group, parts.pi45.group, parts.pp06.group);
+  // Internal machined ASSE 1022 check poppet & spring right on the ASSE axis (X=28.8, Y=398..430, Z=331.2)
+  const asseInternal = new THREE.Group();
+  const checkPoppetMat = new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x059669, emissiveIntensity: 0.4, roughness: 0.3 });
+  const checkPoppet = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 4.0, 5.5, 20), checkPoppetMat);
+  checkPoppet.position.set(28.8, 412, 331.2);
+  const checkSpring = makeHelixSpring(3.4, 14, 5.5, 0.55, 0xe2e8f0);
+  checkSpring.rotation.x = Math.PI / 2;
+  checkSpring.position.set(28.8, 397, 331.2);
+  asseInternal.add(checkPoppet, checkSpring);
+  asseGroup.add(asseInternal);
   root.add(asseGroup);
 
-  // 3. John Guest PP0208E water-split tee group (X = -8)
   const splitGroup = new THREE.Group();
-  splitGroup.position.set(-8, 0, 8);
-  const acetalMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.42, metalness: 0.05 });
-  const colletMat = new THREE.MeshStandardMaterial({ color: 0xff9152, roughness: 0.38 });
-  const teeRun = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 6.8, 26, 20), acetalMat);
-  teeRun.rotation.z = Math.PI / 2;
-  const teeBranch = new THREE.Mesh(new THREE.CylinderGeometry(6.2, 6.2, 16, 20), acetalMat);
-  teeBranch.position.set(0, 10, 0);
-  teeBranch.rotation.x = Math.PI / 2;
-  const vaStub = makeTubeMesh([[0, 16, 0], [0, 32, 0], [-8, 38, 0]], 3.0, pipeMats[4], 14, 10);
-  for (const sx of [-13.5, 13.5]) {
-    const col = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 5.2, 3.2, 16), colletMat);
-    col.rotation.z = Math.PI / 2;
-    col.position.x = sx;
-    splitGroup.add(col);
-  }
-  splitGroup.add(teeRun, teeBranch, vaStub);
+  splitGroup.add(parts.split.group);
   root.add(splitGroup);
 
-  // 4. Beduan V-K 12V solenoid cutaway group (X = +42)
   const vkGroup = new THREE.Group();
-  vkGroup.position.set(42, 0, 8);
-  const bodyMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.45, metalness: 0.15 });
-  const coilMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.4, metalness: 0.25 });
-  const copperMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.35, metalness: 0.65 });
-  const vkBody = new THREE.Mesh(
-    new THREE.BoxGeometry(26, 18, 18),
-    bodyMat,
+  vkGroup.add(parts.teeFold.group, parts.vk.group, parts.lowValveElb.group, parts.lowPumpElb.group);
+  // Internal V-K solenoid plunger, copper coil winding, return spring & diaphragm right on vk-solenoid's real axis!
+  // vk-solenoid axis: X=77.76, Z=298.68, coil extends along +Y (298..352), ports run Z=328 (inlet) -> Z=269 (outlet)
+  const vkInternal = new THREE.Group();
+  const vkChamberMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, emissive: 0x1d4ed8, emissiveIntensity: 0.35, roughness: 0.25 });
+  const vkChamber = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 5.6, 18, 20), vkChamberMat);
+  vkChamber.rotation.x = Math.PI / 2;
+  vkChamber.position.set(77.76, 307.5, 306.5);
+  const vkPlunger = new THREE.Group();
+  const armature = new THREE.Mesh(
+    new THREE.CylinderGeometry(4.0, 4.0, 22, 18),
+    new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.22 }),
   );
-  vkBody.position.set(0, 4, 0);
-  // Chamber fluid slug visible in front cutaway
-  const chamberMat = new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.25, emissive: 0x1d4ed8, emissiveIntensity: 0.35 });
-  const vkChamber = new THREE.Mesh(new THREE.CylinderGeometry(6.2, 6.2, 14, 20), chamberMat);
-  vkChamber.position.set(0, -1, 0);
-  // Cutaway solenoid coil housing above body (opening faces -Y toward viewer)
-  const coilShell = new THREE.Mesh(
-    new THREE.CylinderGeometry(14.5, 14.5, 24, 24, 1, false, Math.PI * 0.45, Math.PI * 1.15),
-    coilMat,
+  armature.position.set(77.76, 326, 298.7);
+  const diaphragm = new THREE.Mesh(
+    new THREE.CylinderGeometry(5.8, 5.8, 2.8, 20),
+    new THREE.MeshStandardMaterial({ color: 0xff6b35, roughness: 0.6 }),
   );
-  coilShell.rotation.x = Math.PI / 2;
-  coilShell.position.set(0, 0, 22);
-  const winding = new THREE.Mesh(
-    new THREE.CylinderGeometry(11.5, 11.5, 20, 22, 1, false, Math.PI * 0.45, Math.PI * 1.15),
-    copperMat,
-  );
-  winding.rotation.x = Math.PI / 2;
-  winding.position.set(0, 0, 22);
-  // Moving steel plunger + elastomer diaphragm seat
-  const plunger = new THREE.Group();
-  const plungerCore = new THREE.Mesh(
-    new THREE.CylinderGeometry(4.2, 4.2, 19, 18),
-    new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.25, metalness: 0.85 }),
-  );
-  plungerCore.rotation.x = Math.PI / 2;
-  plungerCore.position.set(0, 0, 16);
-  const seatDisk = new THREE.Mesh(
-    new THREE.CylinderGeometry(5.6, 5.6, 3.0, 20),
-    new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.7 }),
-  );
-  seatDisk.rotation.x = Math.PI / 2;
-  seatDisk.position.set(0, 0, 6);
-  plunger.add(plungerCore, seatDisk);
-
-  // Rear tray mounting posts holding V-K
-  const postMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.65 });
-  for (const px of [-9, 9]) {
-    const post = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.6, 22, 12), postMat);
-    post.rotation.x = Math.PI / 2;
-    post.position.set(px, 2, -20);
-    vkGroup.add(post);
-  }
-  vkGroup.add(vkBody, vkChamber, coilShell, winding, plunger);
+  diaphragm.position.set(77.76, 313, 298.7);
+  vkPlunger.add(armature, diaphragm);
+  const vkSpring = makeHelixSpring(4.8, 16, 6, 0.6, 0xf8fafc);
+  vkSpring.rotation.x = -Math.PI / 2;
+  vkSpring.position.set(77.76, 342, 298.7);
+  vkInternal.add(vkChamber, vkPlunger, vkSpring);
+  vkGroup.add(vkInternal);
   root.add(vkGroup);
 
-  // Force impulse arrow at water-split tee
+  // Add the 4 real CAD tubes and bind each with clamped Hermite-beam coupling between its exact port endpoints!
+  for (const k of ["stubTube", "vkLinkTube", "regLinkTube", "suctionTube"]) root.add(parts[k].group);
+
+  const stubCoupled = bindCoupledTube(parts.stubTube.entries, [
+    [28.6, 352.2, 331.0], // s=0: ASSE outlet reducer (jg-pp061208w)
+    [28.4, 311.3, 331.4], // s=1: water-split tee branch collet
+  ]);
+  const vkLinkCoupled = bindCoupledTube(parts.vkLinkTube.entries, [
+    [32.0, 307.8, 333.8], // s=0: water-split east collet
+    [73.6, 307.8, 334.0], // s=1: tee-fold / V-K top inlet
+  ]);
+  const regLinkCoupled = bindCoupledTube(parts.regLinkTube.entries, [
+    [24.8, 307.7, 332.5], // s=0: water-split west collet
+    [-6.8, 307.7, 332.5], // s=1: stationary flow-regulator inlet
+  ]);
+  const suctionCoupled = bindCoupledTube(parts.suctionTube.entries, [
+    [45.6, 335.0, 274.0], // s=0: V-K downstream suction elbow/reducer side
+    [9.6, 334.8, 274.5],  // s=1: stationary G Ganen pump suction barb
+  ]);
+
+  // Subtle force impulse arrow on water-split tee
   const splitArrow = makeForceArrow(0xff9152);
   root.add(splitArrow.group);
 
-  // Flow tracer spheres moving through the line
-  const tracerGeo = new THREE.SphereGeometry(1.7, 10, 10);
-  const tracerMat = new THREE.MeshStandardMaterial({ color: 0xe0f2fe, emissive: 0x38bdf8, emissiveIntensity: 0.65 });
-  const tracers = Array.from({ length: 10 }, () => {
-    const m = new THREE.Mesh(tracerGeo, tracerMat);
-    root.add(m);
-    return m;
-  });
-
+  // Reusable displacement vectors
+  const vZero = new THREE.Vector3(0, 0, 0);
+  const dAsse = new THREE.Vector3();
+  const dSplit = new THREE.Vector3();
+  const dVk = new THREE.Vector3();
+  const bowStub = new THREE.Vector3();
+  const bowVkLink = new THREE.Vector3();
   const tmpColor = new THREE.Color();
+
+  // Helper to evaluate continuous Reach 2 pressure along s in [0, 1]
+  function sampleReach2(r2Psi, s) {
+    const pos = clamp(s, 0, 1) * (r2Psi.length - 1);
+    const i0 = Math.floor(pos);
+    const i1 = Math.min(r2Psi.length - 1, i0 + 1);
+    return lerp(r2Psi[i0], r2Psi[i1], pos - i0);
+  }
+
   return {
     scenarios: SCENARIOS,
     cameras: CAMERAS,
     params: PARAMS,
-    exaggerationLabel: "5× Motion",
+    exaggerationLabel: "4× Motion",
     solve: solveVk,
     update(sol, progress, { exaggerated }) {
       const idx = clamp(Math.floor(progress * (sol.frames.length - 1)), 0, sol.frames.length - 1);
       const f = sol.frames[idx];
-      const scale = exaggerated ? 5 : 1;
+      const scale = exaggerated ? 4.0 : 1.0;
 
-      // Update pipe segment colors from real MOC nodal pressures
-      for (let i = 0; i < 6; i++) {
-        pressureColor(f.pipePsi[Math.min(i + 1, f.pipePsi.length - 1)], 0, 185, tmpColor);
-        pipeMats[i].color.copy(tmpColor);
-        pipeMats[i].emissive.copy(tmpColor);
-        pipeMats[i].emissiveIntensity = f.pipePsi[Math.min(i + 1, f.pipePsi.length - 1)] > 110 ? 0.45 : 0.18;
-      }
-      pressureColor(f.pDownPsi, 0, 185, tmpColor);
-      pipeMats[6].color.copy(tmpColor);
-      pipeMats[6].emissive.copy(tmpColor);
-      pressureColor(f.pVkPsi, 0, 185, tmpColor);
-      chamberMat.color.copy(tmpColor);
-      chamberMat.emissive.copy(tmpColor);
+      // Toggle GPU cutaway planes cleanly on ASSE 1022 and Beduan V-K
+      const cutOn = sol.cutaway;
+      for (const e of parts.asse.entries) e.mat.clippingPlanes = cutOn ? [asseClip] : [];
+      for (const e of parts.vk.entries) e.mat.clippingPlanes = cutOn ? [vkClip] : [];
+      asseInternal.visible = cutOn;
+      vkInternal.visible = cutOn;
 
-      // Animate ASSE check poppet & V-K solenoid plunger
-      checkPoppet.position.x = f.checkClosed ? -3.4 : 2.8;
+      // Rigid assembly displacements (exact physical directions in machine space!)
+      dAsse.set(0, f.yAsse * scale, 0);
+      dSplit.set(f.xSplit * scale, f.ySplit * scale, 0);
+      dVk.set(f.xVk * scale, 0, -Math.abs(f.xVk) * scale * 0.25);
+
+      asseGroup.position.copy(dAsse);
+      splitGroup.position.copy(dSplit);
+      vkGroup.position.copy(dVk);
+
+      // Update EVERY real CAD tube with clamped Hermite coupling (0.000 mm end-gap!) + continuous MOC wave color!
+      const dpNorm = clamp((f.pSplitPsi - sol.pHousePsi) / 140, -0.5, 1.4);
+      bowStub.set(-dpNorm * (exaggerated ? 0.9 : 0.12), 0, dpNorm * (exaggerated ? 0.6 : 0.08));
+      bowVkLink.set(0, -dpNorm * (exaggerated ? 0.8 : 0.1), dpNorm * (exaggerated ? 0.7 : 0.09));
+
+      stubCoupled.update(dAsse, dSplit, (s, out) => {
+        pressureColor(sampleReach2(f.r2Psi, s * 0.5), 0, 185, out);
+      }, bowStub);
+
+      vkLinkCoupled.update(dSplit, dVk, (s, out) => {
+        pressureColor(sampleReach2(f.r2Psi, 0.5 + s * 0.5), 0, 185, out);
+      }, bowVkLink);
+
+      regLinkCoupled.update(dSplit, vZero, (s, out) => {
+        pressureColor(lerp(f.pSplitPsi, f.pSplitPsi * 0.96, s), 0, 185, out);
+      });
+
+      suctionCoupled.update(dVk, vZero, (s, out) => {
+        pressureColor(lerp(f.pDownPsi, Math.max(2, f.pDownPsi - 2), s), 0, 185, out);
+      });
+
+      // Animate internal ASSE check poppet & V-K solenoid plunger + spring compression
+      checkPoppet.position.y = f.checkClosed ? 415.5 : 408.5;
       checkPoppetMat.color.setHex(f.checkClosed ? 0xf87171 : 0x34d399);
       checkPoppetMat.emissive.setHex(f.checkClosed ? 0xdc2626 : 0x059669);
-      plunger.position.z = f.tau * 7.2;
+      checkSpring.scale.z = f.checkClosed ? 1.12 : 0.78;
 
-      // Apply structural modal displacement
-      splitGroup.position.set(-8 + f.xSplit * scale * 0.7, f.xSplit * scale * 0.45, 8 + Math.abs(f.xSplit) * scale * 0.25);
-      vkGroup.position.set(42 + f.xVk * scale, 0, 8 + f.xVk * scale * 0.25);
-      asseGroup.position.set(-56 + f.xAsse * scale, 0, 8);
+      vkPlunger.position.y = f.tau * 5.2; // retracts into coil (+Y) when energized
+      vkSpring.scale.z = 1.0 - f.tau * 0.32;
+      pressureColor(f.pVkPsi, 0, 185, tmpColor);
+      vkChamberMat.color.copy(tmpColor);
+      vkChamberMat.emissive.copy(tmpColor);
 
-      // Impulse arrow on water-split tee
-      const arrowLen = Math.min(36, Math.abs(f.pSplitPsi - sol.pHousePsi) * 0.28);
+      // Thrust vector on the real PP0208E water-split tee
+      const arrowLen = Math.min(28, Math.abs(f.pSplitPsi - sol.pHousePsi) * 0.22);
       splitArrow.set(
-        new THREE.Vector3(splitGroup.position.x, splitGroup.position.y - 8, splitGroup.position.z + 10),
-        new THREE.Vector3(f.pSplitPsi >= sol.pHousePsi ? 1 : -1, 0, 0.3),
+        new THREE.Vector3(28.4 + dSplit.x, 313 + dSplit.y, 344.5),
+        new THREE.Vector3(f.pSplitPsi >= sol.pHousePsi ? -0.7 : 0.7, f.pSplitPsi >= sol.pHousePsi ? -0.7 : 0.7, 0.15),
         arrowLen,
       );
-
-      // Flow tracers advecting proportional to flow velocity
-      const flowShift = (progress * 12 * (f.qLpm / 3.0)) % 1;
-      tracers.forEach((m, i) => {
-        const u = (i / tracers.length + flowShift) % 1;
-        m.position.set(lerp(-102, 86, u), 0, 8);
-        m.visible = f.qLpm > 0.15;
-      });
 
       let phase;
       if (f.tMs < 15) phase = { label: sol.sc.opening ? "STATIC CLOSED" : "STEADY REFILL", tone: "ok" };
@@ -464,20 +479,20 @@ export async function createSim(root) {
       else if (sol.sc.opening && f.pVkPsi < sol.pHousePsi - 15) phase = { label: "INLET RAREFACTION", tone: "warn" };
       else phase = { label: f.checkClosed ? "LOCKED SETTLE" : "FLOW RING-DOWN", tone: "ok" };
 
-      const ratingNote = sol.peakVkPsi > 150
-        ? `<strong>Above 150 psi LLDPE rating:</strong> Multiplex ASSE 1022 slams shut on reversal and traps <strong>${sol.trappedPsi.toFixed(0)} psi</strong> inside the PP0208E water-split pocket (peak ${sol.peakVkPsi.toFixed(0)} psi). Lowering house pressure via an inlet limiter pulls the entire surge inside spec.`
-        : `<strong>Inside 150 psi rating:</strong> Peak hits <strong>${sol.peakVkPsi.toFixed(0)} psi</strong> at V-K with <strong>${sol.trappedPsi.toFixed(0)} psi</strong> held downstream of ASSE 1022. Water-split tee kicks ${sol.peakSplitMm.toFixed(2)} mm.`;
+      const note = sol.peakVkPsi > 150
+        ? `<strong>Above 150 psi LLDPE rating:</strong> Multiplex ASSE 1022 locks on reversal, trapping <strong>${sol.trappedPsi.toFixed(0)} psi</strong> in the PP0208E water-split pocket (peak ${sol.peakVkPsi.toFixed(0)} psi, ${sol.peakColletN.toFixed(1)} N collet push). Toggle <strong>45 psi Limiter</strong> to test the inlet pressure-limiting valve mitigation.`
+        : `<strong>Inside 150 psi rating${sol.limited ? " (45 psi limiter ON)" : ""}:</strong> Peak hits <strong>${sol.peakVkPsi.toFixed(0)} psi</strong> at V-K with <strong>${sol.trappedPsi.toFixed(0)} psi</strong> held downstream of ASSE 1022 (${sol.peakColletN.toFixed(1)} N collet load, ${sol.peakSplitMm.toFixed(2)} mm tee flex).`;
 
       return {
         phase,
         timeLabel: `${f.tMs.toFixed(1)} ms`,
-        note: ratingNote,
+        note,
         kpis: [
           {
             label: "V-K inlet",
             value: `${f.pVkPsi.toFixed(0)} psi`,
             sub: `Peak ${sol.peakVkPsi.toFixed(0)} psi`,
-            tone: f.pVkPsi > 150 ? "alert" : f.pVkPsi > 115 ? "warn" : "",
+            tone: f.pVkPsi > 150 ? "alert" : f.pVkPsi > 115 ? "warn" : "ok",
           },
           {
             label: "Water-split pocket",
@@ -486,9 +501,9 @@ export async function createSim(root) {
             tone: f.pSplitPsi > 150 ? "alert" : f.checkClosed && f.pSplitPsi > sol.pHousePsi + 15 ? "warn" : "ok",
           },
           {
-            label: "Tee / V-K kick",
-            value: `${Math.abs(f.xSplit).toFixed(2)} mm`,
-            sub: `Peak ${sol.peakSplitMm.toFixed(2)} / ${sol.peakVkMm.toFixed(2)} mm`,
+            label: "Collet / tee flex",
+            value: `${f.colletLoadN.toFixed(1)} N`,
+            sub: `Tee ${Math.hypot(f.xSplit, f.ySplit).toFixed(2)} mm · V-K ${Math.abs(f.xVk).toFixed(2)} mm`,
           },
           {
             label: "Fill flow",

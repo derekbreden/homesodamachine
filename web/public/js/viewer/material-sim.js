@@ -102,11 +102,12 @@ export function mountMaterialSim(wrapper, material, entries, catalog, initialOpt
   const timeReadout = el("span", "sim-time-readout", "0.0 ms");
   const speedBtn = el("button", "sim-aux-btn", "1×");
   speedBtn.type = "button"; speedBtn.title = "Cycle playback speed";
+  const quickToggleHost = el("div", "sim-controls-row");
   const exagBtn = el("button", "sim-aux-btn", "Exaggerate");
   exagBtn.type = "button"; exagBtn.hidden = true;
   const resetCamBtn = el("button", "sim-aux-btn", "Reset view");
   resetCamBtn.type = "button";
-  transport.append(playBtn, scrubWrap, timeReadout, speedBtn, exagBtn, resetCamBtn);
+  transport.append(playBtn, scrubWrap, timeReadout, speedBtn, quickToggleHost, exagBtn, resetCamBtn);
 
   host.append(head, body, transport);
   wrapper.append(host);
@@ -114,6 +115,7 @@ export function mountMaterialSim(wrapper, material, entries, catalog, initialOpt
   // Shared WebGL renderer & OrbitControls for the Sim view
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.localClippingEnabled = true;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   const canvas = renderer.domElement;
@@ -250,7 +252,33 @@ export function mountMaterialSim(wrapper, material, entries, catalog, initialOpt
 
   function renderParams(defs = []) {
     paramList.replaceChildren();
+    quickToggleHost.replaceChildren();
     for (const def of defs) {
+      if (def.type === "toggle") {
+        const makeBtn = (cls) => {
+          const btn = el("button", cls, def.label);
+          btn.type = "button";
+          btn.setAttribute("aria-pressed", String(!!paramValues[def.id]));
+          return btn;
+        };
+        const sync = () => {
+          const on = !!paramValues[def.id];
+          for (const b of buttons) b.setAttribute("aria-pressed", String(on));
+          recompute();
+        };
+        const buttons = [];
+        const drawerBtn = makeBtn("sim-aux-btn");
+        buttons.push(drawerBtn);
+        drawerBtn.addEventListener("click", () => { paramValues[def.id] = !paramValues[def.id]; sync(); });
+        paramList.append(drawerBtn);
+        if (def.quick) {
+          const qBtn = makeBtn("sim-aux-btn");
+          buttons.push(qBtn);
+          qBtn.addEventListener("click", () => { paramValues[def.id] = !paramValues[def.id]; sync(); });
+          quickToggleHost.append(qBtn);
+        }
+        continue;
+      }
       const row = el("label", "sim-param");
       const top = el("span", "sim-param-top");
       const valText = el("strong", "", def.format ? def.format(paramValues[def.id]) : String(paramValues[def.id]));

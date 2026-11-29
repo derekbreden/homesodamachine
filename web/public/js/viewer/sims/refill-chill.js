@@ -1,14 +1,15 @@
-// 4-glass morning pour, 338 mL water-inlet jet refill, CO2 headspace compression & temperature simulation.
+// High-fidelity 4-glass pour, 1/16" water-inlet jet refill & chill simulation on real cold-core-assembly CAD meshes.
 import * as THREE from "three";
-import { clamp, lerp, makeTubeMesh, pressureColor, tempColor } from "./common.js";
+import { clamp, lerp, loadAssemblyParts, pressureColor, tempColor } from "./common.js";
 
-const VOL_GLASS_ML = 355.0; // 12 US fl oz
-const VOL_REFILL_ML = 338.0; // CLO (67.1 mm) -> CHI (95.25 mm) in 123.7 mm ID 5" OD vessel
-const VOL_TANK_TOTAL_ML = 1526.0; // ~654 mL low + 872 mL headspace (carbonation-plan-b.md)
+const ASSEMBLY = "cold-core-layout/cold-core-assembly.step";
+const VOL_GLASS_ML = 355.0;
+const VOL_REFILL_ML = 338.0; // CLO (67.1 mm) -> CHI (95.25 mm)
+const VOL_TANK_TOTAL_ML = 1526.0;
 const V_LIQ_LOW = 654.0;
-const V_LIQ_HIGH = V_LIQ_LOW + VOL_REFILL_ML; // 992 mL
-const P_CO2_FEED_PSI = 43.5; // WR1105 3-bar preset
-const PUMP_CUTOUT_PSI = 100.0; // G Ganen nominal switch cutout
+const V_LIQ_HIGH = V_LIQ_LOW + VOL_REFILL_ML;
+const P_CO2_FEED_PSI = 43.5; // WR1105 3 bar preset
+const PUMP_CUTOUT_PSI = 100.0;
 
 const SCENARIOS = [
   { id: "morning_four", label: "Morning 4-Glass", airBias: 0, cadenceSec: 55 },
@@ -16,22 +17,22 @@ const SCENARIOS = [
   { id: "back_to_back", label: "Rapid Party Pours", airBias: 6, cadenceSec: 28 },
 ];
 
+// Cameras in cold-core-assembly coordinates (carbonator centered at X=0, Y=0, Z≈32..195)
 const CAMERAS = [
-  { id: "vessel", label: "Carbonator", pos: [205, -285, 132], target: [26, 0, 96] },
-  { id: "jet", label: "1/16″ Inlet Jet", pos: [115, -165, 175], target: [6, 0, 142] },
-  { id: "system", label: "Full Pour + Glass", pos: [265, -345, 155], target: [48, 0, 88] },
+  { id: "vessel", label: "Carbonator Cutaway", pos: [215, -245, 138], target: [8, 0, 108] },
+  { id: "jet", label: "1/16″ Inlet Jet", pos: [118, -148, 198], target: [0, -12, 162] },
+  { id: "system", label: "Core + Glass", pos: [285, -315, 162], target: [42, 0, 102] },
 ];
 
 const PARAMS = [
   { id: "airPct", label: "Headspace air buildup", min: 0, max: 30, step: 1, value: 5, format: (v) => `${v}%` },
   { id: "tapTempC", label: "Incoming tap water temp", min: 10, max: 26, step: 0.5, value: 20, format: (v) => `${v.toFixed(1)} °C` },
   { id: "umbilicalM", label: "Umbilical length (Glass 1 warm slug)", min: 0.6, max: 1.6, step: 0.05, value: 1.54, format: (v) => `${v.toFixed(2)} m` },
+  { id: "cutaway", type: "toggle", quick: true, label: "Cutaway", value: true },
 ];
 
-// Approximate Weiss/Henry CO2 solubility in volumes of CO2 at pressure P_co2_abs (atm) and temp T (°C)
 function eqVolumes(pCo2Psig, tempC) {
   const pAbsAtm = (Math.max(0, pCo2Psig) + 14.3) / 14.696;
-  // ~1.71 vol/atm at 0°C, decaying exponentially with T (exact match to ~4.3 vol at 43.5 psig, 2°C)
   const kHenry = 1.72 * Math.exp(-0.0325 * tempC);
   return kHenry * pAbsAtm;
 }
@@ -43,7 +44,6 @@ function solveRefillChill(scenarioId, params) {
   const umbM = params.umbilicalM ?? 1.54;
   const roomC = 22.5;
 
-  // 4-glass sequence: each glass = 8 s pour (draws 355 mL), then 9 s refill (338 mL through 1/16" jet), then recovery gap
   const pourDur = 8.0;
   const refillDur = 9.0;
   const totalSec = sc.cadenceSec * 4;
@@ -52,11 +52,10 @@ function solveRefillChill(scenarioId, params) {
 
   let liqMl = V_LIQ_HIGH;
   let tankTempC = 2.0;
+  let topLayerTempC = 2.0; // thermal stratification: warm refill enters at top before mixing downward
   let headPsi = P_CO2_FEED_PSI;
-  // Starting morning carbonation after overnight soak (92% of partial-pressure equilibrium)
   const effCo2Psi0 = Math.max(5, P_CO2_FEED_PSI * (1 - airPct / 100));
   let tankVols = eqVolumes(effCo2Psi0, tankTempC) * 0.92;
-  let glassNum = 0;
   let glassFillFrac = 0;
   let lastGlassTempC = 2.0;
   let lastGlassVols = tankVols * 0.78;
@@ -64,7 +63,7 @@ function solveRefillChill(scenarioId, params) {
   let maxGlassTempC = 0;
   let minGlassVols = 99;
   const glassSummaries = [];
-  let g1WarmLeftMl = (umbM * 14.7 + 26.0); // 1/4" LLDPE 14.7 mL/m + meter + gooseneck standing volume
+  let g1WarmLeftMl = umbM * 14.7 + 26.0;
 
   const frames = [];
   for (let s = 0; s <= steps; s++) {
@@ -73,49 +72,45 @@ function solveRefillChill(scenarioId, params) {
     const localT = t - cycleIdx * sc.cadenceSec;
     const pouring = localT >= 2 && localT < 2 + pourDur;
     const refilling = localT >= 2 + pourDur + 1 && localT < 2 + pourDur + 1 + refillDur;
-    glassNum = cycleIdx + 1;
+    const glassNum = cycleIdx + 1;
 
     if (pouring) {
       const dVol = (VOL_GLASS_ML / pourDur) * dt;
       liqMl = Math.max(V_LIQ_LOW - 25, liqMl - dVol);
-      // WR1105 feeds CO2 to hold tank near 43.5 psig during dispense
       headPsi += (P_CO2_FEED_PSI - headPsi) * 0.35;
       glassFillFrac = clamp((localT - 2) / pourDur, 0, 1);
 
-      // Compute poured drink temperature (Glass 1 includes warm umbilical slug + Westbrass brass heat)
       const warmFrac = cycleIdx === 0 ? clamp(g1WarmLeftMl / VOL_GLASS_ML, 0, 0.35) : 0.03;
       if (cycleIdx === 0) g1WarmLeftMl = Math.max(0, g1WarmLeftMl - dVol);
       const brassDelta = cycleIdx === 0 ? 1.55 : 0.35;
-      const inGlassTemp = tankTempC * (1 - warmFrac) + roomC * warmFrac + brassDelta + 1.2; // +1.2°C glass heat
-      // Dispense CO2 loss (~20% across poppet + glass fall, slightly more when warmer)
+      // Bottom outlet draws the colder bottom bath first
+      const drawTemp = lerp(tankTempC, Math.min(tankTempC, 2.5), 0.3);
+      const inGlassTemp = drawTemp * (1 - warmFrac) + roomC * warmFrac + brassDelta + 1.2;
       const retain = clamp(0.81 - 0.009 * Math.max(0, inGlassTemp - 3), 0.62, 0.82);
       lastGlassTempC = inGlassTemp;
       lastGlassVols = tankVols * retain;
       if (lastGlassTempC > maxGlassTempC) maxGlassTempC = lastGlassTempC;
       if (lastGlassVols < minGlassVols) minGlassVols = lastGlassVols;
-      if (localT + dt >= 2 + pourDur) {
-        glassSummaries[cycleIdx] = { tempC: lastGlassTempC, vols: lastGlassVols };
-      }
+      if (localT + dt >= 2 + pourDur) glassSummaries[cycleIdx] = { tempC: lastGlassTempC, vols: lastGlassVols };
+      topLayerTempC += (tankTempC - topLayerTempC) * 0.15;
     } else if (refilling) {
       const dVol = (VOL_REFILL_ML / refillDur) * dt;
       const prevGasMl = VOL_TANK_TOTAL_ML - liqMl;
       liqMl = Math.min(V_LIQ_HIGH, liqMl + dVol);
       const nextGasMl = VOL_TANK_TOTAL_ML - liqMl;
-      // Headspace compression: non-condensable air compresses strictly (PV=const), CO2 partially absorbs (~48% jet uptake)
       const compRatio = prevGasMl / Math.max(200, nextGasMl);
       const pAbs = headPsi + 14.3;
       const effComp = 1 + (compRatio - 1) * (0.52 + 0.45 * (airPct / 100));
       headPsi = clamp(pAbs * effComp - 14.3, P_CO2_FEED_PSI, 112);
 
-      // Energy balance: warm tap mixes into chilled tank water (carbonation-plan-b.md: 338 mL @ 20°C into 654 mL @ 2°C -> 8.1°C)
       tankTempC = (tankTempC * (liqMl - dVol) + tapTempC * dVol) / liqMl;
-      // Jet CO2 transfer: incoming tap absorbs ~50% of equilibrium at current CO2 partial pressure
+      topLayerTempC = lerp(topLayerTempC, Math.min(tapTempC, tankTempC + 5.5), 0.35);
       const pCo2Part = Math.max(5, headPsi * (1 - airPct / 100));
       const jetVols = eqVolumes(pCo2Part, tankTempC) * 0.50;
       tankVols = (tankVols * (liqMl - dVol) + jetVols * dVol) / liqMl;
     } else {
-      // Coil refrigeration pull-down (~42 W net into 1 L water -> ~0.010 °C/s -> ~0.6 °C/min) + slow surface absorption
       tankTempC = Math.max(2.0, tankTempC - (tankTempC - 2.0) * 0.011 * dt);
+      topLayerTempC += (tankTempC - topLayerTempC) * 0.06 * dt;
       headPsi += (P_CO2_FEED_PSI - headPsi) * (0.045 * dt);
       const pCo2Part = Math.max(5, headPsi * (1 - airPct / 100));
       const eqV = eqVolumes(pCo2Part, tankTempC);
@@ -124,38 +119,19 @@ function solveRefillChill(scenarioId, params) {
     }
 
     if (headPsi > peakHeadPsi) peakHeadPsi = headPsi;
-    // Float height between CLO (67.1 mm) and CHI (95.25 mm)
     const levelFrac = clamp((liqMl - V_LIQ_LOW) / VOL_REFILL_ML, 0, 1);
     const floatMm = lerp(67.1, 95.25, levelFrac);
 
     frames.push({
-      tSec: t,
-      glassNum,
-      pouring,
-      refilling,
-      liqMl,
-      floatMm,
-      levelFrac,
-      headPsi,
-      tankTempC,
-      tankVols,
-      glassFillFrac,
-      lastGlassTempC,
-      lastGlassVols,
+      tSec: t, glassNum, pouring, refilling, liqMl, floatMm, levelFrac,
+      headPsi, tankTempC, topLayerTempC, tankVols, glassFillFrac, lastGlassTempC, lastGlassVols,
     });
   }
 
   return {
-    sc,
-    frames,
-    totalSec,
-    airPct,
-    tapTempC,
-    umbM,
-    peakHeadPsi,
-    maxGlassTempC,
-    minGlassVols,
-    glassSummaries,
+    sc, frames, totalSec, airPct, tapTempC, umbM,
+    peakHeadPsi, maxGlassTempC, minGlassVols, glassSummaries,
+    cutaway: !!params.cutaway,
     cycleSec: 9.0,
     markers: [
       { label: "Glass 1", progress: 0.05 },
@@ -175,109 +151,113 @@ function solveRefillChill(scenarioId, params) {
       ],
     },
     legend: [
-      { color: "#38bdf8", label: "2 °C cold soda" },
-      { color: "#f59e0b", label: "8–12 °C refill mix" },
+      { color: "#38bdf8", label: "2 °C cold core" },
+      { color: "#f59e0b", label: "Warm refill mix" },
       { color: "#ff9152", label: "Compressed headspace" },
       { color: "#34d399", label: "CLO / CHI reeds" },
     ],
     facts: [
-      { source: "repo", label: "Vessel & refill band (CLO→CHI)", value: "5″ OD · 67.1–95.25 mm (338 mL)" },
+      { source: "repo", label: "Geometry source", value: "cold-core-assembly.step" },
+      { source: "repo", label: "Vessel & refill band", value: "5″ OD 316L · 67.1–95.25 mm (338 mL)" },
       { source: "repo", label: "Headspace / CO₂ preset", value: "872→534 mL · 43.5 psig" },
-      { source: "repo", label: "Water-inlet jet / pump cutout", value: "1/16″ cap · ~100 psi" },
+      { source: "repo", label: "Water-inlet jet / cutout", value: "1/16″ drilled cap · ~100 psi" },
       { source: "model", label: "Headspace air / tap temp", value: `${airPct.toFixed(0)}% air · ${tapTempC.toFixed(1)} °C` },
     ],
   };
 }
 
-export async function createSim(root) {
-  // Vertical 5" OD (R = 63.5 mm) × 195 mm 316L stainless carbonator cutaway (opening faces -Y/+X viewer!)
-  const ssMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.3, metalness: 0.78, side: THREE.DoubleSide });
-  const vesselWall = new THREE.Mesh(
-    new THREE.CylinderGeometry(63.5, 63.5, 195, 32, 1, true, Math.PI * 0.55, Math.PI * 1.12),
-    ssMat,
-  );
-  vesselWall.rotation.x = Math.PI / 2;
-  vesselWall.position.set(0, 0, 97.5);
-  const topCap = new THREE.Mesh(new THREE.CylinderGeometry(63.5, 63.5, 6.4, 32), ssMat);
-  topCap.rotation.x = Math.PI / 2;
-  topCap.position.set(0, 0, 196);
-  const botCap = new THREE.Mesh(new THREE.CylinderGeometry(63.5, 63.5, 6.4, 32), ssMat);
-  botCap.rotation.x = Math.PI / 2;
-  botCap.position.set(0, 0, 0);
-  root.add(vesselWall, topCap, botCap);
+export async function createSim(root, { signal }) {
+  // GPU cutaway clipping plane slicing open the front (-Y) face of the real 316L vessel, copper coil & foam shell!
+  const cutPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 4.0);
 
-  // Wrapped copper evaporator coil around vessel exterior (kept on back/flanks so cutaway stays clear)
-  const copperMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.34, metalness: 0.72 });
-  for (let t = 0; t < 5; t++) {
-    const turnPts = [];
-    for (let k = 0; k <= 28; k++) {
-      const ang = 0.05 + (k / 28) * Math.PI * 1.15;
-      turnPts.push([Math.cos(ang) * 67.5, Math.sin(ang) * 67.5, 24 + t * 32 + (k / 28) * 10]);
-    }
-    root.add(makeTubeMesh(turnPts, 3.1, copperMat, 28, 10));
-  }
+  // Load ALL real carbonator & cold-core parts straight from cold-core-assembly.step!
+  const parts = await loadAssemblyParts(ASSEMBLY, [
+    { key: "shell", name: "foam-shell", opacity: 0.16, color: 0x3b5288, preserveColor: false, clippingPlanes: [cutPlane] },
+    { key: "tube", name: "carbonator-tube", color: 0x94a3b8, preserveColor: false, metalness: 0.78, roughness: 0.28, clippingPlanes: [cutPlane] },
+    { key: "capBot", name: "endcap-bottom", color: 0x94a3b8, preserveColor: false, metalness: 0.78, roughness: 0.30 },
+    { key: "capTop", name: "endcap-top", color: 0x94a3b8, preserveColor: false, metalness: 0.78, roughness: 0.30, clippingPlanes: [cutPlane] },
+    { key: "coil", name: "evap-coil", color: 0xd97706, preserveColor: false, metalness: 0.72, roughness: 0.32, clippingPlanes: [cutPlane] },
+    { key: "jetCap", name: "water-inlet-jet-cap-nominal", color: 0xff9152, preserveColor: false, metalness: 0.65, roughness: 0.28 },
+    { key: "elbIn", name: "carbonator-elbow-water-in", metalness: 0.72, roughness: 0.32 },
+    { key: "elbOut", name: "carbonator-elbow-carb-water-out" },
+    { key: "elbCo2", name: "carbonator-elbow-co2-in" },
+    { key: "elbPrv", name: "carbonator-elbow-prv", metalness: 0.72, roughness: 0.32 },
+    { key: "prv", name: "prv-sv125", color: 0xd4a64a, preserveColor: false, metalness: 0.72, roughness: 0.32 },
+    { key: "prvShroud", name: "prv-shroud", opacity: 0.45 },
+    { key: "rod", name: "float-rod-carb", color: 0xe2e8f0, preserveColor: false, metalness: 0.85, roughness: 0.22 },
+    { key: "stopTop", name: "float-stop-carb-top", color: 0xe2e8f0, preserveColor: false, metalness: 0.85, roughness: 0.22 },
+    { key: "float", name: "float-carb", color: 0xf8fafc, preserveColor: false, roughness: 0.52 },
+    { key: "bridge", name: "reed-bridge", opacity: 0.68 },
+    { key: "reedLo", name: "reed-carb-1", color: 0x475569, preserveColor: false },
+    { key: "reedHi", name: "reed-carb-2", color: 0x475569, preserveColor: false },
+    { key: "probe", name: "probe-carbonator-ds18b20", color: 0x38bdf8, preserveColor: false },
+    { key: "lineIn", name: "line-water-in", opacity: 0.72, clippingPlanes: [cutPlane] },
+    { key: "lineOut", name: "line-carb-water-out", color: 0x38bdf8, preserveColor: false, opacity: 0.82 },
+    { key: "lineCo2", name: "line-co2-in", opacity: 0.72, clippingPlanes: [cutPlane] },
+  ], signal);
 
-  // Water body inside carbonator (height scales smoothly with liquid volume)
+  for (const p of Object.values(parts)) root.add(p.group);
+
+  // Extract exact CAD Z coordinates straight from the loaded real vessel geometry!
+  const zInnerBot = parts.capBot.box.max.z;
+  const zInnerTop = parts.capTop.box.min.z;
+  const vesselH = Math.max(110, zInnerTop - zInnerBot);
+  const floatBaseZ = parts.float.center.z;
+  const cloZ = parts.reedLo.center.z;
+  const chiZ = parts.reedHi.center.z;
+  const jetPos = parts.jetCap.center.clone();
+
+  // Thermally stratified water volume inside the real 5" OD 316L tube (vertex-colored bottom->top!)
+  const waterGeo = new THREE.CylinderGeometry(60.2, 60.2, 1, 32, 12, false);
+  const wPos = waterGeo.attributes.position;
+  const wCols = new Float32Array(wPos.count * 3);
+  waterGeo.setAttribute("color", new THREE.BufferAttribute(wCols, 3));
   const waterMat = new THREE.MeshStandardMaterial({
-    color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.25, roughness: 0.18, transparent: true, opacity: 0.82,
+    vertexColors: true, roughness: 0.16, metalness: 0.05, transparent: true, opacity: 0.78,
   });
-  const waterMesh = new THREE.Mesh(new THREE.CylinderGeometry(60.5, 60.5, 1, 32), waterMat);
+  const waterMesh = new THREE.Mesh(waterGeo, waterMat);
   waterMesh.rotation.x = Math.PI / 2;
   root.add(waterMesh);
 
-  // Pressurized CO2 headspace glow volume above water
+  // Pressurized CO2 headspace glow volume above the water surface
   const gasMat = new THREE.MeshStandardMaterial({
-    color: 0x60a5fa, emissive: 0x3b82f6, emissiveIntensity: 0.3, transparent: true, opacity: 0.24, depthWrite: false,
+    color: 0x60a5fa, emissive: 0x3b82f6, emissiveIntensity: 0.35, transparent: true, opacity: 0.22, depthWrite: false,
   });
-  const gasMesh = new THREE.Mesh(new THREE.CylinderGeometry(59.8, 59.8, 1, 28), gasMat);
+  const gasMesh = new THREE.Mesh(new THREE.CylinderGeometry(59.6, 59.6, 1, 28), gasMat);
   gasMesh.rotation.x = Math.PI / 2;
   root.add(gasMesh);
 
-  // Internal 316 float guide rod + ASA Aero magnetic float (36 x 28 mm) + CLO/CHI external reed markers
-  const rod = new THREE.Mesh(
-    new THREE.CylinderGeometry(2.0, 2.0, 175, 12),
-    new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.2 }),
-  );
-  rod.rotation.x = Math.PI / 2;
-  rod.position.set(-28, -10, 92);
-  const floatMesh = new THREE.Mesh(
-    new THREE.CylinderGeometry(18, 18, 28, 22),
-    new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.55 }),
-  );
-  floatMesh.rotation.x = Math.PI / 2;
-  floatMesh.position.set(-28, -10, 95);
-  const cloLed = new THREE.Mesh(new THREE.BoxGeometry(6, 10, 8), new THREE.MeshStandardMaterial({ color: 0x334155, emissive: 0x000000 }));
-  cloLed.position.set(-68, -10, 67.1);
-  const chiLed = new THREE.Mesh(new THREE.BoxGeometry(6, 10, 8), new THREE.MeshStandardMaterial({ color: 0x334155, emissive: 0x000000 }));
-  chiLed.position.set(-68, -10, 95.25);
-  root.add(rod, floatMesh, cloLed, chiLed);
-
-  // 1/16" water-inlet jet elbow & spray cone in top cap
-  const jetNozzle = new THREE.Mesh(new THREE.CylinderGeometry(5, 3, 16, 16), ssMat);
-  jetNozzle.rotation.x = Math.PI / 2;
-  jetNozzle.position.set(16, 0, 188);
-  const sprayMat = new THREE.MeshStandardMaterial({
-    color: 0xf97316, emissive: 0xfb923c, emissiveIntensity: 0.45, transparent: true, opacity: 0.72, depthWrite: false,
+  // 36 ballistic spray droplets + expanding impact ripple ring firing straight out of water-inlet-jet-cap-nominal!
+  const dropGeo = new THREE.SphereGeometry(1.75, 8, 8);
+  const dropMat = new THREE.MeshStandardMaterial({ color: 0xfb923c, emissive: 0xf97316, emissiveIntensity: 0.55 });
+  const sprayDrops = Array.from({ length: 36 }, (_, i) => {
+    const m = new THREE.Mesh(dropGeo, dropMat);
+    const ang = (i * 2.399963) % (Math.PI * 2); // golden angle spread
+    const rFactor = 0.25 + 0.75 * ((i * 7 % 13) / 13);
+    m.userData = { ang, rFactor, phase: i / 36 };
+    root.add(m);
+    return m;
   });
-  const jetSpray = new THREE.Mesh(new THREE.ConeGeometry(18, 1, 18, 1, true), sprayMat);
-  jetSpray.rotation.x = Math.PI / 2;
-  root.add(jetNozzle, jetSpray);
+  const rippleMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.55, side: THREE.DoubleSide });
+  const rippleRing = new THREE.Mesh(new THREE.RingGeometry(4, 18, 28), rippleMat);
+  root.add(rippleRing);
 
-  // Drinking glass standing beside vessel (X = +128) showing real-time pour & temperature color
+  // Drinking glass standing beside the cold core (X = +168) showing real-time pour & temperature
+  const glassX = 162, glassY = -12, glassBotZ = zInnerBot;
   const glassWall = new THREE.Mesh(
-    new THREE.CylinderGeometry(33, 27, 118, 26, 1, true),
+    new THREE.CylinderGeometry(31, 25, 112, 28, 1, true),
     new THREE.MeshStandardMaterial({ color: 0xdbeafe, transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite: false }),
   );
   glassWall.rotation.x = Math.PI / 2;
-  glassWall.position.set(126, 0, 59);
-  const drinkMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.3, transparent: true, opacity: 0.82 });
-  const drinkFill = new THREE.Mesh(new THREE.CylinderGeometry(30, 25, 1, 24), drinkMat);
+  glassWall.position.set(glassX, glassY, glassBotZ + 56);
+  const drinkMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.3, transparent: true, opacity: 0.84 });
+  const drinkFill = new THREE.Mesh(new THREE.CylinderGeometry(28.5, 23.5, 1, 24), drinkMat);
   drinkFill.rotation.x = Math.PI / 2;
-  drinkFill.position.set(126, 0, 1);
-  const dispenseLine = makeTubeMesh([[22, 0, 10], [64, 0, 14], [92, 0, 128], [126, 0, 148], [126, 0, 130]], 3.2, drinkMat, 32, 10);
-  root.add(glassWall, drinkFill, dispenseLine);
+  drinkFill.position.set(glassX, glassY, glassBotZ + 2);
+  root.add(glassWall, drinkFill);
 
-  const tmpColor = new THREE.Color();
+  const tmpBot = new THREE.Color(), tmpTop = new THREE.Color(), tmpCol = new THREE.Color();
+
   return {
     scenarios: SCENARIOS,
     cameras: CAMERAS,
@@ -287,50 +267,86 @@ export async function createSim(root) {
       const idx = clamp(Math.floor(progress * (sol.frames.length - 1)), 0, sol.frames.length - 1);
       const f = sol.frames[idx];
 
-      // Scale water column & gas headspace
-      const waterH = clamp((f.liqMl / VOL_TANK_TOTAL_ML) * 186, 30, 160);
-      waterMesh.scale.set(1, waterH, 1);
-      waterMesh.position.set(0, 0, 4 + waterH / 2);
-      tempColor(f.tankTempC, 2, 14, tmpColor);
-      waterMat.color.copy(tmpColor);
-      waterMat.emissive.copy(tmpColor);
-
-      const gasH = Math.max(12, 188 - waterH);
-      gasMesh.scale.set(1, gasH, 1);
-      gasMesh.position.set(0, 0, 4 + waterH + gasH / 2);
-      pressureColor(f.headPsi, 30, 105, tmpColor);
-      gasMat.color.copy(tmpColor);
-      gasMat.emissive.copy(tmpColor);
-      gasMat.opacity = lerp(0.18, 0.45, clamp((f.headPsi - 40) / 60, 0, 1));
-
-      // Float & CLO/CHI reeds
-      floatMesh.position.z = f.floatMm;
-      const atClo = f.floatMm < 71;
-      const atChi = f.floatMm > 92;
-      cloLed.material.emissive.setHex(atClo ? 0x22c55e : 0x000000);
-      cloLed.material.color.setHex(atClo ? 0x4ade80 : 0x334155);
-      chiLed.material.emissive.setHex(atChi ? 0x22c55e : 0x000000);
-      chiLed.material.color.setHex(atChi ? 0x4ade80 : 0x334155);
-
-      // 1/16" water-inlet jet spray during refill
-      jetSpray.visible = f.refilling;
-      if (f.refilling) {
-        const dropH = Math.max(18, 182 - waterH);
-        jetSpray.scale.set(1, dropH, 1);
-        jetSpray.position.set(16, 0, waterH + 4 + dropH / 2);
-        tempColor(sol.tapTempC, 8, 26, tmpColor);
-        sprayMat.color.copy(tmpColor);
-        sprayMat.emissive.copy(tmpColor);
+      // Toggle GPU cutaway planes cleanly across vessel, coil, top cap, foam shell & front lines
+      const cutPlanes = sol.cutaway ? [cutPlane] : [];
+      for (const k of ["shell", "tube", "capTop", "coil", "lineIn", "lineCo2"]) {
+        for (const e of parts[k].entries) e.mat.clippingPlanes = cutPlanes;
       }
 
-      // Drinking glass fill & color
-      const fillH = Math.max(2, f.glassFillFrac * 102);
+      // Exact water surface height between CLO and CHI on the real vessel
+      const zSurf = lerp(cloZ, chiZ, f.levelFrac);
+      const waterH = Math.max(24, zSurf - zInnerBot);
+      waterMesh.scale.set(1, waterH, 1);
+      waterMesh.position.set(0, 0, zInnerBot + waterH / 2);
+
+      // Paint vertical thermal stratification (cooler bottom bath vs warmer top refill layer!)
+      tempColor(f.tankTempC, 2, 14, tmpBot);
+      tempColor(f.topLayerTempC, 2, 16, tmpTop);
+      const colAttr = waterGeo.attributes.color;
+      for (let i = 0; i < wPos.count; i++) {
+        const yLocal = wPos.getY(i); // CylinderGeometry local Y in [-0.5, +0.5] maps to Z after rotation.x=+90°!
+        const frac = clamp(yLocal + 0.5, 0, 1);
+        tmpCol.copy(tmpBot).lerp(tmpTop, frac * frac);
+        colAttr.setXYZ(i, tmpCol.r, tmpCol.g, tmpCol.b);
+      }
+      colAttr.needsUpdate = true;
+
+      // Pressurized CO2 headspace above zSurf
+      const gasH = Math.max(8, zInnerTop - zSurf);
+      gasMesh.scale.set(1, gasH, 1);
+      gasMesh.position.set(0, 0, zSurf + gasH / 2);
+      pressureColor(f.headPsi, 30, 105, tmpCol);
+      gasMat.color.copy(tmpCol);
+      gasMat.emissive.copy(tmpCol);
+      gasMat.opacity = lerp(0.16, 0.44, clamp((f.headPsi - 40) / 60, 0, 1));
+
+      // Move REAL float-carb along REAL float-rod-carb & light up REAL CLO/CHI reeds!
+      parts.float.group.position.z = zSurf - floatBaseZ;
+      const atClo = f.levelFrac < 0.14;
+      const atChi = f.levelFrac > 0.88;
+      for (const e of parts.reedLo.entries) {
+        e.mat.color.setHex(atClo ? 0x4ade80 : 0x475569);
+        e.mat.emissive.setHex(atClo ? 0x22c55e : 0x000000);
+        e.mat.emissiveIntensity = atClo ? 0.85 : 0;
+      }
+      for (const e of parts.reedHi.entries) {
+        e.mat.color.setHex(atChi ? 0x4ade80 : 0x475569);
+        e.mat.emissive.setHex(atChi ? 0x22c55e : 0x000000);
+        e.mat.emissiveIntensity = atChi ? 0.85 : 0;
+      }
+
+      // Ballistic spray droplets + surface impact ripple from REAL water-inlet-jet-cap-nominal!
+      const jetDropH = Math.max(12, jetPos.z - zSurf);
+      tempColor(sol.tapTempC, 8, 26, tmpCol);
+      dropMat.color.copy(tmpCol);
+      dropMat.emissive.copy(tmpCol);
+      sprayDrops.forEach((m) => {
+        m.visible = f.refilling;
+        if (!f.refilling) return;
+        const u = (progress * 26 + m.userData.phase) % 1;
+        const spreadR = 1.2 + u * 16.0 * m.userData.rFactor;
+        m.position.set(
+          jetPos.x + Math.cos(m.userData.ang) * spreadR,
+          jetPos.y + Math.sin(m.userData.ang) * spreadR,
+          jetPos.z - u * u * jetDropH,
+        );
+      });
+      rippleRing.visible = f.refilling;
+      if (f.refilling) {
+        const ru = (progress * 18) % 1;
+        rippleRing.position.set(jetPos.x, jetPos.y, zSurf + 0.6);
+        rippleRing.scale.setScalar(0.35 + ru * 1.45);
+        rippleMat.opacity = 0.65 * (1 - ru);
+      }
+
+      // Drinking glass beside vessel
+      const fillH = Math.max(2, f.glassFillFrac * 96);
       drinkFill.visible = f.glassFillFrac > 0.01;
       drinkFill.scale.set(1, fillH, 1);
-      drinkFill.position.z = 3 + fillH / 2;
-      tempColor(f.lastGlassTempC, 2, 14, tmpColor);
-      drinkMat.color.copy(tmpColor);
-      drinkMat.emissive.copy(tmpColor);
+      drinkFill.position.z = glassBotZ + 3 + fillH / 2;
+      tempColor(f.lastGlassTempC, 2, 14, tmpCol);
+      drinkMat.color.copy(tmpCol);
+      drinkMat.emissive.copy(tmpCol);
 
       const phase = f.pouring
         ? { label: `POURING GLASS ${f.glassNum}`, tone: "ok" }
