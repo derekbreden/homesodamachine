@@ -18,6 +18,7 @@ tools/run -- hsm-marketing COMMAND --help
 | `flavor-placeholders` | Draws the flavor portraits; `--preview` adds their reference sheet. |
 | `sync`, `segment`, `make-subtitles` | Align external sound, propose speech scenes and generate output-timed captions. |
 | `cut`, `overlays` | Assemble ranges and freezes, then apply captions, graphics and sound cues. |
+| `offload` | Archive Canon EOS R50 V media over CCAPI to iCloud Drive, evict local copies and optionally free the SD card; see [Canon wireless offload](../../canon-offload.md). |
 | `kitchen-scene` | Renders the kitchen, faucet and cabinet illustrations from current CAD payloads. |
 | `studio-stage` | Writes source frames or selected stills for *One Less Errand*. |
 | `studio-render` | Runs the resumable studio picture, saved narration, sound and finishing workflow. |

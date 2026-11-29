@@ -5,6 +5,7 @@ mod draw;
 mod film;
 mod flavors;
 mod kitchen;
+mod offload;
 mod scene;
 mod video;
 
@@ -128,6 +129,9 @@ fn main() -> Result<()> {
             "film-narration" => {
                 "[--film studio|explainer] [--config JSON] [--key-file PATH] [--output-dir DIR] [--output WAV] [--voice NAME] [--align-only] [--no-align] [--whisper-model NAME]"
             }
+            "offload" => {
+                "[--config JSON] [--host IP] [--port PORT] [--archive-dir DIR] [--state-dir DIR] [--list] [--limit COUNT] [--min-age-minutes MINUTES] [--evict-timeout SECONDS] [--timeout SECONDS] [--no-evict] [--delete] [--allow-local-delete] [--include-protected] [--ignore-offline]"
+            }
             _ => "[arguments]",
         };
         println!("hsm-marketing {command} {usage}");
@@ -165,9 +169,10 @@ fn main() -> Result<()> {
             film::main(&command, args)
         }
         "sync" | "segment" | "make-subtitles" | "cut" | "overlays" => video::main(&command, args),
+        "offload" => offload::run(args),
         "help" | "--help" | "-h" => {
             println!(
-                "hsm-marketing <make-art|make-logos|brand-assets|animation-frames|flavor-placeholders|sync|segment|make-subtitles|cut|overlays|kitchen-scene|studio-stage|studio-render|studio-audio|studio-finish|studio-clock|explainer-edit|explainer-audio|explainer-assets|film-narration> [arguments]"
+                "hsm-marketing <make-art|make-logos|brand-assets|animation-frames|flavor-placeholders|sync|segment|make-subtitles|cut|overlays|offload|kitchen-scene|studio-stage|studio-render|studio-audio|studio-finish|studio-clock|explainer-edit|explainer-audio|explainer-assets|film-narration> [arguments]"
             );
             Ok(())
         }

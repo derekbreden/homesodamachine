@@ -10,7 +10,7 @@ Living gear list and capture settings for the marketing video pipeline. Updates 
 - **Audio.** DJI Mic Mini, 1 TX + 1 RX. USB-C receiver plugs direct into the iPhone. Used for narration audio (live or post-recorded).
 - **iPhone.** Capture device for DJI Mic audio AND the editor (iMovie). Quik app handles wireless GoPro → cloud → Photos transfer. iCloud absorbs short-term Photos bloat; once a video ships to YouTube, source clips can be deleted locally.
 - **HERO13 storage.** SanDisk Ultra Fit 256 GB USB-3.1 ([B07857Y17V](https://www.amazon.com/dp/B07857Y17V)) for offload (and the same model serves the Bambu H2C front USB for print timelapses).
-- **R50 V storage.** SanDisk Extreme 128 GB SD card, UHS-I V30 ([B0G8LT6J46](https://www.amazon.com/dp/B0G8LT6J46)). The Anker USB-C dual-slot reader ([B07NW8RPYN](https://www.amazon.com/dp/B07NW8RPYN)) copies it to the Mac, which has no card slot; the reader takes the GoPro's microSD too.
+- **R50 V storage.** SanDisk Extreme 128 GB SD card, UHS-I V30 ([B0G8LT6J46](https://www.amazon.com/dp/B0G8LT6J46)). [`hsm-marketing offload`](../../tools/canon-offload.md) archives clips wirelessly over home Wi-Fi (CCAPI) into `~/Canon-R50V` (iCloud Drive) and evicts local copies; the Anker USB-C dual-slot reader ([B07NW8RPYN](https://www.amazon.com/dp/B07NW8RPYN)) remains available for fast card-reader pulls (and takes the GoPro's microSD).
 - **GoPro Quik cloud subscription.** Active. Auto-syncs footage to phone on home-wifi reconnect, removes the manual "open Quik, transfer" step from the evening workflow.
 
 ## HERO13 capture settings
