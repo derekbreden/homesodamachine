@@ -60,6 +60,7 @@ export const EXCLUDED_DIRS = [
   "manifold-layout/studies/stem-fittings/out",
   "manifold-layout/studies/wall-supported/out",
   "pcb/pcba/out",
+  "pcb/reed-stick/out",
   "printing-the-machine/out",
   "quickstart-claude/out",
   "quickstart-codex/out",

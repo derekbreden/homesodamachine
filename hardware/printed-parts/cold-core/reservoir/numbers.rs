@@ -270,76 +270,90 @@ pub fn rod_length() -> f64 {
     (cap_assembly_lift() + CAP_WALL_HEIGHT) - (floor_z() + ROD_ANCHOR_FLOOR) - rod_end_clearance()
 }
 
-// --- Level sensing -----------------------------------------------------------------------------
+// --- Level sensing (reed stick PCBA & slide-in C-rails) ----------------------------------------
 
-/// An open groove next to the four seats takes the five 1.7 mm insulated conductors laid flat.
-pub const LEAD_PITCH: f64 = 1.85;
-pub const LEAD_COUNT: usize = core::REEDS_PER_RESERVOIR + 1;
-pub const LEAD_WALL: f64 = 1.6;
-pub const LEAD_GROOVE_DEPTH: f64 = 2.3;
-pub const FOIL_LAND: f64 = 3.;
-/// Nominal radius of the locally sleeved switch lead between glass and ribbon.
-pub const SWITCH_LEAD_RADIUS: f64 = 0.5;
-/// Tight groove throat above the top reed corbel before opening into the silicone potting well.
-pub const WELL_CHOKE_HEIGHT: f64 = 1.5;
-/// Vertical height of the top silicone potting well above the choke throat.
-pub const WELL_HEIGHT: f64 = 5.5;
-/// Radial clearance the raised upper pad keeps off the gasket and cap outer wall above the rim.
-pub const WELL_CAP_CLEARANCE: f64 = 0.75;
-/// Depth of the potting well from pad_face, leaving a 2.4 mm (three-bead) back wall above the rim.
-pub const WELL_DEPTH: f64 = 4.1;
-/// Blunt front mouth cheek before the vertical XY dovetail walls flare into the rear chamber.
-pub const WELL_MOUTH_CHEEK: f64 = 1.2;
-/// Sideways XY dovetail flares (−Y into the solid reed land; +Y preserving a 2.35 mm outer wall).
-pub const WELL_FLARE_REED_SIDE: f64 = 1.5;
-pub const WELL_FLARE_OUTER_SIDE: f64 = 0.65;
-/// 45-degree top retention corbel narrowing the back wall at the well's exit mouth.
-pub const WELL_TOP_BACK_CORBEL: f64 = 1.2;
+/// The populated SMD reed-stick PCB (`hardware/pcb/reed-stick/reed-stick.tsx`): one identical
+/// 20.0 × 187.0 × 0.8 mm board slides into the integral C-rails on either reservoir cup.
+pub const STICK_WIDTH: f64 = 20.0;
+pub const STICK_LENGTH: f64 = 187.0;
+pub const STICK_THICKNESS: f64 = 0.8;
+/// Board-origin Z in shell frame (`shell Z = board y + STICK_MID_Z`): exact midpoint of the four
+/// 54 mm reed stations (25.7, 79.7, 133.7, 187.7 mm), stopping 1.95 mm below the cup rim.
+pub const STICK_MID_Z: f64 = 106.7;
+/// Overmolded Littelfuse 59170-1-S-00-D (`C315909`) body + gull-wing envelope (X × Y × Z in board frame).
+pub const STICK_REED_WIDTH: f64 = 2.29;
+pub const STICK_REED_LENGTH: f64 = 16.25;
+pub const STICK_REED_HEIGHT: f64 = 2.42;
+/// Right-angle 5-pin SMD JST-XH header (`C7429674`, `J1`) at board y = +44.0 mm, mouth +Y up.
+pub const STICK_J1_BOARD_Y: f64 = 44.0;
+pub const STICK_J1_WIDTH: f64 = 17.50;
+pub const STICK_J1_LENGTH: f64 = 10.50;
+pub const STICK_J1_HEIGHT: f64 = 6.20;
+/// Mated XHP-5 wire-exit centerline in board local frame (`z` above board back face, `y` at plug exit).
+pub const STICK_J1_WIRE_EXIT_Z: f64 = 4.30;
+pub const STICK_J1_WIRE_EXIT_BOARD_Y: f64 = 55.80;
+/// Monotonic J1 pin X coordinates in board local frame: `[1:GND, 2:R4, 3:R3, 4:R2, 5:R1]`.
+pub const STICK_J1_PINS: [(&str, f64); 5] = [
+    ("GND", 5.0),
+    ("R4", 2.5),
+    ("R3", 0.0),
+    ("R2", -2.5),
+    ("R1", -5.0),
+];
 
-pub fn seat_width() -> f64 {
-    core::REED_DIAMETER + 2. * catalog::fits().slip
+/// Integral PETG slide-in C-rails on the dry outer wall (`outer_far_x()`): 1.6 mm side walls and
+/// front retaining lips (two 0.8 mm nozzle perimeters), slip-fit slot, and a 45°-corbeled bottom
+/// stop shelf that prints mouth-up with zero supports.
+pub const RAIL_WALL: f64 = 1.6;
+pub const RAIL_LIP_THICKNESS: f64 = 1.6;
+pub const RAIL_LIP_OVERHANG: f64 = 0.65;
+pub const RAIL_STOP_THICKNESS: f64 = 1.6;
+
+/// Slip clearance between the 0.8 mm FR4 stick and the printed PETG C-rail slot.
+pub fn stick_slot_clearance() -> f64 {
+    catalog::fits().slip
 }
 
-pub fn seat_length() -> f64 {
-    core::REED_LENGTH + 2. * catalog::fits().slip
+/// Outer flat wall to back face of the seated reed stick (one slip fit off `outer_far_x()`).
+pub fn stick_back_x() -> f64 {
+    outer_far_x() + stick_slot_clearance()
 }
 
-pub fn pad_face() -> f64 {
-    core::REED_COLUMN_AXIS_X - core::REED_DIAMETER / 2. + core::reed_seat_depth(&catalog::fits())
+/// Component face of the seated reed stick (`stick_back_x() + STICK_THICKNESS`).
+pub fn stick_front_x() -> f64 {
+    stick_back_x() + STICK_THICKNESS
 }
 
-pub fn lead_groove() -> [f64; 2] {
-    let start = ROD_Y + seat_width() / 2. + LEAD_WALL;
-    [start, start + LEAD_COUNT as f64 * LEAD_PITCH + 2. * catalog::fits().slip]
+/// Bottom and top Z of the seated reed stick in shell frame (`13.20..200.20 mm`).
+pub fn stick_z() -> [f64; 2] {
+    [STICK_MID_Z - STICK_LENGTH / 2., STICK_MID_Z + STICK_LENGTH / 2.]
 }
 
-pub fn pad_sides() -> [f64; 2] {
-    [ROD_Y - seat_width() / 2. - FOIL_LAND, lead_groove()[1] + FOIL_LAND]
+/// Inner slot X span of the C-rail (`outer_far_x() .. outer_far_x() + STICK_THICKNESS + 2*slip`).
+pub fn rail_slot_x() -> [f64; 2] {
+    [outer_far_x(), outer_far_x() + STICK_THICKNESS + 2. * stick_slot_clearance()]
 }
 
-/// Floor of the top silicone potting well: one choke height above the top reed's corbel mouth.
-pub fn well_floor_z() -> f64 {
-    let top_reed = reed_centres_z()[core::REEDS_PER_RESERVOIR - 1];
-    top_reed + seat_length() / 2. + core::reed_seat_depth(&catalog::fits()) + WELL_CHOKE_HEIGHT
+/// Outer face of the C-rail retaining lips (`131.95 mm`, 1.86 mm inboard of Reservoir A's nameplate wall).
+pub fn rail_outer_x() -> f64 {
+    rail_slot_x()[1] + RAIL_LIP_THICKNESS
 }
 
-pub fn pad_top() -> f64 {
-    well_floor_z() + WELL_HEIGHT
+/// Inner slot Y span (`22.35..42.65 mm`, centered on `ROD_Y = 32.50 mm`).
+pub fn rail_slot_y() -> [f64; 2] {
+    let half = STICK_WIDTH / 2. + stick_slot_clearance();
+    [ROD_Y - half, ROD_Y + half]
 }
 
-/// First lane is the common. A signal joins the free lane closest to the switch
-/// as the bundle grows toward the top. The short leads cross beneath the ribbon.
-pub fn wire_lane(station: usize, signal: bool) -> f64 {
-    let lane = if signal { core::REEDS_PER_RESERVOIR - station } else { 0 };
-    lead_groove()[0] + catalog::fits().slip + (lane as f64 + 0.5) * LEAD_PITCH
+/// Outer Y span of the C-rail side walls (`20.75..44.25 mm`).
+pub fn rail_outer_y() -> [f64; 2] {
+    let [y0, y1] = rail_slot_y();
+    [y0 - RAIL_WALL, y1 + RAIL_WALL]
 }
 
-pub fn wire_axis_x() -> f64 {
-    pad_face() - LEAD_GROOVE_DEPTH / 2.
-}
-
-pub fn switch_lead_x() -> f64 {
-    core::REED_COLUMN_AXIS_X - core::REED_DIAMETER / 2. + SWITCH_LEAD_RADIUS + catalog::fits().slip
+/// Top Z of the bottom stop shelf (`13.05 mm`, one slip fit below the board's bottom edge).
+pub fn rail_stop_top_z() -> f64 {
+    stick_z()[0] - stick_slot_clearance()
 }
 
 /// The float's magnet centre between its end stops: the bosses are wider than the float's bore, so
@@ -385,4 +399,9 @@ pub fn gasket_colour() -> catalog::Colour {
 /// The grips print in black TPU.
 pub fn grip_colour() -> catalog::Colour {
     catalog::tpu_black()
+}
+
+/// The reed-stick PCBA carries matte-black solder mask.
+pub fn stick_colour() -> catalog::Colour {
+    catalog::pcba()
 }

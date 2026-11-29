@@ -2,6 +2,7 @@
   "_": "This data selects published files and names their transport.",
   "NOT_BUNDLED_DIRS": [
     "hardware/pcb/pcba/.cad-cache",
+    "hardware/pcb/reed-stick/.cad-cache",
     "hardware/assembly/scenes/out",
     "hardware/quickstart",
     "hardware/quickstart-codex",
@@ -115,6 +116,7 @@
     "hardware/printed-parts/cold-core/reservoir/reservoir-cap-right.step.mesh",
     "hardware/printed-parts/cold-core/reservoir/reservoir-tube-grip.step.mesh",
     "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.step.mesh",
+    "hardware/printed-parts/cold-core/reservoir/reed-stick-board.step.mesh",
     "hardware/printed-parts/calibration/dual-nozzle-registration/dual-nozzle-registration.step.mesh",
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step.mesh",
     "hardware/printed-parts/enclosure/nameplate/nameplate-receiver.step.mesh"
@@ -142,14 +144,16 @@
     "hardware/weld-rotator-guide/weld-rotator-guide.pdf"
   ],
   "BUNDLED_BOARD_DIRS": [
-    "hardware/pcb/pcba/out"
+    "hardware/pcb/pcba/out",
+    "hardware/pcb/reed-stick/out"
   ],
   "BOARD_NOT_BUNDLED": [
     ".step",
     ".circuit.json"
   ],
   "UNWATCHED_PRODUCERS": [
-    "hardware/pcb/pcba/out"
+    "hardware/pcb/pcba/out",
+    "hardware/pcb/reed-stick/out"
   ],
   "RELEASE_TAG": "cad-artifacts",
   "OBJECT_PREFIX": "s-",

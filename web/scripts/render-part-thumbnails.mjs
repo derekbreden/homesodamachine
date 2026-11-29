@@ -20,8 +20,16 @@ const hardware = path.join(root, "hardware");
 const options = { finish: FAUCET_FINISHES[0].id };
 const modelFiles = new Map();
 const guideCover = path.join(hardware, "install-guide/install-guide.cover.png");
-const boardModel = path.join(hardware, "pcb/pcba/out/pcba.glb");
-const boardTexture = path.join(hardware, "pcb/pcba/out/pcba.top3d.png");
+
+function boardAssets(pcbRel) {
+  const dir = path.dirname(pcbRel);
+  const stem = path.basename(pcbRel, ".tsx");
+  const out = path.join(hardware, dir, "out");
+  return {
+    model: path.join(out, `${stem}.glb`),
+    texture: path.join(out, `${stem}.top3d.png`),
+  };
+}
 
 // These two installations share the ledger's same purchased screw.
 const sharedScrew = { file: "faucet-layout/faucet-assembly.step", component: "base_screw_1" };
@@ -37,6 +45,7 @@ const partFraming = new Map([
   // Center the drain tube's upper bend so its bore reads at the small catalog size.
   ["HSM-0108", { cam: [1, -0.18, 0.15], target: [0, -16, 188], span: 52 }],
   ["HSM-0537", { margin: 1.68 }],
+  ["HSM-0588", { cam: [0.65, -0.95, 1.15], margin: 1.25 }],
 ]);
 
 const finish = (names, color) => ({ names, color, roughness: 0.7 });
@@ -123,8 +132,9 @@ function makeJobs(catalog, materials, run) {
   for (const material of materials) {
     const kit = kitFinishes.get(material.id);
     const payload = path.join(run, `${material.id}.mesh`);
+    const board = material.pcb ? boardAssets(material.pcb) : null;
     const view = kit ? { payload, materials: kit }
-      : material.pcb && fs.existsSync(boardModel) && fs.existsSync(boardTexture) ? boardView(payload)
+      : board && fs.existsSync(board.model) && fs.existsSync(board.texture) ? boardView(payload, board)
       : partView(material, catalog, scenes);
     if (!view) continue;
     jobs.push({
@@ -136,10 +146,10 @@ function makeJobs(catalog, materials, run) {
   return jobs;
 }
 
-function boardView(payload) {
-  writeBoardPayload(boardModel, payload);
+function boardView(payload, { model, texture }) {
+  writeBoardPayload(model, payload);
   return { payload, cam: [0.6, -1, 1.25], materials: [
-    { names: ["board"], color: "#d7f6e0", texture: boardTexture, roughness: 0.5 },
+    { names: ["board"], color: "#d7f6e0", texture, roughness: 0.5 },
   ] };
 }
 

@@ -1,6 +1,6 @@
 {
   "archive": ".cache/prints/reservoir-slice-review/reservoir-review.3mf",
-  "archive_sha256": "51585810989ff251d7e53da1c708054ab9bce50dfba0a5d9bfba85820d623941",
+  "archive_sha256": "efa05e7aaaae0e69b41564cb4c368df9c69100926a350f3596b313cc7f0946ed",
   "physical_settings_match_saved_project": true,
   "plates": [
     {
@@ -11,15 +11,15 @@
         "nozzle_diameter": "0.8,0.8"
       },
       "enable_support": "0",
-      "estimated_mass_g": 414.862,
-      "estimated_seconds": 20233.074,
+      "estimated_mass_g": 386.76,
+      "estimated_seconds": 17927.578,
       "first_layer_height_mm": 0.3,
-      "gcode_sha256": "111e4a2db4b03b3762e985c63b6c8a0ff9c4ba2408e90a391689364dc7b76735",
+      "gcode_sha256": "0686e97c03c7554694b9624c61d7df78050aec47699217c4358c078851fb6614",
       "infill_wall_overlap": "50%",
       "ironing_enable_commands": 0,
       "ironing_estimated_seconds": 0,
       "ironing_feature_paths": 0,
-      "layer_count": 845,
+      "layer_count": 833,
       "model_features": [
         "Bottom surface",
         "Floating vertical shell",
@@ -34,11 +34,11 @@
         "reservoir-left"
       ],
       "placement": {
-        "deposited_move_count": 924740,
+        "deposited_move_count": 885618,
         "edge_margins_left_front_right_back_mm": [
-          120.394003,
+          122.668708,
           89.750003,
-          120.40100299999997,
+          122.67600299999998,
           89.75000299999999
         ],
         "left_nozzle_usable_bed_bounds_mm": [
@@ -55,11 +55,11 @@
         "minimum_full_bead_edge_margin_mm": 89.75000299999999,
         "model_support_brim_xy_bounds_mm": [
           [
-            120.394003,
+            122.668708,
             89.750003
           ],
           [
-            204.59899700000003,
+            202.32399700000002,
             230.249997
           ]
         ],
@@ -82,15 +82,10 @@
         "support_bodies": 0
       },
       "wall_cooling_above_cap_pwm_values": [
-        25.5,
-        28.05,
-        30.6,
-        33.15,
         35.7,
         38.25,
         40.8,
-        48.45,
-        51.0,
+        43.35,
         229.5
       ],
       "wall_generator": "arachne",
@@ -109,15 +104,15 @@
         "nozzle_diameter": "0.8,0.8"
       },
       "enable_support": "0",
-      "estimated_mass_g": 414.212,
-      "estimated_seconds": 20198.721,
+      "estimated_mass_g": 386.082,
+      "estimated_seconds": 17903.051,
       "first_layer_height_mm": 0.3,
-      "gcode_sha256": "2b6fefcd405162f0d26e1f8d13f4c73d47af07092c4ae209e4cb3e512e159905",
+      "gcode_sha256": "a34dc243b86357a1be7be8933540654c682cedabcd1c5ebf071c95b93d462f7f",
       "infill_wall_overlap": "30%",
       "ironing_enable_commands": 0,
       "ironing_estimated_seconds": 0,
       "ironing_feature_paths": 0,
-      "layer_count": 845,
+      "layer_count": 833,
       "model_features": [
         "Bottom surface",
         "Floating vertical shell",
@@ -132,11 +127,11 @@
         "reservoir-right"
       ],
       "placement": {
-        "deposited_move_count": 914572,
+        "deposited_move_count": 883434,
         "edge_margins_left_front_right_back_mm": [
-          120.39600300000001,
+          122.671003,
           89.750003,
-          120.394003,
+          122.64770800000002,
           89.75000299999999
         ],
         "left_nozzle_usable_bed_bounds_mm": [
@@ -153,11 +148,11 @@
         "minimum_full_bead_edge_margin_mm": 89.75000299999999,
         "model_support_brim_xy_bounds_mm": [
           [
-            120.39600300000001,
+            122.671003,
             89.750003
           ],
           [
-            204.605997,
+            202.35229199999998,
             230.249997
           ]
         ],
@@ -180,15 +175,10 @@
         "support_bodies": 0
       },
       "wall_cooling_above_cap_pwm_values": [
-        25.5,
-        28.05,
-        30.6,
-        33.15,
         35.7,
         38.25,
         40.8,
-        48.45,
-        51.0,
+        43.35,
         229.5
       ],
       "wall_generator": "arachne",
@@ -290,7 +280,7 @@
     }
   ],
   "project": "reservoir.3mf",
-  "project_sha256": "a4c8083b5055c75ebf9c15981dbcf5576de43a0a1c5fe137b5d82ba6703c7c16",
+  "project_sha256": "76a9188a8faddbf309a97cea2494764726a6300c4ee245f9bc5ee1484ad55ecd",
   "recipe": "print-settings.json",
   "return_code": 0,
   "scope": "Native slice of current body/cap geometry with ironing off. Coupon finish selection and the historical water-hold acceptance apply to their tested articles; this slice supplies no new physical sealing result.",

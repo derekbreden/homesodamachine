@@ -1,4 +1,14 @@
-# Main board
+# Circuit boards
+
+Two JLCPCB-assembled SMD boards ship in the machine:
+
+- **Main control board** ([`pcba/`](/hardware/pcb/pcba/)) — 4-layer ESP32 /
+  MCP23017 / TBD62083A / DRV8870 controller with through-hole field connectors.
+- **Flavor reservoir reed stick** ([`reed-stick/`](/hardware/pcb/reed-stick/)) —
+  2-layer single-sided SMD sensor strip carrying four overmolded Littelfuse
+  `59170-1-S-00-D` reed switches (`S1`–`S4`) and a right-angle 5-pin SMD JST-XH
+  header (`J1`). Two identical boards slide into the integral C-rails on
+  Reservoirs A and B.
 
 The main board is a **full PCBA**: JLCPCB-assembled SMD silicon with
 through-hole field connectors, no plug-in modules. It lives in

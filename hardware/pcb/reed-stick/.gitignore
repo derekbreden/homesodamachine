@@ -1,0 +1,22 @@
+# dependencies
+node_modules
+.cad-cache
+
+# tscircuit build cache + local registry/parts cache
+dist
+.tscircuit
+*.tsbuildinfo
+.cache
+
+# scratch render intermediates
+out/_*
+*.circuit.json
+_cjtmp.json
+*.circuit.tmp.json
+
+# misc
+*.tgz
+.DS_Store
+._*
+*.tmp.tsx
+*.tmp.ts

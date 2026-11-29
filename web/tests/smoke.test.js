@@ -136,6 +136,9 @@ test("legacy PCB links open the board in its material workspace", async () => {
   assert.equal(plain.headers.get("location"), target);
   const fileLink = await fetch(baseUrl + "/pcb?file=pcb%2Fpcba%2Fpcba.tsx", { redirect: "manual" });
   assert.equal(fileLink.headers.get("location"), target);
+  const stickLink = await fetch(baseUrl + "/pcb?file=pcb%2Freed-stick%2Freed-stick.tsx", { redirect: "manual" });
+  assert.equal(stickLink.status, 301);
+  assert.equal(stickLink.headers.get("location"), "/parts#material:HSM-0588?view=pcb");
 });
 
 test("legacy viewer redirects keep the file or Find query", async () => {

@@ -125,6 +125,9 @@ pub const RESERVOIRS: [Reservoir; 2] = [
 /// Both reservoirs' gaskets print from one file, the −X one mirrored.
 pub const GASKET: &str = "hardware/printed-parts/cold-core/reservoir/reservoir-gasket.step.npz";
 
+/// Both reservoirs take one identical populated reed-stick PCBA, rotated 180° around Z on side −1.
+pub const REED_STICK: &str = "hardware/printed-parts/cold-core/reservoir/reed-stick-board.step.npz";
+
 impl Reservoir {
     /// Where the gasket's own frame lands: on the cup's rim, under the cap's foot.
     pub fn gasket_lift(&self) -> f64 {
@@ -142,9 +145,17 @@ impl Reservoir {
         [self.side * reservoir::rod_x(), reservoir::ROD_Y, (low + high) / 2.]
     }
 
-    /// The reeds up the seats on the dry reservoir wall, on the reed column's axis.
-    pub fn reeds(&self) -> [P3; core::REEDS_PER_RESERVOIR] {
-        reservoir::reed_centres_z().map(|z| [self.side * core::REED_COLUMN_AXIS_X, core::REED_Y_CENTER, z])
+    /// The reed-stick PCBA seated in the cup's C-rails: board +Y stands up (+Z), component face +Z
+    /// points outward (±X), unmirrored on both reservoirs.
+    pub fn reed_stick(&self) -> Placement {
+        Placement {
+            turns: vec![
+                Turn { axis: [1., 0., 0.], degrees: 90. },
+                Turn { axis: [0., 0., 1.], degrees: self.side * 90. },
+            ],
+            shift: [self.side * reservoir::stick_back_x(), reservoir::ROD_Y, reservoir::STICK_MID_Z],
+            ..Placement::default()
+        }
     }
 
     /// The cap's grips: its fill's, its draw's and its air tube's, each where its port stands, in

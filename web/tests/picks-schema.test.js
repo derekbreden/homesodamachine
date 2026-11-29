@@ -14,14 +14,17 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
-const PICKS = path.join(REPO_ROOT, "hardware", "pcb", "pcba", "out", "pcba.picks.json");
+const BOARDS = [
+  ["pcba", path.join(REPO_ROOT, "hardware", "pcb", "pcba", "out", "pcba.picks.json")],
+  ["reed-stick", path.join(REPO_ROOT, "hardware", "pcb", "reed-stick", "out", "reed-stick.picks.json")],
+];
 
 const isNum = (v) => typeof v === "number";
 const isStr = (v) => typeof v === "string";
 const nullOr = (pred) => (v) => v === null || pred(v);
 const isObj = (v) => v != null && typeof v === "object" && !Array.isArray(v);
 
-test("pcba.picks.json conforms to the picks-schema contract", (t) => {
+for (const [name, PICKS] of BOARDS) test(`${name}.picks.json conforms to the picks-schema contract`, (t) => {
   if (!fs.existsSync(PICKS)) return t.skip("no rendered board with picks");
   const p = JSON.parse(fs.readFileSync(PICKS, "utf8"));
 

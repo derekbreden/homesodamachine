@@ -118,8 +118,8 @@ terminations and provisional attended-time estimate together. Its ribbon and
 stripe assignment is a proposed build convention, not an observation of the
 completed reference sample.
 
-The reservoir reed-column handoffs are **HSM-0348 J6** and **HSM-0349 J7**.
-Seat the reeds on their reservoirs before installing either assembly in the shell. Sleeve the splices, prove each switch, seal the exiting 5P ribbon in the top potting well with GE Advanced Silicone 2, cover the pad and cured plug face with 3M 425 and check the circuits through the finished tape. Leave the board ends free. Take A's through the lid bore and feed B's through the flush-front dovetailed potting boss in the shell wall, sealing around all five leads with GE Advanced Silicone 2 before the pour. Complete the housings and J7 common junction after threading. The carbonator reed pair travels with **HSM-0554 instrumented carbonator**, with its three leads potted in the bridge's top dovetailed well and exiting radially between evaporator wraps 6 and 7.
+The reservoir reed-stick handoffs are **HSM-0348 J6** and **HSM-0349 J7**.
+Crimp a 5-pin JST-XH plug (`XHP-5`) onto the reservoir end of each 5P silicone ribbon (pin 1 `GND`, pin 2 `R4`, pin 3 `R3`, pin 4 `R2`, pin 5 `R1` — identical uncrossed pinout on both sticks), seat each `HSM-0588` reed-stick PCBA in its reservoir's integral C-rails, plug into `J1`, and prove all four switching stations (`S1`–`S4`) with the float before loading the reservoirs into the shell. Leave the board ends free. Take A's through the lid bore and feed B's through the flush-front dovetailed potting boss in the shell wall, sealing around all five leads with GE Advanced Silicone 2 before the pour. Complete the board-end housings and J7 common junction after threading. The carbonator reed pair travels with **HSM-0554 instrumented carbonator**, with its three leads potted in the bridge's top dovetailed well and exiting radially between evaporator wraps 6 and 7.
 
 For each cable assembly in the schedule below:
 

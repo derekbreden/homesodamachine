@@ -124,7 +124,8 @@ export function collectBodies(circuit: any[]): { bodies: Body[]; edge: Rect | nu
       // connector gate it was mistaken for a wafer and modeled with a phantom mating-opening shroud
       // (jutting 3.5 mm past the pin row) instead of its real courtyard — a spurious −0.238 mm
       // "overlap" with J10 that the true courtyards clear by +0.73 mm.
-      const isXhRow = /^J/.test(name) && pads.length >= 3 && span > 0 && Math.abs(span / (pads.length - 1) - XH_PITCH) < 0.2
+      const cross = along === "x" ? maxy - miny : maxx - minx
+      const isXhRow = /^J/.test(name) && pads.length >= 3 && cross < 0.5 && span > 0 && Math.abs(span / (pads.length - 1) - XH_PITCH) < 0.2
       if (isXhRow) {
         // Across-row depth is asymmetric: the 3.5 mm mating-opening face points at the nearest board
         // edge (every connector is seated that way), the 2.4 mm base face at the interior.

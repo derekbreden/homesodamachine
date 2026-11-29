@@ -121,10 +121,10 @@
     "scope": "machine",
     "material": "HSM-0026",
     "filament": "Translucent PETG",
-    "detail": "Two upright bodies with corbeled reed seats and top silicone potting wells, plus one cap plate \u00b7 Mark1",
+    "detail": "Two upright bodies with integral reed-stick C-rails, plus one cap plate \u00b7 Mark1",
     "thumbnail": "/parts/plates/reservoirs.webp",
     "href": "/parts#material:HSM-0026?view=print",
-    "download": "/print-archive/56f6717cc5a637431f3da8a4cb7835574fc21042/reservoir.3mf",
+    "download": "/print-archive/7f693173b87a4376a3b9cab1dbc2686a30fa2afc/reservoir.3mf",
     "parts": [
       {
         "label": "Reservoir A",

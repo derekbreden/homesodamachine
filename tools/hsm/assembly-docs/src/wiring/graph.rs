@@ -446,7 +446,7 @@ pub fn connections() -> Vec<Connection> {
             "GND",
             format!("{j}.GND"),
             if bank == "a" {
-                "reed-a-4.GND"
+                "reed-stick-a.GND"
             } else {
                 "wago-reeds-b.1"
             },
@@ -455,6 +455,20 @@ pub fn connections() -> Vec<Connection> {
             "fixed",
             "",
         );
+        if bank == "b" {
+            wire(
+                &mut out,
+                "J7-earth-4",
+                j,
+                "GND",
+                "wago-reeds-b.2",
+                "reed-stick-b.GND",
+                "ribbon22",
+                schedule,
+                "fixed",
+                "Reed-stick common ground from the lid WAGO to J1 pin 1 on Reservoir B.",
+            );
+        }
         for i in 1..=4 {
             let signal = format!("R{}{i}", bank.to_uppercase());
             wire(
@@ -463,31 +477,11 @@ pub fn connections() -> Vec<Connection> {
                 j,
                 &signal,
                 format!("{j}.{signal}"),
-                format!("reed-{bank}-{i}.signal"),
+                format!("reed-stick-{bank}.R{i}"),
                 "ribbon22",
                 schedule,
                 "fixed",
                 "",
-            );
-            if bank == "a" && i == 4 {
-                continue;
-            }
-            let start = if i == 4 {
-                format!("wago-reeds-{bank}.2")
-            } else {
-                format!("reed-{bank}-{}.GND", i + 1)
-            };
-            wire(
-                &mut out,
-                format!("{j}-earth-{i}"),
-                j,
-                "GND",
-                start,
-                format!("reed-{bank}-{i}.GND"),
-                "ribbon22",
-                schedule,
-                "fixed",
-                "Continuous common down the reed column; short soldered taps, individually insulated.",
             );
         }
     }

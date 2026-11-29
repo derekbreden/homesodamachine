@@ -5616,17 +5616,14 @@
       ],
       "bom": {
         "source": "assembly/cold-core.md",
-        "scope": "Reservoir A reed harness with four fixed switches, insulated taps and five leads. Seal the seats with 3M 425 before potting and leave the connector ends free for threading.",
+        "scope": "Reservoir A reed harness: five 22 AWG silicone conductors crimped to a 5-pin JST-XH plug at reed-stick-a J1, routed through the lid bore to main-board J6.",
         "items": [
           {
-            "material": "HSM-0036",
-            "quantity": 4,
+            "material": "HSM-0588",
+            "quantity": 1,
             "unit": "ea",
             "bodies": [
-              "reed-a-1",
-              "reed-a-2",
-              "reed-a-3",
-              "reed-a-4"
+              "reed-stick-a"
             ]
           }
         ]
@@ -5656,17 +5653,14 @@
       ],
       "bom": {
         "source": "assembly/cold-core.md",
-        "scope": "Reservoir B reed harness with four fixed switches, insulated taps and five leads. Seal the seats with 3M 425 before potting and leave the connector ends free for threading.",
+        "scope": "Reservoir B and carbonator reed harness: five 22 AWG silicone conductors crimped to a 5-pin JST-XH plug at reed-stick-b J1, routed through the front shell potting boss to main-board J7 and the lid ground WAGO, plus the carbonator branch.",
         "items": [
           {
-            "material": "HSM-0036",
-            "quantity": 4,
+            "material": "HSM-0588",
+            "quantity": 1,
             "unit": "ea",
             "bodies": [
-              "reed-b-1",
-              "reed-b-2",
-              "reed-b-3",
-              "reed-b-4"
+              "reed-stick-b"
             ]
           }
         ]
@@ -10185,7 +10179,7 @@
       ],
       "bom": {
         "source": "assembly/cold-core.md",
-        "scope": "Closed reservoir body and gasketed cap with its captive float and guide, liquid and air grips, and closure hardware. This unit moves into the casing before continuous tubes are fitted during body-side installation. The four proved reeds and their sleeved taps are foiled to the reservoir before potting.",
+        "scope": "Closed reservoir body and gasketed cap with its captive float and guide, liquid and air grips, closure hardware, and drop-in reed-stick PCBA seated in the integral C-rails with its 5-pin JST-XH harness plugged into J1.",
         "items": [
           {
             "material": "HSM-0026",
@@ -10246,10 +10240,7 @@
               "../../wire-J6-RA1",
               "../../wire-J6-RA2",
               "../../wire-J6-RA3",
-              "../../wire-J6-RA4",
-              "../../wire-J6-earth-1",
-              "../../wire-J6-earth-2",
-              "../../wire-J6-earth-3"
+              "../../wire-J6-RA4"
             ]
           }
         ]
@@ -10277,7 +10268,7 @@
       ],
       "bom": {
         "source": "assembly/cold-core.md",
-        "scope": "Closed reservoir body and gasketed cap with its captive float and guide, liquid and air grips, and closure hardware. This unit moves into the casing before continuous tubes are fitted during body-side installation. The four proved reeds and their sleeved taps are foiled to the reservoir before potting.",
+        "scope": "Closed reservoir body and gasketed cap with its captive float and guide, liquid and air grips, closure hardware, and drop-in reed-stick PCBA seated in the integral C-rails with its 5-pin JST-XH harness plugged into J1.",
         "items": [
           {
             "material": "HSM-0025",
@@ -10339,9 +10330,6 @@
               "../../wire-J7-RB2",
               "../../wire-J7-RB3",
               "../../wire-J7-RB4",
-              "../../wire-J7-earth-1",
-              "../../wire-J7-earth-2",
-              "../../wire-J7-earth-3",
               "../../wire-J7-earth-4",
               "../../wire-J7-CLO",
               "../../wire-J7-CHI",
@@ -11682,6 +11670,37 @@
       "aliases": [
         "cold-core right hold-down",
         "pour-rail-right"
+      ]
+    },
+    {
+      "id": "HSM-0588",
+      "description": "Flavor reservoir reed stick PCBA",
+      "shortName": "Reservoir reed stick",
+      "kind": "purchased",
+      "models": [
+        {
+          "file": "printed-parts/cold-core/reservoir/reed-stick-board.step"
+        }
+      ],
+      "aliases": [
+        "reed-stick",
+        "reed-stick-a",
+        "reed-stick-b",
+        "reed-stick-board"
+      ],
+      "documents": [
+        {
+          "title": "Reed stick PCBA",
+          "path": "pcb/reed-stick/README.md"
+        },
+        {
+          "title": "JLCPCB order settings",
+          "path": "pcb/reed-stick/order.md"
+        },
+        {
+          "title": "JLCPCB parts inventory",
+          "path": "pcb/reed-stick/jlcpcb-parts.md"
+        }
       ]
     }
   ]
