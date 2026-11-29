@@ -1,42 +1,42 @@
 {
   "error_string": "Success.",
-  "export_time": 6569,
+  "export_time": 7498,
   "layer_height": 0.23999999463558197,
   "plate_index": 0,
-  "prepare_time": 64,
+  "prepare_time": 42,
   "return_code": 0,
   "sliced_plates": [
     {
       "feature_type_times": {
         "Bottom surface": 1182.232177734375,
-        "Bridge": 6641.41015625,
+        "Bridge": 6643.00146484375,
         "Custom": 297.4049987792969,
         "Flush": 15.0,
-        "Gap infill": 356.1916198730469,
-        "Inner wall": 37397.875,
-        "Internal solid infill": 5222.21728515625,
-        "Outer wall": 26732.18359375,
+        "Gap infill": 371.32647705078125,
+        "Inner wall": 37444.61328125,
+        "Internal solid infill": 5225.24267578125,
+        "Outer wall": 26744.486328125,
         "Overhang wall": 4.197860240936279,
-        "Sparse infill": 31822.638671875,
-        "Top surface": 880.986083984375,
-        "Travel": 10257.26953125,
-        "Undefined": 10255.701171875
+        "Sparse infill": 31824.4765625,
+        "Top surface": 881.4395751953125,
+        "Travel": 10297.392578125,
+        "Undefined": 10295.82421875
       },
       "filament_change_times": 0,
       "filaments": [
         {
           "filament_id": "GFT01",
           "id": 1,
-          "main_used_g": 1187.4732666015625,
-          "total_used_g": 1187.4732666015625
+          "main_used_g": 1187.8143310546875,
+          "total_used_g": 1187.8143310546875
         }
       ],
-      "generate_support_material_time": 3025,
+      "generate_support_material_time": 2868,
       "id": 1,
-      "infill_time": 5400,
+      "infill_time": 4645,
       "layer_filament_change": 0,
-      "main_predication": 120295.734375,
-      "make_perimeters_time": 11459,
+      "main_predication": 120400.515625,
+      "make_perimeters_time": 8292,
       "obj_cached_cnt": 0,
       "objects": [
         {
@@ -50,13 +50,13 @@
           },
           "id": 5,
           "name": "foam-shell",
-          "triangle_count": 31644
+          "triangle_count": 31694
         }
       ],
-      "sliced_time": 64124,
-      "sliced_time_with_cache": 43800,
-      "total_predication": 138590.41442037586,
-      "triangle_count": 31644,
+      "sliced_time": 33909,
+      "sliced_time_with_cache": 17575,
+      "total_predication": 138724.46001152872,
+      "triangle_count": 31694,
       "warning_message": ""
     }
   ],

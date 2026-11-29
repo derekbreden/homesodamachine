@@ -26,7 +26,7 @@ The groups take masses from §7 using the `group_of` table of [`printing.json`](
 
 | Group | Parts | Rate | Mass | Hours |
 |---|---|---|---:|---:|
-| Cold-core shell PET-GF, left 0.4 Standard | Flat-floor shell with the carbonator and reservoir stands ([production preparation](/hardware/printed-parts/cold-core/foam-shell/prints/2026-11-28-flat-floor-mark2/print-plan.json)) | [30.7](MT_RATE_SHELL) h/kg — native slice, normalized to BOM mass | [1.252](MT_KG_SHELL) kg | [38.5](MT_H_SHELL) |
+| Cold-core shell PET-GF, left 0.4 Standard | Flat-floor shell with the carbonator and reservoir stands ([production preparation](/hardware/printed-parts/cold-core/foam-shell/prints/2026-11-28-flat-floor-mark2/print-plan.json)) | [30.8](MT_RATE_SHELL) h/kg — native slice, normalized to BOM mass | [1.252](MT_KG_SHELL) kg | [38.5](MT_H_SHELL) |
 | Cold-core equipment lid, PET-GF, left 0.4 Standard | Equipment lid in the [reviewed Mark2 plate](/hardware/printed-parts/cold-core/foam-cap/prints/2026-11-28-top-loading-wagos-mark2/print-plan.json) | [35.4](MT_RATE_BULK) h/kg — native slice, normalized to BOM mass | [0.328](MT_KG_BULK) kg | [11.6](MT_H_BULK) |
 | Enclosure exterior PET-GF, 0.4 TC | The four quadrants with front-top's integral upper pump mount, the lower pump retainer, display cover plate, funnel frame and its drain-elbow cradle — the enclosure mechanisms and show surfaces printed at the finish the box is judged on ([enclosure/print-log.md](/hardware/printed-parts/enclosure/enclosure/print-log.md)) | [31.2](MT_RATE_EXT) h/kg — **measured** | [3.449](MT_KG_EXT) kg | [107.6](MT_H_EXT) |
 | Reservoirs and caps, translucent PETG, left 0.8 mm Standard | Each corbeled-seat reservoir prints upright on its own plate. Both caps share the third. [Native review](/hardware/printed-parts/cold-core/reservoir/slice-review.json) | [13.8](MT_RATE_TIGHT) h/kg — native slices, normalized to BOM mass | [0.932](MT_KG_TIGHT) kg | [12.9](MT_H_TIGHT) |
@@ -38,7 +38,7 @@ The groups take masses from §7 using the `group_of` table of [`printing.json`](
 | Funnel cover, black PETG, left 0.4 nozzle | Solid removable plate and locating skirt ([cover recipe](/hardware/printed-parts/zone-c/funnel-cover/README.md)) | [14](MT_RATE_FUNNEL_COVER) h/kg — estimate from the reference native slice; current geometry unsliced | [0.134](MT_KG_FUNNEL_COVER) kg | [1.9](MT_H_FUNNEL_COVER) |
 | **Known printer-time subtotal per unit** | | | **[6.547](MT_KG)** kg | **[194.3](MT_H_PRINT)** |
 
-Spread across [2](MT_PRINTERS) machines, the known subtotal is **[97.1](MT_H_PRINT_WALL) hours** of estimated wall clock.
+Spread across [2](MT_PRINTERS) machines, the known subtotal is **[97.2](MT_H_PRINT_WALL) hours** of estimated wall clock.
 
 Filament drying is per spool: the AMS 2 Pro dries and feeds the [1.18](MT_KG_PETG_UNIT) kg PETG allocation. PET-GF15 is dried [10 h at 100 °C](MT_PETGF_DRY) and feeds from a PolyDryer Box XL ([tools.md](/hardware/ledger/tools.md) "What dries where"). ASA Aero uses its own drying cycle and the sealed external drybox route recorded in the [float recipe](/hardware/printed-parts/cold-core/magnetic-float/all-aero/README.md).
 
@@ -76,7 +76,7 @@ The printers are the constraint in this estimate. Per unit, before unmeasured RC
 
 | Machine | Occupied per unit | Units/year at 100 % | |
 |---|---:|---:|---|
-| [2](MT_PRINTERS) × H2C | [97.1](MT_H_PRINT_WALL) h wall | [90](MT_CEIL_PRINT) | **the bottleneck** |
+| [2](MT_PRINTERS) × H2C | [97.2](MT_H_PRINT_WALL) h wall | [90](MT_CEIL_PRINT) | **the bottleneck** |
 | Test bench (burn-in + chill) | [9.0](MT_OCC_BENCH) h | [973](MT_CEIL_BENCH) | |
 | Funnel mold + oven | [9.0](MT_OCC_MOLD) h | [973](MT_CEIL_MOLD) | |
 | Hydro rig, passivation tub, vacuum pump | [2.6](MT_OCC_CARBONATOR) h | [3,369](MT_CEIL_CARBONATOR) | |
@@ -89,20 +89,20 @@ What one unit takes end to end if production is unpaused and the shop starts emp
 
 | Stage | Hours | |
 |---|---:|---|
-| Print the timed parts | [97.1](MT_H_PRINT_WALL) | 2 printers, both on this unit |
+| Print the timed parts | [97.2](MT_H_PRINT_WALL) | 2 printers, both on this unit |
 | Build the cold core; pour the foam and let it cure | 8.0 | carbonator already done, in parallel with the prints |
 | Assembly, plumbing, wiring | 8.0 | one working day |
 | Power-on and test | 2.0 | |
 | First fill and chill-down | 1.0 | |
 | Burn-in | 8.0 | |
 | Finish and pack | 1.0 | |
-| **Turnaround** | **[125.1](MT_H_TURN)** | **[5.2](MT_DAYS_TURN) days** |
+| **Turnaround** | **[125.2](MT_H_TURN)** | **[5.2](MT_DAYS_TURN) days** |
 
 Pump tube preparation and the small TPU seals have unmeasured production durations; plate handling and physical print yield remain unmeasured.
 
 Carbonator fabrication and fitting, bench harnesses, and the silicone funnel's cure and bake can run alongside printing.
 
-A second unit behind the first does not cost another [5.2](MT_DAYS_TURN) days — it costs the bottleneck's [97.1](MT_H_PRINT_WALL) hours, since its prints start the moment the first unit's come off the plates.
+A second unit behind the first does not cost another [5.2](MT_DAYS_TURN) days — it costs the bottleneck's [97.2](MT_H_PRINT_WALL) hours, since its prints start the moment the first unit's come off the plates.
 
 ## Sources
 [value](NAME) texts are updated by:

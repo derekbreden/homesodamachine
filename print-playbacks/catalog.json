@@ -1,18 +1,18 @@
 {
   "HSM-0018": {
-    "title": "Cold-core insulation shell · Mark2 print plan",
-    "sha256": "84aeaea5f9300d3f977d591ce1b1e34a2a1f9f1c09a85918d9c8c1d7a41f6e71",
-    "slice": "hardware/printed-parts/cold-core/foam-shell/prints/2026-11-28-flat-floor-mark2/2026-11-28-foam-shell-mark2-aa629a8a/2026-11-28-foam-shell-mark2-aa629a8a.gcode.3mf",
+    "title": "Cold-core insulation shell \u00b7 Mark2 print plan",
+    "sha256": "ef1cb9c17ec105b2419f62d389cb83e1317644b94428c2f04da711865e475991",
+    "slice": "hardware/printed-parts/cold-core/foam-shell/prints/2026-11-28-flat-floor-mark2/2026-11-28-foam-shell-mark2-47ec60bc/2026-11-28-foam-shell-mark2-47ec60bc.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "foam-shell",
     "recipe_sha256": "f6af7ea113ef493f778ab7e1d70e98106ab352b4925e65c22d61c620e4eb21d5",
-    "project_sha256": "7fe4be7f8d9c66601d10f7b9d9d23bd93a6ac72ef6f124c7e2d784f3bbcbb4b9",
-    "archive_sha256": "394c0b57b1a0c5e0c94ca3f223c4bc47eeb00e2b9e32fac59e93eb5c1553aaf8",
-    "gcode_sha256": "e43db2f0989437f818ddec85894557a99b99149f4a13075df4d057a1f418a3e1",
+    "project_sha256": "7f5b9603c6aeb5f81a9b5339ce1030284e5496e14edd3842acd00b114a23d891",
+    "archive_sha256": "5e3d544373c2da5418bbf2ec3d1dd4673bd905bb8c236ca4610b33feb216bdd0",
+    "gcode_sha256": "8255cc0ee9333f45edaedbfe13600b5a95831c91148d4e8be457551e3c6d24c0",
     "kind": "plan",
     "layers": 1015,
-    "model_sha256": "c2bc612f379b0b1c464d93f04b17351c6b66b257875fd7ac92020db3525e5891",
+    "model_sha256": "d49ee83032818f3b166ab666f1e0f5fd661b4f8c60ed6ca100f4f718bcc4e4b1",
     "process": {
       "Material": "Polymaker Fiberon PET-GF15, black",
       "Printer": "Mark2",
@@ -26,10 +26,10 @@
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s"
     },
-    "recipe_commit": "801819bec852fc917f6eadf9a396ee3c1f4e9677"
+    "recipe_commit": "99a1848a4b05ac7d178d1485bf743fe832972845"
   },
   "HSM-0020": {
-    "title": "Cold-core equipment lid · Mark1 print plan",
+    "title": "Cold-core equipment lid \u00b7 Mark1 print plan",
     "sha256": "1e9a9dd8c3e15f9b42c71db07c0e892a96564cab8595846f6ad53a7d716a476c",
     "slice": "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-28-top-loading-wagos-mark1/2026-11-28-foam-cap-lid-top-mark1-ddb6eddb-textured-pei/2026-11-28-foam-cap-lid-top-mark1-ddb6eddb-textured-pei.gcode.3mf",
     "plate": 1,
@@ -51,7 +51,7 @@
       "Layer heights": "0.2 mm first, 0.24 mm nominal",
       "Walls": "3",
       "Infill": "15% gyroid",
-      "Supports": "tree(auto) · default",
+      "Supports": "tree(auto) \u00b7 default",
       "Support roots": "Build plate and model",
       "Requested top gap": "0.24 mm",
       "Top interface": "3 layers, 0 mm spacing",
@@ -59,21 +59,21 @@
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s",
       "Support contact": "Automatic trees under exterior overhangs. The two pump catches and the four blind V-B post sockets print clear.",
-      "WAGO pockets": "Four upward-facing 8.20 × 18.70 mm wells, open from the printed floor to the rim.",
+      "WAGO pockets": "Four upward-facing 8.20 \u00d7 18.70 mm wells, open from the printed floor to the rim.",
       "First layer Z trim": "0.00 mm added on textured PEI. The native plate command is G29.1 Z-0.02."
     }
   },
   "HSM-0024": {
-    "title": "PETG accessories · Mark1 print plan",
-    "sha256": "5ec213bd70f35894dd25e0cd565ea4077a84ec44d0f97918904fbf7cf03b4e6a",
-    "slice": "2026-11-16-small-petg-mark1-fc78f45e.gcode.3mf",
+    "title": "PETG accessories \u00b7 Mark1 print plan",
+    "sha256": "31638f95583cf4a77f2876b5aaa951c5b07031d0e6a3f16507cb6f71c9a77bb1",
+    "slice": "2026-11-28-small-petg-mark1-eb813a54.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "small-petg",
-    "recipe_sha256": "ee0987e18a4b0d6ee91330e0776381068252b4ad234ff94c97cdd4cc9331fa0f",
-    "project_sha256": "30bc61950e2354ea9ce8b5919ef733b7569963b48043a79608a7ea830fd16db6",
-    "archive_sha256": "3a90b9853f0b132ce6ddc48a430ac549ed5af8d785672aac31cdabb61d42ed05",
-    "gcode_sha256": "2d6f29c495c8aafccd639780f8bbf8f483576940c90b60967da63971abc62d96",
+    "recipe_sha256": "f6af7ea113ef493f778ab7e1d70e98106ab352b4925e65c22d61c620e4eb21d5",
+    "project_sha256": "9c1bde4233435382bc23d53a261ef7402544b4bdcb85b10364adc775b3fe2c01",
+    "archive_sha256": "42fc20033a50af88136322fb5cb274ba71b11843070e30a24a404ac473b4123f",
+    "gcode_sha256": "454d09654855b4abbb2d81ceb0a9c37d2f16c6594007a4d4223930a104ec6430",
     "kind": "plan",
     "layers": 192,
     "model_sha256": "b2553b37c6e6f3299ee5d6cef88e36bd5948b154b652fdc184aec7761906f14f",
@@ -90,10 +90,11 @@
       "Process bridge speed": "50 mm/s",
       "Filament bridge speed": "25 mm/s",
       "Plate": "Funnel cover, relief valve shroud, reed bridge and fuse clamp"
-    }
+    },
+    "recipe_commit": "99a1848a4b05ac7d178d1485bf743fe832972845"
   },
   "HSM-0025": {
-    "title": "Flavor reservoir · channel B · Mark1 print plan",
+    "title": "Flavor reservoir \u00b7 channel B \u00b7 Mark1 print plan",
     "recipe": "hardware/printed-parts/cold-core/reservoir/prepare_print.rs",
     "recipe_target": "reservoir-print-project",
     "recipe_commit": "67556b81d82232c697025ac86e7cc90d804a3699",
@@ -114,7 +115,7 @@
       "Nozzle trim": "0 mm",
       "Walls": "5 Arachne",
       "Infill/wall overlap": "50%",
-      "Supports": "Off · zero support moves",
+      "Supports": "Off \u00b7 zero support moves",
       "Orientation": "Mouth up",
       "Layer heights": "0.3 mm first, 0.24 mm nominal",
       "Infill": "100% zig-zag",
@@ -125,7 +126,7 @@
     "model_sha256": "b4049ea1fbb6fffa18e9e41524c92d84ad0a008d4bef5acb150304310b41a3e0"
   },
   "HSM-0026": {
-    "title": "Flavor reservoir · channel A · Mark1 print plan",
+    "title": "Flavor reservoir \u00b7 channel A \u00b7 Mark1 print plan",
     "recipe": "hardware/printed-parts/cold-core/reservoir/prepare_print.rs",
     "recipe_target": "reservoir-print-project",
     "recipe_commit": "67556b81d82232c697025ac86e7cc90d804a3699",
@@ -146,7 +147,7 @@
       "Nozzle trim": "0 mm",
       "Walls": "5 Arachne",
       "Infill/wall overlap": "30%",
-      "Supports": "Off · zero support moves",
+      "Supports": "Off \u00b7 zero support moves",
       "Orientation": "Mouth up",
       "Layer heights": "0.3 mm first, 0.24 mm nominal",
       "Infill": "100% zig-zag",
@@ -157,7 +158,7 @@
     "model_sha256": "e195ef78afa6b5b96fa025b6ee67b04653492e01a2fed215703abb61b537d323"
   },
   "HSM-0027": {
-    "title": "Flavor reservoir caps · Mark1 print plan",
+    "title": "Flavor reservoir caps \u00b7 Mark1 print plan",
     "recipe": "hardware/printed-parts/cold-core/reservoir/prepare_print.rs",
     "recipe_target": "reservoir-print-project",
     "recipe_commit": "67556b81d82232c697025ac86e7cc90d804a3699",
@@ -178,7 +179,7 @@
       "Nozzle trim": "0 mm",
       "Walls": "5 Arachne",
       "Infill/wall overlap": "50%",
-      "Supports": "Off · zero support moves",
+      "Supports": "Off \u00b7 zero support moves",
       "Ports": "Open fill, draw and air passages",
       "Orientation": "Exterior face down",
       "Layer heights": "0.3 mm first, 0.24 mm nominal",
@@ -190,7 +191,7 @@
     "model_sha256": "f4d38c45e24efecccd0cd85f28e2a702a8d8d27197bb85d6dbe32ff49f202e13"
   },
   "HSM-0028": {
-    "title": "Flavor reservoir caps · Mark1 print plan",
+    "title": "Flavor reservoir caps \u00b7 Mark1 print plan",
     "recipe": "hardware/printed-parts/cold-core/reservoir/prepare_print.rs",
     "recipe_target": "reservoir-print-project",
     "recipe_commit": "67556b81d82232c697025ac86e7cc90d804a3699",
@@ -211,7 +212,7 @@
       "Nozzle trim": "0 mm",
       "Walls": "5 Arachne",
       "Infill/wall overlap": "50%",
-      "Supports": "Off · zero support moves",
+      "Supports": "Off \u00b7 zero support moves",
       "Ports": "Open fill, draw and air passages",
       "Orientation": "Exterior face down",
       "Layer heights": "0.3 mm first, 0.24 mm nominal",
@@ -223,19 +224,19 @@
     "model_sha256": "f88fb33c8e3af9b131bd02fd26636a14f5eb399d7e606c5950c8051f5e53d75b"
   },
   "HSM-0029": {
-    "title": "PETG accessories · Mark1 print plan",
-    "sha256": "5ec213bd70f35894dd25e0cd565ea4077a84ec44d0f97918904fbf7cf03b4e6a",
-    "slice": "2026-11-16-small-petg-mark1-fc78f45e.gcode.3mf",
+    "title": "PETG accessories \u00b7 Mark1 print plan",
+    "sha256": "31638f95583cf4a77f2876b5aaa951c5b07031d0e6a3f16507cb6f71c9a77bb1",
+    "slice": "2026-11-28-small-petg-mark1-eb813a54.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "small-petg",
-    "recipe_sha256": "ee0987e18a4b0d6ee91330e0776381068252b4ad234ff94c97cdd4cc9331fa0f",
-    "project_sha256": "30bc61950e2354ea9ce8b5919ef733b7569963b48043a79608a7ea830fd16db6",
-    "archive_sha256": "3a90b9853f0b132ce6ddc48a430ac549ed5af8d785672aac31cdabb61d42ed05",
-    "gcode_sha256": "2d6f29c495c8aafccd639780f8bbf8f483576940c90b60967da63971abc62d96",
+    "recipe_sha256": "f6af7ea113ef493f778ab7e1d70e98106ab352b4925e65c22d61c620e4eb21d5",
+    "project_sha256": "9c1bde4233435382bc23d53a261ef7402544b4bdcb85b10364adc775b3fe2c01",
+    "archive_sha256": "42fc20033a50af88136322fb5cb274ba71b11843070e30a24a404ac473b4123f",
+    "gcode_sha256": "454d09654855b4abbb2d81ceb0a9c37d2f16c6594007a4d4223930a104ec6430",
     "kind": "plan",
     "layers": 192,
-    "model_sha256": "8f943b4f02d81f009a3a6fd2d8c1511ae6e02d8f19030ae0c44bec8968e89654",
+    "model_sha256": "2dbce8a96f98497472c5d537a09f471ae48d07db7ecf2bc073156bfa36834aa0",
     "process": {
       "Material": "Bambu PETG Basic, black",
       "Printer": "Mark1",
@@ -249,10 +250,11 @@
       "Process bridge speed": "50 mm/s",
       "Filament bridge speed": "25 mm/s",
       "Plate": "Funnel cover, relief valve shroud, reed bridge and fuse clamp"
-    }
+    },
+    "recipe_commit": "99a1848a4b05ac7d178d1485bf743fe832972845"
   },
   "HSM-0033": {
-    "title": "Magnetic level float · Mark2 print plan",
+    "title": "Magnetic level float \u00b7 Mark2 print plan",
     "recipe": "hardware/printed-parts/cold-core/magnetic-float/all-aero/prepare_print.rs",
     "recipe_commit": "7d1e6ab8613b55ac855344050dd2f5d86225b7e1",
     "project_sha256": "2016ffeafcbb08626703f0e1fac71f1673f925c89e8fbd7d332b99a27b4e2cb6",
@@ -281,16 +283,16 @@
     "model_sha256": "2228d0933e0a2a7bdd9dd8d6fce4d003a48ac61db1c69f402e5fa5047ae1cef5"
   },
   "HSM-0041": {
-    "title": "PETG accessories · Mark1 print plan",
-    "sha256": "5ec213bd70f35894dd25e0cd565ea4077a84ec44d0f97918904fbf7cf03b4e6a",
-    "slice": "2026-11-16-small-petg-mark1-fc78f45e.gcode.3mf",
+    "title": "PETG accessories \u00b7 Mark1 print plan",
+    "sha256": "31638f95583cf4a77f2876b5aaa951c5b07031d0e6a3f16507cb6f71c9a77bb1",
+    "slice": "2026-11-28-small-petg-mark1-eb813a54.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "small-petg",
-    "recipe_sha256": "ee0987e18a4b0d6ee91330e0776381068252b4ad234ff94c97cdd4cc9331fa0f",
-    "project_sha256": "30bc61950e2354ea9ce8b5919ef733b7569963b48043a79608a7ea830fd16db6",
-    "archive_sha256": "3a90b9853f0b132ce6ddc48a430ac549ed5af8d785672aac31cdabb61d42ed05",
-    "gcode_sha256": "2d6f29c495c8aafccd639780f8bbf8f483576940c90b60967da63971abc62d96",
+    "recipe_sha256": "f6af7ea113ef493f778ab7e1d70e98106ab352b4925e65c22d61c620e4eb21d5",
+    "project_sha256": "9c1bde4233435382bc23d53a261ef7402544b4bdcb85b10364adc775b3fe2c01",
+    "archive_sha256": "42fc20033a50af88136322fb5cb274ba71b11843070e30a24a404ac473b4123f",
+    "gcode_sha256": "454d09654855b4abbb2d81ceb0a9c37d2f16c6594007a4d4223930a104ec6430",
     "kind": "plan",
     "layers": 192,
     "model_sha256": "fb4db7bf16cab5a6206f4d055fc0f1f7f41469559c431096b1dc2a1a9cd55528",
@@ -307,10 +309,11 @@
       "Process bridge speed": "50 mm/s",
       "Filament bridge speed": "25 mm/s",
       "Plate": "Funnel cover, relief valve shroud, reed bridge and fuse clamp"
-    }
+    },
+    "recipe_commit": "99a1848a4b05ac7d178d1485bf743fe832972845"
   },
   "HSM-0062": {
-    "title": "Enclosure identification set · Mark1 print plan",
+    "title": "Enclosure identification set \u00b7 Mark1 print plan",
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/identification_mark1.rs",
     "recipe_target": "--mark1-identification",
     "project_sha256": "197f856f4db29d9e10d9956b3e1ed6f97eb5847d15d04a97c795b3d5d56668a8",
@@ -341,7 +344,7 @@
     "recipe_sha256": "e517413e6837c775cd8354f43f78db6ba722819dc183d1850b24efbeb58078e2"
   },
   "HSM-0063": {
-    "title": "Enclosure identification set · Mark1 print plan",
+    "title": "Enclosure identification set \u00b7 Mark1 print plan",
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/identification_mark1.rs",
     "recipe_target": "--mark1-identification",
     "project_sha256": "197f856f4db29d9e10d9956b3e1ed6f97eb5847d15d04a97c795b3d5d56668a8",
@@ -372,7 +375,7 @@
     "recipe_sha256": "e517413e6837c775cd8354f43f78db6ba722819dc183d1850b24efbeb58078e2"
   },
   "HSM-0064": {
-    "title": "Enclosure identification set · Mark1 print plan",
+    "title": "Enclosure identification set \u00b7 Mark1 print plan",
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/identification_mark1.rs",
     "recipe_target": "--mark1-identification",
     "project_sha256": "197f856f4db29d9e10d9956b3e1ed6f97eb5847d15d04a97c795b3d5d56668a8",
@@ -403,7 +406,7 @@
     "recipe_sha256": "e517413e6837c775cd8354f43f78db6ba722819dc183d1850b24efbeb58078e2"
   },
   "HSM-0065": {
-    "title": "Enclosure identification set · Mark1 print plan",
+    "title": "Enclosure identification set \u00b7 Mark1 print plan",
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/identification_mark1.rs",
     "recipe_target": "--mark1-identification",
     "project_sha256": "197f856f4db29d9e10d9956b3e1ed6f97eb5847d15d04a97c795b3d5d56668a8",
@@ -435,7 +438,7 @@
     "recipe_sha256": "e517413e6837c775cd8354f43f78db6ba722819dc183d1850b24efbeb58078e2"
   },
   "HSM-0066": {
-    "title": "Enclosure identification set · Mark1 print plan",
+    "title": "Enclosure identification set \u00b7 Mark1 print plan",
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/identification_mark1.rs",
     "recipe_target": "--mark1-identification",
     "project_sha256": "197f856f4db29d9e10d9956b3e1ed6f97eb5847d15d04a97c795b3d5d56668a8",
@@ -466,7 +469,7 @@
     "recipe_sha256": "e517413e6837c775cd8354f43f78db6ba722819dc183d1850b24efbeb58078e2"
   },
   "HSM-0067": {
-    "title": "Enclosure identification set · Mark1 print plan",
+    "title": "Enclosure identification set \u00b7 Mark1 print plan",
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/identification_mark1.rs",
     "recipe_target": "--mark1-identification",
     "project_sha256": "197f856f4db29d9e10d9956b3e1ed6f97eb5847d15d04a97c795b3d5d56668a8",
@@ -498,7 +501,7 @@
     "recipe_sha256": "e517413e6837c775cd8354f43f78db6ba722819dc183d1850b24efbeb58078e2"
   },
   "HSM-0069": {
-    "title": "Enclosure identification set · Mark1 print plan",
+    "title": "Enclosure identification set \u00b7 Mark1 print plan",
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/identification_mark1.rs",
     "recipe_target": "--mark1-identification",
     "project_sha256": "197f856f4db29d9e10d9956b3e1ed6f97eb5847d15d04a97c795b3d5d56668a8",
@@ -529,16 +532,16 @@
     "recipe_sha256": "e517413e6837c775cd8354f43f78db6ba722819dc183d1850b24efbeb58078e2"
   },
   "HSM-0071": {
-    "title": "PETG accessories · Mark1 print plan",
-    "sha256": "5ec213bd70f35894dd25e0cd565ea4077a84ec44d0f97918904fbf7cf03b4e6a",
-    "slice": "2026-11-16-small-petg-mark1-fc78f45e.gcode.3mf",
+    "title": "PETG accessories \u00b7 Mark1 print plan",
+    "sha256": "31638f95583cf4a77f2876b5aaa951c5b07031d0e6a3f16507cb6f71c9a77bb1",
+    "slice": "2026-11-28-small-petg-mark1-eb813a54.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "small-petg",
-    "recipe_sha256": "ee0987e18a4b0d6ee91330e0776381068252b4ad234ff94c97cdd4cc9331fa0f",
-    "project_sha256": "30bc61950e2354ea9ce8b5919ef733b7569963b48043a79608a7ea830fd16db6",
-    "archive_sha256": "3a90b9853f0b132ce6ddc48a430ac549ed5af8d785672aac31cdabb61d42ed05",
-    "gcode_sha256": "2d6f29c495c8aafccd639780f8bbf8f483576940c90b60967da63971abc62d96",
+    "recipe_sha256": "f6af7ea113ef493f778ab7e1d70e98106ab352b4925e65c22d61c620e4eb21d5",
+    "project_sha256": "9c1bde4233435382bc23d53a261ef7402544b4bdcb85b10364adc775b3fe2c01",
+    "archive_sha256": "42fc20033a50af88136322fb5cb274ba71b11843070e30a24a404ac473b4123f",
+    "gcode_sha256": "454d09654855b4abbb2d81ceb0a9c37d2f16c6594007a4d4223930a104ec6430",
     "kind": "plan",
     "layers": 192,
     "model_sha256": "6dfd3b318040dae6ac3053d06e607f4b2a6d8f8793128de0774e978454d24a09",
@@ -555,10 +558,11 @@
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "25 mm/s",
       "Plate": "Funnel cover, relief valve shroud, reed bridge and fuse clamp"
-    }
+    },
+    "recipe_commit": "99a1848a4b05ac7d178d1485bf743fe832972845"
   },
   "HSM-0072": {
-    "title": "Flavor-fill funnel frame · Mark2 print plan",
+    "title": "Flavor-fill funnel frame \u00b7 Mark2 print plan",
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "funnel-frame",
     "project_sha256": "0bbbf93126656b1ece3bc0a8a1e36a4dc52f96d8ea0211c1e6657ccb2fddb6dc",
@@ -577,7 +581,7 @@
       "Build plate": "Textured PEI Plate",
       "Walls": "2",
       "Infill": "15% gyroid",
-      "Supports": "tree(auto) · default",
+      "Supports": "tree(auto) \u00b7 default",
       "Requested top gap": "0.24 mm",
       "Top interface": "3 layers, 0 mm spacing",
       "Bridge flow": "1.25",
@@ -590,7 +594,7 @@
     "recipe_commit": "df6a39a529357846d47d38a7eacd82154236ef25"
   },
   "HSM-0073": {
-    "title": "PET-GF accessory plate · Mark2 print plan",
+    "title": "PET-GF accessory plate \u00b7 Mark2 print plan",
     "sha256": "8ddefef52d1c6ae6a7eb6d48dd8c99b16b8af9b935524be25c5434a07290cf11",
     "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-11-26-production-snaps-mark2/2026-11-26-small-petgf-mark2-6c829073-textured-pei/2026-11-26-small-petgf-mark2-6c829073-textured-pei.gcode.3mf",
     "plate": 1,
@@ -611,7 +615,7 @@
       "Layer heights": "0.2 mm first, 0.24 mm nominal",
       "Walls": "2",
       "Infill": "15% gyroid",
-      "Supports": "tree(auto) · default",
+      "Supports": "tree(auto) \u00b7 default",
       "Requested top gap": "0.24 mm",
       "Top interface": "3 layers, 0 mm spacing",
       "Bridge flow": "1.25",
@@ -621,7 +625,7 @@
     "recipe_commit": "8e25a2bff795af3b3deb01cf3a1395c24602cc66"
   },
   "HSM-0076": {
-    "title": "PET-GF accessory plate · Mark2 print plan",
+    "title": "PET-GF accessory plate \u00b7 Mark2 print plan",
     "sha256": "8ddefef52d1c6ae6a7eb6d48dd8c99b16b8af9b935524be25c5434a07290cf11",
     "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-11-26-production-snaps-mark2/2026-11-26-small-petgf-mark2-6c829073-textured-pei/2026-11-26-small-petgf-mark2-6c829073-textured-pei.gcode.3mf",
     "plate": 1,
@@ -650,7 +654,7 @@
     "recipe_commit": "8e25a2bff795af3b3deb01cf3a1395c24602cc66"
   },
   "HSM-0077": {
-    "title": "Display gasket · Mark2 print plan",
+    "title": "Display gasket \u00b7 Mark2 print plan",
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "display-gasket",
     "project_sha256": "d6bb89834179feb82ceb0448ea41fb6aadb949e5f9fe37bdec90b2231109aec2",
@@ -679,7 +683,7 @@
     "recipe_commit": "0aa84926262a0d21abc3396c4ec04c3633acfa3a"
   },
   "HSM-0078": {
-    "title": "Enclosure front bottom · Mark1 print plan",
+    "title": "Enclosure front bottom \u00b7 Mark1 print plan",
     "sha256": "ff61f0a6dede03eaa033f3cf556ac6d5c9f90be55fef34a9f2c8ca401deba16a",
     "slice": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-28-front-core-anchors-mark1/2026-11-28-front-bottom-mark1-fa95b005/2026-11-28-front-bottom-mark1-fa95b005.gcode.3mf",
     "plate": 1,
@@ -701,7 +705,7 @@
       "Layer heights": "0.2 mm first, 0.24 mm nominal",
       "Walls": "2",
       "Infill": "15% gyroid",
-      "Supports": "tree(auto) · default",
+      "Supports": "tree(auto) \u00b7 default",
       "Support roots": "Build plate and model",
       "Requested top gap": "0.24 mm",
       "Top interface": "3 layers, 0 mm spacing",
@@ -713,7 +717,7 @@
     }
   },
   "HSM-0079": {
-    "title": "Enclosure front top · Mark1 print plan",
+    "title": "Enclosure front top \u00b7 Mark1 print plan",
     "sha256": "e40195852b6471e362d0319db6a86e7698ecc9798b1d93030d930653819696a0",
     "slice": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-27-front-top-fit-d-mark1/2026-11-27-front-top-mark1-dae7663f-textured-pei/2026-11-27-front-top-mark1-dae7663f-textured-pei.gcode.3mf",
     "plate": 1,
@@ -734,7 +738,7 @@
       "Layer heights": "0.2 mm first, 0.24 mm nominal",
       "Walls": "2",
       "Infill": "15% gyroid",
-      "Supports": "tree(auto) · tree_slim",
+      "Supports": "tree(auto) \u00b7 tree_slim",
       "Bridge flow": "1.25",
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s",
@@ -743,12 +747,12 @@
       "Top interface": "3 layers, 0 mm spacing",
       "Funnel-frame insert pilots": "Clear of support, with solid infill through the ledges.",
       "V-H entry clip": "The shelf grows from the bulkhead under the level bend. The split wings print upright, with solid infill through their roots and no removable support.",
-      "WAGO pockets": "The 5-way prints at 8.10 × 30.18 mm and the 10-way at 15.70 × 29.94 mm. Each pocket has one tree that pulls out through its mouth."
+      "WAGO pockets": "The 5-way prints at 8.10 \u00d7 30.18 mm and the 10-way at 15.70 \u00d7 29.94 mm. Each pocket has one tree that pulls out through its mouth."
     },
     "recipe_commit": "67b242288743e1a0289ecf2bf14d0675e8d07378"
   },
   "HSM-0080": {
-    "title": "Enclosure back bottom · Mark2 print plan",
+    "title": "Enclosure back bottom \u00b7 Mark2 print plan",
     "sha256": "78e000de940743639fcbeb2d7ad57b415d16e7dba11e81f6ac9c3ba60ab00641",
     "slice": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-28-rear-core-anchors-mark2/2026-11-28-back-bottom-mark2-da346fa7/2026-11-28-back-bottom-mark2-da346fa7.gcode.3mf",
     "plate": 1,
@@ -769,7 +773,7 @@
       "Layer heights": "0.2 mm first, 0.24 mm nominal",
       "Walls": "2",
       "Infill": "15% gyroid",
-      "Supports": "tree(auto) · default",
+      "Supports": "tree(auto) \u00b7 default",
       "Support roots": "Build plate and model",
       "Requested top gap": "0.24 mm",
       "Top interface": "3 layers, 0 mm spacing",
@@ -781,7 +785,7 @@
     "recipe_commit": "801819bec852fc917f6eadf9a396ee3c1f4e9677"
   },
   "HSM-0081": {
-    "title": "Enclosure back top · Mark1 print plan",
+    "title": "Enclosure back top \u00b7 Mark1 print plan",
     "sha256": "d4ac583790d0115ecd1e2fc67f45317a03bf4a2a57aadcb5599bf98535d8dad6",
     "slice": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-27-back-top-square-seats-mark1/2026-11-27-back-top-mark1-27d37784-textured-pei/2026-11-27-back-top-mark1-27d37784-textured-pei.gcode.3mf",
     "plate": 1,
@@ -804,7 +808,7 @@
       "Local layer schedule": "Ordinary layer height throughout; six walls in the roof-edge band",
       "Walls": "2",
       "Infill": "15% gyroid",
-      "Supports": "tree(manual) · tree_slim",
+      "Supports": "tree(manual) \u00b7 tree_slim",
       "Support roots": "Build plate and model",
       "Requested top gap": "0.24 mm",
       "Top interface": "3 layers, 0 mm spacing",
@@ -818,14 +822,14 @@
       "C14 inlet": "Removable supports under the flange pocket and cord passage roofs",
       "Flow-meter receiver": "Pull the supports from beneath the short upper guide, lower shelf, boss pockets and wire floor through the open west side. The upper guide includes 0.25 mm of relief.",
       "Fill tube snap": "A corbel carries its print-down jaw from the east wall. Contoured breakaway strips rooted on that jaw carry the free jaw above it.",
-      "Rear label stops": "The 45° channel floors print from the rear wall. Slide FLAVOR B and DRAIN down their rails until their two flat ends reach the stops.",
-      "Funnel frame": "Press the two rear M3 inserts in from above the roof opening, square to the 45° seats. Fit the matching frame and install M3 × 12 screws.",
-      "WAGO pockets": "Each of the six 8.20 × 18.70 mm wells has a separate floor tree. Withdraw its crown through the connector mouth."
+      "Rear label stops": "The 45\u00b0 channel floors print from the rear wall. Slide FLAVOR B and DRAIN down their rails until their two flat ends reach the stops.",
+      "Funnel frame": "Press the two rear M3 inserts in from above the roof opening, square to the 45\u00b0 seats. Fit the matching frame and install M3 \u00d7 12 screws.",
+      "WAGO pockets": "Each of the six 8.20 \u00d7 18.70 mm wells has a separate floor tree. Withdraw its crown through the connector mouth."
     },
     "recipe_commit": "0eea21a029b7df7fee0def40668c7ffe03ab5401"
   },
   "HSM-0082": {
-    "title": "PET-GF accessory plate · Mark2 print plan",
+    "title": "PET-GF accessory plate \u00b7 Mark2 print plan",
     "sha256": "8ddefef52d1c6ae6a7eb6d48dd8c99b16b8af9b935524be25c5434a07290cf11",
     "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-11-26-production-snaps-mark2/2026-11-26-small-petgf-mark2-6c829073-textured-pei/2026-11-26-small-petgf-mark2-6c829073-textured-pei.gcode.3mf",
     "plate": 1,
@@ -854,7 +858,7 @@
     "recipe_commit": "8e25a2bff795af3b3deb01cf3a1395c24602cc66"
   },
   "HSM-0088": {
-    "title": "ASSE vent elbow · Mark1 print plan",
+    "title": "ASSE vent elbow \u00b7 Mark1 print plan",
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "asse-vent-sleeve",
     "recipe_commit": "efac422862dec271a1f36acf79415b6b450cd5a4",
@@ -882,7 +886,7 @@
     "model_sha256": "ee0584ceb98ba367aaf8ea1508a060946f8e357a0f8e77cc33de567066437d2e"
   },
   "HSM-0090": {
-    "title": "Faucet tube sealing thimble · Mark2 production print",
+    "title": "Faucet tube sealing thimble \u00b7 Mark2 production print",
     "archive_sha256": "0d26f90af214159359d9bd5cdf33f88f4c88b28519f11ab4bf27439b1578d5b4",
     "gcode_sha256": "0af11e2f5c00a43d30436ef02fbc0c4a2e591eec48a0ae3662d8610e9500a218",
     "source_commit": "2c88a6e96f8fc47aba9a5b06c49f851b76a30ad5",
@@ -910,7 +914,7 @@
     "project_sha256": "61d5259014da0965a5bff2a0e2c342dbda0acb07e1f6d13269a3af2642368405"
   },
   "HSM-0092": {
-    "title": "Complete Sculpted faucet · Mark2 print plan",
+    "title": "Complete Sculpted faucet \u00b7 Mark2 print plan",
     "recipe": "hardware/printed-parts/faucet/faucet-petgf.plate.json",
     "recipe_target": "faucet-plate",
     "recipe_sha256": "b10672259dd9393dc6770e4181f82306030d828e9e936aca95ec4b736204a6c1",
@@ -943,7 +947,7 @@
     "model_sha256": "cf69dac0a0ce01845ce261d050fbbb876be24baec78d3db77f8d97839bc32990"
   },
   "HSM-0093": {
-    "title": "Sculpted faucet mounting gasket · Mark1 print plan",
+    "title": "Sculpted faucet mounting gasket \u00b7 Mark1 print plan",
     "recipe": "hardware/printed-parts/faucet/above-counter-gasket/prints/2026-10-16-white-tpu90a-right-mark1/README.md",
     "recipe_sha256": "6e168ae022b0c60ba5febd15bdf05fe1f2a714517e2def921c12ab0380add66c",
     "project_sha256": "09b4831fd450844d22c1775bd82d040b526b95a4ea5f2accfd0003aac80bad3c",
@@ -968,7 +972,7 @@
     "model_sha256": "f41031f281214c6c535e6c267ef1a6c33b0e5b21997c1d239cddb892c5d6b5ee"
   },
   "HSM-0094": {
-    "title": "Complete Sculpted faucet · Mark2 print plan",
+    "title": "Complete Sculpted faucet \u00b7 Mark2 print plan",
     "recipe": "hardware/printed-parts/faucet/faucet-petgf.plate.json",
     "recipe_target": "faucet-plate",
     "recipe_sha256": "b10672259dd9393dc6770e4181f82306030d828e9e936aca95ec4b736204a6c1",
@@ -993,7 +997,7 @@
       "Bridge flow": "1.25",
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s",
-      "Orientation": "15° tilt",
+      "Orientation": "15\u00b0 tilt",
       "Foundation": "Removable scaffold and roof under the inclined mounting face, then the foot's courses with a plug in each insert socket and a deck in the bore, laid ahead of the slicer's layers",
       "Show lap": "One lap round the foot's face, riding higher where it runs downhill",
       "Insert recesses": "Tree support kept out of the mounting insert recesses",
@@ -1005,7 +1009,7 @@
     "model_sha256": "f49e8818fa749ad57445aca26972ff107d840ed53102d33e6fff7837f46c1bfb"
   },
   "HSM-0095": {
-    "title": "Complete Sculpted faucet · Mark2 print plan",
+    "title": "Complete Sculpted faucet \u00b7 Mark2 print plan",
     "recipe": "hardware/printed-parts/faucet/faucet-petgf.plate.json",
     "recipe_target": "faucet-plate",
     "recipe_sha256": "b10672259dd9393dc6770e4181f82306030d828e9e936aca95ec4b736204a6c1",
@@ -1030,7 +1034,7 @@
       "Bridge flow": "1.25",
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s",
-      "Orientation": "90° about X",
+      "Orientation": "90\u00b0 about X",
       "Mating courses": "From a donor tip warped to flatten its shoulder, sliced alone over its own support roof and laid back onto the real shoulder",
       "Supports": "Slim automatic trees, 0.42 mm top gap",
       "Dispense face": "Painted support with a keepout at the beverage outlet",
@@ -1042,7 +1046,7 @@
     "model_sha256": "3edf5831ed82965ebb6b9b24d5a6ca4975c42dc75179806f1c45773ffc132b84"
   },
   "HSM-0096": {
-    "title": "Complete Sculpted faucet · Mark2 print plan",
+    "title": "Complete Sculpted faucet \u00b7 Mark2 print plan",
     "recipe": "hardware/printed-parts/faucet/faucet-petgf.plate.json",
     "recipe_target": "faucet-plate",
     "recipe_sha256": "b10672259dd9393dc6770e4181f82306030d828e9e936aca95ec4b736204a6c1",
@@ -1078,7 +1082,7 @@
     "model_sha256": "0c6e9e140494d1c11a798607dbe503b5cfc4c645ac0eaafa185d89ffc4485293"
   },
   "HSM-0098": {
-    "title": "PET-GF accessory plate · Mark2 print plan",
+    "title": "PET-GF accessory plate \u00b7 Mark2 print plan",
     "sha256": "8ddefef52d1c6ae6a7eb6d48dd8c99b16b8af9b935524be25c5434a07290cf11",
     "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-11-26-production-snaps-mark2/2026-11-26-small-petgf-mark2-6c829073-textured-pei/2026-11-26-small-petgf-mark2-6c829073-textured-pei.gcode.3mf",
     "plate": 1,
@@ -1107,7 +1111,7 @@
     "recipe_commit": "8e25a2bff795af3b3deb01cf3a1395c24602cc66"
   },
   "HSM-0099": {
-    "title": "Blue tube collars · Mark2 print plan",
+    "title": "Blue tube collars \u00b7 Mark2 print plan",
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/labels.rs",
     "recipe_target": "--collars-only --colour blue",
     "project_sha256": "26f15c9940b28bf90b9f5c5f42cc358f1dd08d3de096f7a0343cfc2b88c44999",
@@ -1139,7 +1143,7 @@
     "recipe_sha256": "df8f28460bf0412e3653ce49d8e03e4d241f9a3723cc97e2d10f4277ee3f4fe9"
   },
   "HSM-0100": {
-    "title": "Black tube collars · Mark2 print plan",
+    "title": "Black tube collars \u00b7 Mark2 print plan",
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/labels.rs",
     "recipe_target": "--collars-only --colour black",
     "project_sha256": "00d9065ee8ae6f8420526d769423028085f4f53e1f500a79bb241d50a10021c4",
@@ -1171,7 +1175,7 @@
     "recipe_sha256": "df8f28460bf0412e3653ce49d8e03e4d241f9a3723cc97e2d10f4277ee3f4fe9"
   },
   "HSM-0101": {
-    "title": "Black tube collars · Mark2 print plan",
+    "title": "Black tube collars \u00b7 Mark2 print plan",
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/labels.rs",
     "recipe_target": "--collars-only --colour black",
     "project_sha256": "00d9065ee8ae6f8420526d769423028085f4f53e1f500a79bb241d50a10021c4",
@@ -1203,7 +1207,7 @@
     "recipe_sha256": "df8f28460bf0412e3653ce49d8e03e4d241f9a3723cc97e2d10f4277ee3f4fe9"
   },
   "HSM-0102": {
-    "title": "White tube collars · Mark2 print plan",
+    "title": "White tube collars \u00b7 Mark2 print plan",
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/labels.rs",
     "recipe_target": "--collars-only --colour white",
     "project_sha256": "9e1571b9499af1eea6adf1d6b3ec2064afbda3be80a8a8a08e167f687a806585",
@@ -1235,7 +1239,7 @@
     "recipe_sha256": "df8f28460bf0412e3653ce49d8e03e4d241f9a3723cc97e2d10f4277ee3f4fe9"
   },
   "HSM-0111": {
-    "title": "Industrial faucet · Mark2 print plan",
+    "title": "Industrial faucet \u00b7 Mark2 print plan",
     "recipe": "hardware/printed-parts/faucet/industrial/faucet-industrial-petgf.plate.json",
     "recipe_target": "faucet-plate",
     "recipe_sha256": "7dfc7901d789c0870413bf0c83d0cec4658afe511a309e5a234523f82346b228",
@@ -1269,7 +1273,7 @@
     "recipe_commit": "57d2590b1912a15a5fd615f3038cd763a46f11f6"
   },
   "HSM-0112": {
-    "title": "Industrial faucet mounting gasket · Mark2",
+    "title": "Industrial faucet mounting gasket \u00b7 Mark2",
     "recipe": "hardware/printed-parts/faucet/industrial/prints/2026-10-23-mounting-gasket-tpu85a-right06-mark2/README.md",
     "recipe_sha256": "4505765b8b878880486293a4837626c5bb4dc5b7aef095235b5b11bf741a9594",
     "project_sha256": "681d80d6f3bdc7f58fb9aa8990229a24ba93d86f060e6de75437e933d09910fc",
@@ -1297,7 +1301,7 @@
     "model_sha256": "4dfefcced0e35110d8f7bdac1b07be5a374a66e03bf339beb426236b5d19a894"
   },
   "HSM-0113": {
-    "title": "Industrial faucet · Mark2 print plan",
+    "title": "Industrial faucet \u00b7 Mark2 print plan",
     "recipe": "hardware/printed-parts/faucet/industrial/faucet-industrial-petgf.plate.json",
     "recipe_target": "faucet-plate",
     "recipe_sha256": "7dfc7901d789c0870413bf0c83d0cec4658afe511a309e5a234523f82346b228",
@@ -1322,7 +1326,7 @@
       "Bridge flow": "1.25",
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s",
-      "Orientation": "15° tilt",
+      "Orientation": "15\u00b0 tilt",
       "Foundation": "Removable scaffold and roof under the inclined mounting face, then the foot's courses with a plug in each insert socket and a deck in the bore, laid ahead of the slicer's layers",
       "Show lap": "One lap round the foot's face, riding higher where it runs downhill",
       "Insert recesses": "Tree support kept out of the mounting insert recesses",
@@ -1335,48 +1339,48 @@
     "recipe_commit": "57d2590b1912a15a5fd615f3038cd763a46f11f6"
   },
   "HSM-0151": {
-    "title": "Tube insertion base · Mark1",
+    "title": "Tube insertion base \u00b7 Mark1",
     "sha256": "f86a1b2c91d1f4bed7dc266ba9129ddcfb0384636c0723cb02c209be87ffcd7e",
     "slice": "hardware/printed-parts/fixtures/tube-insertion/ready/tube-insertion-rigid-base-h2c.gcode.3mf",
     "plate": 1,
     "source_commit": "5b3a82448cc738fdd8205e9f5be8bdcf8bdcf652"
   },
   "HSM-0152": {
-    "title": "Tube insertion carrier and puck · Mark1",
+    "title": "Tube insertion carrier and puck \u00b7 Mark1",
     "sha256": "91684a6b03448620ad1b9f9e217c8317fddbc87128af39154b4dc0db9d4f6b1e",
     "slice": "hardware/printed-parts/fixtures/tube-insertion/prints/2026-10-12-rigid-parts-mark1/tube-insertion-rigid-parts-h2c.gcode.3mf",
     "plate": 1,
     "source_commit": "2c88a6e96f8fc47aba9a5b06c49f851b76a30ad5"
   },
   "HSM-0153": {
-    "title": "Tube insertion jaws · Mark1",
+    "title": "Tube insertion jaws \u00b7 Mark1",
     "sha256": "7f626dd6af6247aa5908d41fcaa7240b2ec4c8fc03bd1aa68b11a9c16545cbcc",
     "slice": "hardware/printed-parts/fixtures/tube-insertion/ready/tube-insertion-centered-grip-petgf-left04-z018-mark1.gcode.3mf",
     "plate": 1,
     "source_commit": "5b3a82448cc738fdd8205e9f5be8bdcf8bdcf652"
   },
   "HSM-0154": {
-    "title": "Tube insertion jaws · Mark1",
+    "title": "Tube insertion jaws \u00b7 Mark1",
     "sha256": "7f626dd6af6247aa5908d41fcaa7240b2ec4c8fc03bd1aa68b11a9c16545cbcc",
     "slice": "hardware/printed-parts/fixtures/tube-insertion/ready/tube-insertion-centered-grip-petgf-left04-z018-mark1.gcode.3mf",
     "plate": 1,
     "source_commit": "5b3a82448cc738fdd8205e9f5be8bdcf8bdcf652"
   },
   "HSM-0155": {
-    "title": "Tube insertion liners · H2C",
+    "title": "Tube insertion liners \u00b7 H2C",
     "sha256": "33cb79941cb1c64a33879aa9e9eede7d4894cf44201759a27a2f943dabbea142",
     "slice": "hardware/printed-parts/fixtures/tube-insertion/ready/tube-insertion-centered-liners-tpu85a-right06-z018-mark1.gcode.3mf",
     "plate": 1
   },
   "HSM-0156": {
-    "title": "Tube insertion carrier and puck · Mark1",
+    "title": "Tube insertion carrier and puck \u00b7 Mark1",
     "sha256": "91684a6b03448620ad1b9f9e217c8317fddbc87128af39154b4dc0db9d4f6b1e",
     "slice": "hardware/printed-parts/fixtures/tube-insertion/prints/2026-10-12-rigid-parts-mark1/tube-insertion-rigid-parts-h2c.gcode.3mf",
     "plate": 1,
     "source_commit": "2c88a6e96f8fc47aba9a5b06c49f851b76a30ad5"
   },
   "HSM-0268": {
-    "title": "Industrial faucet · Mark2 print plan",
+    "title": "Industrial faucet \u00b7 Mark2 print plan",
     "recipe": "hardware/printed-parts/faucet/industrial/faucet-industrial-petgf.plate.json",
     "recipe_target": "faucet-plate",
     "recipe_sha256": "7dfc7901d789c0870413bf0c83d0cec4658afe511a309e5a234523f82346b228",
@@ -1403,7 +1407,7 @@
       "Filament bridge speed": "15 mm/s",
       "Orientation": "Side down, aligned seam",
       "Lever channel": "Bridged channel",
-      "Supports": "tree(auto) · default",
+      "Supports": "tree(auto) \u00b7 default",
       "Requested top gap": "0.24 mm",
       "Top interface": "3 layers, 0 mm spacing"
     },
@@ -1411,7 +1415,7 @@
     "recipe_commit": "57d2590b1912a15a5fd615f3038cd763a46f11f6"
   },
   "HSM-0272": {
-    "title": "White tube collars · Mark2 print plan",
+    "title": "White tube collars \u00b7 Mark2 print plan",
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/labels.rs",
     "recipe_target": "--collars-only --colour white",
     "project_sha256": "9e1571b9499af1eea6adf1d6b3ec2064afbda3be80a8a8a08e167f687a806585",
@@ -1443,7 +1447,7 @@
     "recipe_sha256": "df8f28460bf0412e3653ce49d8e03e4d241f9a3723cc97e2d10f4277ee3f4fe9"
   },
   "HSM-0273": {
-    "title": "Red tube collars · Mark2 print plan",
+    "title": "Red tube collars \u00b7 Mark2 print plan",
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/labels.rs",
     "recipe_target": "--collars-only --colour red",
     "project_sha256": "136a3310872b4fbaa9e53bfc68defaee27dfa69f594c68f2c81a8edb49cba0af",
@@ -1475,7 +1479,7 @@
     "recipe_sha256": "df8f28460bf0412e3653ce49d8e03e4d241f9a3723cc97e2d10f4277ee3f4fe9"
   },
   "HSM-0358": {
-    "title": "PET-GF accessory plate · Mark2 print plan",
+    "title": "PET-GF accessory plate \u00b7 Mark2 print plan",
     "sha256": "8ddefef52d1c6ae6a7eb6d48dd8c99b16b8af9b935524be25c5434a07290cf11",
     "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-11-26-production-snaps-mark2/2026-11-26-small-petgf-mark2-6c829073-textured-pei/2026-11-26-small-petgf-mark2-6c829073-textured-pei.gcode.3mf",
     "plate": 1,
@@ -1504,7 +1508,7 @@
     "recipe_commit": "8e25a2bff795af3b3deb01cf3a1395c24602cc66"
   },
   "HSM-0372": {
-    "title": "PET-GF accessory plate · Mark2 print plan",
+    "title": "PET-GF accessory plate \u00b7 Mark2 print plan",
     "sha256": "8ddefef52d1c6ae6a7eb6d48dd8c99b16b8af9b935524be25c5434a07290cf11",
     "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-11-26-production-snaps-mark2/2026-11-26-small-petgf-mark2-6c829073-textured-pei/2026-11-26-small-petgf-mark2-6c829073-textured-pei.gcode.3mf",
     "plate": 1,
@@ -1534,7 +1538,7 @@
     "recipe_commit": "8e25a2bff795af3b3deb01cf3a1395c24602cc66"
   },
   "HSM-0390": {
-    "title": "Funnel mold cavity · Mark1 print plan",
+    "title": "Funnel mold cavity \u00b7 Mark1 print plan",
     "sha256": "f198ede6d16c9518d48a2b0c96ed1aaf5a1446fdbc3f31e0ba74600b3528b143",
     "slice": "funnel-mold.gcode.3mf",
     "plate": 1,
@@ -1555,14 +1559,14 @@
       "Layer heights": "0.2 mm first, 0.24 mm nominal",
       "Walls": "6",
       "Infill": "15% gyroid",
-      "Supports": "normal(auto) · snug",
+      "Supports": "normal(auto) \u00b7 snug",
       "Bridge flow": "1",
       "Process bridge speed": "50 mm/s",
       "Filament bridge speed": "25 mm/s"
     }
   },
   "HSM-0391": {
-    "title": "Funnel mold core · Mark1 print plan",
+    "title": "Funnel mold core \u00b7 Mark1 print plan",
     "sha256": "b6bb280b8dda1bf9639dd785c0cdc068d7aad6952cfad20c593e8bf9dc16afef",
     "slice": "funnel-mold.gcode.3mf",
     "plate": 2,
@@ -1583,14 +1587,14 @@
       "Layer heights": "0.2 mm first, 0.24 mm nominal",
       "Walls": "6",
       "Infill": "15% gyroid",
-      "Supports": "normal(auto) · snug",
+      "Supports": "normal(auto) \u00b7 snug",
       "Bridge flow": "1",
       "Process bridge speed": "50 mm/s",
       "Filament bridge speed": "25 mm/s"
     }
   },
   "HSM-0396": {
-    "title": "Coil mandrel and reed gauge · Mark1 print plan",
+    "title": "Coil mandrel and reed gauge \u00b7 Mark1 print plan",
     "sha256": "dce62fe947d90af557f6914b4b7b39cb7ff176b6ff8808f4bc7f7d51725980b0",
     "slice": "2026-11-16-factory-petg-mark1-ec26acaf.gcode.3mf",
     "plate": 1,
@@ -1611,14 +1615,14 @@
       "Layer heights": "0.2 mm first, 0.24 mm nominal",
       "Walls": "2",
       "Infill": "15% gyroid",
-      "Supports": "tree(auto) · default",
+      "Supports": "tree(auto) \u00b7 default",
       "Bridge flow": "1.25",
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "25 mm/s"
     }
   },
   "HSM-0397": {
-    "title": "Coil mandrel and reed gauge · Mark1 print plan",
+    "title": "Coil mandrel and reed gauge \u00b7 Mark1 print plan",
     "sha256": "dce62fe947d90af557f6914b4b7b39cb7ff176b6ff8808f4bc7f7d51725980b0",
     "slice": "2026-11-16-factory-petg-mark1-ec26acaf.gcode.3mf",
     "plate": 1,
@@ -1639,21 +1643,21 @@
       "Layer heights": "0.2 mm first, 0.24 mm nominal",
       "Walls": "2",
       "Infill": "15% gyroid",
-      "Supports": "tree(auto) · default",
+      "Supports": "tree(auto) \u00b7 default",
       "Bridge flow": "1.25",
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "25 mm/s"
     }
   },
   "HSM-0403": {
-    "title": "Tube insertion donor hold-down cover · Mark1",
+    "title": "Tube insertion donor hold-down cover \u00b7 Mark1",
     "sha256": "cb75d5d97f2a1cda324597584f8f6e024c7f25fde68d4502e3a03f97f30c7a79",
     "slice": "hardware/printed-parts/fixtures/tube-insertion/donor-hold-down/prints/2026-10-12-half-body-mark1/donor-hold-down-half-body-tpu85a-right06-z018-mark1.gcode.3mf",
     "plate": 1,
     "source_commit": "2c88a6e96f8fc47aba9a5b06c49f851b76a30ad5"
   },
   "HSM-0447": {
-    "title": "Pump tube setting jig · Mark2 print plan",
+    "title": "Pump tube setting jig \u00b7 Mark2 print plan",
     "sha256": "6df39f154b512121c0eba70112c448aa6a8b6d57bb78b0c84e6dd4dd47aed9e8",
     "slice": "2026-11-16-factory-tools-mark2-2242e716.gcode.3mf",
     "plate": 1,
@@ -1674,14 +1678,14 @@
       "Layer heights": "0.2 mm first, 0.24 mm nominal",
       "Walls": "2",
       "Infill": "15% gyroid",
-      "Supports": "tree(auto) · default",
+      "Supports": "tree(auto) \u00b7 default",
       "Bridge flow": "1.25",
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s"
     }
   },
   "HSM-0448": {
-    "title": "PET-GF accessory plate · Mark2 print plan",
+    "title": "PET-GF accessory plate \u00b7 Mark2 print plan",
     "sha256": "8ddefef52d1c6ae6a7eb6d48dd8c99b16b8af9b935524be25c5434a07290cf11",
     "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-11-26-production-snaps-mark2/2026-11-26-small-petgf-mark2-6c829073-textured-pei/2026-11-26-small-petgf-mark2-6c829073-textured-pei.gcode.3mf",
     "plate": 1,
@@ -1702,7 +1706,7 @@
       "Layer heights": "0.2 mm first, 0.24 mm nominal",
       "Walls": "3",
       "Infill": "100% zig-zag",
-      "Supports": "tree(auto) · default",
+      "Supports": "tree(auto) \u00b7 default",
       "Requested top gap": "0.24 mm",
       "Top interface": "3 layers, 0 mm spacing",
       "Bridge flow": "1.25",
@@ -1712,7 +1716,7 @@
     "recipe_commit": "8e25a2bff795af3b3deb01cf3a1395c24602cc66"
   },
   "HSM-0449": {
-    "title": "PET-GF accessory plate · Mark2 print plan",
+    "title": "PET-GF accessory plate \u00b7 Mark2 print plan",
     "sha256": "8ddefef52d1c6ae6a7eb6d48dd8c99b16b8af9b935524be25c5434a07290cf11",
     "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-11-26-production-snaps-mark2/2026-11-26-small-petgf-mark2-6c829073-textured-pei/2026-11-26-small-petgf-mark2-6c829073-textured-pei.gcode.3mf",
     "plate": 1,
@@ -1741,7 +1745,7 @@
     "recipe_commit": "8e25a2bff795af3b3deb01cf3a1395c24602cc66"
   },
   "HSM-0450": {
-    "title": "PET-GF accessory plate · Mark2 print plan",
+    "title": "PET-GF accessory plate \u00b7 Mark2 print plan",
     "sha256": "8ddefef52d1c6ae6a7eb6d48dd8c99b16b8af9b935524be25c5434a07290cf11",
     "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-11-26-production-snaps-mark2/2026-11-26-small-petgf-mark2-6c829073-textured-pei/2026-11-26-small-petgf-mark2-6c829073-textured-pei.gcode.3mf",
     "plate": 1,
@@ -1770,7 +1774,7 @@
     "recipe_commit": "8e25a2bff795af3b3deb01cf3a1395c24602cc66"
   },
   "HSM-0451": {
-    "title": "PET-GF accessory plate · Mark2 print plan",
+    "title": "PET-GF accessory plate \u00b7 Mark2 print plan",
     "sha256": "8ddefef52d1c6ae6a7eb6d48dd8c99b16b8af9b935524be25c5434a07290cf11",
     "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-11-26-production-snaps-mark2/2026-11-26-small-petgf-mark2-6c829073-textured-pei/2026-11-26-small-petgf-mark2-6c829073-textured-pei.gcode.3mf",
     "plate": 1,
@@ -1791,7 +1795,7 @@
       "Layer heights": "0.2 mm first, 0.24 mm nominal",
       "Walls": "3",
       "Infill": "100% zig-zag",
-      "Supports": "tree(auto) · default",
+      "Supports": "tree(auto) \u00b7 default",
       "Requested top gap": "0.24 mm",
       "Top interface": "3 layers, 0 mm spacing",
       "Contact paths": "Nonplanar over the supported incline",
@@ -1802,7 +1806,7 @@
     "recipe_commit": "8e25a2bff795af3b3deb01cf3a1395c24602cc66"
   },
   "HSM-0454": {
-    "title": "PET-GF accessory plate · Mark2 print plan",
+    "title": "PET-GF accessory plate \u00b7 Mark2 print plan",
     "sha256": "8ddefef52d1c6ae6a7eb6d48dd8c99b16b8af9b935524be25c5434a07290cf11",
     "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-11-26-production-snaps-mark2/2026-11-26-small-petgf-mark2-6c829073-textured-pei/2026-11-26-small-petgf-mark2-6c829073-textured-pei.gcode.3mf",
     "plate": 1,
@@ -1831,7 +1835,7 @@
     "recipe_commit": "8e25a2bff795af3b3deb01cf3a1395c24602cc66"
   },
   "HSM-0455": {
-    "title": "PET-GF accessory plate · Mark2 print plan",
+    "title": "PET-GF accessory plate \u00b7 Mark2 print plan",
     "sha256": "8ddefef52d1c6ae6a7eb6d48dd8c99b16b8af9b935524be25c5434a07290cf11",
     "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-11-26-production-snaps-mark2/2026-11-26-small-petgf-mark2-6c829073-textured-pei/2026-11-26-small-petgf-mark2-6c829073-textured-pei.gcode.3mf",
     "plate": 1,
@@ -1860,7 +1864,7 @@
     "recipe_commit": "8e25a2bff795af3b3deb01cf3a1395c24602cc66"
   },
   "HSM-0456": {
-    "title": "Flavor reservoir gaskets · Mark2 print plan",
+    "title": "Flavor reservoir gaskets \u00b7 Mark2 print plan",
     "sha256": "8e14ac7fc3004494ff219e50f5bff5883f39a6ce2582b5239c18b43c7cfa34d4",
     "slice": "2026-11-10-seals-mark2-35424192.gcode.3mf",
     "plate": 1,
@@ -1888,7 +1892,7 @@
     }
   },
   "HSM-0457": {
-    "title": "Flavor reservoir tube grips · Mark2 print plan",
+    "title": "Flavor reservoir tube grips \u00b7 Mark2 print plan",
     "sha256": "7189b50fbaed187f01e99037273cd405668b315bbe5c290674ee9460b7387d9c",
     "slice": "2026-11-10-reservoir-grips-mark2-f0c019c3.gcode.3mf",
     "plate": 1,
@@ -1916,7 +1920,7 @@
     }
   },
   "HSM-0458": {
-    "title": "Flavor reservoir tube grips · Mark2 print plan",
+    "title": "Flavor reservoir tube grips \u00b7 Mark2 print plan",
     "sha256": "7189b50fbaed187f01e99037273cd405668b315bbe5c290674ee9460b7387d9c",
     "slice": "2026-11-10-reservoir-grips-mark2-f0c019c3.gcode.3mf",
     "plate": 1,
@@ -1944,7 +1948,7 @@
     }
   },
   "HSM-0579": {
-    "title": "Enclosure identification set · Mark1 print plan",
+    "title": "Enclosure identification set \u00b7 Mark1 print plan",
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/identification_mark1.rs",
     "recipe_target": "--mark1-identification",
     "project_sha256": "197f856f4db29d9e10d9956b3e1ed6f97eb5847d15d04a97c795b3d5d56668a8",
@@ -1975,7 +1979,7 @@
     "recipe_sha256": "e517413e6837c775cd8354f43f78db6ba722819dc183d1850b24efbeb58078e2"
   },
   "HSM-0586": {
-    "title": "Reservoir pour rails · Mark2 print plan",
+    "title": "Reservoir pour rails \u00b7 Mark2 print plan",
     "sha256": "5dce6026ea254fbd58155b69355a0aedcecf1013a6bbcdebb50a7e177df27c43",
     "slice": "hardware/printed-parts/cold-core/foam-shell/prints/2026-11-28-pour-rails-mark2/2026-11-28-cold-core-pour-rails-mark2-e79db885/2026-11-28-cold-core-pour-rails-mark2-e79db885.gcode.3mf",
     "plate": 1,
@@ -1994,12 +1998,12 @@
       "Printer": "Mark2",
       "Nozzle": "Left 0.4 mm hardened",
       "Build plate": "Textured PEI Plate",
-      "Supports": "Off · zero support bodies",
+      "Supports": "Off \u00b7 zero support bodies",
       "Orientation": "Continuous rail tops on the bed"
     }
   },
   "HSM-0587": {
-    "title": "Reservoir pour rails · Mark2 print plan",
+    "title": "Reservoir pour rails \u00b7 Mark2 print plan",
     "sha256": "5dce6026ea254fbd58155b69355a0aedcecf1013a6bbcdebb50a7e177df27c43",
     "slice": "hardware/printed-parts/cold-core/foam-shell/prints/2026-11-28-pour-rails-mark2/2026-11-28-cold-core-pour-rails-mark2-e79db885/2026-11-28-cold-core-pour-rails-mark2-e79db885.gcode.3mf",
     "plate": 1,
@@ -2018,7 +2022,7 @@
       "Printer": "Mark2",
       "Nozzle": "Left 0.4 mm hardened",
       "Build plate": "Textured PEI Plate",
-      "Supports": "Off · zero support bodies",
+      "Supports": "Off \u00b7 zero support bodies",
       "Orientation": "Continuous rail tops on the bed"
     }
   }
