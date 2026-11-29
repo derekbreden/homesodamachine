@@ -1,0 +1,78 @@
+#!/bin/sh
+# NOTHING HERE HOLDS A COMMIT. It reports and exits 0. A check joins this file only when Derek
+# asks for that check (AGENTS.md, "What Runs Every Time"). HSM_SKIP_COMMIT_MSG=1 skips it.
+[ -n "$HSM_SKIP_COMMIT_MSG" ] && exit 0
+msg_file=$1
+[ -f "$msg_file" ] || exit 0
+
+awk '
+BEGIN {
+  para = 0
+  in_para = 0
+  subject = ""
+}
+/^# -+ >8 -+/ { exit }
+/^#/ { next }
+/^[[:space:]]*$/ {
+  in_para = 0
+  next
+}
+{
+  if (!in_para) {
+    para++
+    in_para = 1
+  }
+  if (subject == "") subject = $0
+  lines[para, ++count[para]] = $0
+}
+END {
+  if (para == 0) exit 0
+  if (subject ~ /^(Merge |Revert |cad-artifacts:)/) exit 0
+
+  split_trailers = 0
+  has_any_trailer = 0
+  for (p = 1; p < para; p++) {
+    for (i = 1; i <= count[p]; i++) {
+      if (lines[p, i] ~ /^(Session|Model|Experience|Derek):/) {
+        split_trailers = 1
+        has_any_trailer = 1
+      }
+    }
+  }
+
+  has_session = 0; has_model = 0; has_exp = 0
+  bare_agy = 0; bad_exp = 0
+  for (i = 1; i <= count[para]; i++) {
+    l = lines[para, i]
+    if (l ~ /^Session:[[:space:]]*[^[:space:]]/) { has_session = 1; has_any_trailer = 1 }
+    if (l ~ /^Model:[[:space:]]*[^[:space:]]/) {
+      has_model = 1; has_any_trailer = 1
+      if (l ~ /^Model:[[:space:]]*Antigravity[[:space:]]*$/) bare_agy = 1
+    }
+    if (l ~ /^Experience:[[:space:]]*[^[:space:]]/) {
+      has_exp = 1; has_any_trailer = 1
+      if (l !~ /(^|[[:space:]])I([[:space:]]|[.,;:]|$)/) bad_exp = 1
+    }
+    if (l ~ /^Derek:/) has_any_trailer = 1
+  }
+
+  if (split_trailers) {
+    print "commit-msg: trailer lines appear before the final paragraph (separated by a blank line); git log '\''%(trailers)'\'' and git why only read the final contiguous block." > "/dev/stderr"
+  }
+  if (bare_agy) {
+    print "commit-msg: Model: names only '\''Antigravity'\''; include model and effort (for example '\''Antigravity, Gemini 4 Neon, xhigh effort'\'')." > "/dev/stderr"
+  }
+  if (bad_exp) {
+    print "commit-msg: Experience: should be first-person ('\''I was asked to ..., so I ...'\''), not a third-person feature summary." > "/dev/stderr"
+  }
+  if (has_any_trailer && (!has_session || !has_model || !has_exp)) {
+    missing = ""
+    if (!has_session) missing = missing " Session:"
+    if (!has_model) missing = missing " Model:"
+    if (!has_exp) missing = missing " Experience:"
+    print "commit-msg: final trailer paragraph is missing:" missing > "/dev/stderr"
+  }
+}
+' "$msg_file"
+
+exit 0

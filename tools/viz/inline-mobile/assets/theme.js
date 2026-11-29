@@ -78,7 +78,7 @@ function createInlineMobileTheme(root) {
 
     const fallbacks = ['blue', 'orange', 'green', 'purple', 'purple', 'green'];
     for (let index = 1; index <= 6; index++) {
-      colors[`viz-series-${index}`] = pick([`viz-series-${index}`, fallbacks[index - 1]], 'LinkText', true);
+      colors[`viz-series-${index}`] = pick([`viz-series-${index}`, `chart-${index}`, fallbacks[index - 1]], 'LinkText', true);
     }
 
     // Normalize the text/surface pairs used by the inline renderer's native controls and cards.
@@ -114,7 +114,13 @@ function createInlineMobileTheme(root) {
     stylesheet.observe(document.head, {childList: true, subtree: true, characterData: true});
     const media = matchMedia('(prefers-color-scheme:dark)');
     media.addEventListener('change', changed);
-    return () => { attributes.disconnect(); stylesheet.disconnect(); media.removeEventListener('change', changed); };
+    window.addEventListener('themechange', changed);
+    return () => {
+      attributes.disconnect();
+      stylesheet.disconnect();
+      media.removeEventListener('change', changed);
+      window.removeEventListener('themechange', changed);
+    };
   }
 
   const api = {refresh, cssColor: token => get(token).css, rgba: token => get(token).rgba.slice(), observe};

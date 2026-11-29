@@ -13,7 +13,8 @@ The [hardware map](README.md) describes the machine by subsystem. Check the
   For layout work, [place wiring around the finished mechanics](wiring/README.md#routing-and-assembly).
 - Before rebuilding changed enclosure geometry, take the [before snapshot](../changes/README.md#recording-a-change).
   Publish with the [print build](../tools/hsm/print-build/README.md), then record the change from that snapshot.
-- For FDM design, fit coupons, plate preparation or print diagnosis, start with
+- For FDM design, fit coupons, supports, `geometry-lint`, plate preparation or print diagnosis, follow the
+  [printed-parts rules](printed-parts/AGENTS.md) and start with
   [Printing the Machine](printing-the-machine/README.md), wherever the trial lives.
   For a requested dimensioned part drawing, use the [engineering drawing workflow](../tools/engineering-drawings/SKILL.md).
 

@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "path": ".claude/skills"
+    },
+    {
+      "path": "tools",
+      "include_only": [
+        "engineering-drawings",
+        "ledger-maintenance"
+      ]
+    }
+  ]
+}
