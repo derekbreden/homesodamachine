@@ -100,10 +100,13 @@ plateau, at the skirt.
 - **Reed pockets** — two, ×, through to
   the wall, centred on the two reed heights. The part is symmetric end for
   end. Lower reed is `CLO`, upper is `CHI`.
-- **Lead groove** — ×,
-  offset off the pocket column, carrying `CLO`, `CHI` and the shared common
-  out the top edge. A cross-notch at each pocket end brings that reed's
-  leads into it.
+- **Lead groove and potting well** — 5.6 × 2.3 mm,
+  offset off the pocket column, carrying `CLO`, `CHI` and the shared common up
+  through a 1.2 mm choke above `CHI` into a closed-top dovetailed potting well
+  centered in the 6.22 mm gap between evaporator wraps 6 and 7. A cross-notch
+  at each pocket end brings that reed's leads into the groove. The top axial
+  ramp above the well is solid PETG beneath wrap 7; the three leads exit
+  radially out of the cured silicone plug between wraps 6 and 7.
 - **Copper it carries** — wraps cross the bridge; at
   full standoff over the plateau and half over the ramps, that is
   of arc each, of the
@@ -134,13 +137,18 @@ before printing the bridge/setting gauge or fixing the reed heights.
 2. Hang the setting gauge on the tube's bottom rim, sight the register line
    beyond the negative port on the port diameter, mark the bridge's bottom edge.
 3. Lay the reeds into the pockets, leads into the groove, a 3M 425 patch
-   over each pocket. Prove both reeds through the wall with the RC62 in the
-   finished ASA Aero float, sliding it along the register line.
+   over each pocket. Pack the dovetailed top potting well around the three
+   exiting leads with clear GE Advanced Silicone 2, bedding behind and between
+   the conductors and striking flush with the plateau face, and let it cure.
+   Prove both reeds through the wall with the RC62 in the finished ASA Aero
+   float, sliding it along the register line.
 4. Seat the bridge on the mark; a wrap of 3M 425 over each ramp end holds
    it. Skin the carbonator per [`cold-core.md`](/hardware/assembly/cold-core.md)
-   §1 — the foil goes over the bridge, burnished down onto both ramps.
-5. Keep the reed bridge at its register azimuth. Lead CLO, CHI and their
-   continuous common up outside the coil, then transfer them over the open
+   §1 — apply continuous 3M 425 foil over the bridge below and above the
+   silicone-potted radial exit, burnishing it down onto all four ramps.
+5. Keep the reed bridge at its register azimuth. Bring CLO, CHI and their
+   continuous common radially out of the cured potting well through the gap
+   between evaporator wraps 6 and 7, lead them up outside the coil, then transfer them over the open
    vessel head at enclosure Z225/Y352 before the body foam pour. Join the
    shared west-side seven-core loom at X−48/Y347; its other cores are the
    three temperature-bus leads and the solid green carbonator earth lead. The

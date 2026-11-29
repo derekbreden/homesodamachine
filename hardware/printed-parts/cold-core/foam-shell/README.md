@@ -48,6 +48,15 @@ inboard of the M5 host before reaching the outer lane and fixed lid guide.
 The CO2 descent stands 2.5 mm inboard of the copper lane and retains R14 turns
 and the complete support-ring slot crossing. The soda and gas lines,
 PRV vent, reservoir tubes and carbonator sensor/earth loom retain their endpoints.
+
+Reservoir B's five level leads exit the front (−X) wall through a flush-front
+dovetailed silicone potting boss centered on the reed column (`Y32.5`,
+`Z211.6–219.9` at the mouth). The boss projects `1.8 mm` inward over a `45°`
+lower corbel—clearing Reservoir B's foiled reed pad by `0.40 mm` during
+vertical drop-in while keeping the exterior wall flat—and flares `1.1 mm` per
+side inside into an `8.8 mm` chamber before pinching to `7.2 mm` at the inner
+face so cured GE Advanced Silicone 2 locks against foam pour pressure and
+cable pull alike.
 ## Copper feed-throughs
 
 The two copper feed-throughs are round Ø7.5 mm holes at native Y±77.5,
