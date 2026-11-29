@@ -137,4 +137,40 @@ struct KeyPopState {
   }
 };
 
+// Paces queued keyboard ticks over half-duplex J9 so each 27 ms SND_TICK gets
+// enough silence before the next click to stay clearly countable on rapid taps,
+// while leaving quiet windows between ticks for background J9 status/flavor polls.
+constexpr uint8_t kKeyTickQueueMax = 12;
+constexpr uint32_t kKeyTickMinGapMs = 75;
+
+struct KeyTickPacer {
+  uint8_t pending = 0;
+  bool hasSent = false;
+  uint32_t lastSentMs = 0;
+
+  void reset() {
+    pending = 0;
+    hasSent = false;
+    lastSentMs = 0;
+  }
+
+  void enqueue() {
+    if (pending < kKeyTickQueueMax) ++pending;
+  }
+
+  bool ready(uint32_t nowMs) const {
+    if (pending == 0) return false;
+    if (!hasSent) return true;
+    return uint32_t(nowMs - lastSentMs) >= kKeyTickMinGapMs;
+  }
+
+  bool take(uint32_t nowMs) {
+    if (!ready(nowMs)) return false;
+    --pending;
+    hasSent = true;
+    lastSentMs = nowMs;
+    return true;
+  }
+};
+
 }  // namespace front_ui

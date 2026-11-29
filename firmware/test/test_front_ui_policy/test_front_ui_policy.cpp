@@ -438,6 +438,44 @@ static void key_popover_alternates_pulses_on_repeated_same_key_taps() {
     TEST_ASSERT_EQUAL(KeyPopVisual::Hidden, pop.visual(500));
 }
 
+static void key_tick_pacer_spaces_rapid_triples_without_dropping_follow_through() {
+    KeyTickPacer pacer;
+    TEST_ASSERT_FALSE(pacer.ready(100));
+
+    // Rapid triple arrives at t=100; first tick fires immediately, next two space at 75 ms.
+    pacer.enqueue();
+    pacer.enqueue();
+    pacer.enqueue();
+    TEST_ASSERT_TRUE(pacer.take(100));
+    TEST_ASSERT_EQUAL_UINT8(2, pacer.pending);
+    TEST_ASSERT_FALSE(pacer.take(105));
+    TEST_ASSERT_FALSE(pacer.take(174));
+    TEST_ASSERT_TRUE(pacer.take(175));
+    TEST_ASSERT_FALSE(pacer.take(249));
+
+    // A second rapid triple follows immediately before the first triple finishes draining.
+    pacer.enqueue();
+    pacer.enqueue();
+    pacer.enqueue();
+    TEST_ASSERT_EQUAL_UINT8(4, pacer.pending);
+
+    uint32_t sent[4] = {};
+    uint8_t count = 0;
+    for (uint32_t t = 250; t <= 600; ++t) {
+        if (pacer.take(t)) sent[count++] = t;
+    }
+    TEST_ASSERT_EQUAL_UINT8(4, count);
+    TEST_ASSERT_EQUAL_UINT32(250, sent[0]);
+    TEST_ASSERT_EQUAL_UINT32(325, sent[1]);
+    TEST_ASSERT_EQUAL_UINT32(400, sent[2]);
+    TEST_ASSERT_EQUAL_UINT32(475, sent[3]);
+    TEST_ASSERT_EQUAL_UINT8(0, pacer.pending);
+
+    // Queue holds up to kKeyTickQueueMax without overflowing.
+    for (int i = 0; i < 20; ++i) pacer.enqueue();
+    TEST_ASSERT_EQUAL_UINT8(kKeyTickQueueMax, pacer.pending);
+}
+
 int main() {
     UNITY_BEGIN();
     RUN_TEST(queued_and_running_operations_allow_only_stop);
@@ -460,5 +498,6 @@ int main() {
     RUN_TEST(touch_queue_commits_two_finger_rollover_without_phantom_repress);
     RUN_TEST(touch_queue_bridges_long_hold_drops_and_releases_on_timeout);
     RUN_TEST(key_popover_alternates_pulses_on_repeated_same_key_taps);
+    RUN_TEST(key_tick_pacer_spaces_rapid_triples_without_dropping_follow_through);
     return UNITY_END();
 }
