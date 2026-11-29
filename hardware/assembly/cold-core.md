@@ -20,7 +20,7 @@ purchase ledger for availability. [BOM](../ledger/bom.md) · [Purchase ledger](.
 | Prepare the casing | PET-GF shell, equipment lid, two removable pour rails and B-fill holder. Use the specified M5 closure screws and inserts and the M3 PCB inserts and screws. [Shell](../printed-parts/cold-core/foam-shell/README.md) · [Equipment lid and fasteners](../printed-parts/cold-core/foam-cap/README.md) |
 | Assemble the reservoirs | PETG bodies and caps, TPU perimeter gaskets and liquid/air grips, ASA Aero floats with RC62 magnets, rods, M3 fasteners, two drop-in `HSM-0588` reed-stick PCBAs, and the two reservoir reed harnesses. [Reservoirs](../printed-parts/cold-core/reservoir/README.md) · [Reed stick PCBA](../pcb/reed-stick/README.md) · [Cable assemblies](cable-assemblies.md) |
 | Check for leaks before foam | Clean water, white paper towels, a tray and the shop scale for the two overnight holds. Use the hand-bulb kit, external bubble fluid and stock fittings listed in [the carbonator check](#leak-check-the-plumbed-carbonator). |
-| Pour and close the core | The specified FSD closed-cell PU kit, mixing supplies, GE Advanced Silicone 2 for Reservoir B's front-wall potting boss, removable masking tape, 3M 425 foil tape and a B-fill tube offcut. The relief assembly uses the specified exterior shroud seal. [Foam-fill trials](../print-tests/foam-fill/README.md) · [Shroud seal](../printed-parts/cold-core/prv-shroud/README.md#subassembly-procedure) |
+| Pour and close the core | The specified FSD closed-cell PU kit, mixing supplies, GE Advanced Silicone 2 for Reservoir B's front-wall potting boss and the lid cable exits, removable masking tape, 3M 425 foil tape for copper/port collars, 3M 3340 UL 181A-P 2.5" foil tape for the exterior vapor-barrier wrap and lid-underside liner, and a B-fill tube offcut. The relief assembly uses the specified exterior shroud seal. [Foam-fill trials](../print-tests/foam-fill/README.md) · [Shroud seal](../printed-parts/cold-core/prv-shroud/README.md#subassembly-procedure) |
 | Populate the lid | PCB and J10 leads, G Ganen pump and its snap cap, V-B, junctions, and the specified fittings and tubes. [Pump installation](../reference/g-ganen-pump/installation/README.md) · [Electronics bay](electronics-bay.md) · [Internal plumbing](internal-plumbing.md) |
 
 ## Procedure
@@ -195,21 +195,22 @@ Before mixing foam, check the build record for this carbonator's four-port leak 
 
 ### 7. Close and populate the top lid
 
-1. Thread A's free conductors, the straight risers, and the shared sensor and earth loom through their lid openings. Dress B's free leads upward outside the sealed front-wall boss toward J7.
-2. Orient the lid with its B-fill opening at the front. Lower it over
+1. **Wrap the dry shell exterior in vapor-barrier foil.** Apply 3M 3340 2.5" UL 181A-P aluminum foil tape (`4.0 mil / 0.102 mm`) over all four exterior walls of the shell in five horizontal courses (~12–18 mm laps), shingling vertical splice overlaps aft so enclosure slide-in cannot catch an edge. Burnish smoothly into the `R11.7` corners and the `+Y` seam channel, and keep double-layer overlaps clear of the front corner locating stops (`0.55 mm` radial clearance) and rear retaining holds (`0.54 mm`). Cover the flat underside of the shell with four longitudinal strips, trimming cleanly around all ten lower M5 insert mouths and keeping strip overlaps off the ten boss seats (`0.35 mm` nominal floor slide). Leave the PRV discharge mouth, Reservoir B's cured silicone potting boss, and the copper mouths open, burnishing flush collars around the two copper exits within the `0.30 mm` casing foil allowance.
+2. **Line the flat underside of the equipment lid.** Apply four longitudinal single-layer strips of 3M 3340 across the dry underside of `foam-cap-lid-top`, trimmed ~2.5 mm inside the outer perimeter so the lid's 2.38 mm rim clamps flat plastic-to-plastic against the shell rim (`0.15 mm` nominal clearance, preserving the `Z253.40` deck height). Punch clean openings for the straight risers, B-fill holder window, Reservoir A cable bore, and shared sensor/earth loom bore.
+3. Thread A's free conductors, the straight risers, and the shared sensor and earth loom through their lid openings. Dress B's free leads upward outside the sealed front-wall boss toward J7.
+4. Orient the lid with its B-fill opening at the front. Lower it over
    the holder's flush top and align the shell's screw pattern. Install
    the closure screws while the equipment mounts are empty and check
    that the heads seat below the lid face.
-3. **Feed the final B-fill tube from the front.** With the lid seated,
+5. **Feed the final B-fill tube from the front.** With the lid seated,
    push the tube lengthwise through the round inlet and bend holder
    into the TPU grip to the marked depth. Leave the valve end free
    for connection to V-I during plumbing assembly.
    [Internal plumbing](internal-plumbing.md) · [B-fill passage in 3D](https://homesodamachine.com/parts#step:manifold-layout%2Fenclosure-assembly.step?find=solid%3A%20cold-core%2Fline-reservoir-b-fill%0Asolid%3A%20cold-core%2Freservoir-b-fill-guide)
-4. Seal the dry lid perimeter, the seam around the B-fill holder
-   and the cable and tube penetrations with the specified foil tape.
-   Leave the reservoir air tubes and the relief discharge open.
+6. **Seal the lid seam and penetrations.** Pack clear GE Advanced Silicone 2 into Reservoir A's 5P reed-ribbon lid bore and the 7-core carbonator sensor/earth loom lid bore, bedding between conductors to close the valleys in the silicone ribbon jackets, and let skin before handling. Seal the dry lid-to-shell exterior perimeter seam with one continuous horizontal course of 3M 3340 lapped onto the top wall course, and burnish 3M 3340 or 3M 425 collars around the B-fill holder seam and straight tube penetrations.
+   Leave the reservoir air-tube lumens and the relief discharge open.
    This completes **HSM-0557**.
-5. Terminate J10 on the loose PCB before mounting it. Seat the bare
+7. Terminate J10 on the loose PCB before mounting it. Seat the bare
    pump and snap cap, install V-B, then fit their plumbing and dress
    the harness branches. Complete the J6 and J7 housings and J7's common
    junction after threading. Leave the free solid earth lead for direct landing

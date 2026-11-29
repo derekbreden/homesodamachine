@@ -73,7 +73,7 @@ retains its separate open discharge route.
 
 ## Bottom foam and open-body pour
 
-Pour with the shell upright, the equipment lid removed, the two rails installed and the vessels on their stands. The open passages connect the foam below the reservoirs to the main pour. The external 3M 425 casing seal stays off bearing faces. Keep the air tubes, relief discharge, screw heads and B-fill route accessible. [Assembly procedure](../../../assembly/cold-core.md#6-open-body-foam-pour)
+Pour with the shell upright, the equipment lid removed, the two rails installed and the vessels on their stands. The open passages connect the foam below the reservoirs to the main pour. After cure and trim, wrap all four exterior walls and the flat shell floor in 3M 3340 UL 181A-P aluminum foil tape (`4.0 mil / 0.102 mm`) within the `0.30 mm` casing foil allowance, shingling vertical overlaps aft and keeping double laps off the locating stops, rear holds, and lower M5 insert mouths. Keep the air tubes, relief discharge, copper mouths, B's potting boss, screw heads and B-fill route accessible. [Assembly procedure](../../../assembly/cold-core.md#7-close-and-populate-the-top-lid)
 
 ## Print settings
 

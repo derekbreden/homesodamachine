@@ -25,10 +25,15 @@ the dip sections inside the closed reservoirs remain free. The shell mouth remai
 
 The separate Reservoir B fill guide has a flush rectangular top and a lower
 exit over the reservoir's TPU grip. Locate the guide with a removable tube
-offcut and keep its approach clear during the pour. Once the lid seats around
-the guide, feed the final tube lengthwise through the fore entry and into the
-TPU grip. Seal the seating seam with 3M 425, leaving the tube lumen open.
-[Cold-core assembly](../../../assembly/cold-core.md#6-open-body-foam-pour)
+offcut and keep its approach clear during the pour. Before closing the core,
+line the lid's flat underside with single-layer 3M 3340 UL 181A-P foil tape
+trimmed ~2.5 mm inside the outer edge so the 2.38 mm rim seats directly on
+the shell rim. Once the lid seats around the guide, feed the final tube
+lengthwise through the fore entry and into the TPU grip, pot Reservoir A's
+reed ribbon and the shared sensor/earth loom at their lid exits with GE
+Advanced Silicone 2, and seal the outer lid-to-shell perimeter, B-fill seam
+and tube penetrations with foil tape, leaving the air-tube lumens open.
+[Cold-core assembly](../../../assembly/cold-core.md#7-close-and-populate-the-top-lid)
 
 The guide and its rectangular top grow from the flat print face, with a
 self-supporting teardrop channel roof.
