@@ -5,7 +5,7 @@ Current bodies and matching caps carry the ASA Aero float guide at
 **20 mm inward from the wet far wall**. Use a 36 × 28 mm ASA Aero float with
 a midplane RC62 on the 3.175 mm rod.
 
-Five lipped stands support each flat 3 mm reservoir floor. Four corbeled reed seats and a five-conductor groove print on the outside wall. Sleeve the switch connections, check switching with the actual float, and cover the pad with 3M 425 before the foam pour. The fixed 0.8 mm left nozzle prints both bodies mouth up with supports off. [Current slice review](slice-review.json)
+Five lipped stands support each flat 3 mm reservoir floor. Four corbeled reed seats, a five-conductor groove and a dovetailed top potting well print on the outside wall. Sleeve the switch connections, check switching with the actual float, pack the top well around the exiting 5P ribbon with GE Advanced Silicone 2, and cover the pad with 3M 425 before the foam pour. The fixed 0.8 mm left nozzle prints both bodies mouth up with supports off. [Current slice review](slice-review.json)
 
 [Float installation and reed calibration](../magnetic-float/all-aero/installation.md) ·
 [Level sensing](level-sensing.md) · [Floor and dip tube](floor-and-dip-tube.md) ·
@@ -125,7 +125,7 @@ The Engineering Plate trial emits **`G29.1 Z0`**; the Textured PEI reference
 emits stock **`G29.1 Z-0.02`** compensation.
 [Complete settings](print-settings.json) · [Printing guide](watertight-petg.md) ·
 [Project verification](reservoir.print.json) · [Native slice review](slice-review.json).
-The left and right body estimates are **5 h 31 min / 414 g** and **5 h 30 min / 413 g**. The cap pair takes **1 h 38 min / 119 g**. The smallest full-bead bed margin is 89.75 mm for either body and 80.52 mm for the caps.
+The left and right body estimates are **5 h 37 min / 415 g** and **5 h 37 min / 414 g** (845 layers, 0 supports). The cap pair takes **1 h 38 min / 119 g**. The smallest full-bead bed margin is 89.75 mm for either body and 80.52 mm for the caps.
 
 The 59° walls-only article, task **1364550539**, has [reported bottom leakage
 and a vertical-edge strand defect](https://github.com/derekbreden/homesodamachine/blob/eca139d1b8d5b45c1e6e73a818144b5683fae003/hardware/printed-parts/cold-core/reservoir/prints/2026-10-22-mark1-walls-t59-right08-z000/physical-result/physical-result.json).

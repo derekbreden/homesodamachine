@@ -1,6 +1,6 @@
 {
   "archive": ".cache/prints/reservoir-slice-review/reservoir-review.3mf",
-  "archive_sha256": "dfde2145e6d372267589a6268ed69496e02a1e92d32260560ffaf0e4166adea3",
+  "archive_sha256": "51585810989ff251d7e53da1c708054ab9bce50dfba0a5d9bfba85820d623941",
   "physical_settings_match_saved_project": true,
   "plates": [
     {
@@ -11,15 +11,15 @@
         "nozzle_diameter": "0.8,0.8"
       },
       "enable_support": "0",
-      "estimated_mass_g": 414.114,
-      "estimated_seconds": 19832.107,
+      "estimated_mass_g": 414.862,
+      "estimated_seconds": 20233.074,
       "first_layer_height_mm": 0.3,
-      "gcode_sha256": "4222c093142a3a0e869675c1453fcbf81b314435c6f574867a1a578192aafec0",
+      "gcode_sha256": "111e4a2db4b03b3762e985c63b6c8a0ff9c4ba2408e90a391689364dc7b76735",
       "infill_wall_overlap": "50%",
       "ironing_enable_commands": 0,
       "ironing_estimated_seconds": 0,
       "ironing_feature_paths": 0,
-      "layer_count": 833,
+      "layer_count": 845,
       "model_features": [
         "Bottom surface",
         "Floating vertical shell",
@@ -34,7 +34,7 @@
         "reservoir-left"
       ],
       "placement": {
-        "deposited_move_count": 922220,
+        "deposited_move_count": 924740,
         "edge_margins_left_front_right_back_mm": [
           120.394003,
           89.750003,
@@ -82,10 +82,15 @@
         "support_bodies": 0
       },
       "wall_cooling_above_cap_pwm_values": [
+        25.5,
+        28.05,
+        30.6,
         33.15,
         35.7,
         38.25,
         40.8,
+        48.45,
+        51.0,
         229.5
       ],
       "wall_generator": "arachne",
@@ -104,15 +109,15 @@
         "nozzle_diameter": "0.8,0.8"
       },
       "enable_support": "0",
-      "estimated_mass_g": 413.462,
-      "estimated_seconds": 19797.732,
+      "estimated_mass_g": 414.212,
+      "estimated_seconds": 20198.721,
       "first_layer_height_mm": 0.3,
-      "gcode_sha256": "5cd2eda72e3072923d3189cf6c812fe49bd903a9b1ec2653c6f747090e38e1cd",
+      "gcode_sha256": "2b6fefcd405162f0d26e1f8d13f4c73d47af07092c4ae209e4cb3e512e159905",
       "infill_wall_overlap": "30%",
       "ironing_enable_commands": 0,
       "ironing_estimated_seconds": 0,
       "ironing_feature_paths": 0,
-      "layer_count": 833,
+      "layer_count": 845,
       "model_features": [
         "Bottom surface",
         "Floating vertical shell",
@@ -127,7 +132,7 @@
         "reservoir-right"
       ],
       "placement": {
-        "deposited_move_count": 911978,
+        "deposited_move_count": 914572,
         "edge_margins_left_front_right_back_mm": [
           120.39600300000001,
           89.750003,
@@ -175,10 +180,15 @@
         "support_bodies": 0
       },
       "wall_cooling_above_cap_pwm_values": [
+        25.5,
+        28.05,
+        30.6,
         33.15,
         35.7,
         38.25,
         40.8,
+        48.45,
+        51.0,
         229.5
       ],
       "wall_generator": "arachne",
@@ -280,7 +290,7 @@
     }
   ],
   "project": "reservoir.3mf",
-  "project_sha256": "bb51fd4dc5ee2986f8c547ea1ed436dd3a952449402eff26921e04f8abd52556",
+  "project_sha256": "a4c8083b5055c75ebf9c15981dbcf5576de43a0a1c5fe137b5d82ba6703c7c16",
   "recipe": "print-settings.json",
   "return_code": 0,
   "scope": "Native slice of current body/cap geometry with ironing off. Coupon finish selection and the historical water-hold acceptance apply to their tested articles; this slice supplies no new physical sealing result.",

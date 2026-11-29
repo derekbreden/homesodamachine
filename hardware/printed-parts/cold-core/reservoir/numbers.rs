@@ -280,6 +280,21 @@ pub const LEAD_GROOVE_DEPTH: f64 = 2.3;
 pub const FOIL_LAND: f64 = 3.;
 /// Nominal radius of the locally sleeved switch lead between glass and ribbon.
 pub const SWITCH_LEAD_RADIUS: f64 = 0.5;
+/// Tight groove throat above the top reed corbel before opening into the silicone potting well.
+pub const WELL_CHOKE_HEIGHT: f64 = 1.5;
+/// Vertical height of the top silicone potting well above the choke throat.
+pub const WELL_HEIGHT: f64 = 5.5;
+/// Radial clearance the raised upper pad keeps off the gasket and cap outer wall above the rim.
+pub const WELL_CAP_CLEARANCE: f64 = 0.75;
+/// Depth of the potting well from pad_face, leaving a 2.4 mm (three-bead) back wall above the rim.
+pub const WELL_DEPTH: f64 = 4.1;
+/// Blunt front mouth cheek before the vertical XY dovetail walls flare into the rear chamber.
+pub const WELL_MOUTH_CHEEK: f64 = 1.2;
+/// Sideways XY dovetail flares (−Y into the solid reed land; +Y preserving a 2.35 mm outer wall).
+pub const WELL_FLARE_REED_SIDE: f64 = 1.5;
+pub const WELL_FLARE_OUTER_SIDE: f64 = 0.65;
+/// 45-degree top retention corbel narrowing the back wall at the well's exit mouth.
+pub const WELL_TOP_BACK_CORBEL: f64 = 1.2;
 
 pub fn seat_width() -> f64 {
     core::REED_DIAMETER + 2. * catalog::fits().slip
@@ -302,8 +317,14 @@ pub fn pad_sides() -> [f64; 2] {
     [ROD_Y - seat_width() / 2. - FOIL_LAND, lead_groove()[1] + FOIL_LAND]
 }
 
+/// Floor of the top silicone potting well: one choke height above the top reed's corbel mouth.
+pub fn well_floor_z() -> f64 {
+    let top_reed = reed_centres_z()[core::REEDS_PER_RESERVOIR - 1];
+    top_reed + seat_length() / 2. + core::reed_seat_depth(&catalog::fits()) + WELL_CHOKE_HEIGHT
+}
+
 pub fn pad_top() -> f64 {
-    outer_z()[1] - core::REED_END_LAND
+    well_floor_z() + WELL_HEIGHT
 }
 
 /// First lane is the common. A signal joins the free lane closest to the switch

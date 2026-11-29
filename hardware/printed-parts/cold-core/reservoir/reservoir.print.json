@@ -5,7 +5,7 @@
   "parts": [
     {
       "body_count": 1,
-      "model_sha256": "20b6e0c4f12c313d6aeddddf96dafe1a37a4b399ffc1b94263f91487503a20a8",
+      "model_sha256": "b08d19949f88d04254299f4043f873a1cf030695ab7038795568219e394c267f",
       "name": "reservoir-left",
       "object_id": 2401,
       "plate": 1,
@@ -18,19 +18,19 @@
         [
           204.60596084594727,
           230.25,
-          199.89999389648438
+          202.85000610351562
         ]
       ],
       "print_orientation": "mouth up",
       "source": "hardware/printed-parts/cold-core/reservoir/reservoir-left.step",
-      "step_sha256": "9827f2108ca5e968e82644134016f2f5d89d55081ceb42c1f073abd48913806d",
-      "stl_sha256": "aa063c6dfda2770344e9b7d3661f9aa303d3ce352435cb012d54c3dda6bddfb0",
-      "triangles": 9838,
+      "step_sha256": "84c996d8378bdb4210457e0e81b7de9750c50cea0b8b6b30c1dc6fa14fa6e013",
+      "stl_sha256": "b4049ea1fbb6fffa18e9e41524c92d84ad0a008d4bef5acb150304310b41a3e0",
+      "triangles": 9882,
       "watertight": true
     },
     {
       "body_count": 1,
-      "model_sha256": "b64214d3ac86372915946e32123d8e7e2922fd8868c1e36eb107dd28671f51a2",
+      "model_sha256": "30fc745974f21d083b7d39b67a06d7e5c1974f1b43e921639f72e9d81f1fa371",
       "name": "reservoir-right",
       "object_id": 2402,
       "plate": 2,
@@ -43,19 +43,19 @@
         [
           204.60596084594727,
           230.25,
-          199.89999389648438
+          202.85000610351562
         ]
       ],
       "print_orientation": "mouth up",
       "source": "hardware/printed-parts/cold-core/reservoir/reservoir-right.step",
-      "step_sha256": "6d7e042abc61d5cd605df420d172f99041029efdeeffe799aa2dc39684384636",
-      "stl_sha256": "bf4b9b2715923a59cafb58938650a9e6e32b987d62162c4e50fbe07c767e79c6",
-      "triangles": 9838,
+      "step_sha256": "b85d048d8a60f59c06e5ea9da21f80323609d0cfe9cf79b5c1246f6f74ed3c8f",
+      "stl_sha256": "e195ef78afa6b5b96fa025b6ee67b04653492e01a2fed215703abb61b537d323",
+      "triangles": 9882,
       "watertight": true
     },
     {
       "body_count": 1,
-      "model_sha256": "1246aaee95ff26c82b17068d3b43078ee46f920a9cc03be4637a14d6b9eeeb18",
+      "model_sha256": "f665ac92384eae06292bae0fea8bb3c5af6a521a6df5ed3a222b4b7d1a2759f2",
       "name": "reservoir-cap-left",
       "object_id": 2403,
       "plate": 3,
@@ -80,7 +80,7 @@
     },
     {
       "body_count": 1,
-      "model_sha256": "a083977aebce29b490f73f2766c0fe639d7abdd860f9969cb3fc7c804c79a879",
+      "model_sha256": "11fc18460caacda5d926f1f86885e684ba3f85691507efed95159e9e64f03a5e",
       "name": "reservoir-cap-right",
       "object_id": 2404,
       "plate": 3,
@@ -152,7 +152,7 @@
     }
   ],
   "project": "reservoir.3mf",
-  "project_sha256": "bb51fd4dc5ee2986f8c547ea1ed436dd3a952449402eff26921e04f8abd52556",
+  "project_sha256": "a4c8083b5055c75ebf9c15981dbcf5576de43a0a1c5fe137b5d82ba6703c7c16",
   "recipe": "print-settings.json",
   "scope": "Current CAD and selected native recipes. Historical water holds belong to the identified articles."
 }
