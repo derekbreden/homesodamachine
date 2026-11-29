@@ -1169,6 +1169,7 @@ static front_ui::TouchTracker touchTracker;
 static portMUX_TYPE touchTrackerMux = portMUX_INITIALIZER_UNLOCKED;
 static volatile bool touchRolloverWanted = false;
 static volatile bool touchPollPaused = false;
+static volatile bool wifiBurstActive = false;
 static TaskHandle_t touchPollTaskHandle = nullptr;
 static uint32_t touchBridged = 0;   // polls carried across a dropped report
 
@@ -1313,7 +1314,7 @@ static void touchPollTask(void *arg) {
   (void)arg;
   for (;;) {
     const uint32_t now = millis();
-    if (gt911Addr && !touchPollPaused && !kickStage &&
+    if (gt911Addr && !touchPollPaused && !wifiBurstActive && !kickStage &&
         panelVsyncAction == PANEL_VSYNC_NONE) {
       front_ui::TouchPoint pts[front_ui::kTouchMaxPoints];
       uint8_t count = 0;
@@ -1421,11 +1422,11 @@ static void touchpadRead(lv_indev_drv_t *drv, lv_indev_data_t *data) {
 // copied and the driver has selected color_p for the next one.
 //
 // The 100 ms timeout (not portMAX) means a missed completion degrades, never deadlocks.
-static void flushKeyTicksTx();
+static void flushKeyTicksTx(bool inFlush);
 
 static void lvglFlush(lv_disp_drv_t *disp, const lv_area_t *area, lv_color_t *color_p) {
   if (!lv_disp_flush_is_last(disp)) { lv_disp_flush_ready(disp); return; }
-  flushKeyTicksTx();
+  flushKeyTicksTx(true);
   const esp_err_t drawn = esp_lcd_panel_draw_bitmap(panel, 0, 0, SCREEN_W, SCREEN_H, color_p);
   if (drawn != ESP_OK) {
     panelDrawErrors++;
@@ -1433,13 +1434,13 @@ static void lvglFlush(lv_disp_drv_t *disp, const lv_area_t *area, lv_color_t *co
     return;
   }
   // Drain after submission. Wait in short slices so queued keyboard ticks can
-  // reach J9 on their turnaround spacing without waiting for the panel frame.
+  // reach J9 once the wire is idle without waiting for the panel frame.
   xSemaphoreTake(frameDoneSem, 0);
   bool done = false;
   const unsigned long waitStart = millis();
   while (millis() - waitStart < 100) {
     if (xSemaphoreTake(frameDoneSem, pdMS_TO_TICKS(6)) == pdTRUE) { done = true; break; }
-    flushKeyTicksTx();
+    flushKeyTicksTx(true);
   }
   if (done) flushCount++;
   else frameDoneTimeouts++;
@@ -1754,20 +1755,29 @@ static void j9Pump() {
   if (!j9SilentSinceMs) j9SilentSinceMs = lastTxMs ? lastTxMs : 1;
 }
 
-static uint8_t keyTickPending = 0;
+static front_ui::KeyTickPacer keyTickPacer;
 static bool keyTickSentThisPass = false;
 
-// TX-only drain for queued keyboard clicks so rapid presses tick 1-for-1 at J9's
-// turnaround spacing even while lvglFlush() waits on the panel.
-static void flushKeyTicksTx() {
-  if (!keyTickPending) return;
-  if (awaitingAnswer && millis() - lastTxMs < TURNAROUND_MS) return;
-  if (outCount == 0) {
-    SoundPlayPayload p{SND_WIRE_TICK};
-    j9Post(MSG_SOUND_PLAY, &p, sizeof(p));
-    keyTickPending--;
-    keyTickSentThisPass = true;
+// Drains queued keyboard clicks onto J9 with a minimum acoustic gap so rapid
+// multi-presses stay clearly countable and never collide with an in-flight reply.
+static void flushKeyTicksTx(bool inFlush) {
+  if (!keyTickPacer.pending) return;
+  const uint32_t now = millis();
+  if (inFlush) {
+    // LVGL is mid-flush so j9.service() cannot run here; transmit only when the
+    // half-duplex wire and RX FIFO are completely idle.
+    if (awaitingAnswer || outCount != 0 || Serial1.available() > 0) return;
+  } else {
+    if (awaitingAnswer && now - lastTxMs < TURNAROUND_MS) return;
+    if (outCount != 0) {
+      j9Pump();
+      return;
+    }
   }
+  if (!keyTickPacer.take(now)) return;
+  SoundPlayPayload p{SND_WIRE_TICK};
+  j9Post(MSG_SOUND_PLAY, &p, sizeof(p));
+  keyTickSentThisPass = true;
   j9Pump();
 }
 
@@ -5274,7 +5284,81 @@ static void settingsCb(lv_event_t *e) {
 
 static void wifiPressSound() {
   if (!clickSend) return;
-  if (keyTickPending < 6) keyTickPending++;
+  keyTickPacer.enqueue();
+}
+
+// Bench preview burst (`ui settings b go`): feeds realistic rapid touch frames
+// (rollover "349", back-to-back triples "555" + "555", double "77", 4-tap "2222")
+// through touchTracker so live J9 audio and screen text can be observed end-to-end.
+struct WifiBurstFrame {
+  uint16_t atMs;
+  uint8_t count;
+  front_ui::TouchPoint pts[2];
+};
+static const WifiBurstFrame kWifiBurstFrames[] = {
+    {200,  1, {{0, 64, 440}, {0, 0, 0}}},     // tap "123"
+    {235,  0, {}},
+    {500,  1, {{0, 202, 230}, {0, 0, 0}}},    // "349" two-finger rollover
+    {535,  2, {{0, 202, 230}, {1, 281, 230}}},
+    {555,  1, {{1, 281, 230}, {0, 0, 0}}},
+    {570,  2, {{1, 281, 230}, {2, 676, 230}}},
+    {590,  1, {{2, 676, 230}, {0, 0, 0}}},
+    {615,  0, {}},
+    {1150, 1, {{0, 360, 230}, {0, 0, 0}}},    // triple "555" (65 ms tap-to-tap)
+    {1185, 0, {}},
+    {1215, 1, {{0, 360, 230}, {0, 0, 0}}},
+    {1250, 0, {}},
+    {1280, 1, {{0, 360, 230}, {0, 0, 0}}},
+    {1315, 0, {}},
+    {1470, 1, {{0, 360, 230}, {0, 0, 0}}},    // fast follow-through triple "555" (55 ms)
+    {1500, 0, {}},
+    {1525, 1, {{0, 360, 230}, {0, 0, 0}}},
+    {1555, 0, {}},
+    {1580, 1, {{0, 360, 230}, {0, 0, 0}}},
+    {1615, 0, {}},
+    {2150, 1, {{0, 518, 230}, {0, 0, 0}}},    // fast double "77" (50 ms)
+    {2180, 0, {}},
+    {2200, 1, {{0, 518, 230}, {0, 0, 0}}},
+    {2230, 0, {}},
+    {2750, 1, {{0, 123, 230}, {0, 0, 0}}},    // rapid 4-tap "2222" (45 ms)
+    {2775, 0, {}},
+    {2795, 1, {{0, 123, 230}, {0, 0, 0}}},
+    {2820, 0, {}},
+    {2840, 1, {{0, 123, 230}, {0, 0, 0}}},
+    {2865, 0, {}},
+    {2885, 1, {{0, 123, 230}, {0, 0, 0}}},
+    {2915, 0, {}},
+};
+static uint32_t wifiBurstStartMs = 0;
+static uint8_t wifiBurstIdx = 0;
+
+static void wifiBurstStop() {
+  wifiBurstActive = false;
+  wifiBurstIdx = 0;
+}
+
+static void wifiBurstStart() {
+  portENTER_CRITICAL(&touchTrackerMux);
+  touchTracker.reset();
+  portEXIT_CRITICAL(&touchTrackerMux);
+  wifiBurstStartMs = millis();
+  wifiBurstIdx = 0;
+  wifiBurstActive = true;
+}
+
+static void wifiBurstService() {
+  if (!wifiBurstActive) return;
+  if (!wifiUi.keyboardOpen()) { wifiBurstStop(); return; }
+  const uint32_t now = millis();
+  const uint32_t elapsed = now - wifiBurstStartMs;
+  const uint8_t nFrames = sizeof(kWifiBurstFrames) / sizeof(kWifiBurstFrames[0]);
+  while (wifiBurstIdx < nFrames && elapsed >= kWifiBurstFrames[wifiBurstIdx].atMs) {
+    const WifiBurstFrame &f = kWifiBurstFrames[wifiBurstIdx++];
+    portENTER_CRITICAL(&touchTrackerMux);
+    touchTracker.feedFrame(f.count ? f.pts : nullptr, f.count, now, true);
+    portEXIT_CRITICAL(&touchTrackerMux);
+  }
+  if (wifiBurstIdx >= nFrames) wifiBurstStop();
 }
 
 static void refreshWifiSummary() {
@@ -5948,10 +6032,14 @@ static bool uiShow(const UiShowPayload &req) {
       }
       return true;
     case UI_RAIL_SETTINGS:
+      wifiBurstStop();
       showPage(PAGE_SETUP);
       if (hasChannel) {
         showSettingsView(SET_WIFI);
-        if (channel == PUMP_CHANNEL_B) wifiUi.openPreviewKeyboard();
+        if (channel == PUMP_CHANNEL_B) {
+          wifiUi.openPreviewKeyboard();
+          if (req.act) wifiBurstStart();
+        }
       }
       return true;
     case UI_RAIL_NOTICE:
@@ -6508,18 +6596,22 @@ void loop() {
     }
   }
 
+  // Drain arrived J9 replies before checking pressSpoke or starting any new
+  // half-duplex transmission so a reply never clears awaitingAnswer for a newer frame.
+  j9.service();
+
   // A press that spoke for itself needs no click frame: the main board ticks on
   // the command it received. Only a press that said nothing else sends one, and
   // it goes out here rather than from inside the LVGL callback, so one press can
   // never put two frames on the pair back to back. The main board reads either
   // frame as presence, so only a silent press has to report itself.
-  const bool pressSpoke = clickPending || keyTickPending > 0 || keyTickSentThisPass;
+  const bool pressSpoke = clickPending || keyTickPacer.pending > 0 || keyTickSentThisPass;
   keyTickSentThisPass = false;
   if (clickPending) {
     clickPending = false;
     if (j9.framesTx == framesTxAtPress) sendSound(SND_WIRE_TICK);
   }
-  flushKeyTicksTx();
+  flushKeyTicksTx(false);
   if (touchPending) {
     touchPending = false;
     if (!pressSpoke) j9Post(MSG_TOUCH, nullptr, 0);
@@ -6547,8 +6639,9 @@ void loop() {
   tilePickService();   // a tile chosen only once its gesture is not a drag
   primeSessionService();
   flavorLinkService();
-  j9Pump();      // at most one frame on the wire at a time
   j9.service();
+  flushKeyTicksTx(false);
+  j9Pump();      // at most one frame on the wire at a time
 
   if (usbReattachPending && (long)(millis() - usbReattachAt) >= 0) {
     // 500 ms is long beside USB's detach debounce and short beside this panel's
@@ -6650,6 +6743,7 @@ void loop() {
   noWaterService();
   welcomeService();
   moveService();
+  wifiBurstService();
   wifiUi.service(millis());
   touchRolloverWanted = wifiUi.keyboardOpen();
 
@@ -6725,19 +6819,16 @@ void loop() {
 
   if (displayReady) lv_timer_handler();
 
-  // Again, on the far side of the render. lv_timer_handler() is the long pole in
-  // this loop — a touch is dispatched inside it, and a frame posted from there
-  // would otherwise wait out the rest of the pass before the top of the next one
-  // ever looked at the queue. Servicing here as well halves that wait, and costs
-  // nothing when the queue is empty.
-  flushKeyTicksTx();
-  j9Pump();
+  // Drain arrived replies BEFORE pumping new outbound frames so a reply that
+  // landed during lvglFlush() never clears awaitingAnswer for a freshly sent tick.
   j9.service();
+  flushKeyTicksTx(false);
+  j9Pump();
 
   unsigned long loopMs = millis() - loopStart;
   if (loopMs > maxLoopMs) maxLoopMs = loopMs;
 
-  bool activeInput = keyTickPending > 0 || wifiUi.keyboardOpen();
+  bool activeInput = keyTickPacer.pending > 0 || wifiUi.keyboardOpen() || wifiBurstActive;
   if (!activeInput) {
     portENTER_CRITICAL(&touchTrackerMux);
     activeInput = touchTracker.queued() > 0;

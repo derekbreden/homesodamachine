@@ -70,6 +70,7 @@ class WifiUi {
   bool passwordHidden_ = false;
   bool connected_ = false;
   bool kbRepeated_ = false;
+  bool kbPressSounded_ = false;
   uint32_t connectUntilMs_ = 0;
 
   char draftSsid_[kWifiSsidMaxLen + 1] = {};

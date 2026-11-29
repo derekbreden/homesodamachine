@@ -447,6 +447,7 @@ ui clean a          # Clean instructions; no actuator
 ui settings         # Settings overview
 ui settings a       # Settings -> Wi-Fi network list
 ui settings b       # Settings -> Wi-Fi password keyboard preview
+ui settings b go    # Wi-Fi password keyboard typing-burst preview
 ui notice           # the notice standing: No water, Welcome, or Moving the machine
 ui notice no        # Welcome's Skip, which asks first; then go is Skip and no is Cancel;
                     # on Moving the machine, its Cancel

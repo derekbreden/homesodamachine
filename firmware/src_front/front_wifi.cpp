@@ -443,7 +443,6 @@ void WifiUi::buildKeyboard(lv_obj_t *screen) {
   lv_obj_set_style_pad_bottom(keyboard_, 8, LV_PART_MAIN);
   lv_obj_set_style_pad_column(keyboard_, 6, LV_PART_MAIN);
   lv_obj_set_style_pad_row(keyboard_, 7, LV_PART_MAIN);
-  lv_obj_set_ext_click_area(keyboard_, 12);
   const lv_style_selector_t kbDisabled = lv_style_selector_t(LV_PART_MAIN) | LV_STATE_DISABLED;
   const lv_style_selector_t itemPressed = lv_style_selector_t(LV_PART_ITEMS) | LV_STATE_PRESSED;
   const lv_style_selector_t itemDisabled = lv_style_selector_t(LV_PART_ITEMS) | LV_STATE_DISABLED;
@@ -492,6 +491,7 @@ void WifiUi::closeKeyboard() {
   step_ = WifiStep::Idle;
   connectUntilMs_ = 0;
   kbRepeated_ = false;
+  kbPressSounded_ = false;
   pop_.reset();
   renderPop(lv_tick_get());
   if (field_) lv_obj_clear_state(field_, LV_STATE_FOCUSED);
@@ -535,6 +535,7 @@ void WifiUi::enterStep(WifiStep step) {
   step_ = step;
   connectUntilMs_ = 0;
   kbRepeated_ = false;
+  kbPressSounded_ = false;
   kbState_.reset();
   pop_.reset();
   renderPop(lv_tick_get());
@@ -865,9 +866,13 @@ void WifiUi::kbPressedCb(lv_event_t *e) {
   auto *self = static_cast<WifiUi *>(lv_event_get_user_data(e));
   if (!self || !self->keyboard_) return;
   self->kbRepeated_ = false;
+  self->kbPressSounded_ = false;
   const uint16_t id = lv_btnmatrix_get_selected_btn(self->keyboard_);
   if (id == LV_BTNMATRIX_BTN_NONE) return;
-  if (self->hooks_.onPressSound) self->hooks_.onPressSound();
+  if (self->hooks_.onPressSound) {
+    self->hooks_.onPressSound();
+    self->kbPressSounded_ = true;
+  }
   if (isCharacterKey(self->kbState_.layer, id)) {
     const char *txt = lv_btnmatrix_get_btn_text(self->keyboard_, id);
     if (txt && txt[0] != '\0') {
@@ -885,6 +890,10 @@ void WifiUi::kbPressingCb(lv_event_t *e) {
   auto *self = static_cast<WifiUi *>(lv_event_get_user_data(e));
   if (!self || !self->keyboard_) return;
   const uint16_t id = lv_btnmatrix_get_selected_btn(self->keyboard_);
+  if (id != LV_BTNMATRIX_BTN_NONE && !self->kbPressSounded_ && self->hooks_.onPressSound) {
+    self->hooks_.onPressSound();
+    self->kbPressSounded_ = true;
+  }
   if (id != LV_BTNMATRIX_BTN_NONE && isCharacterKey(self->kbState_.layer, id)) {
     if (!self->pop_.held || self->pop_.keyId != id) {
       const char *txt = lv_btnmatrix_get_btn_text(self->keyboard_, id);
@@ -903,6 +912,7 @@ void WifiUi::kbPressingCb(lv_event_t *e) {
 void WifiUi::kbReleasedCb(lv_event_t *e) {
   auto *self = static_cast<WifiUi *>(lv_event_get_user_data(e));
   if (!self) return;
+  self->kbPressSounded_ = false;
   if (self->pop_.held) {
     self->pop_.cancelIfHeld();
     self->renderPop(lv_tick_get());
@@ -923,6 +933,10 @@ void WifiUi::kbValueChangedCb(lv_event_t *e) {
   if (self->kbRepeated_) {
     self->kbRepeated_ = false;
     return;
+  }
+  if (!self->kbPressSounded_ && self->hooks_.onPressSound) {
+    self->hooks_.onPressSound();
+    self->kbPressSounded_ = true;
   }
   self->handleKeyAction(id, false);
 }
