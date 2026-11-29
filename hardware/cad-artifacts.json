@@ -174,10 +174,10 @@
     "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.step": "a175ef9990cd24347acb08f57a8de9c2175e24fcb85268d93b46250aaa52d6d3",
     "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.step.mesh": "15ece5729b0f47880a05fb6f9506972fbfe1b175e79c60f23535c2a134314dc7",
     "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.stl": "4c1c6b12e8b6014b0fb9571189fe7f50802a2b898251fbfcd226632b34cadd1b",
-    "hardware/printed-parts/cold-core/foam-shell/foam-shell.step": "3886dcbf3ba07889321bf33aced31283617900abae6383e588976ce90082d81c",
+    "hardware/printed-parts/cold-core/foam-shell/foam-shell.step": "4375a9c966564de455bb45507c89ee61e510ccb18069a0ddefa6610a75a62c5b",
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.json": "4a3ba3a34ff8c70237f0bd33ae052c565b5030824476c43cc6a4b2e8075744f4",
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.mesh": "643c9aeb4ad21de1f71e75f573c4d88a4355497872d8072bd20a0ed0a08b8e67",
-    "hardware/printed-parts/cold-core/foam-shell/foam-shell.stl": "c2bc612f379b0b1c464d93f04b17351c6b66b257875fd7ac92020db3525e5891",
+    "hardware/printed-parts/cold-core/foam-shell/foam-shell.stl": "2a487699dc7f4401f63cfa4acb8a80a2d1a7fe5c44be0413f02377712e671cf8",
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step": "fb84058babdbd9d1ca14cbb09698b4848a5e7585144bcf466b18fd7201d2e255",
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step.mesh": "a362d2eb24202ec44de209eb7d1f0b62ec53b3c612143539358ce1d8a7ba57ec",
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.stl": "e0be4ddd2f626ca9c4cd4844a9e0c5df7d0869539c03d093a596e9471a3daa70",
@@ -219,9 +219,9 @@
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.step": "d54d8f0a513723770e0a48aaa9a7e9d6cc47ad1b53f927477cd149ebbbc9c6d7",
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.step.mesh": "155d612b0bb19f65e888f3d5c8d69c5b7d4ec922bb4bb6e1cafb545b2558a4ea",
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.stl": "54b2c72d9c34022e322332c7f98a882a62300c28098cf37cd416404bb77bb5f0",
-    "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step": "900be5da900ac8f80121b5e8cead397018ad183bb176bd54c3e4ec1cdaa5e5ba",
+    "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step": "292611f983829fbb71ce6a80e576cef0dd6f3bd7888ec26533bcbe9ce9a937e5",
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step.mesh": "55c8a6a70ccf99a3d5009cb2cfbd7e4daccf8e14c9e4d4fe3e705845dce381eb",
-    "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.stl": "8f943b4f02d81f009a3a6fd2d8c1511ae6e02d8f19030ae0c44bec8968e89654",
+    "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.stl": "2dbce8a96f98497472c5d537a09f471ae48d07db7ecf2bc073156bfa36834aa0",
     "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.step": "69d2c85d3ca7efba77c634964bf99e6ad2014a984b7d3ec2f98ed7d51e82cb82",
     "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.step.mesh": "f915a307b080299b06141e9a88028c3c9c8ca6ae91b0527af4107f6bd3882940",
     "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.stl": "8672f89f6d3889ef55259418d5f47089e99a448e744cfae9fe94c538d409cad9",
@@ -1028,10 +1028,10 @@
       "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.step": "a175ef9990cd24347acb08f57a8de9c2175e24fcb85268d93b46250aaa52d6d3",
       "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.step.mesh": "15ece5729b0f47880a05fb6f9506972fbfe1b175e79c60f23535c2a134314dc7",
       "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.stl": "4c1c6b12e8b6014b0fb9571189fe7f50802a2b898251fbfcd226632b34cadd1b",
-      "hardware/printed-parts/cold-core/foam-shell/foam-shell.step": "3886dcbf3ba07889321bf33aced31283617900abae6383e588976ce90082d81c",
+      "hardware/printed-parts/cold-core/foam-shell/foam-shell.step": "4375a9c966564de455bb45507c89ee61e510ccb18069a0ddefa6610a75a62c5b",
       "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.json": "4a3ba3a34ff8c70237f0bd33ae052c565b5030824476c43cc6a4b2e8075744f4",
       "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.mesh": "643c9aeb4ad21de1f71e75f573c4d88a4355497872d8072bd20a0ed0a08b8e67",
-      "hardware/printed-parts/cold-core/foam-shell/foam-shell.stl": "c2bc612f379b0b1c464d93f04b17351c6b66b257875fd7ac92020db3525e5891",
+      "hardware/printed-parts/cold-core/foam-shell/foam-shell.stl": "2a487699dc7f4401f63cfa4acb8a80a2d1a7fe5c44be0413f02377712e671cf8",
       "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step": "fb84058babdbd9d1ca14cbb09698b4848a5e7585144bcf466b18fd7201d2e255",
       "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step.mesh": "a362d2eb24202ec44de209eb7d1f0b62ec53b3c612143539358ce1d8a7ba57ec",
       "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.stl": "e0be4ddd2f626ca9c4cd4844a9e0c5df7d0869539c03d093a596e9471a3daa70",
@@ -1053,9 +1053,9 @@
       "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.step": "d54d8f0a513723770e0a48aaa9a7e9d6cc47ad1b53f927477cd149ebbbc9c6d7",
       "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.step.mesh": "155d612b0bb19f65e888f3d5c8d69c5b7d4ec922bb4bb6e1cafb545b2558a4ea",
       "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.stl": "54b2c72d9c34022e322332c7f98a882a62300c28098cf37cd416404bb77bb5f0",
-      "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step": "900be5da900ac8f80121b5e8cead397018ad183bb176bd54c3e4ec1cdaa5e5ba",
+      "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step": "292611f983829fbb71ce6a80e576cef0dd6f3bd7888ec26533bcbe9ce9a937e5",
       "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step.mesh": "55c8a6a70ccf99a3d5009cb2cfbd7e4daccf8e14c9e4d4fe3e705845dce381eb",
-      "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.stl": "8f943b4f02d81f009a3a6fd2d8c1511ae6e02d8f19030ae0c44bec8968e89654",
+      "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.stl": "2dbce8a96f98497472c5d537a09f471ae48d07db7ecf2bc073156bfa36834aa0",
       "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.step": "69d2c85d3ca7efba77c634964bf99e6ad2014a984b7d3ec2f98ed7d51e82cb82",
       "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.step.mesh": "f915a307b080299b06141e9a88028c3c9c8ca6ae91b0527af4107f6bd3882940",
       "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.stl": "8672f89f6d3889ef55259418d5f47089e99a448e744cfae9fe94c538d409cad9",
@@ -3435,10 +3435,10 @@
     "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.step": 1794899028.111374,
     "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.step.mesh": 1795291988.915244,
     "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.stl": 1794899028.111374,
-    "hardware/printed-parts/cold-core/foam-shell/foam-shell.step": 1795891386.532393,
+    "hardware/printed-parts/cold-core/foam-shell/foam-shell.step": 1795914421.675481,
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.json": 1793750338,
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.mesh": 1795914411.102693,
-    "hardware/printed-parts/cold-core/foam-shell/foam-shell.stl": 1795891386.532393,
+    "hardware/printed-parts/cold-core/foam-shell/foam-shell.stl": 1795914421.675481,
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step": 1795892148.51526,
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step.mesh": 1795892142.667682,
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.stl": 1795892148.51526,
@@ -3480,9 +3480,9 @@
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.step": 1793568839,
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.step.mesh": 1795914416.697771,
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.stl": 1793568839,
-    "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step": 1793568839,
+    "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step": 1795914421.675481,
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step.mesh": 1795914416.697771,
-    "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.stl": 1793568839,
+    "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.stl": 1795914421.675481,
     "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.step": 1793568839,
     "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.step.mesh": 1793712586,
     "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.stl": 1793568839,
@@ -4556,8 +4556,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step": {
-      "commit": "2bca2eca6e2214888ad597e468be313242302042",
-      "inputs": "8f4b23d3350dc3e42033c39b00b67415ad32b2be93448f53255324ca01ebeac8",
+      "commit": "7aa11dbbb54654c1d3167e51173bd049b863f2e5",
+      "inputs": "c9b7ac4636158e69870542152939bcfffc16b7360e7290e6b0064f2d4a53c517",
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.mesh": {
@@ -4566,8 +4566,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.stl": {
-      "commit": "2bca2eca6e2214888ad597e468be313242302042",
-      "inputs": "8f4b23d3350dc3e42033c39b00b67415ad32b2be93448f53255324ca01ebeac8",
+      "commit": "7aa11dbbb54654c1d3167e51173bd049b863f2e5",
+      "inputs": "c9b7ac4636158e69870542152939bcfffc16b7360e7290e6b0064f2d4a53c517",
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step": {
@@ -4759,8 +4759,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step": {
-      "commit": "e6ac95a40b5a9eec325494505d6b08167f012ae6",
-      "inputs": "ba8910af3d8b2b185a80b4dad4a8fa3a564eb786443588f9d72f260c85c00c75",
+      "commit": "7aa11dbbb54654c1d3167e51173bd049b863f2e5",
+      "inputs": "65de7db882b9cd89c8ea84d821de4645dde7df44c028f581918a044a5399ddcf",
       "unproven": true
     },
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step.mesh": {
@@ -4769,8 +4769,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.stl": {
-      "commit": "e6ac95a40b5a9eec325494505d6b08167f012ae6",
-      "inputs": "ba8910af3d8b2b185a80b4dad4a8fa3a564eb786443588f9d72f260c85c00c75",
+      "commit": "7aa11dbbb54654c1d3167e51173bd049b863f2e5",
+      "inputs": "65de7db882b9cd89c8ea84d821de4645dde7df44c028f581918a044a5399ddcf",
       "unproven": true
     },
     "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.step": {
