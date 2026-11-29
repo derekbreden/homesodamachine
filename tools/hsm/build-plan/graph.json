@@ -56,6 +56,7 @@
       "hardware/printed-parts/cold-core/reed-bridge/numbers.rs",
       "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step.npz",
       "hardware/printed-parts/cold-core/reservoir/numbers.rs",
+      "hardware/printed-parts/cold-core/reservoir/reed-stick-board.step.npz",
       "hardware/printed-parts/cold-core/reservoir/reservoir-cap-left.step.npz",
       "hardware/printed-parts/cold-core/reservoir/reservoir-cap-right.step.npz",
       "hardware/printed-parts/cold-core/reservoir/reservoir-gasket.step.npz",
@@ -4943,6 +4944,9 @@
       "tools/hsm/shared-data/catalog/scalars.json"
     ],
     "writes": [
+      "hardware/printed-parts/cold-core/reservoir/reed-stick-board.step",
+      "hardware/printed-parts/cold-core/reservoir/reed-stick-board.step.mesh",
+      "hardware/printed-parts/cold-core/reservoir/reed-stick-board.step.npz",
       "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.step",
       "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.step.mesh",
       "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.step.npz",

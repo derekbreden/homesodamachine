@@ -457,6 +457,17 @@ Each fore-flange groove keeps its exact opening at the seated wall stop,
 then its roof rises toward the bay at 45° and leaves through the rail's aft face higher, a full rail wall under the crown.
 The groove keeps 0.25 mm on each face of the sheet at its datum. Its sloping roof prints without support.
 
+## Front-bay drainage basin
+
+`enclosure-front-bottom` forms a compound-slope watershed basin across the front-bay cavity (`drainage_basin` in [`enclosure_front_bottom.rs`](enclosure_front_bottom.rs)) draining to a plain 14 × 22 mm (R4 corners) sump well at appliance `(X +35.5, Y 91.0)`, floor at Z−4.20 mm (1.80 mm solid PET-GF15 above the Z−6.00 outer base) and rim at Z−3.40 mm. The sump sits directly beneath the 7.6 mm open vertical aisle (`X 33.9..41.5`) between the compressor shell and the suspended condenser.
+
+- **Under-compressor recessed cone (`X −70.0..+27.5`, `Y 11.0..171.6`):** falls radially at 2.44% (1.40°) from Z−0.35 at the farthest compressor corners (`r = 131.7 mm`) to Z−3.40 inside the sump rim, keeping R8.0 mm flat Z−0.35 bearing collars round the four Ø12 mm compressor posts.
+- **East and aisle coaxial cone (`X +27.5..+98.45`, `Y 14.0..182.55`):** slopes continuously at 5.40% (3.09°) into the same sump rim, clearing the suspended condenser (Z+9.00) by ≥ 7.2 mm, meeting the Y182.6 cold-core edge at Z+1.16 (0.89 mm below the Z+2.05 core seat), and keeping the condenser aft M3 mount and front cradle slot intact.
+- **West flank ramp (`X −98.45..−70.0`, `Y 14.0..172.0`):** slopes east at 8.2% (4.7°) from Z+2.00 (1.00 mm below the MQ-6 card slot at Z+3.00) down to Z−0.35 onto the recessed cone, solid to Z−6.00 underneath.
+- **Aft core-front skirt (`X −78.0..+27.5`, `Y 171.6..182.55`):** drops forward at 19.1% from Z+1.75 (0.30 mm below the cold-core seat) to Z−0.35 onto the recessed cone.
+
+The sump fills to its Z−3.40 rim with 0.24 mL, reaches 2.0 mm depth (Z−2.20) with 2.86 mL, and the front bay holds 92.6 mL below Z+1.90 (29.6 mm below the Z+31.52 flank vent sills). The basin prints support-free on the flat Z−6.00 base.
+
 ## Closing and final access
 
 The [mechanical procedure](/hardware/assembly/enclosure-mechanical.md) names the
