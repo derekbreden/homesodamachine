@@ -16,11 +16,11 @@ purchase ledger for availability. [BOM](../ledger/bom.md) · [Purchase ledger](.
 
 | Bench operation | Parts and references |
 |---|---|
-| Instrument and wind the carbonator | GOORY ACR copper, 3M 425 foil tape, coil mandrel, reed bridge and setting gauge, carbonator and coil probes, reed switches, and the solid green earth lead with its vessel-side ring. [Coil drawing](../cold-core-layout/evaporator-coil-drawing.pdf) · [Reed bridge](../printed-parts/cold-core/reed-bridge/README.md) · [Earth bond](pressure-vessel.md#upper-rim-earth-bond) |
+| Instrument and wind the carbonator | GOORY ACR copper, 3M 425 foil tape, coil mandrel, reed bridge and setting gauge, GE Advanced Silicone 2 for the bridge potting well, carbonator and coil probes, reed switches, and the solid green earth lead with its vessel-side ring. [Coil drawing](../cold-core-layout/evaporator-coil-drawing.pdf) · [Reed bridge](../printed-parts/cold-core/reed-bridge/README.md) · [Earth bond](pressure-vessel.md#upper-rim-earth-bond) |
 | Prepare the casing | PET-GF shell, equipment lid, two removable pour rails and B-fill holder. Use the specified M5 closure screws and inserts and the M3 PCB inserts and screws. [Shell](../printed-parts/cold-core/foam-shell/README.md) · [Equipment lid and fasteners](../printed-parts/cold-core/foam-cap/README.md) |
 | Assemble the reservoirs | PETG bodies and caps, TPU perimeter gaskets and liquid/air grips, ASA Aero floats with RC62 magnets, rods, M3 fasteners, GE Advanced Silicone 2 for the top lead wells, and the two reservoir reed harnesses. [Reservoirs](../printed-parts/cold-core/reservoir/README.md) · [Cable assemblies](cable-assemblies.md) |
 | Check for leaks before foam | Clean water, white paper towels, a tray and the shop scale for the two overnight holds. Use the hand-bulb kit, external bubble fluid and stock fittings listed in [the carbonator check](#leak-check-the-plumbed-carbonator). |
-| Pour and close the core | The specified FSD closed-cell PU kit, mixing supplies, removable masking tape, 3M 425 foil tape and a B-fill tube offcut. The relief assembly uses the specified exterior shroud seal. [Foam-fill trials](../print-tests/foam-fill/README.md) · [Shroud seal](../printed-parts/cold-core/prv-shroud/README.md#subassembly-procedure) |
+| Pour and close the core | The specified FSD closed-cell PU kit, mixing supplies, GE Advanced Silicone 2 for Reservoir B's front-wall potting boss, removable masking tape, 3M 425 foil tape and a B-fill tube offcut. The relief assembly uses the specified exterior shroud seal. [Foam-fill trials](../print-tests/foam-fill/README.md) · [Shroud seal](../printed-parts/cold-core/prv-shroud/README.md#subassembly-procedure) |
 | Populate the lid | PCB and J10 leads, G Ganen pump and its snap cap, V-B, junctions, and the specified fittings and tubes. [Pump installation](../reference/g-ganen-pump/installation/README.md) · [Electronics bay](electronics-bay.md) · [Internal plumbing](internal-plumbing.md) |
 
 ## Procedure
@@ -71,8 +71,12 @@ This operation takes the **HSM-0004 carbonator** and produces the
 2. Fit the DS18B20 flat against bare steel in the winding gap on the west
    flank. Turn its insulated leads along the gap before routing them up.
    Set the carbonator reed bridge with its gauge at the rod-register azimuth.
-   Seat the reeds against the steel in their through-pockets. Check the
-   float's travel and switching positions while the vessel is accessible.
+   Seat the reeds against the steel in their through-pockets, lay the three
+   conductors in the lead groove, pack the dovetailed top potting well around
+   the exiting leads with clear GE Advanced Silicone 2 and strike flush with
+   the plateau face. Once cured, tape the bridge below and above the exit
+   with 3M 425 foil and check the float's travel and switching positions while
+   the vessel is accessible.
    [Reed bridge](../printed-parts/cold-core/reed-bridge/README.md) · [Float and reed calibration](../printed-parts/cold-core/magnetic-float/all-aero/installation.md#reed-calibration)
 3. Rough-form the evaporator winding on the mandrel. Set the final
    right-hand winding and its relief over the reed bridge per EVAP-01.
@@ -185,13 +189,13 @@ Before mixing foam, check the build record for this carbonator's four-port leak 
    out of the straight approach and the gap between the guide exit and
    grip. The pour captures the lower holder. Keep the locator free
    to withdraw after cure.
-3. **Secure both cap rims.** Route A's free leads above the future lid seat and B's through the peaked fore window. Close around the leads and mask ports, riser lumens, the shell rim, the B-fill approach and exposed insert mouths. Fit both rails over the wall tops with eight of the ten upper M5 × 100 screws. Seat the rails on the bosses and check all four feet per reservoir bear on the cap perimeter. The rails lift away vertically after cure.
+3. **Secure both cap rims and seal B's lead exit.** Route A's free leads above the future lid seat and feed B's five leads out through the front-wall dovetailed potting boss, setting their interior length between the reservoir well and the wall. Pack the dovetailed boss from the outside with clear GE Advanced Silicone 2 around all five conductors, strike flush with the shell's front face, and let it skin/cure before mixing foam. Mask ports, riser lumens, the shell rim, the B-fill approach and exposed insert mouths. Fit both rails over the wall tops with eight of the ten upper M5 × 100 screws. Seat the rails on the bosses and check all four feet per reservoir bear on the cap perimeter. The rails lift away vertically after cure.
 4. **Pour with the lid off.** Distribute the measured charge into both ends and the open passages between stands, within the foam kit's working time. Keep the fixture clear of the foam surface. Monitor the cap rims and the riser and locator positions during the rise.
 5. After cure, remove the eight screws and lift both rails. Withdraw the B-fill locator from the front. Remove masks and trim the foam clear of the lid, its inserts and B-fill entry. Cycle the floats and check the leads and tubes.
 
 ### 7. Close and populate the top lid
 
-1. Thread A's free conductors, the straight risers, and the shared sensor and earth loom through their lid openings. Take up the slack in B's free leads outside the fore window.
+1. Thread A's free conductors, the straight risers, and the shared sensor and earth loom through their lid openings. Dress B's free leads upward outside the sealed front-wall boss toward J7.
 2. Orient the lid with its B-fill opening at the front. Lower it over
    the holder's flush top and align the shell's screw pattern. Install
    the closure screws while the equipment mounts are empty and check

@@ -72,10 +72,26 @@ fn reed_bridge() -> Result<Solid> {
             ))?;
         }
     }
-    part.cut(&Solid::cuboid(
+    let well_bot = bridge::well_z_bottom();
+    let well_top = bridge::well_z_top();
+    let flare = bridge::WELL_DOVETAIL_FLARE;
+    let yz = |x: f64| Plane::new(v3(x, 0., 0.), V3::Y, V3::X);
+    let rect = |y0: f64, y1: f64, z0: f64, z1: f64| {
+        Profile::polygon(&[v2(y0, z0), v2(y1, z0), v2(y1, z1), v2(y0, z1)])
+    };
+    let lead_groove = Solid::cuboid(
         v3(skirt, groove.0, plateau_bottom),
-        v3(plateau + overcut, groove.1, top + overcut),
-    ))
+        v3(plateau + overcut, groove.1, well_bot + 0.05),
+    );
+    let well_frustum = Solid::loft(&[
+        rect(groove.0 - flare, groove.1 + flare, well_bot, well_top + flare).place(&yz(skirt)?) ,
+        rect(groove.0, groove.1, well_bot, well_top).place(&yz(skirt + flare)?),
+    ])?;
+    let well_mouth = Solid::cuboid(
+        v3(skirt + flare - 0.05, groove.0, well_bot),
+        v3(plateau + overcut, groove.1, well_top),
+    );
+    part.cut(&lead_groove)?.cut(&well_frustum)?.cut(&well_mouth)
 }
 
 fn gauge() -> Result<Solid> {

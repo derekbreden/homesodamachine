@@ -104,13 +104,36 @@ pub fn pocket_width() -> f64 {
 
 pub use casing::REED_END_LAND as POCKET_END_WALL;
 
-/// The plateau runs from below the low reed's pocket to above the high reed's.
+/// The plateau runs from below the low reed's pocket to above the top silicone potting well,
+/// while the overall bridge axial span stays fixed so the evaporator coil and setting gauge
+/// remain unchanged. The solid upper ramp clears wrap 7 with no groove beneath the copper.
 pub fn plateau_z_bottom() -> f64 {
     reed_low_z() - pocket_length() / 2. - POCKET_END_WALL
 }
 
+/// Tight groove throat above the CHI pocket's upper cross-notch before opening into the potting
+/// well.
+pub const WELL_CHOKE_HEIGHT: f64 = 1.2;
+/// Axial height of the radial potting-well mouth, centered in the 6.22 mm gap between coil wraps
+/// 6 and 7.
+pub const WELL_HEIGHT: f64 = 4.5;
+/// 45-degree dovetail flare on the ±Y cheeks and +Z top wall as the chamber deepens to the skirt
+/// floor (zero overhang in the convex-down print orientation).
+pub const WELL_DOVETAIL_FLARE: f64 = 1.0;
+/// Solid plateau land above the potting well's flared inner top corner before the top axial ramp.
+pub const WELL_TOP_LAND: f64 = 0.9;
+
+/// Bottom and mouth-top axial stations of the silicone potting well.
+pub fn well_z_bottom() -> f64 {
+    reed_high_z() + pocket_length() / 2. + WELL_CHOKE_HEIGHT
+}
+
+pub fn well_z_top() -> f64 {
+    well_z_bottom() + WELL_HEIGHT
+}
+
 pub fn plateau_z_top() -> f64 {
-    reed_high_z() + pocket_length() / 2. + POCKET_END_WALL
+    well_z_top() + WELL_DOVETAIL_FLARE + WELL_TOP_LAND
 }
 
 /// The ramps a wrap rides over as the coil is dragged down the carbonator, along the axis at
@@ -124,7 +147,7 @@ pub fn bridge_z_bottom() -> f64 {
 }
 
 pub fn bridge_z_top() -> f64 {
-    plateau_z_top() + AXIAL_RAMP_LENGTH
+    reed_high_z() + pocket_length() / 2. + POCKET_END_WALL + AXIAL_RAMP_LENGTH
 }
 
 /// The lead groove, wide enough for the reeds' conductors side by side (CLO, CHI and their shared

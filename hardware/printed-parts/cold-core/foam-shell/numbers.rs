@@ -32,24 +32,36 @@ pub fn slot_spans() -> [[f64; 2]; SLOT_COUNT] {
 
 // --- Reservoir B's reed cable outlet -----------------------------------------------------------
 
-/// The five reservoir B leads leave the poured core through a peaked window.
-/// Its straight flanks start below the shoulder and the roof closes above them.
-pub const REED_B_OUTLET_DEPTH: f64 = 6.;
-pub const REED_B_OUTLET_SHOULDER_RISE: f64 = 0.25;
-/// The window lines up with the reed bank in plan.
+/// The five reservoir B leads leave the poured core through a flush-front dovetailed silicone
+/// potting boss on the front wall, sized around the Ø5.0 mm bundle and packed with clear silicone
+/// before the pour. The boss projects inward clear of the reservoir's foiled reed pad during
+/// vertical drop-in, keeping the shell's outer front face flat and within its casing envelope.
 pub const REED_B_OUTLET_AXIS: [f64; 2] = [-core::REED_COLUMN_AXIS_X, core::LEVEL_ROD_Y];
-pub const REED_B_OUTLET_BOTTOM_Z: f64 = core::FOAM_SHELL_OUTER_HEIGHT - REED_B_OUTLET_DEPTH;
-pub const REED_B_OUTLET_SHOULDER_Z: f64 = core::FOAM_SHELL_OUTER_HEIGHT + REED_B_OUTLET_SHOULDER_RISE;
-pub const REED_B_OUTLET_PEAK_Z: f64 = REED_B_OUTLET_SHOULDER_Z + 2. * core::REED_Y_HALF_W;
-/// The cutter extends this far past the front face and ends inside the shell.
+/// Inward boss projection past the front wall's inside face (clears reservoir-b-reed-foil by 0.40 mm).
+pub const REED_B_BOSS_INWARD: f64 = 1.8;
+/// Solid wall around the widest internal dovetail chamber and perpendicular roof thickness.
+pub const REED_B_COLLAR_WALL: f64 = 2.4;
+/// Straight outer mouth cheek at the flush front face before the 45-degree XY dovetail flare.
+pub const REED_B_OUTLET_MOUTH_CHEEK: f64 = 0.8;
+/// Half-widths of the outer mouth, internal dovetail chamber, and inner wall throat.
+pub const REED_B_OUTLET_MOUTH_HALF_W: f64 = 3.3;
+pub const REED_B_OUTLET_CHAMBER_HALF_W: f64 = 4.4;
+pub const REED_B_OUTLET_INNER_HALF_W: f64 = 3.6;
+/// Axial run of the outer 45-degree flare and inner 45-degree retention pinch.
+pub const REED_B_OUTLET_OUTER_FLARE: f64 = REED_B_OUTLET_CHAMBER_HALF_W - REED_B_OUTLET_MOUTH_HALF_W;
+pub const REED_B_OUTLET_INNER_PINCH: f64 = REED_B_OUTLET_CHAMBER_HALF_W - REED_B_OUTLET_INNER_HALF_W;
+/// Vertical datums of the mouth sill, recessed chamber floor, inner sill, and gable shoulder.
+pub const REED_B_OUTLET_MOUTH_BOTTOM_Z: f64 = 211.6;
+pub const REED_B_OUTLET_CHAMBER_BOTTOM_Z: f64 = 210.6;
+pub const REED_B_OUTLET_INNER_BOTTOM_Z: f64 = 211.4;
+pub const REED_B_OUTLET_SHOULDER_Z: f64 = 216.6;
+pub const REED_B_OUTLET_MOUTH_PEAK_Z: f64 = REED_B_OUTLET_SHOULDER_Z + REED_B_OUTLET_MOUTH_HALF_W;
+pub const REED_B_OUTLET_CHAMBER_PEAK_Z: f64 =
+    REED_B_OUTLET_SHOULDER_Z + REED_B_OUTLET_CHAMBER_HALF_W;
+pub const REED_B_OUTLET_INNER_SHOULDER_Z: f64 =
+    REED_B_OUTLET_CHAMBER_PEAK_Z - REED_B_OUTLET_INNER_HALF_W;
+/// The cutter extends this far past the front face and the boss's inner face.
 pub const REED_B_OUTLET_OVERCUT: f64 = 1.;
-pub const REED_B_OUTLET_MIN: [f64; 3] = [
-    -core::OUTER_SHELL_X_LENGTH / 2. - REED_B_OUTLET_OVERCUT,
-    REED_B_OUTLET_AXIS[1] - core::REED_Y_HALF_W,
-    REED_B_OUTLET_BOTTOM_Z,
-];
-pub const REED_B_OUTLET_MAX: [f64; 3] =
-    [REED_B_OUTLET_AXIS[0], REED_B_OUTLET_AXIS[1] + core::REED_Y_HALF_W, REED_B_OUTLET_PEAK_Z];
 
 // --- The ports ---------------------------------------------------------------------------------
 
