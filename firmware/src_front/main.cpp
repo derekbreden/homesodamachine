@@ -1763,16 +1763,14 @@ static bool keyTickSentThisPass = false;
 static void flushKeyTicksTx(bool inFlush) {
   if (!keyTickPacer.pending) return;
   const uint32_t now = millis();
+  if (awaitingAnswer && now - lastTxMs < TURNAROUND_MS) return;
   if (inFlush) {
-    // LVGL is mid-flush so j9.service() cannot run here; transmit only when the
-    // half-duplex wire and RX FIFO are completely idle.
-    if (awaitingAnswer || outCount != 0 || Serial1.available() > 0) return;
-  } else {
-    if (awaitingAnswer && now - lastTxMs < TURNAROUND_MS) return;
-    if (outCount != 0) {
-      j9Pump();
-      return;
-    }
+    // LVGL is mid-callback or mid-flush so j9.service() cannot run here;
+    // transmit only once the turnaround window has lapsed and RX/outQ are empty.
+    if (outCount != 0 || Serial1.available() > 0) return;
+  } else if (outCount != 0) {
+    j9Pump();
+    return;
   }
   if (!keyTickPacer.take(now)) return;
   SoundPlayPayload p{SND_WIRE_TICK};
@@ -1875,7 +1873,8 @@ static void flavorLinkService() {
 
   const unsigned long interval = screenIdle ? FLAVOR_QUERY_BACKGROUND_MS
                                              : FLAVOR_QUERY_ACTIVE_MS;
-  if (now - flavorQueryQueuedMs < interval || outCount >= OUT_Q_DEPTH / 2) return;
+  if (now - flavorQueryQueuedMs < interval || outCount >= OUT_Q_DEPTH / 2 ||
+      keyTickPacer.pending > 0) return;
   j9Post(MSG_FLAVOR_QUERY, nullptr, 0);
   // The artwork is asked for once: the main board republishes every change to
   // it, and a change is a thing someone did rather than a clock running out.
@@ -5285,6 +5284,7 @@ static void settingsCb(lv_event_t *e) {
 static void wifiPressSound() {
   if (!clickSend) return;
   keyTickPacer.enqueue();
+  flushKeyTicksTx(true);
 }
 
 // Bench preview burst (`ui settings b go`): feeds realistic rapid touch frames
@@ -6630,7 +6630,8 @@ void loop() {
   if (touchUnconfirmedSince) {
     if (millis() - touchUnconfirmedSince >= TOUCH_CONFIRM_GIVEUP_MS) {
       touchUnconfirmedSince = 0;   // the link is past a retry's help
-    } else if (millis() - touchConfirmRetryMs >= TOUCH_CONFIRM_RETRY_MS) {
+    } else if (keyTickPacer.pending == 0 &&
+               millis() - touchConfirmRetryMs >= TOUCH_CONFIRM_RETRY_MS) {
       touchConfirmRetryMs = millis();
       j9Post(MSG_TOUCH, nullptr, 0);
     }
@@ -6748,8 +6749,8 @@ void loop() {
   touchRolloverWanted = wifiUi.keyboardOpen();
 
   // The status request keeps main board truth fresh once a second whenever a
-  // shared prime hold does not own the pair.
-  if (uiReady && !screenIdle && !primeLinkOwnsJ9()) {
+  // shared prime hold or queued keyboard ticks do not own the pair.
+  if (uiReady && !screenIdle && !primeLinkOwnsJ9() && keyTickPacer.pending == 0) {
     // The main board no longer speaks unprompted — a prime that timed out or a
     // pump that finished waits for a frame to answer. This poll is what collects
     // those, so it is the ceiling on how stale news from the base can be. A poll
