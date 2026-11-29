@@ -926,8 +926,8 @@ void handleWsText(const char *msg, size_t len) {
 
     int64_t epoch = 0;
     int64_t tz = 0;
-    if (jsonExtractInt64(msg, len, "epoch", epoch)) {
-      jsonExtractInt64(msg, len, "tzMin", tz);
+    if (jsonExtractInt64(msg, len, "epoch", epoch) &&
+        jsonExtractInt64(msg, len, "tzMin", tz)) {
       recordCloudTime(epoch, static_cast<int16_t>(tz));
     }
     if (freshAuth) {
@@ -939,8 +939,8 @@ void handleWsText(const char *msg, size_t len) {
   if (strcmp(type, "time") == 0) {
     int64_t epoch = 0;
     int64_t tz = 0;
-    if (jsonExtractInt64(msg, len, "epoch", epoch)) {
-      jsonExtractInt64(msg, len, "tzMin", tz);
+    if (jsonExtractInt64(msg, len, "epoch", epoch) &&
+        jsonExtractInt64(msg, len, "tzMin", tz)) {
       recordCloudTime(epoch, static_cast<int16_t>(tz));
     }
     return;
