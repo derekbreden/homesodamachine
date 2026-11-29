@@ -217,10 +217,10 @@
     "hardware/printed-parts/cold-core/prv-shroud/prv-shroud.step.mesh": "27524482961f63b6104e0d5cc5cc10205043a7d97e0f400ab55cbc7d35803ec6",
     "hardware/printed-parts/cold-core/prv-shroud/prv-shroud.stl": "b2553b37c6e6f3299ee5d6cef88e36bd5948b154b652fdc184aec7761906f14f",
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.step": "d54d8f0a513723770e0a48aaa9a7e9d6cc47ad1b53f927477cd149ebbbc9c6d7",
-    "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.step.mesh": "2f5c9f672b88b5a91ed62661c163072cafa6092926143395031d56179392b7de",
+    "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.step.mesh": "155d612b0bb19f65e888f3d5c8d69c5b7d4ec922bb4bb6e1cafb545b2558a4ea",
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.stl": "54b2c72d9c34022e322332c7f98a882a62300c28098cf37cd416404bb77bb5f0",
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step": "900be5da900ac8f80121b5e8cead397018ad183bb176bd54c3e4ec1cdaa5e5ba",
-    "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step.mesh": "c2b9f63f3302d1bf86c8d27320892d4c3ec216dcb7947bb51f4559e9cf06af23",
+    "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step.mesh": "55c8a6a70ccf99a3d5009cb2cfbd7e4daccf8e14c9e4d4fe3e705845dce381eb",
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.stl": "8f943b4f02d81f009a3a6fd2d8c1511ae6e02d8f19030ae0c44bec8968e89654",
     "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.step": "69d2c85d3ca7efba77c634964bf99e6ad2014a984b7d3ec2f98ed7d51e82cb82",
     "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.step.mesh": "f915a307b080299b06141e9a88028c3c9c8ca6ae91b0527af4107f6bd3882940",
@@ -1051,10 +1051,10 @@
       "hardware/printed-parts/cold-core/prv-shroud/prv-shroud.step.mesh": "27524482961f63b6104e0d5cc5cc10205043a7d97e0f400ab55cbc7d35803ec6",
       "hardware/printed-parts/cold-core/prv-shroud/prv-shroud.stl": "b2553b37c6e6f3299ee5d6cef88e36bd5948b154b652fdc184aec7761906f14f",
       "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.step": "d54d8f0a513723770e0a48aaa9a7e9d6cc47ad1b53f927477cd149ebbbc9c6d7",
-      "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.step.mesh": "2f5c9f672b88b5a91ed62661c163072cafa6092926143395031d56179392b7de",
+      "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.step.mesh": "155d612b0bb19f65e888f3d5c8d69c5b7d4ec922bb4bb6e1cafb545b2558a4ea",
       "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.stl": "54b2c72d9c34022e322332c7f98a882a62300c28098cf37cd416404bb77bb5f0",
       "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step": "900be5da900ac8f80121b5e8cead397018ad183bb176bd54c3e4ec1cdaa5e5ba",
-      "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step.mesh": "c2b9f63f3302d1bf86c8d27320892d4c3ec216dcb7947bb51f4559e9cf06af23",
+      "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step.mesh": "55c8a6a70ccf99a3d5009cb2cfbd7e4daccf8e14c9e4d4fe3e705845dce381eb",
       "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.stl": "8f943b4f02d81f009a3a6fd2d8c1511ae6e02d8f19030ae0c44bec8968e89654",
       "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.step": "69d2c85d3ca7efba77c634964bf99e6ad2014a984b7d3ec2f98ed7d51e82cb82",
       "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.step.mesh": "f915a307b080299b06141e9a88028c3c9c8ca6ae91b0527af4107f6bd3882940",
@@ -3478,10 +3478,10 @@
     "hardware/printed-parts/cold-core/prv-shroud/prv-shroud.step.mesh": 1794015966,
     "hardware/printed-parts/cold-core/prv-shroud/prv-shroud.stl": 1793568839,
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.step": 1793568839,
-    "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.step.mesh": 1794020573,
+    "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.step.mesh": 1795914416.697771,
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.stl": 1793568839,
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step": 1793568839,
-    "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step.mesh": 1794020573,
+    "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step.mesh": 1795914416.697771,
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.stl": 1793568839,
     "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.step": 1793568839,
     "hardware/printed-parts/cold-core/reservoir/reservoir-air-grip.step.mesh": 1793712586,
@@ -4749,7 +4749,7 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge-setting-gauge.step.mesh": {
-      "commit": "fcabe648c636288abe760a50ffb3e8003d0b26f4",
+      "commit": "84237756bdd396577e1f1582fac015ac52659ff4",
       "inputs": "d8ea2a4a5387bb8dc3a7ae0266bedcef4a6e666977cef9d8f802154dc800e8cf",
       "unproven": true
     },
@@ -4764,7 +4764,7 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step.mesh": {
-      "commit": "fcabe648c636288abe760a50ffb3e8003d0b26f4",
+      "commit": "84237756bdd396577e1f1582fac015ac52659ff4",
       "inputs": "d8ea2a4a5387bb8dc3a7ae0266bedcef4a6e666977cef9d8f802154dc800e8cf",
       "unproven": true
     },
