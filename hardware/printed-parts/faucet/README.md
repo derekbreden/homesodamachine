@@ -117,3 +117,31 @@ The retained centered-vent and sealed-port records apply to their exact
 sealed-cavity source and artifact hashes.
 
 The [4 mm dispense specification](flavor-lines/README.md) covers the outlet valves, reducers, rear fittings, tube supports, mounting stack and tip. The 27 mm gooseneck retains the water/cable datums and two 2 mm joint walls. Its current minimum inner joint wall is 2.21 mm; the smaller flavor tubes reduce the shared passage and dispense opening.
+
+## Supports
+
+The [inclined faucet result](https://github.com/derekbreden/homesodamachine/blob/94f7a44970408dd8fe81d9cb90f4d68b908ce31d/hardware/print-tests/petgf-dense-roofs/D-representative-mark2/physical-result.json)
+records broken tree stems with contact material retained on the base. Support D's
+removal acceptance covers the tested flat rail ceilings and their access;
+inclined and curved faucet contacts remain unqualified. Prepare the incline
+comparisons before treating D as an accepted faucet support recipe.
+The [explicit Slim faucet trial](https://github.com/derekbreden/homesodamachine/blob/84f0e2d2dd7b0ed9269d94046b3d1431fc4d7dab/hardware/print-tests/petgf-dense-roofs/inclines/prints/2026-11-10-faucet-slim-mark1/physical-result/physical-result.json)
+also failed release despite generating interface paths along the curve. The
+[larger-gap trial](https://github.com/derekbreden/homesodamachine/blob/49e214484782b7df83377dbadf14c84467be8c61/hardware/print-tests/petgf-dense-roofs/inclines/prints/2026-11-10-faucet-slim-gap048-mark1/physical-result/physical-result.json)
+records easier release with connected roof mats and essentially unchanged
+underside finish. The [nonplanar faucet result](https://github.com/derekbreden/homesodamachine/blob/32dc3da95439f7d4851745f9cd94192f41326e29/hardware/print-tests/petgf-dense-roofs/inclines/prints/2026-11-10-faucet-nonplanar-gap024-widebands-mark1/physical-result/physical-result.json)
+records improved underside finish and trapped insert supports. Keep the heat-insert
+recesses clear of support. Bridge the shoulders and blind pilot roofs, and read the
+emitted paths through both stages. The [rim-fin release observation](https://github.com/derekbreden/homesodamachine/blob/f70240ebd0a95b9180abebfb2d880580f59cc0a5/hardware/print-tests/petgf-dense-roofs/inclines/prints/2026-11-10-faucet-nonplanar-rim-fins-mark1/physical-result/physical-result.json)
+records the dense roof and support coming off together. The [tree and contoured-rim trial](https://github.com/derekbreden/homesodamachine/blob/1cc889852188373f444f598b862383333729bf74/hardware/print-tests/petgf-dense-roofs/inclines/prints/2026-11-11-faucet-trees-only-mark1/print-job.json)
+uses the dense roof and bridge-only pockets on the complete lower curve.
+The [archived incline comparisons](https://github.com/derekbreden/homesodamachine/blob/1cc889852188373f444f598b862383333729bf74/hardware/print-tests/petgf-dense-roofs/inclines/matrix.json)
+retain D's dense interface and vary contact gap and tree generation. Interface
+density and the contact footprint selected by the tree algorithm are distinct.
+
+The [accepted faucet-base arc result](https://github.com/derekbreden/homesodamachine/blob/2fe626524a2af57d1b057789d2359bd71bab89c9/hardware/printed-parts/faucet/finish-coupons/2026-10-15-edge-supports/base-mark2/physical-result/physical-result.json)
+records the best observed underside and very easy snap-off in PET-GF at the
+retained −15° pose using interrupted fin-wall arcs with release gaps away from
+the most visible midpoint. Contact placement, release breaks and bed anchorage
+belong to the specific edge geometry; this result does not establish other
+features' finish or release.

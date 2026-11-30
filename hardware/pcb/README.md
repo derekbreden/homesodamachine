@@ -48,4 +48,7 @@ of the assembly documents' Rust program, or the BOM disagree — a board pin mis
 the docs, a document's GPIO on the wrong role, or an electrical BOM part with no pad
 (the failure that left the piezo buzzer and the MQ-6 gas sensor wired to nothing). Run `repo-tools check pinmap` when reviewing a pin change or preparing a board order. Its exit status reports agreement or drift.
 
+Before uploading a fab set to a vendor, push the stamped commit to `origin/main` so the
+revision printed on the board always resolves; never amend or rewrite that commit afterward.
+
 Module part numbers are in [`/hardware/ledger/bom.md`](/hardware/ledger/bom.md) §1.

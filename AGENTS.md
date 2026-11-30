@@ -45,9 +45,18 @@ file you also changed, either commit only your hunks with
 working-tree edits intact on disk) or integrate and commit both changes if theirs
 are ready — never defer the commit or hand coordination back to Derek. Follow the
 [commit message and setting provenance rules](tools/hsm/git-tools/README.md#commit-messages).
+Never amend, rebase, or rewrite a commit after it is pushed or its SHA is stamped
+into a physical artifact (PCB fab set/silkscreen, firmware publish, or placed
+order) — make a follow-up commit instead.
 Use [`tools/run`](tools/hsm/run-slots/README.md) for Cargo, slicing and rendering.
 
 ## Working with Derek
 
 Look in the repo before asking Derek for information. Use only this Mac when
 you need his Chrome.
+
+State what you actually checked, and what you did not. Never call work
+"verified", "clean", or "passing" from a partial run, compile/unit test, or
+truncated tool output — read full check output before calling it clean. Name
+the specific behaviors exercised on hardware, in the browser, or in close-up
+renders, and list any changed behaviors that were not exercised live.

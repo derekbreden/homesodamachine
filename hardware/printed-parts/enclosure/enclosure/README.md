@@ -765,7 +765,9 @@ The [production print plan](prints/2026-11-27-back-top-square-seats-mark1/print-
 binds those results to the exact enclosure mesh and toolpaths. Physical cleanup
 and fit of this prepared plate await its first print.
 
-Each rear catch has a solid retaining face. The pilot on each spring foot
+The four rear receivers and the carbonator pump use the
+[shared fitted spring and cheek](numbers/equipment_snap.rs). Check seating
+against the installed hardware. Each rear catch has a solid retaining face. The pilot on each spring foot
 guides the cover into the pair of cheeks. On the fitted water regulator the
 curved saddle meets the body before the feet reach their stops. The Pisco
 wings clear the rear corner column as the cap tips into position.
@@ -789,8 +791,12 @@ the fore shoulder, the boss and screw-head ledges, and the wire chamber roof.
 They are accessible through the west side before the meter is installed.
 [Supported receiver trial](../../../print-tests/equipment-snap-pairs/parts/supported-meter/fit-check.json)
 
-Component bearing profiles and
-spring walls retain their fitted geometry. The
+Preserve the
+[approved](https://github.com/derekbreden/homesodamachine/blob/1cc889852188373f444f598b862383333729bf74/hardware/print-tests/pointed-snaps/physical-result/physical-result.json)
+component seats and the spring walls and roots. Component bearing profiles and
+spring walls retain their fitted geometry. Receiver coupons retain this
+production layer direction; ordinary layers apply except where a specific show
+round requires a fine band. The
 [corner fit print](../../../print-tests/rear-equipment-corner/README.md) retains
 the complete receivers and enclosure roof in the production layer direction.
 Native construction emits the exclusions beside the STL, bound to its digest;
@@ -829,8 +835,12 @@ remain reachable through the open sliding lanes. Localized bridge and foundation
 cooling follows the newly supported bearing courses. The
 [full rear enclosure result](https://github.com/derekbreden/homesodamachine/blob/eca139d1b8d5b45c1e6e73a818144b5683fae003/hardware/printed-parts/enclosure/enclosure/prints/2026-11-05-back-top-smooth-corners-mark2/physical-result.json)
 records removable rail supports with a loose underside and glossy later courses,
-and inaccessible receiver supports. Inspect the complete part rather than
-applying a coupon's cleanup result where walls block the tool.
+and inaccessible receiver supports. The
+[rear equipment fit trial](https://github.com/derekbreden/homesodamachine/blob/1cc889852188373f444f598b862383333729bf74/hardware/print-tests/rear-snap-retention/physical-result/physical-result.json)
+records easy screwdriver removal of tiny supports in accessible coupons; that
+result applies only where the same access remains available in the complete part.
+Inspect the complete part rather than applying a coupon's cleanup result where
+walls block the tool.
 
 The audit records each support's actual root. Its position, contact and removal
 lane determine whether it is accessible in the ceiling-down part.
@@ -863,7 +873,8 @@ those faces. It does not replace the bearing, locating, sliding, sealing, clampi
 access face with a slope.
 
 The fixed fluid supports use broad roof/wall roots and separate snap caps.
-The four DC/sensor junction wells belong to the core lid. Support removal
+The four DC/sensor junction wells belong to the core lid; the equipment lid's
+four upward-facing wells print open and clear for insertion from above. Support removal
 access is assessed on each current slice before hardware is installed; accepted
 results from a different part or orientation retain their recorded scope.
 

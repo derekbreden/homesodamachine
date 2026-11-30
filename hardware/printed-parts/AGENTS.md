@@ -42,7 +42,8 @@ piece you changed and fix what it flags while Derek is already looking:
     tools/run -- tools/hsm/target/release/geometry-lint <piece>.stl
 
 The [native review command](../../tools/hsm/mesh-review/README.md) reads the saved print mesh
-and optional exact-facet source binding; it starts no geometry build.
+and optional exact-facet source binding; it starts no geometry build. Read every line of
+`geometry-lint` output (never truncated) before reporting a piece clean.
 
 Findings print as pick text: paste one into the model viewer's Find box, or feed it to `hsm-pick read`.
 Answers live in `lint-answers/`, at each piece's own path; its AGENTS.md says when a finding is
@@ -114,21 +115,11 @@ their slice status. Historical print archives retain their original settings.
 Support D selects contact and interface treatment; each part retains its
 support style, rooting, removal access, authored fins and support-free regions.
 Check the actual emitted contact planes and underside recovery paths when
-preparing a part. Coupon acceptance does not establish full-part removal.
+preparing a part. Coupon acceptance applies only where the same removal access
+remains available in the complete part.
 
-The [inclined faucet result](https://github.com/derekbreden/homesodamachine/blob/94f7a44970408dd8fe81d9cb90f4d68b908ce31d/hardware/print-tests/petgf-dense-roofs/D-representative-mark2/physical-result.json)
-records broken tree stems with contact material retained on the base. D's
-removal acceptance covers the tested flat rail ceilings and their access;
-inclined and curved faucet contacts remain unqualified. Prepare the incline
-comparisons before treating D as an accepted faucet support recipe.
-The [explicit Slim faucet trial](https://github.com/derekbreden/homesodamachine/blob/84f0e2d2dd7b0ed9269d94046b3d1431fc4d7dab/hardware/print-tests/petgf-dense-roofs/inclines/prints/2026-11-10-faucet-slim-mark1/physical-result/physical-result.json)
-also failed release despite generating interface paths along the curve. The
-[larger-gap trial](https://github.com/derekbreden/homesodamachine/blob/49e214484782b7df83377dbadf14c84467be8c61/hardware/print-tests/petgf-dense-roofs/inclines/prints/2026-11-10-faucet-slim-gap048-mark1/physical-result/physical-result.json)
-records easier release with connected roof mats and essentially unchanged
-underside finish. The [nonplanar faucet result](https://github.com/derekbreden/homesodamachine/blob/32dc3da95439f7d4851745f9cd94192f41326e29/hardware/print-tests/petgf-dense-roofs/inclines/prints/2026-11-10-faucet-nonplanar-gap024-widebands-mark1/physical-result/physical-result.json) records improved underside finish and trapped insert supports. Keep the heat-insert recesses clear of support. Bridge the shoulders and blind pilot roofs, and read the emitted paths through both stages. The [rim-fin release observation](https://github.com/derekbreden/homesodamachine/blob/f70240ebd0a95b9180abebfb2d880580f59cc0a5/hardware/print-tests/petgf-dense-roofs/inclines/prints/2026-11-10-faucet-nonplanar-rim-fins-mark1/physical-result/physical-result.json) records the dense roof and support coming off together. The [tree and contoured-rim trial](https://github.com/derekbreden/homesodamachine/blob/1cc889852188373f444f598b862383333729bf74/hardware/print-tests/petgf-dense-roofs/inclines/prints/2026-11-11-faucet-trees-only-mark1/print-job.json) uses the dense roof and bridge-only pockets on the complete lower curve.
-The [archived incline comparisons](https://github.com/derekbreden/homesodamachine/blob/1cc889852188373f444f598b862383333729bf74/hardware/print-tests/petgf-dense-roofs/inclines/matrix.json)
-retain D's dense interface and vary contact gap and tree generation. Interface
-density and the contact footprint selected by the tree algorithm are distinct.
+Faucet incline, curved-rim and fin-wall support trials live in
+[`faucet/README.md`](faucet/README.md#supports).
 
 Use Tree (auto) with the saved Bambu default style for accessible exterior
 features. Enclosed cavities must not contain rectangular normal supports,
@@ -149,81 +140,22 @@ a trunk. The
 records tip-sized towers that did not survive, so some of the surfaces they
 were to carry printed with no support under them.
 
-Back-bottom retains Default for its floor-rooted rail trees; local native
-targets cover the accessible handhold mouths and seam lips.
-
-Derek confirms easy removal of short Bambu tree supports rooted on the floor inside
-the rail cavities. Preserve that local rooting and the open sliding lane. Normal
-supports and tall trees starting well below the cavity do not share that acceptance.
-Read the actual rail-tree bases and interfaces from the native slice; allowing
-supports on model material alone does not establish where the slicer roots them.
-
-Back-top prints ceiling-down, with the rear flutes standing clear of the bed.
-The four rear receivers and the carbonator pump use the
-[shared fitted spring and cheek](enclosure/enclosure/numbers/equipment_snap.rs).
-Check seating against the installed hardware. The water regulator bears on its
-cap before the feet reach the pocket roofs. The sideways flow-meter receiver
-needs removable support under its short wing guide, retaining return, long-catch
-shelf, screw-head ledges and exposed housing surfaces. The trees come out of
-the open west side before the meter goes in.
-[Rear fit record](enclosure/rear-equipment-caps/production-fit.json)
-The rear ceiling recess runs flush to
-the flanks and to the rear wall, whose panel relief runs from the rim up to it
-at the face of the core's pocket, and it runs round the connector wells' row.
-The bulkhead nuts and the Pisco's shoulder seat on that relief's face. Whatever stands on that ceiling is rooted in
-it: the ASSE and Pisco receivers, both rear corner columns, the wells, the
-power-supply bosses and the inlet tunnel. A part that stands on a face takes
-its root from that face's own plane, never from a second number for it.
-The meter's sideways channels return to the flank on bevels.
-The meter's fore shoulder and the lip under its cap's upper leaf take support
-through the open west side. The aft boss-channel crown grows from a permanent
-45° slope. See the [measured rear cap fits](enclosure/rear-equipment-caps/production-fit.json).
-The Pisco leaves stop ahead of the rear corner column; its body retains the
-full fitted span.
-The C14 inlet's flange pocket and cord passage take support; its blind pilots
-stay clear. The meter's fitted boss channels, screw-head channels and wire
-chamber take support through the receiver's open west side. Preserve the
-[approved](https://github.com/derekbreden/homesodamachine/blob/1cc889852188373f444f598b862383333729bf74/hardware/print-tests/pointed-snaps/physical-result/physical-result.json)
-component seats and the spring walls and roots.
-Receiver coupons retain this production layer direction. Ordinary layers apply
-except where a specific show round requires a fine band.
-Covered rear bulkhead bores and horizontal valve sockets retain teardrop
-clearances pointing in the build direction. The vent cap has a rooted chamfer;
-its passage stays clear of supports. Back-top's rail caps have narrow removable
-roots on their own cavity floors. The nameplate receiver's two ledges grow
-from the rear wall on corbels. Manual Tree Slim supports exposed joint ends,
-the valve seat and initial boss curves. The fill tube seat's
-free upper wing prints on breakaway strips rooted on its corbelled lower wing.
-The cable hooks' beak lands overhang too little to need support, as
-front-bottom's same hooks show. Read the
-actual removal openings and first model courses in the native slice. Keep blind pilot roofs
-outside support enforcers. Each side-entry WAGO well in the enclosure tops has one removable tree
-rooted on its own pocket floor, with its cap accessible through the mouth.
-The roof spans between the two well walls. A bridge path needs a landing at both ends. Follow
-the first paths across the opening to the deposited courses that carry them.
-The equipment lid's four upward-facing wells print open and clear for insertion from above.
-Read each exposed underside's first deposited courses
-and its actual support contacts; the support topology alone does not establish
-coverage. Derive contact bands from the complete receiver stock and its exposed
-undersides; keep the self-supporting bed chamfer outside joint enforcers.
-Back-top allows native roots on the part and the plate. Read the slice for
-passage clearance, bead margins and access to the tree roots and interfaces.
-The rail supports were removable in the full-size physical article; its loose
-underside and subsequent glossy courses require localized foundation cooling.
-
-The [rear equipment fit trial](https://github.com/derekbreden/homesodamachine/blob/1cc889852188373f444f598b862383333729bf74/hardware/print-tests/rear-snap-retention/physical-result/physical-result.json)
-records easy screwdriver removal of tiny supports in accessible coupons. That
-result applies only where the same access remains available in the complete
-part.
+Short Bambu tree supports rooted on a cavity floor with an open sliding or
+removal lane are accepted; normal supports and tall trees starting well below
+the cavity do not share that acceptance. Read the actual tree bases, interfaces
+and first deposited courses of every exposed underside from the native slice —
+allowing supports on model material or reading support topology alone does not
+establish where the slicer roots them or whether every underside is covered. A
+bridge path needs a landing at both ends; follow the first paths across an
+opening to the deposited courses that carry them, and keep blind pilot roofs
+outside support enforcers.
 
 For visible overhang edges with reported roughness, follow the edge with a
 removable fin wall and retain Tree(auto)/Default on the remaining surfaces.
 Use interrupted arcs on curved edges, with release gaps away from the most
-visible midpoint. The [accepted faucet-base arc result](https://github.com/derekbreden/homesodamachine/blob/2fe626524a2af57d1b057789d2359bd71bab89c9/hardware/printed-parts/faucet/finish-coupons/2026-10-15-edge-supports/base-mark2/physical-result/physical-result.json)
-records the best observed underside and very easy snap-off in PET-GF at the
-retained −15° pose. Contact placement, release breaks and bed anchorage belong
-to the specific edge geometry; this result does not establish other features'
-finish or release. Keep each manual support's reason and scope beside its part.
+visible midpoint, and keep each manual support's reason and scope beside its
+part (see [`faucet/README.md`](faucet/README.md#supports) for the accepted
+faucet-base arc result).
 
 Every printable piece in the enclosure assembly follows **Support-removal strategy** in
 [`enclosure/enclosure/README.md`](enclosure/enclosure/README.md#support-removal-strategy).
