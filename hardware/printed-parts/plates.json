@@ -174,10 +174,10 @@
     "scope": "machine",
     "material": "HSM-0020",
     "filament": "PET-GF",
-    "detail": "Mark1 or Mark2 \u00b7 PET-GF \u00b7 watershed gutter wings, PCB cofferdam, front drain scupper, four top-loading 221-413 wells and peaked V-B valve sockets",
+    "detail": "Mark1 or Mark2 \u00b7 PET-GF \u00b7 sloped watershed eave ramps, chamfered PCB cofferdam and transitions, front drain scupper, four top-loading 221-413 wells and peaked V-B valve sockets",
     "thumbnail": "/parts/plates/foam-cap-lid-top.webp",
     "href": "/parts#material:HSM-0020?view=print",
-    "download": "/print-archive/e746387dcaad930e3dc11b98d45110a7757bcd69/cold-core-equipment-lid-mark1.3mf",
+    "download": "/print-archive/bb4b87a90f834860f281a6982b000018b79242e4/cold-core-equipment-lid-mark2.3mf",
     "parts": [
       {
         "label": "Cold-core equipment lid",
@@ -188,7 +188,7 @@
       {
         "label": "Equipment lid on Mark2 \u00b7 sliced 3MF",
         "material": "HSM-0020",
-        "href": "/print-archive/512f5d8b9f1a9b1d85877f79ad90c70a58c11625/cold-core-equipment-lid-mark2.gcode.3mf"
+        "href": "/print-archive/e5ae9a7cc9a5bd59c6e4bea699b46260d525ec94/cold-core-equipment-lid-mark2.gcode.3mf"
       },
       {
         "label": "Reservoir caps \u00b7 translucent PETG",
