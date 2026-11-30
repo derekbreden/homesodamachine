@@ -9,6 +9,7 @@
 //! (`Z = -3.18`, `1.02 mm` / 5 solid TPU layers), and monolithic support-free leak-stick C-rails.
 use crate::catalog::running;
 use crate::floor::mq6;
+use crate::handholds::{band_x, handhold_y};
 use crate::plan::{Graph, Op, P2, Shape};
 use crate::shapes::rounded_prism;
 use crate::shell;
@@ -110,14 +111,16 @@ pub fn bay_footprint(g: &mut Graph, b: &Box, z0: f64, z1: f64, inset: f64) -> Sh
 
     let cz = [z0 - 1.0, z1 + 1.0];
     let press = running();
+    let hand_y0 = handhold_y()[0] - shell::HANDHOLD_WALL;
+    let west_hand_cap = band_x(b.inner[0] - shell::WALL, 1.0)[1];
+    let east_hand_cap = band_x(b.inner[1] + shell::WALL, -1.0)[1];
     let mut keep_parts = vec![
         // Front-west and front-east corner pillars (with their WALL wrap) plus uniform inset.
         corner_column(g, &b.inner, -1.0, -1.0, shell::WALL + inset, cz),
         corner_column(g, &b.inner, 1.0, -1.0, shell::WALL + inset, cz),
-        // Aft handhold walls (`Y >= 171.0`, matching HANDHOLD_Y - HANDHOLD_LENGTH/2 - HANDHOLD_WALL)
-        // and outer core corners.
-        g.box_([fx0 - 1.0, -78.0 + inset, 171.0 - inset, core_y0 + 1.0, cz[0], cz[1]]),
-        g.box_([78.0 - inset, fx1 + 1.0, 171.0 - inset, core_y0 + 1.0, cz[0], cz[1]]),
+        // Aft handhold walls derived from handhold_frame's exact inner cap and fore face.
+        g.box_([fx0 - 1.0, west_hand_cap + inset, hand_y0 - inset, core_y0 + 1.0, cz[0], cz[1]]),
+        g.box_([east_hand_cap - inset, fx1 + 1.0, hand_y0 - inset, core_y0 + 1.0, cz[0], cz[1]]),
     ];
 
     // Core front stop webs (`floor::core_stops`, reaching inboard to |X| = 66.50 at Y = 176.05..182.60).
@@ -138,26 +141,28 @@ pub fn bay_footprint(g: &mut Graph, b: &Box, z0: f64, z1: f64, inset: f64) -> Sh
         - shell::MOUNT_BOSS_DIA;
     keep_parts.push(g.box_([cm_x0 - inset, fx1 + 1.0, cm_y0 - inset, cm_y1 + inset, cz[0], cz[1]]));
 
-    // Condenser lower front slot cradle (`cond_cradle` root at floor).
+    // Condenser lower front slot cradle (`cond_cradle` root at floor), carried flush to the east flank.
     for &[face, cx0, cx1, fz0, fz1, declared_root] in &b.pack.cond_cradle {
         let mid_z = (fz0 + fz1) / 2.0;
         if declared_root < b.inner[4] + shell::COND_RAIL_WALL && mid_z < 30.0 {
             let free_y = face + shell::COND_SLOT_GRIP;
-            keep_parts.push(g.box_([cx0 - inset, cx1 + 1.0 + inset, front_y - 1.0, free_y + inset, cz[0], cz[1]]));
+            keep_parts.push(g.box_([cx0 - inset, cx1.max(fx1) + inset, front_y - 1.0, free_y + inset, cz[0], cz[1]]));
         }
     }
 
-    // MQ-6 west cradle rail plinths (matching `floor::west_cradle` exact X/Y extents).
-    let grip = shell::MQ6_GRIP.min((mq6::PCB_X - mq6::CAN_D) / 2.0);
+    // MQ-6 west cradle plinth: one continuous rectangular base spanning both rails so no dead-end
+    // alcove cuts between them.
+    let mq6_half_y = mq6::PCB_X / 2.0 + press + shell::MQ6_RAIL_WALL;
     for &[sx, sy, _sz] in &b.pack.west_cradle {
         let px1 = sx + mq6::PCB_T / 2.0 + press + shell::MQ6_RAIL_WALL;
-        for into in [1.0, -1.0] {
-            let end = sy - into * mq6::PCB_X / 2.0;
-            let a = end - into * (press + shell::MQ6_RAIL_WALL);
-            let c = end + into * grip;
-            let (pa, pb) = if a < c { (a, c) } else { (c, a) };
-            keep_parts.push(g.box_([fx0 - 1.0, px1 + inset, pa - inset, pb + inset, cz[0], cz[1]]));
-        }
+        keep_parts.push(g.box_([
+            fx0 - 1.0,
+            px1 + inset,
+            sy - mq6_half_y - inset,
+            sy + mq6_half_y + inset,
+            cz[0],
+            cz[1],
+        ]));
     }
 
     let keep_out = g.union(keep_parts[0], &keep_parts[1..]);
@@ -218,10 +223,11 @@ pub fn floor_liner(g: &mut Graph, b: &Box) -> Shape {
     let east_slab = g.box_([COMP_X1, fx1, front_y, core_y0, pz, EAST_CONE_CAP]);
     let east_zone = g.cut(east_slab, &[outer_cone_air]);
 
-    // 3. West flank ramp (8.2% east) from Z +2.00 at X -98.20 down to Z -0.35 at X -70.0 (1.0 mm under MQ-6).
+    // 3. West flank ramp (8.2% east) from Z +2.00 at X -98.20 down to Z -0.35 at X -70.0 (1.0 mm under MQ-6),
+    //    carried cleanly aft to `core_y0` so it miters into `aft_skirt` with a single valley crease.
     let west_ramp = g.xz_prism(
         front_y,
-        171.0,
+        core_y0,
         vec![
             [fx0 + LINER_CLEARANCE, WEST_RAMP_TOP],
             [COMP_X0, floor_top],
@@ -230,9 +236,10 @@ pub fn floor_liner(g: &mut Graph, b: &Box) -> Shape {
         ],
     );
 
-    // 4. Aft core-front skirt (19.1% fore) from Z +1.75 at Y 182.30 down to Z -0.35 at Y 171.6.
+    // 4. Aft core-front skirt (19.1% fore) from Z +1.75 at Y 182.30 down to Z -0.35 at Y 171.6,
+    //    spanning clear to the west flank so it meets `west_ramp` cleanly in the aft-west corner.
     let aft_skirt = g.yz_prism(
-        -78.0,
+        fx0,
         COMP_X1,
         vec![
             [COMP_Y1, floor_top],

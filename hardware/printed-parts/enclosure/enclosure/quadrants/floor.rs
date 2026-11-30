@@ -6,7 +6,7 @@ use crate::handholds::{handhold_levels, handhold_y};
 use crate::plan::{Bounds, Graph, Shape};
 use crate::quadrant::sorted;
 use crate::shell::*;
-use crate::walls::lip_face_x;
+use crate::walls::{front_bottom_flank_face, lip_face_x};
 use crate::ystacks::y_stack_gap;
 
 /// The MQ6 gas sensor's card, as the reference catalog measures it.
@@ -114,8 +114,9 @@ pub fn cond_cradle(g: &mut Graph, mut solid: Shape, inner: &Bounds, stations: &[
         }
         let mouth = cond_slot_mouth(face);
         let run = mouth - face;
-        let slot = g.yz_prism(cx0 - 1.0, cx1 + 1.0, vec![[face, fz0 - half], [mouth, fz0 - half],
-                                                          [mouth, fz1 + half + run], [face, fz1 + half]]);
+        let slot_x1 = (cx1 + 1.0).min(front_bottom_flank_face()[1]);
+        let slot = g.yz_prism(cx0 - 1.0, slot_x1, vec![[face, fz0 - half], [mouth, fz0 - half],
+                                                       [mouth, fz1 + half + run], [face, fz1 + half]]);
         solid = g.cut(solid, &[slot]);
     }
     solid
