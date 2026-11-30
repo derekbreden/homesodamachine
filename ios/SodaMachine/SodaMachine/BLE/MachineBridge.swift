@@ -47,8 +47,10 @@ enum MachineMessage {
     static let prime:         UInt8 = 0x2C
     static let primeOpen:     UInt8 = 0x6A
     static let primeOpened:   UInt8 = 0x6B
-    static let historyRead:   UInt8 = 0x76
-    static let historyEntry:  UInt8 = 0x77
+    static let historyRead:       UInt8 = 0x76
+    static let historyEntry:      UInt8 = 0x77
+    static let protectionRequest: UInt8 = 0x8B
+    static let protection:        UInt8 = 0x8C
     static let settingGet = SettingsWire.get
     static let settingSetIf = SettingsWire.setIf
     static let settingState = SettingsWire.state
@@ -228,6 +230,7 @@ enum PrimeOpenResult: UInt8 { case shown = 0, refused, noAnswer }
 /// machine's record.
 struct ApplianceState: Codable, Equatable {
     var status: Reading<MachineStatus>?
+    var protection: Reading<ProtectionStatus>?
     var selection: Reading<FlavorSelection>?
     var sound: Reading<SoundSettings>?
     var fill: Reading<FillState>?
@@ -369,6 +372,7 @@ extension BLEManager {
         temperatureUnitLastQuery = nil
         flavorNameSupportedOnLink = nil
         autoUpdateSupportedOnLink = nil
+        protectionSupportedOnLink = nil
         demoCoolingStart = nil
     }
 
@@ -386,6 +390,10 @@ extension BLEManager {
             }
             state.status = Reading(value: s, at: now)
             statusReceivedOnLink = true
+        case MachineMessage.protection:
+            guard let p = ProtectionStatus(body) else { return }
+            state.protection = Reading(value: p, at: now)
+            protectionSupportedOnLink = true
         case MachineMessage.flavorState:
             guard var s = FlavorSelection(body) else { return }
             if let selected = m.settingSnapshots[.selection]?.byte { s.channel = selected }
@@ -429,6 +437,7 @@ extension BLEManager {
         switch answer {
         case .success(let reply) where reply.type == MachineMessage.status:
             await readTemperatureUnitIfNeeded()
+            await readProtection()
         case .failure(.linkDown):
             statusReceivedOnLink = false
             temperatureUnitSupportedOnLink = nil
@@ -437,6 +446,23 @@ extension BLEManager {
             statusReceivedOnLink = false
             markTemperatureUnitUnavailable()
             temperatureUnitLastQuery = nil
+        default: break
+        }
+        return answer
+    }
+
+    @discardableResult
+    func readProtection() async -> Result<BridgeAnswer, BridgeError> {
+        guard protectionSupportedOnLink != false else { return .failure(.needsUpdate) }
+        guard demoMode || trust == .trusted || trust == nil else { return .failure(.untrusted(.none)) }
+        let generation = linkGeneration
+        let answer = await request(MachineMessage.protectionRequest, [])
+        guard generation == linkGeneration else { return .failure(.offline) }
+        switch answer {
+        case .success(let reply) where reply.type == MachineMessage.protection:
+            protectionSupportedOnLink = true
+        case .failure(.refused), .failure(.needsUpdate), .failure(.rejected):
+            protectionSupportedOnLink = false
         default: break
         }
         return answer

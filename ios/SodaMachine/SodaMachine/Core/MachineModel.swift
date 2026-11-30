@@ -23,6 +23,8 @@ enum MachineNotice: UInt8, Codable {
     case sweep = 2       // a first start: the tank's air goes out at the faucet before its first fill
     case sweepDone = 3   // that sweep has met its target, and the lever is to be let go
     case moving = 4      // drained for a move; the next start is a first start
+    case leak = 5        // sump leak stick tripped — water shut off and latched
+    case refillLeak = 6  // consecutive unexplained refills — carbonator refill locked out
 
     var title: String? {
         switch self {
@@ -31,6 +33,8 @@ enum MachineNotice: UInt8, Codable {
         case .sweep: return "Welcome"
         case .sweepDone: return "Done"
         case .moving: return "Moving the machine"
+        case .leak: return "Water leak detected"
+        case .refillLeak: return "Possible internal leak"
         }
     }
 
@@ -45,6 +49,10 @@ enum MachineNotice: UInt8, Codable {
             return "Let go of the faucet’s lever. The machine fills itself now."
         case .moving:
             return "It stops pouring and filling while it is drained. Follow the steps on its display. When it is plugged in again, it welcomes you."
+        case .leak:
+            return "Water was detected under the machine. Water supply and dispensing are shut off. Check and dry the base, then tap Reset on the machine’s display."
+        case .refillLeak:
+            return "The tank refilled twice with no dispensing. Water supply is shut off. Check around the machine for a leak, then tap Reset lockout on the machine’s display."
         }
     }
 
@@ -55,10 +63,11 @@ enum MachineNotice: UInt8, Codable {
         case .sweep: return "hand.wave"
         case .sweepDone: return "checkmark.circle"
         case .moving: return "shippingbox"
+        case .leak, .refillLeak: return "drop.triangle.fill"
         }
     }
 
-    var urgent: Bool { self == .noWater }
+    var urgent: Bool { self == .noWater || self == .leak || self == .refillLeak }
 
     /// The carbonator's water as the notice leaves it, where its reeds alone would mislead:
     /// a dry tank reads between its marks.
@@ -67,6 +76,8 @@ enum MachineNotice: UInt8, Codable {
         case .sweep: return "Empty until its air is cleared"
         case .sweepDone: return "Fills once the lever is let go"
         case .moving: return "Draining for a move"
+        case .leak: return "Water shut off · leak detected"
+        case .refillLeak: return "Water shut off · refill locked"
         case .none, .noWater: return nil
         }
     }
@@ -178,6 +189,102 @@ enum RefillState: UInt8 { case idle = 0, queued, filling, timeout, fault }
 
 enum CoolingState {
     case unavailable, probeFault, freezeProtection, running, startupWait, restartHold, idle, paused
+}
+
+/// machine_policy::LeakState and FoamStatus, as ProtectionPayload carries them.
+enum LeakState: UInt8, Codable {
+    case unknown = 0, dry, leak, deepFlood, sensorFault
+}
+
+enum FoamHealthStatus: UInt8, Codable {
+    case calibrating = 0, healthy, degraded
+}
+
+/// ProtectionPayload (26 B, MSG_RESP_PROTECTION 0x8C): sump leak sensor,
+/// unexplained-refill watch, and passive cold-core foam health.
+struct ProtectionStatus: Codable, Equatable {
+    var leakState: LeakState = .unknown
+    var flags: UInt8 = 0
+    var leakRatioX1000: UInt16 = 0
+    var leakRefHz: UInt32 = 0
+    var leakSenseHz: UInt32 = 0
+    var unexplainedCount: UInt8 = 0
+    var foamStatus: FoamHealthStatus = .calibrating
+    var dispensedMl: UInt16 = 0
+    var foamBaselineX100: UInt16 = 0
+    var foamCurrentX100: UInt16 = 0
+    var foamRatioX100: UInt16 = 0
+    var foamSamples: UInt16 = 0
+    var foamLastOffMin: UInt16 = 0
+
+    init() {}
+
+    init?(_ d: Data) {
+        let b = [UInt8](d)
+        guard b.count >= 26 else { return nil }
+        func u16(_ o: Int) -> UInt16 { UInt16(b[o]) | UInt16(b[o + 1]) << 8 }
+        func u32(_ o: Int) -> UInt32 {
+            UInt32(b[o]) | UInt32(b[o + 1]) << 8 | UInt32(b[o + 2]) << 16 | UInt32(b[o + 3]) << 24
+        }
+        leakState = LeakState(rawValue: b[0]) ?? .unknown
+        flags = b[1]
+        leakRatioX1000 = u16(2)
+        leakRefHz = u32(4)
+        leakSenseHz = u32(8)
+        unexplainedCount = b[12]
+        foamStatus = FoamHealthStatus(rawValue: b[13]) ?? .calibrating
+        dispensedMl = u16(14)
+        foamBaselineX100 = u16(16)
+        foamCurrentX100 = u16(18)
+        foamRatioX100 = u16(20)
+        foamSamples = u16(22)
+        foamLastOffMin = u16(24)
+    }
+
+    var leakLatched: Bool { flags & 0x01 != 0 }
+    var leakLiveDry: Bool { flags & 0x02 != 0 }
+    var leakSilenced: Bool { flags & 0x04 != 0 }
+    var refillLocked: Bool { flags & 0x08 != 0 }
+    var leakSimulated: Bool { flags & 0x10 != 0 }
+    var foamSimulated: Bool { flags & 0x20 != 0 }
+    var foamTracking: Bool { flags & 0x40 != 0 }
+    var refillArmed: Bool { flags & 0x80 != 0 }
+    var simulated: Bool { leakSimulated || foamSimulated }
+
+    var sumpSummary: String {
+        let ratio = leakRatioX1000 > 0 ? String(format: " (%.2f)", Double(leakRatioX1000) / 1000) : ""
+        switch leakState {
+        case .dry: return "Dry\(ratio)"
+        case .leak: return "Wet\(ratio)"
+        case .deepFlood: return "Deep flood"
+        case .sensorFault: return leakRefHz == 0 ? "Not connected" : "Sensor fault\(ratio)"
+        case .unknown: return "Reading…"
+        }
+    }
+
+    var foamSummary: String {
+        switch foamStatus {
+        case .healthy:
+            return foamRatioX100 > 0
+                ? String(format: "Healthy (%.2f×)", Double(foamRatioX100) / 100)
+                : "Healthy"
+        case .degraded:
+            return foamRatioX100 > 0
+                ? String(format: "Degraded (%.2f×)", Double(foamRatioX100) / 100)
+                : "Degraded"
+        case .calibrating:
+            return "Calibrating (\(min(foamSamples, 5)) / 5)"
+        }
+    }
+
+    /// Short status for Settings -> Water & sensors, matching the enclosure display.
+    var settingsDetail: String? {
+        if leakLatched || leakState == .leak || leakState == .deepFlood { return "Sump leak" }
+        if refillLocked { return "Refill locked" }
+        if foamStatus == .degraded { return "Foam degraded" }
+        if leakState == .sensorFault { return "No leak stick" }
+        return nil
+    }
 }
 
 /// One reading, and when the machine supplied it.

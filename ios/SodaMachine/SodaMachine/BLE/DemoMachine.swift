@@ -26,8 +26,21 @@ extension BLEManager {
         sound.volume = 60
         sound.quietOn = true
         sound.quietVolume = 20
+        var protection = ProtectionStatus()
+        protection.leakState = .dry
+        protection.flags = 0x02 | 0x80 // live dry, refill watch armed
+        protection.leakRatioX1000 = 670
+        protection.leakRefHz = 310_000
+        protection.leakSenseHz = 207_700
+        protection.foamStatus = .healthy
+        protection.foamBaselineX100 = 45
+        protection.foamCurrentX100 = 46
+        protection.foamRatioX100 = 102
+        protection.foamSamples = 12
+        protection.foamLastOffMin = 240
         var state = ApplianceState()
         state.status = demoCooling(status, at: now)
+        state.protection = Reading(value: protection, at: now)
         state.selection = Reading(value: FlavorSelection(channel: 0, persisted: true), at: now)
         state.sound = Reading(value: sound, at: now)
         state.fill = Reading(value: FillState(), at: now)
@@ -76,6 +89,9 @@ extension BLEManager {
         switch type {
         case MachineMessage.statusRequest:
             if let sample = a.status { a.status = demoCooling(sample.value, at: now) }
+        case MachineMessage.protectionRequest:
+            a.protection?.at = now
+            answer = BridgeAnswer(type: MachineMessage.protection, body: Data())
         case MachineMessage.flavorQuery:
             a.selection?.at = now
         case MachineMessage.flavorSelect:

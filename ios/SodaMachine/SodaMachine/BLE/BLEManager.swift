@@ -132,6 +132,7 @@ class BLEManager {
     var temperatureUnitSupportedOnLink: Bool?
     var flavorNameSupportedOnLink: Bool?
     var autoUpdateSupportedOnLink: Bool?
+    var protectionSupportedOnLink: Bool?
     @ObservationIgnored var temperatureUnitQuery: UUID?
     @ObservationIgnored var temperatureUnitLastQuery: TimeInterval?
 

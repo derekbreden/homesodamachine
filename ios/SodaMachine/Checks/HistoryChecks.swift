@@ -71,6 +71,36 @@ func runHistoryChecks(_ check: (Bool, String) -> Void) {
           && HistoryEntry(seq: 11, kind: .sweep, detail: 2).title == "Air clearing skipped"
           && !swept.needsAttention && HistoryEntry.Kind.sweep.rawValue == 13,
           "The first start's sweep of the tank's air reads as that, however it ended")
+    let sumpTrip = HistoryEntry(seq: 12, kind: .leak, detail: 0, a: 300_000, b: 120_000, d: 400)
+    let refillLock = HistoryEntry(seq: 13, kind: .leak, detail: 4, a: 2, b: 12)
+    let leakClear = HistoryEntry(seq: 14, kind: .leak, detail: 2)
+    let leakFault = HistoryEntry(seq: 15, kind: .leak, detail: 3, a: 0)
+    check(HistoryEntry.Kind.leak.rawValue == 14
+          && sumpTrip.title == "Water leak detected" && sumpTrip.note(temperature: plain) == "Sensor ratio 0.40"
+          && sumpTrip.needsAttention
+          && HistoryEntry(seq: 16, kind: .leak, detail: 1, d: 250).title == "Deep sump flood detected"
+          && refillLock.title == "Refill locked · possible leak"
+          && refillLock.note(temperature: plain) == "2 unexplained refills · 12 mL dispensed"
+          && refillLock.needsAttention
+          && leakFault.title == "Leak sensor fault" && leakFault.note(temperature: plain) == "Leak stick not detected"
+          && leakFault.needsAttention
+          && leakClear.title == "Water leak cleared" && !leakClear.needsAttention
+          && HistoryEntry(seq: 17, kind: .leak, detail: 5).title == "Refill lockout cleared"
+          && !HistoryEntry(seq: 17, kind: .leak, detail: 5).needsAttention,
+          "Leak protection history entries decode every sump and unexplained-refill detail")
+    let foamCal = HistoryEntry(seq: 18, kind: .foam, detail: 0, b: 5, e: 45)
+    let foamDeg = HistoryEntry(seq: 19, kind: .foam, detail: 1, d: 115, e: 45)
+    let foamRec = HistoryEntry(seq: 20, kind: .foam, detail: 2, d: 60, e: 45)
+    check(HistoryEntry.Kind.foam.rawValue == 15
+          && foamCal.title == "Cold-core insulation calibrated"
+          && foamCal.note(temperature: plain) == "Baseline 0.45 °C/h over 5 idle cycles"
+          && !foamCal.needsAttention
+          && foamDeg.title == "Cold-core insulation degraded"
+          && foamDeg.note(temperature: plain) == "1.15 vs 0.45 °C/h baseline (2.56×)"
+          && foamDeg.needsAttention
+          && foamRec.title == "Cold-core insulation recovered" && !foamRec.needsAttention
+          && !HistoryEntry(seq: 21, kind: .foam, detail: 3).needsAttention,
+          "Cold-core foam health history entries decode calibration, degradation, and recovery")
 
     check(HistoryEntry.spoken(seconds: 8) == "8 s" && HistoryEntry.spoken(seconds: 80) == "1 min 20 s"
           && HistoryEntry.spoken(seconds: 120) == "2 min" && HistoryEntry.spoken(seconds: 840) == "14 min"

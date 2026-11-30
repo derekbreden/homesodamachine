@@ -18,6 +18,7 @@ enum ExperienceChecks {
         runTrustChecks(check)
         runHistoryChecks(check)
         runNoticeChecks(check)
+        runProtectionChecks(check)
         runCoolingChecks(check)
         LanProtocolChecks.run(check)
 
@@ -117,6 +118,50 @@ func runNoticeChecks(_ check: (Bool, String) -> Void) {
     check(MachineNotice(rawValue: 4) == .moving && MachineNotice.moving.message?.contains("welcomes you") == true
           && MachineNotice.moving.water == "Draining for a move",
           "A move says the next start welcomes the person again")
-    check(MachineNotice(rawValue: 5) == nil && MachineNotice.none.water == nil && MachineNotice.noWater.water == nil,
+    check(MachineNotice(rawValue: 5) == .leak && MachineNotice.leak.urgent
+          && MachineNotice.leak.title == "Water leak detected"
+          && MachineNotice.leak.message?.contains("Reset on the machine’s display") == true
+          && MachineNotice.leak.water == "Water shut off · leak detected",
+          "A sump leak notice is urgent and points at Reset on the machine's display")
+    check(MachineNotice(rawValue: 6) == .refillLeak && MachineNotice.refillLeak.urgent
+          && MachineNotice.refillLeak.title == "Possible internal leak"
+          && MachineNotice.refillLeak.message?.contains("Reset lockout on the machine’s display") == true
+          && MachineNotice.refillLeak.water == "Water shut off · refill locked",
+          "An unexplained-refill lockout notice is urgent and points at Reset lockout")
+    check(MachineNotice(rawValue: 7) == nil && MachineNotice.none.water == nil && MachineNotice.noWater.water == nil,
           "A notice this app does not know says nothing, and the reeds say where the water is")
+}
+
+/// ProtectionPayload (26 B, MSG_RESP_PROTECTION 0x8C) decodes little-endian fields identically to proto_msg.h.
+@MainActor
+func runProtectionChecks(_ check: (Bool, String) -> Void) {
+    check(ProtectionStatus(Data(repeating: 0, count: 25)) == nil,
+          "Protection payload requires all 26 bytes")
+    var bytes = [UInt8](repeating: 0, count: 26)
+    bytes[0] = 2                 // LEAK_ST_LEAK
+    bytes[1] = 0x01 | 0x04 | 0x80 // latched + silenced + refill armed
+    bytes[2...3] = [0x90, 0x01]  // ratio 400 (0.40)
+    bytes[4...7] = [0xE0, 0x93, 0x04, 0x00]   // ref 300000 Hz
+    bytes[8...11] = [0xC0, 0xD4, 0x01, 0x00]  // sense 120000 Hz
+    bytes[12] = 1                // unexplainedCount
+    bytes[13] = 2                // FOAM_ST_DEGRADED
+    bytes[14...15] = [0x23, 0x00] // 35 mL
+    bytes[16...17] = [45, 0]     // baseline 0.45 C/h
+    bytes[18...19] = [115, 0]    // current 1.15 C/h
+    bytes[20...21] = [0x00, 0x01] // ratio 256 (2.56x)
+    bytes[22...23] = [12, 0]     // 12 clean cycles
+    bytes[24...25] = [104, 0]    // 104 min off
+    let p = ProtectionStatus(Data(bytes))
+    check(p != nil && p?.leakState == .leak && p?.leakLatched == true && p?.leakSilenced == true
+          && p?.leakLiveDry == false && p?.refillArmed == true && p?.refillLocked == false
+          && p?.leakRatioX1000 == 400 && p?.leakRefHz == 300_000 && p?.leakSenseHz == 120_000
+          && p?.unexplainedCount == 1 && p?.foamStatus == .degraded && p?.dispensedMl == 35
+          && p?.foamBaselineX100 == 45 && p?.foamCurrentX100 == 115 && p?.foamRatioX100 == 256
+          && p?.foamSamples == 12 && p?.foamLastOffMin == 104,
+          "Protection payload decodes every sump, refill, and foam-health field")
+    check(p?.sumpSummary == "Wet (0.40)" && p?.foamSummary == "Degraded (2.56×)" && p?.settingsDetail == "Sump leak",
+          "Protection status formats sump ratio, foam degradation, and Settings summary")
+    check(MachineTemperatureUnit.celsius.formatRate(hundredthsCPerHour: 45) == "0.45 °C/h"
+          && MachineTemperatureUnit.fahrenheit.formatRate(hundredthsCPerHour: 100) == "1.80 °F/h",
+          "Foam warm-up rate formats cleanly in both Celsius and Fahrenheit")
 }

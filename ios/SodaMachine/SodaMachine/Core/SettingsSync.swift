@@ -25,6 +25,12 @@ enum MachineTemperatureUnit: UInt8, CaseIterable {
         let sign = numerator < 0 && rounded != 0 ? "-" : ""
         return compact ? "\(sign)\(rounded)\(symbol)" : "\(sign)\(rounded / 10).\(rounded % 10)\(symbol)"
     }
+
+    func formatRate(hundredthsCPerHour: UInt16) -> String {
+        let rateC = Double(hundredthsCPerHour) / 100
+        let scaled = self == .celsius ? rateC : rateC * 1.8
+        return String(format: "%.2f %@/h", scaled, symbol)
+    }
 }
 
 struct SettingKey: Hashable, Codable {

@@ -17,7 +17,7 @@ struct SettingsHomeView: View {
             VStack(alignment: .leading, spacing: 12) {
                 SectionTitle("Your machine")
                 GroupedPanel {
-                    SettingsRow(title: "Water & sensors", icon: "drop") { nav.push(.waterSensors) }
+                    SettingsRow(title: "Water & sensors", detail: waterSensorsDetail, icon: "drop") { nav.push(.waterSensors) }
                     RowDivider()
                     SettingsRow(title: "Name", detail: nameDetail, icon: "pencil") { nav.push(.rename) }
                     RowDivider()
@@ -80,6 +80,16 @@ struct SettingsHomeView: View {
     private var nameDetail: String? {
         guard let m = ble.current else { return nil }
         return m.pendingName.map { "\($0) · Pending" } ?? m.displayName
+    }
+
+    private var waterSensorsDetail: String? {
+        if let p = ble.appliance.protection?.value, let d = p.settingsDetail { return d }
+        guard ble.statusIsLive, let s = ble.appliance.status?.value else { return nil }
+        switch s.machineNotice {
+        case .leak: return "Sump leak"
+        case .refillLeak: return "Refill locked"
+        default: return nil
+        }
     }
 
     private var notificationsDetail: String? {

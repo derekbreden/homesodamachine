@@ -65,7 +65,7 @@ struct NotificationsView: View {
                     Toggle("Notifications", isOn: notificationsBinding)
                         .tint(Theme.accent)
                         .disabled(unit.isEmpty || push.syncing)
-                    Note("Gas alarm, water, refill, cooling, and offline alerts are included.")
+                    Note("Gas alarm, water leak, refill, cooling, and offline alerts are included.")
                 }
 
                 Panel {

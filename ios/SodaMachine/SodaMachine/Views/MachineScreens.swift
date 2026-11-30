@@ -159,7 +159,12 @@ struct MachineNotices: View {
                        message: "Check the machine now. Filling, cleaning and flavor injection are unavailable.",
                        icon: "exclamationmark.triangle.fill", urgent: true)
             }
-            if s.simulated {
+            if ble.statusIsLive, let p = ble.appliance.protection?.value, p.foamStatus == .degraded {
+                Notice(title: "Cold-core insulation degraded",
+                       message: "The cold core is warming faster than its dry baseline. Check for moisture or condensation around the core.",
+                       icon: "snowflake")
+            }
+            if s.simulated || ble.appliance.protection?.value.simulated == true {
                 Notice(title: "Simulated readings",
                        message: "The machine’s console is supplying these readings, not its sensors.",
                        icon: "wrench.and.screwdriver")

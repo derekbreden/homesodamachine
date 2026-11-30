@@ -13,7 +13,7 @@ import Foundation
 struct HistoryEntry: Codable, Equatable, Identifiable {
     /// machine_log::Kind.
     enum Kind: UInt8, Codable {
-        case start = 1, pour, refill, cooling, coldTrouble, gas, fill, clean, air, prime, update, valves, sweep
+        case start = 1, pour, refill, cooling, coldTrouble, gas, fill, clean, air, prime, update, valves, sweep, leak, foam
     }
 
     static let wireBytes = 32
@@ -173,6 +173,26 @@ extension HistoryEntry {
             case 1: return "Air clearing not needed"
             default: return "Air clearing skipped"
             }
+        case .leak:
+            // machine_log::LeakLogDetail.
+            switch Int(detail) {
+            case 0: return "Water leak detected"
+            case 1: return "Deep sump flood detected"
+            case 2: return "Water leak cleared"
+            case 3: return "Leak sensor fault"
+            case 4: return "Refill locked · possible leak"
+            case 5: return "Refill lockout cleared"
+            default: return "Leak protection event"
+            }
+        case .foam:
+            // machine_log::FoamLogDetail.
+            switch Int(detail) {
+            case 0: return "Cold-core insulation calibrated"
+            case 1: return "Cold-core insulation degraded"
+            case 2: return "Cold-core insulation recovered"
+            case 3: return "Cold-core insulation baseline reset"
+            default: return "Cold-core insulation event"
+            }
         }
     }
 
@@ -253,6 +273,31 @@ extension HistoryEntry {
             case 1: return "The tank already held water"
             default: return "The tank was filled with its air still in it"
             }
+        case .leak:
+            switch Int(detail) {
+            case 0, 1:
+                if d > 0 { return String(format: "Sensor ratio %.2f", Double(d) / 1000) }
+                if a > 0 { return "Reference \(a / 1000) kHz" }
+                return "Water supply shut off"
+            case 3:
+                if a == 0 { return "Leak stick not detected" }
+                return d > 0 ? String(format: "Sensor ratio %.2f", Double(d) / 1000) : nil
+            case 4:
+                return "\(a) unexplained refills · \(b) mL dispensed"
+            default:
+                return nil
+            }
+        case .foam:
+            switch Int(detail) {
+            case 0:
+                guard e > 0 else { return nil }
+                return String(format: "Baseline %.2f °C/h over %u idle cycles", Double(e) / 100, b)
+            case 1, 2:
+                guard d > 0, e > 0 else { return nil }
+                return String(format: "%.2f vs %.2f °C/h baseline (%.2f×)", Double(d) / 100, Double(e) / 100, Double(d) / Double(e))
+            default:
+                return nil
+            }
         }
     }
 
@@ -267,6 +312,8 @@ extension HistoryEntry {
         case .update: return detail == 0
         case .start: return [4, 5, 6, 7].contains(Int(detail))
         case .valves: return detail != 0
+        case .leak: return [0, 1, 3, 4].contains(Int(detail))
+        case .foam: return Int(detail) == 1
         case .cooling, .prime, .sweep: return false
         }
     }
@@ -277,7 +324,7 @@ extension HistoryEntry {
         case .start: "power"
         case .pour: "drop.fill"
         case .refill: "drop"
-        case .cooling, .coldTrouble: "snowflake"
+        case .cooling, .coldTrouble, .foam: "snowflake"
         case .gas: "exclamationmark.triangle.fill"
         case .fill: "arrow.down.to.line"
         case .clean: "sparkles"
@@ -286,6 +333,7 @@ extension HistoryEntry {
         case .update: "arrow.down.circle"
         case .valves: "cable.connector"
         case .sweep: "wind"
+        case .leak: "drop.triangle.fill"
         }
     }
 

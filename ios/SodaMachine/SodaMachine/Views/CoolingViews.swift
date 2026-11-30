@@ -246,6 +246,42 @@ struct WaterSensorsView: View {
                         LabeledContent("Refill", value: refill(status))
                     }
                 }
+                if let protection = ble.appliance.protection?.value {
+                    VStack(alignment: .leading, spacing: 12) {
+                        SectionTitle("Leak protection")
+                        Panel {
+                            LabeledContent("Sump sensor", value: protection.sumpSummary).monospacedDigit()
+                            LabeledContent("Unexplained refills", value: "\(protection.unexplainedCount) / 2").monospacedDigit()
+                            if protection.leakLatched {
+                                Note(protection.leakLiveDry
+                                    ? "Water leak latched. The sump now reads dry — tap Reset on the machine’s display."
+                                    : "Water leak latched. Dry the sump, then tap Reset on the machine’s display.")
+                            } else if protection.refillLocked {
+                                Note("Carbonator refills locked after two consecutive refills without dispensing. Check for leaks, then tap Reset lockout on the machine’s display.")
+                            } else if protection.refillArmed {
+                                Note("\(protection.dispensedMl) mL dispensed since the last refill.")
+                            }
+                        }
+                    }
+                    VStack(alignment: .leading, spacing: 12) {
+                        SectionTitle("Cold-core insulation")
+                        Panel {
+                            LabeledContent("Status", value: protection.foamSummary).monospacedDigit()
+                            if protection.foamBaselineX100 > 0 {
+                                LabeledContent("Warm-up rate", value: ble.temperatureUnit.formatRate(hundredthsCPerHour: protection.foamCurrentX100))
+                                    .monospacedDigit()
+                                LabeledContent("Baseline", value: ble.temperatureUnit.formatRate(hundredthsCPerHour: protection.foamBaselineX100))
+                                    .monospacedDigit()
+                            }
+                            if protection.foamSamples > 0 {
+                                let cycles = protection.foamLastOffMin > 0
+                                    ? "\(protection.foamSamples) · \(protection.foamLastOffMin) min off"
+                                    : "\(protection.foamSamples)"
+                                LabeledContent("Clean idle cycles", value: cycles).monospacedDigit()
+                            }
+                        }
+                    }
+                }
                 VStack(alignment: .leading, spacing: 12) {
                     SectionTitle("Level switches")
                     Panel {
