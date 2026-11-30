@@ -187,6 +187,7 @@ Three constraints the main board and the supply impose, each carried by a part t
 - **Relay #1 (`IO19`) and the condenser fan follow the cold loop.** [`lib/machine_policy/cold_policy.h`](lib/machine_policy/cold_policy.h) is the whole decision — the band on the carbonator wall, the freeze cutout on the suction line, the compressor's minimum off-time, and both parked on a reading that is missing or stale. The fan shares its write with every valve, so `machine.cpp` routes all of them through one `applyOutputs()`: a valve change during a compressor run does not stop the condenser. The fan is written first and relay #1 closes only once that write has verified; with the valve drivers unverified the compressor stands down.
 - **Relay #2 (`IO2`) off while a dispense is open.** The main board peaks at 3.33 A and the G Ganen diaphragm pump is budgeted at 5 A on the same 12 V rail — 8.32 A together, against a 6.7 A supply. The carbonator's low reed asserts mid-pour, so the refill it queues waits for the dispense window to close ([`/hardware/assembly/acceptance-and-burn-in.md`](/hardware/assembly/acceptance-and-burn-in.md) step 5). Nothing in hardware enforces this. `machine_policy::kRefillDuringDispense` is the policy that refuses such a plan and `machineDispenseWindowOpen()` is the accessor that asks. [`lib/machine_policy/refill_policy.h`](lib/machine_policy/refill_policy.h) is the draw itself: CLO debounced, the ask held in `Queued` while the window is open, the latch to CHI, a ceiling on pumping time and a fault on two reeds that cannot both be closed. The ask and the pumping time spent on it are kept in flash, so a power cut with the water below the low reed does not lose the one and a restart does not renew the other. A pour beginning mid-draw stops the draw before it opens its own path.
 - **`GPPU` written on both MCP23017s.** No loom carries a resistor and the main board pulls none of the reed inputs ([`pcba.tsx`](/hardware/pcb/pcba/pcba.tsx), U2 GPB4-7 / U3 GPB6-7), so every reed reads its expander's internal pull-up or floats.
+- **Leak, unexplained-refill, and foam-health protection (`MSG_PROTECTION_REQ` `0x8B` / `MSG_RESP_PROTECTION` `0x8C` / `MSG_LEAK_CLEAR` `0x8D`).** `src_appliance/` samples the sealed capacitive sump leak stick (`HSM-0589`) via `PCNT` (`C_sense`/`C_ref` differential ratio), latches `NOTICE_LEAK`, parks valves and refill, and drives the alarm. Unexpected refill cycles latch `NOTICE_REFILL_LEAK` and lock out refill; an idle foam-health watch tracks cold-core insulation drift. Silencing the buzzer or resetting a dry sump leak / refill lockout works from the enclosure display or any trusted phone over BLE, LAN, or Cloud.
 
 `pio test -e native` holds these policies off-board: it checks the cold loop's band, its freeze
 cutout and recovery, its minimum on- and off-times and every path out of a reading it cannot
@@ -198,7 +199,7 @@ serial port. See [`test/README.md`](test/README.md).
 
 ## Displays
 
-- **ESP32-S3 machine display** (Waveshare ESP32-S3-Touch-LCD-4.3B) — Big Blue puts a flavor rail, the selected portrait and the task pane on the machine's 800×480 touchscreen. At rest, On tap carries the selected reservoir reading and lists Fill, Prime, Clean, Change image and Ratio as rows, each opening its page with Back above it. The selected flavor's rail cell joins its portrait. Settings opens the whole area beside the rail and joins its gear and temperature button. The On tap faucet mark pulses during boot. Queued/running Fill, Clean and Dry expose only Stop until the main board confirms the operation ended. Prime uses the shared tokenized `MSG_PRIME_SESSION_*` protocol, with causal cancellation and stop retries. `src_front/` drives the RGB panel through esp_lcd with double framebuffers and bounce buffers. J9 on GPIO43/44 carries selection, operations, sensor state, image updates and OTA. See [`src_front/README.md`](src_front/README.md).
+- **ESP32-S3 machine display** (Waveshare ESP32-S3-Touch-LCD-4.3B) — Big Blue puts a flavor rail, the selected portrait and the task pane on the machine's 800×480 touchscreen. At rest, On tap carries the selected reservoir reading and lists Fill, Prime, Clean, Change image and Ratio as rows, each opening its page with Back above it. The selected flavor's rail cell joins its portrait. Settings opens the whole area beside the rail and joins its gear and temperature button, covering Wi-Fi, Sound, Water & sensors (tank/coil probes, level switches, sump leak stick, refill lockout, and foam health), Trusted phones (list/remove individual phones or forget all), Updates (release notes, ETA, and automatic overnight updates), and two-step Factory reset (preserving hardware calibration, boot epoch, foam/refill/sweep NVS, and factory logo slots 4–7). Optional custom flavor names (`SETTING_FLAVOR_NAME`) use a reusable QWERTY overlay on the glass or edit from the iPhone while keeping the portrait-first zero-typing default. The On tap faucet mark pulses during boot. Queued/running Fill, Clean and Dry expose only Stop until the main board confirms the operation ended. Prime uses the shared tokenized `MSG_PRIME_SESSION_*` protocol, with causal cancellation and stop retries. `src_front/` drives the RGB panel through esp_lcd with double framebuffers and bounce buffers. J9 on GPIO43/44 carries selection, operations, sensor state, image updates and OTA. See [`src_front/README.md`](src_front/README.md).
 
 ## The pour
 
@@ -243,15 +244,15 @@ All pins are fixed by the board design.
 | J3 UART RX | 44 | 921600 baud, TinyProto Fd from main board IO33 TX |
 | BOOT button | 0 | |
 
-## A shipped unit is updated from the iOS app
+## Updates, remote links, and phone trust
 
-**The phone is the update path.** A customer's machine is never on WiFi and never on the
-internet — the air gap is deliberate — so BLE from a phone standing in the kitchen is how new
-firmware reaches a unit in the field. USB, below, is the bench path.
+**Updates arrive over home Wi-Fi or from the iOS app.** When the faucet display is joined to home Wi-Fi, [`src_faucet/cloud_ota.cpp`](src_faucet/cloud_ota.cpp) pulls the manifest and images directly from `homesodamachine.com` (manually from the panel/app or automatically overnight when `SETTING_AUTO_UPDATE` is enabled, surfacing release notes and estimates via `MSG_DIRECT_OTA_INFO` and [`release-notes.json`](release-notes.json)). Without Wi-Fi, the iOS app carries the same images over BLE from a phone in the kitchen; USB, below, is the bench path.
+
+When home Wi-Fi is configured, [`src_faucet/cloud_link.cpp`](src_faucet/cloud_link.cpp) maintains a WebSocket relay to `homesodamachine.com` for remote status, push alerts (including custom flavor names, leak/refill lockout, and 30-minute offline alerts), and alarm silence/reset. Starting wet cycles (`Fill`, `Clean`, `Prime`), Trust approval, and Factory reset remain gated to direct Bluetooth proximity (`BRIDGE_ERR_PROXIMITY`). [`src_faucet/phone_trust.cpp`](src_faucet/phone_trust.cpp) tracks trusted phones and names (`pnames`) and supports removing an individual phone or forgetting all phones (unpairing NimBLE and rotating the cloud token).
 
 Four links, one pull. The receiver asks for the offset it is ready to write; whoever is upstream
-of it asks the next one out; the phone answers. One chunk is in flight anywhere on the path and
-no board between the phone and the flash stores more than a frame.
+of it asks the next one out; the phone or direct Wi-Fi pull answers. One chunk is in flight anywhere on the path and
+no board between the source and the flash stores more than a frame.
 
 ```
 homesodamachine.com  ──HTTPS──▶  iOS app  ──BLE──▶  faucet display

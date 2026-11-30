@@ -90,12 +90,17 @@ relay. A warning triangle indicates protection or a missing probe. Idle shows
 the temperature alone. When a report goes stale the value and countdown clear.
 Settings identifies the last tank reading by age. VoiceOver names the state.
 
-Flavor detail is the home for that channel's image and mix. Adjusting the mix
+Flavor detail is the home for that channel's image, optional custom name, and mix. The portrait-first experience stays usable with zero typing; an optional flavor name edits from Flavor detail or the enclosure display and carries through the app and low-flavor alerts. Adjusting the mix
 saves automatically after a short coalescing pause. The minus button and **More
 flavor**, and plus button and **Lighter**, remain together. The outcome area sits
 below that control group and distinguishes saving, accepted, out of range,
 Trust needed, declined, expired, unconfirmed, and conflict. A pending value
 never replaces the machine's confirmed ratio in the **On tap** description.
+
+When a sump leak or unexplained-refill lockout latches, an urgent alert banner
+appears at the top of Machine and Care with direct **Silence alarm** and **Reset**
+controls. Silencing the buzzer and resetting a refill lockout work over BLE, LAN,
+or Cloud from anywhere; resetting a sump leak enables once the sump reads dry.
 
 An out-of-range mix is kept and sends automatically on reconnection under its
 original revision. It requires no extra resend tap. A changed revision produces
@@ -141,7 +146,10 @@ Explicit cancellation prevents a deferred assignment.
 
 ## Care
 
-Care offers Fill, Clean, and Prime for each channel. Each task follows
+Care offers Fill, Clean, and Prime for each channel. Starting a wet cycle requires
+direct Bluetooth proximity to the machine; when connected remotely over LAN or
+Cloud, the app explains that proximity is required rather than starting unattended
+flow. Each task follows
 preparation, requested start, authoritative progress, and an explicit outcome.
 **Done** returns to the page that opened it, including a Flavor detail.
 
@@ -184,7 +192,13 @@ confirmed choice applies to Machine, Settings, Water & sensors, and recorded
 cooling events in History. A phone awaiting Trust shows its requested unit
 beside the save outcome. Returning to the Machine tab shows the confirmed unit.
 **Water & sensors** shows the tank and coil probes separately, the number of
-probes found, the refill state, and each level switch from low to high.
+probes found, the refill state, each level switch from low to high, and the
+protection readings (sump leak stick, unexplained-refill lockout, and idle foam
+health) with the same Silence and Reset controls when latched.
+
+**Trusted phones** lists paired phones and removes an individual phone or forgets
+all phones. **Factory reset** uses a two-step confirmation over Bluetooth
+proximity and preserves hardware calibration and factory flavor logos.
 
 Name and Sound are dedicated forms with explicit Save actions. A submitted form
 shows the actual queued choice and its outcome. It is kept while out of range
@@ -193,7 +207,12 @@ closes only the page entry that submitted it; a new opening cannot be closed by
 an old response. Back preserves a draft; Discard changes is explicit. Name and
 Sound use the same Trust and conflict vocabulary as the mix panel.
 
-Software Update returns to whichever page opened it. Its journey is check,
+Software Update returns to whichever page opened it. When a newer release is
+available, a matching red `1` badge appears on both the Settings tab and the
+Software Update row; opening Software Update shows plain-English release notes,
+estimated duration, an **Automatic overnight updates** toggle, and a **Not now**
+action that dismisses the red badge for that release on that machine until a
+newer build publishes. Its install journey is check,
 offer, send, restart, verify, result. Sending all bytes is not installation
 success. The catalog's applicable components establish what must be verified.
 An unanswered version or art CRC remains unknown; a missing component cannot
