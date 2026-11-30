@@ -1,0 +1,40 @@
+{
+  "purpose": "Print the Option 1 raised top-open B-fill U-groove cold-core equipment lid (8f3bbabc8) on Mark2 bare Textured PEI Plate (no glue) with the 3-tier segmented heavy snap-off perimeter brim, +0.04 mm Z trim (G29.1 Z0.02), 0 supports, and internal-bridge fan suppression.",
+  "printer": "Mark2",
+  "printer_task_id": "1506712173",
+  "submitted_name": "2026-11-30-foam-cap-lid-top-mark2-bb8fd308-textured-pei.gcode.3mf",
+  "accepted_at": "2026-11-30T17:56:56+00:00",
+  "previous_job_id": "1504516833",
+  "firmware_state_at_launch": "RUNNING",
+  "firmware_layer_at_launch": 0,
+  "firmware_total_layers": 224,
+  "firmware_remaining_minutes_at_launch": 575,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [],
+  "launch_receipt": ".cache/printer-control/Mark2-1506712173-launch.json",
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "bed_type": "Textured PEI Plate (bare, no glue — 3-tier segmented heavy snap-off perimeter brim)",
+  "requested_z_trim_mm": 0.04,
+  "emitted_z_trim_commands_mm": [
+    0.0,
+    0.02
+  ],
+  "reported_left_external_spool": {
+    "colour": "161616FF",
+    "type": "PET-CF"
+  },
+  "source_stl": "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl",
+  "source_stl_sha256": "e670abbe9a1894553415ebc71ca307855e8236c1e9c327eb73979f993302f35f",
+  "archive": "2026-11-30-foam-cap-lid-top-mark2-bb8fd308-textured-pei/2026-11-30-foam-cap-lid-top-mark2-bb8fd308-textured-pei.gcode.3mf",
+  "archive_sha256": "8af2204a0bb3359ec189062a342d93736bb98f81a75202b451086d04415ae206",
+  "gcode_sha256": "975322105c28ddd1684f05186be7f9a48bf2b7ab5602f06974ad83b40051816a",
+  "mark1_task_id": "1504595618",
+  "mark1_state_at_launch": "RUNNING (layer 374/754, 58%, steady 80.0 C bed / 280.0 C nozzle)"
+}

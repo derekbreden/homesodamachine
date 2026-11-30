@@ -1,0 +1,71 @@
+{
+  "error_string": "Success.",
+  "export_time": 2216,
+  "layer_height": 0.23999999463558197,
+  "plate_index": 0,
+  "prepare_time": 97,
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "feature_type_times": {
+        "Bottom surface": 1537.0030517578125,
+        "Bridge": 7289.85205078125,
+        "Custom": 303.13116455078125,
+        "Flush": 15.0,
+        "Gap infill": 160.00738525390625,
+        "Inner wall": 3209.660888671875,
+        "Internal solid infill": 5557.26611328125,
+        "Outer wall": 2018.390869140625,
+        "Overhang wall": 4.986109256744385,
+        "Sparse infill": 10786.6416015625,
+        "Top surface": 1206.006103515625,
+        "Travel": 2405.765380859375,
+        "Undefined": 2398.485595703125
+      },
+      "filament_change_times": 0,
+      "filaments": [
+        {
+          "filament_id": "GFT01",
+          "id": 1,
+          "main_used_g": 313.3971862792969,
+          "total_used_g": 313.3971862792969
+        }
+      ],
+      "generate_support_material_time": 219,
+      "id": 1,
+      "infill_time": 3309,
+      "layer_filament_change": 0,
+      "main_predication": 34178.5390625,
+      "make_perimeters_time": 471,
+      "obj_cached_cnt": 0,
+      "objects": [
+        {
+          "bbox": {
+            "depth": 215.60000610351562,
+            "height": 53.650001525878906,
+            "width": 302.3999938964844,
+            "x": 11.300003051757812,
+            "y": 52.19999694824219,
+            "z": -9.536137781651632e-7
+          },
+          "id": 5,
+          "name": "foam-cap-lid-top",
+          "triangle_count": 84268
+        }
+      ],
+      "sliced_time": 6421,
+      "sliced_time_with_cache": 2340,
+      "total_predication": 34608.151044646285,
+      "triangle_count": 84268,
+      "warning_message": ""
+    }
+  ],
+  "sparse_infill_density": 15.0,
+  "upward_compatible_machine": [
+    "Bambu Lab H2S 0.4 nozzle",
+    "Bambu Lab H2D 0.4 nozzle",
+    "Bambu Lab H2D Pro 0.4 nozzle",
+    "Bambu Lab A2L 0.4 nozzle"
+  ],
+  "wall_loops": 3
+}

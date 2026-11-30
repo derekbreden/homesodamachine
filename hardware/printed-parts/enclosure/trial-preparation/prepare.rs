@@ -15,6 +15,7 @@
 mod cap_contact;
 #[path = "../enclosure/back-top/print_supports.rs"]
 mod back_top_print_supports;
+mod heavy_brim;
 
 use anyhow::{bail, Context, Result};
 use hsm_print_prep::derive::{self, Feature, Geometry};
@@ -260,6 +261,11 @@ fn derive_features(root: &Path, mesh: &Mesh, declared: &[Value]) -> Result<Vec<F
                     m.insert("record_sha256".into(), json!(record_sha));
                     found.push(Feature { record: m, paint_faces: vec![], paint_codes: Default::default(), boundary_points: vec![] });
                 }
+            }
+            "heavy_perimeter_brim" => {
+                let mut m = feature.as_object().cloned().context("heavy perimeter brim")?;
+                m.insert("kind".into(), json!("heavy_perimeter_brim"));
+                found.push(Feature { record: m, paint_faces: vec![], paint_codes: Default::default(), boundary_points: vec![] });
             }
             other => bail!("unknown feature kind {other}"),
         }
@@ -788,6 +794,28 @@ fn prepare(root: &Path, name: &str, printer: Option<&str>, bed_override: Option<
             }
             record.as_object_mut().unwrap().entry("removable_support_stock").or_insert(json!([])).as_array_mut().unwrap().push(stock_record);
         }
+        for f in inst.features.iter().filter(|f| f.kind() == "heavy_perimeter_brim" && f.enabled()) {
+            let name = f.record["name"].as_str().unwrap_or("Heavy snap-off perimeter brim");
+            let built = heavy_brim::build(&mesh.print_vertices, &mesh.faces, &json!(f.record))?;
+            let vertices: Vec<[f64; 3]> = built.solid.verts().iter()
+                .map(|v| mesh.print_to_local(v.to_array()))
+                .collect();
+            let faces: Vec<[usize; 3]> = built.solid.tris().iter().map(|p| p.map(|i| i as usize)).collect();
+            let bounds = built.solid.bounds();
+            let placed: Vec<_> = corners(bounds.min.to_array(), bounds.max.to_array()).into_iter().map(to_plate).collect();
+            let (a, b) = bbox(&placed);
+            let b_margin = (a[0] - usable_low[0]).min(a[1] - usable_low[1]).min(usable_high[0] - b[0]).min(usable_high[1] - b[1]);
+            if b_margin < border {
+                bail!("{}: heavy perimeter brim leaves {b_margin:.2} mm to the usable plate (inside {border} mm bed border)", inst.name);
+            }
+            plate.add_part(index, name, vertices, faces, "normal_part", built.settings, Some("8"));
+            let mut brim_record = built.summary;
+            brim_record["name"] = json!(name);
+            brim_record["plate_bounds_mm"] = json!([a, b]);
+            brim_record["brim_bed_margin_mm"] = json!(b_margin);
+            brim_record["reason"] = f.record["reason"].clone();
+            record["heavy_perimeter_brim"] = brim_record;
+        }
         let ranges = derive::layer_ranges(&inst.features);
         plate.objects[index].ranges = ranges.iter().map(|r| Range {
             min_z: r["min_z"].as_f64().unwrap(), max_z: r["max_z"].as_f64().unwrap(),
@@ -839,6 +867,10 @@ fn prepare(root: &Path, name: &str, printer: Option<&str>, bed_override: Option<
     }
     if records.iter().any(|record| record.get("removable_support_stock").is_some()) {
         let path = root.join(HERE).join("../enclosure/back-top/print_supports.rs").canonicalize()?;
+        tools.insert(relative(&path, root), json!(file_sha(&path)?));
+    }
+    if records.iter().any(|record| record.get("heavy_perimeter_brim").is_some()) {
+        let path = root.join(HERE).join("heavy_brim.rs").canonicalize()?;
         tools.insert(relative(&path, root), json!(file_sha(&path)?));
     }
     let mut preparation = json!({

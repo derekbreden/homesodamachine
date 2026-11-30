@@ -4926,6 +4926,12 @@
       "bytes": 95504,
       "sha256": "18d065201d9d9cbb7ee9701de4ad524fed02bbc630a0b5e9d7f492a64b7c27ec"
     },
+    "8cab49300cd7bcf334bc8930b6dff4509f3e514c": {
+      "archive": "cold-core-equipment-lid-mark2-1fbf246d0146fc80.zip",
+      "bytes": 1055301,
+      "offset": 74,
+      "sha256": "6c031a3ec9d70ce123b95db9097346bc2540d78132aef3018f027dd0792ebecc"
+    },
     "8d0740a74f6afbcd2badc072b399f63309e56a59": {
       "archive": "legacy-print-3-28ea610c134c407f.zip",
       "offset": 583886584,
@@ -8394,6 +8400,12 @@
       "bytes": 1466823,
       "sha256": "6d97bffd63884057fc2c47bfe64ee3b53349309b8a3c56e40878772afe2fd66d"
     },
+    "f05c17179e94f7debb9de7c2a08368a8d54edc13": {
+      "archive": "cold-core-equipment-lid-mark2-1fbf246d0146fc80.zip",
+      "bytes": 9045984,
+      "offset": 1055449,
+      "sha256": "8af2204a0bb3359ec189062a342d93736bb98f81a75202b451086d04415ae206"
+    },
     "f05ecdb9a6d7e724586f1ea4eec298ec3b6d8081": {
       "archive": "legacy-print-5-2deadf4a08b4b3fc.zip",
       "offset": 799045890,
@@ -9234,6 +9246,8 @@
     "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-29-watershed-lid-mark1/2026-11-29-foam-cap-lid-top-mark1-8df4dae5-textured-pei/2026-11-29-foam-cap-lid-top-mark1-8df4dae5-textured-pei.gcode.3mf": "48994c1e53bf481064d587bd59f4652fc9c80639",
     "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-29-watershed-lid-mark2/2026-11-29-foam-cap-lid-top-mark2-8df4dae5-textured-pei/2026-11-29-foam-cap-lid-top-mark2-8df4dae5-textured-pei.3mf": "6a07f5604cd0a28af2583c899e6f845fb378c725",
     "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-29-watershed-lid-mark2/2026-11-29-foam-cap-lid-top-mark2-8df4dae5-textured-pei/2026-11-29-foam-cap-lid-top-mark2-8df4dae5-textured-pei.gcode.3mf": "9614222bf108a7d1a47c4c1df30a691ccb0a0781",
+    "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-30-raised-bfill-heavy-brim-mark2/2026-11-30-foam-cap-lid-top-mark2-bb8fd308-textured-pei/2026-11-30-foam-cap-lid-top-mark2-bb8fd308-textured-pei.3mf": "8cab49300cd7bcf334bc8930b6dff4509f3e514c",
+    "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-30-raised-bfill-heavy-brim-mark2/2026-11-30-foam-cap-lid-top-mark2-bb8fd308-textured-pei/2026-11-30-foam-cap-lid-top-mark2-bb8fd308-textured-pei.gcode.3mf": "f05c17179e94f7debb9de7c2a08368a8d54edc13",
     "hardware/printed-parts/cold-core/foam-cap/wago-wall-review/print/2026-10-27-foam-cap-lid-top-mark2-3f287a66/2026-10-27-foam-cap-lid-top-mark2-3f287a66.3mf": "54cf5372f44b61ccc44117ab4f80ea8d97c5970f",
     "hardware/printed-parts/cold-core/foam-shell/foam-shell-8mm-high-flow.3mf": "30fb45aee3c2b5b36ad57b0e99765f4809638484",
     "hardware/printed-parts/cold-core/foam-shell/prints/2026-10-26-mark2-round-ports-a2/cold-core-shell-mark2.3mf": "234b89311cc07b06c7c1dbbb74ab1697a02611a3",
