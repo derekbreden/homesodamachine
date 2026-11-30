@@ -5450,9 +5450,8 @@
       "unproven": true
     },
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl": {
-      "commit": "63bfe412dbc1114ce444a825e8cf00f104cec14e",
-      "inputs": "f163e067d14fe750eb94ac34d9f84a945134f9177b197969550e8571d2ffe7f4",
-      "unproven": true
+      "commit": "b9973d101194405b9ed16e0e901a66e0e48cc975",
+      "inputs": "f163e067d14fe750eb94ac34d9f84a945134f9177b197969550e8571d2ffe7f4"
     },
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.step.mesh": {
       "commit": "2f931b455ab45a2a9c4bfa9c8f64dcc0e75f3bae",
@@ -5503,7 +5502,8 @@
     },
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step": {
       "commit": "da3c56b23625480f4c4f44170f1731abf2106554",
-      "inputs": "59a549e98b9d300dc8e49d5e37160431b20bfb026fbea0b133b86e4fe594a5f4"
+      "inputs": "59a549e98b9d300dc8e49d5e37160431b20bfb026fbea0b133b86e4fe594a5f4",
+      "unproven": true
     },
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": {
       "commit": "25988384afcc09a2ed8be7db3501fa81e1d4e9c4",
@@ -5515,18 +5515,16 @@
       "unproven": true
     },
     "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.step": {
-      "commit": "63bfe412dbc1114ce444a825e8cf00f104cec14e",
-      "inputs": "d206a71176c5603c0c85ba54520e3cfcff33b26e30fe9a593e6b43b05215d50b",
-      "unproven": true
+      "commit": "b9973d101194405b9ed16e0e901a66e0e48cc975",
+      "inputs": "d206a71176c5603c0c85ba54520e3cfcff33b26e30fe9a593e6b43b05215d50b"
     },
     "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.step.mesh": {
       "commit": "3a1094e4e8b7701504b31d9b31e5450407334ec6",
       "unproven": true
     },
     "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.stl": {
-      "commit": "63bfe412dbc1114ce444a825e8cf00f104cec14e",
-      "inputs": "d206a71176c5603c0c85ba54520e3cfcff33b26e30fe9a593e6b43b05215d50b",
-      "unproven": true
+      "commit": "b9973d101194405b9ed16e0e901a66e0e48cc975",
+      "inputs": "d206a71176c5603c0c85ba54520e3cfcff33b26e30fe9a593e6b43b05215d50b"
     },
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step": {
       "commit": "a3b1f6eeb26a4313745cb83aa7a33428c2b494bd",
