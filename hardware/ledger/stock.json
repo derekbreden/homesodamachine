@@ -1501,12 +1501,12 @@
       "reserved": 0,
       "estimated": false,
       "asOf": "2026-11-29",
-      "basis": "ordered",
+      "basis": "reported",
       "note": "Amazon order 112-1331636-2246659 placed 2026-11-29 (1 × 150 ft roll, $47.88 landed, est. delivery 2026-12-02).",
       "sources": [
         {
-          "order": "112-1331636-2246659",
-          "quantity": 150
+          "path": "hardware/ledger/purchases.md",
+          "purchase": "pur-301d68520c0d4f8bacf53735dcc47bd3"
         }
       ],
       "planning": {
@@ -3309,16 +3309,16 @@
       "reserved": 0,
       "estimated": false,
       "asOf": "2026-11-29",
-      "basis": "ordered",
+      "basis": "reported",
       "note": "Two active unshipped Amazon orders of 2 × 20-pc packs each (112-3102840-5627456 est. 2026-12-02 and 112-8407113-9386631 est. 2026-12-03, $18.34 each = $9.17/20-pk landed); reduce incoming to 40 if one duplicate order is cancelled.",
       "sources": [
         {
-          "order": "112-3102840-5627456",
-          "quantity": 40
+          "path": "hardware/ledger/purchases.md",
+          "purchase": "pur-e6ed1077c0d343a98f43eff9a558103a"
         },
         {
-          "order": "112-8407113-9386631",
-          "quantity": 40
+          "path": "hardware/ledger/purchases.md",
+          "purchase": "pur-102a420aa468471e96598b29a19cf4e6"
         }
       ],
       "href": "https://www.amazon.com/dp/B0GHN4VRPH",
