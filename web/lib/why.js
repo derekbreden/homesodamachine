@@ -2,13 +2,15 @@
 //
 // Reads a single markdown file so the website and repository carry the exact same
 // text. Supports YAML-style frontmatter, `## Heading {#id}` sections, `###` cards,
-// paragraphs, bullet lists, inline emphasis/code/links, and `<details><summary>`
-// disclosure blocks for deeper physics and economic notes.
+// `> a · b · c` metric chip lines, `![caption](src)` renders, `{{fig:name}}`
+// visual figures from why-figures.js, paragraphs, bullet lists, inline formatting,
+// and `<details><summary>` disclosure blocks.
 
 import fs from "node:fs";
 import path from "node:path";
 import { renderHead, renderNav, renderPageHeader, renderFooter } from "./shell.js";
 import { parseFrontmatter } from "./updates.js";
+import { WHY_FIGURES } from "./why-figures.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 function esc(s) {
@@ -49,7 +51,23 @@ function parseHeading(raw) {
   return { title, id: slugify(title) };
 }
 
-function renderBlocks(lines) {
+const FIG_LINE = /^\{\{fig:([a-z0-9-]+)\}\}$/;
+const IMG_LINE = /^!\[([^\]]*)\]\(([^)\s]+)\)$/;
+
+function renderFigure(name, figures) {
+  const f = figures[name];
+  if (!f) return "";
+  const cap = f.caption ? `<figcaption>${inline(f.caption)}</figcaption>` : "";
+  return `<figure class="why-fig why-fig--${esc(name)}"><div class="why-fig-frame">${f.html}</div>${cap}</figure>`;
+}
+
+function renderPhoto(alt, src, cls = "") {
+  const safeSrc = safeHref(src);
+  const cap = alt ? `<figcaption>${inline(alt)}</figcaption>` : "";
+  return `<figure class="why-photo${cls ? " " + cls : ""}"><div class="why-photo-stage"><img src="${esc(safeSrc)}" alt="${esc(alt)}" decoding="async"></div>${cap}</figure>`;
+}
+
+function renderBlocks(lines, { figures = WHY_FIGURES } = {}) {
   const out = [];
   let para = null;
   let list = null;
@@ -64,9 +82,20 @@ function renderBlocks(lines) {
 
   for (const raw of lines) {
     const line = raw.trim();
+    const fig = FIG_LINE.exec(line);
+    const img = IMG_LINE.exec(line);
     if (!line) {
       flushPara();
       flushList();
+    } else if (fig) {
+      flushPara();
+      flushList();
+      const rendered = renderFigure(fig[1], figures);
+      if (rendered) out.push(rendered);
+    } else if (img) {
+      flushPara();
+      flushList();
+      out.push(renderPhoto(img[1], img[2]));
     } else if (line.startsWith("- ")) {
       flushPara();
       (list ||= []).push(`<li>${inline(line.slice(2))}</li>`);
@@ -80,7 +109,29 @@ function renderBlocks(lines) {
   return out.join("\n");
 }
 
-function parseItemBody(lines) {
+function extractLeadingVisuals(lines) {
+  let leadPhoto = null;
+  let chips = [];
+  const rest = [];
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!leadPhoto) {
+      const img = IMG_LINE.exec(line);
+      if (img) {
+        leadPhoto = { alt: img[1], src: img[2] };
+        continue;
+      }
+    }
+    if (!chips.length && line.startsWith("> ")) {
+      chips = line.slice(2).split(/\s*·\s*/).map((s) => s.trim()).filter(Boolean);
+      continue;
+    }
+    rest.push(raw);
+  }
+  return { leadPhoto, chips, rest };
+}
+
+function parseItemBody(lines, figures) {
   const mainLines = [];
   const details = [];
   let inDetails = false;
@@ -114,16 +165,19 @@ function parseItemBody(lines) {
     }
   }
 
+  const { leadPhoto, chips, rest } = extractLeadingVisuals(mainLines);
   return {
-    introHtml: renderBlocks(mainLines),
+    leadPhoto,
+    chips,
+    introHtml: renderBlocks(rest, { figures }),
     details: details.map((d) => ({
       summary: d.summary,
-      bodyHtml: renderBlocks(d.body),
+      bodyHtml: renderBlocks(d.body, { figures }),
     })),
   };
 }
 
-export function parseWhyMarkdown(src) {
+export function parseWhyMarkdown(src, { figures = WHY_FIGURES } = {}) {
   const { meta, body } = parseFrontmatter(src);
   const sections = [];
   let currentSection = null;
@@ -134,7 +188,7 @@ export function parseWhyMarkdown(src) {
       currentSection.items.push({
         title: currentItem.title,
         id: currentItem.id,
-        ...parseItemBody(currentItem.lines),
+        ...parseItemBody(currentItem.lines, figures),
       });
     }
     currentItem = null;
@@ -143,7 +197,19 @@ export function parseWhyMarkdown(src) {
   const pushSection = () => {
     pushItem();
     if (currentSection) {
-      currentSection.introHtml = renderBlocks(currentSection.introLines);
+      const { leadPhoto, rest } = extractLeadingVisuals(currentSection.introLines);
+      // Split any trailing {{fig:...}} blocks out of the section intro so prose stays
+      // narrow while figures span the full content column.
+      const proseLines = [];
+      const figNames = [];
+      for (const raw of rest) {
+        const fig = FIG_LINE.exec(raw.trim());
+        if (fig) figNames.push(fig[1]);
+        else proseLines.push(raw);
+      }
+      currentSection.leadPhoto = leadPhoto;
+      currentSection.introHtml = renderBlocks(proseLines, { figures });
+      currentSection.figuresHtml = figNames.map((n) => renderFigure(n, figures)).filter(Boolean).join("\n");
       delete currentSection.introLines;
       sections.push(currentSection);
     }
@@ -182,19 +248,38 @@ function renderSection(sec) {
   const hasDetails = sec.items.some((it) => it.details.length > 0);
   const isPillars = sec.items.length > 0 && !hasDetails;
 
+  let introBlock = "";
+  if (sec.leadPhoto) {
+    introBlock = `<div class="why-gap-split">
+      <div class="why-prose why-section-intro">${sec.introHtml}</div>
+      ${renderPhoto(sec.leadPhoto.alt, sec.leadPhoto.src, "why-photo--hero")}
+    </div>`;
+  } else if (sec.introHtml) {
+    introBlock = `<div class="why-prose why-section-intro">${sec.introHtml}</div>`;
+  }
+
   let itemsHtml = "";
   if (isPillars) {
     const cards = sec.items.map((item, idx) => {
       const num = String(idx + 1).padStart(2, "0");
+      const art = item.leadPhoto
+        ? `<figure class="why-pillar-art"><img src="${esc(safeHref(item.leadPhoto.src))}" alt="${esc(item.leadPhoto.alt)}" decoding="async"></figure>`
+        : "";
       return `<article class="why-pillar" id="${esc(item.id)}">
-        <p class="why-pillar-num" aria-hidden="true">${num}</p>
-        <h3>${inline(item.title)}</h3>
-        <div class="why-prose">${item.introHtml}</div>
+        ${art}
+        <div class="why-pillar-body">
+          <p class="why-pillar-num" aria-hidden="true">${num}</p>
+          <h3>${inline(item.title)}</h3>
+          <div class="why-prose">${item.introHtml}</div>
+        </div>
       </article>`;
     }).join("\n");
     itemsHtml = `<div class="why-pillars">\n${cards}\n</div>`;
   } else if (sec.items.length > 0) {
     const cards = sec.items.map((item) => {
+      const chipsHtml = item.chips.length
+        ? `<ul class="why-chips" aria-label="Key trade-offs">${item.chips.map((c) => `<li>${inline(c)}</li>`).join("")}</ul>`
+        : "";
       const disclosures = item.details.map((d) => `<details class="why-deep">
           <summary>${CHEVRON_SVG}<span>${inline(d.summary)}</span></summary>
           <div class="why-deep-body why-prose">
@@ -204,6 +289,7 @@ function renderSection(sec) {
       return `<article class="why-alt" id="${esc(item.id)}">
         <div class="why-alt-main">
           <h3>${inline(item.title)}</h3>
+          ${chipsHtml}
           <div class="why-prose">${item.introHtml}</div>
         </div>
         ${disclosures}
@@ -223,7 +309,8 @@ function renderSection(sec) {
 
   return `<section class="why-section${isClosing ? " why-section--closing" : ""}" id="${esc(sec.id)}" aria-labelledby="why-h-${esc(sec.id)}">
     <h2 id="why-h-${esc(sec.id)}">${inline(sec.title)}</h2>
-    ${sec.introHtml ? `<div class="why-prose why-section-intro">${sec.introHtml}</div>` : ""}
+    ${introBlock}
+    ${sec.figuresHtml || ""}
     ${itemsHtml}
     ${closingLinks}
   </section>`;

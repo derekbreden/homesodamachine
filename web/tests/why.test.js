@@ -25,21 +25,40 @@ test("marketing/why.md parses sections, pillars, and expandable alternatives", (
 
   const pillars = doc.sections.find((s) => s.id === "what-this-shape-gives-you");
   assert.equal(pillars.items.length, 4);
+  for (const pillar of pillars.items) {
+    assert.ok(pillar.leadPhoto?.src, `${pillar.title} should carry a render`);
+  }
 
   const alts = doc.sections.find((s) => s.id === "alternatives");
   assert.equal(alts.items.length, 4);
   for (const alt of alts.items) {
+    assert.ok(alt.chips.length >= 3, `${alt.title} should have metric chips`);
     assert.ok(alt.introHtml.includes("<p>"), `${alt.title} should have visible summary prose`);
     assert.equal(alt.details.length, 1, `${alt.title} should have one expandable disclosure`);
+    assert.ok(alt.details[0].bodyHtml.includes("why-fig"), `${alt.title} disclosure should carry a visual figure`);
     assert.ok(alt.details[0].bodyHtml.includes("<ul>"), `${alt.title} disclosure should carry bullet details`);
   }
 });
 
-test("renderWhyPage outputs interior shell, disclosures, and footer link", () => {
+test("renderWhyPage outputs interior shell, renders, charts, disclosures, and footer link", () => {
   const html = renderWhyPage(readWhyDoc(WHY_PATH));
   assert.match(html, /class="site-interior"/);
   assert.match(html, /href="\/css\/why\.css"/);
   assert.match(html, /<nav class="why-toc"/);
+  assert.match(html, /src="\/landing\/kitchen-scene\.webp"/);
+  assert.match(html, /src="\/why\/cold-core\.webp"/);
+  assert.match(html, /src="\/why\/machine-interior\.webp"/);
+  for (const fig of [
+    "co2-solubility",
+    "alternatives-matrix",
+    "countertop-chores",
+    "peltier-thermal-cliff",
+    "retail-waterfall",
+    "bar-gun-vs-home",
+    "cabinet-envelope",
+  ]) {
+    assert.ok(html.includes(`why-fig--${fig}`), `expected figure ${fig} in /why HTML`);
+  }
   assert.match(html, /id="alternatives"/);
   assert.match(html, /<details class="why-deep">/);
   assert.match(html, /SodaStream Fountain/);

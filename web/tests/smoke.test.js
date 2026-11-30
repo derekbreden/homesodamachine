@@ -97,6 +97,8 @@ const routes = [
   // real regression. Content-Type comes from express's mime db.
   { path: "/boot.js",             expect: 200, ct: "text/javascript" },
   { path: "/css/why.css",         expect: 200, ct: "text/css" },
+  { path: "/why/cold-core.webp",  expect: 200, ct: "image/webp" },
+  { path: "/why/machine-interior.webp", expect: 200, ct: "image/webp" },
   { path: "/landing.js",          expect: 200, ct: "text/javascript" },
   { path: "/cost.js",             expect: 200, ct: "text/javascript" },
   { path: "/cost-recovery.js",    expect: 200, ct: "text/javascript" },
