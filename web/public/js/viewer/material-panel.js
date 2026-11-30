@@ -780,7 +780,9 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
 
   function sync(event) {
     if (disposed) return;
-    if (event?.type === HSM_EVENTS.FAUCET_OPTIONS) search.refresh();
+    if (event?.type === HSM_EVENTS.FAUCET_OPTIONS || (event?.type === HSM_EVENTS.STEP_MOUNTED && search.hasQuery?.())) {
+      search.refresh();
+    }
     const mountedFile = state.mountedDetail?.file || file;
     if (file && mountedFile !== lastFile) {
       stopLocations(); pendingInstance = null;
@@ -844,12 +846,31 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
       }
     }
   }
+  function onFindShortcut(event) {
+    if (disposed || !workspace.isConnected) return;
+    const isModK = (event.metaKey || event.ctrlKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "k";
+    const isSlash = event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey
+      && !event.target?.closest?.("input, textarea, select, [contenteditable]");
+    if (!isModK && !isSlash) return;
+    const dialog = workspace.closest("dialog");
+    if (dialog && !dialog.open) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (toggle && !workspace.classList.contains("materials-open")) {
+      drawingView?.closeInspection();
+      setOpen(true);
+    }
+    const field = search.querySelector("input");
+    field?.focus({ preventScroll: true });
+    field?.select();
+  }
   window.addEventListener(HSM_EVENTS.STEP_MOUNTED, sync);
   window.addEventListener(HSM_EVENTS.MATERIAL_PICKED, picked);
   window.addEventListener(HSM_EVENTS.FAUCET_OPTIONS, sync);
+  document.addEventListener("keydown", onFindShortcut, true);
   // Visibility belongs to this navigation. Manual toggles last for this view;
   // model links start closed, and material lookups open the pane.
-  function applyRoute({ panel = null, tab: requestedTab = null, instance = null, view = null, fly = true, benchCase = null, landmark = null, fitHost = null, simId = null, simCase = null } = {}) {
+  function applyRoute({ panel = null, tab: requestedTab = null, instance = null, view = null, fly = true, benchCase = null, landmark = null, fitHost = null, simId = null, simCase = null, drawingPath = null } = {}) {
     stopLocations();
     pendingInstance = instance ? { name: instance, fly } : null;
     if (requestedTab === "clearances" || requestedTab === "fit") view ||= "fit";
@@ -859,16 +880,25 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
     setOpen(panel === "materials" || !!tab);
     render();
     showInstalled();
-    drawingView?.applyRoute(view, { benchCase, landmark, fitHost, simId, simCase });
+    if (view === "drawing") {
+      const current = materialIndex(state.materialCatalog).get(selected);
+      const drawings = current?.documents?.filter(doc => doc.kind === "engineering-drawing" && doc.path.endsWith(".pdf")) || [];
+      const doc = (drawingPath && drawings.find(d => d.path === drawingPath)) || drawings[0];
+      if (doc) drawingView?.showDrawing(doc);
+    } else {
+      drawingView?.applyRoute(view, { benchCase, landmark, fitHost, simId, simCase });
+    }
   }
-  const handle = { select, setRoot, sync, applyRoute, leave, closeView: () => drawingView?.closeView(), dispose: () => {
+  const handle = { select, setRoot, sync, applyRoute, leave, closeView: () => Boolean(search.closeIfOpen?.() || drawingView?.closeView()), dispose: () => {
     disposed = true;
     cancelAnimationFrame(detailFrame);
     clearTimeout(detailTask);
     stopLocations();
     if (state.materialPanel === handle) clearMaterialView();
+    search.dispose?.();
     drawingView?.dispose();
     sheet?.dispose();
+    document.removeEventListener("keydown", onFindShortcut, true);
     window.removeEventListener(HSM_EVENTS.STEP_MOUNTED, sync);
     window.removeEventListener(HSM_EVENTS.MATERIAL_PICKED, picked);
     window.removeEventListener(HSM_EVENTS.FAUCET_OPTIONS, sync);

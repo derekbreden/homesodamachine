@@ -1,6 +1,7 @@
 // The planning workspace lets Derek adjust purchase packs and see cumulative coverage against the shared stock record.
 import { freshScenario, optionKey, coverageFor, fillPurchasePlan, projectProduction, materialBalance } from '/contracts/production-plan.js';
 import { lotCost } from '/contracts/purchase-lots.js';
+import { parseQuery, scoreFields, searchWords } from '/contracts/search-text.js';
 
 const host = document.querySelector('.production-planner');
 if (host) {
@@ -75,17 +76,57 @@ if (host) {
     const uses = row.uses.slice(0, 6).map(id => `<a href="/parts#material:${encodeURIComponent(id)}?panel=materials">${escape(data.materials[id] || id)}</a>`).join(' · ');
     return `<tr class="planner-detail"><td colspan="${scenario.horizon + 3}"><div class="planner-detail-grid"><div><h4>After the earlier units</h4><dl class="planner-quantities"><div><dt>Used through unit ${scenario.focus - 1}</dt><dd>${number(before)} ${escape(row.unit)}</dd></div><div><dt>On hand left for unit ${scenario.focus}</dt><dd>${row.available == null ? 'Count needed' : number(afterPrevious) + ' ' + escape(row.unit)}</dd></div><div><dt>This unit adds</dt><dd>${row.quantityKnown ? number(extra) + ' ' + escape(row.unit) : 'Usage unresolved'}</dd></div><div><dt>Total through unit ${scenario.focus}</dt><dd>${row.quantityKnown ? number(need) + ' ' + escape(row.unit) : row.material ? number(need) + ' parts · input undefined' : 'Usage unresolved'}</dd></div>${balance.reusable ? `<div><dt>Reusable during the run</dt><dd>${number(balance.reusable)} ${escape(row.unit)}</dd></div>` : ''}<div><dt>Already ordered</dt><dd>${number(row.incoming)} ${escape(row.unit)}</dd></div><div><dt>In this purchase plan</dt><dd>${number(row.purchase.quantity)} ${escape(row.unit)}</dd></div><div><dt>Left after unit ${scenario.focus}, with plan</dt><dd>${remainder}</dd></div></dl><p class="planner-evidence">${escape(row.note)}${row.reserved ? ` Reserved: ${number(row.reserved)} ${escape(row.unit)}.` : ''}</p><p class="planner-used-by">Used by ${uses}</p>${row.material ? `<a href="/build?material=${row.material}">Review this manufacturing input ↗</a>` : ''}</div><div><h4>Try purchase packs</h4>${packs || `<p>${row.material ? 'The manufacturing input needs defining before stock coverage can be calculated.' : 'No supplier pack is recorded. Add a custom pack to try a quantity and price.'}</p>`}${!row.material ? `<button class="planner-text-button" type="button" data-custom="${escape(row.id)}">${custom ? 'Remove custom pack' : 'Add a custom pack'}</button>${customFields}` : ''}${row.quote ? `<p class="planner-evidence">${escape(row.quote.note)}</p>` : ''}${row.href && /^https:\/\//.test(row.href) ? `<a href="${escape(row.href)}" target="_blank" rel="noopener noreferrer">Supplier / recorded source ↗</a>` : ''}</div></div></td></tr>`;
   }
+  const rowFieldsCache = new Map();
+  function fieldsForRow(row) {
+    const cacheKey = `${scenario.finish}:${row.id}`;
+    const cached = rowFieldsCache.get(cacheKey);
+    if (cached) return cached;
+    const fields = [];
+    const add = (weight, text) => {
+      if (!text) return;
+      const words = searchWords(text);
+      if (words.length) fields.push({ weight, words });
+    };
+    const addHsm = (weight, id) => {
+      add(weight, id);
+      const match = String(id || '').match(/^HSM-(\d+)$/i);
+      if (match) fields.push({ weight, words: ['hsm', String(Number(match[1]))] });
+    };
+    add(10, row.name);
+    add(9, row.id);
+    if (row.material) addHsm(9, row.material);
+    add(6, row.category);
+    if (row.supplier) add(4, row.supplier);
+    if (row.purchaseReference?.label) add(4, row.purchaseReference.label);
+    if (row.note) add(3, row.note);
+    for (const id of row.uses || []) {
+      addHsm(7, id);
+      add(5, data.materials[id]);
+    }
+    rowFieldsCache.set(cacheKey, fields);
+    return fields;
+  }
   function renderRows() {
-    const query = select('#planner-search').value.trim().toLowerCase(), filter = select('#planner-filter').value, supplier = select('#planner-supplier').value;
-    const matching = projection.rows.map((row, index) => ({ row, index })).filter(({ row }) => {
+    const rawQuery = select('#planner-search').value.trim(), filter = select('#planner-filter').value, supplier = select('#planner-supplier').value;
+    const parsed = rawQuery ? parseQuery(rawQuery) : null;
+    const matching = [];
+    for (let index = 0; index < projection.rows.length; index++) {
+      const row = projection.rows[index];
       const status = stateOf(row);
-      if (!required(row) && !row.active?.[scenario.focus] && !row.purchase.quantity) return false;
-      if (query && ![row.name, row.id, row.category, ...row.uses, ...row.uses.map(id => data.materials[id])].join(' ').toLowerCase().includes(query)) return false;
-      if (supplier !== 'all' && (supplier === 'none' ? Boolean(row.supplier) : row.supplier !== supplier)) return false;
-      return row.id === openRow || filter === 'all' || filter === 'planned' && row.purchase.quantity > 0 || filter === 'attention' && ['short', 'unknown', 'incoming'].includes(status) || filter === 'short' && status === 'short' || filter === 'unknown' && status === 'unknown';
-    }).sort((a, b) => {
+      if (!required(row) && !row.active?.[scenario.focus] && !row.purchase.quantity) continue;
+      let score = 0;
+      if (rawQuery) {
+        if (!parsed.terms.length) continue;
+        score = scoreFields(parsed, fieldsForRow(row)).score;
+        if (!score) continue;
+      }
+      if (supplier !== 'all' && (supplier === 'none' ? Boolean(row.supplier) : row.supplier !== supplier)) continue;
+      if (!(row.id === openRow || filter === 'all' || filter === 'planned' && row.purchase.quantity > 0 || filter === 'attention' && ['short', 'unknown', 'incoming'].includes(status) || filter === 'short' && status === 'short' || filter === 'unknown' && status === 'unknown')) continue;
+      matching.push({ row, index, score });
+    }
+    matching.sort((a, b) => {
       const rank = row => ({ short: 0, unknown: 1, incoming: 2 }[coverageFor(row, scenario.focus)] ?? 3);
-      return rank(a.row) - rank(b.row) || a.row.name.localeCompare(b.row.name);
+      return rank(a.row) - rank(b.row) || (b.score - a.score) || a.row.name.localeCompare(b.row.name);
     });
     select('.planner-table thead').innerHTML = `<tr><th scope="col">Material / purchase packs</th><th scope="col">Available now</th>${Array.from({ length: scenario.horizon }, (_, i) => `<th scope="col" class="planner-unit-head${scenario.focus === i + 1 ? ' is-focus' : ''}"><button type="button" data-focus="${i + 1}" aria-label="Focus unit ${i + 1}">${i + 1}</button></th>`).join('')}<th scope="col">Through ${scenario.focus}</th></tr>`;
     select('.planner-table tbody').innerHTML = matching.slice(0, visible).map(({ row, index }) => {

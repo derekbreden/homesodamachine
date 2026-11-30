@@ -1,0 +1,458 @@
+// End-to-end browser checks cover site-wide search, 3D viewer Find, mobile layout and page-local filters.
+import { test, before, after } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { start } from "../../server.js";
+import { launchBrowser, closeBrowser, closeServer } from "../../../tools/render/browser.js";
+
+const reviewDir = fileURLToPath(new URL("../../.cache/search-review", import.meta.url));
+const machineFile = "manifold-layout/enclosure-assembly.step";
+
+let browser;
+let server;
+let baseUrl;
+
+before(async () => {
+  fs.mkdirSync(reviewDir, { recursive: true });
+  browser = await launchBrowser({ headless: true, protocolTimeout: 120_000 });
+  ({ server } = await start({ port: 0 }));
+  baseUrl = `http://127.0.0.1:${server.address().port}`;
+});
+
+after(async () => {
+  await closeBrowser(browser);
+  await closeServer(server);
+});
+
+async function newTrackedPage(viewport = { width: 1440, height: 900 }) {
+  const page = await browser.newPage();
+  const errors = [];
+  page.setDefaultNavigationTimeout(120_000);
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.setViewport(viewport);
+  return { page, errors };
+}
+
+async function settle(page, ms = 650) {
+  await page.evaluate((delay) => new Promise((resolve) => setTimeout(resolve, delay)), ms);
+}
+
+async function waitImagesSettled(page, selector) {
+  await page.evaluate(async (sel) => {
+    const imgs = [...document.querySelectorAll(sel)];
+    await Promise.all(imgs.map((img) => {
+      if (img.complete) return null;
+      return new Promise((resolve) => {
+        img.addEventListener("load", resolve, { once: true });
+        img.addEventListener("error", resolve, { once: true });
+        setTimeout(resolve, 2000);
+      });
+    }));
+  }, selector);
+}
+
+async function clearInput(page, selector) {
+  await page.$eval(selector, (input) => {
+    input.focus();
+    if (!input.value) return;
+    input.value = "";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+}
+
+async function querySiteSearch(page, query, { expectEmpty = false } = {}) {
+  await clearInput(page, "#site-search-input");
+  await page.waitForFunction(() => document.getElementById("site-search-results")?.hidden === true, { timeout: 10_000 });
+  await page.type("#site-search-input", query);
+  if (expectEmpty) {
+    await page.waitForSelector("#site-search-results:not([hidden]) .nav-search-empty", { visible: true, timeout: 15_000 });
+  } else {
+    await page.waitForSelector("#site-search-results:not([hidden]) [data-search-result]", { visible: true, timeout: 15_000 });
+  }
+}
+
+async function readSiteHits(page) {
+  return page.$$eval("#site-search-results [data-search-result]", (links) => links.map((link) => ({
+    id: link.id,
+    title: link.querySelector(".nav-search-title")?.textContent?.trim() || "",
+    badge: link.querySelector(".nav-search-badge")?.textContent?.trim() || "",
+    meta: link.querySelector(".nav-search-meta")?.textContent?.trim() || "",
+    clue: link.querySelector(".nav-search-clue")?.textContent?.trim() || "",
+    href: link.getAttribute("href") || "",
+    active: link.classList.contains("is-active"),
+  })));
+}
+
+async function readViewerFindHits(page) {
+  return page.$$eval(".material-panel .material-search-results a[data-primary-result]", (links) => links.map((link) => ({
+    id: link.id,
+    title: link.querySelector(".material-search-head strong")?.textContent?.trim() || "",
+    badge: link.querySelector(".material-search-badge")?.textContent?.trim() || "",
+    meta: link.querySelector(".material-search-meta")?.textContent?.trim() || "",
+    clue: link.querySelector(".material-search-clue")?.textContent?.trim() || "",
+    href: link.getAttribute("href") || "",
+    active: link.classList.contains("is-active"),
+  })));
+}
+
+async function waitMountedFile(page, predicateOrFile, timeout = 45_000) {
+  if (typeof predicateOrFile === "string") {
+    await page.waitForFunction(
+      (wanted) => window.__hsm?.mountedStepFile === wanted && window.__hsm.currentGroup && !window.__hsm.currentGroup.userData.sceneLoading,
+      { timeout },
+      predicateOrFile,
+    );
+  } else {
+    await page.waitForFunction(predicateOrFile, { timeout });
+  }
+}
+
+test("global search on desktop (/parts) handles /, vk, category chips, v-k and opens V-K valve in 3D", async () => {
+  const { page, errors } = await newTrackedPage({ width: 1440, height: 900 });
+  try {
+    await page.goto(`${baseUrl}/parts`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector("#site-search-input", { visible: true });
+
+    await page.evaluate(() => document.activeElement?.blur?.());
+    await page.keyboard.press("/");
+    assert.equal(await page.evaluate(() => document.activeElement?.id), "site-search-input");
+
+    await page.keyboard.type("vk");
+    await page.waitForSelector("#site-search-results:not([hidden]) [data-search-result]", { visible: true, timeout: 15_000 });
+
+    const vkHits = await readSiteHits(page);
+    assert.ok(vkHits.length >= 4, `expected multiple vk hits, got ${vkHits.length}`);
+    assert.equal(vkHits[0].title, "V-K valve");
+    assert.ok(vkHits[0].href.includes("instance=vk-solenoid"), `unexpected #1 href: ${vkHits[0].href}`);
+    assert.ok(
+      vkHits.some((h) => h.title === "Beduan 12 V solenoid valve" && h.href.includes("HSM-0042")),
+      `missing HSM-0042 in vk hits: ${JSON.stringify(vkHits)}`,
+    );
+    assert.ok(
+      vkHits.some((h) => h.title === "Refill water hammer (V-K)" && h.href.includes("view=sim")),
+      `missing Refill water hammer (V-K) in vk hits: ${JSON.stringify(vkHits)}`,
+    );
+    assert.ok(
+      vkHits.some((h) => h.title === "Rear valve mounting seats" && decodeURIComponent(h.href).includes("find=feature:")),
+      `missing Rear valve mounting seats in vk hits: ${JSON.stringify(vkHits)}`,
+    );
+
+    const chips = await page.$$eval("#site-search-results .nav-search-chip", (nodes) => nodes.map((n) => ({
+      category: n.dataset.category,
+      label: n.firstElementChild?.textContent?.trim() || n.textContent.trim(),
+      pressed: n.getAttribute("aria-pressed"),
+    })));
+    const chipLabels = chips.map((c) => c.label);
+    for (const expected of ["All", "Locations", "Parts", "Features", "Sims & Fits"]) {
+      assert.ok(chipLabels.includes(expected), `missing chip ${expected} in ${JSON.stringify(chipLabels)}`);
+    }
+
+    await page.click('#site-search-results .nav-search-chip[data-category="features"]');
+    await page.waitForFunction(() => document.querySelector('#site-search-results .nav-search-chip[data-category="features"]')?.getAttribute("aria-pressed") === "true");
+    const featureHits = await readSiteHits(page);
+    assert.ok(featureHits.length >= 1);
+    assert.ok(featureHits.every((h) => h.badge === "Feature" && decodeURIComponent(h.href).includes("find=feature:")));
+    assert.ok(featureHits.some((h) => h.title === "Rear valve mounting seats"));
+
+    await page.click('#site-search-results .nav-search-chip[data-category="all"]');
+    await page.waitForFunction(() => document.querySelector('#site-search-results .nav-search-chip[data-category="all"]')?.getAttribute("aria-pressed") === "true");
+    const restoredHits = await readSiteHits(page);
+    assert.equal(restoredHits.length, vkHits.length);
+    assert.equal(restoredHits[0].title, "V-K valve");
+
+    await waitImagesSettled(page, "#site-search-results img");
+    await page.screenshot({ path: path.join(reviewDir, "desktop-global-vk.png") });
+
+    await querySiteSearch(page, "v-k");
+    const hyphenHits = await readSiteHits(page);
+    assert.equal(hyphenHits[0].title, "V-K valve");
+    assert.ok(hyphenHits[0].href.includes("instance=vk-solenoid"));
+    const bogusTitles = new Set([
+      "Pressure relief vent chase",
+      "wago-h connector well",
+      "West final connections",
+    ]);
+    for (const hit of hyphenHits) {
+      assert.ok(!bogusTitles.has(hit.title), `bogus feature appeared for v-k: ${hit.title}`);
+    }
+
+    await waitImagesSettled(page, "#site-search-results img");
+    await page.screenshot({ path: path.join(reviewDir, "desktop-global-v-k.png") });
+
+    await page.click("#site-search-results [data-search-result]");
+    await waitMountedFile(page, machineFile, 60_000);
+    await page.waitForFunction(
+      () => document.querySelector(".component-panel.show .edge-panel-file")?.title === "vk-solenoid",
+      { timeout: 30_000 },
+    );
+
+    const panelText = await page.$eval(".component-panel.show", (el) => el.innerText);
+    assert.ok(panelText.includes("V-K valve"), `expected "V-K valve" in component panel, got: ${panelText}`);
+    assert.ok(!panelText.includes("Vk solenoid"), `unexpected "Vk solenoid" in component panel: ${panelText}`);
+
+    await page.waitForFunction(() => document.getElementById("site-search-input")?.value === ""
+      && document.getElementById("site-search-results")?.hidden === true, { timeout: 5_000 });
+
+    await settle(page, 800);
+    await page.screenshot({ path: path.join(reviewDir, "desktop-vk-3d-landed.png") });
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
+test("cross-entity discovery, suggestions, keyboard navigation and empty state work from /", async () => {
+  const { page, errors } = await newTrackedPage({ width: 1440, height: 900 });
+  try {
+    await page.goto(`${baseUrl}/`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector("#site-search-input", { visible: true });
+
+    await querySiteSearch(page, "water hammer");
+    let hits = await readSiteHits(page);
+    assert.equal(hits[0].title, "Refill water hammer (V-K)");
+    assert.ok(hits[0].href.includes("view=sim"), `unexpected water hammer href: ${hits[0].href}`);
+
+    await querySiteSearch(page, "cold-core equipment lid");
+    hits = await readSiteHits(page);
+    assert.ok(
+      hits.some((h) => h.title === "Cold-core equipment lid" && h.href.includes("view=print")),
+      `missing Cold-core equipment lid plate from /: ${JSON.stringify(hits)}`,
+    );
+
+    await querySiteSearch(page, "install guide");
+    hits = await readSiteHits(page);
+    assert.equal(hits[0].title, "Home Soda Machine install guide");
+    assert.ok(hits[0].href.startsWith("/read/"), `unexpected install guide href: ${hits[0].href}`);
+
+    await querySiteSearch(page, "battery");
+    hits = await readSiteHits(page);
+    assert.ok(hits[0].title.includes("Duracell CR2032"), `unexpected battery #1 title: ${hits[0].title}`);
+    assert.ok(hits[0].href.includes("HSM-0354"), `unexpected battery #1 href: ${hits[0].href}`);
+    assert.ok(hits[0].clue.includes("RTC battery"), `expected RTC battery match clue, got: ${hits[0].clue}`);
+
+    await querySiteSearch(page, "watershed");
+    hits = await readSiteHits(page);
+    assert.ok(
+      hits.some((h) => h.title === "Cold-core equipment lid" && h.href.includes("view=print")),
+      `missing Cold-core equipment lid plate for watershed: ${JSON.stringify(hits)}`,
+    );
+    assert.ok(
+      hits.some((h) => h.href.startsWith("/changes/") && /watershed/i.test(h.title)),
+      `missing watershed Change for watershed: ${JSON.stringify(hits)}`,
+    );
+
+    await querySiteSearch(page, "pisko");
+    const bannerText = await page.$eval("#site-search-results .nav-search-banner", (el) => el.textContent.trim());
+    assert.match(bannerText, /No exact matches/i);
+    hits = await readSiteHits(page);
+    assert.ok(hits[0].href.includes("HSM-0331"), `expected HSM-0331 for pisko, got: ${JSON.stringify(hits[0])}`);
+    assert.ok(hits[0].clue.includes("Spelling: pisko → pisco"), `expected spelling clue, got: ${hits[0].clue}`);
+    await waitImagesSettled(page, "#site-search-results img");
+    await page.screenshot({ path: path.join(reviewDir, "desktop-global-pisko.png") });
+
+    await querySiteSearch(page, "water");
+    const waterChipCount = await page.$$eval("#site-search-results .nav-search-chip", (nodes) => nodes.length);
+    assert.ok(waterChipCount >= 4, `expected filter chips for water, got ${waterChipCount}`);
+    const showAllText = await page.$eval("#site-search-results .nav-search-more", (el) => el.textContent.trim());
+    assert.match(showAllText, /Show all \d+ results/);
+    assert.ok(await page.$("#site-search-results .nav-search-footer-more"));
+    await waitImagesSettled(page, "#site-search-results img");
+    await page.screenshot({ path: path.join(reviewDir, "desktop-global-water.png") });
+
+    assert.equal(await page.$eval("#site-search-input", (el) => el.getAttribute("aria-activedescendant")), "site-search-opt-0");
+    assert.equal(await page.$eval("#site-search-opt-0", (el) => el.classList.contains("is-active")), true);
+    await page.keyboard.press("ArrowDown");
+    assert.equal(await page.$eval("#site-search-input", (el) => el.getAttribute("aria-activedescendant")), "site-search-opt-1");
+    assert.equal(await page.$eval("#site-search-opt-1", (el) => el.classList.contains("is-active")), true);
+    assert.equal(await page.$eval("#site-search-opt-0", (el) => el.classList.contains("is-active")), false);
+
+    await page.keyboard.press("Escape");
+    assert.equal(await page.$eval("#site-search-input", (el) => el.value), "");
+    assert.equal(await page.$eval("#site-search-results", (el) => el.hidden), true);
+    assert.equal(await page.$eval("#site-search-input", (el) => el.getAttribute("aria-expanded")), "false");
+
+    await querySiteSearch(page, "zzzznotapart999", { expectEmpty: true });
+    const emptyInfo = await page.$eval("#site-search-results .nav-search-empty", (el) => ({
+      text: el.textContent.trim(),
+      height: el.getBoundingClientRect().height,
+    }));
+    assert.ok(emptyInfo.height > 10 && /No matches/i.test(emptyInfo.text), JSON.stringify(emptyInfo));
+
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
+test("3D viewer Find searches across the machine from a single part, preserves modal on Escape and jumps on Enter", async () => {
+  const { page, errors } = await newTrackedPage({ width: 1440, height: 900 });
+  try {
+    await page.goto(`${baseUrl}/parts#material:HSM-0042?panel=materials`, { waitUntil: "domcontentloaded" });
+    await waitMountedFile(
+      page,
+      () => window.__hsm?.mountedStepFile?.endsWith("beduan-solenoid.step")
+        && window.__hsm.currentGroup
+        && !window.__hsm.currentGroup.userData.sceneLoading,
+      45_000,
+    );
+    await page.waitForSelector(".cad-workspace.materials-open .material-panel .material-search input", { visible: true });
+
+    const findSel = ".material-panel .material-search input";
+    await page.focus(findSel);
+    await page.type(findSel, "v-k");
+    await page.waitForFunction(
+      () => {
+        const first = document.querySelector(".material-panel .material-search-results a[data-primary-result]");
+        return Boolean(first && first.getAttribute("href")?.includes("instance=vk-solenoid"));
+      },
+      { timeout: 15_000 },
+    );
+
+    const mountedBefore = await page.evaluate(() => window.__hsm?.mountedStepFile);
+    assert.ok(mountedBefore?.endsWith("beduan-solenoid.step"), `expected single part beduan-solenoid.step, got ${mountedBefore}`);
+
+    const findHits = await readViewerFindHits(page);
+    assert.equal(findHits[0].title, "V-K valve");
+    assert.ok(findHits[0].href.includes("instance=vk-solenoid"));
+    assert.ok(
+      findHits.some((h) => h.title === "Rear valve mounting seats" && decodeURIComponent(h.href).includes("find=feature:")),
+      `missing Rear valve mounting seats in Viewer Find: ${JSON.stringify(findHits)}`,
+    );
+
+    await page.screenshot({ path: path.join(reviewDir, "desktop-viewer-find-v-k.png") });
+
+    await clearInput(page, findSel);
+    await page.type(findSel, "zzzznotapart999");
+    await page.waitForSelector(".material-panel .material-search-results:not([hidden]) .material-search-empty", { visible: true, timeout: 10_000 });
+    const emptyState = await page.$eval(".material-panel .material-search-results .material-search-empty", (el) => ({
+      text: el.textContent.trim(),
+      height: el.getBoundingClientRect().height,
+    }));
+    assert.ok(emptyState.height > 10 && /No matches/i.test(emptyState.text), JSON.stringify(emptyState));
+
+    await page.focus(findSel);
+    await page.keyboard.press("Escape");
+    assert.equal(await page.$eval(".material-panel .material-search-results", (el) => el.hidden), true);
+    assert.equal(await page.$eval(findSel, (el) => el.value), "");
+    assert.ok(await page.$("dialog[open]"), "3D viewer modal must remain open when Escape closes Find");
+
+    await page.type(findSel, "v-k");
+    await page.waitForFunction(
+      () => document.querySelector(".material-panel .material-search-results a[data-primary-result]")?.getAttribute("href")?.includes("instance=vk-solenoid"),
+      { timeout: 15_000 },
+    );
+    await page.keyboard.press("Enter");
+
+    await waitMountedFile(page, machineFile, 60_000);
+    await page.waitForFunction(
+      () => document.querySelector(".component-panel.show .edge-panel-file")?.title === "vk-solenoid",
+      { timeout: 30_000 },
+    );
+    const panelText = await page.$eval(".component-panel.show", (el) => el.innerText);
+    assert.ok(panelText.includes("V-K valve"), `expected "V-K valve" after Enter jump, got: ${panelText}`);
+    assert.ok(!panelText.includes("Vk solenoid"), `unexpected "Vk solenoid" after Enter jump: ${panelText}`);
+    const contextText = await page.$eval(".cad-workspace-header .cad-context", (el) => el.textContent.trim());
+    assert.ok(contextText.includes("Soda machine"), `expected Soda machine header context, got: ${contextText}`);
+
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
+test("mobile global search on /parts fits 390×844 without overflow or iOS zoom", async () => {
+  const { page, errors } = await newTrackedPage({
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true,
+  });
+  try {
+    await page.goto(`${baseUrl}/parts`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector("#site-search-input", { visible: true });
+
+    await page.tap("#site-search-input");
+    await page.type("#site-search-input", "v-k");
+    await page.waitForSelector("#site-search-results:not([hidden]) [data-search-result]", { visible: true, timeout: 15_000 });
+
+    const metrics = await page.evaluate(() => {
+      const input = document.getElementById("site-search-input");
+      const results = document.getElementById("site-search-results");
+      const rect = results.getBoundingClientRect();
+      return {
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+        fontSize: parseFloat(getComputedStyle(input).fontSize),
+        resultsRect: { left: rect.left, right: rect.right, width: rect.width, height: rect.height },
+      };
+    });
+    assert.ok(metrics.scrollWidth <= metrics.innerWidth, `horizontal overflow on mobile: ${JSON.stringify(metrics)}`);
+    assert.ok(metrics.fontSize >= 16, `mobile search input font-size must be >= 16px, got ${metrics.fontSize}px`);
+    assert.ok(
+      metrics.resultsRect.width > 200
+      && metrics.resultsRect.height > 100
+      && metrics.resultsRect.left >= 0
+      && metrics.resultsRect.right <= metrics.innerWidth + 1,
+      `results dropdown out of mobile bounds: ${JSON.stringify(metrics)}`,
+    );
+
+    const hits = await readSiteHits(page);
+    assert.equal(hits[0].title, "V-K valve");
+    assert.ok(hits[0].href.includes("instance=vk-solenoid"));
+
+    await waitImagesSettled(page, "#site-search-results img");
+    await page.screenshot({ path: path.join(reviewDir, "phone-global-v-k.png") });
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
+test("page-local search filters work on /guides and /cost", async () => {
+  const { page, errors } = await newTrackedPage({ width: 1440, height: 900 });
+  try {
+    await page.goto(`${baseUrl}/guides`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector("#document-search-slot input", { visible: true, timeout: 15_000 });
+    await page.waitForSelector(".card-doc", { visible: true, timeout: 15_000 });
+
+    const totalGuides = await page.$$eval(".card-doc", (cards) => cards.length);
+    assert.ok(totalGuides >= 5, `expected guide cards on /guides, got ${totalGuides}`);
+
+    await page.type("#document-search-slot input", "end cap");
+    await page.waitForFunction(
+      (total) => {
+        const visible = document.querySelectorAll(".card-doc:not([hidden])").length;
+        return visible > 0 && visible < total;
+      },
+      { timeout: 10_000 },
+      totalGuides,
+    );
+    const matchedGuides = await page.$$eval(".card-doc:not([hidden]) .name", (nodes) => nodes.map((n) => n.textContent.trim()));
+    assert.ok(matchedGuides.some((title) => /Drill/i.test(title)), `unexpected /guides end cap matches: ${JSON.stringify(matchedGuides)}`);
+    assert.equal(await page.$eval(".document-empty", (el) => el.hidden), true);
+
+    await page.goto(`${baseUrl}/cost`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector('.production-planner[data-enhanced="true"]', { timeout: 15_000 });
+    await page.waitForSelector("#planner-search", { visible: true });
+
+    await page.type("#planner-search", "m5 screw");
+    await page.waitForFunction(
+      () => document.querySelectorAll(".planner-material-row").length > 0
+        && !document.querySelector(".planner-table .planner-empty"),
+      { timeout: 10_000 },
+    );
+    const plannerRows = await page.$$eval(".planner-material-row th strong", (nodes) => nodes.map((n) => n.textContent.trim()));
+    assert.ok(plannerRows.length >= 1, "expected at least one M5 screw row on /cost");
+    assert.ok(
+      plannerRows.some((name) => /\bm5\b/i.test(name) && /screw/i.test(name)),
+      `expected an M5 screw row, got: ${JSON.stringify(plannerRows)}`,
+    );
+
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});

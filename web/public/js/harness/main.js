@@ -4,6 +4,7 @@ import { createAxisRulers } from '../viewer/axis-rulers.js';
 import { createXrayRenderer } from '../viewer/xray-render.js';
 import { conductorRecords } from './conductors.js';
 import { loadBoard } from './board.js';
+import { parseQuery, scoreFields, searchWords } from '/contracts/search-text.js';
 
 // Each bench owns its scene and state; loading a second guide cannot change the
 // first. Only the explicit Open button calls model.open().
@@ -305,16 +306,67 @@ export async function initHarness(root) {
     $('[data-harness-find]').value = ''; findParts();
     tab('wires'); inspect(); update();
   }
+  const searchField = (weight, text) => {
+    const words = searchWords(text);
+    return words.length ? { weight, words } : null;
+  };
+  const pinByNet = new Map((data.pins || []).map(pin => [pin.net, pin]));
   const searchable = [
-    ...records.map(row => ({ key: row.id, title: row.title, text: `${row.title} ${row.id} ${row.from} ${row.to} ${row.fromPart} ${row.toPart} ${row.note}` })),
-    ...model.anchors.filter(anchor => !records.some(row => row.id === anchor.key)).map(anchor => ({ key: anchor.key, title: anchor.title, text: `${anchor.title} ${partInfo(anchor.key).flat(2).join(' ')}` })),
+    ...records.map((row, order) => {
+      const pin = pinByNet.get(row.id);
+      const isValve = /\bvalve\b/i.test(`${row.toPart || ''} ${pin?.destination || ''} ${row.note || ''}`);
+      return {
+        key: row.id,
+        title: row.title,
+        order,
+        fields: [
+          searchField(10, row.title),
+          searchField(9, row.id),
+          searchField(8, row.from),
+          searchField(8, row.to),
+          searchField(6, row.fromPart),
+          searchField(6, row.toPart),
+          searchField(5, pin?.destination),
+          searchField(4, row.note),
+          searchField(3, pin?.detail),
+          ...(isValve ? [searchField(3, 'solenoid')] : []),
+        ].filter(Boolean),
+      };
+    }),
+    ...model.anchors
+      .filter(anchor => !records.some(row => row.id === anchor.key))
+      .map((anchor, idx) => {
+        const [infoTitle, infoDetail, infoRows] = partInfo(anchor.key);
+        const rowsText = (infoRows || []).flat().join(' ');
+        const isValve = /\bvalve\b/i.test(`${infoTitle} ${infoDetail} ${rowsText}`);
+        return {
+          key: anchor.key,
+          title: anchor.title,
+          order: records.length + idx,
+          fields: [
+            searchField(10, anchor.title),
+            searchField(9, infoTitle),
+            searchField(7, anchor.key),
+            searchField(5, rowsText),
+            searchField(4, infoDetail),
+            ...(isValve ? [searchField(3, 'solenoid')] : []),
+          ].filter(Boolean),
+        };
+      }),
   ];
   function findParts() {
-    const query = $('[data-harness-find]').value.trim().toLowerCase();
+    const raw = $('[data-harness-find]').value.trim();
     const results = $('[data-harness-find-results]');
-    results.hidden = !query;
-    if (!query) { results.replaceChildren(); return; }
-    const matches = searchable.filter(row => query.split(/\s+/).every(word => row.text.toLowerCase().includes(word)));
+    results.hidden = !raw;
+    if (!raw) { results.replaceChildren(); return; }
+    const parsed = parseQuery(raw);
+    const matches = parsed.terms.length
+      ? searchable
+        .map(row => ({ row, score: scoreFields(parsed, row.fields).score }))
+        .filter(hit => hit.score > 0)
+        .sort((a, b) => b.score - a.score || a.row.order - b.row.order)
+        .map(hit => hit.row)
+      : [];
     const buttons = matches.map(row => {
       const button = document.createElement('button'); button.type = 'button'; button.textContent = row.title;
       button.addEventListener('click', () => select(row.key)); return button;
@@ -393,6 +445,14 @@ export async function initHarness(root) {
     rulers.setEnabled(enabled); requestRender();
   });
   $('[data-harness-find]').addEventListener('input', findParts);
+  $('[data-harness-find]').addEventListener('keydown', event => {
+    if (event.key === 'Escape' && event.target.value) {
+      event.preventDefault();
+      event.stopPropagation();
+      event.target.value = '';
+      findParts();
+    }
+  });
   $('[data-harness-hide]').addEventListener('click', () => {
     if (!state.selection || state.opened) return;
     hiddenParts.add(state.selection); state.selection = null; inspect(); update();

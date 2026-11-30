@@ -23,7 +23,8 @@ import { state } from "./state.js";
 import { setEdgePickEnabled, syncEdgeToggle, invalidateAllEdgesLayer } from "./edge-picker.js";
 import { sourceFileFor } from "/contracts/component-sources.js";
 import { componentLocation, featureUrl, stepLabel, stepLocation } from "/contracts/step-locations.js";
-import { materialForComponent, materialForView, materialIndex } from "/contracts/materials.js";
+import { materialForComponent, materialForFile, materialForView, materialIndex } from "/contracts/materials.js";
+import { placementLabelForBody } from "/contracts/material-instances.js";
 import { mountedFile, installedUnits, unitForKey, componentUnit } from "./component-units.js";
 export { componentOwner } from "./component-units.js";
 import { showsInFaucetFinish } from "/contracts/faucet-options.js";
@@ -60,13 +61,28 @@ const componentBody = name => splitFeatureKey(name)?.body || name;
 const materialOf = (name) => materialForComponent(state.materialCatalog, mountedFile(), componentBody(name), namingOptions());
 const modelName = (file) => materialForView(state.materialCatalog, file, namingOptions())?.description || stepLabel(file);
 
+function currentSceneNames() {
+  const head = state.currentGroup?.userData.sharedHead;
+  if (head?.meshes) {
+    return head.meshes.flatMap(node => node.entries?.map(entry => entry.name) || [node.name]).filter(Boolean);
+  }
+  return (state.currentGroup?.children || [])
+    .filter(mesh => mesh.userData?.side === "front")
+    .map(mesh => mesh.name);
+}
+
 function componentNames(name) {
   const unit = unitForKey(name);
   const material = unit ? materialIndex(state.materialCatalog).get(unit.material) : materialOf(name);
+  const ownerId = !unit ? materialForFile(state.materialCatalog, mountedFile())?.id : null;
+  const authoredLabel = ownerId
+    ? placementLabelForBody(state.materialCatalog, ownerId, name, currentSceneNames(), namingOptions())
+    : null;
   return {
     short: material?.shortName,
     full: material?.description,
-    placement: unit?.label || instanceLabel(name),
+    placement: unit?.label || authoredLabel || instanceLabel(name),
+    authored: Boolean(authoredLabel),
     unit,
   };
 }
@@ -824,7 +840,7 @@ function renderSelectedComponent(file) {
   const part = componentNames(body);
   const instance = state.currentGroup?.userData.instanceView;
   const installed = instance && !instance.preview && !instance.found && instance.names.has(body);
-  const hasPlacement = part.unit || installed;
+  const hasPlacement = Boolean(part.unit || part.authored || installed);
   const caption = feature?.label || part.short || (hasPlacement ? part.placement : part.full || part.placement);
   panel._nameEl.title = selection;
   panel._selectedName.textContent = caption;

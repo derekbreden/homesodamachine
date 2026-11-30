@@ -38,7 +38,7 @@ function sceneBodies(names) {
   };
 }
 
-function rowInstances(catalog, row, lookup, index, options) {
+function rowInstancesDetailed(catalog, row, lookup, index, options) {
   const bound = lookup(occurrenceBindings(catalog, row.path, options));
   if (!bound.length) return [];
   const bind = bodies => [...new Set(bodies.flatMap(body => lookup(occurrenceBindings(catalog,
@@ -57,9 +57,17 @@ function rowInstances(catalog, row, lookup, index, options) {
     groups = bodies.map(bodies => ({ bodies }));
   }
   return groups.filter(group => group.bodies.length).map(({ bodies, label }) => ({
-    name: bodies[0], bodies, label: label || instanceLabel(bodies[0]),
+    name: bodies[0],
+    bodies,
+    label: label || instanceLabel(bodies[0]),
+    authored: Boolean(label),
     path: row.path.slice(0, -1).map(item => index.get(item.material)?.description).filter(Boolean),
   }));
+}
+
+function rowInstances(catalog, row, lookup, index, options) {
+  return rowInstancesDetailed(catalog, row, lookup, index, options)
+    .map(({ name, bodies, label, path }) => ({ name, bodies, label, path }));
 }
 
 export function instancesInScene(catalog, assembly, material, names, options = {}) {
@@ -75,6 +83,81 @@ export function instancesInScene(catalog, assembly, material, names, options = {
     }
   }
   return instances;
+}
+
+// All resolved non-assembly material instances in a scene, computed from a single BOM pass.
+export function allInstancesInScene(catalog, assembly, names, options = {}) {
+  if (!catalog || !assembly || !names?.length) return [];
+  const lookup = sceneBodies(names);
+  const index = materialIndex(catalog), seen = new Set(), instances = [];
+  for (const row of explodeBom(catalog, assembly, options)) {
+    if (row.material.kind === "assembly") continue;
+    for (const instance of rowInstancesDetailed(catalog, row, lookup, index, options)) {
+      const key = [...instance.bodies].sort().join("\n");
+      if (seen.has(key)) continue;
+      seen.add(key);
+      instances.push({
+        material: row.material.id,
+        name: instance.name,
+        bodies: instance.bodies,
+        label: instance.label,
+        authored: instance.authored,
+        path: instance.path,
+        assembly,
+      });
+    }
+  }
+  return instances;
+}
+
+// Authored placement labels indexed by resolved binding path for fast component-pick lookup.
+const placementCaches = new WeakMap();
+function placementLookup(catalog, assembly, options) {
+  const materials = catalog?.materials;
+  if (!materials || !assembly) return null;
+  let holder = placementCaches.get(materials);
+  if (!holder || holder.count !== materials.length) {
+    holder = { count: materials.length, byAssembly: new Map() };
+    placementCaches.set(materials, holder);
+  }
+  const key = JSON.stringify([assembly, options]);
+  if (holder.byAssembly.has(key)) return holder.byAssembly.get(key);
+  const map = new Map();
+  const rows = explodeBom(catalog, assembly, options);
+  for (const [order, row] of rows.entries()) {
+    if (!row.item.placements?.length) continue;
+    for (const placement of row.item.placements) {
+      if (!placement.label || !placement.bodies?.length) continue;
+      const bindings = occurrenceBindings(catalog, [...row.path.slice(0, -1), { bodies: placement.bodies }], options);
+      for (const binding of bindings) {
+        const prior = map.get(binding);
+        if (!prior || row.depth > prior.depth || (row.depth === prior.depth && order < prior.order)) {
+          map.set(binding, { label: placement.label, depth: row.depth, order });
+        }
+      }
+    }
+  }
+  holder.byAssembly.set(key, map);
+  return map;
+}
+
+export function placementLabelForBody(catalog, assembly, name, names, options = {}) {
+  void names;
+  if (!catalog || !assembly || !name) return null;
+  const map = placementLookup(catalog, assembly, options);
+  if (!map || !map.size) return null;
+  let body = instanceBody(name);
+  let best = null;
+  for (;;) {
+    const hit = map.get(body);
+    if (hit && (!best || hit.depth > best.depth || (hit.depth === best.depth && hit.order < best.order))) {
+      best = hit;
+    }
+    const slash = body.lastIndexOf("/");
+    if (slash < 0) break;
+    body = body.slice(0, slash);
+  }
+  return best?.label || null;
 }
 
 // Component clicks use the same physical copies as Location. Opening a part exposes its

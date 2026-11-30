@@ -1,6 +1,13 @@
 // Engineering identities and relationships. Files are representations of materials;
 // neither file names nor CAD solid counts allocate identities or quantities.
 import { stepLocation } from "./step-locations.js";
+import { instanceBody, instanceLabel } from "./features.js";
+import {
+  searchWords, searchTerms, termsMatch, parseQuery, scoreFields,
+  matchTerm, nearbySpelling, editDistance, qualityScore,
+  objectName, objectSubjects, sameWords,
+} from "./search-text.js";
+export { searchWords, searchTerms, termsMatch };
 // A catalog response owns its lookup tables for as long as that revision is in use.
 const catalogIndexes = new WeakMap();
 function catalogIndex(catalog) {
@@ -49,137 +56,255 @@ export function bomItems(material, options = {}) {
     !item.when || Object.entries(item.when).every(([key, value]) => !options[key] || options[key] === value));
 }
 
-// A text's search words. Case, accents and subscripts fold away (CO₂ is co2),
-// a size reads the same with or without its space (16awg is 16 AWG, m3x8 is
-// M3 × 8) and a plural reads as its singular.
-export function searchWords(text) {
-  return String(text ?? "").normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").replace(/×/g, " x ")
-    .replace(/(\d)\.(?=\d)/g, "$1\0").replace(/[^a-z0-9\0]+/g, " ")
-    .replace(/(\d)(?=[a-z])/g, "$1 ").replace(/([a-z])(?=\d)/g, "$1 ").replace(/\0/g, ".")
-    .split(" ").filter(Boolean).map((word) => /^[a-z]{4,}$/.test(word) && /[^s]s$/.test(word) ? word.slice(0, -1) : word);
-}
+const ASIN_RE = /^B0[A-Z0-9]{8}$/i;
+const CAD_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+){2,}$/i;
+const GENERIC_BODY_RE = /(?:^|[-_])(?:screw|insert|washer|fastener)s?(?:[-_]\d+)?$|^cap-clamp-(?:top|bottom)-\d+$/i;
 
-// Words the build records use interchangeably. Each group's spellings find one another.
-const SEARCH_SYNONYMS = [["earth", "ground"], ["zip tie", "cable tie"], ["ptfe", "teflon", "thread tape"],
-  ["push to connect", "push connect", "push fit", "quick connect"], ["screw", "bolt"], ["r600a", "isobutane"],
-  ["psu", "power supply"], ["o ring", "oring"], ["braze", "brazing", "silver solder"]].map((group) => group.map(searchWords));
+const SUPPLIER_HOSTS = new Map([
+  ["amazon.com", { text: "Amazon" }],
+  ["belmetric.com", { text: "BelMetric" }],
+  ["freshwatersystems.com", { text: "Fresh Water Systems", words: ["fws", "freshwatersystems"] }],
+  ["midwestbev.com", { text: "Midwest Beverage" }],
+  ["draftwarehouse.com", { text: "Draft Warehouse" }],
+  ["pisco.com", { text: "PISCO" }],
+  ["lcsc.com", { text: "LCSC" }],
+  ["riteav.com", { text: "RiteAV" }],
+  ["kjmagnetics.com", { text: "K&J Magnetics" }],
+  ["mouser.com", { text: "Mouser" }],
+  ["boltsandnuts.com", { text: "BoltsandNuts" }],
+  ["digikey.com", { text: "Digi-Key" }],
+  ["mcmaster.com", { text: "McMaster-Carr" }],
+  ["sendcutsend.com", { text: "SendCutSend" }],
+  ["onlinemetals.com", { text: "OnlineMetals" }],
+  ["jlcpcb.com", { text: "JLCPCB" }],
+  ["bambulab.com", { text: "Bambu Lab" }],
+]);
 
-// A query is a list of terms, each a set of alternative word runs. A typed word
-// is one run, so "16awg" reads as 16 AWG in that order; a synonym phrase
-// spanning whole typed words brings in its group's other spellings. A word of
-// three or more letters matches the start of a word, numbers and shorter words
-// match whole, and the query's last word matches as a prefix while it is typed.
-export function searchTerms(query) {
-  const typed = String(query ?? "").trim().split(/\s+/).map(searchWords).filter((run) => run.length);
-  const phraseEnd = (start, run) => {
-    for (let end = start, words = []; end < typed.length && words.length < run.length; end++) {
-      words.push(...typed[end]);
-      if (words.length === run.length && words.every((word, i) => word === run[i])) return end;
-    }
-    return -1;
-  };
-  const terms = [];
-  for (let start = 0; start < typed.length;) {
-    let end = start, group = null, spelled = null;
-    for (const spellings of SEARCH_SYNONYMS) for (const run of spellings) {
-      const last = phraseEnd(start, run);
-      if (last >= end && (!group || last > end)) { end = last; group = spellings; spelled = run; }
-    }
-    const typing = end === typed.length - 1;
-    const runs = group ? [spelled, ...group.filter((run) => run !== spelled)] : [typed[start]];
-    terms.push(runs.map((run, r) => Object.assign(run.map((word, i) =>
-      ({ word, prefix: (typing && i === run.length - 1) || (word.length >= 3 && /^[a-z]+$/.test(word)) })), { synonym: r > 0 })));
-    start = end + 1;
+function supplierInfo(href) {
+  if (!href) return null;
+  try {
+    const host = new URL(href).hostname.toLowerCase().replace(/^(?:www|shop)\./, "");
+    const found = SUPPLIER_HOSTS.get(host) || (() => {
+      const parts = host.split(".");
+      const domain = parts.length >= 2 ? parts.slice(-2).join(".") : host;
+      return SUPPLIER_HOSTS.get(domain) || (parts.length >= 2 ? { text: parts[parts.length - 2] } : { text: host });
+    })();
+    return { text: found.text, words: found.words || searchWords(found.text) };
+  } catch {
+    return null;
   }
-  return terms;
 }
 
-// The first of a term's runs found in the words: the spelling typed, then its synonyms.
-const runIn = (term, words) => term.find((run) => words.some((_, at) => run.every(({ word, prefix }, i) =>
-  words[at + i] === word || (prefix && words[at + i]?.startsWith(word)))));
-
-// A spelling suggestion changes one letter or one adjacent transposition in an alphabetic word.
-function nearbySpelling(a, b) {
-  if (!/^[a-z]{4,}$/.test(a) || !/^[a-z]{4,}$/.test(b) || Math.abs(a.length - b.length) > 1) return false;
-  if (a.length === b.length) {
-    const differences = [...a].flatMap((letter, i) => letter === b[i] ? [] : [i]);
-    return differences.length === 1 || (differences.length === 2 && differences[1] === differences[0] + 1
-      && a[differences[0]] === b[differences[1]] && a[differences[1]] === b[differences[0]]);
-  }
-  const [short, long] = a.length < b.length ? [a, b] : [b, a];
-  let at = 0;
-  while (at < short.length && short[at] === long[at]) at++;
-  return short.slice(at) === long.slice(at + 1);
+function modelStem(file) {
+  const base = stepLocation(file).file.split("/").at(-1) || "";
+  return base.replace(/\.(?:step|stp|glb|gltf|dxf|stl|obj)$/i, "");
 }
 
-export function termsMatch(terms, words) {
-  return terms.length > 0 && terms.every((term) => runIn(term, words));
+function classifyAlias(alias) {
+  if (ASIN_RE.test(alias)) return "asin";
+  if (/[\/_]/.test(alias) || CAD_SLUG_RE.test(alias)) return "cadAlias";
+  return "alias";
 }
 
-// Canonical names put the object before variant suffixes. A supplier code can
-// occupy the opening segment; its descriptive segment names the object instead.
-function objectName(description) {
-  const segments = String(description || "").replace(/\([^)]*\)/g, "").split(/\s*·\s*/);
-  return segments.find(segment => /^[a-z]+$/i.test(segment.trim().split(/\s+/).at(-1))) || segments[0];
-}
-
-// The final noun names a compound's object: a regulator inlet tube is a tube.
-// Conjoined objects and an assembly's constituent noun retain their identities.
-function objectSubjects(name) {
-  return [...new Set(String(name || "").split(/\s+(?:and|&)\s+/i).flatMap(clause => {
-    const words = searchWords(clause);
-    const last = words.at(-1);
-    return last === "assembly" ? words.slice(-2) : words.slice(-1);
-  }))];
-}
-
-const sameWords = (a, b) => a.length === b.length && a.every((word, i) => word === b[i]);
-const wholeRunIn = (run, words) => words.some((_, at) => run.every(({ word }, i) => words[at + i] === word));
-
-// What search reads, built once per served catalog. A material is found by its
-// own names first, then by the listing it is bought as, then by its model
-// files. Stock and supplies have no part number of their own; their ledger
-// lines, costed on the parts and assemblies that use them, are results too.
+// What search reads, built once per served catalog. Each material is indexed across
+// separate fields so unrelated strings never bridge across field boundaries.
 const searchIndexes = new WeakMap();
 function searchIndex(catalog) {
   if (searchIndexes.has(catalog)) return searchIndexes.get(catalog);
   const direct = catalog.costs?.direct || {};
-  const asin = (href) => href?.match(/\/dp\/([A-Z0-9]{10})/)?.[1] || "";
+  const asinFromHref = (href) => href?.match(/\/dp\/([A-Z0-9]{10})/i)?.[1] || "";
+
+  // Reverse BOM bindings attach each item's own placements and direct bodies to its material.
+  const placementsById = new Map();
+  const bodiesById = new Map();
+  for (const parent of catalog.materials || []) {
+    for (const item of parent.bom?.items || []) {
+      const target = item.material;
+      if (!target) continue;
+      if (item.placements?.length) {
+        let pSet = placementsById.get(target);
+        if (!pSet) { pSet = new Set(); placementsById.set(target, pSet); }
+        let bSet = bodiesById.get(target);
+        if (!bSet) { bSet = new Set(); bodiesById.set(target, bSet); }
+        for (const p of item.placements) {
+          if (p.label) pSet.add(p.label);
+          for (const b of p.bodies || []) bSet.add(b);
+        }
+      }
+      if (item.bodies?.length) {
+        let bSet = bodiesById.get(target);
+        if (!bSet) { bSet = new Set(); bodiesById.set(target, bSet); }
+        for (const b of item.bodies) bSet.add(b);
+      }
+    }
+  }
+
   const materials = (catalog.materials || []).map((material) => {
     const primary = objectName(material.description);
-    const aliases = (material.aliases || []).map(alias => ({ name: alias, words: searchWords(alias) }));
+    const descriptionWords = searchWords(material.description);
+    const shortNameWords = material.shortName ? searchWords(material.shortName) : [];
+    const manufacturerWords = searchWords(material.manufacturer_number);
+    const fields = [];
+    const pushField = (field, label, weight, text, extra = null) => {
+      const words = searchWords(text);
+      if (words.length) fields.push({ field, label, weight, words, text, ...(extra || {}) });
+    };
+
+    const descField = { field: "description", label: "Name", weight: 10, words: descriptionWords, text: material.description };
+    if (descriptionWords.length) fields.push(descField);
+    if (material.shortName) pushField("shortName", "Short name", 9, material.shortName);
+    pushField("id", "Part number", 10, material.id, { idField: true });
+    const hsmNum = String(material.id || "").match(/^HSM-(\d+)$/i);
+    if (hsmNum) {
+      fields.push({
+        field: "idNumber", label: "Part number", weight: 7,
+        words: [String(Number(hsmNum[1]))], text: material.id, idField: true,
+      });
+    }
+    if (material.manufacturer_number) pushField("manufacturer", "Manufacturer number", 10, material.manufacturer_number);
+
+    const humanAliases = [];
+    const proseAliases = [];
+    const asins = [];
+    const seenAsin = new Set();
+
+    for (const alias of material.aliases || []) {
+      const kind = classifyAlias(alias);
+      const words = searchWords(alias);
+      if (!words.length) continue;
+      if (kind === "asin") {
+        const upper = alias.toUpperCase();
+        if (!seenAsin.has(upper)) {
+          seenAsin.add(upper);
+          asins.push(words);
+          fields.push({ field: "asin", label: "ASIN", weight: 6, words, text: upper });
+        }
+      } else if (kind === "alias") {
+        humanAliases.push(words);
+        fields.push({ field: "alias", label: "Also called", weight: 7, words, text: alias });
+        if ((/\s/.test(alias) || /^[a-z]+$/i.test(alias)) && !/\b(for|from|to|with)\b/i.test(alias)) {
+          proseAliases.push(alias);
+        }
+      } else {
+        fields.push({ field: "cadAlias", label: "Also called", weight: 3.5, words, text: alias });
+      }
+    }
+
+    const placementLabels = new Set();
+    for (const label of placementsById.get(material.id) || []) {
+      placementLabels.add(label.toLowerCase());
+      pushField("placement", "Installed as", 7, label);
+    }
+
+    const seenBodyLabel = new Set();
+    const seenBodyLeaf = new Set();
+    for (const rawBody of bodiesById.get(material.id) || []) {
+      const leaf = instanceBody(rawBody).split("/").at(-1);
+      if (!leaf || GENERIC_BODY_RE.test(leaf)) continue;
+      const cleanLabel = instanceLabel(leaf);
+      const cleanKey = cleanLabel.toLowerCase();
+      if (!placementLabels.has(cleanKey) && !seenBodyLabel.has(cleanKey)) {
+        seenBodyLabel.add(cleanKey);
+        pushField("location", "Location", 4.5, cleanLabel);
+      }
+      const leafKey = leaf.toLowerCase();
+      if (!seenBodyLeaf.has(leafKey)) {
+        seenBodyLeaf.add(leafKey);
+        const leafWords = searchWords(leaf);
+        const cleanWords = searchWords(cleanLabel);
+        if (leafWords.length && !sameWords(leafWords, cleanWords)) {
+          fields.push({ field: "location", label: "Location", weight: 4.5, words: leafWords, text: leaf });
+        }
+      }
+    }
+
+    const seenSuppliers = new Set();
+    const seenListings = new Set();
+    const seenStocks = new Set();
+    for (const element of direct[material.id]?.elements || []) {
+      if (element.kind === "price") {
+        if (element.label && !seenListings.has(element.label)) {
+          seenListings.add(element.label);
+          pushField("listing", "Supplier listing", 3, element.label);
+        }
+        const code = asinFromHref(element.href);
+        if (code && !seenAsin.has(code.toUpperCase())) {
+          seenAsin.add(code.toUpperCase());
+          const codeWords = searchWords(code);
+          asins.push(codeWords);
+          fields.push({ field: "asin", label: "ASIN", weight: 5, words: codeWords, text: code.toUpperCase() });
+        }
+        const supplier = supplierInfo(element.href);
+        if (supplier && supplier.words.length && !seenSuppliers.has(supplier.text)) {
+          seenSuppliers.add(supplier.text);
+          fields.push({ field: "supplier", label: "Supplier", weight: 4, words: supplier.words, text: supplier.text });
+        }
+      } else if (element.kind === "stock") {
+        if (element.label && !seenStocks.has(element.label)) {
+          seenStocks.add(element.label);
+          pushField("stock", "Stock", 2.5, element.label);
+        }
+        const code = asinFromHref(element.href);
+        if (code && !seenAsin.has(code.toUpperCase())) {
+          seenAsin.add(code.toUpperCase());
+          const codeWords = searchWords(code);
+          asins.push(codeWords);
+          fields.push({ field: "asin", label: "ASIN", weight: 5, words: codeWords, text: code.toUpperCase() });
+        }
+        const supplier = supplierInfo(element.href);
+        if (supplier && supplier.words.length && !seenSuppliers.has(supplier.text)) {
+          seenSuppliers.add(supplier.text);
+          fields.push({ field: "supplier", label: "Supplier", weight: 4, words: supplier.words, text: supplier.text });
+        }
+      }
+    }
+
+    const seenStems = new Set();
+    for (const model of material.models || []) {
+      const stem = modelStem(model.file);
+      if (stem && !seenStems.has(stem)) {
+        seenStems.add(stem);
+        pushField("model", "Model", 1.5, stem);
+      }
+    }
+
     return {
       material,
-      primary: searchWords(primary),
+      descField,
+      descriptionWords,
+      shortNameWords,
       subjects: objectSubjects(primary),
-      aliasSubjects: [...new Set(aliases.filter(({ name }) => !/[\/_]/.test(name)
-        && (/\s/.test(name) || /^[a-z]+$/i.test(name)) && !/\b(for|from|to|with)\b/i.test(name))
-        .flatMap(({ name }) => objectSubjects(objectName(name))))],
-      names: [searchWords(material.description), ...aliases.map(alias => alias.words)],
-      manufacturer: searchWords(material.manufacturer_number),
-      fields: [
-        { weight: 6, words: searchWords(material.description) },
-        { weight: 6, words: searchWords([material.id, material.manufacturer_number].join(" ")) },
-        ...aliases.map(alias => ({ weight: 4, words: alias.words })),
-        { weight: 2, words: searchWords((direct[material.id]?.elements || []).filter((element) => element.kind === "price")
-          .map((element) => `${element.label} ${asin(element.href)}`).join(" ")) },
-        { weight: 1, words: searchWords((material.models || []).map((model) => model.file).join(" ")) },
-      ],
+      shortSubjects: material.shortName ? objectSubjects(objectName(material.shortName)) : [],
+      aliasSubjects: [...new Set(proseAliases.flatMap((name) => objectSubjects(objectName(name))))],
+      humanAliases,
+      manufacturer: manufacturerWords,
+      asins,
+      fields,
     };
   });
+
   const lines = new Map();
-  for (const [id, cost] of Object.entries(direct)) for (const element of cost.elements || []) {
-    if (!["price", "stock", "supplies"].includes(element.kind)) continue;
-    const line = lines.get(element.label) || { label: element.label, href: element.href || null, kinds: new Set(), holders: [] };
-    line.kinds.add(element.kind);
-    line.holders.push({ id, usd: element.usd || 0 });
-    lines.set(element.label, line);
+  for (const [id, cost] of Object.entries(direct)) {
+    for (const element of cost.elements || []) {
+      if (!["price", "stock", "supplies"].includes(element.kind)) continue;
+      const line = lines.get(element.label) || { label: element.label, href: element.href || null, kinds: new Set(), holders: [] };
+      line.kinds.add(element.kind);
+      line.holders.push({ id, usd: element.usd || 0 });
+      lines.set(element.label, line);
+    }
   }
   const index = {
     materials,
-    lines: [...lines.values()].filter((line) => !line.kinds.has("price")).map((line) => ({
-      ...line, holders: line.holders.sort((a, b) => b.usd - a.usd), words: searchWords(`${line.label} ${asin(line.href)}`),
-    })),
+    lines: [...lines.values()].filter((line) => !line.kinds.has("price")).map((line) => {
+      const lineFields = [];
+      const labelWords = searchWords(line.label);
+      if (labelWords.length) lineFields.push({ field: "line", label: "Stock and supplies", weight: 2, words: labelWords, text: line.label });
+      const code = asinFromHref(line.href);
+      if (code) lineFields.push({ field: "asin", label: "ASIN", weight: 5, words: searchWords(code), text: code.toUpperCase() });
+      const supplier = supplierInfo(line.href);
+      if (supplier && supplier.words.length) lineFields.push({ field: "supplier", label: "Supplier", weight: 4, words: supplier.words, text: supplier.text });
+      return { ...line, holders: line.holders.sort((a, b) => b.usd - a.usd), words: labelWords, fields: lineFields };
+    }),
   };
   searchIndexes.set(catalog, index);
   return index;
@@ -188,34 +313,89 @@ function searchIndex(catalog) {
 // Search favors the named object, complete names and identifiers over incidental
 // mentions in connected parts, aliases, supplier listings and model paths.
 export function searchCatalog(catalog, query) {
-  const terms = searchTerms(query);
-  if (!catalog || !terms.length) return [];
+  const rawQuery = String(query ?? "").trim();
+  const parsed = parseQuery(rawQuery);
+  if (!catalog || !parsed.terms.length) return [];
   const index = searchIndex(catalog), hits = [];
-  const id = String(query).trim().replace(/^hsm[-\s]*0*(\d+)$/i, (_, number) => "HSM-" + number.padStart(4, "0"));
-  const identified = index.materials.find(({ material }) => material.id === id);
-  if (identified) return [{ material: identified.material, score: Number.MAX_SAFE_INTEGER }];
-  const scored = (fields) => {
-    const matches = terms.map(term => Math.max(0, ...fields.map(({ weight, words }) => {
-      const run = runIn(term, words);
-      return run ? weight + (wholeRunIn(run, words) ? 1 : 0) - (run.synonym ? 0.5 : 0) : 0;
-    })));
-    return matches.every(Boolean) ? matches.reduce((a, b) => a + b, 0) : 0;
-  };
-  const queryWords = searchWords(query);
-  const subjectMatch = subjects => subjects.length ? subjects.filter(subject => terms.some(term => runIn(term, [subject]))).length / subjects.length : 0;
-  for (const entry of index.materials) {
-    let score = scored(entry.fields);
-    if (!score) continue;
-    score += Math.max(12 * subjectMatch(entry.subjects), 6 * subjectMatch(entry.aliasSubjects));
-    if (entry.names.some(words => sameWords(queryWords, words))) score += 20;
-    if (entry.manufacturer.length && sameWords(queryWords, entry.manufacturer)) score += 100;
-    hits.push({ material: entry.material, score });
+
+  const hsmMatch = rawQuery.match(/^hsm[-\s]*(\d+)$/i);
+  if (hsmMatch) {
+    const rawDigits = hsmMatch[1];
+    const canonical = "HSM-" + String(Number(rawDigits)).padStart(4, "0");
+    if (rawDigits.startsWith("0") && rawDigits.length < 4) {
+      const prefixHits = [];
+      for (const { material } of index.materials) {
+        if (material.id === canonical) {
+          prefixHits.push({ material, score: Number.MAX_SAFE_INTEGER });
+        } else {
+          const idMatch = material.id.match(/^HSM-(\d+)$/i);
+          if (idMatch && idMatch[1].startsWith(rawDigits)) {
+            prefixHits.push({ material, score: 1000 - Number(idMatch[1]) });
+          }
+        }
+      }
+      if (prefixHits.length) {
+        return prefixHits.sort((a, b) => b.score - a.score || a.material.id.localeCompare(b.material.id));
+      }
+    } else {
+      const identified = index.materials.find(({ material }) => material.id === canonical);
+      if (identified) return [{ material: identified.material, score: Number.MAX_SAFE_INTEGER }];
+    }
   }
+
+  const { terms, queryWords, joinedPairs } = parsed;
+  const subjectMatch = (subjects) => {
+    if (!subjects.length) return 0;
+    let matched = 0;
+    for (const subject of subjects) {
+      const ok = terms.some((term) => {
+        const m = matchTerm(term, [subject]);
+        return m && (m.kind === "exact" || m.kind === "compound");
+      }) || joinedPairs.some((pair) => pair.joined === subject);
+      if (ok) matched++;
+    }
+    return matched / subjects.length;
+  };
+
+  for (const entry of index.materials) {
+    const result = scoreFields(parsed, entry.fields);
+    if (!result.score) continue;
+    let score = result.score;
+    score += Math.max(
+      12 * subjectMatch(entry.subjects),
+      6 * subjectMatch(entry.aliasSubjects),
+      6 * subjectMatch(entry.shortSubjects),
+    );
+    if (sameWords(queryWords, entry.descriptionWords)
+      || (entry.shortNameWords.length && sameWords(queryWords, entry.shortNameWords))) {
+      score += 24;
+    } else if (entry.humanAliases.some((words) => sameWords(queryWords, words))) {
+      score += 20;
+    }
+    if (entry.manufacturer.length && sameWords(queryWords, entry.manufacturer)) score += 100;
+    if (entry.asins.some((words) => sameWords(queryWords, words))) score += 80;
+
+    let matchedOn = null;
+    if (!result.matchedFields.every((m) => m.field.field === "description")) {
+      let bestOther = null;
+      for (const m of result.matchedFields) {
+        if (m.field.field === "description" || !m.field.text) continue;
+        if (!bestOther || m.pts > bestOther.pts || (m.pts === bestOther.pts && m.weight > bestOther.weight)) {
+          bestOther = m;
+        }
+      }
+      if (bestOther) matchedOn = { field: bestOther.field.field, label: bestOther.field.label, text: bestOther.field.text };
+    }
+    hits.push({ material: entry.material, score, ...(matchedOn ? { matchedOn } : {}) });
+  }
+
   const found = new Set(hits.map((hit) => hit.material.id));
   for (const line of index.lines) {
-    const score = line.holders.every((holder) => found.has(holder.id)) ? 0 : scored([{ weight: 2, words: line.words }]);
-    if (score) hits.push({ line, score });
+    if (line.holders.every((holder) => found.has(holder.id))) continue;
+    const result = scoreFields(parsed, line.fields);
+    if (result.score) hits.push({ line, score: result.score });
   }
+
   const compare = (a, b) => b.score - a.score || !!a.line - !!b.line
     || (a.material?.description || a.line?.label || "").localeCompare(b.material?.description || b.line?.label || "")
     || (a.material?.id || "").localeCompare(b.material?.id || "");
@@ -223,26 +403,49 @@ export function searchCatalog(catalog, query) {
 
   // With no complete match, retain nearby candidates explicitly as suggestions.
   // An unmatched remembered word stays visible; it never becomes a synonym.
+  const maxCorrections = terms.length >= 2 ? 2 : 1;
   for (const { material, fields } of index.materials) {
     let score = 0, matched = 0;
     const corrections = [], unmatched = [];
     for (const term of terms) {
-      const exact = fields.find(({ words }) => runIn(term, words));
-      if (exact) { score += exact.weight; matched++; continue; }
+      let bestExact = null;
+      for (const field of fields) {
+        const m = matchTerm(term, field.words);
+        if (!m) continue;
+        const pts = qualityScore(field.weight, m.kind, m.synonym);
+        if (!bestExact || pts > bestExact.pts) bestExact = { pts };
+      }
+      if (bestExact) { score += bestExact.pts; matched++; continue; }
+
       const typed = term[0];
-      const spelling = typed.length === 1 && fields.flatMap(({ words, weight }) =>
-        words.filter((word) => nearbySpelling(typed[0].word, word)).map((word) => ({ word, weight })))[0];
-      if (spelling) {
-        corrections.push({ from: typed[0].word, to: spelling.word });
-        score += spelling.weight - 0.5;
+      let bestSpell = null;
+      if (typed.length === 1 && /^[a-z]{4,}$/.test(typed[0].word)) {
+        const needle = typed[0].word;
+        for (const field of fields) {
+          for (const word of field.words) {
+            if (!nearbySpelling(needle, word)) continue;
+            const dist = editDistance(needle, word, 2);
+            if (!bestSpell || field.weight > bestSpell.weight
+              || (field.weight === bestSpell.weight && (dist < bestSpell.dist || (dist === bestSpell.dist && word < bestSpell.word)))) {
+              bestSpell = { word, weight: field.weight, dist };
+            }
+          }
+        }
+      }
+      if (bestSpell) {
+        corrections.push({ from: typed[0].word, to: bestSpell.word });
+        score += Math.max(0.1, bestSpell.weight - 1.0);
         matched++;
-      } else unmatched.push(typed.map(({ word }) => word).join(" "));
+      } else {
+        unmatched.push(typed.map(({ word }) => word).join(" "));
+      }
     }
-    if (corrections.length > 1 || unmatched.length > 1 || !matched) continue;
-    if (unmatched.length && (terms.length < 3 || matched < 2 || corrections.length)) continue;
+    if (!matched || corrections.length > maxCorrections || unmatched.length > 1) continue;
+    if (unmatched.length && (terms.length < 2 || corrections.length)) continue;
     hits.push({ material, score, match: "suggestion", corrections, unmatched });
   }
-  return hits.sort((a, b) => a.unmatched.length - b.unmatched.length || compare(a, b));
+  return hits.sort((a, b) => a.unmatched.length - b.unmatched.length
+    || a.corrections.length - b.corrections.length || compare(a, b));
 }
 
 export function searchMaterials(catalog, query) {

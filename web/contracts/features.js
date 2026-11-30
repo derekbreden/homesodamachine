@@ -1,4 +1,6 @@
 // Construction identities select existing triangle ranges in browsers and geometry tools.
+import { normalizeText, parseQuery, scoreFields, searchWords } from "./search-text.js";
+
 export const featureKey = (body, id) => `${body}::${id}`;
 export function splitFeatureKey(value) {
   const at = String(value || "").lastIndexOf("::");
@@ -8,7 +10,12 @@ export const instanceBody = (name) => String(name || "").replace(/\/\d+$/, "");
 export function instanceLabel(name) {
   const roles = { "wago-h": "Mains live Wago", "wago-g": "Mains earth Wago", "wago-n": "Mains neutral Wago" };
   const leaf = instanceBody(name).split("/").at(-1);
-  return roles[leaf] || leaf.replace(/[-_]+/g, " ").replace(/^./, s => s.toUpperCase());
+  if (roles[leaf]) return roles[leaf];
+  const valve = leaf.match(/^valve-v-([a-z])$/i) || leaf.match(/^v([a-z])-solenoid$/i);
+  if (valve) return `V-${valve[1].toUpperCase()} valve`;
+  const tee = leaf.match(/^tee-y-([a-z])$/i);
+  if (tee) return `Y-${tee[1].toUpperCase()} tee`;
+  return leaf.replace(/[-_]+/g, " ").replace(/^./, s => s.toUpperCase());
 }
 
 export function validFeatures(features, triangles) {
@@ -40,19 +47,48 @@ export function featureIndices(indices, feature) {
   return result;
 }
 
-export function matchFeatures(query, features) {
-  const normalize = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-  const needle = normalize(query.replace(/^feature\s*:\s*/i, ""));
+function featureFields(feature) {
+  const fields = [];
+  const push = (field, weight, text) => {
+    if (!text) return;
+    const words = searchWords(text);
+    if (words.length) fields.push({ field, weight, words, text });
+  };
+  push("label", 10, feature.label);
+  push("id", 8, feature.id);
+  push("key", 8, feature.key);
+  const relatedLabels = new Set([
+    ...(feature.relatedLabels || []),
+    ...(feature.related || []).map(instanceLabel),
+  ]);
+  for (const label of relatedLabels) push("relatedLabel", 6, label);
+  for (const raw of feature.related || []) push("related", 5, raw);
+  if (feature.body) {
+    push("bodyLabel", 2, instanceLabel(feature.body));
+    push("body", 2, feature.body);
+  }
+  return fields;
+}
+
+export function matchFeatures(query, features, options = {}) {
+  void options;
+  if (!Array.isArray(features) || !features.length) return [];
+  const cleaned = String(query ?? "").replace(/^\s*feature\s*:\s*/i, "").trim();
+  const needle = normalizeText(cleaned);
   if (!needle) return [];
-  const exact = features.filter(f => [f.key, f.id, f.label].some(s => normalize(s) === needle));
+  const exact = features.filter((f) => [f.key, f.id, f.label].some((s) => s && normalizeText(s) === needle));
   if (exact.length) return exact;
-  const words = needle.split(/\s+/).map(word =>
-    ({ grip: "handhold", grips: "handhold", handholds: "handhold" })[word] || word);
-  return features.filter(f => {
-    const haystack = normalize([f.body, f.id, f.label, ...(f.related || []),
-      ...(f.related || []).map(instanceLabel)].join(" "));
-    return words.every(word => haystack.includes(word));
-  });
+  const parsed = parseQuery(cleaned);
+  if (!parsed.terms.length) return [];
+  const hits = [];
+  for (const feature of features) {
+    const result = scoreFields(parsed, featureFields(feature));
+    if (result.score > 0) hits.push({ feature, score: result.score });
+  }
+  hits.sort((a, b) => b.score - a.score
+    || (a.feature.label || "").localeCompare(b.feature.label || "")
+    || (a.feature.key || "").localeCompare(b.feature.key || ""));
+  return hits.map((hit) => hit.feature);
 }
 
 export function objectFeatures(node, object) {

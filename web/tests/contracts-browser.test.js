@@ -28,7 +28,9 @@ const read = (rel) => fs.readFileSync(path.join(PUBLIC, rel), "utf8");
 // Every browser module that dispatches or listens for an hsm:* CustomEvent.
 const EVENT_MODULES = [
   "boot.js",
+  "js/site-search.js",
   "js/viewer/live.js",
+  "js/viewer/material-search.js",
   "js/viewer/component-picker.js",
   "js/viewer/edge-picker.js",
 ];

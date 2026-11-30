@@ -73,6 +73,8 @@ const routes = [
   { path: "/api/steps",           expect: 200, ct: "application/json" },
   { path: "/api/dxf",             expect: 200, ct: "application/json" },
   { path: "/api/documents",       expect: 200, ct: "application/json" },
+  { path: "/api/search-index",    expect: 200, ct: "application/json" },
+  { path: "/api/search?q=vk",     expect: 200, ct: "application/json" },
   { path: "/api/firebase-config", expect: 404 },
   { path: "/api/notifications", expect: 404 },
   { path: "/api/push/subscription", expect: 404 },
@@ -111,6 +113,8 @@ const routes = [
   // .js contracts are browser-imported; the .ts ones are builder-side.)
   { path: "/contracts/client-events.js", expect: 200, ct: "text/javascript" },
   { path: "/contracts/ws-frames.js",     expect: 200, ct: "text/javascript" },
+  { path: "/contracts/search-text.js",   expect: 200, ct: "text/javascript" },
+  { path: "/contracts/search.js",        expect: 200, ct: "text/javascript" },
 ];
 
 for (const r of routes) {

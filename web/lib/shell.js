@@ -210,10 +210,11 @@ export function renderNav({ active = null, searchQuery = "" } = {}) {
   return `<nav class="site-nav" id="site-nav" aria-label="Primary">
 ${iconItems}
   <form id="site-search" class="nav-search" role="search" action="/parts">
-    <button type="submit" aria-label="Search parts">
+    <button type="submit" aria-label="Search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="10.75" cy="10.75" r="5.75"/><path d="m15 15 4.5 4.5"/></svg>
     </button>
-    <input id="site-search-input" name="q" type="search" value="${escape(searchQuery)}" placeholder="Search parts" aria-label="Find a part or feature" aria-controls="site-search-results" autocomplete="off">
+    <input id="site-search-input" name="q" type="search" value="${escape(searchQuery)}" placeholder="Search parts, locations, guides…" aria-label="Search parts, locations, features, plates and guides" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-results" autocomplete="off">
+    <kbd class="nav-search-kbd" aria-hidden="true">/</kbd>
     <p id="site-search-status" class="nav-search-status" role="status"></p>
     <div id="site-search-results" class="nav-search-results" role="region" aria-label="Search results" hidden></div>
   </form>

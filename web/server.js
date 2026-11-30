@@ -20,6 +20,7 @@ import { mountBuildRoutes } from "./lib/build.js";
 import { mountUpdatesRoutes } from "./lib/updates.js";
 import { mountChangesRoutes } from "./lib/changes.js";
 import { mountLatestRoutes } from "./lib/latest.js";
+import { mountSearchRoutes } from "./lib/search-routes.js";
 import { mountStyleGuideRoutes } from "./lib/style-guide.js";
 import { mountFirmwareRoutes } from "./lib/firmware.js";
 import { mountEvents } from "./lib/events.js";
@@ -215,6 +216,7 @@ export async function start({ port, hardwareDir, apns, now } = {}) {
     carry: deployed,
   });
   mountLatestRoutes(app, { changesDir: CHANGES_DIR, changes, updatesDir: UPDATES_DIR, publicDir: LANDING_PUBLIC });
+  mountSearchRoutes(app, { hardwareDir: HARDWARE_DIR, repoRoot: REPO_ROOT, store, pointersPath, changes });
   mountStyleGuideRoutes(app, { hardwareDir: HARDWARE_DIR });
   mountFirmwareRoutes(app, { commit });
   attachSubscribe(app, pool);
