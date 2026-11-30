@@ -230,4 +230,20 @@ func runFirmwareChecks(_ check: (Bool, String) -> Void) {
           && legacyManifest?.releaseNotes == nil && legacyManifest?.estimatedMinutes == nil
           && legacyManifest?.images.first?.estimatedSeconds == nil,
           "FirmwareManifest decodes legacy manifests without release notes or ETA fields")
+
+    // Update badge dismissal matches both full manifest commit and faucet short availVersion,
+    // and reappears when a newer release commit is published.
+    let c1Tokens = UpdateBadgePolicy.releaseTokens(commit: "c48bd01d0e0fdf613a2dec6580e586009605df47")
+    let faucetC1Tokens = UpdateBadgePolicy.releaseTokens(commit: nil, availVersion: "2026.11.29 c48bd01d")
+    let c2Tokens = UpdateBadgePolicy.releaseTokens(commit: "99999999deadbeef000000000000000000000000")
+    check(UpdateBadgePolicy.shouldShowBadge(updateAvailable: true, releaseTokens: c1Tokens, dismissedTokens: []),
+          "An available update shows the badge before dismissal")
+    check(!UpdateBadgePolicy.shouldShowBadge(updateAvailable: true, releaseTokens: c1Tokens, dismissedTokens: c1Tokens),
+          "Dismissing an update clears the badge for that release")
+    check(!UpdateBadgePolicy.shouldShowBadge(updateAvailable: true, releaseTokens: faucetC1Tokens, dismissedTokens: c1Tokens),
+          "A dismissed manifest commit stays dismissed when the faucet reports the same short availVersion")
+    check(UpdateBadgePolicy.shouldShowBadge(updateAvailable: true, releaseTokens: c2Tokens, dismissedTokens: c1Tokens),
+          "A newer published commit brings the update badge back")
+    check(!UpdateBadgePolicy.shouldShowBadge(updateAvailable: false, releaseTokens: c2Tokens, dismissedTokens: []),
+          "No badge is shown when the machine is up to date")
 }

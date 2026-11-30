@@ -28,6 +28,7 @@ struct SettingsHomeView: View {
                     SettingsRow(
                         title: "Software Update",
                         detail: firmwareCatalog.hasUpdateAvailable(for: ble) ? "Update available" : nil,
+                        badge: firmwareCatalog.hasPendingUpdateBadge(for: ble) ? 1 : 0,
                         icon: "arrow.down.circle"
                     ) { nav.push(.update) }
                     RowDivider()

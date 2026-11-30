@@ -116,6 +116,12 @@ struct SoftwareUpdateView: View {
             title("Couldn’t check for updates")
             Note("Connect this device to the internet and try again.")
             ActionButton(title: "Check again") { Task { await check() } }
+            if catalog.hasPendingUpdateBadge(for: ble) {
+                ActionButton(title: "Not now", primary: false) {
+                    catalog.dismissUpdateBadge(for: ble)
+                    done()
+                }
+            }
         } else {
             verdict
         }
@@ -161,6 +167,12 @@ struct SoftwareUpdateView: View {
             if !a.unknown.isEmpty { Note(unheard(a.unknown)) }
             ActionButton(title: "Update now") { install(a.behind) }
                 .disabled(!ble.linked)
+            if catalog.hasPendingUpdateBadge(for: ble) {
+                ActionButton(title: "Not now", primary: false) {
+                    catalog.dismissUpdateBadge(for: ble)
+                    done()
+                }
+            }
             if !ble.linked {
                 Note(remoteAccess ? "Can’t reach your machine right now. Check Wi-Fi or move closer."
                                   : "Bring your device near the machine to install it.")
@@ -171,6 +183,12 @@ struct SoftwareUpdateView: View {
                             : (remoteAccess ? "Can’t reach your machine right now. Check Wi-Fi or move closer."
                                             : "Bring your device near the machine to check it."))
             if ble.linked { ActionButton(title: "Check again") { Task { await check() } } }
+            if catalog.hasPendingUpdateBadge(for: ble) {
+                ActionButton(title: "Not now", primary: false) {
+                    catalog.dismissUpdateBadge(for: ble)
+                    done()
+                }
+            }
         case .nothingPublished:
             title("No updates for this machine")
             Note("Nothing is published for this machine’s software.")

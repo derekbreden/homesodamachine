@@ -46,6 +46,11 @@ final class FirmwareCatalog {
     @ObservationIgnored private var payloads: [String: Data] = [:]
     @ObservationIgnored private var lastRefreshedAt: Date?
 
+    private static let dismissedBadgesDefaultsKey = "dismissedUpdateBadges"
+    /// Per-machine dismissed release tokens, observed so tapping "Not now"
+    /// clears the Settings tab & Software Update row badges immediately.
+    private var dismissedByUnit: [String: Set<String>] = FirmwareCatalog.loadDismissedBadges()
+
     func refreshIfStale(maxAge: TimeInterval = 300) async {
         guard !loading else { return }
         if let last = lastRefreshedAt, Date().timeIntervalSince(last) < maxAge, manifest != nil { return }
@@ -58,6 +63,65 @@ final class FirmwareCatalog {
         guard let manifest else { return false }
         let published = manifest.images(for: machine.model)
         return UpdateAssessment(published: published, versions: ble.machineVersions, model: machine.model).verdict == .updateAvailable
+    }
+
+    /// True when an update is available and the user has not dismissed the badge
+    /// for this release on the active machine.
+    func hasPendingUpdateBadge(for ble: BLEManager) -> Bool {
+        let available = hasUpdateAvailable(for: ble)
+        guard available, let unitKey = badgeUnitKey(for: ble) else { return false }
+        let tokens = currentReleaseTokens(for: ble)
+        let dismissed = dismissedByUnit[unitKey] ?? []
+        return UpdateBadgePolicy.shouldShowBadge(
+            updateAvailable: true,
+            releaseTokens: tokens,
+            dismissedTokens: dismissed
+        )
+    }
+
+    /// Clears the red update badge for the currently offered release on this machine
+    /// while leaving the quiet "Update available" detail text on the Software Update row.
+    func dismissUpdateBadge(for ble: BLEManager) {
+        guard let unitKey = badgeUnitKey(for: ble) else { return }
+        let tokens = currentReleaseTokens(for: ble)
+        guard !tokens.isEmpty else { return }
+        var updated = dismissedByUnit
+        updated[unitKey] = tokens
+        dismissedByUnit = updated
+        Self.saveDismissedBadges(updated)
+    }
+
+    private func badgeUnitKey(for ble: BLEManager) -> String? {
+        guard !ble.demoMode, let machine = ble.current else { return nil }
+        let unit = machine.unit.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
+        return unit.isEmpty ? machine.id : unit
+    }
+
+    private func currentReleaseTokens(for ble: BLEManager) -> Set<String> {
+        let behind: [FirmwareImage]
+        if let manifest, let machine = ble.current, machine.supported {
+            let published = manifest.images(for: machine.model)
+            behind = UpdateAssessment(published: published, versions: ble.machineVersions, model: machine.model).behind
+        } else {
+            behind = []
+        }
+        var tokens = UpdateBadgePolicy.releaseTokens(commit: manifest?.commit, behind: behind)
+        if tokens.isEmpty && ble.directOtaStatus?.updateAvailable == true {
+            tokens.insert("pending-direct-ota")
+        }
+        return tokens
+    }
+
+    private static func loadDismissedBadges() -> [String: Set<String>] {
+        guard let raw = UserDefaults.standard.dictionary(forKey: dismissedBadgesDefaultsKey) as? [String: [String]] else {
+            return [:]
+        }
+        return raw.mapValues { Set($0) }
+    }
+
+    private static func saveDismissedBadges(_ map: [String: Set<String>]) {
+        let encoded = map.mapValues { Array($0).sorted() }
+        UserDefaults.standard.set(encoded, forKey: dismissedBadgesDefaultsKey)
     }
 
     func refresh() async {

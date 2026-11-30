@@ -282,7 +282,7 @@ extension AppShell {
     /// chosen; a system without disabled tabs refuses the choice instead.
     @ViewBuilder fileprivate var tabs: some View {
         let selection = Binding(get: { nav.tab }, set: { nav.select($0) })
-        let updateBadge = firmwareCatalog.hasUpdateAvailable(for: ble) ? 1 : 0
+        let updateBadge = firmwareCatalog.hasPendingUpdateBadge(for: ble) ? 1 : 0
         if #available(iOS 18.4, *) {
             TabView(selection: selection) {
                 Tab(AppTab.machine.title, systemImage: AppTab.machine.icon, value: AppTab.machine) {
@@ -678,6 +678,7 @@ struct SettingsRow: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     let title: String
     var detail: String?
+    var badge: Int = 0
     var icon: String?
     let action: () -> Void
 
@@ -693,8 +694,21 @@ struct SettingsRow: View {
                 textLayout {
                     Text(title).font(.body)
                     if !typeSize.isAccessibilitySize { Spacer(minLength: 12) }
-                    if let detail { Text(detail).font(.subheadline).foregroundStyle(Theme.textSecondary) }
+                    if let detail {
+                        Text(detail).font(.subheadline).foregroundStyle(Theme.textSecondary)
+                            .lineLimit(1)
+                    }
                 }.frame(maxWidth: .infinity, alignment: .leading)
+                if badge > 0 {
+                    Text("\(badge)")
+                        .font(.caption.weight(.bold)).monospacedDigit()
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 6)
+                        .frame(minWidth: 22, minHeight: 22)
+                        .background(Color.red, in: Capsule())
+                        .fixedSize()
+                        .accessibilityLabel("\(badge) pending")
+                }
                 Image(systemName: "chevron.right").font(.caption.weight(.semibold))
                     .dynamicTypeSize(...DynamicTypeSize.xxxLarge).foregroundStyle(Theme.textSecondary)
                     .accessibilityHidden(true)

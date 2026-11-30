@@ -272,3 +272,46 @@ struct UpdateAssessment: Equatable {
         return there > here ? .behind : .current
     }
 }
+
+/// Normalizes release identifiers (full manifest commit, short faucet availVersion,
+/// or behind-image versions) into a comparable token set so dismissing an update
+/// badge on a machine stays dismissed across manifest and faucet checks until a
+/// newer release publishes.
+enum UpdateBadgePolicy {
+    static func releaseTokens(commit: String?, availVersion: String? = nil, behind: [FirmwareImage] = []) -> Set<String> {
+        var tokens: Set<String> = []
+        if let raw = commit?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(), !raw.isEmpty {
+            tokens.insert(raw)
+            let short = String(raw.prefix(8))
+            if short.count >= 7 { tokens.insert(short) }
+        }
+        if let raw = availVersion?.trimmingCharacters(in: .whitespacesAndNewlines).lowercased(), !raw.isEmpty {
+            tokens.insert(raw)
+            if let last = raw.split(separator: " ").last.map(String.init), !last.isEmpty {
+                let clean = last.trimmingCharacters(in: CharacterSet(charactersIn: "+"))
+                if clean.count >= 7 {
+                    tokens.insert(clean)
+                    tokens.insert(String(clean.prefix(8)))
+                }
+            }
+        }
+        if tokens.isEmpty && !behind.isEmpty {
+            let sig = behind
+                .map { "\($0.target):\($0.version ?? ""):\($0.artCrc32 ?? 0)" }
+                .sorted()
+                .joined(separator: "|")
+            if !sig.isEmpty { tokens.insert(sig) }
+        }
+        return tokens
+    }
+
+    static func shouldShowBadge(
+        updateAvailable: Bool,
+        releaseTokens: Set<String>,
+        dismissedTokens: Set<String>
+    ) -> Bool {
+        guard updateAvailable else { return false }
+        guard !releaseTokens.isEmpty else { return true }
+        return releaseTokens.isDisjoint(with: dismissedTokens)
+    }
+}
