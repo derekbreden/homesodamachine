@@ -1,0 +1,133 @@
+{
+  "views": [
+    {
+      "name": "eave-section",
+      "caption": "East eave cross-section at Y=323.8: thin 1.4 mm outer lip and 90° inner step replaced by a solid inward-sloping eave ramp and 45° chamfered trough.",
+      "before": "eave-section-before.webp",
+      "after": "eave-section-after.webp",
+      "width": 1200,
+      "height": 900,
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          99.50391990679367,
+          292.50557474299933,
+          260.0243902956089
+        ],
+        "target": [
+          91,
+          323.8,
+          250.5
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 0.21018303309891664,
+        "far": 452.7802290287716,
+        "aspect": 1.3333333333333333,
+        "section": {
+          "at": [
+            91,
+            323.8,
+            250.5
+          ],
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "removes": "the side the normal points to"
+        }
+      },
+      "highlight": [],
+      "ghost": [],
+      "only": [
+        "cold-core/foam-cap-lid-top"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "19fc2d403f24c29b13c7612d195306182f99f9411180f5e6484e33a4e4d60d27",
+          "commit": "8e29efb8e31c8014d78a46e17b9fdebee0e82be6",
+          "taken": "2026-11-30T02:14:52.574Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "a67f4790e19282d97683f48fc10e2040c2a6bfbb903d4a32c2597e2984911b68",
+          "commit": "321c142d5325017b99dfe102f9de95533e4e1bbc",
+          "published": true
+        }
+      },
+      "changed": [
+        "cold-core/foam-cap-lid-top"
+      ],
+      "withinMeshing": []
+    },
+    {
+      "name": "west-hinge-step",
+      "caption": "West wing step, transverse trough and PCB berm: 45° front taper, narrow-apex chamfered V-trough (2.85–3.05 mm floor) and chamfered 1.6 mm berm.",
+      "before": "west-hinge-step-before.webp",
+      "after": "west-hinge-step-after.webp",
+      "width": 1200,
+      "height": 900,
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          -122.72513860585244,
+          249.90159987061506,
+          299.5807540029087
+        ],
+        "target": [
+          -78,
+          290,
+          251
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 0.29146735099572824,
+        "far": 493.4223879771774,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [],
+      "ghost": [],
+      "only": [
+        "cold-core/foam-cap-lid-top"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "19fc2d403f24c29b13c7612d195306182f99f9411180f5e6484e33a4e4d60d27",
+          "commit": "8e29efb8e31c8014d78a46e17b9fdebee0e82be6",
+          "taken": "2026-11-30T02:14:52.574Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "a67f4790e19282d97683f48fc10e2040c2a6bfbb903d4a32c2597e2984911b68",
+          "commit": "321c142d5325017b99dfe102f9de95533e4e1bbc",
+          "published": true
+        }
+      },
+      "changed": [
+        "cold-core/foam-cap-lid-top"
+      ],
+      "withinMeshing": []
+    }
+  ]
+}
