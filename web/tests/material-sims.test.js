@@ -26,8 +26,8 @@ test("multi-event parts expose every attached simulation with part-specific defa
   assert.deepEqual(backTop.map((e) => e.sim.id).sort(), ["condensation", "drop-carry", "lid-watershed", "vk-hammer"]);
   const lid = simsForMaterial("HSM-0020");
   assert.deepEqual(lid.map((e) => e.sim.id).sort(), ["condensation", "lid-watershed", "snap-strain"]);
-  const liner = simsForMaterial("HSM-0590");
-  assert.deepEqual(liner.map((e) => e.sim.id), ["floor-drainage"]);
+  const frontBottom = simsForMaterial("HSM-0078");
+  assert.deepEqual(frontBottom.map((e) => e.sim.id).sort(), ["drop-carry", "floor-drainage"]);
   const stick = simsForMaterial("HSM-0589");
   assert.deepEqual(stick.map((e) => e.sim.id), ["floor-drainage"]);
   assert.equal(stick[0].binding.camera, "sump");

@@ -38,7 +38,7 @@ as:
 
 - `world X = 39.25 − bz` (`0.80 mm` FR4 spans `X 38.45..39.25 mm`; component face points `−X` west)
 - `world Y = 88.40 − bx` (lower blade `bx ∈ [−8.0, +8.0]` spans `Y 80.40..96.40 mm`; upper connector tab `bx ∈ [+8.0, +26.5]` spans `Y 61.90..80.40 mm`)
-- `world Z = 25.12 + by` (board spans `Z −2.88..+53.12 mm`, resting `0.30 mm` above the `Z −3.18 mm` solid TPU sump floor)
+- `world Z = 25.12 + by` (board spans `Z −2.88..+53.12 mm`, resting `0.30 mm` above the `Z −3.18 mm` monolithic PET-GF15 sump floor)
 
 | Zone / Ref | Part | Board `(x, y)` (mm) | World `(Y, Z)` (mm) | Role |
 |---|---|---|---|---|

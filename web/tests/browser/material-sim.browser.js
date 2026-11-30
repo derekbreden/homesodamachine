@@ -74,10 +74,10 @@ test("multi-event cold-core lid loads real CAD condensation map and switches to 
   }
 });
 
-test("drainage fluid sims rasterize real lid and TPU floor-liner CAD meshes cleanly", async () => {
+test("drainage fluid sims rasterize real lid and front-bottom floor CAD meshes cleanly", async () => {
   for (const [url, sim, scenarioClick] of [
     ["/parts#material:HSM-0020?view=sim", "lid-watershed", "fitting_burst"],
-    ["/parts#material:HSM-0590?view=sim", "floor-drainage", "under_comp_tilt"],
+    ["/parts#material:HSM-0078?view=sim&sim=floor-drainage", "floor-drainage", "under_comp_tilt"],
     ["/parts#material:HSM-0589?view=sim", "floor-drainage", "scupper_surge"],
   ]) {
     const { page, errors } = await openSimPage(url, sim);

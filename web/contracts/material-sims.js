@@ -101,11 +101,10 @@ export const SIMULATIONS = [
     title: "Scupper fall, floor basin & leak-stick trip",
     shortTitle: "Floor basin & leak trip",
     kind: "mesh",
-    summary: "246 mm scupper drop onto the 45° TPU aft wiper, 2D shallow-water flow on the published floor-liner mesh, post-collar margin, and HSM-0589 capacitive trip.",
+    summary: "246 mm scupper drop onto the monolithic PET-GF15 front-bay basin, 2D shallow-water flow on the published enclosure-front-bottom mesh, and HSM-0589 capacitive trip.",
     parts: [
-      { id: "HSM-0590", role: "TPU 90A basin slopes, 45° aft wiper & post collars", camera: "basin", scenario: "scupper_drip" },
+      { id: "HSM-0078", role: "Monolithic PET-GF15 basin slopes, sump & C-rails", camera: "basin", scenario: "scupper_drip" },
       { id: "HSM-0589", role: "Sealed capacitive comb immersion & 0.55 alarm trip", camera: "sump", scenario: "scupper_drip" },
-      { id: "HSM-0078", role: "Front-bay liner pocket & compressor post-bore margin", camera: "basin", scenario: "under_comp_tilt" },
     ],
   },
 ];
