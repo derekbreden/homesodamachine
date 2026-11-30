@@ -72,6 +72,9 @@ square wave to `J1.FREQ` for the ESP32 `PCNT` pulse counter:
 | 4 | `F` | `FREQ` | `J4` pin 6 (`IO27`, `PCNT` input) |
 | 5, 6 | — | `GND` (`SH1`/`SH2`) | SMD mechanical hold-down anchor tabs, stitched through FR4 |
 
+On the main board, `J4.IO23` is dead on batch 1 (an undrilled via) and has not been
+exercised on batch 2; see the [bench log](../pcba/bench-log.md#not-exercised-on-batch-2).
+
 Brush clear silicone conformal coating ([`B0FH22F8SB`](https://www.amazon.com/dp/B0FH22F8SB))
 over the upper active electronics zone (`by > +6 mm`, masking `J1`'s mating mouth)
 and the cut FR4 board edges (leaving the soldermask-sealed sensing combs bare for
