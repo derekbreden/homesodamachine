@@ -5760,6 +5760,12 @@
       "bytes": 20604,
       "sha256": "f8be3114c741570dd65317a867eca3d27c0e0feb2a33b7ef0436e9c4f33ed27f"
     },
+    "a6cc5ce66976e8f1eb8908be87796515f4f8ec78": {
+      "archive": "front-bottom-mark1-62bd95fe167b5458.zip",
+      "bytes": 2642695,
+      "offset": 74,
+      "sha256": "3d4779db7117b41d9aa04e31cf27e5cd4758eef8ce623abc5b3d4b0032c2851d"
+    },
     "a716daf3323d3ec537adccb33064f3c95514f417": {
       "archive": "legacy-print-4-5a0bc4e99ad5423d.zip",
       "offset": 111697112,
@@ -7145,6 +7151,12 @@
       "offset": 1020665789,
       "bytes": 338201,
       "sha256": "3fd336e3e44a32896bd0b76c13f11b91c74911308e81454ae670680c6b579cf7"
+    },
+    "cb851e3c80d55a7a778f027f5313685f0a85886d": {
+      "archive": "front-bottom-mark1-62bd95fe167b5458.zip",
+      "bytes": 37961848,
+      "offset": 2642843,
+      "sha256": "22d9b592b6624a1ae8897512b7da588d26962ce2b0eeb8141ec082553ef56790"
     },
     "cc78c9a329d9f5be5d81c96752f6cb2c601900e0": {
       "archive": "legacy-print-4-5a0bc4e99ad5423d.zip",
@@ -9336,6 +9348,8 @@
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-liner-pocket-mark1/2026-11-29-front-bottom-mark1-797fb707/2026-11-29-front-bottom-mark1-797fb707.gcode.3mf": "16802e76a90e7c758989855087d890c5ea2221ce",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-liner-pocket-mark1/2026-11-29-front-bottom-mark1-b96c5c34/2026-11-29-front-bottom-mark1-b96c5c34.3mf": "41bbd8232e1b5468bf9576d31cfbe99db397936b",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-liner-pocket-mark1/2026-11-29-front-bottom-mark1-b96c5c34/2026-11-29-front-bottom-mark1-b96c5c34.gcode.3mf": "2f92a63ddbf97fb4de42828fc4f315012c0e9932",
+    "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-petgf-basin-mark1/2026-11-29-front-bottom-mark1-abb487b0/2026-11-29-front-bottom-mark1-abb487b0.3mf": "a6cc5ce66976e8f1eb8908be87796515f4f8ec78",
+    "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-petgf-basin-mark1/2026-11-29-front-bottom-mark1-abb487b0/2026-11-29-front-bottom-mark1-abb487b0.gcode.3mf": "cb851e3c80d55a7a778f027f5313685f0a85886d",
     "hardware/printed-parts/enclosure/enclosure/support-bottom-gap/front-top-h2c-v18/2026-10-04-enclosure-front-top-flush-frame-h2c-v18-input.3mf": "7fdee04e0a1bcf37186cb0e630e3486c79d9707b",
     "hardware/printed-parts/enclosure/enclosure/support-bottom-gap/mark2-v2/2026-10-04-rc62-valve-frame-fit-mark2-v2-input.3mf": "61d9703060857159ef65d14852111ccefc55a1f2",
     "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-488b9c76/2026-11-29-floor-liner-mark2-488b9c76.3mf": "fc0cae189b259226e5068188b9d7d2f91a0b3ce2",

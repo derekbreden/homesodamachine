@@ -22,12 +22,12 @@
   },
   "first_layer_z_mm": 0.2,
   "inputs": {
-    "gcode": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-liner-pocket-mark1/2026-11-29-front-bottom-mark1-797fb707/2026-11-29-front-bottom-mark1-797fb707.gcode.3mf plate_1.gcode, object 1901",
-    "gcode_sha256": "bce2310ed45fd9d738d91248937557cc5c75238ab7fe7b6a2c624f70e63bf0c2",
+    "gcode": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-petgf-basin-mark1/2026-11-29-front-bottom-mark1-abb487b0/2026-11-29-front-bottom-mark1-abb487b0.gcode.3mf plate_1.gcode, object 1901",
+    "gcode_sha256": "48a6bfdbdcfe29f50556c96f87821610838ed7add3f3ff96a76faf8736a14eb5",
     "model": "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl",
-    "model_sha256": "9a51f52ea6c48188697235fdd4514f4657280512c6c37fbcc8006cc8537a979c",
-    "profile": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-liner-pocket-mark1/2026-11-29-front-bottom-mark1-797fb707/2026-11-29-front-bottom-mark1-797fb707.3mf",
-    "profile_sha256": "6e376ba2aaba27aa5956d3f59a549b4325839fc39ee9c7b0a9f1a6dbadbf5ee7"
+    "model_sha256": "b80d550536170cb0e4dea1fe6dfff3d39ba26fccb2e79a3fa29bf89843e06be2",
+    "profile": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-petgf-basin-mark1/2026-11-29-front-bottom-mark1-abb487b0/2026-11-29-front-bottom-mark1-abb487b0.3mf",
+    "profile_sha256": "3d4779db7117b41d9aa04e31cf27e5cd4758eef8ce623abc5b3d4b0032c2851d"
   },
   "interface_feature_policy": "All support bodies are retained; unlabelled interfaces have unknown contact count and build-up.",
   "interfaces": [

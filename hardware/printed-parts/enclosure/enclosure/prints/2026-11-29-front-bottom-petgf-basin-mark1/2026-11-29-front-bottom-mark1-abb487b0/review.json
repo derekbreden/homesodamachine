@@ -1,6 +1,6 @@
 {
-  "archive": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-liner-pocket-mark1/2026-11-29-front-bottom-mark1-797fb707/2026-11-29-front-bottom-mark1-797fb707.gcode.3mf",
-  "archive_sha256": "9aa202a1e0a16d0b210f35eff420a2d4ec42777c68f6a4c53cbf92db0018a64e",
+  "archive": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-petgf-basin-mark1/2026-11-29-front-bottom-mark1-abb487b0/2026-11-29-front-bottom-mark1-abb487b0.gcode.3mf",
+  "archive_sha256": "22d9b592b6624a1ae8897512b7da588d26962ce2b0eeb8141ec082553ef56790",
   "bead_envelope_plate_mm": [
     [
       51.8536395,
@@ -36,9 +36,9 @@
   "fine_band_unbacked_statistics_requested": false,
   "first_second_layer_stack": {
     "1901": {
-      "fraction_over_first_layer": 0.9965933443846889,
-      "second_layer_centerline_outside_first_mm": 36.06183015636966,
-      "second_layer_model_bead_area_mm2": 43850.820614728924
+      "fraction_over_first_layer": 0.996593354948953,
+      "second_layer_centerline_outside_first_mm": 36.06185370865689,
+      "second_layer_model_bead_area_mm2": 43850.82002922458
     }
   },
   "gcode_md5_matches": true,
@@ -51,8 +51,8 @@
   "show_face_minimum_bead_clearance_mm": null,
   "solid_host_deposition": [
     {
-      "minimum_coverage": 0.9938445697913869,
-      "minimum_outline_coverage": 0.9840843023255814,
+      "minimum_coverage": 0.9959760681950548,
+      "minimum_outline_coverage": 0.9869423791821561,
       "name": "Cold core M5 head bearing 1",
       "object": 1901,
       "plate_bounds_mm": [
@@ -78,22 +78,22 @@
           "stock_mm2": 161.40000000000003
         },
         {
-          "bead_radius_inset_mm": 0.282586,
-          "coverage": 0.9938445697913869,
-          "infill_core_mm2": 111.69000000000003,
-          "outline_coverage": 0.9840843023255814,
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9959760681950548,
+          "infill_core_mm2": 141.65250000000003,
+          "outline_coverage": 0.9869423791821561,
           "print_z_mm": 4.04,
           "sampling_step_mm": 0.05,
-          "stock_mm2": 137.60000000000002
+          "stock_mm2": 161.40000000000003
         },
         {
-          "bead_radius_inset_mm": 0.225,
-          "coverage": 0.9984998685451818,
-          "infill_core_mm2": 161.65250000000003,
-          "outline_coverage": 0.9986066213354141,
+          "bead_radius_inset_mm": 0.263112,
+          "coverage": 0.9977090812577702,
+          "infill_core_mm2": 178.96750000000003,
+          "outline_coverage": 0.9977623573188515,
           "print_z_mm": 7.88,
           "sampling_step_mm": 0.05,
-          "stock_mm2": 179.42000000000004
+          "stock_mm2": 198.87000000000003
         }
       ],
       "source_bounds_mm": [
@@ -110,8 +110,8 @@
       ]
     },
     {
-      "minimum_coverage": 0.9927689673815102,
-      "minimum_outline_coverage": 0.9861295069904341,
+      "minimum_coverage": 0.9959760681950548,
+      "minimum_outline_coverage": 0.9878872366790582,
       "name": "Cold core M5 head bearing 2",
       "object": 1901,
       "plate_bounds_mm": [
@@ -137,22 +137,22 @@
           "stock_mm2": 161.40000000000003
         },
         {
-          "bead_radius_inset_mm": 0.282586,
-          "coverage": 0.9927689673815102,
-          "infill_core_mm2": 110.98000000000002,
-          "outline_coverage": 0.9861295069904341,
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9959760681950548,
+          "infill_core_mm2": 141.65250000000003,
+          "outline_coverage": 0.9878872366790582,
           "print_z_mm": 4.04,
           "sampling_step_mm": 0.05,
-          "stock_mm2": 135.90000000000003
+          "stock_mm2": 161.40000000000003
         },
         {
           "bead_radius_inset_mm": 0.225,
-          "coverage": 0.9982169436864302,
-          "infill_core_mm2": 161.24000000000004,
-          "outline_coverage": 0.9983872777247995,
+          "coverage": 0.9980512210965682,
+          "infill_core_mm2": 180.88250000000002,
+          "outline_coverage": 0.9982243602659682,
           "print_z_mm": 7.88,
           "sampling_step_mm": 0.05,
-          "stock_mm2": 178.27000000000004
+          "stock_mm2": 198.52000000000004
         }
       ],
       "source_bounds_mm": [
@@ -169,8 +169,8 @@
       ]
     },
     {
-      "minimum_coverage": 0.9928149341928553,
-      "minimum_outline_coverage": 0.9823946220930233,
+      "minimum_coverage": 0.9968761582040557,
+      "minimum_outline_coverage": 0.9878252788104089,
       "name": "Cold core M5 head bearing 3",
       "object": 1901,
       "plate_bounds_mm": [
@@ -196,22 +196,22 @@
           "stock_mm2": 161.40000000000003
         },
         {
-          "bead_radius_inset_mm": 0.282586,
-          "coverage": 0.9928149341928553,
-          "infill_core_mm2": 111.69000000000003,
-          "outline_coverage": 0.9823946220930233,
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9968761582040557,
+          "infill_core_mm2": 141.65250000000003,
+          "outline_coverage": 0.9878252788104089,
           "print_z_mm": 4.04,
           "sampling_step_mm": 0.05,
-          "stock_mm2": 137.60000000000002
+          "stock_mm2": 161.40000000000003
         },
         {
-          "bead_radius_inset_mm": 0.225,
-          "coverage": 0.9978967229087085,
-          "infill_core_mm2": 161.65250000000003,
-          "outline_coverage": 0.9980632036562256,
+          "bead_radius_inset_mm": 0.263122,
+          "coverage": 0.9982259348764441,
+          "infill_core_mm2": 178.96750000000003,
+          "outline_coverage": 0.9981394881078092,
           "print_z_mm": 7.88,
           "sampling_step_mm": 0.05,
-          "stock_mm2": 179.42000000000004
+          "stock_mm2": 198.87000000000003
         }
       ],
       "source_bounds_mm": [
@@ -500,7 +500,7 @@
           "stock_mm2": 79.18000000000002
         },
         {
-          "bead_radius_inset_mm": 0.2660215,
+          "bead_radius_inset_mm": 0.26602,
           "coverage": 1.0,
           "infill_core_mm2": 64.08000000000001,
           "outline_coverage": 0.998989643849457,
@@ -559,7 +559,7 @@
           "stock_mm2": 79.18000000000002
         },
         {
-          "bead_radius_inset_mm": 0.266033,
+          "bead_radius_inset_mm": 0.2660305,
           "coverage": 1.0,
           "infill_core_mm2": 64.08000000000001,
           "outline_coverage": 0.998989643849457,
@@ -618,7 +618,7 @@
           "stock_mm2": 79.18000000000002
         },
         {
-          "bead_radius_inset_mm": 0.266025,
+          "bead_radius_inset_mm": 0.266027,
           "coverage": 1.0,
           "infill_core_mm2": 64.08000000000001,
           "outline_coverage": 0.998989643849457,
