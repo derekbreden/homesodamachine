@@ -1,0 +1,66 @@
+{
+  "archive": "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-488b9c76/2026-11-29-floor-liner-mark2-488b9c76.gcode.3mf",
+  "archive_sha256": "d11403e4dce9af13758c2b98a893aeebb787de68efe89185dc8a57ccdced4b0b",
+  "bead_envelope_plate_mm": [
+    [
+      91.80745,
+      61.60745
+    ],
+    [
+      263.19255,
+      258.492429
+    ]
+  ],
+  "bed_border_mm": 20.0,
+  "bed_margins_mm": {
+    "back": 61.507570999999984,
+    "front": 61.60745,
+    "left": 66.80745,
+    "right": 66.80745000000002
+  },
+  "checks": {
+    "archive": true,
+    "bed_border": true,
+    "fine_and_transition_bands": true,
+    "show_faces_support_free": true,
+    "solid_hosts_sampled": true,
+    "z_trim": true
+  },
+  "emitted_z_trim_mm": [
+    0.0,
+    0.0
+  ],
+  "expected_emitted_textured_trim_mm": 0.0,
+  "fine_and_transition_bands": [],
+  "fine_band_unbacked_roads": [],
+  "fine_band_unbacked_statistics_requested": false,
+  "first_second_layer_stack": {
+    "1901": {
+      "fraction_over_first_layer": 0.9943306917004635,
+      "second_layer_centerline_outside_first_mm": 68.98265361004624,
+      "second_layer_model_bead_area_mm2": 30930.587299738756
+    }
+  },
+  "gcode_md5_matches": true,
+  "layers": 167,
+  "minimum_bed_margin_mm": 61.507570999999984,
+  "pass": true,
+  "project_check": true,
+  "scope": "Commanded paths and bead envelopes from this archive. Support removal, surface finish, fit and strength are physical observations.",
+  "show_face_contacts": [],
+  "show_face_minimum_bead_clearance_mm": null,
+  "solid_host_deposition": [],
+  "support_roads": 0,
+  "support_topology": {
+    "1901": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    }
+  }
+}

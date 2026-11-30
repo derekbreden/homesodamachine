@@ -29,14 +29,38 @@
     "scope": "machine",
     "material": "HSM-0078",
     "filament": "PET-GF",
-    "detail": "Front-bay watershed basin, sump & leak-stick C-rails · three cold-core counterbores · Mark1",
-    "download": "/print-archive/c0ad4adee0863b47db3fec8691edb80370ee812b/enclosure-front-bottom.3mf",
+    "detail": "Flat front-bay TPU liner pocket · three cold-core counterbores · Mark1",
+    "download": "/print-archive/41bbd8232e1b5468bf9576d31cfbe99db397936b/enclosure-front-bottom.3mf",
     "thumbnail": "/parts/plates/front-bottom.webp",
     "href": "/parts#material:HSM-0078?view=print",
     "parts": [
       {
         "label": "Enclosure front bottom",
         "material": "HSM-0078"
+      }
+    ],
+    "relatedPrints": [
+      {
+        "label": "Front-bay floor liner · TPU",
+        "material": "HSM-0590",
+        "href": "/parts#material:HSM-0590?view=print"
+      }
+    ]
+  },
+  {
+    "id": "floor-liner",
+    "label": "Front-bay TPU floor liner",
+    "scope": "machine",
+    "material": "HSM-0590",
+    "filament": "TPU",
+    "detail": "Mark2 · 100%-solid Bambu TPU 90A · five-layer sump, four post-sealing collars and monolithic leak-stick C-rails · zero supports",
+    "download": "/print-archive/fc0cae189b259226e5068188b9d7d2f91a0b3ce2/enclosure-floor-liner.3mf",
+    "thumbnail": "/parts/plates/floor-liner.webp",
+    "href": "/parts#material:HSM-0590?view=print",
+    "parts": [
+      {
+        "label": "Front-bay floor basin liner",
+        "material": "HSM-0590"
       }
     ]
   },

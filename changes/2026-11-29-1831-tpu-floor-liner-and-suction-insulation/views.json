@@ -1,0 +1,244 @@
+{
+  "views": [
+    {
+      "name": "floor-liner",
+      "caption": "Monolithic 100%-solid Bambu TPU 90A drop-in watershed liner (highlighted) seated on a flat recessed PET-GF15 pocket in front-bottom, with four post-sealing collars and integral leak-stick C-rails.",
+      "before": "floor-liner-before.webp",
+      "after": "floor-liner-after.webp",
+      "width": 1200,
+      "height": 900,
+      "marks": [
+        {
+          "x": 491.5,
+          "y": 470.5,
+          "r": 57.5,
+          "label": "TPU sump & C-rails",
+          "at": [
+            35.5,
+            91,
+            12
+          ]
+        },
+        {
+          "x": 845.1,
+          "y": 544.8,
+          "r": 45.7,
+          "label": "Post collars",
+          "at": [
+            -54.6,
+            156.5,
+            4
+          ]
+        }
+      ],
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          87.29727058365008,
+          287.0539952840302,
+          287.35126586768024
+        ],
+        "target": [
+          0,
+          95,
+          8
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 59.49118590844722,
+        "far": 641.0942873806111,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [
+        "enclosure-floor-liner"
+      ],
+      "ghost": [],
+      "only": [
+        "enclosure-front-bottom",
+        "enclosure-floor-liner",
+        "leak-stick"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "ae4b8de1564961aaa924706ef718f6e5d0e385ee664550c87d9a67dcbbcc0f41",
+          "commit": "4cd780b49a46619e924cb4bb75c21dd450559041",
+          "taken": "2026-11-29T23:54:01.018Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "c9ee00c5b7ebe8b8da7bcb9f8f2dc5e7ef1927deb1448369012173bda34c8bce",
+          "commit": "145d3c307c43309d2c1741cb8136ecb52c3ef4e3",
+          "published": true
+        }
+      },
+      "changed": [
+        "suction-line-insulation",
+        "enclosure-floor-liner",
+        "enclosure-front-bottom",
+        "tube-fluid-26",
+        "tube-fluid-16",
+        "wire-flow-GND",
+        "cold-core/wago-sensors",
+        "cold-core/foam-cap-lid-top",
+        "wire-temp-GND",
+        "wire-J4-GND",
+        "enclosure-back-top",
+        "cold-core/foam-shell",
+        "tube-above-core-va-fore-feed",
+        "cold-core/pump-snap-cap",
+        "wire-J8-GND",
+        "leak-stick",
+        "terminal-leak-stick",
+        "wire-J4-IO27",
+        "wire-J4-IO23",
+        "wire-J8-3V3",
+        "wire-DC3-negative",
+        "wire-DC3-positive",
+        "cold-core/g-ganen-pump",
+        "cold-core/carbonator-fold",
+        "cold-core/suction-tube",
+        "cold-core/discharge-tube",
+        "cold-core/suction-reducer",
+        "cold-core/discharge-reducer",
+        "cold-core/discharge-chain",
+        "cold-core/tube-water-5",
+        "cold-core/discharge-stem-clamp",
+        "cold-core/suction-stem-clamp",
+        "cold-core/suction-barb-clamp",
+        "cold-core/discharge-barb-clamp",
+        "cold-core/discharge-stem-key",
+        "cold-core/suction-stem-key",
+        "cold-core/discharge-barb-key",
+        "cold-core/suction-barb-key",
+        "cold-core/tube-above-core-pump-inlet-link"
+      ],
+      "withinMeshing": []
+    },
+    {
+      "name": "suction-insulation",
+      "caption": "95 mm CARGEN closed-cell nitrile foam sleeve over the external 1/4-in copper suction return between compressor and cold core, compressed clear of the west-wall J11 sensor ribbon.",
+      "before": "suction-insulation-before.webp",
+      "after": "suction-insulation-after.webp",
+      "width": 1200,
+      "height": 900,
+      "marks": [
+        {
+          "x": 585.4,
+          "y": 451.8,
+          "r": 95.6,
+          "label": "CARGEN suction sleeve",
+          "at": [
+            -84,
+            142,
+            56
+          ]
+        }
+      ],
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          -236.2613246102475,
+          47.44320523385149,
+          154.72724775055838
+        ],
+        "target": [
+          -82,
+          140,
+          56
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 0.6094414117981882,
+        "far": 855.5716715034727,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [],
+      "ghost": [],
+      "only": [
+        "suction-line-insulation",
+        "tube-refrig-3",
+        "compressor/1",
+        "cold-core/foam-shell",
+        "wire-J11-GND",
+        "wire-J11-V5",
+        "wire-J11-DOUT",
+        "wire-J11-AOUT"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "ae4b8de1564961aaa924706ef718f6e5d0e385ee664550c87d9a67dcbbcc0f41",
+          "commit": "4cd780b49a46619e924cb4bb75c21dd450559041",
+          "taken": "2026-11-29T23:54:01.018Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "c9ee00c5b7ebe8b8da7bcb9f8f2dc5e7ef1927deb1448369012173bda34c8bce",
+          "commit": "145d3c307c43309d2c1741cb8136ecb52c3ef4e3",
+          "published": true
+        }
+      },
+      "changed": [
+        "suction-line-insulation",
+        "enclosure-floor-liner",
+        "enclosure-front-bottom",
+        "tube-fluid-26",
+        "tube-fluid-16",
+        "wire-flow-GND",
+        "cold-core/wago-sensors",
+        "cold-core/foam-cap-lid-top",
+        "wire-temp-GND",
+        "wire-J4-GND",
+        "enclosure-back-top",
+        "cold-core/foam-shell",
+        "tube-above-core-va-fore-feed",
+        "cold-core/pump-snap-cap",
+        "wire-J8-GND",
+        "leak-stick",
+        "terminal-leak-stick",
+        "wire-J4-IO27",
+        "wire-J4-IO23",
+        "wire-J8-3V3",
+        "wire-DC3-negative",
+        "wire-DC3-positive",
+        "cold-core/g-ganen-pump",
+        "cold-core/carbonator-fold",
+        "cold-core/suction-tube",
+        "cold-core/discharge-tube",
+        "cold-core/suction-reducer",
+        "cold-core/discharge-reducer",
+        "cold-core/discharge-chain",
+        "cold-core/tube-water-5",
+        "cold-core/discharge-stem-clamp",
+        "cold-core/suction-stem-clamp",
+        "cold-core/suction-barb-clamp",
+        "cold-core/discharge-barb-clamp",
+        "cold-core/discharge-stem-key",
+        "cold-core/suction-stem-key",
+        "cold-core/discharge-barb-key",
+        "cold-core/suction-barb-key",
+        "cold-core/tube-above-core-pump-inlet-link"
+      ],
+      "withinMeshing": []
+    }
+  ]
+}

@@ -686,19 +686,19 @@
   },
   "HSM-0078": {
     "title": "Enclosure front bottom · Mark1 print plan",
-    "sha256": "8e624919b6f726664738428c33b74e4a20f813558bb6422bd0f2e62389ca91e1",
-    "slice": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-leak-rails-mark1/2026-11-29-front-bottom-mark1-55b7813e/2026-11-29-front-bottom-mark1-55b7813e.gcode.3mf",
+    "sha256": "b65926db2e4946684aae724cc84213385df6c41931b920619d027329fca008e3",
+    "slice": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-liner-pocket-mark1/2026-11-29-front-bottom-mark1-b96c5c34/2026-11-29-front-bottom-mark1-b96c5c34.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "front-bottom",
-    "recipe_sha256": "f6af7ea113ef493f778ab7e1d70e98106ab352b4925e65c22d61c620e4eb21d5",
-    "project_sha256": "0ecee5540a3dbdb59a5c63380880b7ddbcea7b91b5e497ad4ee3c2b77d59845b",
-    "archive_sha256": "0b7304f4e59e2749ab1345515af2101f7e30b564cd48f49cc9382f788154578c",
-    "gcode_sha256": "a527062309d6c443d9cd3df41bfb09c7893871838aac0da8545357bbe7171fd5",
+    "recipe_sha256": "52a473eb2838176a8dc906245f1a6d53b9555bc6ea8214dae3c1b6a3270b1b40",
+    "project_sha256": "70ca8511bc36e3ce6b20d32b027c85db25f961a417c40d0d1d8afa1f75a99e68",
+    "archive_sha256": "61272bcfc570fedb8ea669a533c4bd8b26b4b68c434136f7e4d706fdd7b4b0d9",
+    "gcode_sha256": "e159bc4cc19dafb8cd6478c06d40b5599cce5fffe99c77412b949b8de5ced45a",
     "kind": "plan",
     "layers": 754,
-    "recipe_commit": "fa13137f7adfe02f0d26acfa359a9de07a5ed2ad",
-    "model_sha256": "b657479ace1501d5fbf61ca0f2c1ce73a16a662fce2e18d982cd6b6d0e667be3",
+    "recipe_commit": "145d3c307c43309d2c1741cb8136ecb52c3ef4e3",
+    "model_sha256": "2dc4d286ba693b7292cfd6c5235733e487111c6fd1b7b4f215433ea783df0917",
     "process": {
       "Material": "Polymaker Fiberon PET-GF15, black",
       "Printer": "Mark1",
@@ -2027,5 +2027,33 @@
       "Supports": "Off · zero support bodies",
       "Orientation": "Continuous rail tops on the bed"
     }
+  },
+  "HSM-0590": {
+    "title": "Front-bay TPU floor basin liner · Mark2 print plan",
+    "sha256": "b29771b39ccc6d73e389c9f13abcc7b3e2ffec31feebfc0d420994c48cd0b16f",
+    "slice": "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-488b9c76/2026-11-29-floor-liner-mark2-488b9c76.gcode.3mf",
+    "plate": 1,
+    "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+    "recipe_target": "floor-liner",
+    "recipe_sha256": "52a473eb2838176a8dc906245f1a6d53b9555bc6ea8214dae3c1b6a3270b1b40",
+    "project_sha256": "8dafa0882e5663a2dbde2128ff127037b2a2bc36f2d2cfbbfc04174882b7b587",
+    "archive_sha256": "d11403e4dce9af13758c2b98a893aeebb787de68efe89185dc8a57ccdced4b0b",
+    "gcode_sha256": "2bd68078052b68a4278ae14008e786b4f9b7f702b069a93826a275bfca0ccd53",
+    "kind": "plan",
+    "layers": 167,
+    "process": {
+      "Printer": "Mark2",
+      "Nozzle": "Right 0.6 mm Standard",
+      "Build plate": "Glued Engineering Plate",
+      "Material": "Bambu TPU 90A, black",
+      "Orientation": "Flat underside on bed",
+      "Layer heights": "0.3 mm first, 0.18 mm nominal",
+      "Walls": "2",
+      "Infill": "100% zig-zag",
+      "Brim": "None",
+      "Supports": "None in emitted slice"
+    },
+    "model_sha256": "172eb510ceee0d26f42a09053f660dbe2cfa32d951c273ccb5a7ba905abbd5ed",
+    "recipe_commit": "145d3c307c43309d2c1741cb8136ecb52c3ef4e3"
   }
 }

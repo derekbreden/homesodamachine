@@ -1,6 +1,6 @@
 {
-  "archive": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-leak-rails-mark1/2026-11-29-front-bottom-mark1-55b7813e/2026-11-29-front-bottom-mark1-55b7813e.gcode.3mf",
-  "archive_sha256": "0b7304f4e59e2749ab1345515af2101f7e30b564cd48f49cc9382f788154578c",
+  "archive": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-liner-pocket-mark1/2026-11-29-front-bottom-mark1-b96c5c34/2026-11-29-front-bottom-mark1-b96c5c34.gcode.3mf",
+  "archive_sha256": "61272bcfc570fedb8ea669a533c4bd8b26b4b68c434136f7e4d706fdd7b4b0d9",
   "bead_envelope_plate_mm": [
     [
       51.8536395,
@@ -28,17 +28,17 @@
   },
   "emitted_z_trim_mm": [
     0.0,
-    -0.02
+    0.02
   ],
-  "expected_emitted_textured_trim_mm": -0.02,
+  "expected_emitted_textured_trim_mm": 0.02,
   "fine_and_transition_bands": [],
   "fine_band_unbacked_roads": [],
   "fine_band_unbacked_statistics_requested": false,
   "first_second_layer_stack": {
     "1901": {
-      "fraction_over_first_layer": 0.9965933468471353,
-      "second_layer_centerline_outside_first_mm": 36.06235639449293,
-      "second_layer_model_bead_area_mm2": 43850.82045738126
+      "fraction_over_first_layer": 0.9965933377282811,
+      "second_layer_centerline_outside_first_mm": 36.062358801441505,
+      "second_layer_model_bead_area_mm2": 43850.82054461407
     }
   },
   "gcode_md5_matches": true,
@@ -51,8 +51,8 @@
   "show_face_minimum_bead_clearance_mm": null,
   "solid_host_deposition": [
     {
-      "minimum_coverage": 0.9959760681950548,
-      "minimum_outline_coverage": 0.9869423791821561,
+      "minimum_coverage": 0.9938445697913869,
+      "minimum_outline_coverage": 0.9840843023255814,
       "name": "Cold core M5 head bearing 1",
       "object": 1901,
       "plate_bounds_mm": [
@@ -78,13 +78,13 @@
           "stock_mm2": 161.40000000000003
         },
         {
-          "bead_radius_inset_mm": 0.225,
-          "coverage": 0.9959760681950548,
-          "infill_core_mm2": 141.65250000000003,
-          "outline_coverage": 0.9869423791821561,
+          "bead_radius_inset_mm": 0.282586,
+          "coverage": 0.9938445697913869,
+          "infill_core_mm2": 111.69000000000003,
+          "outline_coverage": 0.9840843023255814,
           "print_z_mm": 4.04,
           "sampling_step_mm": 0.05,
-          "stock_mm2": 161.40000000000003
+          "stock_mm2": 137.60000000000002
         },
         {
           "bead_radius_inset_mm": 0.225,
@@ -110,8 +110,8 @@
       ]
     },
     {
-      "minimum_coverage": 0.9959760681950548,
-      "minimum_outline_coverage": 0.9878872366790582,
+      "minimum_coverage": 0.9927689673815102,
+      "minimum_outline_coverage": 0.9861295069904341,
       "name": "Cold core M5 head bearing 2",
       "object": 1901,
       "plate_bounds_mm": [
@@ -137,13 +137,13 @@
           "stock_mm2": 161.40000000000003
         },
         {
-          "bead_radius_inset_mm": 0.225,
-          "coverage": 0.9959760681950548,
-          "infill_core_mm2": 141.65250000000003,
-          "outline_coverage": 0.9878872366790582,
+          "bead_radius_inset_mm": 0.282586,
+          "coverage": 0.9927689673815102,
+          "infill_core_mm2": 110.98000000000002,
+          "outline_coverage": 0.9861295069904341,
           "print_z_mm": 4.04,
           "sampling_step_mm": 0.05,
-          "stock_mm2": 161.40000000000003
+          "stock_mm2": 135.90000000000003
         },
         {
           "bead_radius_inset_mm": 0.225,
@@ -169,8 +169,8 @@
       ]
     },
     {
-      "minimum_coverage": 0.9968761582040557,
-      "minimum_outline_coverage": 0.9878252788104089,
+      "minimum_coverage": 0.9928149341928553,
+      "minimum_outline_coverage": 0.9823946220930233,
       "name": "Cold core M5 head bearing 3",
       "object": 1901,
       "plate_bounds_mm": [
@@ -196,13 +196,13 @@
           "stock_mm2": 161.40000000000003
         },
         {
-          "bead_radius_inset_mm": 0.225,
-          "coverage": 0.9968761582040557,
-          "infill_core_mm2": 141.65250000000003,
-          "outline_coverage": 0.9878252788104089,
+          "bead_radius_inset_mm": 0.282586,
+          "coverage": 0.9928149341928553,
+          "infill_core_mm2": 111.69000000000003,
+          "outline_coverage": 0.9823946220930233,
           "print_z_mm": 4.04,
           "sampling_step_mm": 0.05,
-          "stock_mm2": 161.40000000000003
+          "stock_mm2": 137.60000000000002
         },
         {
           "bead_radius_inset_mm": 0.225,
@@ -464,8 +464,8 @@
       ]
     },
     {
-      "minimum_coverage": 0.9903179626280892,
-      "minimum_outline_coverage": 0.9908752210154079,
+      "minimum_coverage": 0.9902426160337553,
+      "minimum_outline_coverage": 0.990812073755999,
       "name": "Compressor post and floor -54.6003/25.5",
       "object": 1901,
       "plate_bounds_mm": [
@@ -492,15 +492,15 @@
         },
         {
           "bead_radius_inset_mm": 0.225,
-          "coverage": 0.9903179626280892,
+          "coverage": 0.9902426160337553,
           "infill_core_mm2": 66.36000000000001,
-          "outline_coverage": 0.9908752210154079,
+          "outline_coverage": 0.990812073755999,
           "print_z_mm": 10.52,
           "sampling_step_mm": 0.05,
           "stock_mm2": 79.18000000000002
         },
         {
-          "bead_radius_inset_mm": 0.2660155,
+          "bead_radius_inset_mm": 0.2660215,
           "coverage": 1.0,
           "infill_core_mm2": 64.08000000000001,
           "outline_coverage": 0.998989643849457,
@@ -523,8 +523,8 @@
       ]
     },
     {
-      "minimum_coverage": 0.9903179626280892,
-      "minimum_outline_coverage": 0.9908752210154079,
+      "minimum_coverage": 0.9902426160337553,
+      "minimum_outline_coverage": 0.990812073755999,
       "name": "Compressor post and floor -54.6003/156.5",
       "object": 1901,
       "plate_bounds_mm": [
@@ -551,15 +551,15 @@
         },
         {
           "bead_radius_inset_mm": 0.225,
-          "coverage": 0.9903179626280892,
+          "coverage": 0.9902426160337553,
           "infill_core_mm2": 66.36000000000001,
-          "outline_coverage": 0.9908752210154079,
+          "outline_coverage": 0.990812073755999,
           "print_z_mm": 10.52,
           "sampling_step_mm": 0.05,
           "stock_mm2": 79.18000000000002
         },
         {
-          "bead_radius_inset_mm": 0.2660265,
+          "bead_radius_inset_mm": 0.266033,
           "coverage": 1.0,
           "infill_core_mm2": 64.08000000000001,
           "outline_coverage": 0.998989643849457,
@@ -582,8 +582,8 @@
       ]
     },
     {
-      "minimum_coverage": 0.9902426160337553,
-      "minimum_outline_coverage": 0.990812073755999,
+      "minimum_coverage": 0.9901672694394213,
+      "minimum_outline_coverage": 0.9907489264965901,
       "name": "Compressor post and floor 12.3997/25.5",
       "object": 1901,
       "plate_bounds_mm": [
@@ -610,15 +610,15 @@
         },
         {
           "bead_radius_inset_mm": 0.225,
-          "coverage": 0.9902426160337553,
+          "coverage": 0.9901672694394213,
           "infill_core_mm2": 66.36000000000001,
-          "outline_coverage": 0.990812073755999,
+          "outline_coverage": 0.9907489264965901,
           "print_z_mm": 10.52,
           "sampling_step_mm": 0.05,
           "stock_mm2": 79.18000000000002
         },
         {
-          "bead_radius_inset_mm": 0.26602,
+          "bead_radius_inset_mm": 0.266025,
           "coverage": 1.0,
           "infill_core_mm2": 64.08000000000001,
           "outline_coverage": 0.998989643849457,
@@ -641,8 +641,8 @@
       ]
     },
     {
-      "minimum_coverage": 0.9903179626280892,
-      "minimum_outline_coverage": 0.9908752210154079,
+      "minimum_coverage": 0.9902049427365883,
+      "minimum_outline_coverage": 0.9907805001262945,
       "name": "Compressor post and floor 12.3997/156.5",
       "object": 1901,
       "plate_bounds_mm": [
@@ -669,15 +669,15 @@
         },
         {
           "bead_radius_inset_mm": 0.225,
-          "coverage": 0.9903179626280892,
+          "coverage": 0.9902049427365883,
           "infill_core_mm2": 66.36000000000001,
-          "outline_coverage": 0.9908752210154079,
+          "outline_coverage": 0.9907805001262945,
           "print_z_mm": 10.52,
           "sampling_step_mm": 0.05,
           "stock_mm2": 79.18000000000002
         },
         {
-          "bead_radius_inset_mm": 0.266022,
+          "bead_radius_inset_mm": 0.2660275,
           "coverage": 1.0,
           "infill_core_mm2": 64.08000000000001,
           "outline_coverage": 0.998989643849457,

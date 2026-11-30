@@ -1,0 +1,80 @@
+{
+  "purpose": "Bind the current floor-liner mesh to its production project, native slice and published replay.",
+  "piece": "floor-liner",
+  "material_id": "HSM-0590",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "status": "prepared",
+  "prepared_utc": "2026-11-30T00:26:23+00:00",
+  "source_revision": "145d3c307c43309d2c1741cb8136ecb52c3ef4e3",
+  "material": "Bambu TPU 90A, black",
+  "nozzle": {
+    "diameter_mm": 0.6,
+    "flow": "Standard",
+    "hardened": false,
+    "reason": "Use the proven 100%-solid Bambu TPU 90A profile on Mark2's fixed right 0.6 mm nozzle for a watertight five-layer sump floor and integral C-rails.",
+    "side": "right",
+    "sliced_diameter_mm": 0.6,
+    "sliced_volume_type": "Standard"
+  },
+  "bed_type": "Engineering Plate",
+  "requested_z_trim_mm": 0,
+  "emitted_z_trim_commands_mm": [
+    0,
+    0
+  ],
+  "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+  "recipe_sha256": "52a473eb2838176a8dc906245f1a6d53b9555bc6ea8214dae3c1b6a3270b1b40",
+  "profile": "hardware/printed-parts/prototype-gaskets-2026-10-08/white90-faucet/2026-10-08-faucet-counter-gasket-white-tpu90a-right06-engineering-mark2.profile.json",
+  "profile_sha256": "d761cd99c5f2b838bc460cec8b6aa630d4224147493066f104c2dc301c59d714",
+  "source_stl": "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.stl",
+  "source_stl_sha256": "172eb510ceee0d26f42a09053f660dbe2cfa32d951c273ccb5a7ba905abbd5ed",
+  "source_fine_archive": "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.step.npz",
+  "source_fine_archive_sha256": "f3556772ad6193dbbaf2e00f5a5cce217d04c0f2b9b3ec7f364ab307bfa3aabe",
+  "archive": "2026-11-29-floor-liner-mark2-488b9c76/2026-11-29-floor-liner-mark2-488b9c76.gcode.3mf",
+  "archive_sha256": "d11403e4dce9af13758c2b98a893aeebb787de68efe89185dc8a57ccdced4b0b",
+  "gcode_sha256": "2bd68078052b68a4278ae14008e786b4f9b7f702b069a93826a275bfca0ccd53",
+  "project": "2026-11-29-floor-liner-mark2-488b9c76/2026-11-29-floor-liner-mark2-488b9c76.3mf",
+  "project_sha256": "8dafa0882e5663a2dbde2128ff127037b2a2bc36f2d2cfbbfc04174882b7b587",
+  "preparation": "2026-11-29-floor-liner-mark2-488b9c76/preparation.json",
+  "native_review": "2026-11-29-floor-liner-mark2-488b9c76/review.json",
+  "support_audits": [
+    "2026-11-29-floor-liner-mark2-488b9c76/support-audit-1901.json"
+  ],
+  "layers": 167,
+  "estimated_seconds": 42396.46875,
+  "minimum_bead_bed_margin_mm": 61.507570999999984,
+  "native_slicer_warnings": [],
+  "project_source_mesh_checks": [
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 8.671268147963929e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "enclosure-floor-liner",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          91.999998569,
+          61.800003051999994,
+          0
+        ],
+        [
+          263.000001431,
+          258.19999694800003,
+          30.19999981
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 4413
+    }
+  ],
+  "replay_sha256": "b29771b39ccc6d73e389c9f13abcc7b3e2ffec31feebfc0d420994c48cd0b16f",
+  "replay": "print-playbacks/b29771b39ccc6d73e389c9f13abcc7b3e2ffec31feebfc0d420994c48cd0b16f.json.gz"
+}

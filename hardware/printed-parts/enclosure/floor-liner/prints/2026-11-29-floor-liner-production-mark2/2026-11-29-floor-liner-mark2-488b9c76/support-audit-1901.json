@@ -1,0 +1,56 @@
+{
+  "coordinate_frame": {
+    "plate_to_cad_transform": [
+      0.0,
+      -1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -160.0,
+      274.300001621,
+      -4.199999809
+    ]
+  },
+  "first_layer_z_mm": 0.3,
+  "inputs": {
+    "gcode": "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-488b9c76/2026-11-29-floor-liner-mark2-488b9c76.gcode.3mf plate_1.gcode, object 1901",
+    "gcode_sha256": "2bd68078052b68a4278ae14008e786b4f9b7f702b069a93826a275bfca0ccd53",
+    "model": "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.stl",
+    "model_sha256": "172eb510ceee0d26f42a09053f660dbe2cfa32d951c273ccb5a7ba905abbd5ed",
+    "profile": "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-488b9c76/2026-11-29-floor-liner-mark2-488b9c76.3mf",
+    "profile_sha256": "8dafa0882e5663a2dbde2128ff127037b2a2bc36f2d2cfbbfc04174882b7b587"
+  },
+  "interface_feature_policy": "All support bodies are retained; unlabelled interfaces have unknown contact count and build-up.",
+  "interfaces": [],
+  "piece": "enclosure-floor-liner",
+  "schema": 1,
+  "slicer": "BambuStudio 02.08.02.61",
+  "slicer_settings": {
+    "layer_height": "0.18",
+    "support_bottom_z_distance": "0.18",
+    "support_interface_bottom_layers": "2",
+    "support_interface_spacing": "0.5",
+    "support_interface_top_layers": "2",
+    "support_object_xy_distance": "0.35",
+    "support_on_build_plate_only": "0",
+    "support_style": "default",
+    "support_threshold_angle": "30",
+    "support_top_z_distance": "0.18",
+    "support_type": "tree(auto)"
+  },
+  "summary": {
+    "bed_rooted_bodies": 0,
+    "bodies_without_interface_labels": 0,
+    "explicit_interface_islands": 0,
+    "interface_islands": 0,
+    "model_rooted_bodies": 0,
+    "shortest_build_up_mm": null,
+    "shortest_labelled_build_up_mm": null,
+    "support_bodies": 0
+  },
+  "trees": []
+}

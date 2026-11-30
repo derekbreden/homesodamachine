@@ -750,6 +750,12 @@
       "bytes": 111601,
       "sha256": "2009955a6b3e55052239dfd8059a98f08e2566c67d4b8ee5a3d8ad0a9a31a9d1"
     },
+    "1503eb3cec3d64ca39c17d71eabf6b7fc5ad0121": {
+      "archive": "floor-liner-mark2-be574b998bafc186.zip",
+      "bytes": 974927,
+      "offset": 120785,
+      "sha256": "d11403e4dce9af13758c2b98a893aeebb787de68efe89185dc8a57ccdced4b0b"
+    },
     "15064bc1d4d01b8377dd5597caedb9286e5e144f": {
       "archive": "prints-2026-11-17-to-20-a4fc60e7efd98019.zip",
       "bytes": 594069,
@@ -1716,6 +1722,12 @@
       "bytes": 626372,
       "sha256": "78325359202a4562bea0fbbf838a0d23826316ccbbc7a7a64fdfb35691b36261"
     },
+    "2f92a63ddbf97fb4de42828fc4f315012c0e9932": {
+      "archive": "front-bottom-mark1-adbdf284902de109.zip",
+      "bytes": 36232700,
+      "offset": 2582755,
+      "sha256": "61272bcfc570fedb8ea669a533c4bd8b26b4b68c434136f7e4d706fdd7b4b0d9"
+    },
     "2fb07585bd1d696ad1c474703ad7cebc315bd112": {
       "archive": "legacy-print-1-96fff246bf8249b5.zip",
       "offset": 972778433,
@@ -2345,6 +2357,12 @@
       "offset": 142778517,
       "bytes": 1131873,
       "sha256": "eabbe9c18bf4aaca9e6df52eb420ea1e07150720d6318bbb72a615141e69dd64"
+    },
+    "41bbd8232e1b5468bf9576d31cfbe99db397936b": {
+      "archive": "front-bottom-mark1-adbdf284902de109.zip",
+      "bytes": 2582607,
+      "offset": 74,
+      "sha256": "70ca8511bc36e3ce6b20d32b027c85db25f961a417c40d0d1d8afa1f75a99e68"
     },
     "41dd94b119a3ab5942e3331df81b2dfc4949410d": {
       "archive": "legacy-print-2-85eb212155f93ace.zip",
@@ -8706,6 +8724,12 @@
       "bytes": 10049922,
       "sha256": "323285504eefd1b48ce6641cca697dfec441b4a977dc952743431c44c1a6c7d6"
     },
+    "fc0cae189b259226e5068188b9d7d2f91a0b3ce2": {
+      "archive": "floor-liner-mark2-be574b998bafc186.zip",
+      "bytes": 120637,
+      "offset": 74,
+      "sha256": "8dafa0882e5663a2dbde2128ff127037b2a2bc36f2d2cfbbfc04174882b7b587"
+    },
     "fc1856b65fe24f70be93bd669278a31b557cbf32": {
       "archive": "legacy-print-5-2deadf4a08b4b3fc.zip",
       "offset": 1103345244,
@@ -9202,8 +9226,12 @@
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-28-rear-core-anchors-mark2/2026-11-28-back-bottom-mark2-da346fa7/2026-11-28-back-bottom-mark2-da346fa7.gcode.3mf": "3cbcbcb513b22c518ba3754c96e13c80a0eb8665",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-leak-rails-mark1/2026-11-29-front-bottom-mark1-55b7813e/2026-11-29-front-bottom-mark1-55b7813e.3mf": "c0ad4adee0863b47db3fec8691edb80370ee812b",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-leak-rails-mark1/2026-11-29-front-bottom-mark1-55b7813e/2026-11-29-front-bottom-mark1-55b7813e.gcode.3mf": "b989688ddd4cc3f5fb7a817bdbae6782b838a592",
+    "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-liner-pocket-mark1/2026-11-29-front-bottom-mark1-b96c5c34/2026-11-29-front-bottom-mark1-b96c5c34.3mf": "41bbd8232e1b5468bf9576d31cfbe99db397936b",
+    "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-liner-pocket-mark1/2026-11-29-front-bottom-mark1-b96c5c34/2026-11-29-front-bottom-mark1-b96c5c34.gcode.3mf": "2f92a63ddbf97fb4de42828fc4f315012c0e9932",
     "hardware/printed-parts/enclosure/enclosure/support-bottom-gap/front-top-h2c-v18/2026-10-04-enclosure-front-top-flush-frame-h2c-v18-input.3mf": "7fdee04e0a1bcf37186cb0e630e3486c79d9707b",
     "hardware/printed-parts/enclosure/enclosure/support-bottom-gap/mark2-v2/2026-10-04-rc62-valve-frame-fit-mark2-v2-input.3mf": "61d9703060857159ef65d14852111ccefc55a1f2",
+    "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-488b9c76/2026-11-29-floor-liner-mark2-488b9c76.3mf": "fc0cae189b259226e5068188b9d7d2f91a0b3ce2",
+    "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-488b9c76/2026-11-29-floor-liner-mark2-488b9c76.gcode.3mf": "1503eb3cec3d64ca39c17d71eabf6b7fc5ad0121",
     "hardware/printed-parts/enclosure/nameplate/nameplate-001-petgf.3mf": "3083c67d48a9798124749e605cc7b87a738f8dea",
     "hardware/printed-parts/enclosure/pump-dock/print-preparation/2026-10-18-asymmetric-wet-siraya85a-mark1/plates/enclosure-pump-receiver-east-inner/enclosure-pump-receiver-east-inner.3mf": "0664024d12e7bcc10fa85ac4b1c01aed17329e4a",
     "hardware/printed-parts/enclosure/pump-dock/print-preparation/2026-10-18-asymmetric-wet-siraya85a-mark1/plates/enclosure-pump-receiver-east-outer/enclosure-pump-receiver-east-outer.3mf": "4f7a1faf440940fe5cc9d24f2e188bbbbe328e59",

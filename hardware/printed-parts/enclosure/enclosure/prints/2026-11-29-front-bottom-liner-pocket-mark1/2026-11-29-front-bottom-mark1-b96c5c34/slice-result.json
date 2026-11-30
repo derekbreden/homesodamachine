@@ -1,44 +1,44 @@
 {
   "error_string": "Success.",
-  "export_time": 6819,
+  "export_time": 6649,
   "layer_height": 0.23999999463558197,
   "plate_index": 0,
-  "prepare_time": 277,
+  "prepare_time": 548,
   "return_code": 0,
   "sliced_plates": [
     {
       "feature_type_times": {
         "Bottom surface": 1047.20166015625,
-        "Bridge": 8395.107421875,
+        "Bridge": 2965.32421875,
         "Custom": 296.8963317871094,
         "Flush": 15.0,
-        "Gap infill": 2847.15869140625,
-        "Inner wall": 10984.6787109375,
-        "Internal solid infill": 6254.56982421875,
-        "Outer wall": 14562.458984375,
-        "Overhang wall": 70.14136505126953,
-        "Sparse infill": 28680.357421875,
-        "Support": 770.0913696289062,
-        "Support interface": 129.1702423095703,
-        "Top surface": 1401.3321533203125,
-        "Travel": 9953.302734375,
-        "Undefined": 9952.2880859375
+        "Gap infill": 2811.118896484375,
+        "Inner wall": 11011.8388671875,
+        "Internal solid infill": 6230.58203125,
+        "Outer wall": 14566.6083984375,
+        "Overhang wall": 70.14144134521484,
+        "Sparse infill": 26379.45703125,
+        "Support": 770.0935668945312,
+        "Support interface": 129.16921997070312,
+        "Top surface": 992.324951171875,
+        "Travel": 9160.2646484375,
+        "Undefined": 9159.25
       },
       "filament_change_times": 0,
       "filaments": [
         {
           "filament_id": "GFT01",
           "id": 1,
-          "main_used_g": 654.1670532226562,
-          "total_used_g": 654.1669921875
+          "main_used_g": 631.0963745117188,
+          "total_used_g": 631.0963745117188
         }
       ],
-      "generate_support_material_time": 25996,
+      "generate_support_material_time": 50611,
       "id": 1,
-      "infill_time": 10709,
+      "infill_time": 14990,
       "layer_filament_change": 0,
-      "main_predication": 85175.2578125,
-      "make_perimeters_time": 7847,
+      "main_predication": 76258.96875,
+      "make_perimeters_time": 18551,
       "obj_cached_cnt": 0,
       "objects": [
         {
@@ -52,13 +52,13 @@
           },
           "id": 5,
           "name": "enclosure-front-bottom",
-          "triangle_count": 256102
+          "triangle_count": 250382
         }
       ],
-      "sliced_time": 57375,
-      "sliced_time_with_cache": 12190,
-      "total_predication": 105991.6785353838,
-      "triangle_count": 256102,
+      "sliced_time": 101135,
+      "sliced_time_with_cache": 15957,
+      "total_predication": 81521.9594570859,
+      "triangle_count": 250382,
       "warning_message": ""
     }
   ],
