@@ -118,7 +118,7 @@
     "hardware/magnetic-float-guide/magnetic-float-guide.pdf": "a859dec2d803a66ba4801399af7366562be0f24813922d9e410b2b6895968341",
     "hardware/manifold-layout/enclosure-assembly.facts.json": "5d9ffb5a1f55519eccec39c6b5cf7431d0facaf92710a227fa2d90e9c0025b75",
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": "96be0d51a69a4bfce5f3984d9f08a82c5a97fa6c220bf7d72d389c15af217370",
-    "hardware/manifold-layout/enclosure-assembly.step.mesh": "e214a6828886fc322a0a0119704a9d1638b64685f43438764edaa225098de930",
+    "hardware/manifold-layout/enclosure-assembly.step.mesh": "f31266527f2712e892156c83e9fdc4ce2258c8390ea91de4be18d72f29a2872a",
     "hardware/manifold-layout/manifold-layout.step": "3fd31ca1b78af2be4868175bb325370c9cfdebf1bb465778901b55c1912ec7eb",
     "hardware/manifold-layout/manifold-layout.step.mesh": "bab8b49406c2fc510d46d51e99acfcc8bd70c6e1608564d3e03e6dbd0f4dafbe",
     "hardware/manifold-layout/studies/east-feed/parts/east-feed-ceiling.step": "e95046f067ee746da9528bfea02b503cede9a75098f6b1b513dab1bbaa2f058c",
@@ -322,7 +322,7 @@
     "hardware/printed-parts/enclosure/enclosure/enclosure-back-bottom.stl": "64b09206f6137b027b2bde9317e1591dbb3c337beea16bead12d3365ed55bc8a",
     "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.step.mesh": "dc5e38023e0124f67c4591c77e6b803464b2e13a90170c52bab8aac9b83e55b3",
     "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.stl": "a9efa795a8cc2d33a4975f8f3c6eca3cf6ad368c47e34e5b3406871c67186100",
-    "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.mesh": "53ce847ff27c0575e44d87ce059a65f5042407cafb8eccc141d7f4f3bc5bb8a3",
+    "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.mesh": "8ca08a50072529ec50380f7b944163c70207919d4df9907126c0bdd574826df0",
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl": "b657479ace1501d5fbf61ca0f2c1ce73a16a662fce2e18d982cd6b6d0e667be3",
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.step.mesh": "210592510f85c209cbe5ea639be34a9a2c8e29637efa8f8f8856c91963cc53ce",
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.stl": "91ffb56f7b1b0f048f62fda0b7be86c94808ac728a4eb274ebc406c36f880ef6",
@@ -337,10 +337,11 @@
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-retainer.stl": "9f2369510b934419be5f28e8fe18e6410962b840770b4f5d7dddf133fdf70582",
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-tube-setting-jig.step.mesh": "dd3c00a8529d368cbbc75c55032086674c5500ec528e039125d5a085b3a66a00",
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-tube-setting-jig.stl": "8cca75083a601ffa081cf3ef05e672c1f17bbc4e5e7f32cb4bb9e70298d6dcf9",
-    "hardware/printed-parts/enclosure/enclosure/enclosure.step.mesh": "511297d37f02fa90f94449d3d779e142a217c3d0b145b0cd29bfbb47b2f8bb0d",
+    "hardware/printed-parts/enclosure/enclosure/enclosure.step.mesh": "8391a86936f428c8d696db920e6ab67c3aaf5fd0fd05498e9ec9f16e88fb1983",
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step": "60c5ec9470d3818ae87e78aa3a7c43864e201dc3870a470a7bca9d52045ceaa9",
-    "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": "3886d621f76e4caeb052fe9fbca3931e658b315ede0a14bbfcb156b6b0d48f3c",
+    "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": "8809a25bf69ef5d446d2ba7ccee488c8a4652caf63c21b710976bb48a9e302b0",
     "hardware/printed-parts/enclosure/equipment-clamps/equipment-clamps-installed.step": "8bc611ff92d8e673c1538e62e2a0991a5230478cccdda3cb8aca0edaff66ba3f",
+    "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.step.mesh": "503b0919af09f8464e4a97c4a2ee43e06d45f4a8bd26af68f5f1582031718ead",
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step": "71483ed7b5cdce12ef4834fb98ab541df4ca7c09568a862e282966da992a76bf",
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step.mesh": "5b5fb3c0fda43cce6b0c373734314ffc43a7d70eb031289705dcc8a0b911971a",
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.stl": "f3dd94fcc1c1082139286c1d8da2cf962a566394d4b3be8a548e269c82fb59c6",
@@ -1024,7 +1025,7 @@
       "hardware/install-guide/install-guide.pdf": "7468f01e45d723fe47e353c512fa512460bbf46e783849343446faad377de607",
       "hardware/magnetic-float-guide/magnetic-float-guide.pdf": "a859dec2d803a66ba4801399af7366562be0f24813922d9e410b2b6895968341",
       "hardware/manifold-layout/enclosure-assembly.facts.json": "5d9ffb5a1f55519eccec39c6b5cf7431d0facaf92710a227fa2d90e9c0025b75",
-      "hardware/manifold-layout/enclosure-assembly.step.mesh": "e214a6828886fc322a0a0119704a9d1638b64685f43438764edaa225098de930",
+      "hardware/manifold-layout/enclosure-assembly.step.mesh": "f31266527f2712e892156c83e9fdc4ce2258c8390ea91de4be18d72f29a2872a",
       "hardware/mold-guide/mold-guide.pdf": "7e9621d8a3fd121ee2c27a2676cc4f2f3713f0229e2dd73f439889ed4ccb7622",
       "hardware/pcb/leak-stick/out/leak-stick.bom.csv": "79c2d23908cc753ab592501aca5013219dab8e7b165ba0f32b13d71032c49efd",
       "hardware/pcb/leak-stick/out/leak-stick.bottom.png": "8b7e03545eacfbb2142f1d5fd800ccd51c5d278c04de1570b8f0e0a7aca695d7",
@@ -1162,7 +1163,7 @@
       "hardware/printed-parts/enclosure/enclosure/enclosure-back-bottom.stl": "64b09206f6137b027b2bde9317e1591dbb3c337beea16bead12d3365ed55bc8a",
       "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.step.mesh": "dc5e38023e0124f67c4591c77e6b803464b2e13a90170c52bab8aac9b83e55b3",
       "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.stl": "a9efa795a8cc2d33a4975f8f3c6eca3cf6ad368c47e34e5b3406871c67186100",
-      "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.mesh": "53ce847ff27c0575e44d87ce059a65f5042407cafb8eccc141d7f4f3bc5bb8a3",
+      "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.mesh": "8ca08a50072529ec50380f7b944163c70207919d4df9907126c0bdd574826df0",
       "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl": "b657479ace1501d5fbf61ca0f2c1ce73a16a662fce2e18d982cd6b6d0e667be3",
       "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.step.mesh": "210592510f85c209cbe5ea639be34a9a2c8e29637efa8f8f8856c91963cc53ce",
       "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.stl": "91ffb56f7b1b0f048f62fda0b7be86c94808ac728a4eb274ebc406c36f880ef6",
@@ -1171,7 +1172,8 @@
       "hardware/printed-parts/enclosure/enclosure/enclosure-pump-tube-setting-jig.step.mesh": "dd3c00a8529d368cbbc75c55032086674c5500ec528e039125d5a085b3a66a00",
       "hardware/printed-parts/enclosure/enclosure/enclosure-pump-tube-setting-jig.stl": "8cca75083a601ffa081cf3ef05e672c1f17bbc4e5e7f32cb4bb9e70298d6dcf9",
       "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step": "60c5ec9470d3818ae87e78aa3a7c43864e201dc3870a470a7bca9d52045ceaa9",
-      "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": "3886d621f76e4caeb052fe9fbca3931e658b315ede0a14bbfcb156b6b0d48f3c",
+      "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": "8809a25bf69ef5d446d2ba7ccee488c8a4652caf63c21b710976bb48a9e302b0",
+      "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.step.mesh": "503b0919af09f8464e4a97c4a2ee43e06d45f4a8bd26af68f5f1582031718ead",
       "hardware/printed-parts/enclosure/nameplate/nameplate-001.step": "71483ed7b5cdce12ef4834fb98ab541df4ca7c09568a862e282966da992a76bf",
       "hardware/printed-parts/enclosure/nameplate/nameplate-001.step.mesh": "5b5fb3c0fda43cce6b0c373734314ffc43a7d70eb031289705dcc8a0b911971a",
       "hardware/printed-parts/enclosure/nameplate/nameplate-001.stl": "f3dd94fcc1c1082139286c1d8da2cf962a566394d4b3be8a548e269c82fb59c6",
@@ -1827,6 +1829,7 @@
     "22ee6d2f4d3b752ac5d4094c4b525d6124e37ac9f12a9bfece80bb1879d290f4",
     "23340db752c9859481ed380a5420bd6b9670fe5385c362652b41eac263adf7e7",
     "2337604be8641af5a795911671175aaeed3395a7ba357ed221dd8ba3e55178aa",
+    "2341e07a1b05e85f22581605106e9f89157ab6b8a397f6e2870beb86693e92af",
     "2372c43334da106e31134ff1b719aa1fb9baac4d35acd9eb495dce1d980b0e9f",
     "23c89a34b00a81ac58ef814db1c8f41089c99ff4f3cf8f8b27f8fcd889dd4120",
     "23f4a92be59d51544444277c926970eccff43cc4bf6b6865a334ec2afc05848f",
@@ -3588,7 +3591,7 @@
     "hardware/magnetic-float-guide/magnetic-float-guide.pdf": 1795765666.951245,
     "hardware/manifold-layout/enclosure-assembly.facts.json": 1795996387.406069,
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": 1793858653,
-    "hardware/manifold-layout/enclosure-assembly.step.mesh": 1795996818.156364,
+    "hardware/manifold-layout/enclosure-assembly.step.mesh": 1795997816.172885,
     "hardware/manifold-layout/manifold-layout.step": 1794269272.362814,
     "hardware/manifold-layout/manifold-layout.step.mesh": 1794445929.08732,
     "hardware/manifold-layout/studies/east-feed/parts/east-feed-ceiling.step": 1792828088,
@@ -3792,7 +3795,7 @@
     "hardware/printed-parts/enclosure/enclosure/enclosure-back-bottom.stl": 1795891735.182193,
     "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.step.mesh": 1795996684.929113,
     "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.stl": 1795996696.463536,
-    "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.mesh": 1795934167.930369,
+    "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.mesh": 1795997816.172885,
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl": 1795934178.930472,
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.step.mesh": 1795843539.822436,
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.stl": 1795843552.191867,
@@ -3807,10 +3810,11 @@
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-retainer.stl": 1795017184.805793,
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-tube-setting-jig.step.mesh": 1795772052.73662,
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-tube-setting-jig.stl": 1794162814,
-    "hardware/printed-parts/enclosure/enclosure/enclosure.step.mesh": 1795996684.929113,
+    "hardware/printed-parts/enclosure/enclosure/enclosure.step.mesh": 1795997816.172885,
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step": 1795934865.052423,
-    "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": 1795996676.395651,
+    "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": 1795997816.172885,
     "hardware/printed-parts/enclosure/equipment-clamps/equipment-clamps-installed.step": 1795290093.565653,
+    "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.step.mesh": 1795997816.172885,
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step": 1794805059.108448,
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step.mesh": 1795996711.359714,
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.stl": 1794805059.108448,
@@ -4689,7 +4693,7 @@
       "unproven": true
     },
     "hardware/manifold-layout/enclosure-assembly.step.mesh": {
-      "commit": "845f1a4ad877850a5ef80b10bb93081b8e1562e8",
+      "commit": "81f1d35ba3e44824a9a005b9bfac60e42f0b4f68",
       "unproven": true
     },
     "hardware/manifold-layout/manifold-layout.step": {
@@ -5349,7 +5353,7 @@
       "unproven": true
     },
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.mesh": {
-      "commit": "baaea975bde5ddfb1b428f37e8710412aa62d9ca",
+      "commit": "81f1d35ba3e44824a9a005b9bfac60e42f0b4f68",
       "inputs": "4de08c93bbf68087c2f05ce8f47b6723fba52fcecb6c43eb90f791aa390f5676",
       "unproven": true
     },
@@ -5402,16 +5406,20 @@
       "unproven": true
     },
     "hardware/printed-parts/enclosure/enclosure/enclosure.step.mesh": {
-      "commit": "1d307566681fdbd43d1675f27361cd58c4373566",
+      "commit": "81f1d35ba3e44824a9a005b9bfac60e42f0b4f68",
       "unproven": true
     },
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": {
-      "commit": "338c5ef8b937323bf831610be86cb81ce1fd463d",
+      "commit": "81f1d35ba3e44824a9a005b9bfac60e42f0b4f68",
       "unproven": true
     },
     "hardware/printed-parts/enclosure/equipment-clamps/equipment-clamps-installed.step": {
       "commit": "a19086074cc33bb7114e57a6c7d374555da65691",
       "inputs": "c0548d9202e11c7c92d68580c5863165e1780e53f8be8033c9fee27a91410ff7",
+      "unproven": true
+    },
+    "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.step.mesh": {
+      "commit": "81f1d35ba3e44824a9a005b9bfac60e42f0b4f68",
       "unproven": true
     },
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step": {
