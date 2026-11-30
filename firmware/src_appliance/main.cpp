@@ -1766,17 +1766,45 @@ static void console(const String &line) {
 
     if (line.startsWith("flavor")) {
         String rest = line.substring(6); rest.trim();
+        if (rest == "name" || rest.startsWith("name ")) {
+            String tail = rest.length() > 4 ? rest.substring(4) : String("");
+            tail.trim();
+            if (tail.length()) {
+                const char which = tail[0] | 0x20;
+                if ((which != 'a' && which != 'b') || (tail.length() > 1 && tail[1] != ' ')) {
+                    Serial.println("\nusage: flavor name <a|b> [<text>|clear]");
+                    return;
+                }
+                const uint8_t ch = (which == 'a') ? 0 : 1;
+                String text = tail.length() > 1 ? tail.substring(1) : String("");
+                text.trim();
+                if (text.length()) {
+                    const bool clear = text.equalsIgnoreCase("clear");
+                    const uint8_t *bytes = clear ? nullptr : reinterpret_cast<const uint8_t *>(text.c_str());
+                    const size_t rawLen = clear ? 0 : text.length();
+                    const uint8_t len = rawLen > FLAVOR_NAME_MAX ? FLAVOR_NAME_MAX : static_cast<uint8_t>(rawLen);
+                    if (!settingsWrite(SETTING_FLAVOR_NAME, ch, bytes, len)) {
+                        Serial.println("\nflavor name not changed — invalid text or storage unavailable");
+                        return;
+                    }
+                }
+            }
+            Serial.printf("\nflavor names A=\"%s\", B=\"%s\" (%s)\n",
+                          flavorName(0), flavorName(1),
+                          settingsStorageFailed() ? "storage unavailable" : settingsDirty() ? "save pending" : "persisted");
+            return;
+        }
         if (rest.length()) {
             char which = rest[0] | 0x20;
             if (which != 'a' && which != 'b') {
-                Serial.println("\nusage: flavor [a|b]");
+                Serial.println("\nusage: flavor [a|b] | flavor name <a|b> [<text>|clear]");
                 return;
             }
             flavorSelect(which == 'a' ? PUMP_CHANNEL_A : PUMP_CHANNEL_B);
         }
-        Serial.printf("\nflavor %s%s, artwork %u/%u\n", machinePumpName(flavorSelected()),
+        Serial.printf("\nflavor %s%s, artwork %u/%u, names A=\"%s\" B=\"%s\"\n", machinePumpName(flavorSelected()),
                       flavorPersisted() ? " (persisted)" : " (persistence pending)",
-                      flavorArt(0), flavorArt(1));
+                      flavorArt(0), flavorArt(1), flavorName(0), flavorName(1));
         return;
     }
 

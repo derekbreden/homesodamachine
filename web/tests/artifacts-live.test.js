@@ -107,7 +107,7 @@ test("CAD adoption keeps committed guides and leaves archived cards retired", as
   const root = await mkdtemp(path.join(tmpdir(), "hsm-committed-guide-"));
   try {
     const guides = ["install-guide", "drill-and-cut-guide", "mold-guide", "refrigeration-guide", "assembly-letter-guide"];
-    const names = guides.flatMap(guide => [".pdf", ".cover.png", ".pdf.json"]
+    const names = guides.flatMap(guide => [".cover.png", ".pdf.json"]
       .map(suffix => `hardware/${guide}/${guide}${suffix}`));
     for (const name of names) {
       await mkdir(path.dirname(path.join(root, name)), { recursive: true });

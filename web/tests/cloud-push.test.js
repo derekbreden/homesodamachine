@@ -203,6 +203,7 @@ test("APNs client signs with separate topic-specific production and sandbox keys
 test("Postgres pool path initializes schema and persists machines, flavors, rekey, delete, and subscriptions", async () => {
   const machineRows = new Map();
   const subRows = new Map();
+  const revokedRows = new Set();
   let schemaCalls = 0;
   let lastSchemaSql = "";
 
@@ -301,6 +302,24 @@ test("Postgres pool path initializes schema and persists machines, flavors, reke
         }
         return { rows: [], rowCount: 1 };
       }
+      if (normalized.startsWith("SELECT key_id FROM cloud_revoked_keys")) {
+        const prefix = `${params[0]}:`;
+        const rows = [...revokedRows]
+          .filter((k) => k.startsWith(prefix))
+          .map((k) => ({ key_id: k.slice(prefix.length) }));
+        return { rows, rowCount: rows.length };
+      }
+      if (normalized.startsWith("INSERT INTO cloud_revoked_keys")) {
+        revokedRows.add(`${params[0]}:${params[1]}`);
+        return { rows: [], rowCount: 1 };
+      }
+      if (normalized.startsWith("DELETE FROM cloud_revoked_keys")) {
+        const prefix = `${params[0]}:`;
+        for (const k of [...revokedRows]) {
+          if (k.startsWith(prefix)) revokedRows.delete(k);
+        }
+        return { rows: [], rowCount: 1 };
+      }
       throw new Error(`unexpected SQL in mockPool: ${normalized}`);
     },
   };
@@ -355,18 +374,27 @@ test("Postgres pool path initializes schema and persists machines, flavors, reke
   });
   assert.equal((await cloudPush.getSubscriptions(unit)).length, 2);
 
+  // Revoking one phone key persists to cloud_revoked_keys and removes only its subscription
+  await cloudPush.revokePhoneKey(unit, "1111111111111111");
+  assert.equal(await cloudPush.isKeyRevoked(unit, "1111111111111111"), true);
+  assert.equal(await cloudPush.isKeyRevoked(unit, "2222222222222222"), false);
+  assert.equal(revokedRows.has(`${unit}:1111111111111111`), true);
+  assert.equal((await cloudPush.getSubscriptions(unit)).length, 1);
+
   // Wrong old token rejected without altering row or subs
   const badRekey = await cloudPush.rekeyMachine(unit, randomHex(32), token2);
   assert.equal(badRekey.ok, false);
-  assert.equal((await cloudPush.getSubscriptions(unit)).length, 2);
+  assert.equal((await cloudPush.getSubscriptions(unit)).length, 1);
 
-  // Valid rekeyMachine rotates token, preserves meta by default, and wipes subs
+  // Valid rekeyMachine rotates token, preserves meta by default, and wipes subs + revocations
   const okRekey = await cloudPush.rekeyMachine(unit, token, token2);
   assert.equal(okRekey.ok, true);
   assert.equal(okRekey.tzMin, -420);
   assert.equal((await cloudPush.verifyRegisteredMachine(unit, token)).status, "mismatch");
   assert.equal((await cloudPush.verifyRegisteredMachine(unit, token2)).status, "matched");
   assert.equal((await cloudPush.getSubscriptions(unit)).length, 0);
+  assert.equal(revokedRows.size, 0);
+  assert.equal(await cloudPush.isKeyRevoked(unit, "1111111111111111"), false);
   assert.equal(machineRows.get(unit).flavor1_name, "Diet Mtn Dew");
 
   // rekeyMachine with clearMeta clears name, tz, and flavor names

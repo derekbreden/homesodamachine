@@ -48,6 +48,15 @@ bool         hasPrevCloudToken                   = false;
 uint32_t     cloudTokenSeq                       = 1;
 portMUX_TYPE cloudTokenMux = portMUX_INITIALIZER_UNLOCKED;
 
+// Pending single-phone cloud revocations live under "revkeys" in NVS until the
+// relay replies `revoke_ok`. Core 1 mutates `pendingRevokes` and mirrors it into
+// `pendingRevokesSnap` so Core 0 can flush them after reconnect/reboot.
+uint8_t      pendingRevokes[TRUST_MAX][LAN_KEY_ID_LEN]     = {};
+uint8_t      pendingRevokeCount                            = 0;
+uint8_t      pendingRevokesSnap[TRUST_MAX][LAN_KEY_ID_LEN] = {};
+uint8_t      pendingRevokeSnapCount                        = 0;
+portMUX_TYPE pendingRevokesMux = portMUX_INITIALIZER_UNLOCKED;
+
 bool tokenIsNonZero(const uint8_t tok[CLOUD_TOKEN_LEN]) {
   uint8_t acc = 0;
   for (size_t i = 0; i < CLOUD_TOKEN_LEN; ++i) acc |= tok[i];
@@ -113,6 +122,45 @@ void savePhoneNames() {
   } else {
     store.remove("pnames");
   }
+}
+
+void publishPendingRevokesSnapshot() {
+  portENTER_CRITICAL(&pendingRevokesMux);
+  pendingRevokeSnapCount = pendingRevokeCount;
+  if (pendingRevokeCount > 0) {
+    memcpy(pendingRevokesSnap, pendingRevokes, pendingRevokeCount * LAN_KEY_ID_LEN);
+  }
+  portEXIT_CRITICAL(&pendingRevokesMux);
+}
+
+void savePendingRevokes() {
+  if (!storeOpen) return;
+  if (pendingRevokeCount > 0) {
+    store.putBytes("revkeys", pendingRevokes, pendingRevokeCount * LAN_KEY_ID_LEN);
+  } else {
+    store.remove("revkeys");
+  }
+}
+
+void addPendingRevoke(const uint8_t keyId[LAN_KEY_ID_LEN]) {
+  if (!keyIdIsNonZero(keyId)) return;
+  for (uint8_t i = 0; i < pendingRevokeCount; ++i) {
+    if (memcmp(pendingRevokes[i], keyId, LAN_KEY_ID_LEN) == 0) return;
+  }
+  if (pendingRevokeCount >= TRUST_MAX) {
+    memmove(pendingRevokes[0], pendingRevokes[1], (TRUST_MAX - 1) * LAN_KEY_ID_LEN);
+    pendingRevokeCount = TRUST_MAX - 1;
+  }
+  memcpy(pendingRevokes[pendingRevokeCount++], keyId, LAN_KEY_ID_LEN);
+  savePendingRevokes();
+  publishPendingRevokesSnapshot();
+}
+
+void clearPendingRevokes() {
+  pendingRevokeCount = 0;
+  memset(pendingRevokes, 0, sizeof(pendingRevokes));
+  savePendingRevokes();
+  publishPendingRevokesSnapshot();
 }
 
 const lan_policy::LanKeyRecord *findLanKeyByAddr(const PhoneId &id) {
@@ -275,6 +323,16 @@ void phoneTrustBegin() {
     }
   }
 
+  pendingRevokeCount = 0;
+  memset(pendingRevokes, 0, sizeof(pendingRevokes));
+  const size_t rn = store.getBytesLength("revkeys");
+  if (rn && rn % LAN_KEY_ID_LEN == 0 && rn <= sizeof(pendingRevokes)) {
+    if (store.getBytes("revkeys", pendingRevokes, rn) == rn) {
+      pendingRevokeCount = static_cast<uint8_t>(rn / LAN_KEY_ID_LEN);
+    }
+  }
+  publishPendingRevokesSnapshot();
+
   uint8_t tok[CLOUD_TOKEN_LEN] = {};
   bool haveTok = false;
   if (store.getBytesLength("cloudtok") == CLOUD_TOKEN_LEN &&
@@ -425,6 +483,7 @@ uint8_t phoneTrustForget(bool deferBleUnpair) {
 
   phoneNames.clear();
   savePhoneNames();
+  clearPendingRevokes();
 
   phoneTrustRotateCloudToken();
 
@@ -498,6 +557,7 @@ bool phoneTrustRevokeOne(uint8_t index,
   lanLinkClosePhone(targetId);
   cloudLinkClosePhone(targetId);
   if (outHasKeyId) {
+    addPendingRevoke(capturedKeyId);
     cloudLinkRevokePhone(capturedKeyId);
   }
 
@@ -521,6 +581,7 @@ void phoneTrustFactoryReset(bool cloudAcked) {
 
   phoneNames.clear();
   savePhoneNames();
+  clearPendingRevokes();
 
   if (cloudAcked) {
     if (storeOpen) store.remove("prevtok");
@@ -765,5 +826,37 @@ void phoneTrustClearPrevCloudTokenIfSeq(uint32_t seq) {
   portEXIT_CRITICAL(&cloudTokenMux);
   if (shouldClear) {
     phoneTrustClearPrevCloudToken();
+  }
+}
+
+uint8_t phoneTrustPendingRevokes(uint8_t out[][LAN_KEY_ID_LEN], uint8_t cap) {
+  if (!out || cap == 0) return 0;
+  uint8_t n = 0;
+  portENTER_CRITICAL(&pendingRevokesMux);
+  n = pendingRevokeSnapCount < cap ? pendingRevokeSnapCount : cap;
+  if (n > 0) memcpy(out, pendingRevokesSnap, n * LAN_KEY_ID_LEN);
+  portEXIT_CRITICAL(&pendingRevokesMux);
+  return n;
+}
+
+void phoneTrustAckRevoke(const uint8_t keyId[LAN_KEY_ID_LEN]) {
+  if (!keyIdIsNonZero(keyId)) return;
+  bool changed = false;
+  for (uint8_t i = 0; i < pendingRevokeCount; ) {
+    if (memcmp(pendingRevokes[i], keyId, LAN_KEY_ID_LEN) == 0) {
+      const uint8_t tail = static_cast<uint8_t>(pendingRevokeCount - 1 - i);
+      if (tail > 0) {
+        memmove(pendingRevokes[i], pendingRevokes[i + 1], tail * LAN_KEY_ID_LEN);
+      }
+      --pendingRevokeCount;
+      memset(pendingRevokes[pendingRevokeCount], 0, LAN_KEY_ID_LEN);
+      changed = true;
+    } else {
+      ++i;
+    }
+  }
+  if (changed) {
+    savePendingRevokes();
+    publishPendingRevokesSnapshot();
   }
 }

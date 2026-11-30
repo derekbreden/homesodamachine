@@ -5,6 +5,7 @@
 #include "link.h"
 #include "faucet_link.h"
 #include "machine.h"
+#include "settings.h"
 
 #include <esp_system.h>
 
@@ -202,6 +203,8 @@ void otaFeedHostBytes() {
 
 static bool otaMachineBusy() {
     if (machineState() != ST_IDLE) return true;
+    const uint8_t n = machineNotice();
+    if (n == NOTICE_LEAK || n == NOTICE_REFILL_LEAK) return true;
     MachineSweep sweep{};
     machineSweep(sweep);
     if (sweep.flowing) return true;
@@ -430,6 +433,7 @@ void otaConsole(const String &line) {
                           : "SINGLE SLOT — no ota_1, so it cannot take an update");
         Serial.println("  ota <self|faucet|enclosure|art|logos|logos-faucet> <size> <crc32>");
         Serial.println("  ota cloud [check|install]");
+        Serial.println("  ota auto [on|off]");
         if (target != OTA_TGT_NONE)
             Serial.printf("  a session to %s is open, %lu bytes\n",
                           targetName(target), (unsigned long)imgSize);
@@ -437,6 +441,27 @@ void otaConsole(const String &line) {
     }
 
     if (rest == "abort") { endSession("ABORT", OTA_STATE_IDLE, OTA_ERR_NONE); return; }
+
+    if (rest == "auto" || rest.startsWith("auto ")) {
+        String sub = rest.length() > 4 ? rest.substring(4) : String("");
+        sub.trim();
+        sub.toLowerCase();
+        if (sub.length()) {
+            if (sub != "on" && sub != "off") {
+                Serial.println("\nusage: ota auto [on|off]");
+                return;
+            }
+            const uint8_t value = (sub == "on") ? 1 : 0;
+            if (!settingsWrite(SETTING_AUTO_UPDATE, SETTING_GLOBAL, &value, 1)) {
+                Serial.println("\nauto-update not changed — settings storage is unavailable");
+                return;
+            }
+        }
+        Serial.printf("\nauto-update %s (%s)\n",
+                      settingsAutoUpdate() ? "on" : "off",
+                      settingsStorageFailed() ? "storage unavailable" : settingsDirty() ? "save pending" : "persisted");
+        return;
+    }
 
     if (rest == "cloud" || rest.startsWith("cloud ")) {
         String sub = rest.length() > 5 ? rest.substring(5) : String("");

@@ -279,6 +279,11 @@ export function mountCloudRelay(
           closeSocket(ws, 4003, "auth_failed");
           return;
         }
+        if (isValidKeyId(msg.keyId) && (await cloudPush.isKeyRevoked(msg.unit, msg.keyId))) {
+          sendJson(ws, { t: "err", code: "revoked" });
+          closeSocket(ws, 4003, "revoked");
+          return;
+        }
 
         let tzChanged = false;
         if (auth.status === "matched" && isValidTzMin(msg.tzMin)) {
@@ -463,7 +468,7 @@ export function mountCloudRelay(
             }
           }
           Promise.resolve(
-            cloudPush.deleteSubscriptions({ unit: machineEntry.unit, keyId: normKeyId }),
+            cloudPush.revokePhoneKey(machineEntry.unit, normKeyId),
           ).then(() => {
             sendJson(ws, { t: "revoke_ok", keyId: normKeyId });
           }).catch((err) => {

@@ -18,7 +18,8 @@ constexpr uint32_t kAutoUpdateFailCooldownMs = 2UL * 3600UL * 1000UL;  // 2 hour
 
 inline bool isMachineBusy(const CloudTelemetryPayload &t) {
   if ((t.statusFlags & kBusyStatusMask) != 0) return true;
-  if (t.notice == NOTICE_SWEEP || t.notice == NOTICE_MOVE || t.notice == NOTICE_LEAK) {
+  if (t.notice == NOTICE_SWEEP || t.notice == NOTICE_MOVE ||
+      t.notice == NOTICE_LEAK || t.notice == NOTICE_REFILL_LEAK) {
     return true;
   }
   return false;

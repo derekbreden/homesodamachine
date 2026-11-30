@@ -1013,3 +1013,85 @@ test("relay forwards flavor names on auth/meta/alert, water_leak alert, and POST
     await new Promise((resolve) => started.server.close(resolve));
   }
 });
+
+test("revoke_phone persistently blocks push re-subscription, test push, and WS reconnect for that keyId only", async () => {
+  const apns = makeTestApns();
+  const started = await start({ port: 0, apns: apns.client });
+  const { port } = started.server.address();
+  const base = `http://127.0.0.1:${port}`;
+  const wsUrl = `ws://127.0.0.1:${port}/ws/relay`;
+
+  try {
+    const unit = "AA5508";
+    const token = randomHex(32);
+    const keyRemoved = randomHex(8);
+    const keyKept = randomHex(8);
+    const keyRepaired = randomHex(8);
+    const devRemoved = randomHex(32);
+    const devKept = randomHex(32);
+
+    const machine = await openWs(wsUrl);
+    try {
+      machine.sendJson({ t: "auth", role: "machine", unit, token, fw: "2.4.0", name: "Kitchen" });
+      assert.equal((await machine.nextMessage()).data.t, "ok");
+
+      // Both phones register push subscriptions with the shared cloud token
+      for (const [keyId, deviceToken] of [[keyRemoved, devRemoved], [keyKept, devKept]]) {
+        const r = await fetch(`${base}/api/cloud/push`, {
+          method: "PUT",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ unit, token, keyId, deviceToken, enabled: true, lowFlavor: true }),
+        });
+        assert.equal(r.status, 200);
+      }
+
+      // Machine revokes only keyRemoved
+      machine.sendJson({ t: "revoke_phone", keyId: keyRemoved });
+      const ack = await machine.nextMessage();
+      assert.deepEqual(ack.data, { t: "revoke_ok", keyId: keyRemoved });
+
+      // Removed phone attempting to re-subscribe with the same cloudToken + keyId gets 403 revoked
+      const resub = await fetch(`${base}/api/cloud/push`, {
+        method: "PUT",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ unit, token, keyId: keyRemoved, deviceToken: devRemoved, enabled: true }),
+      });
+      assert.equal(resub.status, 403);
+      assert.deepEqual(await resub.json(), { error: "revoked" });
+
+      // Removed phone attempting POST /api/cloud/push/test gets 403 revoked
+      const testRes = await fetch(`${base}/api/cloud/push/test`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ unit, token, keyId: keyRemoved, deviceToken: devRemoved }),
+      });
+      assert.equal(testRes.status, 403);
+      assert.deepEqual(await testRes.json(), { error: "revoked" });
+
+      // Removed phone attempting Cloud WS auth with its keyId gets revoked (4003)
+      const badPhone = await openWs(wsUrl);
+      badPhone.sendJson({ t: "auth", role: "phone", unit, token, keyId: keyRemoved });
+      const badErr = await badPhone.nextMessage();
+      assert.deepEqual(badErr.data, { t: "err", code: "revoked" });
+      await badPhone.close();
+
+      // Alert reaches ONLY the kept phone, not the removed phone
+      machine.sendJson({ t: "alert", code: "water_leak", active: true });
+      await waitForCount(apns.sent, 1);
+      assert.equal(apns.sent[0].deviceToken, devKept);
+
+      // Re-pairing the same physical phone mints a fresh random keyId and succeeds immediately
+      const repaired = await fetch(`${base}/api/cloud/push`, {
+        method: "PUT",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ unit, token, keyId: keyRepaired, deviceToken: devRemoved, enabled: true }),
+      });
+      assert.equal(repaired.status, 200);
+    } finally {
+      await machine.close();
+    }
+  } finally {
+    started.server.closeAllConnections?.();
+    await new Promise((resolve) => started.server.close(resolve));
+  }
+});

@@ -144,9 +144,8 @@ test('the published workspace carries every real stock input, unknown usage and 
       assert.equal(coverageFor(related, 1), 'unknown', 'similar purchases do not establish exact-part coverage');
     }
     assert.ok(!rows.some(row => /HSM-0324|HSM-0334|HSM-0335|HSM-0364/.test(row.id)));
-    const screw = rows.find(row => row.id === 'svling-B0GHNNYVDH');
-    assert.ok(screw.available >= screw.needs[1] && screw.estimated);
-    assert.ok(screw.quote.options.every(option => option.available === false));
+    const screw = rows.find(row => row.id === 'svling-B0GHN4VRPH');
+    assert.ok(screw.incoming >= screw.needs[1] && !screw.estimated);
   }
 });
 

@@ -169,6 +169,12 @@ const SCHEMA_SQL = `
   );
   CREATE INDEX IF NOT EXISTS cloud_push_subscriptions_unit_idx
     ON cloud_push_subscriptions (unit);
+  CREATE TABLE IF NOT EXISTS cloud_revoked_keys (
+    unit TEXT NOT NULL,
+    key_id TEXT NOT NULL,
+    revoked_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (unit, key_id)
+  );
 `;
 
 export function mountCloudPush(
@@ -178,6 +184,8 @@ export function mountCloudPush(
   const apnsClient = apns || createApnsClient({ now });
   const machines = new Map(); // unit -> { unit, tokenHash, name, fw, tzMin, flavor1Name, flavor2Name, lastSeen }
   const subscriptions = new Map(); // unit -> Map<`${keyId}:${deviceToken}`, sub>
+  const revokedKeys = new Map(); // unit -> Set<keyId>
+  const loadedRevokedUnits = new Set();
   const alertStates = new Map(); // `${unit}:${code}` -> { active, lastSentAt }
   const testPushLastSent = new Map(); // `${unit}:${keyId}` -> timestampMs
 
@@ -471,6 +479,7 @@ export function mountCloudPush(
     }
     machines.set(unit, updated);
     await deleteSubscriptionsForUnit(unit);
+    await clearRevokedKeysForUnit(unit);
     clearUnitAlertStates(unit);
     clearUnitTestPushLimits(unit);
     return { ok: true, tzMin: updated.tzMin, name: updated.name, fw: updated.fw };
@@ -497,6 +506,7 @@ export function mountCloudPush(
       });
       if (created) {
         await deleteSubscriptionsForUnit(unit);
+        await clearRevokedKeysForUnit(unit);
         clearUnitAlertStates(unit);
         clearUnitTestPushLimits(unit);
         return { ok: true, tzMin: created.tzMin, name: created.name, fw: created.fw };
@@ -529,6 +539,7 @@ export function mountCloudPush(
       });
       if (created) {
         await deleteSubscriptionsForUnit(unit);
+        await clearRevokedKeysForUnit(unit);
         clearUnitAlertStates(unit);
         clearUnitTestPushLimits(unit);
         return { ok: true, tzMin: created.tzMin, name: created.name, fw: created.fw };
@@ -546,6 +557,7 @@ export function mountCloudPush(
       return { ok: false, reason: "invalid" };
     }
     await deleteSubscriptionsForUnit(unit);
+    await clearRevokedKeysForUnit(unit);
     if (pool) {
       await ensureSchema();
       await pool.query("DELETE FROM cloud_machines WHERE unit = $1", [unit]);
@@ -580,6 +592,62 @@ export function mountCloudPush(
 
   function getMachineTzMin(unit) {
     return machines.get(unit)?.tzMin ?? null;
+  }
+
+  function unitRevokedSet(unit) {
+    let set = revokedKeys.get(unit);
+    if (!set) {
+      set = new Set();
+      revokedKeys.set(unit, set);
+    }
+    return set;
+  }
+
+  async function ensureRevokedLoaded(unit) {
+    if (!pool || loadedRevokedUnits.has(unit)) return;
+    await ensureSchema();
+    const { rows } = await pool.query(
+      "SELECT key_id FROM cloud_revoked_keys WHERE unit = $1",
+      [unit],
+    );
+    const set = unitRevokedSet(unit);
+    for (const row of rows) {
+      if (typeof row.key_id === "string" && row.key_id) {
+        set.add(row.key_id.toLowerCase());
+      }
+    }
+    loadedRevokedUnits.add(unit);
+  }
+
+  async function isKeyRevoked(unit, keyId) {
+    if (!isValidUnit(unit) || !isValidKeyId(keyId)) return false;
+    await ensureRevokedLoaded(unit);
+    return revokedKeys.get(unit)?.has(keyId.toLowerCase()) === true;
+  }
+
+  async function revokePhoneKey(unit, keyId) {
+    if (!isValidUnit(unit) || !isValidKeyId(keyId)) return;
+    const normKeyId = keyId.toLowerCase();
+    if (pool) {
+      await ensureSchema();
+      await pool.query(
+        `INSERT INTO cloud_revoked_keys (unit, key_id, revoked_at)
+         VALUES ($1, $2, NOW())
+         ON CONFLICT (unit, key_id) DO UPDATE SET revoked_at = NOW()`,
+        [unit, normKeyId],
+      );
+    }
+    unitRevokedSet(unit).add(normKeyId);
+    await deleteSubscriptions({ unit, keyId: normKeyId });
+  }
+
+  async function clearRevokedKeysForUnit(unit) {
+    if (pool) {
+      await ensureSchema();
+      await pool.query("DELETE FROM cloud_revoked_keys WHERE unit = $1", [unit]);
+    }
+    revokedKeys.delete(unit);
+    loadedRevokedUnits.delete(unit);
   }
 
   function unitSubMap(unit) {
@@ -850,6 +918,9 @@ export function mountCloudPush(
         if (!auth.ok) {
           return res.status(403).json({ error: "auth_failed" });
         }
+        if (await isKeyRevoked(unit, keyId)) {
+          return res.status(403).json({ error: "revoked" });
+        }
 
         if (isClearingEmptyToken) {
           await deleteSubscriptions({ unit, keyId });
@@ -941,6 +1012,9 @@ export function mountCloudPush(
         if (!auth.ok) {
           return res.status(403).json({ error: "auth_failed" });
         }
+        if (isValidKeyId(body.keyId) && (await isKeyRevoked(unit, body.keyId))) {
+          return res.status(403).json({ error: "revoked" });
+        }
         const tzUpdate = await updateMachineTimezone(unit, tzMin);
         if (tzUpdate.changed && pushTimeToUnit) {
           pushTimeToUnit(unit, tzMin);
@@ -977,6 +1051,9 @@ export function mountCloudPush(
         const auth = await verifyOrRegisterMachine(unit, token);
         if (!auth.ok) {
           return res.status(403).json({ error: "auth_failed" });
+        }
+        if (await isKeyRevoked(unit, keyId)) {
+          return res.status(403).json({ error: "revoked" });
         }
 
         const normKeyId = keyId.toLowerCase();
@@ -1035,6 +1112,8 @@ export function mountCloudPush(
     deleteMachine,
     deleteSubscriptions,
     deleteSubscriptionsForUnit,
+    revokePhoneKey,
+    isKeyRevoked,
     updateMachineTimezone,
     updateMachineMeta,
     getMachineTzMin,

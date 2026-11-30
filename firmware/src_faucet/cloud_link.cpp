@@ -43,7 +43,7 @@ constexpr BaseType_t  kTaskCore           = 0;
 
 constexpr uint8_t     kTxQueueSlots       = 20;
 constexpr uint8_t     kClosePhoneQueueCap = 4;
-constexpr uint8_t     kRevokeKeyQueueCap  = 8;
+constexpr uint8_t     kRevokeKeyQueueCap  = TRUST_MAX;
 constexpr uint32_t    kRekeyAckTimeoutMs  = 5000;
 constexpr uint16_t    kMaxWireRecord      = 2 + LAN_MAX_FRAME + LAN_TAG_LEN;
 constexpr size_t      kWsRxRawCap         = 2048;
@@ -171,6 +171,10 @@ uint8_t      revokeKeyQueue[kRevokeKeyQueueCap][LAN_KEY_ID_LEN] = {};
 uint8_t      revokeKeyHead   = 0;
 uint8_t      revokeKeyTail   = 0;
 uint8_t      revokeKeyCount  = 0;
+uint8_t      ackedRevokeQueue[kRevokeKeyQueueCap][LAN_KEY_ID_LEN] = {};
+uint8_t      ackedRevokeHead  = 0;
+uint8_t      ackedRevokeTail  = 0;
+uint8_t      ackedRevokeCount = 0;
 bool         factoryResetPending = false;
 bool         factoryResetDone    = false;
 bool         factoryResetOk      = false;
@@ -1089,6 +1093,49 @@ void recordCloudTime(int64_t epoch, int16_t tzMin) {
   portEXIT_CRITICAL(&timeMux);
 }
 
+bool parseHexBytesExact(const char *hex, uint8_t *out, size_t outLen) {
+  if (!hex || !out) return false;
+  for (size_t i = 0; i < outLen; ++i) {
+    auto nib = [](char c) -> int {
+      if (c >= '0' && c <= '9') return c - '0';
+      if (c >= 'a' && c <= 'f') return 10 + (c - 'a');
+      if (c >= 'A' && c <= 'F') return 10 + (c - 'A');
+      return -1;
+    };
+    const int hi = nib(hex[i * 2]);
+    const int lo = nib(hex[i * 2 + 1]);
+    if (hi < 0 || lo < 0) return false;
+    out[i] = static_cast<uint8_t>((hi << 4) | lo);
+  }
+  return hex[outLen * 2] == '\0';
+}
+
+void enqueuePendingRevokesSnapshot() {
+  uint8_t pending[TRUST_MAX][LAN_KEY_ID_LEN] = {};
+  const uint8_t n = phoneTrustPendingRevokes(pending, TRUST_MAX);
+  if (n == 0) return;
+  portENTER_CRITICAL(&ctrlMux);
+  for (uint8_t i = 0; i < n; ++i) {
+    bool dup = false;
+    for (uint8_t j = 0; j < revokeKeyCount; ++j) {
+      const uint8_t slot = static_cast<uint8_t>((revokeKeyTail + j) % kRevokeKeyQueueCap);
+      if (memcmp(revokeKeyQueue[slot], pending[i], LAN_KEY_ID_LEN) == 0) {
+        dup = true;
+        break;
+      }
+    }
+    if (dup) continue;
+    if (revokeKeyCount >= kRevokeKeyQueueCap) {
+      revokeKeyTail = static_cast<uint8_t>((revokeKeyTail + 1) % kRevokeKeyQueueCap);
+      --revokeKeyCount;
+    }
+    memcpy(revokeKeyQueue[revokeKeyHead], pending[i], LAN_KEY_ID_LEN);
+    revokeKeyHead = static_cast<uint8_t>((revokeKeyHead + 1) % kRevokeKeyQueueCap);
+    ++revokeKeyCount;
+  }
+  portEXIT_CRITICAL(&ctrlMux);
+}
+
 void handleWsText(const char *msg, size_t len) {
   char type[24] = {};
   if (!jsonExtractString(msg, len, "t", type, sizeof(type))) return;
@@ -1113,6 +1160,25 @@ void handleWsText(const char *msg, size_t len) {
     }
     if (freshAuth) {
       enqueueActiveAlertsSnapshot();
+      enqueuePendingRevokesSnapshot();
+    }
+    return;
+  }
+
+  if (strcmp(type, "revoke_ok") == 0) {
+    char keyHex[LAN_KEY_ID_LEN * 2 + 2] = {};
+    uint8_t keyId[LAN_KEY_ID_LEN] = {};
+    if (jsonExtractString(msg, len, "keyId", keyHex, sizeof(keyHex)) &&
+        parseHexBytesExact(keyHex, keyId, LAN_KEY_ID_LEN)) {
+      portENTER_CRITICAL(&ctrlMux);
+      if (ackedRevokeCount >= kRevokeKeyQueueCap) {
+        ackedRevokeTail = static_cast<uint8_t>((ackedRevokeTail + 1) % kRevokeKeyQueueCap);
+        --ackedRevokeCount;
+      }
+      memcpy(ackedRevokeQueue[ackedRevokeHead], keyId, LAN_KEY_ID_LEN);
+      ackedRevokeHead = static_cast<uint8_t>((ackedRevokeHead + 1) % kRevokeKeyQueueCap);
+      ++ackedRevokeCount;
+      portEXIT_CRITICAL(&ctrlMux);
     }
     return;
   }
@@ -2182,6 +2248,20 @@ void cloudLinkService() {
   portEXIT_CRITICAL(&ctrlMux);
   if (ackSeq != 0) {
     phoneTrustClearPrevCloudTokenIfSeq(ackSeq);
+  }
+  for (;;) {
+    uint8_t ackKey[LAN_KEY_ID_LEN] = {};
+    bool haveAck = false;
+    portENTER_CRITICAL(&ctrlMux);
+    if (ackedRevokeCount > 0) {
+      memcpy(ackKey, ackedRevokeQueue[ackedRevokeTail], LAN_KEY_ID_LEN);
+      ackedRevokeTail = static_cast<uint8_t>((ackedRevokeTail + 1) % kRevokeKeyQueueCap);
+      --ackedRevokeCount;
+      haveAck = true;
+    }
+    portEXIT_CRITICAL(&ctrlMux);
+    if (!haveAck) break;
+    phoneTrustAckRevoke(ackKey);
   }
 
   BaseLinkStatus link{};

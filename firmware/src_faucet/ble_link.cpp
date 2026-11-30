@@ -947,6 +947,10 @@ static void refuseUntrusted(const Link &l, uint8_t type, const uint8_t *payload,
       notifyLink(l.handle, l.gen, BLE_FRAME_TRUST_REVOKE_RESP, &resp, sizeof(resp));
       return;
     }
+    case BLE_FRAME_FACTORY_RESET:
+      sendTrust(l.handle, l.gen, TRUST_OUTCOME_NONE);
+      baseLinkSay("factory-reset refused: untrusted phone");
+      return;
     case BLE_TEXT:
       sayToPhone("ERR:IDENTITY:UNTRUSTED");
       return;

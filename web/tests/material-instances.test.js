@@ -114,8 +114,8 @@ test("the machine's compound purchased parts resolve complete individual placeme
     for (const unit of units) assert.equal(materialForComponent(actual, file, unit.name).id, id, unit.name);
   }
   assert.deepEqual(instancesInScene(actual, "HSM-0001", "HSM-0044", names).map(unit => unit.label), ["Flavor A pump", "Flavor B pump"]);
-  const screws = instancesInScene(actual, "HSM-0001", "HSM-0139", names);
-  assert.ok(screws.length > 1 && screws.length < quantities.get("HSM-0139"));
+  const screws = instancesInScene(actual, "HSM-0001", "HSM-0138", names);
+  assert.ok(screws.length > 1 && screws.length < quantities.get("HSM-0138"));
   assert.ok(screws.every(unit => unit.bodies.length === 1));
   const tubes = materialInstances(hardware, actual, "HSM-0107").groups.find(group => group.assembly === "HSM-0002").instances;
   assert.equal(tubes.length, unitQuantities(actual, "HSM-0002", { finish: "black" }).get("HSM-0107"));
@@ -130,7 +130,7 @@ test("every installed relay corner resolves its purchased fastener size and cost
     .flatMap(mesh => (mesh.entries || [mesh]).map(entry => entry.name));
   for (const relay of [1, 2]) for (const corner of [1, 2, 3, 4]) {
     for (const [kind, id, size, asin, pack, packPrice] of [
-      ["screw", "HSM-0576", /M2 × 6/, "B0CXQ7Q7L3", 105, 18.22],
+      ["screw", "HSM-0576", /M2 × 6/, "B0CXQ7Q7L3", 105, 8.57],
       ["insert", "HSM-0577", /M2 × 4/, "B088QJG676", 70, 10.71],
     ]) {
       const name = `relay-${relay}-${kind}-${corner}`;
@@ -157,8 +157,8 @@ test("display and status source children retain their individual material identi
       .flatMap(mesh => (mesh.entries || [mesh]).map(entry => entry.name)));
   const expected = [
     ...["display", "status", "nameplate"].flatMap(prefix => [1, 2, 3, 4].flatMap(corner => [
-      [`${prefix}-screw-${corner}`, "HSM-0578"],
-      [`${prefix}-insert-${corner}`, "HSM-0136"],
+      [`${prefix}-screw-${corner}`, "HSM-0138"],
+      [`${prefix}-insert-${corner}`, "HSM-0164"],
     ])),
     ["status-plate", "HSM-0579"], ["status-plate-ink", "HSM-0579"],
     ["status-plate-diffuser", "HSM-0579"], ["status-led", "HSM-0580"],

@@ -808,8 +808,8 @@ static void direct_ota_busy_guard_and_overnight_window(void) {
     TEST_ASSERT_TRUE(direct_ota_policy::isMachineBusy(b));
   }
 
-  // Sweep, move, and leak notices also block install.
-  const uint8_t busyNotices[] = {NOTICE_SWEEP, NOTICE_MOVE, NOTICE_LEAK};
+  // Sweep, move, sump leak, and unexplained-refill lockout notices all block install.
+  const uint8_t busyNotices[] = {NOTICE_SWEEP, NOTICE_MOVE, NOTICE_LEAK, NOTICE_REFILL_LEAK};
   for (size_t i = 0; i < sizeof(busyNotices); ++i) {
     CloudTelemetryPayload b = t;
     b.notice = busyNotices[i];

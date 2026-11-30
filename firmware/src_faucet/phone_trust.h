@@ -128,6 +128,11 @@ bool phoneTrustRotateCloudToken();
 void phoneTrustClearPrevCloudToken();
 void phoneTrustClearPrevCloudTokenIfSeq(uint32_t seq);
 
+// NVS-persisted pending single-phone cloud revocations ("revkeys") so offline or
+// rebooting machines still flush revoke_phone on next WS connect until revoke_ok.
+uint8_t phoneTrustPendingRevokes(uint8_t out[][LAN_KEY_ID_LEN], uint8_t cap);
+void    phoneTrustAckRevoke(const uint8_t keyId[LAN_KEY_ID_LEN]);
+
 // The ask on this board's own glass. Defined in main.cpp, where the display lives.
 void faucetTrustShow(const TrustShowPayload &ask);
 void faucetTrustHide();
