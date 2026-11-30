@@ -50,9 +50,9 @@ enum MachineNotice: UInt8, Codable {
         case .moving:
             return "It stops pouring and filling while it is drained. Follow the steps on its display. When it is plugged in again, it welcomes you."
         case .leak:
-            return "Water was detected under the machine. Water supply and dispensing are shut off. Check and dry the base, then tap Reset on the machine’s display."
+            return "Water was detected under the machine. Water supply and dispensing are shut off. You can silence the alarm now; dry the base before resetting."
         case .refillLeak:
-            return "The tank refilled twice with no dispensing. Water supply is shut off. Check around the machine for a leak, then tap Reset lockout on the machine’s display."
+            return "The tank refilled twice with no dispensing. Water supply is shut off. Check around the machine for a leak before resetting."
         }
     }
 
@@ -198,6 +198,13 @@ enum LeakState: UInt8, Codable {
 
 enum FoamHealthStatus: UInt8, Codable {
     case calibrating = 0, healthy, degraded
+}
+
+/// LeakClearPayload::action (LEAK_ACT_* in proto_msg.h).
+enum LeakClearAction: UInt8, Codable {
+    case clearSump = 0
+    case silence = 1
+    case clearRefill = 2
 }
 
 /// ProtectionPayload (26 B, MSG_RESP_PROTECTION 0x8C): sump leak sensor,

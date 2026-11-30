@@ -284,6 +284,29 @@ void onBridge(const uint8_t *payload, uint16_t plen) {
         return;
     }
 
+    if (type == MSG_LEAK_CLEAR && blen >= sizeof(LeakClearPayload)) {
+        LeakClearPayload req;
+        memcpy(&req, body, sizeof(req));
+        if (req.action == LEAK_ACT_CLEAR_SUMP) {
+            Serial.printf("\n[J3] phone MSG_LEAK_CLEAR sump — %s\n",
+                          machineLeakClear(false) ? "cleared" : "refused (not dry or not latched)");
+        } else if (req.action == LEAK_ACT_SILENCE) {
+            Serial.printf("\n[J3] phone MSG_LEAK_CLEAR silence — %s\n",
+                          machineLeakSilence() ? "alarm silenced" : "no sump leak latched");
+        } else if (req.action == LEAK_ACT_CLEAR_REFILL) {
+            Serial.printf("\n[J3] phone MSG_LEAK_CLEAR refill — %s\n",
+                          machineRefillLeakClear() ? "cleared" : "no refill leak lockout");
+        } else {
+            ++bridgeRefused;
+            sendBridge(reqId, BRIDGE_ERR_REFUSED, nullptr, 0);
+            return;
+        }
+        ProtectionPayload p;
+        linkFillProtection(p);
+        sendBridge(reqId, MSG_RESP_PROTECTION, &p, sizeof(p));
+        return;
+    }
+
     if (type == MSG_FLAVOR_QUERY) {
         FlavorStatePayload state{flavorSelected(), stateFlags(), 0};
         sendBridge(reqId, MSG_RESP_FLAVOR_STATE, &state, sizeof(state));

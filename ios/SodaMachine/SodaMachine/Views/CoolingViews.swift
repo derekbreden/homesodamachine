@@ -254,12 +254,15 @@ struct WaterSensorsView: View {
                             LabeledContent("Unexplained refills", value: "\(protection.unexplainedCount) / 2").monospacedDigit()
                             if protection.leakLatched {
                                 Note(protection.leakLiveDry
-                                    ? "Water leak latched. The sump now reads dry — tap Reset on the machine’s display."
-                                    : "Water leak latched. Dry the sump, then tap Reset on the machine’s display.")
+                                    ? "Water leak latched. The sump now reads dry — tap Reset below or on the machine’s display."
+                                    : "Water leak latched. Silence the alarm now; dry the sump before resetting.")
                             } else if protection.refillLocked {
-                                Note("Carbonator refills locked after two consecutive refills without dispensing. Check for leaks, then tap Reset lockout on the machine’s display.")
+                                Note("Carbonator refills locked after two consecutive refills without dispensing. Check for leaks, then reset below or on the machine’s display.")
                             } else if protection.refillArmed {
                                 Note("\(protection.dispensedMl) mL dispensed since the last refill.")
+                            }
+                            if protection.leakLatched || protection.refillLocked {
+                                LeakProtectionActions()
                             }
                         }
                     }

@@ -120,14 +120,17 @@ func runNoticeChecks(_ check: (Bool, String) -> Void) {
           "A move says the next start welcomes the person again")
     check(MachineNotice(rawValue: 5) == .leak && MachineNotice.leak.urgent
           && MachineNotice.leak.title == "Water leak detected"
-          && MachineNotice.leak.message?.contains("Reset on the machine’s display") == true
+          && MachineNotice.leak.message?.contains("silence the alarm") == true
           && MachineNotice.leak.water == "Water shut off · leak detected",
-          "A sump leak notice is urgent and points at Reset on the machine's display")
+          "A sump leak notice is urgent and mentions silencing the alarm")
     check(MachineNotice(rawValue: 6) == .refillLeak && MachineNotice.refillLeak.urgent
           && MachineNotice.refillLeak.title == "Possible internal leak"
-          && MachineNotice.refillLeak.message?.contains("Reset lockout on the machine’s display") == true
+          && MachineNotice.refillLeak.message?.contains("before resetting") == true
           && MachineNotice.refillLeak.water == "Water shut off · refill locked",
-          "An unexplained-refill lockout notice is urgent and points at Reset lockout")
+          "An unexplained-refill lockout notice is urgent and explains resetting")
+    check(LeakClearAction.clearSump.rawValue == 0 && LeakClearAction.silence.rawValue == 1
+          && LeakClearAction.clearRefill.rawValue == 2,
+          "Leak clear action bytes match LEAK_ACT_* in proto_msg.h")
     check(MachineNotice(rawValue: 7) == nil && MachineNotice.none.water == nil && MachineNotice.noWater.water == nil,
           "A notice this app does not know says nothing, and the reeds say where the water is")
 }

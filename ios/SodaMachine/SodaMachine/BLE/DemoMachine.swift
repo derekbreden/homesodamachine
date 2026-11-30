@@ -92,6 +92,25 @@ extension BLEManager {
         case MachineMessage.protectionRequest:
             a.protection?.at = now
             answer = BridgeAnswer(type: MachineMessage.protection, body: Data())
+        case MachineMessage.leakClear where body.count >= 1:
+            if var p = a.protection?.value, let action = LeakClearAction(rawValue: body[0]) {
+                switch action {
+                case .silence:
+                    if p.leakLatched { p.flags |= 0x04 }
+                case .clearSump:
+                    if p.leakLatched && p.leakLiveDry {
+                        p.flags &= ~(0x01 | 0x04)
+                        p.leakState = .dry
+                        if a.status?.value.notice == MachineNotice.leak.rawValue { a.status?.value.notice = 0 }
+                    }
+                case .clearRefill:
+                    p.flags &= ~0x08
+                    p.unexplainedCount = 0
+                    if a.status?.value.notice == MachineNotice.refillLeak.rawValue { a.status?.value.notice = 0 }
+                }
+                a.protection = Reading(value: p, at: now)
+            }
+            answer = BridgeAnswer(type: MachineMessage.protection, body: Data())
         case MachineMessage.flavorQuery:
             a.selection?.at = now
         case MachineMessage.flavorSelect:

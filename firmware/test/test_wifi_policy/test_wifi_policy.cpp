@@ -740,6 +740,8 @@ static void trust_wire_sizes_and_proximity_boundary(void) {
   TEST_ASSERT_FALSE(direct_ota_policy::requiresBleProximity(MSG_STATUS_REQ));
   TEST_ASSERT_FALSE(direct_ota_policy::requiresBleProximity(MSG_FLAVOR_SELECT));
   TEST_ASSERT_FALSE(direct_ota_policy::requiresBleProximity(MSG_SETTING_SET_IF));
+  TEST_ASSERT_FALSE(direct_ota_policy::requiresBleProximity(MSG_PROTECTION_REQ));
+  TEST_ASSERT_FALSE(direct_ota_policy::requiresBleProximity(MSG_LEAK_CLEAR));
 }
 
 static void alert_water_leak_and_low_flavor_interaction(void) {

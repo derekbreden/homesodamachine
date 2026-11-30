@@ -51,6 +51,7 @@ enum MachineMessage {
     static let historyEntry:      UInt8 = 0x77
     static let protectionRequest: UInt8 = 0x8B
     static let protection:        UInt8 = 0x8C
+    static let leakClear:         UInt8 = 0x8D
     static let settingGet = SettingsWire.get
     static let settingSetIf = SettingsWire.setIf
     static let settingState = SettingsWire.state
@@ -463,6 +464,17 @@ extension BLEManager {
         case .failure(.refused), .failure(.needsUpdate), .failure(.rejected):
             protectionSupportedOnLink = false
         default: break
+        }
+        return answer
+    }
+
+    /// Silences a latched sump leak buzzer or resets a dry sump-leak / refill lockout
+    /// over any active transport (BLE, local Wi-Fi, or Cloud).
+    @discardableResult
+    func sendLeakClear(_ action: LeakClearAction) async -> Result<BridgeAnswer, BridgeError> {
+        let answer = await ask(MachineMessage.leakClear, [action.rawValue])
+        if case .success = answer {
+            await readStatus()
         }
         return answer
     }

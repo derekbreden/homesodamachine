@@ -153,6 +153,9 @@ struct MachineNotices: View {
             // What the machine's own glasses say now: a reading the phone is still hearing.
             if ble.statusIsLive, let title = s.machineNotice.title, let message = s.machineNotice.message {
                 Notice(title: title, message: message, icon: s.machineNotice.icon, urgent: s.machineNotice.urgent)
+                if s.machineNotice == .leak || s.machineNotice == .refillLeak {
+                    LeakProtectionActions()
+                }
             }
             if s.gasAlarm {
                 Notice(title: "Gas alarm",
@@ -168,6 +171,81 @@ struct MachineNotices: View {
                 Notice(title: "Simulated readings",
                        message: "The machine’s console is supplying these readings, not its sensors.",
                        icon: "wrench.and.screwdriver")
+            }
+        }
+    }
+}
+
+/// Direct Silence / Reset controls for latched sump leaks and unexplained-refill lockouts,
+/// available over BLE, local Wi-Fi, or Cloud from anywhere.
+struct LeakProtectionActions: View {
+    @Environment(BLEManager.self) var ble
+    @State private var busyAction: LeakClearAction?
+    @State private var feedback: String?
+
+    private var status: MachineStatus? { ble.appliance.status?.value }
+    private var protection: ProtectionStatus? { ble.appliance.protection?.value }
+    private var sumpLatched: Bool {
+        status?.machineNotice == .leak || protection?.leakLatched == true
+    }
+    private var refillLocked: Bool {
+        status?.machineNotice == .refillLeak || protection?.refillLocked == true
+    }
+    private var silenced: Bool { protection?.leakSilenced == true }
+    private var wetNow: Bool { protection.map { !$0.leakLiveDry } ?? false }
+
+    var body: some View {
+        if sumpLatched || refillLocked {
+            VStack(alignment: .leading, spacing: 10) {
+                if sumpLatched {
+                    HStack(spacing: 12) {
+                        ActionButton(
+                            title: silenced ? "Alarm silenced" : "Silence alarm",
+                            primary: !silenced,
+                            working: busyAction == .silence
+                        ) { send(.silence) }
+                        .disabled(busyAction != nil || silenced || !ble.canChange)
+
+                        ActionButton(
+                            title: "Reset leak alert",
+                            primary: false,
+                            working: busyAction == .clearSump
+                        ) { send(.clearSump) }
+                        .disabled(busyAction != nil || wetNow || !ble.canChange)
+                    }
+                    if wetNow {
+                        Note("The sump sensor still reads wet. Dry the base before resetting.")
+                    }
+                }
+                if refillLocked {
+                    ActionButton(
+                        title: "Reset refill lockout",
+                        primary: !sumpLatched,
+                        working: busyAction == .clearRefill
+                    ) { send(.clearRefill) }
+                    .disabled(busyAction != nil || !ble.canChange)
+                }
+                if let feedback {
+                    Note(feedback)
+                }
+            }
+        }
+    }
+
+    private func send(_ action: LeakClearAction) {
+        guard busyAction == nil else { return }
+        busyAction = action
+        feedback = nil
+        Task {
+            let result = await ble.sendLeakClear(action)
+            busyAction = nil
+            switch result {
+            case .success:
+                if action == .clearSump && ble.appliance.protection?.value.leakLatched == true {
+                    feedback = "Still wet — dry the sump before resetting."
+                }
+            case .failure(let err):
+                feedback = err.message(remoteCapable: ble.hasRemoteTransport(for: ble.current))
             }
         }
     }
