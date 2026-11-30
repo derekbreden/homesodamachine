@@ -12,7 +12,9 @@ Inspect a saved piece:
     tools/run -- tools/hsm/target/release/geometry-lint hardware/printed-parts/enclosure/enclosure/enclosure-pump-retainer.stl
 
 `--classes` selects the question: `step`, `bump`, `sliver`, `ceiling`, `slope`, `thin`
-or `ledge`. `--all` includes answered findings; `--json` emits the complete report.
+or `ledge`. The text report shows the top 12, a few per class, and ends with how many it
+showed of how many; `--top N` shows more. `--all` lists every finding, answered ones
+included; `--json` emits the complete report.
 `--models DIR` reads a mold project's cavity and inverted core together.
 
 Findings retain the saved model's coordinates. Known production pieces use their

@@ -634,6 +634,8 @@ pub fn print_report(report: &Report, top: usize, all: bool) {
             print_finding(row, &step);
         }
     }
+    let rest = if shown < count { " · --all lists every finding" } else { "" };
+    println!("\n{shown} of {count} shown{rest}");
 }
 fn print_finding(row: &Finding, step: &Path) {
     println!("\n  [{}] {}", row.class, row.line);
