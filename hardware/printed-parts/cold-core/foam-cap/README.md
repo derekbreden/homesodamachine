@@ -169,6 +169,11 @@ insert posts solid infill through their roots. Before preparing a print project,
 regenerate the regions from the cap dimensions and the exported pieces with
 [`foam-cap-print-regions`](print_regions.rs).
 
+Apply a glue layer to the Textured PEI Plate before printing `foam-cap-lid-top` (left 0.4 mm
+hardened Standard hotend, black PET-GF15, `+0.04 mm` / `G29.1 Z0.02` z-trim). Its 282 × 196 mm
+flat bed footprint interrupted by underside passages and drainage channels lifts on bare textured
+PEI; its bed face is subsequently lined with 3M 3340 foil tape.
+
 Assembly order and foam work: [cold-core assembly](../../../assembly/cold-core.md).
 
 ## Receiver service

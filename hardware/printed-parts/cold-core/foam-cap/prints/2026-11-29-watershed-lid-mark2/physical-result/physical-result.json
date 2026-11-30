@@ -1,0 +1,31 @@
+{
+  "reported_date": "2026-11-29",
+  "reported_by": "Derek",
+  "original_quote": "Alright, so that last print did not turn out very well at all, as I hope you'll be able to see here, there's quite a bit of lifting that happened. You can see the indentation even from this angle there, but also here, and if we get into the close-ups with that, it looks pretty awful. And pretty awful there too, because of all the lifting through there, and you can see it on this side as well. So yeah, that did not turn out great. Let's see if we can get some better close-ups for you. There's one. There's one. There's one. Yeah, there we go. Those, oh yeah, this side also. So it just lifts up, and then the printhead causes all these horrible things after that lifting happens.",
+  "observation": "Severe warping and bed lifting in four zones on bare Textured PEI despite eliminating the 5.34 hr internal-bridge fan bug (total fan-on time 5.68 min): (1) front-west corner (X-90.2, Y182.6) curled ~2-3 mm around the front-west PCB post and open M5 pocket; (2) full-width underside crease along the transverse interceptor trench (Y286.5..293.5, leaving a 1.8-2.4 mm floor acting as a living hinge beside the 2.0x2.5 mm pcb_back_curb and 7.6 mm west_wing step) with ~2 mm upward lift and heavy nozzle plowing around the rear-west PCB post; (3) entire rear edge (Y465.0) curled and plowed across the three open rear M5 pockets and both nameplate clearance notches; (4) rear-west wing corner lifted with nozzle gouging along the 1.4 mm outer gutter lip. Follow-up procedure documented: apply glue to the Textured PEI Plate before printing foam-cap-lid-top (bed face receives 3M 3340 foil tape anyway), and hold reprint pending Derek's decision on any lid trench/lip geometry changes.",
+  "printer": "Mark2",
+  "printer_task_id": "1502085797",
+  "launch_record": "../print-job.json",
+  "source_video": {
+    "archive_path": "~/Canon-R50V/2026-11-29/A_0001C039A261129_192909DE_CANON.MP4",
+    "bytes": 444699684,
+    "duration_seconds": 99.77,
+    "sha256": "72d53afb4382a474cc38753d642a4440bd6858f9a5d4aec1fb128e1e781b777c"
+  },
+  "photos": [
+    "01-top-overview.jpg",
+    "02-underside-transverse-crease.jpg",
+    "03-front-west-corner-top.jpg",
+    "04-west-mid-step-hinge.jpg",
+    "05-front-west-corner-profile.jpg",
+    "06-rear-edge-lift.jpg",
+    "07-rear-edge-profile.jpg",
+    "08-rear-west-overview.jpg"
+  ],
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.04,
+  "stock_textured_pei_compensation_mm": -0.02,
+  "emitted_gcode_before_layer_one": "G29.1 Z0.02",
+  "nominal_first_layer_height_mm": 0.2,
+  "material": "Polymaker Fiberon PET-GF15, black"
+}

@@ -807,7 +807,7 @@
           ]
         }
       ],
-      "pose_reason": "As exported: the lid's 48,900 mm2 flat face is its Z0 face, the walls and wells standing up from it.",
+      "pose_reason": "As exported: the lid's 48,900 mm2 flat face is its Z0 face, the walls and wells standing up from it. Apply glue to the Textured PEI Plate before printing this piece because its wide flat footprint with underside cutouts lifts on bare textured PEI.",
       "plate_offset_mm": {
         "value": [
           -0.85,
