@@ -1,29 +1,29 @@
 {
-  "archive": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-petgf-basin-mark1/2026-11-29-front-bottom-mark1-abb487b0/2026-11-29-front-bottom-mark1-abb487b0.gcode.3mf",
-  "archive_sha256": "22d9b592b6624a1ae8897512b7da588d26962ce2b0eeb8141ec082553ef56790",
+  "archive": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-petgf-basin-mark1/2026-11-29-front-bottom-mark1-4a3565bc/2026-11-29-front-bottom-mark1-4a3565bc.gcode.3mf",
+  "archive_sha256": "d5e8745ade65cf23a29c88baf951c1813a0bf0702e7d682fb165bedae0a096cd",
   "bed_type": "Textured PEI Plate",
   "brim_allowance_mm": 0.0,
   "connection_key": "H2C",
   "cooling_recovery": {
-    "added_commanded_motion_seconds": 4951.125614090427,
-    "archive_sha256": "22d9b592b6624a1ae8897512b7da588d26962ce2b0eeb8141ec082553ef56790",
+    "added_commanded_motion_seconds": 4949.090139880812,
+    "archive_sha256": "d5e8745ade65cf23a29c88baf951c1813a0bf0702e7d682fb165bedae0a096cd",
     "changed": true,
     "estimate_scope": "Native estimate plus the added constant-feed motion time; acceleration and fan spin-up are not simulated.",
-    "input_archive_sha256": "23cf4ad452491a6f1643dd704ca36860dd272e8c5e34ae300682a1c99b16a78b",
+    "input_archive_sha256": "ca1c08cc6da0527dba7628e1a82801d5cf265ec0d89c70ddfbf1fe96a4d68a5f",
     "members": [
       {
-        "added_commanded_motion_seconds": 4951.125614090427,
+        "added_commanded_motion_seconds": 4949.090139880812,
         "changed": true,
-        "input_gcode_sha256": "55defb46377f2775960073c24363d398b7a0494815bd788e1d4cdd75bec8f7a5",
+        "input_gcode_sha256": "37af66b5af0aec51e6b16a6cd64df1e593849840e3b39f39175685225c52cdf7",
         "internal_bridges_suppressed": [
-          24447,
-          106300.72948866754,
-          4960.700709471162
+          24350,
+          105908.75557774381,
+          4942.408593627967
         ],
         "member": "Metadata/plate_1.gcode",
         "native_cooled_seed_moves": 8340,
-        "ordinary_model_moves": 4173980,
-        "output_gcode_sha256": "48a6bfdbdcfe29f50556c96f87821610838ed7add3f3ff96a76faf8736a14eb5",
+        "ordinary_model_moves": 4173914,
+        "output_gcode_sha256": "b7c76d073c73f929103c0c06c609b60fc90909a625a6e2f21e4a88f0139ab8f3",
         "petgf_slots": [
           0
         ],
@@ -34,7 +34,7 @@
         "recovery_by_feature": {
           "Bridge": [
             3914.0,
-            3362.4748333461785,
+            3362.4748333461775,
             0.0
           ],
           "Floating vertical shell": [
@@ -48,43 +48,43 @@
             1.5635400612238874
           ],
           "Inner wall": [
-            7951.0,
-            23927.14417221444,
-            1446.4833116522534
+            7947.0,
+            23881.853772122595,
+            1443.704591938608
           ],
           "Internal solid infill": [
-            4881.0,
-            23755.595709738893,
-            1455.6108545958848
+            4883.0,
+            23767.419709738893,
+            1456.3410275889596
           ],
           "Outer wall": [
-            18495.0,
-            34577.39344500342,
-            1305.878562507388
+            18491.0,
+            34577.87695667589,
+            1305.8916350183465
           ],
           "Sparse infill": [
             5793.0,
-            4095.245935534762,
-            251.25723310506527
+            4095.24593553476,
+            251.25723310506535
           ]
         },
         "recovery_fan_percent": [
           "70"
         ],
-        "recovery_moves": 42381,
+        "recovery_moves": 42375,
         "recovery_speed_limit_mm_s": [
           "15",
           "15",
           "15"
         ],
         "scope": "The complete centerline lies in a recent native-cooled external bridge or overhang footprint; internal bridges over sparse infill inside the previous layer's outer contour keep part cooling off. Motion coordinates and extrusion words are retained; only local part cooling and bridge/recovery feed rates change.",
-        "speed_limited_moves": 38119
+        "speed_limited_moves": 38113
       }
     ]
   },
   "emitted_textured_trim_mm": 0.02,
-  "estimated_seconds": 91687.50842659043,
-  "gcode_sha256": "48a6bfdbdcfe29f50556c96f87821610838ed7add3f3ff96a76faf8736a14eb5",
+  "estimated_seconds": 91697.9026398808,
+  "gcode_sha256": "b7c76d073c73f929103c0c06c609b60fc90909a625a6e2f21e4a88f0139ab8f3",
   "material": "Polymaker Fiberon PET-GF15, black",
   "nozzle": {
     "diameter_mm": 0.4,
@@ -118,11 +118,11 @@
         "bodies": 1,
         "boundary_edges": 0,
         "closed_oriented_single_body": true,
-        "edges": 381246,
+        "edges": 381285,
         "inconsistent_edges": 0,
         "nonmanifold_edges": 0
       },
-      "facets": 254164,
+      "facets": 254190,
       "features": [],
       "fins": [],
       "identify_id": 1901,
@@ -530,7 +530,7 @@
       "regions": {
         "part_process_overrides": null,
         "record": "hardware/printed-parts/enclosure/enclosure/heat-set-review/print-regions.json",
-        "record_sha256": "6a095bb82f9221e905d3fbbaddf41bfb03ce9c6a16730f13f40ba240ad720983"
+        "record_sha256": "f758e19b588309a0e29a48c069904cf3a923d6edbbb43eac3a838c41f60c0802"
       },
       "ribbons": [],
       "seam_enforcer": null,
@@ -541,7 +541,7 @@
       ],
       "step_sha256": null,
       "stl": "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl",
-      "stl_sha256": "b80d550536170cb0e4dea1fe6dfff3d39ba26fccb2e79a3fa29bf89843e06be2",
+      "stl_sha256": "37ec5b336d3986dadac83b5d15c408dad855ebb986ac71e3f64f7db0907c357b",
       "support_free_regions": [],
       "translation_mm": [
         162.5,
@@ -556,7 +556,7 @@
   "piece": "front-bottom",
   "plate_border_mm": 20.0,
   "plate_offset_mm": null,
-  "prepared_utc": "2026-11-30T04:42:44+00:00",
+  "prepared_utc": "2026-11-30T05:01:20+00:00",
   "printer": "Mark1",
   "profile": "hardware/printed-parts/petgf.profile.json",
   "profile_changes": {
@@ -585,8 +585,8 @@
     }
   },
   "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
-  "project": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-petgf-basin-mark1/2026-11-29-front-bottom-mark1-abb487b0/2026-11-29-front-bottom-mark1-abb487b0.3mf",
-  "project_sha256": "3d4779db7117b41d9aa04e31cf27e5cd4758eef8ce623abc5b3d4b0032c2851d",
+  "project": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-petgf-basin-mark1/2026-11-29-front-bottom-mark1-4a3565bc/2026-11-29-front-bottom-mark1-4a3565bc.3mf",
+  "project_sha256": "4ce429441d13fb8bb084977e0ca9386390204c298942c369443fbdf5c38c6db1",
   "requested_z_trim_mm": 0.04,
   "settings_changes": {
     "extruder_ams_count": {
@@ -661,7 +661,7 @@
     }
   },
   "settings_sha256": "16e039be34f1f41a68602f2ec8f53d03ed0c9701edf599ee25fcb382a655a417",
-  "show_faces": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-petgf-basin-mark1/2026-11-29-front-bottom-mark1-abb487b0/show-faces.npz",
+  "show_faces": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-petgf-basin-mark1/2026-11-29-front-bottom-mark1-4a3565bc/show-faces.npz",
   "sliced": true,
   "slicer_warnings": [],
   "spec": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",

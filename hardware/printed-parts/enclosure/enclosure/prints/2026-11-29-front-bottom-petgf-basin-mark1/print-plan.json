@@ -5,8 +5,8 @@
   "printer": "Mark1",
   "connection_key": "H2C",
   "status": "prepared",
-  "prepared_utc": "2026-11-30T04:42:44+00:00",
-  "source_revision": "4255c532894ece1ee5010477f15e9a77b138a76f",
+  "prepared_utc": "2026-11-30T05:01:20+00:00",
+  "source_revision": "34d3e7442906ba3add86a8ea52ed8502c38394ad",
   "material": "Polymaker Fiberon PET-GF15, black",
   "nozzle": {
     "diameter_mm": 0.4,
@@ -28,23 +28,23 @@
   "profile": "hardware/printed-parts/petgf.profile.json",
   "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
   "source_stl": "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl",
-  "source_stl_sha256": "b80d550536170cb0e4dea1fe6dfff3d39ba26fccb2e79a3fa29bf89843e06be2",
+  "source_stl_sha256": "37ec5b336d3986dadac83b5d15c408dad855ebb986ac71e3f64f7db0907c357b",
   "source_fine_archive": "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.npz",
-  "source_fine_archive_sha256": "3056fde460d15f3d4ca153c21ff063171e972bda4a2d75805b68bbbbd77976e2",
+  "source_fine_archive_sha256": "1fe6876dfc5aed83540f2e7851f0ccf6810006fef60f2fa55a82b270d1dbcd67",
   "print_regions": "hardware/printed-parts/enclosure/enclosure/heat-set-review/print-regions.json",
-  "print_regions_sha256": "6a095bb82f9221e905d3fbbaddf41bfb03ce9c6a16730f13f40ba240ad720983",
-  "archive": "2026-11-29-front-bottom-mark1-abb487b0/2026-11-29-front-bottom-mark1-abb487b0.gcode.3mf",
-  "archive_sha256": "22d9b592b6624a1ae8897512b7da588d26962ce2b0eeb8141ec082553ef56790",
-  "gcode_sha256": "48a6bfdbdcfe29f50556c96f87821610838ed7add3f3ff96a76faf8736a14eb5",
-  "project": "2026-11-29-front-bottom-mark1-abb487b0/2026-11-29-front-bottom-mark1-abb487b0.3mf",
-  "project_sha256": "3d4779db7117b41d9aa04e31cf27e5cd4758eef8ce623abc5b3d4b0032c2851d",
-  "preparation": "2026-11-29-front-bottom-mark1-abb487b0/preparation.json",
-  "native_review": "2026-11-29-front-bottom-mark1-abb487b0/review.json",
+  "print_regions_sha256": "f758e19b588309a0e29a48c069904cf3a923d6edbbb43eac3a838c41f60c0802",
+  "archive": "2026-11-29-front-bottom-mark1-4a3565bc/2026-11-29-front-bottom-mark1-4a3565bc.gcode.3mf",
+  "archive_sha256": "d5e8745ade65cf23a29c88baf951c1813a0bf0702e7d682fb165bedae0a096cd",
+  "gcode_sha256": "b7c76d073c73f929103c0c06c609b60fc90909a625a6e2f21e4a88f0139ab8f3",
+  "project": "2026-11-29-front-bottom-mark1-4a3565bc/2026-11-29-front-bottom-mark1-4a3565bc.3mf",
+  "project_sha256": "4ce429441d13fb8bb084977e0ca9386390204c298942c369443fbdf5c38c6db1",
+  "preparation": "2026-11-29-front-bottom-mark1-4a3565bc/preparation.json",
+  "native_review": "2026-11-29-front-bottom-mark1-4a3565bc/review.json",
   "support_audits": [
-    "2026-11-29-front-bottom-mark1-abb487b0/support-audit-1901.json"
+    "2026-11-29-front-bottom-mark1-4a3565bc/support-audit-1901.json"
   ],
   "layers": 754,
-  "estimated_seconds": 91687.50842659043,
+  "estimated_seconds": 91697.9026398808,
   "minimum_bead_bed_margin_mm": 51.853639499999986,
   "native_slicer_warnings": [],
   "project_source_mesh_checks": [
@@ -75,10 +75,10 @@
       "seam_painted_facets": 0,
       "source_comparison": "source triangles in order",
       "source_sha256_matches": true,
-      "vertices": 126706
+      "vertices": 126719
     }
   ],
-  "replay_sha256": "3c763a530173c2dacb67147584f6106ff5986f5304170eb709ad9187d1eb3014",
-  "replay": "print-playbacks/3c763a530173c2dacb67147584f6106ff5986f5304170eb709ad9187d1eb3014.json.gz",
-  "replaced_replay_sha256": "38be2437bb8e853245e1cfdda4b2c7cc35185a75b8100313d7cb1a24771a51f9"
+  "replay_sha256": "d88779cc8cecaeb58bfd451ed3298951c6bcf1984af5584ca52af48d33b3e2c6",
+  "replay": "print-playbacks/d88779cc8cecaeb58bfd451ed3298951c6bcf1984af5584ca52af48d33b3e2c6.json.gz",
+  "replaced_replay_sha256": "3c763a530173c2dacb67147584f6106ff5986f5304170eb709ad9187d1eb3014"
 }

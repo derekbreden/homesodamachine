@@ -1,6 +1,6 @@
 {
-  "archive": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-petgf-basin-mark1/2026-11-29-front-bottom-mark1-abb487b0/2026-11-29-front-bottom-mark1-abb487b0.gcode.3mf",
-  "archive_sha256": "22d9b592b6624a1ae8897512b7da588d26962ce2b0eeb8141ec082553ef56790",
+  "archive": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-petgf-basin-mark1/2026-11-29-front-bottom-mark1-4a3565bc/2026-11-29-front-bottom-mark1-4a3565bc.gcode.3mf",
+  "archive_sha256": "d5e8745ade65cf23a29c88baf951c1813a0bf0702e7d682fb165bedae0a096cd",
   "bead_envelope_plate_mm": [
     [
       51.8536395,
@@ -36,9 +36,9 @@
   "fine_band_unbacked_statistics_requested": false,
   "first_second_layer_stack": {
     "1901": {
-      "fraction_over_first_layer": 0.996593354948953,
-      "second_layer_centerline_outside_first_mm": 36.06185370865689,
-      "second_layer_model_bead_area_mm2": 43850.82002922458
+      "fraction_over_first_layer": 0.9965933501796956,
+      "second_layer_centerline_outside_first_mm": 36.06183015636966,
+      "second_layer_model_bead_area_mm2": 43850.82041937544
     }
   },
   "gcode_md5_matches": true,
@@ -88,9 +88,9 @@
         },
         {
           "bead_radius_inset_mm": 0.263112,
-          "coverage": 0.9977090812577702,
+          "coverage": 0.9977230502744912,
           "infill_core_mm2": 178.96750000000003,
-          "outline_coverage": 0.9977623573188515,
+          "outline_coverage": 0.9977749283451501,
           "print_z_mm": 7.88,
           "sampling_step_mm": 0.05,
           "stock_mm2": 198.87000000000003
@@ -147,9 +147,9 @@
         },
         {
           "bead_radius_inset_mm": 0.225,
-          "coverage": 0.9980512210965682,
+          "coverage": 0.997926830953796,
           "infill_core_mm2": 180.88250000000002,
-          "outline_coverage": 0.9982243602659682,
+          "outline_coverage": 0.9981110215595406,
           "print_z_mm": 7.88,
           "sampling_step_mm": 0.05,
           "stock_mm2": 198.52000000000004
@@ -206,9 +206,9 @@
         },
         {
           "bead_radius_inset_mm": 0.263122,
-          "coverage": 0.9982259348764441,
+          "coverage": 0.9981281517593976,
           "infill_core_mm2": 178.96750000000003,
-          "outline_coverage": 0.9981394881078092,
+          "outline_coverage": 0.9981017750289134,
           "print_z_mm": 7.88,
           "sampling_step_mm": 0.05,
           "stock_mm2": 198.87000000000003

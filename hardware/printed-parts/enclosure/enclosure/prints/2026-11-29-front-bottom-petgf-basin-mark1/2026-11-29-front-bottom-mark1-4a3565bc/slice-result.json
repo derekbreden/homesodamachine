@@ -1,44 +1,44 @@
 {
   "error_string": "Success.",
-  "export_time": 9894,
+  "export_time": 7257,
   "layer_height": 0.23999999463558197,
   "plate_index": 0,
-  "prepare_time": 386,
+  "prepare_time": 280,
   "return_code": 0,
   "sliced_plates": [
     {
       "feature_type_times": {
         "Bottom surface": 1047.20166015625,
-        "Bridge": 7971.16064453125,
+        "Bridge": 7942.46728515625,
         "Custom": 296.8963317871094,
         "Flush": 15.0,
-        "Gap infill": 2867.0029296875,
-        "Inner wall": 10956.5224609375,
-        "Internal solid infill": 9145.939453125,
-        "Outer wall": 14528.455078125,
+        "Gap infill": 2871.193115234375,
+        "Inner wall": 10950.890625,
+        "Internal solid infill": 9152.82421875,
+        "Outer wall": 14519.255859375,
         "Overhang wall": 70.14134216308594,
-        "Sparse infill": 27605.947265625,
-        "Support": 770.091064453125,
-        "Support interface": 129.17063903808594,
-        "Top surface": 1375.439697265625,
-        "Travel": 9856.576171875,
-        "Undefined": 9855.5615234375
+        "Sparse infill": 27598.21875,
+        "Support": 770.0907592773438,
+        "Support interface": 129.17108154296875,
+        "Top surface": 1371.9552001953125,
+        "Travel": 9910.408203125,
+        "Undefined": 9909.3935546875
       },
       "filament_change_times": 0,
       "filaments": [
         {
           "filament_id": "GFT01",
           "id": 1,
-          "main_used_g": 690.9277954101562,
-          "total_used_g": 690.9277954101562
+          "main_used_g": 690.6630249023438,
+          "total_used_g": 690.6630249023438
         }
       ],
-      "generate_support_material_time": 45852,
+      "generate_support_material_time": 25614,
       "id": 1,
-      "infill_time": 18420,
+      "infill_time": 10152,
       "layer_filament_change": 0,
-      "main_predication": 86410.5,
-      "make_perimeters_time": 15732,
+      "main_predication": 86422.9296875,
+      "make_perimeters_time": 8250,
       "obj_cached_cnt": 0,
       "objects": [
         {
@@ -52,13 +52,13 @@
           },
           "id": 5,
           "name": "enclosure-front-bottom",
-          "triangle_count": 254164
+          "triangle_count": 254190
         }
       ],
-      "sliced_time": 99117,
-      "sliced_time_with_cache": 17943,
-      "total_predication": 91687.50842659043,
-      "triangle_count": 254164,
+      "sliced_time": 54769,
+      "sliced_time_with_cache": 10134,
+      "total_predication": 91697.9026398808,
+      "triangle_count": 254190,
       "warning_message": ""
     }
   ],
