@@ -322,6 +322,7 @@ Ice-maker donor units and copper coil for the chill loop.
 | <!--purchase:pur-8ba035a103d94342a627b5b6d858d658--> Heyco SB-500-6 (Heyco part #2053) black 6/6 nylon strain-relief snap bushing, 100-pack | [B01LPBST9G](https://www.amazon.com/HEYCO-2053-SB-500-6-Accessories/dp/B01LPBST9G/) | 1 pk (100) | $12.60 | 112-7723568-0091455 | 2026-05-15 | 2026-05-16 | ACQUIRED |
 | <!--purchase:pur-3e68e1bb95ea4eee80c22dc466261cb4--> GE Advanced Silicone 2 Window & Door, clear, 2.8 fl oz (83 mL) squeeze tube for PRV shroud exterior foam seal. $6.47 item + $0.47 estimated tax. Free shipping; delivered; exact delivery date unverified. | [B0C9VT9KD2](https://www.amazon.com/dp/B0C9VT9KD2) | 1 | $6.94 | 112-9294493-8073803 | 2026-11-16 | — | ACQUIRED |
 | <!--purchase:pur-fcd44116a7094087b680a7ae1ffd83af--> 3M ScotchBlue Original 2090-24NC painter’s tape, 0.94 in × 60 yd (180 ft) roll for removable cold-core foam-pour masking. $4.49 item + $0.33 estimated tax. Free shipping; delivered; exact delivery date unverified. | [B00004Z4CP](https://www.amazon.com/dp/B00004Z4CP) | 1 | $4.82 | 112-9810422-9839444 | 2026-11-16 | — | ACQUIRED |
+| <!--purchase:pur-301d68520c0d4f8bacf53735dcc47bd3--> 3M Aluminum Foil Tape 3340, 2.5" × 50 yd (150 ft), 4.0 mil (UL 181A-P / 181B-FX), silver — warm-side exterior vapor barrier on the cold core (`HSM-0557`). Sold by Amazon.com; $44.64 item + $3.24 estimated tax, free shipping; estimated delivery Wednesday, 2026-12-02. | [B091QCSQXK](https://www.amazon.com/dp/B091QCSQXK) | 1 roll (150 ft) | $47.88 | 112-1331636-2246659 | 2026-11-29 | — | ON-ORDER |
 
 ## 7. Dispensing end — faucet, flow sensor
 
@@ -535,6 +536,8 @@ DigiKey salesorder **101910359**, web order **377210254**: the 2026-09-29 confir
 | <!--purchase:pur-6f1b8c5e3a7d4c0f2e5b9a1c3d4e6f85--> Small Parts M5 flat washers, DIN 125, 5.3 mm ID × 10 mm OD × 1 mm, 18-8 stainless, black oxide, 100 pc. $7.16 item price + $0.52 allocated tax | [B009OK27FI](https://www.amazon.com/dp/B009OK27FI) | 1 pk (100) | $7.68 | 114-8768578-0217027 | 2026-10-17 | 2026-10-19 | ACQUIRED |
 | <!--purchase:pur-7a2c9d6f4b8e4d1a3f6c0b2d4e5f7a96--> SVLING M5 × 0.8 × 100 mm socket-head cap screws, 20 pc, 12.9 alloy steel, black — seam rods. $7.70 + $0.56 tax | [B0GHNNYVDH](https://www.amazon.com/dp/B0GHNNYVDH) | 1 pk (20) | $8.26 | 112-8643704-3927458 | 2026-10-25 | 2026-10-26 | ACQUIRED |
 | <!--purchase:pur-f72407db7ffa450695c514cf2f38539b--> SVLING M5 × 0.8 × 100 mm socket-head cap screws, 20 pc, 12.9 alloy steel, black — seam rods; $8.55 item + $0.62 tax, shipping offset by credit | [B0GHNNYVDH](https://www.amazon.com/dp/B0GHNNYVDH) | 1 pk (20) | $9.17 | 112-3519445-7276244 | 2026-11-09 | 2026-11-10 | ACQUIRED |
+| <!--purchase:pur-e6ed1077c0d343a98f43eff9a558103a--> SVLING M5 × 0.8 × 100 mm socket-head cap screws, 20 pc, 304 stainless steel (18-8), full thread, with hex key — cold-core closures and enclosure Y-seam rods (`HSM-0359`). Sold by Svling Fastener; 2 packs @ $8.55 ($17.10) + $1.24 estimated tax, free shipping; estimated delivery Wednesday, 2026-12-02. | [B0GHN4VRPH](https://www.amazon.com/dp/B0GHN4VRPH) | 2 pk (40) | $18.34 | 112-3102840-5627456 | 2026-11-28 | — | ON-ORDER |
+| <!--purchase:pur-102a420aa468471e96598b29a19cf4e6--> SVLING M5 × 0.8 × 100 mm socket-head cap screws, 20 pc, 304 stainless steel (18-8), full thread, with hex key — second order for cold-core closures and enclosure Y-seam rods (`HSM-0359`). Sold by Svling Fastener; 2 packs @ $8.55 ($17.10) + $1.24 estimated tax, free shipping; estimated delivery Thursday, 2026-12-03. | [B0GHN4VRPH](https://www.amazon.com/dp/B0GHN4VRPH) | 2 pk (40) | $18.34 | 112-8407113-9386631 | 2026-11-29 | — | ON-ORDER |
 | <!--purchase:pur-6b2a8bfdb28140f9b07113a2d70f70e6--> BNUOK M3 × 60 mm Hex Socket Head Cap Screws, 60 pc, 12.9 alloy steel, black oxide, full thread — the pump clamp's two, and the whole of what fastens either pump: each drops through the clamp crown's counterbore, runs the filled field and the bracket-height gap under it, and takes the full-length ruthex in the lower cradle's centre lane. Head Ø5.5 × 3, 2.5 mm hex, the same BNUOK black-oxide family as the M3×8/10/25 | [B0DJQHNL3H](https://www.amazon.com/dp/B0DJQHNL3H) | 1 pk (60) | $10.18 | 112-5107616-8144245 | 2026-09-18 | 2026-09-19 | ACQUIRED |
 | <!--purchase:pur-eb29d9d132f94e3492692ca28f52e8bd--> BNUOK M3 × 20 mm Hex Socket Head Cap Screws, 60 pc, 12.9 alloy steel, black oxide, full thread — the water pump's four mounting screws, one through the slot in each G Ganen rubber foot, through the top cap lid, into a deck-mount column's ruthex. Same family and same 2.5 mm hex as the rest of the box's M3 | [B0DJR2Q5LP](https://www.amazon.com/dp/B0DJR2Q5LP) | 1 pk (60) | $8.14 | 112-0416491-0117835 | 2026-09-18 | 2026-09-20 | ACQUIRED |
 | <!--purchase:pur-52ab7650d37f439e9edf9276dbf8f96d--> binifiMux M3 flat washers, Ø12 mm OD × 1.0 mm, 100 pc, 304 stainless steel — general stock, with no role in the current build: the water pump's screws take the Ø9 × 0.8 below | [B0DDTRPSPH](https://www.amazon.com/dp/B0DDTRPSPH) | 1 pk (100) | $6.42 | 112-2270140-6656239 | 2026-09-18 | 2026-09-19 | ACQUIRED |
@@ -877,17 +880,17 @@ Printed copies of the [install guide](/hardware/install-guide/README.md). Lulu o
 | Acquired hardware valuation — includes replaced/returned originals | [$44,006.99](LEDGER_ACQUIRED_HW) |
 | Engineering services (§18) | [$7,120.94](LEDGER_LABOR) |
 | Acquired procurement valuation (combined) | [$51,127.93](LEDGER_ACQUIRED_COMBINED) |
-| ON-ORDER | [$281.40](LEDGER_ON_ORDER) |
+| ON-ORDER | [$365.96](LEDGER_ON_ORDER) |
 | MISSING — not in hand | [$53.07](LEDGER_MISSING) |
 | LIKELY-TO-BUY | $0.00 |
-| **Recorded procurement valuation — includes commitments** | [$51,462.40](LEDGER_GRAND_TOTAL) |
+| **Recorded procurement valuation — includes commitments** | [$51,546.96](LEDGER_GRAND_TOTAL) |
 
 Price evidence within the procurement valuation:
 
 | Amount basis | USD |
 |---|---|
 | Final vendor amounts | [$29,737.65](LEDGER_FINAL_VENDOR) |
-| Estimated amounts | [$2,741.67](LEDGER_ESTIMATES) |
+| Estimated amounts | [$2,826.23](LEDGER_ESTIMATES) |
 | Legacy / unverified amounts | [$18,983.08](LEDGER_LEGACY_UNVERIFIED) |
 
 Merchant-evidenced payments (project shares; includes the undated bucket):

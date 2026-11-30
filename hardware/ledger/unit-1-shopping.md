@@ -1,13 +1,12 @@
 # Unit 1 shopping list
 
-Checked November 10, 2026 against the current BOM, purchase ledger, stock records and merchant order confirmations. Order updates through November 16. Quantities below are for one integrated machine. Remaining development stock is estimated unless counted.
+Checked November 10, 2026 against the current BOM, purchase ledger, stock records and merchant order confirmations. Order updates through November 29. Quantities below are for one integrated machine. Remaining development stock is estimated unless counted.
 
 ## Purchase links
 
 | Item | Order quantity | Purpose / evidence | Listed price before shipping/tax |
 |---|---:|---|---:|
 | [BelMetric WSE3SS, M3 DIN 6797-A A2 stainless external-tooth washer](https://belmetric.com/toothed-external-star-lock-washer-din-6797-a-stainless/?sku=WSE3SS) | 1; select M3 / 6 mm OD | Conditional on the acquired IEAWISL assortment: verify its M3 washer before buying separately. Earth-clamp specification remains 3.2 mm ID, 6 mm OD, 0.4 mm material thickness. Exact BelMetric variant in stock. BelMetric lists same-day weekday dispatch before its cutoff; freight is calculated at checkout. | $0.06 each |
-| [3M Aluminum Foil Tape 3340, 2.5" × 50 yd, 4.0 mil (UL 181A-P / 181B-FX) — Prime](https://www.amazon.com/dp/B091QCSQXK) | 1 roll (150 ft; ~29 ft per build) | Warm-side exterior vapor barrier on the cold core (`HSM-0557`: shell walls, floor, lid underside, and lid-to-shell perimeter seam per [`assembly/cold-core.md`](../assembly/cold-core.md#7-close-and-populate-the-top-lid)). Prime offer verified November 28; not yet ordered (`onHand: 0`). | $44.64 |
 
 The washer ships from BelMetric with freight at checkout.
 
@@ -27,7 +26,7 @@ An [IEAWISL external-tooth washer assortment](https://www.amazon.com/dp/B0D8HVSJ
 
 ## Closure hardware
 
-The current [mechanical BOM](bom.md#13-mechanical-attach-hardware) specifies 24 [SVLING M5 × 0.8 × 100 mm 304 stainless socket-head screws](https://www.amazon.com/dp/B0GHN4VRPH) (`$8.55` per 20-piece pack on Prime, verified November 29 — order 2 packs for Unit 1). The two earlier black-oxide [B0GHNNYVDH](https://www.amazon.com/dp/B0GHNNYVDH) packs in the [purchase ledger](purchases.md) remain bench/prototype stock.
+The current [mechanical BOM](bom.md#13-mechanical-attach-hardware) specifies 24 [SVLING M5 × 0.8 × 100 mm 304 stainless socket-head screws](https://www.amazon.com/dp/B0GHN4VRPH) (`HSM-0359`). Four 20-piece packs (80 screws total) are ON-ORDER across two Amazon orders in the [purchase ledger](purchases.md#11-enclosure-hardware): two packs (`112-3102840-5627456`, placed November 28, $18.34 including estimated tax, estimated delivery Wednesday, December 2) and two packs (`112-8407113-9386631`, placed November 29, $18.34 including estimated tax, estimated delivery Thursday, December 3). Shipment, delivery, final tax and completed payment remain pending. The two earlier black-oxide [B0GHNNYVDH](https://www.amazon.com/dp/B0GHNNYVDH) packs in the [purchase ledger](purchases.md) remain bench/prototype stock.
 
 ## Mounting hardware
 
@@ -57,14 +56,15 @@ before replenishment.
 
 The donor compressor's external electrical mating interface is unresolved in [wiring.md](../assembly/wiring.md#open-items). Its actual termination and polarity determine the connector or splice; there is no selected purchase link yet. The regulators, carbonator port elbows, status LEDs and existing long-screw pack have confirmed delivery records in the purchase ledger.
 
-## Cold-core pour supplies on order
+## Cold-core pour and vapor-barrier supplies
 
-| Item | Quantity ordered | Order total including estimated tax | Unit 1 use |
+| Item | Quantity ordered | Order total including estimated tax | Status / Unit 1 use |
 |---|---:|---:|---|
-| GE Advanced Silicone 2 Window & Door, clear | One 83 mL squeeze tube | $6.94 | Exterior [PRV shroud seal](../printed-parts/cold-core/prv-shroud/README.md#subassembly-procedure). Usage is pending the bench trial. |
-| 3M ScotchBlue Original 2090-24NC | One 180 ft roll | $4.82 | Approximately 3 ft for [temporary pour masks](../assembly/cold-core.md#6-open-body-foam-pour). |
+| [3M Aluminum Foil Tape 3340, 2.5" × 50 yd, 4.0 mil (UL 181A-P / 181B-FX)](https://www.amazon.com/dp/B091QCSQXK) | One 150 ft roll | $47.88 | ON-ORDER (`112-1331636-2246659`, placed November 29, estimated delivery Wednesday, December 2; shipment, final tax and completed payment pending). Warm-side exterior vapor barrier on the cold core (`HSM-0557`, ~29 ft per build per [`assembly/cold-core.md`](../assembly/cold-core.md#7-close-and-populate-the-top-lid)). |
+| GE Advanced Silicone 2 Window & Door, clear | One 83 mL squeeze tube | $6.94 | ACQUIRED (`112-9294493-8073803`, placed November 16; delivery confirmed; exact delivery date, final tax and completed payment pending). Exterior [PRV shroud seal](../printed-parts/cold-core/prv-shroud/README.md#subassembly-procedure) and reed-stick `J1` potting seal. |
+| 3M ScotchBlue Original 2090-24NC | One 180 ft roll | $4.82 | ACQUIRED (`112-9810422-9839444`, placed November 16; delivery confirmed; exact delivery date, final tax and completed payment pending). Approximately 3 ft for [temporary pour masks](../assembly/cold-core.md#6-open-body-foam-pour). |
 
-Both orders were placed November 16 with delivery estimated November 17. Receipt and completed payment are pending in the [purchase ledger](purchases.md#6-refrigeration).
+All three orders are tracked in the [purchase ledger](purchases.md#6-refrigeration).
 
 ## Printed parts for this tubing
 

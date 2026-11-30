@@ -10399,6 +10399,45 @@
         "src-e3f347aad9394b69acc8b3e83fdf79d5"
       ],
       "row_date_basis": "order_date"
+    },
+    "pur-301d68520c0d4f8bacf53735dcc47bd3": {
+      "vendor": "Amazon",
+      "purpose": "consumables_materials",
+      "amount_evidence": "estimate",
+      "order_ids": [
+        "amazon:112-1331636-2246659"
+      ],
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-1b5a1eb4e89a4ce781149cf8e3d40c7b",
+        "src-87d64f12d749416e806be2421f62f5e8"
+      ]
+    },
+    "pur-e6ed1077c0d343a98f43eff9a558103a": {
+      "vendor": "Amazon",
+      "purpose": "components",
+      "amount_evidence": "estimate",
+      "order_ids": [
+        "amazon:112-3102840-5627456"
+      ],
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-47fe3ac58c284d97bffcfa2e53bb81dd",
+        "src-99247c55048248cc8a6d449077266285"
+      ]
+    },
+    "pur-102a420aa468471e96598b29a19cf4e6": {
+      "vendor": "Amazon",
+      "purpose": "components",
+      "amount_evidence": "estimate",
+      "order_ids": [
+        "amazon:112-8407113-9386631"
+      ],
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-58cbb59903954b19a978a8cccf0f3e38",
+        "src-8cad966d8f6a4f14bc2067b956d73d3e"
+      ]
     }
   },
   "orders": {
@@ -16902,6 +16941,45 @@
       "source_ids": [
         "src-e3f347aad9394b69acc8b3e83fdf79d5"
       ]
+    },
+    "amazon:112-1331636-2246659": {
+      "vendor": "Amazon",
+      "reference": "112-1331636-2246659",
+      "order_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-1b5a1eb4e89a4ce781149cf8e3d40c7b",
+        "src-87d64f12d749416e806be2421f62f5e8"
+      ]
+    },
+    "amazon:112-3102840-5627456": {
+      "vendor": "Amazon",
+      "reference": "112-3102840-5627456",
+      "order_date": {
+        "precision": "day",
+        "value": "2026-11-28"
+      },
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-47fe3ac58c284d97bffcfa2e53bb81dd",
+        "src-99247c55048248cc8a6d449077266285"
+      ]
+    },
+    "amazon:112-8407113-9386631": {
+      "vendor": "Amazon",
+      "reference": "112-8407113-9386631",
+      "order_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-58cbb59903954b19a978a8cccf0f3e38",
+        "src-8cad966d8f6a4f14bc2067b956d73d3e"
+      ]
     }
   },
   "events": [
@@ -21574,6 +21652,57 @@
         "jlcpcb:W2026112915138906"
       ],
       "service_period": null
+    },
+    {
+      "event_id": "evt-5855ab6b917c4163aa3ef12f1b1d8d75",
+      "vendor": "Amazon",
+      "event_type": "charge",
+      "confirmation": "expected",
+      "event_date": null,
+      "amount_minor": 4788,
+      "currency": "USD",
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-1b5a1eb4e89a4ce781149cf8e3d40c7b"
+      ],
+      "verified_at": "2026-11-29",
+      "order_ids": [
+        "amazon:112-1331636-2246659"
+      ]
+    },
+    {
+      "event_id": "evt-dd0206f40969457c9efecbf842c1cdac",
+      "vendor": "Amazon",
+      "event_type": "charge",
+      "confirmation": "expected",
+      "event_date": null,
+      "amount_minor": 1834,
+      "currency": "USD",
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-47fe3ac58c284d97bffcfa2e53bb81dd"
+      ],
+      "verified_at": "2026-11-29",
+      "order_ids": [
+        "amazon:112-3102840-5627456"
+      ]
+    },
+    {
+      "event_id": "evt-11f95f0b0d154498a978baaa455c5060",
+      "vendor": "Amazon",
+      "event_type": "charge",
+      "confirmation": "expected",
+      "event_date": null,
+      "amount_minor": 1834,
+      "currency": "USD",
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-58cbb59903954b19a978a8cccf0f3e38"
+      ],
+      "verified_at": "2026-11-29",
+      "order_ids": [
+        "amazon:112-8407113-9386631"
+      ]
     }
   ],
   "allocations": [
@@ -23503,6 +23632,30 @@
       "purchase_id": "pur-e7c4895c90354218bfaca6447544cc4c",
       "order_id": "jlcpcb:W2026112915138906",
       "amount_minor": 9559,
+      "currency": "USD"
+    },
+    {
+      "allocation_id": "alloc-9a61b79ab97e41e8ac29f96ef2c42495",
+      "event_id": "evt-5855ab6b917c4163aa3ef12f1b1d8d75",
+      "purchase_id": "pur-301d68520c0d4f8bacf53735dcc47bd3",
+      "order_id": "amazon:112-1331636-2246659",
+      "amount_minor": 4788,
+      "currency": "USD"
+    },
+    {
+      "allocation_id": "alloc-fac224d6ae3e442d9a36fae13122269d",
+      "event_id": "evt-dd0206f40969457c9efecbf842c1cdac",
+      "purchase_id": "pur-e6ed1077c0d343a98f43eff9a558103a",
+      "order_id": "amazon:112-3102840-5627456",
+      "amount_minor": 1834,
+      "currency": "USD"
+    },
+    {
+      "allocation_id": "alloc-b5803f971cf34e2faa44802189252d23",
+      "event_id": "evt-11f95f0b0d154498a978baaa455c5060",
+      "purchase_id": "pur-102a420aa468471e96598b29a19cf4e6",
+      "order_id": "amazon:112-8407113-9386631",
+      "amount_minor": 1834,
       "currency": "USD"
     }
   ],
@@ -36368,6 +36521,90 @@
         "value": "2026-11-29"
       },
       "note": "JLCPCB Order Details for batch W2026112915138906 (sub-orders Y8-12927587A 5x 2-layer 34.5x56x0.8mm Green Lead-Free HASL Single PCB $5.10 and SMT026112960891 5x Economic PCBA Top Side $23.62): submitted 2026-11-29, payment received 2026-11-29 01:14:17, status In Production (Data Preparation). Total $95.59 USD = $28.72 merchandise + $34.48 FedEx Express DDP shipping + $10.06 customs duties & taxes + $17.74 duty & tax disbursement fee + $4.59 sales tax."
+    },
+    "src-1b5a1eb4e89a4ce781149cf8e3d40c7b": {
+      "vendor": "Amazon",
+      "document_type": "merchant_order_page",
+      "reference": "112-1331636-2246659",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "verified_at": "2026-11-29",
+      "note": "Signed-in Mac Chrome Amazon Order Details and printable Order Summary identify 1 roll of 3M Aluminum Foil Tape 3340, 2.5\" x 50 yd, 4.0 mil (B091QCSQXK), sold by Amazon.com, ordered 2026-11-29 for USD 44.64 subtotal plus USD 0.00 shipping and USD 3.24 estimated tax (Grand Total USD 47.88). Status Ordered, arriving Wednesday (2026-12-02). Order-scoped Your Payments transactions page reports no transactions yet; shipment, delivery, final tax and completed payment are pending."
+    },
+    "src-87d64f12d749416e806be2421f62f5e8": {
+      "vendor": "Amazon",
+      "document_type": "order_confirmation",
+      "reference": "112-1331636-2246659",
+      "document_date": null,
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "proves": [],
+      "verified_at": "2026-11-29",
+      "note": "Amazon order confirmation email received 2026-11-29 corroborates order 112-1331636-2246659 (1 item: Adhesive Tapes), Grand Total USD 47.88, arriving Wednesday. No completed payment or shipment proved."
+    },
+    "src-47fe3ac58c284d97bffcfa2e53bb81dd": {
+      "vendor": "Amazon",
+      "document_type": "merchant_order_page",
+      "reference": "112-3102840-5627456",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-11-28"
+      },
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "verified_at": "2026-11-29",
+      "note": "Signed-in Mac Chrome Amazon Order Details and printable Order Summary identify quantity 2 (2 x 20-piece packs = 40 screws) of SVLING M5-0.8 x 100mm 304 stainless steel socket-head cap screws (B0GHN4VRPH), sold by Svling Fastener, ordered 2026-11-28 (Amazon order-placed calendar date) for USD 17.10 subtotal (2 x USD 8.55) plus USD 0.00 shipping and USD 1.24 estimated tax (Grand Total USD 18.34). Status Ordered, arriving Wednesday (2026-12-02). Order-scoped Your Payments transactions page reports no transactions yet; shipment, delivery, final tax and completed payment are pending."
+    },
+    "src-99247c55048248cc8a6d449077266285": {
+      "vendor": "Amazon",
+      "document_type": "order_confirmation",
+      "reference": "112-3102840-5627456",
+      "document_date": null,
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "proves": [],
+      "verified_at": "2026-11-29",
+      "note": "Amazon order confirmation email received 2026-11-29 (early local morning CST, corresponding to Amazon 2026-11-28 order-placed date) corroborates order 112-3102840-5627456 (2 Fasteners), Grand Total USD 18.34, arriving Wednesday. No completed payment or shipment proved."
+    },
+    "src-58cbb59903954b19a978a8cccf0f3e38": {
+      "vendor": "Amazon",
+      "document_type": "merchant_order_page",
+      "reference": "112-8407113-9386631",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "verified_at": "2026-11-29",
+      "note": "Signed-in Mac Chrome Amazon Order Details and printable Order Summary identify quantity 2 (2 x 20-piece packs = 40 screws) of SVLING M5-0.8 x 100mm 304 stainless steel socket-head cap screws (B0GHN4VRPH), sold by Svling Fastener, ordered 2026-11-29 for USD 17.10 subtotal (2 x USD 8.55) plus USD 0.00 shipping and USD 1.24 estimated tax (Grand Total USD 18.34). Distinct order from 112-3102840-5627456. Status Ordered, arriving Thursday (2026-12-03). Order-scoped Your Payments transactions page reports no transactions yet; shipment, delivery, final tax and completed payment are pending."
+    },
+    "src-8cad966d8f6a4f14bc2067b956d73d3e": {
+      "vendor": "Amazon",
+      "document_type": "order_confirmation",
+      "reference": "112-8407113-9386631",
+      "document_date": null,
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "proves": [],
+      "verified_at": "2026-11-29",
+      "note": "Amazon order confirmation email received 2026-11-29 corroborates order 112-8407113-9386631 (2 Fasteners), Grand Total USD 18.34, arriving Thursday. No completed payment or shipment proved."
     }
   },
   "coverage": [
@@ -38947,6 +39184,69 @@
         "jlcpcb:W2026112915138906"
       ],
       "note": "Scoped to named JLCPCB order W2026112915138906 verified in JLCPCB Order Details; no claim of complete JLCPCB account payment coverage."
+    },
+    {
+      "coverage_id": "coverage-b28dd40cfbc54c6e8dabf576eab8eb6a",
+      "vendor": "Amazon",
+      "stream": "named cold-core vapor-barrier foil tape order",
+      "evidence_type": "merchant_order_page",
+      "checked_at": "2026-11-29",
+      "examined_period": {
+        "start": "2026-11-29",
+        "end": "2026-11-29"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-1b5a1eb4e89a4ce781149cf8e3d40c7b",
+        "src-87d64f12d749416e806be2421f62f5e8"
+      ],
+      "order_ids": [
+        "amazon:112-1331636-2246659"
+      ],
+      "note": "Scoped to named Amazon order 112-1331636-2246659 verified in signed-in Mac Chrome Order Details, printable summary, order-scoped Your Payments transactions, and Amazon order confirmation email; no account-completeness claim."
+    },
+    {
+      "coverage_id": "coverage-6f09f0ecac974e95b9a132a416090dae",
+      "vendor": "Amazon",
+      "stream": "named cold-core 304 stainless closure screw order",
+      "evidence_type": "merchant_order_page",
+      "checked_at": "2026-11-29",
+      "examined_period": {
+        "start": "2026-11-28",
+        "end": "2026-11-29"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-47fe3ac58c284d97bffcfa2e53bb81dd",
+        "src-99247c55048248cc8a6d449077266285"
+      ],
+      "order_ids": [
+        "amazon:112-3102840-5627456"
+      ],
+      "note": "Scoped to named Amazon order 112-3102840-5627456 verified in signed-in Mac Chrome Order Details, printable summary, order-scoped Your Payments transactions, and Amazon order confirmation email; no account-completeness claim."
+    },
+    {
+      "coverage_id": "coverage-95a556db908742518999103cbf5f3da3",
+      "vendor": "Amazon",
+      "stream": "named cold-core 304 stainless closure screw order",
+      "evidence_type": "merchant_order_page",
+      "checked_at": "2026-11-29",
+      "examined_period": {
+        "start": "2026-11-29",
+        "end": "2026-11-29"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-58cbb59903954b19a978a8cccf0f3e38",
+        "src-8cad966d8f6a4f14bc2067b956d73d3e"
+      ],
+      "order_ids": [
+        "amazon:112-8407113-9386631"
+      ],
+      "note": "Scoped to named Amazon order 112-8407113-9386631 verified in signed-in Mac Chrome Order Details, printable summary, order-scoped Your Payments transactions, and Amazon order confirmation email; no account-completeness claim."
     }
   ],
   "gaps": [
@@ -39524,6 +39824,72 @@
         "Signed-in Amazon Order Details and exact-order related transactions checked November 18, 2026",
         "Exact-order shipment notification received November 19, 2026",
         "Exact-order delivery notification received November 19, 2026"
+      ]
+    },
+    {
+      "gap_id": "gap-f92babc0f56f4a308d3b38afb2902889",
+      "vendor": "Amazon",
+      "purchase_ids": [
+        "pur-301d68520c0d4f8bacf53735dcc47bd3"
+      ],
+      "order_ids": [
+        "amazon:112-1331636-2246659"
+      ],
+      "event_ids": [
+        "evt-5855ab6b917c4163aa3ef12f1b1d8d75"
+      ],
+      "source_ids": [
+        "src-1b5a1eb4e89a4ce781149cf8e3d40c7b",
+        "src-87d64f12d749416e806be2421f62f5e8"
+      ],
+      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-11-29 with no merchant transactions posted yet.",
+      "sources_checked": [
+        "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-11-29",
+        "Amazon order confirmation email received 2026-11-29"
+      ]
+    },
+    {
+      "gap_id": "gap-db00dcee3cd44f43be7acdc9cf7ce3d8",
+      "vendor": "Amazon",
+      "purchase_ids": [
+        "pur-e6ed1077c0d343a98f43eff9a558103a"
+      ],
+      "order_ids": [
+        "amazon:112-3102840-5627456"
+      ],
+      "event_ids": [
+        "evt-dd0206f40969457c9efecbf842c1cdac"
+      ],
+      "source_ids": [
+        "src-47fe3ac58c284d97bffcfa2e53bb81dd",
+        "src-99247c55048248cc8a6d449077266285"
+      ],
+      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-11-28 with no merchant transactions posted yet.",
+      "sources_checked": [
+        "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-11-29",
+        "Amazon order confirmation email received 2026-11-29"
+      ]
+    },
+    {
+      "gap_id": "gap-b4045a1b95904a7b863b121e48bd2e2d",
+      "vendor": "Amazon",
+      "purchase_ids": [
+        "pur-102a420aa468471e96598b29a19cf4e6"
+      ],
+      "order_ids": [
+        "amazon:112-8407113-9386631"
+      ],
+      "event_ids": [
+        "evt-11f95f0b0d154498a978baaa455c5060"
+      ],
+      "source_ids": [
+        "src-58cbb59903954b19a978a8cccf0f3e38",
+        "src-8cad966d8f6a4f14bc2067b956d73d3e"
+      ],
+      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-11-29 with no merchant transactions posted yet.",
+      "sources_checked": [
+        "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-11-29",
+        "Amazon order confirmation email received 2026-11-29"
       ]
     }
   ],

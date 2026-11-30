@@ -1193,6 +1193,14 @@
       "purchase_id": "pur-9c16202031204275b3442cf21ec316be"
     },
     {
+      "allocation_id": "alloc-9a61b79ab97e41e8ac29f96ef2c42495",
+      "amount_minor": 4788,
+      "currency": "USD",
+      "event_id": "evt-5855ab6b917c4163aa3ef12f1b1d8d75",
+      "order_id": "amazon:112-1331636-2246659",
+      "purchase_id": "pur-301d68520c0d4f8bacf53735dcc47bd3"
+    },
+    {
       "allocation_id": "alloc-9ba3a70a3c0b41649fbf4e8c2d6e2125",
       "amount_minor": 389900,
       "currency": "USD",
@@ -1423,6 +1431,14 @@
       "event_id": "evt-eeb527bcbd98466faa881a013f6abcd6",
       "order_id": "anthropic:HYODLCRX-0042",
       "purchase_id": "pur-17066d4c5b7649758e417837a9a3973d"
+    },
+    {
+      "allocation_id": "alloc-b5803f971cf34e2faa44802189252d23",
+      "amount_minor": 1834,
+      "currency": "USD",
+      "event_id": "evt-11f95f0b0d154498a978baaa455c5060",
+      "order_id": "amazon:112-8407113-9386631",
+      "purchase_id": "pur-102a420aa468471e96598b29a19cf4e6"
     },
     {
       "allocation_id": "alloc-b58095de3f7447f6a7ce4c1ae193c037",
@@ -1919,6 +1935,14 @@
       "event_id": "evt-6540e6fba6f049698b43911f57012c6b",
       "order_id": "sendcutsend:SP54G453",
       "purchase_id": "pur-5133bb7161d64ebc8dd128da8a97b6f0"
+    },
+    {
+      "allocation_id": "alloc-fac224d6ae3e442d9a36fae13122269d",
+      "amount_minor": 1834,
+      "currency": "USD",
+      "event_id": "evt-dd0206f40969457c9efecbf842c1cdac",
+      "order_id": "amazon:112-3102840-5627456",
+      "purchase_id": "pur-e6ed1077c0d343a98f43eff9a558103a"
     },
     {
       "allocation_id": "alloc-fd842f23fa464e9187766a3a72f02935",
@@ -3051,6 +3075,27 @@
       "vendor": "Bambu Lab"
     },
     {
+      "checked_at": "2026-11-29",
+      "complete_period": null,
+      "coverage": "partial",
+      "coverage_id": "coverage-6f09f0ecac974e95b9a132a416090dae",
+      "evidence_type": "merchant_order_page",
+      "examined_period": {
+        "end": "2026-11-29",
+        "start": "2026-11-28"
+      },
+      "note": "Scoped to named Amazon order 112-3102840-5627456 verified in signed-in Mac Chrome Order Details, printable summary, order-scoped Your Payments transactions, and Amazon order confirmation email; no account-completeness claim.",
+      "order_ids": [
+        "amazon:112-3102840-5627456"
+      ],
+      "source_ids": [
+        "src-47fe3ac58c284d97bffcfa2e53bb81dd",
+        "src-99247c55048248cc8a6d449077266285"
+      ],
+      "stream": "named cold-core 304 stainless closure screw order",
+      "vendor": "Amazon"
+    },
+    {
       "checked_at": "2026-11-10",
       "complete_period": null,
       "coverage": "partial",
@@ -3349,6 +3394,27 @@
       "vendor": "Polymaker"
     },
     {
+      "checked_at": "2026-11-29",
+      "complete_period": null,
+      "coverage": "partial",
+      "coverage_id": "coverage-95a556db908742518999103cbf5f3da3",
+      "evidence_type": "merchant_order_page",
+      "examined_period": {
+        "end": "2026-11-29",
+        "start": "2026-11-29"
+      },
+      "note": "Scoped to named Amazon order 112-8407113-9386631 verified in signed-in Mac Chrome Order Details, printable summary, order-scoped Your Payments transactions, and Amazon order confirmation email; no account-completeness claim.",
+      "order_ids": [
+        "amazon:112-8407113-9386631"
+      ],
+      "source_ids": [
+        "src-58cbb59903954b19a978a8cccf0f3e38",
+        "src-8cad966d8f6a4f14bc2067b956d73d3e"
+      ],
+      "stream": "named cold-core 304 stainless closure screw order",
+      "vendor": "Amazon"
+    },
+    {
       "checked_at": "2026-10-04",
       "complete_period": null,
       "coverage": "partial",
@@ -3644,6 +3710,27 @@
       ],
       "stream": "drain-line fittings order",
       "vendor": "Fresh Water Systems"
+    },
+    {
+      "checked_at": "2026-11-29",
+      "complete_period": null,
+      "coverage": "partial",
+      "coverage_id": "coverage-b28dd40cfbc54c6e8dabf576eab8eb6a",
+      "evidence_type": "merchant_order_page",
+      "examined_period": {
+        "end": "2026-11-29",
+        "start": "2026-11-29"
+      },
+      "note": "Scoped to named Amazon order 112-1331636-2246659 verified in signed-in Mac Chrome Order Details, printable summary, order-scoped Your Payments transactions, and Amazon order confirmation email; no account-completeness claim.",
+      "order_ids": [
+        "amazon:112-1331636-2246659"
+      ],
+      "source_ids": [
+        "src-1b5a1eb4e89a4ce781149cf8e3d40c7b",
+        "src-87d64f12d749416e806be2421f62f5e8"
+      ],
+      "stream": "named cold-core vapor-barrier foil tape order",
+      "vendor": "Amazon"
     },
     {
       "checked_at": "2026-11-10",
@@ -4850,6 +4937,30 @@
       "unallocated_to_purchase_minor": 0,
       "vendor": "Amazon",
       "verified_at": "2026-11-11"
+    },
+    {
+      "allocation_ids": [
+        "alloc-b5803f971cf34e2faa44802189252d23"
+      ],
+      "allocation_status": "all_project",
+      "amount_minor": 1834,
+      "confirmation": "expected",
+      "currency": "USD",
+      "event_date": null,
+      "event_id": "evt-11f95f0b0d154498a978baaa455c5060",
+      "event_type": "charge",
+      "order_ids": [
+        "amazon:112-8407113-9386631"
+      ],
+      "purchase_ids": [
+        "pur-102a420aa468471e96598b29a19cf4e6"
+      ],
+      "source_ids": [
+        "src-58cbb59903954b19a978a8cccf0f3e38"
+      ],
+      "unallocated_to_purchase_minor": 0,
+      "vendor": "Amazon",
+      "verified_at": "2026-11-29"
     },
     {
       "allocation_ids": [
@@ -6234,6 +6345,30 @@
       "unallocated_to_purchase_minor": 0,
       "vendor": "Anthropic",
       "verified_at": "2026-10-04"
+    },
+    {
+      "allocation_ids": [
+        "alloc-9a61b79ab97e41e8ac29f96ef2c42495"
+      ],
+      "allocation_status": "all_project",
+      "amount_minor": 4788,
+      "confirmation": "expected",
+      "currency": "USD",
+      "event_date": null,
+      "event_id": "evt-5855ab6b917c4163aa3ef12f1b1d8d75",
+      "event_type": "charge",
+      "order_ids": [
+        "amazon:112-1331636-2246659"
+      ],
+      "purchase_ids": [
+        "pur-301d68520c0d4f8bacf53735dcc47bd3"
+      ],
+      "source_ids": [
+        "src-1b5a1eb4e89a4ce781149cf8e3d40c7b"
+      ],
+      "unallocated_to_purchase_minor": 0,
+      "vendor": "Amazon",
+      "verified_at": "2026-11-29"
     },
     {
       "allocation_ids": [
@@ -9662,6 +9797,30 @@
     },
     {
       "allocation_ids": [
+        "alloc-fac224d6ae3e442d9a36fae13122269d"
+      ],
+      "allocation_status": "all_project",
+      "amount_minor": 1834,
+      "confirmation": "expected",
+      "currency": "USD",
+      "event_date": null,
+      "event_id": "evt-dd0206f40969457c9efecbf842c1cdac",
+      "event_type": "charge",
+      "order_ids": [
+        "amazon:112-3102840-5627456"
+      ],
+      "purchase_ids": [
+        "pur-e6ed1077c0d343a98f43eff9a558103a"
+      ],
+      "source_ids": [
+        "src-47fe3ac58c284d97bffcfa2e53bb81dd"
+      ],
+      "unallocated_to_purchase_minor": 0,
+      "vendor": "Amazon",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "allocation_ids": [
         "alloc-141ce5c93aca48baa65d2c1c32b79efd",
         "alloc-b88c469f190b42ca8c3048ad045360e7",
         "alloc-d4e7e67f23ce46449071c98a7ce6539d"
@@ -10973,6 +11132,27 @@
       ]
     },
     {
+      "event_ids": [
+        "evt-11f95f0b0d154498a978baaa455c5060"
+      ],
+      "gap_id": "gap-b4045a1b95904a7b863b121e48bd2e2d",
+      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-11-29 with no merchant transactions posted yet.",
+      "order_ids": [
+        "amazon:112-8407113-9386631"
+      ],
+      "purchase_ids": [
+        "pur-102a420aa468471e96598b29a19cf4e6"
+      ],
+      "source_ids": [
+        "src-58cbb59903954b19a978a8cccf0f3e38",
+        "src-8cad966d8f6a4f14bc2067b956d73d3e"
+      ],
+      "sources_checked": [
+        "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-11-29",
+        "Amazon order confirmation email received 2026-11-29"
+      ]
+    },
+    {
       "gap_id": "gap-b513fdee8791439ca43d36cdba1179f2",
       "missing_fact": "merchant payment evidence; exact delivery date. The order confirmation proves the USD 1,129.00 total and the 2026-02-01 order date; the 2026-02-06 shipment-status update states no delivery date.",
       "order_ids": [
@@ -11097,6 +11277,27 @@
       ]
     },
     {
+      "event_ids": [
+        "evt-dd0206f40969457c9efecbf842c1cdac"
+      ],
+      "gap_id": "gap-db00dcee3cd44f43be7acdc9cf7ce3d8",
+      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-11-28 with no merchant transactions posted yet.",
+      "order_ids": [
+        "amazon:112-3102840-5627456"
+      ],
+      "purchase_ids": [
+        "pur-e6ed1077c0d343a98f43eff9a558103a"
+      ],
+      "source_ids": [
+        "src-47fe3ac58c284d97bffcfa2e53bb81dd",
+        "src-99247c55048248cc8a6d449077266285"
+      ],
+      "sources_checked": [
+        "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-11-29",
+        "Amazon order confirmation email received 2026-11-29"
+      ]
+    },
+    {
       "gap_id": "gap-ea9234a1f7fe467ba032c78c31fe270e",
       "missing_fact": "Preserved line allocations total USD 423.94; saved project invoice amount is USD 423.95. The one-cent allocation residual is unresolved; line values are preserved and no balancing payment is invented.",
       "order_ids": [
@@ -11168,6 +11369,27 @@
     },
     {
       "event_ids": [
+        "evt-5855ab6b917c4163aa3ef12f1b1d8d75"
+      ],
+      "gap_id": "gap-f92babc0f56f4a308d3b38afb2902889",
+      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-11-29 with no merchant transactions posted yet.",
+      "order_ids": [
+        "amazon:112-1331636-2246659"
+      ],
+      "purchase_ids": [
+        "pur-301d68520c0d4f8bacf53735dcc47bd3"
+      ],
+      "source_ids": [
+        "src-1b5a1eb4e89a4ce781149cf8e3d40c7b",
+        "src-87d64f12d749416e806be2421f62f5e8"
+      ],
+      "sources_checked": [
+        "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-11-29",
+        "Amazon order confirmation email received 2026-11-29"
+      ]
+    },
+    {
+      "event_ids": [
         "evt-0a248482126b481c9dc3c58fd1f7b687",
         "evt-db226e9820d147058384c3bfe695bab8"
       ],
@@ -11189,7 +11411,7 @@
       ]
     }
   ],
-  "input_fingerprint": "sha256:515b070bbc392ff8bbe04da6ae639128ab21f93dbf51a2a3bd18ce62b2a3b253",
+  "input_fingerprint": "sha256:0c3a5b1fa014546d47a16fe1d0745993b8089fdea9db851d492835c0ffbd091b",
   "orders": [
     {
       "allocation_status": "all_project",
@@ -11975,6 +12197,26 @@
     },
     {
       "allocation_status": "all_project",
+      "event_ids": [
+        "evt-5855ab6b917c4163aa3ef12f1b1d8d75"
+      ],
+      "order_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "order_id": "amazon:112-1331636-2246659",
+      "purchase_ids": [
+        "pur-301d68520c0d4f8bacf53735dcc47bd3"
+      ],
+      "reference": "112-1331636-2246659",
+      "source_ids": [
+        "src-1b5a1eb4e89a4ce781149cf8e3d40c7b",
+        "src-87d64f12d749416e806be2421f62f5e8"
+      ],
+      "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
       "event_ids": [],
       "order_date": {
         "precision": "day",
@@ -12716,6 +12958,26 @@
       "reference": "112-3079158-6326618",
       "source_ids": [
         "saved-amazon:112-3079158-6326618"
+      ],
+      "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
+      "event_ids": [
+        "evt-dd0206f40969457c9efecbf842c1cdac"
+      ],
+      "order_date": {
+        "precision": "day",
+        "value": "2026-11-28"
+      },
+      "order_id": "amazon:112-3102840-5627456",
+      "purchase_ids": [
+        "pur-e6ed1077c0d343a98f43eff9a558103a"
+      ],
+      "reference": "112-3102840-5627456",
+      "source_ids": [
+        "src-47fe3ac58c284d97bffcfa2e53bb81dd",
+        "src-99247c55048248cc8a6d449077266285"
       ],
       "vendor": "Amazon"
     },
@@ -15352,6 +15614,26 @@
         "src-73fadd67b373402ab590db8148bbb3c8",
         "src-ddc63814e2f1416da699ca543eaf46b6",
         "src-de3a10832f034b28849155c54a27d3b0"
+      ],
+      "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
+      "event_ids": [
+        "evt-11f95f0b0d154498a978baaa455c5060"
+      ],
+      "order_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "order_id": "amazon:112-8407113-9386631",
+      "purchase_ids": [
+        "pur-102a420aa468471e96598b29a19cf4e6"
+      ],
+      "reference": "112-8407113-9386631",
+      "source_ids": [
+        "src-58cbb59903954b19a978a8cccf0f3e38",
+        "src-8cad966d8f6a4f14bc2067b956d73d3e"
       ],
       "vendor": "Amazon"
     },
@@ -23379,6 +23661,53 @@
     },
     {
       "allocation_status": "all_project",
+      "amount_evidence": "estimate",
+      "amount_minor": 1834,
+      "contributes": true,
+      "currency": "USD",
+      "delivery_date": null,
+      "description": "SVLING M5 × 0.8 × 100 mm socket-head cap screws, 20 pc, 304 stainless steel (18-8), full thread, with hex key — second order for cold-core closures and enclosure Y-seam rods (HSM-0359). Sold by Svling Fastener; 2 packs @ $8.55 ($17.10) + $1.24 estimated tax, free shipping; estimated delivery Thursday, 2026-12-03.",
+      "event_ids": [
+        "evt-11f95f0b0d154498a978baaa455c5060"
+      ],
+      "fulfillment": "ON-ORDER",
+      "invoice_date": null,
+      "ledger_purchase_id": "pur-102a420aa468471e96598b29a19cf4e6",
+      "merchant_charge_allocated_minor": 0,
+      "merchant_refund_allocated_minor": 0,
+      "order_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "order_ids": [
+        "amazon:112-8407113-9386631"
+      ],
+      "payment_evidence": "unknown",
+      "price_basis": "row_total",
+      "purchase_id": "pur-102a420aa468471e96598b29a19cf4e6",
+      "purpose": "components",
+      "quantity": 2,
+      "quantity_text": "2 pk (40)",
+      "receipt_date": null,
+      "record_role": "purchase",
+      "row_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "row_date_basis": "order_date",
+      "section": "11. Enclosure hardware",
+      "service_period": null,
+      "source_ids": [
+        "src-58cbb59903954b19a978a8cccf0f3e38",
+        "src-8cad966d8f6a4f14bc2067b956d73d3e"
+      ],
+      "split_charge": false,
+      "stream": "purchase",
+      "unit_amount_minor": null,
+      "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
       "amount_evidence": "legacy_unverified",
       "amount_minor": 553,
       "contributes": true,
@@ -27484,6 +27813,53 @@
       "source_ids": [
         "legacy-ledger-2026",
         "saved-amazon:112-2348373-7907448"
+      ],
+      "split_charge": false,
+      "stream": "purchase",
+      "unit_amount_minor": null,
+      "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
+      "amount_evidence": "estimate",
+      "amount_minor": 4788,
+      "contributes": true,
+      "currency": "USD",
+      "delivery_date": null,
+      "description": "3M Aluminum Foil Tape 3340, 2.5\" × 50 yd (150 ft), 4.0 mil (UL 181A-P / 181B-FX), silver — warm-side exterior vapor barrier on the cold core (HSM-0557). Sold by Amazon.com; $44.64 item + $3.24 estimated tax, free shipping; estimated delivery Wednesday, 2026-12-02.",
+      "event_ids": [
+        "evt-5855ab6b917c4163aa3ef12f1b1d8d75"
+      ],
+      "fulfillment": "ON-ORDER",
+      "invoice_date": null,
+      "ledger_purchase_id": "pur-301d68520c0d4f8bacf53735dcc47bd3",
+      "merchant_charge_allocated_minor": 0,
+      "merchant_refund_allocated_minor": 0,
+      "order_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "order_ids": [
+        "amazon:112-1331636-2246659"
+      ],
+      "payment_evidence": "unknown",
+      "price_basis": "row_total",
+      "purchase_id": "pur-301d68520c0d4f8bacf53735dcc47bd3",
+      "purpose": "consumables_materials",
+      "quantity": 1,
+      "quantity_text": "1 roll (150 ft)",
+      "receipt_date": null,
+      "record_role": "purchase",
+      "row_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "row_date_basis": "order_date",
+      "section": "6. Refrigeration",
+      "service_period": null,
+      "source_ids": [
+        "src-1b5a1eb4e89a4ce781149cf8e3d40c7b",
+        "src-87d64f12d749416e806be2421f62f5e8"
       ],
       "split_charge": false,
       "stream": "purchase",
@@ -54063,6 +54439,53 @@
     },
     {
       "allocation_status": "all_project",
+      "amount_evidence": "estimate",
+      "amount_minor": 1834,
+      "contributes": true,
+      "currency": "USD",
+      "delivery_date": null,
+      "description": "SVLING M5 × 0.8 × 100 mm socket-head cap screws, 20 pc, 304 stainless steel (18-8), full thread, with hex key — cold-core closures and enclosure Y-seam rods (HSM-0359). Sold by Svling Fastener; 2 packs @ $8.55 ($17.10) + $1.24 estimated tax, free shipping; estimated delivery Wednesday, 2026-12-02.",
+      "event_ids": [
+        "evt-dd0206f40969457c9efecbf842c1cdac"
+      ],
+      "fulfillment": "ON-ORDER",
+      "invoice_date": null,
+      "ledger_purchase_id": "pur-e6ed1077c0d343a98f43eff9a558103a",
+      "merchant_charge_allocated_minor": 0,
+      "merchant_refund_allocated_minor": 0,
+      "order_date": {
+        "precision": "day",
+        "value": "2026-11-28"
+      },
+      "order_ids": [
+        "amazon:112-3102840-5627456"
+      ],
+      "payment_evidence": "unknown",
+      "price_basis": "row_total",
+      "purchase_id": "pur-e6ed1077c0d343a98f43eff9a558103a",
+      "purpose": "components",
+      "quantity": 2,
+      "quantity_text": "2 pk (40)",
+      "receipt_date": null,
+      "record_role": "purchase",
+      "row_date": {
+        "precision": "day",
+        "value": "2026-11-28"
+      },
+      "row_date_basis": "order_date",
+      "section": "11. Enclosure hardware",
+      "service_period": null,
+      "source_ids": [
+        "src-47fe3ac58c284d97bffcfa2e53bb81dd",
+        "src-99247c55048248cc8a6d449077266285"
+      ],
+      "split_charge": false,
+      "stream": "purchase",
+      "unit_amount_minor": null,
+      "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
       "amount_evidence": "legacy_unverified",
       "amount_minor": 2166,
       "contributes": true,
@@ -64749,6 +65172,22 @@
     {
       "document_date": {
         "precision": "day",
+        "value": "2026-11-29"
+      },
+      "document_type": "merchant_order_page",
+      "note": "Signed-in Mac Chrome Amazon Order Details and printable Order Summary identify 1 roll of 3M Aluminum Foil Tape 3340, 2.5\" x 50 yd, 4.0 mil (B091QCSQXK), sold by Amazon.com, ordered 2026-11-29 for USD 44.64 subtotal plus USD 0.00 shipping and USD 3.24 estimated tax (Grand Total USD 47.88). Status Ordered, arriving Wednesday (2026-12-02). Order-scoped Your Payments transactions page reports no transactions yet; shipment, delivery, final tax and completed payment are pending.",
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "reference": "112-1331636-2246659",
+      "source_id": "src-1b5a1eb4e89a4ce781149cf8e3d40c7b",
+      "vendor": "Amazon",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "document_date": {
+        "precision": "day",
         "value": "2026-11-14"
       },
       "document_type": "order_confirmation",
@@ -66070,6 +66509,22 @@
     {
       "document_date": {
         "precision": "day",
+        "value": "2026-11-28"
+      },
+      "document_type": "merchant_order_page",
+      "note": "Signed-in Mac Chrome Amazon Order Details and printable Order Summary identify quantity 2 (2 x 20-piece packs = 40 screws) of SVLING M5-0.8 x 100mm 304 stainless steel socket-head cap screws (B0GHN4VRPH), sold by Svling Fastener, ordered 2026-11-28 (Amazon order-placed calendar date) for USD 17.10 subtotal (2 x USD 8.55) plus USD 0.00 shipping and USD 1.24 estimated tax (Grand Total USD 18.34). Status Ordered, arriving Wednesday (2026-12-02). Order-scoped Your Payments transactions page reports no transactions yet; shipment, delivery, final tax and completed payment are pending.",
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "reference": "112-3102840-5627456",
+      "source_id": "src-47fe3ac58c284d97bffcfa2e53bb81dd",
+      "vendor": "Amazon",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "document_date": {
+        "precision": "day",
         "value": "2026-03-15"
       },
       "document_type": "merchant_monetary_receipt",
@@ -66657,6 +67112,22 @@
       "source_id": "src-57d7a55650e950b4bd37fd8b57f1ae54",
       "vendor": "Amazon",
       "verified_at": "2026-11-06"
+    },
+    {
+      "document_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "document_type": "merchant_order_page",
+      "note": "Signed-in Mac Chrome Amazon Order Details and printable Order Summary identify quantity 2 (2 x 20-piece packs = 40 screws) of SVLING M5-0.8 x 100mm 304 stainless steel socket-head cap screws (B0GHN4VRPH), sold by Svling Fastener, ordered 2026-11-29 for USD 17.10 subtotal (2 x USD 8.55) plus USD 0.00 shipping and USD 1.24 estimated tax (Grand Total USD 18.34). Distinct order from 112-3102840-5627456. Status Ordered, arriving Thursday (2026-12-03). Order-scoped Your Payments transactions page reports no transactions yet; shipment, delivery, final tax and completed payment are pending.",
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "reference": "112-8407113-9386631",
+      "source_id": "src-58cbb59903954b19a978a8cccf0f3e38",
+      "vendor": "Amazon",
+      "verified_at": "2026-11-29"
     },
     {
       "document_date": {
@@ -67936,6 +68407,20 @@
     },
     {
       "document_date": null,
+      "document_type": "order_confirmation",
+      "note": "Amazon order confirmation email received 2026-11-29 corroborates order 112-1331636-2246659 (1 item: Adhesive Tapes), Grand Total USD 47.88, arriving Wednesday. No completed payment or shipment proved.",
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "proves": [],
+      "reference": "112-1331636-2246659",
+      "source_id": "src-87d64f12d749416e806be2421f62f5e8",
+      "vendor": "Amazon",
+      "verified_at": "2026-11-29"
+    },
+    {
+      "document_date": null,
       "document_type": "merchant_order_details",
       "note": "Signed-in Mac Chrome Order Details identify the project lines, order total and actual delivery dates. Shipping is free. The sole project item was delivered 2026-11-07; the completed merchant charge corroborates the final USD 10.71 order total.",
       "proves": [
@@ -68058,6 +68543,20 @@
       "source_id": "src-8c5a85a56e2b4c4d874d76964b39e575",
       "vendor": "Render",
       "verified_at": "2026-10-04"
+    },
+    {
+      "document_date": null,
+      "document_type": "order_confirmation",
+      "note": "Amazon order confirmation email received 2026-11-29 corroborates order 112-8407113-9386631 (2 Fasteners), Grand Total USD 18.34, arriving Thursday. No completed payment or shipment proved.",
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "proves": [],
+      "reference": "112-8407113-9386631",
+      "source_id": "src-8cad966d8f6a4f14bc2067b956d73d3e",
+      "vendor": "Amazon",
+      "verified_at": "2026-11-29"
     },
     {
       "document_date": {
@@ -68544,6 +69043,20 @@
       "source_id": "src-984eeee2a18a4402acdbce90520cba98",
       "vendor": "Amazon",
       "verified_at": "2026-11-10"
+    },
+    {
+      "document_date": null,
+      "document_type": "order_confirmation",
+      "note": "Amazon order confirmation email received 2026-11-29 (early local morning CST, corresponding to Amazon 2026-11-28 order-placed date) corroborates order 112-3102840-5627456 (2 Fasteners), Grand Total USD 18.34, arriving Wednesday. No completed payment or shipment proved.",
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "proves": [],
+      "reference": "112-3102840-5627456",
+      "source_id": "src-99247c55048248cc8a6d449077266285",
+      "vendor": "Amazon",
+      "verified_at": "2026-11-29"
     },
     {
       "document_date": {
@@ -72470,13 +72983,16 @@
           "unknown_amount_ids": []
         },
         {
-          "amount_minor": 28140,
+          "amount_minor": 36596,
           "currency": "USD",
           "fulfillment": "ON-ORDER",
           "purchase_ids": [
+            "pur-102a420aa468471e96598b29a19cf4e6",
+            "pur-301d68520c0d4f8bacf53735dcc47bd3",
             "pur-4eaf76e6557740d7b0e85e0be8664f71",
             "pur-5caf48bbb5b44f2bbac11f37b1608ead",
             "pur-dbc71b375de04d3ea5faf605fd2d6f54",
+            "pur-e6ed1077c0d343a98f43eff9a558103a",
             "pur-e7c4895c90354218bfaca6447544cc4c"
           ],
           "unknown_amount_ids": []
@@ -72494,11 +73010,14 @@
       "cancelled_with_evidenced_charge_purchase_ids": [],
       "expected_refund_event_ids": [],
       "outstanding_purchase_ids": [
+        "pur-102a420aa468471e96598b29a19cf4e6",
+        "pur-301d68520c0d4f8bacf53735dcc47bd3",
         "pur-4eaf76e6557740d7b0e85e0be8664f71",
         "pur-5caf48bbb5b44f2bbac11f37b1608ead",
         "pur-b6c01a5b012340fc888139c1070dc054",
         "pur-c887374045604177851c4a81cc779f0e",
         "pur-dbc71b375de04d3ea5faf605fd2d6f54",
+        "pur-e6ed1077c0d343a98f43eff9a558103a",
         "pur-e7c4895c90354218bfaca6447544cc4c"
       ],
       "returned_without_evidenced_refund_purchase_ids": []
@@ -72506,15 +73025,18 @@
     "merchant_payments": {
       "basis": "Confirmed merchant-evidenced project charges and issued monetary refunds by merchant event calendar month; bank posting is outside this ledger. Expected events, authorizations, noncash credits and unresolved project shares are excluded from charges/refunds/net.",
       "expected_event_ids": [
+        "evt-11f95f0b0d154498a978baaa455c5060",
         "evt-1399a1a835ce4be3a489628c06225b33",
         "evt-1f1a99360a1d4944896f294cbeb2062e",
         "evt-3a8544ddbe8a4823b7685b21f54c008c",
         "evt-4fd5e400299c4ee6ac80dde60ce9e9fa",
+        "evt-5855ab6b917c4163aa3ef12f1b1d8d75",
         "evt-5fddb80e882c4533bf9042d5a74088cc",
         "evt-8733331cccaa40d2b47ffde578a9bcd0",
         "evt-95d9935a302643fdb1fa901b9d6b7c1d",
         "evt-a3c8a2e1a259405e85d14c27817deb58",
-        "evt-afa937140f37458b8384ec75776d3b51"
+        "evt-afa937140f37458b8384ec75776d3b51",
+        "evt-dd0206f40969457c9efecbf842c1cdac"
       ],
       "monthly": [
         {
@@ -72879,12 +73401,14 @@
           "event_ids": [
             "evt-0447af18f1f34778b9cd0f9facee2d40",
             "evt-0dd1678555e5406590e6b25b16d55d75",
+            "evt-11f95f0b0d154498a978baaa455c5060",
             "evt-1399a1a835ce4be3a489628c06225b33",
             "evt-1bead24454464c688dab3d4b9f2bc2bc",
             "evt-1f1a99360a1d4944896f294cbeb2062e",
             "evt-3a8544ddbe8a4823b7685b21f54c008c",
             "evt-4f3044872f6347a3b95f8efefe1bae8d",
             "evt-4fd5e400299c4ee6ac80dde60ce9e9fa",
+            "evt-5855ab6b917c4163aa3ef12f1b1d8d75",
             "evt-5fddb80e882c4533bf9042d5a74088cc",
             "evt-6540e6fba6f049698b43911f57012c6b",
             "evt-66df2a83d9084e9d984fb5305fa95c49",
@@ -72901,6 +73425,7 @@
             "evt-a44b7291eb25461f97cd8d045faebd4e",
             "evt-afa937140f37458b8384ec75776d3b51",
             "evt-c73bf4b9bbe14a74b8b42e94dabd00aa",
+            "evt-dd0206f40969457c9efecbf842c1cdac",
             "evt-efe204a6e93f4a538e1f0a7d9274f382"
           ],
           "net_minor": 563952,
@@ -73630,7 +74155,7 @@
         },
         {
           "currency": "USD",
-          "estimate_minor": 55994,
+          "estimate_minor": 64450,
           "evidence_scope": "retrieved_records_only",
           "final_vendor_amount_minor": 97151,
           "legacy_unverified_minor": 0,
@@ -73638,10 +74163,12 @@
           "purchase_ids": [
             "pur-0460bfe098504c85bbbf043b1d7a5bb0",
             "pur-0b426a7ded014916bd32dde66a3d3030",
+            "pur-102a420aa468471e96598b29a19cf4e6",
             "pur-14f8f47e82a74b129f4677cb0fc2a67d",
             "pur-1c4dede86ac6420db23a61fd3b7eabb8",
             "pur-24623d00c3e94898adf2465f7537b1bd",
             "pur-2ad02a3c76fc4de6b57a9424c7892858",
+            "pur-301d68520c0d4f8bacf53735dcc47bd3",
             "pur-3161c146b8ef40e5817e13af4dc07846",
             "pur-349e89ac22704ecaa32c57926e7c0d7e",
             "pur-36841266e8fb437a8d42247cbf7ee53d",
@@ -73668,13 +74195,14 @@
             "pur-d6686b26577043b2acf9c6793d085302",
             "pur-dbc71b375de04d3ea5faf605fd2d6f54",
             "pur-dfd251509a3543c5b3bd9e358dcef85f",
+            "pur-e6ed1077c0d343a98f43eff9a558103a",
             "pur-e7c4895c90354218bfaca6447544cc4c",
             "pur-e8d3c873b40848499b387a0bed8978f7",
             "pur-f72407db7ffa450695c514cf2f38539b",
             "pur-fcd44116a7094087b680a7ae1ffd83af",
             "pur-fd0447880897405fb697a1c430b6bba0"
           ],
-          "total_minor": 153145,
+          "total_minor": 161601,
           "unknown_amount_ids": []
         },
         {
@@ -73691,12 +74219,12 @@
       ],
       "purpose_totals": [
         {
-          "amount_minor": 1203002,
+          "amount_minor": 1206670,
           "currency": "USD",
           "purpose": "components"
         },
         {
-          "amount_minor": 660628,
+          "amount_minor": 665416,
           "currency": "USD",
           "purpose": "consumables_materials"
         },
@@ -73729,10 +74257,10 @@
       "totals": [
         {
           "currency": "USD",
-          "estimate_minor": 274167,
+          "estimate_minor": 282623,
           "final_vendor_amount_minor": 2973765,
           "legacy_unverified_minor": 1898308,
-          "total_minor": 5146240
+          "total_minor": 5154696
         }
       ],
       "undated_unallocated": [
@@ -73892,25 +74420,28 @@
         "gap-7dc719f6e334459abab4ecaec07873e1",
         "gap-8703c8fb55124412b9d51de641020ca7",
         "gap-9738d616dea64eaabb2b35df6ba49073",
+        "gap-b4045a1b95904a7b863b121e48bd2e2d",
         "gap-b513fdee8791439ca43d36cdba1179f2",
         "gap-c87a74d7ef6a438d84bd3470c16b1c88",
         "gap-cf741586c53d4ca09c214e6f7686dedb",
         "gap-d38f9a772d7a49e1ad42ab7e1d5f13f9",
         "gap-d7417370fcd74c91a67a61308fd257a0",
+        "gap-db00dcee3cd44f43be7acdc9cf7ce3d8",
         "gap-ea9234a1f7fe467ba032c78c31fe270e",
         "gap-f68df098e9074bbbbe65127bdb70a3a2",
         "gap-f83ff884543e4158ac775f607e2c1fe3",
+        "gap-f92babc0f56f4a308d3b38afb2902889",
         "gap-fa04dc9a64af48f4a10328dbe9c2c0a5"
       ],
       "basis": "Zero numeric activity means no retrieved records contributed; it does not establish complete source coverage or zero actual spending. Uncertainty categories overlap; purchase amounts without charge evidence and partially evidenced purchase amounts are not unpaid obligations.",
       "by_currency": [
         {
           "currency": "USD",
-          "estimated_purchase_minor": 274167,
+          "estimated_purchase_minor": 282623,
           "legacy_unverified_purchase_minor": 1898308,
           "order_only_charge_allocation_minor": 6561,
           "partial_charge_purchase_minor": 0,
-          "purchases_without_merchant_charge_minor": 2487594,
+          "purchases_without_merchant_charge_minor": 2496050,
           "undated_charge_minor": 563952,
           "undated_refund_minor": 0,
           "undated_unallocated_purchase_minor": 1015275,
@@ -73924,7 +74455,9 @@
         "pur-0460bfe098504c85bbbf043b1d7a5bb0",
         "pur-0504233f1bc64d7cbd4faa23bf63edd9",
         "pur-0d4eaf3ef27646a8b8f77ea46d4f2d44",
+        "pur-102a420aa468471e96598b29a19cf4e6",
         "pur-2ad02a3c76fc4de6b57a9424c7892858",
+        "pur-301d68520c0d4f8bacf53735dcc47bd3",
         "pur-349e89ac22704ecaa32c57926e7c0d7e",
         "pur-3a63430840ba477eb03e79c3cc433bda",
         "pur-3ce173932d6c45f184bcd60237a2c790",
@@ -73954,6 +74487,7 @@
         "pur-d6686b26577043b2acf9c6793d085302",
         "pur-d8a8a1e239ff48b6a6b19c43e22b4858",
         "pur-dfd251509a3543c5b3bd9e358dcef85f",
+        "pur-e6ed1077c0d343a98f43eff9a558103a",
         "pur-e7fa6e37def64cf3baaf64a1a2458232",
         "pur-e8d3c873b40848499b387a0bed8978f7",
         "pur-f4ddddb90dbd4ae2bba5008f74f8d4b6",
@@ -74009,6 +74543,7 @@
         "coverage-6c7e8c703b9449708f17b28895f08bf8",
         "coverage-6e94055bf3074d6eb35fed6a91a4a83a",
         "coverage-6ef6cf03f4f84bfbb645acce4d20418b",
+        "coverage-6f09f0ecac974e95b9a132a416090dae",
         "coverage-73c6e929ef054d8e8dd93989f037bd69",
         "coverage-76a3b357443d4aea9b4407572b138808",
         "coverage-78a9ed2f481043abade203167e2c5d18",
@@ -74024,6 +74559,7 @@
         "coverage-8bee69ad822f490eaac32d546d86b849",
         "coverage-94400028abbd45a08205cae95a67450e",
         "coverage-947837cefc32427c95c20afaf9445371",
+        "coverage-95a556db908742518999103cbf5f3da3",
         "coverage-96556d699c7b46f4978a3888d3d375db",
         "coverage-9addde8548284bd9b7e2677f30b1c80a",
         "coverage-9d1de87f70a241d1ace3c918c49d2c65",
@@ -74039,6 +74575,7 @@
         "coverage-ac29a3ee87b742d2b8bd7ee14edcae46",
         "coverage-acea061ce3204d5f89dca212d3c84ba8",
         "coverage-b136418b081343e5b6fa252ee1b86a7c",
+        "coverage-b28dd40cfbc54c6e8dabf576eab8eb6a",
         "coverage-b315012d5a28447bb3ce18fede75ae7f",
         "coverage-b33231d38620439992b31e180cbd4e92",
         "coverage-b3638bce1721458893c995d406a8e011",
@@ -74601,6 +75138,7 @@
         "pur-0dc7b5eaf55e4a1d83372f6dd4b431b3",
         "pur-0ddc74f603c44486b2b9e7518d24a9af",
         "pur-0eac5962523c47d080ddc98b7c46a4dc",
+        "pur-102a420aa468471e96598b29a19cf4e6",
         "pur-102fa4b20fc740ebafa8be8075c19acb",
         "pur-10c6bae3f22747bd8e39995de225ace6",
         "pur-117f94ad4c0841b5926cf516605014d9",
@@ -74654,6 +75192,7 @@
         "pur-2ea84071bce44b5fbac595a3c4e6cd90",
         "pur-2efa25e348044fe08067b69459e4ec19",
         "pur-2f14d60432b24b319fc62deac47e5bc0",
+        "pur-301d68520c0d4f8bacf53735dcc47bd3",
         "pur-309471632e7349928ff68b62bc97314f",
         "pur-3185ba3b336046a39ecb13f213d48f8a",
         "pur-32156ab6ed504d49912a70643ac7648f",
@@ -75031,6 +75570,7 @@
         "pur-e66d34c1088a49af8d370e7ffd3df834",
         "pur-e6cb7731cb64404c9ad551558ab5d3c6",
         "pur-e6d9006847b144cfbe4c52e50f295fd3",
+        "pur-e6ed1077c0d343a98f43eff9a558103a",
         "pur-e7097c05789144cc850f6f9a3d2db3d2",
         "pur-e70bfd42c7614ea3bcfb00079d9bac26",
         "pur-e70ecbfbb7384e5bae1367f36b4a89ee",
@@ -75091,12 +75631,14 @@
       "undated_unallocated_event_ids": [
         "evt-0447af18f1f34778b9cd0f9facee2d40",
         "evt-0dd1678555e5406590e6b25b16d55d75",
+        "evt-11f95f0b0d154498a978baaa455c5060",
         "evt-1399a1a835ce4be3a489628c06225b33",
         "evt-1bead24454464c688dab3d4b9f2bc2bc",
         "evt-1f1a99360a1d4944896f294cbeb2062e",
         "evt-3a8544ddbe8a4823b7685b21f54c008c",
         "evt-4f3044872f6347a3b95f8efefe1bae8d",
         "evt-4fd5e400299c4ee6ac80dde60ce9e9fa",
+        "evt-5855ab6b917c4163aa3ef12f1b1d8d75",
         "evt-5fddb80e882c4533bf9042d5a74088cc",
         "evt-6540e6fba6f049698b43911f57012c6b",
         "evt-66df2a83d9084e9d984fb5305fa95c49",
@@ -75113,6 +75655,7 @@
         "evt-a44b7291eb25461f97cd8d045faebd4e",
         "evt-afa937140f37458b8384ec75776d3b51",
         "evt-c73bf4b9bbe14a74b8b42e94dabd00aa",
+        "evt-dd0206f40969457c9efecbf842c1cdac",
         "evt-efe204a6e93f4a538e1f0a7d9274f382"
       ],
       "undated_unallocated_purchase_ids": [
@@ -75254,7 +75797,7 @@
   "validation": {
     "errors": [],
     "warnings": [
-      "25 authored evidence gap(s) remain",
+      "28 authored evidence gap(s) remain",
       "coverage-008d521abab24498bf9db4a8c5993e38: evidence coverage is unknown",
       "coverage-013f6586dbf840c8836ae7289d9827b3: evidence coverage is partial",
       "coverage-07575d26f1b2453ba683076fe7b7fa9c: evidence coverage is partial",
@@ -75303,6 +75846,7 @@
       "coverage-6c7e8c703b9449708f17b28895f08bf8: evidence coverage is partial",
       "coverage-6e94055bf3074d6eb35fed6a91a4a83a: evidence coverage is partial",
       "coverage-6ef6cf03f4f84bfbb645acce4d20418b: evidence coverage is partial",
+      "coverage-6f09f0ecac974e95b9a132a416090dae: evidence coverage is partial",
       "coverage-73c6e929ef054d8e8dd93989f037bd69: evidence coverage is partial",
       "coverage-76a3b357443d4aea9b4407572b138808: evidence coverage is partial",
       "coverage-78a9ed2f481043abade203167e2c5d18: evidence coverage is unknown",
@@ -75318,6 +75862,7 @@
       "coverage-8bee69ad822f490eaac32d546d86b849: evidence coverage is partial",
       "coverage-94400028abbd45a08205cae95a67450e: evidence coverage is partial",
       "coverage-947837cefc32427c95c20afaf9445371: evidence coverage is partial",
+      "coverage-95a556db908742518999103cbf5f3da3: evidence coverage is partial",
       "coverage-96556d699c7b46f4978a3888d3d375db: evidence coverage is partial",
       "coverage-9addde8548284bd9b7e2677f30b1c80a: evidence coverage is partial",
       "coverage-9d1de87f70a241d1ace3c918c49d2c65: evidence coverage is partial",
@@ -75333,6 +75878,7 @@
       "coverage-ac29a3ee87b742d2b8bd7ee14edcae46: evidence coverage is partial",
       "coverage-acea061ce3204d5f89dca212d3c84ba8: evidence coverage is partial",
       "coverage-b136418b081343e5b6fa252ee1b86a7c: evidence coverage is partial",
+      "coverage-b28dd40cfbc54c6e8dabf576eab8eb6a: evidence coverage is partial",
       "coverage-b315012d5a28447bb3ce18fede75ae7f: evidence coverage is partial",
       "coverage-b33231d38620439992b31e180cbd4e92: evidence coverage is partial",
       "coverage-b3638bce1721458893c995d406a8e011: evidence coverage is partial",
@@ -75376,7 +75922,7 @@
       "coverage-fee7edc5545c4ce58fba854587790eb4: evidence coverage is partial",
       "Legacy order 112-0019658-3684217: row valuation USD 139.80, preserved project invoice USD 139.81; historical allocation residual USD +0.01. Original prices retained; no balancing payment invented.",
       "Legacy order 112-0066205-0960237: row valuation USD 423.94, preserved project invoice USD 423.95; historical allocation residual USD +0.01. Original prices retained; no balancing payment invented.",
-      "32 legacy named order(s) lack an exact invoice allocation check",
+      "35 legacy named order(s) lack an exact invoice allocation check",
       "1 ON-ORDER purchase(s) older than 45 days require fulfillment evidence",
       "1 preserved potentially project order(s) have no named Markdown row"
     ]
