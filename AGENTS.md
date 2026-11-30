@@ -33,10 +33,15 @@ what the change touched once. The cost of a recurring check is enough reason to 
 ## Shared checkout
 
 Use `/Users/derekbredensteiner/Developer/homesodamachine` on `main` for all work
-on this Mac. Keep it current with `origin/main`. Coordinate overlapping edits with
-the other session and integrate both changes. Stage new files, commit only your
-session's paths with `git commit -- <paths>`, and push directly to `main` without
-asking for confirmation. Follow the [commit message and setting provenance rules](tools/hsm/git-tools/README.md#commit-messages).
+on this Mac. Keep it current with `origin/main`. Never leave your changes
+uncommitted because another session edited the same file. Stage new files, commit
+your session's paths with `git commit -- <paths>`, and push directly to `main`
+without asking for confirmation. When another session has uncommitted edits in a
+file you also changed, either commit only your hunks with
+[`hsm-land --commit-snapshot`](tools/hsm/git-tools/README.md) (leaving their
+working-tree edits intact on disk) or integrate and commit both changes if theirs
+are ready — never defer the commit or hand coordination back to Derek. Follow the
+[commit message and setting provenance rules](tools/hsm/git-tools/README.md#commit-messages).
 Use [`tools/run`](tools/hsm/run-slots/README.md) for Cargo, slicing and rendering.
 
 ## Working with Derek
