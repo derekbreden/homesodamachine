@@ -46,9 +46,9 @@ fn upright(name: &'static str, centre: [f64; 2], lever: [f64; 2]) -> Well {
 /// The four stations in wiring inventory order.
 pub fn wells() -> [Well; 4] {
     [
-        upright("wago-sensors", [37.5, 193.], [0., -1.]),
+        upright("wago-sensors", [31.5, 193.], [0., -1.]),
         upright("wago-v12", [8., 229.5], [-1., 0.]),
         upright("wago-gnd", [8., 251.5], [-1., 0.]),
-        upright("wago-reeds-b", [68.5, 271.], [0., 1.]),
+        upright("wago-reeds-b", [68.5, 274.], [0., 1.]),
     ]
 }

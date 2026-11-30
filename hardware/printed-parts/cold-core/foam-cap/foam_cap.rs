@@ -748,7 +748,7 @@ fn apply_watershed(body: Solid, h: f64) -> Result<Solid> {
     let west_spill_3 = slope_y([-91.5, -89.2], 440.0, 248.95, 455.2, 249.0, z_cut_top)?;
 
     let transverse = slope_x([286.5, 293.5], -92.0, 248.4, 92.0, 247.8, z_cut_top)?;
-    let pump_drain = slope_y([-18.0, -12.0], 292.5, 248.1, 349.0, 250.6, z_cut_top)?;
+    let pump_drain = slope_y([-18.0, -12.0], 292.5, 248.1, 349.0, 249.85, z_cut_top)?;
     // Rear collector clears the pump cradle (X21.40), Res-A air hole (Y446.4) and leaves a
     // 1.90 mm solid wall ahead of rear M5 #4's counterbore (Y454.70).
     let rear_trench = slope_x([449.5, 452.8], 23.0, 251.2, 92.0, 250.2, z_cut_top)?;
@@ -756,7 +756,7 @@ fn apply_watershed(body: Solid, h: f64) -> Result<Solid> {
     let east_turn = slope_x([223.4, 229.0], 74.0, 247.50, 92.0, 247.55, z_cut_top)?;
     let collector_basin = slope_y([74.0, 88.0], 201.4, 247.30, 229.0, 247.55, z_cut_top)?;
     let front_cross = slope_x([201.4, 205.0], 51.25, 247.25, 75.0, 247.32, z_cut_top)?;
-    // Front scupper centers in the 5.45 mm gap between wago-sensors (X50.05) and M5 #1 (X55.50).
+    // Front scupper runs between wago-sensors (X44.05) and M5 #1 (X55.50).
     let front_scupper = slope_y([51.25, 54.25], 182.0, 247.20, 205.0, 247.25, z_cut_top)?;
 
     // 4. Shallow sloped wet-deck aprons keeping all conduit bores and side M5 bosses on proud

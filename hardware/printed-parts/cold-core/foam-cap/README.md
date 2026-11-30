@@ -67,10 +67,10 @@ self-supporting teardrop channel roof.
 The bare G Ganen pump seats in one broad block carved into the lid and uses a
 separate upper clip. Its complete rubber feet and legs are removed. Both fixed
 rails bear on fitted floors from native X16.75–77.75. The joined stock stops
-both rails at each end. One straight 49.62 mm channel is recessed 2.5 mm below
-the lid face, leaving a 4.9 mm floor. A single fore plane clears both head lugs. The two rail bearing strips
+both rails at each end. One straight 49.62 mm channel is recessed 3.35 mm below
+the lid face, leaving a 4.05 mm floor. A single fore plane clears both head lugs. The two rail bearing strips
 are 3.419 mm and 3.329 mm wide.
-The 54.5 mm cover spans native X20–74.5. Its filled crown has a straight east
+The 54.5 mm cover spans native X20–74.5 with a 4.0 mm crown and a straight east
 shoulder for ASSE clearance. Each 2.0 mm spring grows from a 1.5 mm root blend.
 The two broad feet start over the beveled receiver mouths. The inward-curved
 springs follow the fixed guides, then catch on the backed 45° shoulders.

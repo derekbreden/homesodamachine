@@ -76,12 +76,15 @@ fn b_draw(stations: &Value) -> Result<Tube> {
     let fore = b_draw_fore_centre(b);
     let z = fore[2];
     let lift = add(a, [0., 0., 3.6]);
-    let angle = (1f64 - 13. / 28.).acos();
-    let (offset_first, mid) = arc(lift, [0., 0., 1.], [0., 1., 0.], angle, 14.);
+    let (jog_x, jog_y): (f64, f64) = (1.0, 11.0);
+    let jog_d = jog_x.hypot(jog_y);
+    let angle = (1f64 - jog_d / 28.).acos();
+    let axis = [-jog_y / jog_d, jog_x / jog_d, 0.];
+    let (offset_first, mid) = arc(lift, [0., 0., 1.], axis, angle, 14.);
     let (offset_second, end) = arc(
         mid,
-        [angle.sin(), 0., angle.cos()],
-        [0., -1., 0.],
+        [angle.sin() * jog_x / jog_d, angle.sin() * jog_y / jog_d, angle.cos()],
+        [-axis[0], -axis[1], 0.],
         angle,
         14.,
     );
@@ -95,7 +98,7 @@ fn b_draw(stations: &Value) -> Result<Tube> {
     let (down, _) = arc(down_start, [1., 0., 0.], [0., 1., 0.], PI / 2., radius);
     let prefix = vec![line(a, lift), offset_first, offset_second];
     let points = vec![
-        [end[0], a[1], z],
+        [end[0], end[1], z],
         [b[0], 214., z],
         [b[0], 138., z],
         [fore[0] - radius, 138., z],
