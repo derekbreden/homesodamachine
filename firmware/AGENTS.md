@@ -17,6 +17,7 @@ The [firmware map](README.md) documents the main board, 4.3" enclosure display,
 
 ## Publishing
 
+- A published build is offered to every machine on Wi-Fi. Publish what has run on the bench boards.
 - Commit firmware source first so `pre_build.py` stamps a clean commit SHA (no `+` suffix).
 - Keep [`release-notes.json`](release-notes.json) current for user-visible firmware changes.
 - Run `hsm-publish-firmware --write`, commit [`firmware-images.json`](firmware-images.json)
