@@ -1,0 +1,196 @@
+{
+  "views": [
+    {
+      "name": "upper-cradle",
+      "caption": "Upper condenser corner relief extended flush to the east flank wall, removing the 1.0 mm overhang lip and 0.000 mm cylinder pinch",
+      "before": "upper-cradle-before.webp",
+      "after": "upper-cradle-after.webp",
+      "width": 1200,
+      "height": 900,
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          62.43088941957914,
+          52.63234508935651,
+          166.78455529021042
+        ],
+        "target": [
+          90,
+          22,
+          153
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 0.23634225289947045,
+        "far": 476.08072735568226,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [],
+      "ghost": [],
+      "only": [
+        "enclosure-front-bottom"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "068746eb9421a0c809d42263c35abdbf93a40c916f4ae3c07022d9c583730909",
+          "commit": "6c886f8b945c654f8f4256634291211b36894370",
+          "taken": "2026-11-30T03:41:14.211Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "af39c6936f28c5d7d6a0d29baecf2e2a70d0ba58cf63eb69d563cdf712f183db",
+          "commit": "b9973d101194405b9ed16e0e901a66e0e48cc975",
+          "published": true
+        }
+      },
+      "changed": [
+        "enclosure-floor-liner",
+        "enclosure-front-bottom"
+      ],
+      "withinMeshing": []
+    },
+    {
+      "name": "aft-corners",
+      "caption": "Aft-west floor pocket and TPU liner aligned to the handhold wall (X = -90.75), removing the phantom X = -78.0 raised shelf and mitering the west ramp into the aft skirt",
+      "before": "aft-corners-before.webp",
+      "after": "aft-corners-after.webp",
+      "width": 1200,
+      "height": 900,
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          -33.82569958007669,
+          135.97410553653373,
+          56.89043573874233
+        ],
+        "target": [
+          -80,
+          174,
+          8
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 0.10160340667195841,
+        "far": 408.71130424192626,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [],
+      "ghost": [],
+      "only": [
+        "enclosure-front-bottom",
+        "enclosure-floor-liner"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "068746eb9421a0c809d42263c35abdbf93a40c916f4ae3c07022d9c583730909",
+          "commit": "6c886f8b945c654f8f4256634291211b36894370",
+          "taken": "2026-11-30T03:41:14.211Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "af39c6936f28c5d7d6a0d29baecf2e2a70d0ba58cf63eb69d563cdf712f183db",
+          "commit": "b9973d101194405b9ed16e0e901a66e0e48cc975",
+          "published": true
+        }
+      },
+      "changed": [
+        "enclosure-floor-liner",
+        "enclosure-front-bottom"
+      ],
+      "withinMeshing": []
+    },
+    {
+      "name": "mq6-plinth",
+      "caption": "MQ-6 west card rail footprints merged into one continuous flat plinth, removing the dead-end floor alcove and narrow TPU finger",
+      "before": "mq6-plinth-before.webp",
+      "after": "mq6-plinth-after.webp",
+      "width": 1200,
+      "height": 900,
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          -37.37258300203049,
+          94.7764501987817,
+          53.70193359837561
+        ],
+        "target": [
+          -92,
+          62,
+          10
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 0.10134699086738803,
+        "far": 408.5830963396411,
+        "aspect": 1.3333333333333333,
+        "section": {
+          "at": [
+            -30,
+            62,
+            10
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "removes": "the side the normal points to"
+        }
+      },
+      "highlight": [],
+      "ghost": [],
+      "only": [
+        "enclosure-front-bottom",
+        "enclosure-floor-liner"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "068746eb9421a0c809d42263c35abdbf93a40c916f4ae3c07022d9c583730909",
+          "commit": "6c886f8b945c654f8f4256634291211b36894370",
+          "taken": "2026-11-30T03:41:14.211Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "af39c6936f28c5d7d6a0d29baecf2e2a70d0ba58cf63eb69d563cdf712f183db",
+          "commit": "b9973d101194405b9ed16e0e901a66e0e48cc975",
+          "published": true
+        }
+      },
+      "changed": [
+        "enclosure-floor-liner",
+        "enclosure-front-bottom"
+      ],
+      "withinMeshing": []
+    }
+  ]
+}
