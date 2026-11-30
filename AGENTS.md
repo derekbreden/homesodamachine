@@ -5,6 +5,8 @@ Read the `AGENTS.md` files along the directory path to your work. Follow the
 guide for the task wherever it comes up, including in chat.
 
 - [Parts, sourcing, drawings and print trials](hardware/AGENTS.md)
+- [Firmware, bench flashing and display verification](firmware/AGENTS.md)
+- [iOS app checks, builds and device installs](ios/AGENTS.md)
 - [Builds, scratch files and chat visuals](tools/AGENTS.md)
 - [Writing or editing code and documentation](calibration/editing.md)
 
@@ -13,7 +15,8 @@ or evidence that holds the details.
 
 ## What Counts
 
-What Derek sees on the website and what he prints are the measure of the work.
+What Derek sees on the website, on the machine's displays and iPhone app, and what
+he prints are the measure of the work.
 The machine is the same when the site shows the same things and the same solids
 print within the kernel's rule. Keep fabrication order files generatable on demand.
 An output, check, report or costly site detail that serves none of these can go.

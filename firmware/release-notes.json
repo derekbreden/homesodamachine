@@ -1,9 +1,9 @@
 {
-  "summary": "Phone management, optional flavor names, auto-updates & factory reset",
+  "summary": "Remote leak silence/reset, phone management, flavor names & factory reset",
   "notes": [
+    "Silence and reset sump-leak and refill-lockout alerts from the iPhone app anywhere",
     "Manage and remove individual trusted phones, with full cloud revocation",
     "Optional custom flavor names on the display, app, and low-flavor alerts",
-    "Automatic overnight updates, offline power alerts, and factory reset",
-    "Faster reconnects and Bluetooth proximity safety for wet cycles"
+    "Automatic overnight updates, offline power alerts, and factory reset"
   ]
 }
