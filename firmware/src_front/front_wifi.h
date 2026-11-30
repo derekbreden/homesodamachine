@@ -20,10 +20,25 @@ class WifiUi {
     void (*onRetrySaved)() = nullptr;
   };
 
+  struct TextEntryConfig {
+    const char *backLabel = "Back";
+    const char *title = "";
+    const char *prompt = "";
+    const char *placeholder = "";
+    const char *actionLabel = "Save";
+    const char *initialText = "";
+    size_t maxLen = FLAVOR_NAME_MAX;
+    bool allowEmpty = true;
+    void (*onSubmit)(const char *text, void *ctx) = nullptr;
+    void (*onCancel)(void *ctx) = nullptr;
+    void *ctx = nullptr;
+  };
+
   void buildList(lv_obj_t *parent, lv_coord_t contentW, const Hooks &hooks);
   void buildKeyboard(lv_obj_t *screen);
 
   void openPreviewKeyboard();
+  void openTextEntry(const TextEntryConfig &cfg);
   void closeKeyboard();
   void service(uint32_t nowMs);
 
@@ -33,6 +48,10 @@ class WifiUi {
   void noteScanRequested(uint32_t nowMs);
 
   bool keyboardOpen() const { return step_ != WifiStep::Idle; }
+  bool wifiKeyboardOpen() const {
+    return step_ == WifiStep::NetworkName || step_ == WifiStep::Password ||
+           step_ == WifiStep::Connecting;
+  }
   bool connected() const { return statusKnown_ && status_.state == WIFI_STATE_CONNECTED; }
   bool cloudOnline() const { return cloudOnline_; }
   bool connecting() const {
@@ -116,6 +135,19 @@ class WifiUi {
   char keyError_[48] = {};
   char listNote_[64] = {};
   char summaryBuf_[40] = "Not connected";
+
+  // Reusable single-field text entry state (WifiStep::CustomText).
+  char customBackLabel_[24] = {};
+  char customTitle_[36] = {};
+  char customPrompt_[36] = {};
+  char customPlaceholder_[48] = {};
+  char customActionLabel_[16] = {};
+  char customInitial_[kWifiPasswordMaxLen + 1] = {};
+  size_t customMaxLen_ = FLAVOR_NAME_MAX;
+  bool customAllowEmpty_ = true;
+  void (*customOnSubmit_)(const char *text, void *ctx) = nullptr;
+  void (*customOnCancel_)(void *ctx) = nullptr;
+  void *customCtx_ = nullptr;
 
   // Wi-Fi list widgets (inside Settings).
   lv_obj_t *chooseHeader_ = nullptr;

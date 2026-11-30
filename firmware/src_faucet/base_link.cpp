@@ -91,6 +91,28 @@ uint32_t lastAckMs = 0;
 uint32_t maxAckMs = 0;
 uint32_t maxServiceUs = 0;
 uint32_t connectionGeneration = 0;
+char cachedFlavorNames[2][FLAVOR_NAME_MAX + 1] = {{}, {}};
+
+void observeSettingState(const uint8_t *data, uint16_t len) {
+  if (!data || len < SETTING_STATE_HEADER_SIZE) return;
+  const uint8_t kind = data[0];
+  const uint8_t channel = data[1];
+  const uint8_t result = data[2];
+  const uint8_t valLen = data[11];
+  if (result != SETTING_OK && result != SETTING_CONFLICT) return;
+  if (static_cast<uint16_t>(SETTING_STATE_HEADER_SIZE + valLen) > len) return;
+  const uint8_t *val = data + SETTING_STATE_HEADER_SIZE;
+
+  if (kind == SETTING_FLAVOR_NAME && channel < 2 && valLen <= FLAVOR_NAME_MAX) {
+    char name[FLAVOR_NAME_MAX + 1] = {};
+    if (valLen > 0) memcpy(name, val, valLen);
+    name[valLen] = '\0';
+    memcpy(cachedFlavorNames[channel], name, sizeof(cachedFlavorNames[channel]));
+    cloudLinkOnFlavorName(channel, cachedFlavorNames[channel]);
+  } else if (kind == SETTING_AUTO_UPDATE && channel == SETTING_GLOBAL && valLen >= 1) {
+    cloudOtaSetAutoUpdate(val[0] != 0);
+  }
+}
 
 uint32_t nextToken() {
   tokenState += 0x9E3779B9u;
@@ -444,11 +466,12 @@ void onMessage(ProtoLink *link, const uint8_t *frame, uint16_t len) {
     return;
   }
 
-  // Cloud telemetry (alerts) and direct-to-machine OTA commands from main board.
+  // Cloud telemetry (alerts & direct-OTA guards) and direct-to-machine OTA commands.
   if (type == MSG_CLOUD_TELEMETRY && plen >= sizeof(CloudTelemetryPayload)) {
     CloudTelemetryPayload telemetry;
     memcpy(&telemetry, payload, sizeof(telemetry));
     cloudLinkOnTelemetry(telemetry);
+    cloudOtaOnTelemetry(telemetry);
     return;
   }
   if (type == MSG_DIRECT_OTA_CMD && plen >= sizeof(DirectOtaCmdPayload)) {
@@ -541,17 +564,22 @@ void onMessage(ProtoLink *link, const uint8_t *frame, uint16_t len) {
   }
 
   if (type == MSG_BRIDGE_RESP) {
+    if (plen >= sizeof(BridgeHeader) && payload[1] == MSG_SETTING_STATE) {
+      observeSettingState(payload + sizeof(BridgeHeader),
+                          static_cast<uint16_t>(plen - sizeof(BridgeHeader)));
+    }
     phoneBridgeOnAnswer(payload, plen);
     return;
   }
 
   if (type == MSG_SETTING_STATE) {
+    observeSettingState(payload, plen);
     phoneBridgeOnState(type, payload, plen);
     return;
   }
 
-  // A tap on the enclosure's ask, and the enclosure's settings forgetting
-  // every trusted phone; the console's report.
+  // A tap on the enclosure's ask, and the enclosure's settings managing or
+  // forgetting trusted phones; factory reset; the console's report.
   if (type == MSG_TRUST_ANSWER && plen >= sizeof(TrustAnswerPayload)) {
     TrustAnswerPayload a;
     memcpy(&a, payload, sizeof(a));
@@ -561,6 +589,31 @@ void onMessage(ProtoLink *link, const uint8_t *frame, uint16_t len) {
   if (type == MSG_TRUST_FORGET) {
     TrustForgotPayload forgot{phoneTrustForget()};
     base.trySend(MSG_RESP_TRUST_FORGET, &forgot, sizeof(forgot));
+    return;
+  }
+  if (type == MSG_TRUST_LIST_REQ) {
+    const uint8_t offset = plen >= sizeof(TrustListReqPayload) ? payload[0] : 0;
+    TrustListRespPayload resp{};
+    phoneTrustFillList(offset, resp);
+    if (base.trySend(MSG_RESP_TRUST_LIST, &resp, sizeof(resp)) >= 0) ++framesTx;
+    return;
+  }
+  if (type == MSG_TRUST_REVOKE_ONE && plen >= sizeof(TrustRevokeOnePayload)) {
+    TrustRevokeOnePayload req{};
+    memcpy(&req, payload, sizeof(req));
+    uint8_t revokedKey[LAN_KEY_ID_LEN] = {};
+    bool hasKey = false;
+    const bool ok = phoneTrustRevokeOne(req.index, req.keyId, revokedKey, hasKey);
+    TrustForgotPayload resp{static_cast<uint8_t>(ok ? 1 : 0)};
+    if (base.trySend(MSG_RESP_TRUST_FORGET, &resp, sizeof(resp)) >= 0) ++framesTx;
+    return;
+  }
+  if (type == MSG_FACTORY_RESET && plen >= sizeof(FactoryResetPayload)) {
+    FactoryResetPayload req{};
+    memcpy(&req, payload, sizeof(req));
+    if (req.magic == FACTORY_RESET_MAGIC) {
+      faucetBeginFactoryReset();
+    }
     return;
   }
   if (type == MSG_TRUST_REPORT) {
@@ -885,11 +938,37 @@ bool baseLinkSendDirectOtaState(const DirectOtaStatePayload &st) {
   return true;
 }
 
+bool baseLinkSendDirectOtaInfo(const DirectOtaInfoPayload &info) {
+  if (!base.isConnected() || base.trySend(MSG_DIRECT_OTA_INFO, &info, sizeof(info)) < 0)
+    return false;
+  ++framesTx;
+  return true;
+}
+
 bool baseLinkSendCloudStatus(const CloudStatusPayload &st) {
   if (!base.isConnected() || base.trySend(MSG_CLOUD_STATUS, &st, sizeof(st)) < 0)
     return false;
   ++framesTx;
   return true;
+}
+
+bool baseLinkSendFactoryReset(const FactoryResetPayload &req) {
+  if (!base.isConnected() || base.trySend(MSG_FACTORY_RESET, &req, sizeof(req)) < 0)
+    return false;
+  ++framesTx;
+  return true;
+}
+
+bool baseLinkSendFactoryResetAck(const FactoryResetAckPayload &ack) {
+  if (!base.isConnected() || base.trySend(MSG_FACTORY_RESET_ACK, &ack, sizeof(ack)) < 0)
+    return false;
+  ++framesTx;
+  return true;
+}
+
+void baseLinkClearCachedFlavorNames() {
+  cachedFlavorNames[0][0] = '\0';
+  cachedFlavorNames[1][0] = '\0';
 }
 
 bool baseLinkSendOtaSrc(uint8_t type, const void *data, uint16_t len) {

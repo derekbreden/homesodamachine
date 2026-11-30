@@ -87,8 +87,25 @@ bool phoneTrustWithdraw(uint16_t link, uint32_t gen, uint8_t clientTag = 0);
 void phoneTrustAnswer(uint8_t askId, bool trusted);   // a tap on either display; 0 is the console's
 void phoneTrustService();                              // the minute, and a phone that left
 
-uint8_t phoneTrustForget();   // every trusted phone; how many there were
+uint8_t phoneTrustCount();
+uint8_t phoneTrustForget(bool deferBleUnpair = false);   // every trusted phone; how many there were
+bool phoneTrustRevokeOne(uint8_t index,
+                         const uint8_t keyId[LAN_KEY_ID_LEN],
+                         uint8_t outRevokedKeyId[LAN_KEY_ID_LEN],
+                         bool &outHasKeyId,
+                         PhoneId *outRevokedId = nullptr,
+                         bool deferBleUnpair = false);
+void phoneTrustDeleteBleBond(const PhoneId &id);
+void phoneTrustDeleteAllBleBonds();
+void phoneTrustFactoryReset(bool cloudAcked);
 void phoneTrustReport();      // one line on the main board's console
+
+// Optional per-phone display names ("pnames" in NVS namespace "trust").
+bool phoneTrustSetName(const PhoneId &id, const char *name, size_t len);
+void phoneTrustFillList(uint8_t offset, TrustListRespPayload &out);
+uint8_t phoneTrustFillBleList(const PhoneId &requesterId,
+                              BleTrustListEntryPayload *out,
+                              uint8_t cap);
 
 // Per-bond LAN credentials, stored separately from trusted phones.
 // Core-1 callers mint/sync against NimBLE bonds; Core 0 looks up from a RAM snapshot.
@@ -100,9 +117,16 @@ bool phoneTrustLookupLanKey(const uint8_t keyId[LAN_KEY_ID_LEN],
                             PhoneId &outId,
                             uint8_t outSecret[LAN_SECRET_LEN]);
 
-// Per-machine cloud relay / push token ("cloudtok" in NVS namespace "trust").
-// Generated once and mirrored into a spinlock-protected snapshot for Core 0.
+// Per-machine cloud relay / push token ("cloudtok" + optional "prevtok" in NVS
+// namespace "trust"). Mirrored into spinlock-protected snapshots for Core 0.
 bool phoneTrustCloudToken(uint8_t out[CLOUD_TOKEN_LEN]);
+bool phoneTrustCloudTokens(uint8_t outCur[CLOUD_TOKEN_LEN],
+                           uint8_t outPrev[CLOUD_TOKEN_LEN],
+                           bool &outHasPrev,
+                           uint32_t &outSeq);
+bool phoneTrustRotateCloudToken();
+void phoneTrustClearPrevCloudToken();
+void phoneTrustClearPrevCloudTokenIfSeq(uint32_t seq);
 
 // The ask on this board's own glass. Defined in main.cpp, where the display lives.
 void faucetTrustShow(const TrustShowPayload &ask);

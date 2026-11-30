@@ -8,6 +8,9 @@
 
 #include "base_link.h"
 #include "ble_link.h"
+#include "cloud_link.h"
+#include "direct_ota_policy.h"
+#include "lan_link.h"
 #include "trust_policy.h"
 
 namespace {
@@ -31,11 +34,18 @@ lan_policy::LanKeyTable<TRUST_MAX> lanKeys;
 lan_policy::LanKeyTable<TRUST_MAX> lanKeysSnap;
 portMUX_TYPE lanKeysMux = portMUX_INITIALIZER_UNLOCKED;
 
-// Per-machine cloud relay / push token lives under "cloudtok" in NVS, separate
-// from "phones" and "lankeys". Core 1 loads or mints it once and mirrors it
-// into `cloudTokenSnap` so Core 0 never touches NVS.
-uint8_t      cloudTokenSnap[CLOUD_TOKEN_LEN] = {};
-bool         cloudTokenReady = false;
+// Optional per-phone display names live under "pnames" in NVS, separate from
+// "phones" (12 B/row) and "lankeys" (52 B/row). Core-1 owned.
+lan_policy::PhoneNameTable<TRUST_MAX> phoneNames;
+
+// Per-machine cloud relay / push token lives under "cloudtok" (plus optional
+// "prevtok" across offline rotations) in NVS. Core 1 mutates them and mirrors
+// both into snapshots so Core 0 never touches NVS.
+uint8_t      cloudTokenSnap[CLOUD_TOKEN_LEN]     = {};
+bool         cloudTokenReady                     = false;
+uint8_t      prevCloudTokenSnap[CLOUD_TOKEN_LEN] = {};
+bool         hasPrevCloudToken                   = false;
+uint32_t     cloudTokenSeq                       = 1;
 portMUX_TYPE cloudTokenMux = portMUX_INITIALIZER_UNLOCKED;
 
 bool tokenIsNonZero(const uint8_t tok[CLOUD_TOKEN_LEN]) {
@@ -44,7 +54,16 @@ bool tokenIsNonZero(const uint8_t tok[CLOUD_TOKEN_LEN]) {
   return acc != 0;
 }
 
-void publishCloudTokenSnapshot(const uint8_t tok[CLOUD_TOKEN_LEN], bool valid) {
+bool keyIdIsNonZero(const uint8_t keyId[LAN_KEY_ID_LEN]) {
+  if (!keyId) return false;
+  uint8_t acc = 0;
+  for (size_t i = 0; i < LAN_KEY_ID_LEN; ++i) acc |= keyId[i];
+  return acc != 0;
+}
+
+void publishCloudTokenSnapshots(const uint8_t tok[CLOUD_TOKEN_LEN], bool valid,
+                                const uint8_t prev[CLOUD_TOKEN_LEN], bool hasPrev,
+                                bool bumpSeq) {
   portENTER_CRITICAL(&cloudTokenMux);
   if (valid && tok) {
     memcpy(cloudTokenSnap, tok, CLOUD_TOKEN_LEN);
@@ -52,6 +71,17 @@ void publishCloudTokenSnapshot(const uint8_t tok[CLOUD_TOKEN_LEN], bool valid) {
   } else {
     memset(cloudTokenSnap, 0, CLOUD_TOKEN_LEN);
     cloudTokenReady = false;
+  }
+  if (hasPrev && prev) {
+    memcpy(prevCloudTokenSnap, prev, CLOUD_TOKEN_LEN);
+    hasPrevCloudToken = true;
+  } else {
+    memset(prevCloudTokenSnap, 0, CLOUD_TOKEN_LEN);
+    hasPrevCloudToken = false;
+  }
+  if (bumpSeq) {
+    ++cloudTokenSeq;
+    if (cloudTokenSeq == 0) ++cloudTokenSeq;
   }
   portEXIT_CRITICAL(&cloudTokenMux);
 }
@@ -74,6 +104,37 @@ void saveLanKeys() {
   } else {
     store.remove("lankeys");
   }
+}
+
+void savePhoneNames() {
+  if (!storeOpen) return;
+  if (phoneNames.count()) {
+    store.putBytes("pnames", phoneNames.data(), phoneNames.byteSize());
+  } else {
+    store.remove("pnames");
+  }
+}
+
+const lan_policy::LanKeyRecord *findLanKeyByAddr(const PhoneId &id) {
+  const lan_policy::LanKeyRecord *rows = lanKeys.data();
+  const uint8_t n = lanKeys.count();
+  for (uint8_t i = 0; i < n; ++i) {
+    if (rows[i].addrType == id.type && memcmp(rows[i].addr, id.addr, 6) == 0) {
+      return &rows[i];
+    }
+  }
+  return nullptr;
+}
+
+bool generateFreshCloudToken(uint8_t out[CLOUD_TOKEN_LEN], const uint8_t *avoid) {
+  memset(out, 0, CLOUD_TOKEN_LEN);
+  for (uint8_t tries = 0; tries < 8; ++tries) {
+    esp_fill_random(out, CLOUD_TOKEN_LEN);
+    if (!tokenIsNonZero(out)) continue;
+    if (avoid && memcmp(out, avoid, CLOUD_TOKEN_LEN) == 0) continue;
+    return true;
+  }
+  return tokenIsNonZero(out);
 }
 
 struct Ask {
@@ -172,8 +233,9 @@ void phoneTrustBegin() {
   storeOpen = store.begin("trust");
   if (!storeOpen) {
     lanKeys.clear();
+    phoneNames.clear();
     publishLanKeysSnapshot();
-    publishCloudTokenSnapshot(nullptr, false);
+    publishCloudTokenSnapshots(nullptr, false, nullptr, false, false);
     return;
   }
   const size_t n = store.getBytesLength("phones");
@@ -203,6 +265,16 @@ void phoneTrustBegin() {
   }
   publishLanKeysSnapshot();
 
+  phoneNames.clear();
+  const size_t pn = store.getBytesLength("pnames");
+  if (pn && pn % sizeof(lan_policy::PhoneNameRecord) == 0 &&
+      pn <= sizeof(lan_policy::PhoneNameRecord) * TRUST_MAX) {
+    lan_policy::PhoneNameRecord buf[TRUST_MAX];
+    if (store.getBytes("pnames", buf, pn) == pn) {
+      if (!phoneNames.load(buf, pn)) phoneNames.clear();
+    }
+  }
+
   uint8_t tok[CLOUD_TOKEN_LEN] = {};
   bool haveTok = false;
   if (store.getBytesLength("cloudtok") == CLOUD_TOKEN_LEN &&
@@ -211,15 +283,25 @@ void phoneTrustBegin() {
     haveTok = true;
   }
   if (!haveTok) {
-    for (uint8_t tries = 0; tries < 4 && !tokenIsNonZero(tok); ++tries) {
-      esp_fill_random(tok, CLOUD_TOKEN_LEN);
-    }
-    if (tokenIsNonZero(tok) && store.putBytes("cloudtok", tok, CLOUD_TOKEN_LEN) == CLOUD_TOKEN_LEN) {
+    if (generateFreshCloudToken(tok, nullptr) &&
+        store.putBytes("cloudtok", tok, CLOUD_TOKEN_LEN) == CLOUD_TOKEN_LEN) {
       haveTok = true;
     }
   }
-  publishCloudTokenSnapshot(tok, haveTok);
+
+  uint8_t prevTok[CLOUD_TOKEN_LEN] = {};
+  bool havePrev = false;
+  if (haveTok &&
+      store.getBytesLength("prevtok") == CLOUD_TOKEN_LEN &&
+      store.getBytes("prevtok", prevTok, CLOUD_TOKEN_LEN) == CLOUD_TOKEN_LEN &&
+      tokenIsNonZero(prevTok) &&
+      memcmp(prevTok, tok, CLOUD_TOKEN_LEN) != 0) {
+    havePrev = true;
+  }
+
+  publishCloudTokenSnapshots(tok, haveTok, prevTok, havePrev, false);
   secureZero(tok, sizeof(tok));
+  secureZero(prevTok, sizeof(prevTok));
 }
 
 bool phoneTrustKnows(const PhoneId &id) {
@@ -309,15 +391,219 @@ void phoneTrustService() {
   else if (now - ask.shownAtMs >= 5000) showAsk();
 }
 
-uint8_t phoneTrustForget() {
+uint8_t phoneTrustCount() { return trustedCount; }
+
+void phoneTrustDeleteBleBond(const PhoneId &id) {
+  if (!NimBLEDevice::isInitialized()) return;
+  const bool wasAdv = NimBLEDevice::getAdvertising()->isAdvertising();
+  if (wasAdv) NimBLEDevice::stopAdvertising();
+  ble_addr_t ba{};
+  ba.type = id.type;
+  memcpy(ba.val, id.addr, sizeof(ba.val));
+  NimBLEDevice::deleteBond(NimBLEAddress(ba));
+  if (wasAdv) bleLinkRequestReAdvertise();
+}
+
+void phoneTrustDeleteAllBleBonds() {
+  if (!NimBLEDevice::isInitialized()) return;
+  const bool wasAdv = NimBLEDevice::getAdvertising()->isAdvertising();
+  if (wasAdv) NimBLEDevice::stopAdvertising();
+  NimBLEDevice::deleteAllBonds();
+  if (wasAdv) bleLinkRequestReAdvertise();
+}
+
+uint8_t phoneTrustForget(bool deferBleUnpair) {
+  if (ask.id) end(TRUST_OUTCOME_CANCELED, false);
   const uint8_t n = trustedCount;
   trustedCount = 0;
   ++generation;
   save();
-  char line[48];
-  snprintf(line, sizeof(line), "trust: forgot %u phone%s", n, n == 1 ? "" : "s");
+
+  lanKeys.clear();
+  saveLanKeys();
+  publishLanKeysSnapshot();
+
+  phoneNames.clear();
+  savePhoneNames();
+
+  phoneTrustRotateCloudToken();
+
+  lanLinkCloseAll();
+  cloudLinkCloseAllPhones();
+  cloudLinkRequestRekey();
+
+  if (!deferBleUnpair) {
+    phoneTrustDeleteAllBleBonds();
+  }
+
+  char line[64];
+  snprintf(line, sizeof(line), "trust: forgot %u phone%s (bonds & keys cleared)",
+           n, n == 1 ? "" : "s");
   baseLinkSay(line);
   return n;
+}
+
+bool phoneTrustRevokeOne(uint8_t index,
+                         const uint8_t keyId[LAN_KEY_ID_LEN],
+                         uint8_t outRevokedKeyId[LAN_KEY_ID_LEN],
+                         bool &outHasKeyId,
+                         PhoneId *outRevokedId,
+                         bool deferBleUnpair) {
+  if (outRevokedKeyId) memset(outRevokedKeyId, 0, LAN_KEY_ID_LEN);
+  outHasKeyId = false;
+
+  int foundIdx = -1;
+  if (keyIdIsNonZero(keyId)) {
+    const lan_policy::LanKeyRecord *lk = lanKeys.findByKeyId(keyId);
+    if (!lk) return false;
+    for (uint8_t i = 0; i < trustedCount; ++i) {
+      if (trusted[i].id.type == lk->addrType &&
+          memcmp(trusted[i].id.addr, lk->addr, sizeof(lk->addr)) == 0) {
+        foundIdx = static_cast<int>(i);
+        break;
+      }
+    }
+    if (foundIdx < 0) return false;
+  } else {
+    if (index >= trustedCount) return false;
+    foundIdx = static_cast<int>(index);
+  }
+
+  const PhoneId targetId = trusted[foundIdx].id;
+  if (outRevokedId) *outRevokedId = targetId;
+
+  uint8_t capturedKeyId[LAN_KEY_ID_LEN] = {};
+  if (const lan_policy::LanKeyRecord *lk = findLanKeyByAddr(targetId)) {
+    memcpy(capturedKeyId, lk->keyId, LAN_KEY_ID_LEN);
+    outHasKeyId = true;
+    if (outRevokedKeyId) memcpy(outRevokedKeyId, capturedKeyId, LAN_KEY_ID_LEN);
+  }
+
+  if (ask.id && same(ask.phone, targetId)) {
+    end(TRUST_OUTCOME_CANCELED, false);
+  }
+
+  drop(static_cast<uint8_t>(foundIdx));
+  ++generation;
+  save();
+
+  if (lanKeys.removeByAddr(targetId.type, targetId.addr)) {
+    saveLanKeys();
+    publishLanKeysSnapshot();
+  }
+  if (phoneNames.removeByAddr(targetId.type, targetId.addr)) {
+    savePhoneNames();
+  }
+
+  lanLinkClosePhone(targetId);
+  cloudLinkClosePhone(targetId);
+  if (outHasKeyId) {
+    cloudLinkRevokePhone(capturedKeyId);
+  }
+
+  if (!deferBleUnpair) {
+    phoneTrustDeleteBleBond(targetId);
+  }
+
+  say("revoked", targetId);
+  return true;
+}
+
+void phoneTrustFactoryReset(bool cloudAcked) {
+  if (ask.id) end(TRUST_OUTCOME_CANCELED, false);
+  trustedCount = 0;
+  ++generation;
+  save();
+
+  lanKeys.clear();
+  saveLanKeys();
+  publishLanKeysSnapshot();
+
+  phoneNames.clear();
+  savePhoneNames();
+
+  if (cloudAcked) {
+    if (storeOpen) store.remove("prevtok");
+    uint8_t curTok[CLOUD_TOKEN_LEN] = {};
+    uint8_t newTok[CLOUD_TOKEN_LEN] = {};
+    portENTER_CRITICAL(&cloudTokenMux);
+    if (cloudTokenReady) memcpy(curTok, cloudTokenSnap, CLOUD_TOKEN_LEN);
+    portEXIT_CRITICAL(&cloudTokenMux);
+    bool haveNew = generateFreshCloudToken(newTok, curTok) &&
+                   (!storeOpen ||
+                    store.putBytes("cloudtok", newTok, CLOUD_TOKEN_LEN) == CLOUD_TOKEN_LEN);
+    publishCloudTokenSnapshots(newTok, haveNew, nullptr, false, true);
+    secureZero(curTok, sizeof(curTok));
+    secureZero(newTok, sizeof(newTok));
+  } else {
+    phoneTrustRotateCloudToken();
+  }
+
+  lanLinkCloseAll();
+  cloudLinkCloseAllPhones();
+  phoneTrustDeleteAllBleBonds();
+}
+
+bool phoneTrustSetName(const PhoneId &id, const char *name, size_t len) {
+  if (!name || len == 0) return false;
+  if (len > PHONE_NAME_MAX) len = PHONE_NAME_MAX;
+  if (phoneNames.upsert(id.type, id.addr, name, len)) {
+    savePhoneNames();
+  }
+  return true;
+}
+
+void phoneTrustFillList(uint8_t offset, TrustListRespPayload &out) {
+  memset(&out, 0, sizeof(out));
+  out.total = trustedCount;
+  out.offset = offset;
+  uint8_t n = 0;
+  for (uint8_t i = offset; i < trustedCount && n < TRUST_LIST_PAGE_MAX; ++i) {
+    TrustListEntry &e = out.entries[n++];
+    e.index = i;
+    e.flags = 0;
+    if (const lan_policy::LanKeyRecord *lk = findLanKeyByAddr(trusted[i].id)) {
+      e.flags |= TRUST_ENTRY_F_HAS_KEY;
+      memcpy(e.keyId, lk->keyId, sizeof(e.keyId));
+    }
+    if (const lan_policy::PhoneNameRecord *pn =
+            phoneNames.find(trusted[i].id.type, trusted[i].id.addr)) {
+      if (pn->nameLen > 0) {
+        const size_t safeLen = direct_ota_policy::sanitizeUtf8Name(
+            reinterpret_cast<const uint8_t *>(pn->name), pn->nameLen,
+            e.name, TRUST_NAME_MAX);
+        (void)safeLen;
+      }
+    }
+  }
+  out.count = n;
+}
+
+uint8_t phoneTrustFillBleList(const PhoneId &requesterId,
+                              BleTrustListEntryPayload *out,
+                              uint8_t cap) {
+  if (!out || cap == 0) return trustedCount;
+  const uint8_t n = trustedCount < cap ? trustedCount : cap;
+  for (uint8_t i = 0; i < n; ++i) {
+    BleTrustListEntryPayload &e = out[i];
+    memset(&e, 0, sizeof(e));
+    e.index = i;
+    e.total = trustedCount;
+    if (same(trusted[i].id, requesterId)) {
+      e.flags |= TRUST_LIST_F_CURRENT;
+    }
+    if (const lan_policy::LanKeyRecord *lk = findLanKeyByAddr(trusted[i].id)) {
+      e.flags |= TRUST_LIST_F_HAS_KEY;
+      memcpy(e.keyId, lk->keyId, LAN_KEY_ID_LEN);
+    }
+    if (const lan_policy::PhoneNameRecord *pn =
+            phoneNames.find(trusted[i].id.type, trusted[i].id.addr)) {
+      const uint8_t nlen = pn->nameLen <= PHONE_NAME_MAX ? pn->nameLen : PHONE_NAME_MAX;
+      e.nameLen = nlen;
+      if (nlen > 0) memcpy(e.name, pn->name, nlen);
+    }
+  }
+  return trustedCount;
 }
 
 void phoneTrustReport() {
@@ -346,7 +632,7 @@ bool phoneTrustLanKeyForBond(const PhoneId &id,
   uint8_t secret[LAN_SECRET_LEN];
   for (uint8_t tries = 0; tries < 8; ++tries) {
     esp_fill_random(keyId, sizeof(keyId));
-    if (!lanKeys.findByKeyId(keyId)) break;
+    if (keyIdIsNonZero(keyId) && !lanKeys.findByKeyId(keyId)) break;
   }
   esp_fill_random(secret, sizeof(secret));
 
@@ -396,4 +682,88 @@ bool phoneTrustCloudToken(uint8_t out[CLOUD_TOKEN_LEN]) {
   }
   portEXIT_CRITICAL(&cloudTokenMux);
   return ok;
+}
+
+bool phoneTrustCloudTokens(uint8_t outCur[CLOUD_TOKEN_LEN],
+                           uint8_t outPrev[CLOUD_TOKEN_LEN],
+                           bool &outHasPrev,
+                           uint32_t &outSeq) {
+  outHasPrev = false;
+  outSeq = 0;
+  if (!outCur) return false;
+  bool ok = false;
+  portENTER_CRITICAL(&cloudTokenMux);
+  if (cloudTokenReady) {
+    memcpy(outCur, cloudTokenSnap, CLOUD_TOKEN_LEN);
+    if (hasPrevCloudToken && outPrev) {
+      memcpy(outPrev, prevCloudTokenSnap, CLOUD_TOKEN_LEN);
+      outHasPrev = true;
+    }
+    outSeq = cloudTokenSeq;
+    ok = true;
+  }
+  portEXIT_CRITICAL(&cloudTokenMux);
+  return ok;
+}
+
+bool phoneTrustRotateCloudToken() {
+  uint8_t curTok[CLOUD_TOKEN_LEN] = {};
+  uint8_t prevTok[CLOUD_TOKEN_LEN] = {};
+  bool curReady = false;
+  bool prevReady = false;
+
+  portENTER_CRITICAL(&cloudTokenMux);
+  curReady = cloudTokenReady;
+  if (curReady) memcpy(curTok, cloudTokenSnap, CLOUD_TOKEN_LEN);
+  prevReady = hasPrevCloudToken;
+  if (prevReady) memcpy(prevTok, prevCloudTokenSnap, CLOUD_TOKEN_LEN);
+  portEXIT_CRITICAL(&cloudTokenMux);
+
+  uint8_t newTok[CLOUD_TOKEN_LEN] = {};
+  if (!generateFreshCloudToken(newTok, curReady ? curTok : nullptr)) {
+    secureZero(curTok, sizeof(curTok));
+    secureZero(prevTok, sizeof(prevTok));
+    secureZero(newTok, sizeof(newTok));
+    return false;
+  }
+
+  // Preserve the server-known token in "prevtok" across repeated offline rotations.
+  if (!prevReady && curReady && tokenIsNonZero(curTok)) {
+    memcpy(prevTok, curTok, CLOUD_TOKEN_LEN);
+    prevReady = true;
+    if (storeOpen) {
+      store.putBytes("prevtok", prevTok, CLOUD_TOKEN_LEN);
+    }
+  }
+
+  bool ok = true;
+  if (storeOpen) {
+    ok = (store.putBytes("cloudtok", newTok, CLOUD_TOKEN_LEN) == CLOUD_TOKEN_LEN);
+  }
+  if (ok) {
+    publishCloudTokenSnapshots(newTok, true, prevTok, prevReady, true);
+  }
+
+  secureZero(curTok, sizeof(curTok));
+  secureZero(prevTok, sizeof(prevTok));
+  secureZero(newTok, sizeof(newTok));
+  return ok;
+}
+
+void phoneTrustClearPrevCloudToken() {
+  if (storeOpen) store.remove("prevtok");
+  portENTER_CRITICAL(&cloudTokenMux);
+  memset(prevCloudTokenSnap, 0, CLOUD_TOKEN_LEN);
+  hasPrevCloudToken = false;
+  portEXIT_CRITICAL(&cloudTokenMux);
+}
+
+void phoneTrustClearPrevCloudTokenIfSeq(uint32_t seq) {
+  bool shouldClear = false;
+  portENTER_CRITICAL(&cloudTokenMux);
+  shouldClear = hasPrevCloudToken && (cloudTokenSeq == seq);
+  portEXIT_CRITICAL(&cloudTokenMux);
+  if (shouldClear) {
+    phoneTrustClearPrevCloudToken();
+  }
 }

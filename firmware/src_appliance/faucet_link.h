@@ -48,11 +48,17 @@ bool faucetLinkSendWifiForget(uint8_t mode);
 bool faucetLinkSendCloudTelemetry(const CloudTelemetryPayload &telemetry);
 bool faucetLinkSendDirectOtaCmd(uint8_t action, uint8_t targetMask = DIRECT_OTA_MASK_ALL);
 bool faucetLinkReadDirectOtaState(DirectOtaStatePayload &out);
+bool faucetLinkReadDirectOtaInfo(DirectOtaInfoPayload &out);
 bool faucetLinkReadCloudStatus(CloudStatusPayload &out);
 bool faucetLinkDirectOtaBusy();
 uint32_t faucetLinkLastRtcSyncMs();
 const char *faucetLinkDirectOtaPhaseName(uint8_t phase);
 const char *faucetLinkDirectOtaErrName(uint8_t err);
+
+// Factory reset coordination over J3 with the faucet display.
+bool faucetLinkSendFactoryReset();
+void faucetLinkClearFactoryResetAck();
+bool faucetLinkTakeFactoryResetAck(FactoryResetAckPayload &out);
 
 // Ask the faucet to join the enclosure's bench AP and push this many bytes to
 // it. The answer arrives asynchronously and prints itself; this only says

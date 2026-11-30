@@ -18,3 +18,7 @@ uint32_t refillSpentLoad();
 void     refillSpentSave(uint32_t spentMs);
 bool     refillFilledLoad();
 void     refillFilledSave(bool filled);
+uint8_t  refillUnexplainedLoad();
+void     refillUnexplainedSave(uint8_t count);
+bool     refillLeakLockLoad();
+void     refillLeakLockSave(bool locked);

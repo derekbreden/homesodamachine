@@ -4,6 +4,7 @@
 #include "ota_receiver.h"
 #include "link.h"
 #include "faucet_link.h"
+#include "machine.h"
 
 #include <esp_system.h>
 
@@ -199,6 +200,16 @@ void otaFeedHostBytes() {
     bytesHeld();
 }
 
+static bool otaMachineBusy() {
+    if (machineState() != ST_IDLE) return true;
+    MachineSweep sweep{};
+    machineSweep(sweep);
+    if (sweep.flowing) return true;
+    MachineMove moving{};
+    machineMove(moving);
+    return moving.moving;
+}
+
 // ── A source on J3 ────────────────────────────────────────────────────────
 void otaOnSrcBegin(const uint8_t *payload, uint16_t plen) {
     if (plen < sizeof(OtaSrcBeginPayload)) return;
@@ -209,7 +220,13 @@ void otaOnSrcBegin(const uint8_t *payload, uint16_t plen) {
     // retry of a frame this board answered; the session it names is running.
     if (target != OTA_TGT_NONE) {
         if (source == OTA_SRC_J3 && target == b.target && imgSize == b.size) return;
-        OtaStatePayload busy{OTA_STATE_FAILED, OTA_ERR_NONE, 0};
+        OtaStatePayload busy{OTA_STATE_FAILED, OTA_ERR_BUSY, 0};
+        faucetLinkSendOta(MSG_OTA_SRC_END, &busy, sizeof(busy));
+        return;
+    }
+    if (otaMachineBusy()) {
+        Serial.printf("\nOTA:REFUSED machine busy (%s)\n", machineStateName());
+        OtaStatePayload busy{OTA_STATE_FAILED, OTA_ERR_BUSY, 0};
         faucetLinkSendOta(MSG_OTA_SRC_END, &busy, sizeof(busy));
         return;
     }
@@ -451,6 +468,10 @@ void otaConsole(const String &line) {
         if (sub == "check" || sub == "install") {
             if (!faucetLinkConnected()) {
                 Serial.println("\nOTA:CLOUD faucet link offline");
+                return;
+            }
+            if (sub == "install" && otaMachineBusy()) {
+                Serial.printf("\nOTA:CLOUD install refused — machine is %s\n", machineStateName());
                 return;
             }
             const uint8_t act = (sub == "install") ? DIRECT_OTA_ACT_INSTALL : DIRECT_OTA_ACT_CHECK;

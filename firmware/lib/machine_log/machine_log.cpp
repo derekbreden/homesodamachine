@@ -123,6 +123,28 @@ const char *coldName(uint8_t state) {
     return "?";
 }
 
+const char *leakDetailName(uint8_t detail) {
+    switch (static_cast<LeakLogDetail>(detail)) {
+        case LeakLogDetail::SumpTrip:      return "sump-trip";
+        case LeakLogDetail::DeepFloodTrip: return "deep-flood";
+        case LeakLogDetail::SumpCleared:   return "sump-cleared";
+        case LeakLogDetail::SensorFault:   return "sensor-fault";
+        case LeakLogDetail::RefillLocked:  return "refill-locked";
+        case LeakLogDetail::RefillCleared: return "refill-cleared";
+    }
+    return "?";
+}
+
+const char *foamDetailName(uint8_t detail) {
+    switch (static_cast<FoamLogDetail>(detail)) {
+        case FoamLogDetail::Calibrated: return "calibrated";
+        case FoamLogDetail::Degraded:   return "degraded";
+        case FoamLogDetail::Recovered:  return "recovered";
+        case FoamLogDetail::Reset:      return "reset";
+    }
+    return "?";
+}
+
 // Tenths of a degree as a person reads them, or "--" for a reading the entry does not have.
 void tempText(int16_t tenths, char *out, size_t n) {
     if (tenths == kNoTemp) { snprintf(out, n, "--"); return; }
@@ -396,6 +418,8 @@ const char *kindName(Kind kind) {
         case Kind::Update:     return "update";
         case Kind::Io:         return "io";
         case Kind::Sweep:      return "sweep";
+        case Kind::Leak:       return "leak";
+        case Kind::Foam:       return "foam";
         case Kind::None:
         case Kind::Count:      break;
     }
@@ -474,6 +498,25 @@ size_t format(const Entry &entry, char *out, size_t n) {
         case Kind::Sweep:
             snprintf(body, sizeof(body), "end=%s ms=%lu pulses=%lu",
                      sweepEndName(entry.detail), (unsigned long)entry.a, (unsigned long)entry.b);
+            break;
+        case Kind::Leak: {
+            const auto d = static_cast<LeakLogDetail>(entry.detail);
+            if (d == LeakLogDetail::RefillLocked || d == LeakLogDetail::RefillCleared) {
+                snprintf(body, sizeof(body), "%s count=%lu disp_ml=%lu",
+                         leakDetailName(entry.detail), (unsigned long)entry.a, (unsigned long)entry.b);
+            } else {
+                snprintf(body, sizeof(body), "%s ref=%lu sense=%lu ratio=%d.%03d",
+                         leakDetailName(entry.detail), (unsigned long)entry.a, (unsigned long)entry.b,
+                         (int)(entry.d / 1000), (int)(entry.d < 0 ? -(entry.d % 1000) : entry.d % 1000));
+            }
+            break;
+        }
+        case Kind::Foam:
+            snprintf(body, sizeof(body), "%s cur=%d.%02d base=%d.%02d samples=%lu off_s=%lu",
+                     foamDetailName(entry.detail),
+                     (int)(entry.d / 100), (int)(entry.d < 0 ? -(entry.d % 100) : entry.d % 100),
+                     (int)(entry.e / 100), (int)(entry.e < 0 ? -(entry.e % 100) : entry.e % 100),
+                     (unsigned long)entry.b, (unsigned long)entry.a);
             break;
         case Kind::None:
         case Kind::Count:

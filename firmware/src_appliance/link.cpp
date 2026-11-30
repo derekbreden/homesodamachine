@@ -140,10 +140,19 @@ static_assert(sizeof(IdlePayload) <= LINK_ANNOUNCE_MAX,
               "an idle state must fit an announcement");
 static_assert(sizeof(FlavorArtPayload) <= LINK_ANNOUNCE_MAX,
               "a flavor art pair must fit an announcement");
+static_assert(sizeof(ProtectionPayload) <= LINK_ANNOUNCE_MAX,
+              "a protection snapshot must fit an announcement");
+static_assert(sizeof(TrustListRespPayload) <= LINK_ANNOUNCE_MAX,
+              "a trust list page must fit an announcement");
+static_assert(sizeof(DirectOtaInfoPayload) <= LINK_ANNOUNCE_MAX,
+              "direct ota info must fit an announcement");
+static_assert(sizeof(FactoryResetPayload) <= LINK_ANNOUNCE_MAX,
+              "factory reset must fit an announcement");
 static const uint8_t ANN_DEPTH = 4;
 static Announce annQ[ANN_DEPTH];
 static uint8_t  annHead = 0, annTail = 0, annCount = 0;
 static uint32_t annDropped = 0;
+static bool     factoryResetFlushed = false;
 
 static void announceQueue(uint8_t type, const void *data, uint8_t len) {
     if (len > sizeof(annQ[0].data)) len = sizeof(annQ[0].data);
@@ -166,6 +175,7 @@ static void announceFlushOne() {
     if (!annCount) return;
     Announce &a = annQ[annTail];
     j9.send(a.type, a.len ? a.data : nullptr, a.len);
+    if (a.type == MSG_FACTORY_RESET) factoryResetFlushed = true;
     annTail = (uint8_t)((annTail + 1) % ANN_DEPTH);
     annCount--;
 }
@@ -301,8 +311,10 @@ static bool isUserAction(uint8_t type) {
            type == MSG_AIR_STOP || type == MSG_SOUND_CFG_SET || type == MSG_FLAVOR_ART_SET ||
            type == MSG_FLAVOR_ART_SET_ONE || type == MSG_RATIO_SET_ONE ||
            type == MSG_RATIO_SET || type == MSG_SETTING_SET_IF || type == MSG_PRIME_SESSION_SET ||
-           type == MSG_TRUST_ANSWER || type == MSG_TRUST_FORGET || type == MSG_REFILL_RETRY ||
-           type == MSG_SWEEP_SKIP || type == MSG_MOVE_BEGIN || type == MSG_MOVE_CANCEL;
+           type == MSG_TRUST_ANSWER || type == MSG_TRUST_FORGET || type == MSG_TRUST_REVOKE_ONE ||
+           type == MSG_FACTORY_RESET || type == MSG_REFILL_RETRY ||
+           type == MSG_SWEEP_SKIP || type == MSG_MOVE_BEGIN || type == MSG_MOVE_CANCEL ||
+           type == MSG_LEAK_CLEAR;
 }
 
 // What the main board reads about itself, as either link carries it.
@@ -374,9 +386,39 @@ void linkFillCloudTelemetry(CloudTelemetryPayload &t) {
                       | (th.simulated ? LEVEL_F_SIMULATED  : 0);
     t.statusFlags    |= (th.compressorRelay ? STATUS_F_COMPRESSOR : 0)
                       | (th.refillRelay     ? STATUS_F_REFILL     : 0);
-    t.rtcFlags        = (rtcValid()          ? (1u << 0) : 0)
-                      | (soundInQuietHours() ? (1u << 1) : 0)
-                      | (idleAsleep()        ? (1u << 2) : 0);
+    t.rtcFlags        = (rtcValid()            ? CLOUD_TEL_F_RTC_VALID     : 0)
+                      | (soundInQuietHours()   ? CLOUD_TEL_F_QUIET_NOW     : 0)
+                      | (idleAsleep()          ? CLOUD_TEL_F_IDLE_ASLEEP   : 0)
+                      | (machineFoamDegraded() ? CLOUD_TEL_F_FOAM_DEGRADED : 0)
+                      | ((machineLeakTripped() || machineRefillLeakLocked())
+                             ? CLOUD_TEL_F_LEAK_FAULT : 0);
+}
+
+void linkFillProtection(ProtectionPayload &p) {
+    p = ProtectionPayload{};
+    MachineProtection mp;
+    machineProtection(mp);
+    p.leakState        = mp.leakState;
+    p.flags            = (mp.leakLatched   ? PROT_F_LEAK_LATCHED  : 0)
+                       | (mp.leakLiveDry   ? PROT_F_LEAK_LIVE_DRY : 0)
+                       | (mp.leakSilenced  ? PROT_F_LEAK_SILENCED : 0)
+                       | (mp.refillLocked  ? PROT_F_REFILL_LOCKED : 0)
+                       | (mp.leakSimulated ? PROT_F_LEAK_SIM      : 0)
+                       | (mp.foamSimulated ? PROT_F_FOAM_SIM      : 0)
+                       | (mp.foamTracking  ? PROT_F_FOAM_TRACKING : 0)
+                       | (mp.refillArmed   ? PROT_F_REFILL_ARMED  : 0);
+    p.leakRatioX1000   = mp.leakRatioX1000;
+    p.leakRefHz        = mp.leakRefHz;
+    p.leakSenseHz      = mp.leakSenseHz;
+    p.unexplainedCount = mp.unexplainedCount;
+    p.foamStatus       = mp.foamStatus;
+    p.dispensedMl      = mp.dispensedMl > UINT16_MAX ? UINT16_MAX : static_cast<uint16_t>(mp.dispensedMl);
+    p.foamBaselineX100 = mp.foamBaselineX100;
+    p.foamCurrentX100  = mp.foamCurrentX100;
+    p.foamRatioX100    = mp.foamRatioX100;
+    p.foamSamples      = mp.foamSamples;
+    const uint32_t offMin = mp.foamLastOffS / 60UL;
+    p.foamLastOffMin   = offMin > UINT16_MAX ? UINT16_MAX : static_cast<uint16_t>(offMin);
 }
 
 static void dispatch(HdlcLink *link, const uint8_t *frame, uint16_t len);
@@ -518,6 +560,19 @@ static void dispatch(HdlcLink *link, const uint8_t *frame, uint16_t len) {
         }
         if (req.action == DIRECT_OTA_ACT_CHECK || req.action == DIRECT_OTA_ACT_INSTALL) {
             idleTouched();
+            if (req.action == DIRECT_OTA_ACT_INSTALL) {
+                MachineSweep sweep{};
+                machineSweep(sweep);
+                MachineMove moving{};
+                machineMove(moving);
+                if (machineState() != ST_IDLE || sweep.flowing || moving.moving) {
+                    faucetLinkReadDirectOtaState(st);
+                    st.phase = DIRECT_OTA_PHASE_FAILED;
+                    st.err = DIRECT_OTA_ERR_MACHINE_BUSY;
+                    link->send(MSG_DIRECT_OTA_STATE, &st, sizeof(st));
+                    return;
+                }
+            }
             const uint8_t mask = req.targetMask ? req.targetMask : DIRECT_OTA_MASK_ALL;
             if (!faucetLinkConnected() || !faucetLinkSendDirectOtaCmd(req.action, mask)) {
                 st.phase = DIRECT_OTA_PHASE_FAILED;
@@ -530,6 +585,15 @@ static void dispatch(HdlcLink *link, const uint8_t *frame, uint16_t len) {
             return;
         }
         link->sendResponse(MSG_ERR_SLOT_INVALID, req.action);
+        return;
+    }
+
+    if (type == MSG_DIRECT_OTA_INFO) {
+        DirectOtaInfoPayload info{};
+        if (!faucetLinkReadDirectOtaInfo(info)) {
+            info.autoUpdate = settingsAutoUpdate() ? 1 : 0;
+        }
+        link->send(MSG_DIRECT_OTA_INFO, &info, sizeof(info));
         return;
     }
 
@@ -604,10 +668,36 @@ static void dispatch(HdlcLink *link, const uint8_t *frame, uint16_t len) {
 
     if (type == MSG_TOUCH) return;   // presence only; nothing to answer
 
-    // A tap on the trust ask, and the settings forgetting every trusted phone:
-    // the faucet keeps them, so both go on to it and nothing is answered here.
+    // A tap on the trust ask, and the settings forgetting/listing/revoking
+    // trusted phones: the faucet keeps them, so each goes on to it.
     if (type == MSG_TRUST_ANSWER || type == MSG_TRUST_FORGET) {
         faucetLinkRelay(type, payload, plen);
+        return;
+    }
+    if (type == MSG_TRUST_LIST_REQ && plen >= sizeof(TrustListReqPayload)) {
+        TrustListReqPayload req;
+        memcpy(&req, payload, sizeof(req));
+        if (!faucetLinkConnected() || !faucetLinkRelay(type, &req, sizeof(req))) {
+            TrustListRespPayload empty{};
+            empty.offset = req.offset;
+            link->send(MSG_RESP_TRUST_LIST, &empty, sizeof(empty));
+        }
+        return;
+    }
+    if (type == MSG_TRUST_REVOKE_ONE && plen >= sizeof(TrustRevokeOnePayload)) {
+        faucetLinkRelay(type, payload, sizeof(TrustRevokeOnePayload));
+        return;
+    }
+    if (type == MSG_FACTORY_RESET && plen >= sizeof(FactoryResetPayload)) {
+        FactoryResetPayload req;
+        memcpy(&req, payload, sizeof(req));
+        if (req.magic != FACTORY_RESET_MAGIC) {
+            link->sendResponse(MSG_ERR_SLOT_INVALID, 0);
+            return;
+        }
+        if (!factoryResetRequest("enclosure")) {
+            link->sendResponse(MSG_ERR_BUSY, 0);
+        }
         return;
     }
 
@@ -809,6 +899,32 @@ static void dispatch(HdlcLink *link, const uint8_t *frame, uint16_t len) {
         StatusPayload s;
         linkFillStatus(s);
         link->send(MSG_RESP_STATUS, &s, sizeof(s));
+        return;
+    }
+
+    if (type == MSG_PROTECTION_REQ) {
+        ProtectionPayload p;
+        linkFillProtection(p);
+        link->send(MSG_RESP_PROTECTION, &p, sizeof(p));
+        return;
+    }
+
+    if (type == MSG_LEAK_CLEAR && plen >= sizeof(LeakClearPayload)) {
+        LeakClearPayload req;
+        memcpy(&req, payload, sizeof(req));
+        if (req.action == LEAK_ACT_CLEAR_SUMP) {
+            Serial.printf("\n[J9] MSG_LEAK_CLEAR sump — %s\n",
+                          machineLeakClear(false) ? "cleared" : "refused (not dry or not latched)");
+        } else if (req.action == LEAK_ACT_SILENCE) {
+            Serial.printf("\n[J9] MSG_LEAK_CLEAR silence — %s\n",
+                          machineLeakSilence() ? "alarm silenced" : "no sump leak latched");
+        } else if (req.action == LEAK_ACT_CLEAR_REFILL) {
+            Serial.printf("\n[J9] MSG_LEAK_CLEAR refill — %s\n",
+                          machineRefillLeakClear() ? "cleared" : "no refill leak lockout");
+        }
+        ProtectionPayload p;
+        linkFillProtection(p);
+        link->send(MSG_RESP_PROTECTION, &p, sizeof(p));
         return;
     }
 
@@ -1014,6 +1130,16 @@ void linkBegin() {
 // Volunteered, so it waits for a turn exactly like every other announcement.
 void linkRelay(uint8_t type, const void *data, uint8_t len) {
     announceQueue(type, data, len);
+}
+
+void linkQueueFactoryReset() {
+    factoryResetFlushed = false;
+    FactoryResetPayload req{FACTORY_RESET_MAGIC};
+    announceQueue(MSG_FACTORY_RESET, &req, sizeof(req));
+}
+
+bool linkFactoryResetFlushed() {
+    return factoryResetFlushed;
 }
 
 void linkQueueOta(uint8_t type, const void *data, uint8_t len) {

@@ -13,6 +13,7 @@ bool wifiStoreRequestScan();
 bool wifiStoreGetScanItem(uint8_t index, WifiScanItemPayload &out);
 bool wifiStoreConnect(const WifiConnectPayload &req);
 void wifiStoreForget(uint8_t mode);
+bool wifiStoreFlushNow();
 bool wifiStoreUserBusy();
 
 void wifiStoreOnRadioStatus(const WifiStatusPayload &st);

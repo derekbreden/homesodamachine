@@ -23,9 +23,12 @@ bool cloudOtaActive();
 bool cloudOtaUpdateAvailable();
 
 void cloudOtaOnVersions(const VersionsPayload &v);
+void cloudOtaOnTelemetry(const CloudTelemetryPayload &t);
+void cloudOtaSetAutoUpdate(bool enabled);
 void cloudOtaOnCmd(uint8_t action, uint8_t targetMask);
 bool cloudOtaOnSrcNeed(uint32_t offset, uint16_t len);
 bool cloudOtaOnSrcEnd(const OtaStatePayload &st);
 
 void cloudOtaFillState(DirectOtaStatePayload &out);
 void cloudOtaFillBleStatus(BleDirectOtaStatusPayload &out);
+void cloudOtaFillInfo(DirectOtaInfoPayload &out);

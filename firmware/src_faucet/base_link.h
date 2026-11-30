@@ -118,10 +118,19 @@ bool baseLinkSendTrust(uint8_t type, const void *data, uint16_t len);
 bool baseLinkSendWifiStatus(const WifiStatusPayload &status);
 bool baseLinkSendWifiScanItem(const WifiScanItemPayload &item);
 
-// Cloud relay status, DS3231 RTC time sync, and direct-OTA progress over J3.
+// Cloud relay status, DS3231 RTC time sync, direct-OTA progress/metadata, and
+// factory reset over J3.
 bool baseLinkSendRtcSet(const RtcSetPayload &rtc);
 bool baseLinkSendDirectOtaState(const DirectOtaStatePayload &st);
+bool baseLinkSendDirectOtaInfo(const DirectOtaInfoPayload &info);
 bool baseLinkSendCloudStatus(const CloudStatusPayload &st);
+bool baseLinkSendFactoryReset(const FactoryResetPayload &req);
+bool baseLinkSendFactoryResetAck(const FactoryResetAckPayload &ack);
+void baseLinkClearCachedFlavorNames();
+
+// Triggered when the main board initiates a 3-board factory reset over J3.
+// Defined in main.cpp, where faucet NVS ("faucet"/"flavor") and UI live.
+void faucetBeginFactoryReset();
 
 // One line to the main board's console, which is the only console this board
 // has once it is in a machine.

@@ -8,6 +8,7 @@
 #include "ble_image.h"
 #include "cloud_link.h"
 #include "cloud_ota.h"
+#include "direct_ota_policy.h"
 #include "fw_version.h"
 #include "lan_link.h"
 #include "lan_protocol.h"
@@ -900,6 +901,8 @@ static bool changesMachine(uint8_t type, const uint8_t *payload, uint16_t plen) 
     case BLE_FRAME_IMG_ERASE:
     case BLE_FRAME_ART_SET:
     case BLE_FRAME_DIRECT_OTA_START:
+    case BLE_FRAME_TRUST_REVOKE:
+    case BLE_FRAME_FACTORY_RESET:
       return true;
     case BLE_FRAME_MACHINE_REQ:
       return plen < sizeof(BridgeHeader) || !bridgeReads(payload[1]);
@@ -936,6 +939,11 @@ static void refuseUntrusted(const Link &l, uint8_t type, const uint8_t *payload,
       st.phase = DIRECT_OTA_PHASE_FAILED;
       st.err = DIRECT_OTA_ERR_UNTRUSTED;
       notifyLink(l.handle, l.gen, BLE_FRAME_DIRECT_OTA_STATUS, &st, sizeof(st));
+      return;
+    }
+    case BLE_FRAME_TRUST_REVOKE: {
+      BleTrustRevokeRespPayload resp{0, 0};
+      notifyLink(l.handle, l.gen, BLE_FRAME_TRUST_REVOKE_RESP, &resp, sizeof(resp));
       return;
     }
     case BLE_TEXT:
@@ -990,13 +998,23 @@ static void dispatchFrame(const uint8_t *work, uint16_t len) {
     return;
   }
 
+  // Trust prompts require Bluetooth proximity; drop over LAN & Cloud.
+  if (type == BLE_FRAME_TRUST_ASK && fromStream) {
+    return;
+  }
+
   const bool mutates = changesMachine(type, payload, plen);
+  const bool proximityRefused =
+      fromStream && type == BLE_FRAME_MACHINE_REQ &&
+      plen >= sizeof(BridgeHeader) &&
+      direct_ota_policy::requiresBleProximity(payload[1]);
 
   // THE PHONE IS A FINGER ON THIS MACHINE. Over BLE anything it says holds both
   // glasses lit; over LAN or Cloud only interactive mutations and trust prompts
   // wake the kitchen displays so passive reads leave them dim.
   const bool shouldWake = !fromStream ||
-      lan_policy::shouldWakeDisplayOnLan(type, mutates, BLE_FRAME_TRUST_ASK, BLE_FRAME_IMG_ABORT);
+      (!proximityRefused &&
+       lan_policy::shouldWakeDisplayOnLan(type, mutates, BLE_FRAME_TRUST_ASK, BLE_FRAME_IMG_ABORT));
   if (shouldWake) {
     const uint32_t now = millis();
     if (now - lastTouchTxMs >= 1000) {
@@ -1005,13 +1023,16 @@ static void dispatchFrame(const uint8_t *work, uint16_t len) {
     }
   }
 
-  // Provision per-bond LAN credentials exclusively over an encrypted, bonded BLE link.
+  const uint8_t trustState = standingOf(from.handle, from.gen);
+
+  // Provision per-bond LAN credentials exclusively over an encrypted, bonded,
+  // trusted BLE link so forgotten/untrusted phones cannot re-fetch LAN keys.
   if (type == BLE_FRAME_LAN_CRED_REQ) {
     if (fromStream) return;
     BleLanCredPayload resp{};
     resp.protoVer = LAN_PROTO_VER;
     resp.port = LAN_TCP_PORT;
-    if (from.secured && from.bonded &&
+    if (from.secured && from.bonded && trustState == TRUST_STATE_TRUSTED &&
         phoneTrustLanKeyForBond(from.id, resp.keyId, resp.secret)) {
       resp.flags = LAN_CRED_F_VALID;
       WifiStatusPayload wst{};
@@ -1027,11 +1048,12 @@ static void dispatchFrame(const uint8_t *work, uint16_t len) {
     return;
   }
 
-  // Provision per-machine cloud relay token over bonded BLE or authenticated LAN/Cloud.
+  // Provision per-machine cloud relay token only to trusted, bonded/authenticated phones.
   if (type == BLE_FRAME_CLOUD_CRED_REQ) {
     BleCloudCredPayload resp{};
     resp.protoVer = LAN_PROTO_VER;
-    if (from.secured && from.bonded && phoneTrustCloudToken(resp.cloudToken)) {
+    if (from.secured && from.bonded && trustState == TRUST_STATE_TRUSTED &&
+        phoneTrustCloudToken(resp.cloudToken)) {
       resp.flags = CLOUD_CRED_F_VALID;
       if (cloudLinkConnected()) resp.flags |= CLOUD_CRED_F_ONLINE;
       WifiStatusPayload wst{};
@@ -1046,6 +1068,38 @@ static void dispatchFrame(const uint8_t *work, uint16_t len) {
     return;
   }
 
+  if (type == BLE_FRAME_PHONE_NAME) {
+    const bool allowed = fromStream
+        ? (trustState == TRUST_STATE_TRUSTED)
+        : (from.secured && from.bonded);
+    if (allowed && plen >= 1) {
+      char clean[PHONE_NAME_MAX] = {};
+      const size_t cleanLen =
+          direct_ota_policy::sanitizeUtf8Name(payload, plen, clean, PHONE_NAME_MAX);
+      if (cleanLen >= 1) {
+        phoneTrustSetName(from.id, clean, cleanLen);
+      }
+    }
+    return;
+  }
+
+  if (type == BLE_FRAME_TRUST_LIST_REQ) {
+    if (trustState != TRUST_STATE_TRUSTED) return;
+    BleTrustListEntryPayload entries[TRUST_MAX];
+    const uint8_t total = phoneTrustFillBleList(from.id, entries, TRUST_MAX);
+    if (total == 0) {
+      BleTrustListEntryPayload empty{};
+      notifyLink(from.handle, from.gen, BLE_FRAME_TRUST_LIST_RESP, &empty, sizeof(empty));
+    } else {
+      const uint8_t sendN = total < TRUST_MAX ? total : TRUST_MAX;
+      for (uint8_t i = 0; i < sendN; ++i) {
+        notifyLink(from.handle, from.gen, BLE_FRAME_TRUST_LIST_RESP,
+                   &entries[i], sizeof(entries[i]));
+      }
+    }
+    return;
+  }
+
   if (type == BLE_FRAME_DIRECT_OTA_QUERY) {
     BleDirectOtaStatusPayload st{};
     cloudOtaFillBleStatus(st);
@@ -1053,11 +1107,62 @@ static void dispatchFrame(const uint8_t *work, uint16_t len) {
     return;
   }
 
-  if (mutates &&
-      standingOf(from.handle, from.gen) != TRUST_STATE_TRUSTED) {
+  if (mutates && trustState != TRUST_STATE_TRUSTED) {
     refuseUntrusted(from, type, payload, plen);
     return;
   }
+
+  if (type == BLE_FRAME_TRUST_REVOKE) {
+    if (fromStream || plen < sizeof(BleTrustRevokePayload)) {
+      BleTrustRevokeRespPayload resp{0, phoneTrustCount()};
+      notifyLink(from.handle, from.gen, BLE_FRAME_TRUST_REVOKE_RESP, &resp, sizeof(resp));
+      return;
+    }
+    BleTrustRevokePayload req{};
+    memcpy(&req, payload, sizeof(req));
+    if (req.mode == TRUST_REVOKE_ALL) {
+      phoneTrustForget(true /* deferBleUnpair */);
+      BleTrustRevokeRespPayload resp{1, 0};
+      notifyLink(from.handle, from.gen, BLE_FRAME_TRUST_REVOKE_RESP, &resp, sizeof(resp));
+      delay(30);
+      phoneTrustDeleteAllBleBonds();
+      return;
+    }
+    bool ok = false;
+    uint8_t revokedKey[LAN_KEY_ID_LEN] = {};
+    bool hasKey = false;
+    PhoneId revokedId{};
+    if (req.mode == TRUST_REVOKE_BY_INDEX) {
+      ok = phoneTrustRevokeOne(req.arg[0], nullptr, revokedKey, hasKey, &revokedId, true);
+    } else if (req.mode == TRUST_REVOKE_BY_KEYID) {
+      uint8_t acc = 0;
+      for (size_t i = 0; i < LAN_KEY_ID_LEN; ++i) acc |= req.arg[i];
+      if (acc != 0) {
+        ok = phoneTrustRevokeOne(0xFF, req.arg, revokedKey, hasKey, &revokedId, true);
+      }
+    }
+    BleTrustRevokeRespPayload resp{static_cast<uint8_t>(ok ? 1 : 0), phoneTrustCount()};
+    notifyLink(from.handle, from.gen, BLE_FRAME_TRUST_REVOKE_RESP, &resp, sizeof(resp));
+    if (ok) {
+      if (revokedId.type == from.id.type &&
+          memcmp(revokedId.addr, from.id.addr, sizeof(revokedId.addr)) == 0) {
+        delay(30);
+      }
+      phoneTrustDeleteBleBond(revokedId);
+    }
+    return;
+  }
+
+  if (type == BLE_FRAME_FACTORY_RESET) {
+    if (fromStream || plen < sizeof(FactoryResetPayload)) return;
+    FactoryResetPayload req{};
+    memcpy(&req, payload, sizeof(req));
+    if (req.magic == FACTORY_RESET_MAGIC) {
+      baseLinkSendFactoryReset(req);
+    }
+    return;
+  }
+
   if (type == BLE_FRAME_DIRECT_OTA_START) {
     if (plen >= sizeof(DirectOtaCmdPayload)) {
       DirectOtaCmdPayload cmd{};
@@ -1102,6 +1207,10 @@ static void dispatchFrame(const uint8_t *work, uint16_t len) {
 
   // What the phone asks of the machine, for the main board to answer.
   if (type == BLE_FRAME_MACHINE_REQ) {
+    if (proximityRefused) {
+      bleLinkDeliver(from.handle, from.gen, payload[0], BRIDGE_ERR_PROXIMITY, nullptr, 0);
+      return;
+    }
     Link l;
     if (linkFind(replyTo, l)) phoneBridgeRequest(l.handle, l.gen, payload, plen);
     return;
@@ -1250,6 +1359,10 @@ void bleLinkQuiet(bool off) {
     // start() said.
     applyAdvertising();
   }
+}
+
+void bleLinkRequestReAdvertise() {
+  restartOwed = true;
 }
 
 bool bleLinkConnected() { return anyConnected; }

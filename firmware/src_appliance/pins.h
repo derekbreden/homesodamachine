@@ -58,6 +58,12 @@ static const int PIN_FLOW = 25;
 // on the carbonator wall, and the DS18S20 (0x10) at the coil's suction end.
 static const int PIN_ONEWIRE = 26;
 
+// ── Sump leak stick — HSM-0589 on SIG-13 (J4.IO23 = SEL, J4.IO27 = FREQ) ──
+// SEL=LOW selects U1B (R2=200k, C_ref); SEL=HIGH selects U1A (R1=300k, C_sense).
+// FREQ drives an ESP32 hardware PCNT channel.
+static const int PIN_LEAK_SEL  = 23;
+static const int PIN_LEAK_FREQ = 27;
+
 // ── Gas dividers — MQ-6 through R1/R2 and R3/R4, ADC1 input-only pins ─────
 static const int PIN_GAS_AOUT = 39;  // analog level
 static const int PIN_GAS_DOUT = 36;  // LM393 comparator trip

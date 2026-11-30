@@ -27,6 +27,21 @@ constexpr uint8_t BLE_FRAME_CLOUD_CRED       = 0x2E;  // board → phone: BleClo
 constexpr uint8_t BLE_FRAME_DIRECT_OTA_START = 0x2F;  // phone → board (trusted): DirectOtaCmdPayload
 constexpr uint8_t BLE_FRAME_DIRECT_OTA_STATUS= 0x30;  // board → phone: BleDirectOtaStatusPayload
 constexpr uint8_t BLE_FRAME_DIRECT_OTA_QUERY = 0x31;  // phone → board: empty
+constexpr uint8_t BLE_FRAME_PHONE_NAME       = 0x32;  // phone → board (BLE bonded/trusted): 1..24 B UTF-8 phone name
+constexpr uint8_t BLE_FRAME_TRUST_LIST_REQ   = 0x33;  // phone → board (trusted): empty
+constexpr uint8_t BLE_FRAME_TRUST_LIST_RESP  = 0x34;  // board → phone: BleTrustListEntryPayload (one per phone, or total=0)
+constexpr uint8_t BLE_FRAME_TRUST_REVOKE     = 0x35;  // phone → board (trusted BLE): BleTrustRevokePayload
+constexpr uint8_t BLE_FRAME_TRUST_REVOKE_RESP= 0x36;  // board → phone: BleTrustRevokeRespPayload
+constexpr uint8_t BLE_FRAME_FACTORY_RESET    = 0x37;  // phone → board (trusted BLE only): FactoryResetPayload ("FRST")
+
+constexpr uint8_t TRUST_REVOKE_BY_INDEX = 0;
+constexpr uint8_t TRUST_REVOKE_BY_KEYID = 1;
+constexpr uint8_t TRUST_REVOKE_ALL      = 2;
+
+constexpr uint8_t TRUST_LIST_F_CURRENT  = 1 << 0;  // entry is the requesting phone
+constexpr uint8_t TRUST_LIST_F_HAS_KEY  = 1 << 1;  // keyId[8] is valid (remote LAN/Cloud provisioned)
+
+constexpr size_t  PHONE_NAME_MAX        = 24;
 
 constexpr uint8_t LAN_CRED_F_VALID   = 0x01;
 constexpr uint8_t LAN_CRED_F_WIFI_UP = 0x02;
@@ -104,10 +119,32 @@ struct __attribute__((packed)) BleDirectOtaStatusPayload {
   uint32_t bytesDone;  // LE
 };
 
+struct __attribute__((packed)) BleTrustListEntryPayload {
+  uint8_t index;                    // 0..TRUST_MAX-1
+  uint8_t total;                    // total trusted phones (0 => empty list)
+  uint8_t flags;                    // TRUST_LIST_F_*
+  uint8_t keyId[LAN_KEY_ID_LEN];    // valid when TRUST_LIST_F_HAS_KEY set
+  uint8_t nameLen;                  // 0..PHONE_NAME_MAX
+  char    name[PHONE_NAME_MAX];     // UTF-8 bytes, NUL-padded
+};
+
+struct __attribute__((packed)) BleTrustRevokePayload {
+  uint8_t mode;                     // TRUST_REVOKE_*
+  uint8_t arg[LAN_KEY_ID_LEN];      // arg[0]=index for BY_INDEX; keyId[8] for BY_KEYID; 0s for ALL
+};
+
+struct __attribute__((packed)) BleTrustRevokeRespPayload {
+  uint8_t ok;                       // 1 = succeeded, 0 = rejected/not found
+  uint8_t remaining;                // trusted phone count after revoke
+};
+
 static_assert(sizeof(BleLanCredPayload) == 48, "BleLanCredPayload size");
 static_assert(sizeof(BleLanHintPayload) == 8, "BleLanHintPayload size");
 static_assert(sizeof(BleCloudCredPayload) == 36, "BleCloudCredPayload size");
 static_assert(sizeof(BleDirectOtaStatusPayload) == 12, "BleDirectOtaStatusPayload size");
+static_assert(sizeof(BleTrustListEntryPayload) == 36, "BleTrustListEntryPayload size");
+static_assert(sizeof(BleTrustRevokePayload) == 9, "BleTrustRevokePayload size");
+static_assert(sizeof(BleTrustRevokeRespPayload) == 2, "BleTrustRevokeRespPayload size");
 
 namespace lan_policy {
 
@@ -560,6 +597,97 @@ class LanKeyTable {
   }
 
   LanKeyRecord rows_[Capacity] = {};
+  uint8_t count_ = 0;
+};
+
+// ── Host-testable per-phone optional display name table ─────────────────────
+// Stored under a separate NVS key ("pnames") in namespace "trust" so existing
+// "phones" (12 B/row) and "lankeys" (52 B/row) blobs survive firmware updates.
+struct PhoneNameRecord {
+  uint8_t addrType;
+  uint8_t addr[6];
+  uint8_t nameLen;
+  char    name[PHONE_NAME_MAX];
+};
+
+static_assert(sizeof(PhoneNameRecord) == 32, "PhoneNameRecord packed/aligned size");
+
+template <size_t Capacity>
+class PhoneNameTable {
+ public:
+  void clear() { count_ = 0; }
+  uint8_t count() const { return count_; }
+  const PhoneNameRecord *data() const { return rows_; }
+  size_t byteSize() const { return static_cast<size_t>(count_) * sizeof(PhoneNameRecord); }
+
+  bool load(const void *bytes, size_t len) {
+    count_ = 0;
+    if (!bytes || len == 0) return true;
+    if (len % sizeof(PhoneNameRecord) != 0) return false;
+    const size_t n = len / sizeof(PhoneNameRecord);
+    if (n > Capacity) return false;
+    memcpy(rows_, bytes, len);
+    count_ = static_cast<uint8_t>(n);
+    for (uint8_t i = 0; i < count_; ++i) {
+      if (rows_[i].nameLen > PHONE_NAME_MAX) rows_[i].nameLen = PHONE_NAME_MAX;
+    }
+    return true;
+  }
+
+  const PhoneNameRecord *find(uint8_t addrType, const uint8_t addr[6]) const {
+    for (uint8_t i = 0; i < count_; ++i) {
+      if (rows_[i].addrType == addrType && memcmp(rows_[i].addr, addr, 6) == 0) {
+        return &rows_[i];
+      }
+    }
+    return nullptr;
+  }
+
+  bool upsert(uint8_t addrType, const uint8_t addr[6], const char *name, size_t len) {
+    if (!name) len = 0;
+    if (len > PHONE_NAME_MAX) len = PHONE_NAME_MAX;
+    for (uint8_t i = 0; i < count_; ++i) {
+      if (rows_[i].addrType == addrType && memcmp(rows_[i].addr, addr, 6) == 0) {
+        if (rows_[i].nameLen == len && (len == 0 || memcmp(rows_[i].name, name, len) == 0)) {
+          return false;
+        }
+        memset(rows_[i].name, 0, PHONE_NAME_MAX);
+        if (len) memcpy(rows_[i].name, name, len);
+        rows_[i].nameLen = static_cast<uint8_t>(len);
+        return true;
+      }
+    }
+    if (count_ == Capacity) {
+      memmove(rows_, rows_ + 1, sizeof(PhoneNameRecord) * (Capacity - 1));
+      --count_;
+    }
+    PhoneNameRecord &r = rows_[count_++];
+    memset(&r, 0, sizeof(r));
+    r.addrType = addrType;
+    memcpy(r.addr, addr, 6);
+    if (len) memcpy(r.name, name, len);
+    r.nameLen = static_cast<uint8_t>(len);
+    return true;
+  }
+
+  bool removeByAddr(uint8_t addrType, const uint8_t addr[6]) {
+    bool removed = false;
+    for (uint8_t i = 0; i < count_; ) {
+      if (rows_[i].addrType == addrType && memcmp(rows_[i].addr, addr, 6) == 0) {
+        if (i + 1 < count_) {
+          memmove(rows_ + i, rows_ + i + 1, sizeof(PhoneNameRecord) * (count_ - i - 1));
+        }
+        --count_;
+        removed = true;
+      } else {
+        ++i;
+      }
+    }
+    return removed;
+  }
+
+ private:
+  PhoneNameRecord rows_[Capacity] = {};
   uint8_t count_ = 0;
 };
 

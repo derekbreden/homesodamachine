@@ -69,8 +69,12 @@ uint32_t cloudTelemetrySentMs = 0;
 bool cloudTelemetrySentOnce = false;
 DirectOtaStatePayload directOtaState{};
 bool haveDirectOtaState = false;
+DirectOtaInfoPayload directOtaInfo{};
+bool haveDirectOtaInfo = false;
 CloudStatusPayload cloudStatus{};
 bool haveCloudStatus = false;
+FactoryResetAckPayload factoryResetAck{};
+bool haveFactoryResetAck = false;
 uint32_t lastRtcSyncMs = 0;
 // What phones have asked, and a Prime one of them is waiting on (onBridge).
 uint32_t bridgeRequests = 0;
@@ -101,6 +105,8 @@ void observeConnectionEpoch() {
     cloudTelemetrySentOnce = false;
     directOtaState = DirectOtaStatePayload{};
     haveDirectOtaState = false;
+    directOtaInfo = DirectOtaInfoPayload{};
+    haveDirectOtaInfo = false;
     cloudStatus = CloudStatusPayload{};
     haveCloudStatus = false;
     handledTokens.reset();
@@ -268,6 +274,13 @@ void onBridge(const uint8_t *payload, uint16_t plen) {
         StatusPayload s;
         linkFillStatus(s);
         sendBridge(reqId, MSG_RESP_STATUS, &s, sizeof(s));
+        return;
+    }
+
+    if (type == MSG_PROTECTION_REQ) {
+        ProtectionPayload p;
+        linkFillProtection(p);
+        sendBridge(reqId, MSG_RESP_PROTECTION, &p, sizeof(p));
         return;
     }
 
@@ -442,6 +455,23 @@ void onBridge(const uint8_t *payload, uint16_t plen) {
         return;
     }
 
+    if (type == MSG_FACTORY_RESET && blen >= sizeof(FactoryResetPayload)) {
+        FactoryResetPayload req;
+        memcpy(&req, body, sizeof(req));
+        if (req.magic != FACTORY_RESET_MAGIC) {
+            ++bridgeRefused;
+            sendBridge(reqId, BRIDGE_ERR_REFUSED, nullptr, 0);
+            return;
+        }
+        if (!factoryResetRequest("phone")) {
+            sendBridge(reqId, MSG_ERR_BUSY, nullptr, 0);
+        } else {
+            FactoryResetAckPayload ack{0, 1};
+            sendBridge(reqId, MSG_FACTORY_RESET_ACK, &ack, sizeof(ack));
+        }
+        return;
+    }
+
     ++bridgeRefused;
     sendBridge(reqId, BRIDGE_ERR_REFUSED, nullptr, 0);
 }
@@ -539,6 +569,21 @@ void onMessage(ProtoLink *link, const uint8_t *frame, uint16_t len) {
         return;
     }
 
+    if (type == MSG_DIRECT_OTA_INFO) {
+        if (plen < sizeof(DirectOtaInfoPayload)) { ++invalidRequests; return; }
+        DirectOtaInfoPayload info{};
+        memcpy(&info, payload, sizeof(info));
+        info.summary[sizeof(info.summary) - 1] = '\0';
+        const bool changed = !haveDirectOtaInfo ||
+                             memcmp(&info, &directOtaInfo, sizeof(info)) != 0;
+        directOtaInfo = info;
+        haveDirectOtaInfo = true;
+        if (changed) {
+            linkRelay(MSG_DIRECT_OTA_INFO, &directOtaInfo, sizeof(directOtaInfo));
+        }
+        return;
+    }
+
     if (type == MSG_CLOUD_STATUS) {
         if (plen < sizeof(CloudStatusPayload)) { ++invalidRequests; return; }
         memcpy(&cloudStatus, payload, sizeof(cloudStatus));
@@ -546,10 +591,34 @@ void onMessage(ProtoLink *link, const uint8_t *frame, uint16_t len) {
         return;
     }
 
-    // A trust ask showing or closing on the faucet, and what forgetting found:
-    // the enclosure shows the same ask, so each goes on to it.
+    // A trust ask showing or closing on the faucet, what forgetting found, and
+    // paged trusted-phone list replies: each goes on to the enclosure.
     if (type == MSG_TRUST_SHOW || type == MSG_TRUST_CLOSE || type == MSG_RESP_TRUST_FORGET) {
-        linkRelay(type, payload, (uint8_t)(plen < 255 ? plen : 255));
+        linkRelay(type, payload, (uint8_t)(plen < LINK_ANNOUNCE_MAX ? plen : LINK_ANNOUNCE_MAX));
+        return;
+    }
+
+    if (type == MSG_RESP_TRUST_LIST) {
+        if (plen < sizeof(TrustListRespPayload)) { ++invalidRequests; return; }
+        linkRelay(MSG_RESP_TRUST_LIST, payload, sizeof(TrustListRespPayload));
+        return;
+    }
+
+    if (type == MSG_FACTORY_RESET) {
+        if (plen < sizeof(FactoryResetPayload)) { ++invalidRequests; return; }
+        FactoryResetPayload req;
+        memcpy(&req, payload, sizeof(req));
+        if (req.magic != FACTORY_RESET_MAGIC) { ++invalidRequests; return; }
+        if (!factoryResetRequest("faucet")) {
+            if (faucet.trySendResponse(MSG_ERR_BUSY, 0) >= 0) ++framesTx;
+        }
+        return;
+    }
+
+    if (type == MSG_FACTORY_RESET_ACK) {
+        if (plen < sizeof(FactoryResetAckPayload)) { ++invalidRequests; return; }
+        memcpy(&factoryResetAck, payload, sizeof(factoryResetAck));
+        haveFactoryResetAck = true;
         return;
     }
 
@@ -888,8 +957,16 @@ void faucetLinkService() {
         const bool urgentNoWater = (telemetry.notice == NOTICE_NO_WATER) &&
                                    (!cloudTelemetrySentOnce ||
                                     cloudTelemetrySent.notice != NOTICE_NO_WATER);
+        const bool nowLeak = telemetry.notice == NOTICE_LEAK ||
+                             telemetry.notice == NOTICE_REFILL_LEAK ||
+                             (telemetry.rtcFlags & CLOUD_TEL_F_LEAK_FAULT) != 0;
+        const bool prevLeak = cloudTelemetrySentOnce &&
+                              (cloudTelemetrySent.notice == NOTICE_LEAK ||
+                               cloudTelemetrySent.notice == NOTICE_REFILL_LEAK ||
+                               (cloudTelemetrySent.rtcFlags & CLOUD_TEL_F_LEAK_FAULT) != 0);
+        const bool urgentLeak = nowLeak && !prevLeak;
         const bool due = !cloudTelemetrySentOnce ||
-                         urgentGas || urgentNoWater ||
+                         urgentGas || urgentNoWater || urgentLeak ||
                          (changed && elapsed >= kCloudTelemetryDebounceMs) ||
                          elapsed >= kCloudTelemetryHeartbeatMs;
         if (due && faucetLinkSendCloudTelemetry(telemetry)) faucet.service();
@@ -1099,6 +1176,15 @@ bool faucetLinkReadDirectOtaState(DirectOtaStatePayload &out) {
     return true;
 }
 
+bool faucetLinkReadDirectOtaInfo(DirectOtaInfoPayload &out) {
+    if (!faucet.isConnected() || !haveDirectOtaInfo) {
+        out = DirectOtaInfoPayload{};
+        return false;
+    }
+    out = directOtaInfo;
+    return true;
+}
+
 bool faucetLinkReadCloudStatus(CloudStatusPayload &out) {
     if (!faucet.isConnected() || !haveCloudStatus) {
         out = CloudStatusPayload{};
@@ -1142,10 +1228,31 @@ const char *faucetLinkDirectOtaErrName(uint8_t err) {
         case DIRECT_OTA_ERR_VERIFY:    return "verify";
         case DIRECT_OTA_ERR_BUSY:      return "busy";
         case DIRECT_OTA_ERR_FLASH:     return "flash";
-        case DIRECT_OTA_ERR_UNTRUSTED: return "untrusted";
-        case DIRECT_OTA_ERR_NO_MEM:    return "no_mem";
-        default:                       return "unknown";
+        case DIRECT_OTA_ERR_UNTRUSTED:    return "untrusted";
+        case DIRECT_OTA_ERR_NO_MEM:       return "no_mem";
+        case DIRECT_OTA_ERR_MACHINE_BUSY: return "machine_busy";
+        default:                          return "unknown";
     }
+}
+
+bool faucetLinkSendFactoryReset() {
+    if (!faucet.isConnected()) return false;
+    FactoryResetPayload req{FACTORY_RESET_MAGIC};
+    if (faucet.trySend(MSG_FACTORY_RESET, &req, sizeof(req)) < 0) return false;
+    ++framesTx;
+    return true;
+}
+
+void faucetLinkClearFactoryResetAck() {
+    haveFactoryResetAck = false;
+    factoryResetAck = FactoryResetAckPayload{};
+}
+
+bool faucetLinkTakeFactoryResetAck(FactoryResetAckPayload &out) {
+    if (!haveFactoryResetAck) return false;
+    out = factoryResetAck;
+    haveFactoryResetAck = false;
+    return true;
 }
 
 bool faucetLinkWifiPush(uint32_t bytes, bool quietBle) {

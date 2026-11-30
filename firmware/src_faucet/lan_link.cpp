@@ -24,7 +24,8 @@ constexpr uint32_t    kTaskStackBytes      = 10240;
 constexpr UBaseType_t kTaskPriority        = 3;
 constexpr BaseType_t  kTaskCore            = 0;
 
-constexpr uint8_t     kTxQueueSlots        = 8;
+constexpr uint8_t     kTxQueueSlots        = 20;
+constexpr uint8_t     kClosePhoneQueueCap  = 4;
 constexpr uint16_t    kMaxWireRecord       = 2 + LAN_MAX_FRAME + LAN_TAG_LEN;
 constexpr uint32_t    kHandshakeTimeoutMs  = 5000;
 constexpr uint32_t    kIdleTimeoutMs       = 45000;
@@ -93,6 +94,9 @@ bool         stopRequested = false;
 bool         stopped      = true;
 uint32_t     startSeq     = 0;
 uint8_t      activeOpenCount = 0;
+bool         closeAllPending = false;
+PhoneId      closePhoneQueue[kClosePhoneQueueCap] = {};
+uint8_t      closePhoneCount = 0;
 
 // Cached machine identity for handshake + mDNS (idMux).
 bool    idHave = false;
@@ -669,8 +673,44 @@ void stopTransport() {
   stopMdns();
 }
 
+void processPendingCloses() {
+  if (!clients) return;
+  bool doAll = false;
+  PhoneId targets[kClosePhoneQueueCap] = {};
+  uint8_t targetCount = 0;
+
+  portENTER_CRITICAL(&ctrlMux);
+  doAll = closeAllPending;
+  closeAllPending = false;
+  targetCount = closePhoneCount;
+  if (targetCount > 0) {
+    memcpy(targets, closePhoneQueue, sizeof(PhoneId) * targetCount);
+    closePhoneCount = 0;
+  }
+  portEXIT_CRITICAL(&ctrlMux);
+
+  if (doAll) {
+    for (uint8_t i = 0; i < LAN_MAX_LINKS; ++i) {
+      closeClient(clients[i]);
+    }
+    return;
+  }
+  for (uint8_t t = 0; t < targetCount; ++t) {
+    for (uint8_t i = 0; i < LAN_MAX_LINKS; ++i) {
+      LanClient &c = clients[i];
+      if (c.phase == Phase::EMPTY) continue;
+      if (c.phoneId.type == targets[t].type &&
+          memcmp(c.phoneId.addr, targets[t].addr, sizeof(c.phoneId.addr)) == 0) {
+        closeClient(c);
+      }
+    }
+  }
+}
+
 void serviceSocketsOnce() {
   if (!clients || listenFd < 0) return;
+
+  processPendingCloses();
 
   bool anyActive = false;
   for (uint8_t i = 0; i < LAN_MAX_LINKS; ++i) {
@@ -709,6 +749,7 @@ void serviceSocketsOnce() {
   tv.tv_usec = anyActive ? kSelectActiveUs : kSelectIdleUs;
 
   const int ready = select(maxFd + 1, &readfds, &writefds, &errfds, &tv);
+  processPendingCloses();
   if (ready > 0) {
     if (FD_ISSET(listenFd, &readfds)) {
       acceptClients();
@@ -943,6 +984,32 @@ bool lanLinkSend(uint16_t handle, uint32_t gen, const uint8_t *frame, uint16_t f
   }
   portEXIT_CRITICAL(&txMux);
   return ok;
+}
+
+void lanLinkCloseAll() {
+  TaskHandle_t h = nullptr;
+  portENTER_CRITICAL(&ctrlMux);
+  closeAllPending = true;
+  closePhoneCount = 0;
+  h = taskHandle;
+  portEXIT_CRITICAL(&ctrlMux);
+  if (h) xTaskNotifyGive(h);
+}
+
+void lanLinkClosePhone(const PhoneId &id) {
+  TaskHandle_t h = nullptr;
+  portENTER_CRITICAL(&ctrlMux);
+  if (!closeAllPending) {
+    if (closePhoneCount < kClosePhoneQueueCap) {
+      closePhoneQueue[closePhoneCount++] = id;
+    } else {
+      closeAllPending = true;
+      closePhoneCount = 0;
+    }
+  }
+  h = taskHandle;
+  portEXIT_CRITICAL(&ctrlMux);
+  if (h) xTaskNotifyGive(h);
 }
 
 uint8_t lanLinkActiveCount() {

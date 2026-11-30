@@ -4,6 +4,7 @@
 #include "alert_policy.h"
 #include "lan_protocol.h"
 #include "wifi_policy.h"
+#include "../../src_faucet/direct_ota_policy.h"
 
 using namespace wifi_policy;
 
@@ -453,6 +454,24 @@ static void alert_gas_no_water_refill_and_cold_fault(void) {
   r = tr.evaluate(t, 10000u);
   TEST_ASSERT_EQUAL_UINT8(0, r.activeMask);
   TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_COLD_FAULT), r.newlyClearedMask);
+
+  // Sump leak and unexplained-refill lockout raise water_leak immediately.
+  t.notice = NOTICE_LEAK;
+  r = tr.evaluate(t, 11000u);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_WATER_LEAK), r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_WATER_LEAK), r.newlyActiveMask);
+  TEST_ASSERT_EQUAL_STRING("water_leak", alert_policy::alertCode(alert_policy::ALERT_WATER_LEAK));
+  TEST_ASSERT_FALSE(alert_policy::isOptionalLowFlavor(alert_policy::ALERT_WATER_LEAK));
+
+  t.notice = NOTICE_REFILL_LEAK;
+  r = tr.evaluate(t, 12000u);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_WATER_LEAK), r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(0, r.newlyActiveMask);
+
+  t.notice = NOTICE_NONE;
+  r = tr.evaluate(t, 13000u);
+  TEST_ASSERT_EQUAL_UINT8(0, r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_WATER_LEAK), r.newlyClearedMask);
 }
 
 static void alert_warm_tank_hold_and_hysteresis(void) {
@@ -608,6 +627,253 @@ static void cloud_utc_epoch_to_civil_local_and_helpers(void) {
   TEST_ASSERT_EQUAL_STRING("000abcff", hex);
 }
 
+static void phone_name_table_crud_eviction_and_sanitization(void) {
+  lan_policy::PhoneNameTable<3> tbl;
+  const uint8_t addrA[6] = {0x10, 0, 0, 0, 0, 1};
+  const uint8_t addrB[6] = {0x20, 0, 0, 0, 0, 2};
+  const uint8_t addrC[6] = {0x30, 0, 0, 0, 0, 3};
+  const uint8_t addrD[6] = {0x40, 0, 0, 0, 0, 4};
+
+  TEST_ASSERT_EQUAL_UINT8(0, tbl.count());
+  TEST_ASSERT_TRUE(tbl.upsert(0, addrA, "Derek's iPhone", 14));
+  TEST_ASSERT_EQUAL_UINT8(1, tbl.count());
+  // Re-upserting identical name reports no change.
+  TEST_ASSERT_FALSE(tbl.upsert(0, addrA, "Derek's iPhone", 14));
+  // Updating to a new name replaces in place.
+  TEST_ASSERT_TRUE(tbl.upsert(0, addrA, "Kitchen iPad", 12));
+  TEST_ASSERT_EQUAL_UINT8(1, tbl.count());
+  const lan_policy::PhoneNameRecord *r = tbl.find(0, addrA);
+  TEST_ASSERT_NOT_NULL(r);
+  TEST_ASSERT_EQUAL_UINT8(12, r->nameLen);
+  TEST_ASSERT_EQUAL_MEMORY("Kitchen iPad", r->name, 12);
+
+  // Fill to capacity (3), then 4th FIFO-evicts oldest (addrA).
+  TEST_ASSERT_TRUE(tbl.upsert(1, addrB, "Phone B", 7));
+  TEST_ASSERT_TRUE(tbl.upsert(0, addrC, "Phone C", 7));
+  TEST_ASSERT_EQUAL_UINT8(3, tbl.count());
+  TEST_ASSERT_TRUE(tbl.upsert(1, addrD, "Phone D", 7));
+  TEST_ASSERT_EQUAL_UINT8(3, tbl.count());
+  TEST_ASSERT_NULL(tbl.find(0, addrA));
+  TEST_ASSERT_NOT_NULL(tbl.find(1, addrB));
+  TEST_ASSERT_NOT_NULL(tbl.find(0, addrC));
+  TEST_ASSERT_NOT_NULL(tbl.find(1, addrD));
+
+  // Serialization round-trip & corruption/bounds checks.
+  lan_policy::PhoneNameTable<3> copy;
+  TEST_ASSERT_TRUE(copy.load(tbl.data(), tbl.byteSize()));
+  TEST_ASSERT_EQUAL_UINT8(3, copy.count());
+  TEST_ASSERT_NOT_NULL(copy.find(1, addrD));
+
+  uint8_t badBytes[sizeof(lan_policy::PhoneNameRecord) + 1];
+  memset(badBytes, 0, sizeof(badBytes));
+  TEST_ASSERT_FALSE(copy.load(badBytes, sizeof(badBytes)));
+  TEST_ASSERT_EQUAL_UINT8(0, copy.count());
+
+  lan_policy::PhoneNameRecord tooMany[4];
+  memset(tooMany, 0, sizeof(tooMany));
+  TEST_ASSERT_FALSE(copy.load(tooMany, sizeof(tooMany)));
+
+  // Oversized nameLen in loaded blob is clamped to PHONE_NAME_MAX.
+  lan_policy::PhoneNameRecord raw{};
+  raw.addrType = 0;
+  memcpy(raw.addr, addrA, 6);
+  raw.nameLen = 99;
+  memset(raw.name, 'x', PHONE_NAME_MAX);
+  TEST_ASSERT_TRUE(copy.load(&raw, sizeof(raw)));
+  TEST_ASSERT_EQUAL_UINT8(PHONE_NAME_MAX, copy.find(0, addrA)->nameLen);
+
+  // removeByAddr deletes matching entry cleanly.
+  TEST_ASSERT_TRUE(tbl.removeByAddr(0, addrC));
+  TEST_ASSERT_FALSE(tbl.removeByAddr(0, addrC));
+  TEST_ASSERT_EQUAL_UINT8(2, tbl.count());
+  TEST_ASSERT_NULL(tbl.find(0, addrC));
+
+  // UTF-8 name sanitizer strips ASCII control chars and avoids splitting multibyte sequences.
+  char clean[PHONE_NAME_MAX + 1] = {};
+  const uint8_t dirty[] = {'A', '\n', 'B', 0x7F, 'C', '\t', 'D'};
+  const size_t n1 = direct_ota_policy::sanitizeUtf8Name(dirty, sizeof(dirty), clean, PHONE_NAME_MAX);
+  clean[n1] = '\0';
+  TEST_ASSERT_EQUAL_UINT(4, n1);
+  TEST_ASSERT_EQUAL_STRING("ABCD", clean);
+
+  // Only control chars -> 0 bytes.
+  const uint8_t onlyCtrl[] = {'\r', '\n', 0x01, 0x7F};
+  TEST_ASSERT_EQUAL_UINT(0, direct_ota_policy::sanitizeUtf8Name(onlyCtrl, sizeof(onlyCtrl), clean, PHONE_NAME_MAX));
+
+  // Truncating inside a 3-byte UTF-8 sequence (e.g. '€' = E2 82 AC) trims cleanly before it.
+  const uint8_t utf8[] = {'1', '2', '3', 0xE2, 0x82, 0xAC};
+  const size_t n2 = direct_ota_policy::sanitizeUtf8Name(utf8, sizeof(utf8), clean, 5);
+  TEST_ASSERT_EQUAL_UINT(3, n2);
+  TEST_ASSERT_EQUAL_MEMORY("123", clean, 3);
+}
+
+static void trust_wire_sizes_and_proximity_boundary(void) {
+  TEST_ASSERT_EQUAL_UINT(36, sizeof(BleTrustListEntryPayload));
+  TEST_ASSERT_EQUAL_UINT(9, sizeof(BleTrustRevokePayload));
+  TEST_ASSERT_EQUAL_UINT(2, sizeof(BleTrustRevokeRespPayload));
+  TEST_ASSERT_EQUAL_UINT(32, sizeof(lan_policy::PhoneNameRecord));
+  TEST_ASSERT_EQUAL_UINT(1, sizeof(TrustListReqPayload));
+  TEST_ASSERT_EQUAL_UINT(30, sizeof(TrustListEntry));
+  TEST_ASSERT_EQUAL_UINT(93, sizeof(TrustListRespPayload));
+  TEST_ASSERT_EQUAL_UINT(9, sizeof(TrustRevokeOnePayload));
+  TEST_ASSERT_EQUAL_UINT(4, sizeof(FactoryResetPayload));
+  TEST_ASSERT_EQUAL_UINT(2, sizeof(FactoryResetAckPayload));
+  TEST_ASSERT_EQUAL_UINT(76, sizeof(DirectOtaInfoPayload));
+
+  TEST_ASSERT_EQUAL_UINT8(0x32, BLE_FRAME_PHONE_NAME);
+  TEST_ASSERT_EQUAL_UINT8(0x33, BLE_FRAME_TRUST_LIST_REQ);
+  TEST_ASSERT_EQUAL_UINT8(0x34, BLE_FRAME_TRUST_LIST_RESP);
+  TEST_ASSERT_EQUAL_UINT8(0x35, BLE_FRAME_TRUST_REVOKE);
+  TEST_ASSERT_EQUAL_UINT8(0x36, BLE_FRAME_TRUST_REVOKE_RESP);
+  TEST_ASSERT_EQUAL_UINT8(0x37, BLE_FRAME_FACTORY_RESET);
+  TEST_ASSERT_EQUAL_UINT8(0xD6, BRIDGE_ERR_PROXIMITY);
+  TEST_ASSERT_EQUAL_UINT8(8, DIRECT_OTA_ERR_MACHINE_BUSY);
+
+  // Physical/wet cycle starts & factory reset require BLE proximity; stops/cancels & reads stay allowed remotely.
+  TEST_ASSERT_TRUE(direct_ota_policy::requiresBleProximity(MSG_FILL_START));
+  TEST_ASSERT_TRUE(direct_ota_policy::requiresBleProximity(MSG_CLEAN_START));
+  TEST_ASSERT_TRUE(direct_ota_policy::requiresBleProximity(MSG_PRIME_OPEN));
+  TEST_ASSERT_TRUE(direct_ota_policy::requiresBleProximity(MSG_FACTORY_RESET));
+  TEST_ASSERT_FALSE(direct_ota_policy::requiresBleProximity(MSG_FILL_STOP));
+  TEST_ASSERT_FALSE(direct_ota_policy::requiresBleProximity(MSG_CLEAN_STOP));
+  TEST_ASSERT_FALSE(direct_ota_policy::requiresBleProximity(MSG_PRIME_SESSION_SET));
+  TEST_ASSERT_FALSE(direct_ota_policy::requiresBleProximity(MSG_STATUS_REQ));
+  TEST_ASSERT_FALSE(direct_ota_policy::requiresBleProximity(MSG_FLAVOR_SELECT));
+  TEST_ASSERT_FALSE(direct_ota_policy::requiresBleProximity(MSG_SETTING_SET_IF));
+}
+
+static void alert_water_leak_and_low_flavor_interaction(void) {
+  alert_policy::AlertTracker tr;
+  CloudTelemetryPayload t = healthyTelemetry();
+
+  TEST_ASSERT_EQUAL_STRING("water_leak", alert_policy::alertCode(alert_policy::ALERT_WATER_LEAK));
+  TEST_ASSERT_FALSE(alert_policy::isOptionalLowFlavor(alert_policy::ALERT_WATER_LEAK));
+
+  // NOTICE_LEAK fires water_leak immediately.
+  t.notice = NOTICE_LEAK;
+  alert_policy::AlertEvalResult r = tr.evaluate(t, 1000u);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_WATER_LEAK), r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_WATER_LEAK), r.newlyActiveMask);
+
+  // Transition to NOTICE_REFILL_LEAK keeps water_leak active without re-firing.
+  t.notice = NOTICE_REFILL_LEAK;
+  r = tr.evaluate(t, 2000u);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_WATER_LEAK), r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(0, r.newlyActiveMask);
+
+  // CLOUD_TEL_F_LEAK_FAULT alone also holds water_leak active; coexist with low_flavor_a.
+  t.notice = NOTICE_NONE;
+  t.rtcFlags |= CLOUD_TEL_F_LEAK_FAULT;
+  t.level[0] = 1;
+  r = tr.evaluate(t, 3000u);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_WATER_LEAK), r.activeMask);
+  r = tr.evaluate(t, 3000u + alert_policy::kLowFlavorHoldMs);
+  const uint8_t leakAndLowA = static_cast<uint8_t>(
+      alertBit(alert_policy::ALERT_WATER_LEAK) | alertBit(alert_policy::ALERT_LOW_FLAVOR_A));
+  TEST_ASSERT_EQUAL_UINT8(leakAndLowA, r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_LOW_FLAVOR_A), r.newlyActiveMask);
+
+  // Clearing leak fault leaves low_flavor_a active until level >= 2.
+  t.rtcFlags &= static_cast<uint8_t>(~CLOUD_TEL_F_LEAK_FAULT);
+  r = tr.evaluate(t, 25000u);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_LOW_FLAVOR_A), r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_WATER_LEAK), r.newlyClearedMask);
+
+  t.level[0] = 3;
+  r = tr.evaluate(t, 26000u);
+  TEST_ASSERT_EQUAL_UINT8(0, r.activeMask);
+  TEST_ASSERT_EQUAL_UINT8(alertBit(alert_policy::ALERT_LOW_FLAVOR_A), r.newlyClearedMask);
+}
+
+static void direct_ota_busy_guard_and_overnight_window(void) {
+  CloudTelemetryPayload t = healthyTelemetry();
+  t.rtcFlags = CLOUD_TEL_F_RTC_VALID | CLOUD_TEL_F_IDLE_ASLEEP;
+
+  // Idle machine (even with compressor running) is not busy.
+  TEST_ASSERT_FALSE(direct_ota_policy::isMachineBusy(t));
+  t.statusFlags = STATUS_F_COMPRESSOR;
+  TEST_ASSERT_FALSE(direct_ota_policy::isMachineBusy(t));
+  t.statusFlags = 0;
+
+  // Every active wet/dispense/gas flag marks machine busy.
+  const uint8_t busyFlags[] = {
+    STATUS_F_PRIMING, STATUS_F_FILLING, STATUS_F_CLEANING,
+    STATUS_F_AIRING, STATUS_F_POURING, STATUS_F_REFILL, STATUS_F_GAS_TRIP
+  };
+  for (size_t i = 0; i < sizeof(busyFlags); ++i) {
+    CloudTelemetryPayload b = t;
+    b.statusFlags = busyFlags[i];
+    TEST_ASSERT_TRUE(direct_ota_policy::isMachineBusy(b));
+  }
+
+  // Sweep, move, and leak notices also block install.
+  const uint8_t busyNotices[] = {NOTICE_SWEEP, NOTICE_MOVE, NOTICE_LEAK};
+  for (size_t i = 0; i < sizeof(busyNotices); ++i) {
+    CloudTelemetryPayload b = t;
+    b.notice = busyNotices[i];
+    TEST_ASSERT_TRUE(direct_ota_policy::isMachineBusy(b));
+  }
+
+  // Overnight window: 02:00..04:59 always; 22:00..05:59 when QUIET_NOW is set.
+  TEST_ASSERT_FALSE(direct_ota_policy::isOvernightWindow(1, 0));
+  TEST_ASSERT_TRUE(direct_ota_policy::isOvernightWindow(2, 0));
+  TEST_ASSERT_TRUE(direct_ota_policy::isOvernightWindow(4, 0));
+  TEST_ASSERT_FALSE(direct_ota_policy::isOvernightWindow(5, 0));
+  TEST_ASSERT_FALSE(direct_ota_policy::isOvernightWindow(23, 0));
+
+  TEST_ASSERT_FALSE(direct_ota_policy::isOvernightWindow(21, CLOUD_TEL_F_QUIET_NOW));
+  TEST_ASSERT_TRUE(direct_ota_policy::isOvernightWindow(22, CLOUD_TEL_F_QUIET_NOW));
+  TEST_ASSERT_TRUE(direct_ota_policy::isOvernightWindow(0, CLOUD_TEL_F_QUIET_NOW));
+  TEST_ASSERT_TRUE(direct_ota_policy::isOvernightWindow(5, CLOUD_TEL_F_QUIET_NOW));
+  TEST_ASSERT_FALSE(direct_ota_policy::isOvernightWindow(6, CLOUD_TEL_F_QUIET_NOW));
+  TEST_ASSERT_FALSE(direct_ota_policy::isOvernightWindow(14, CLOUD_TEL_F_QUIET_NOW));
+
+  // Full auto-update trigger gating.
+  TEST_ASSERT_TRUE(direct_ota_policy::shouldTriggerAutoUpdate(
+      true, true, true, true, t, true, 3, false));
+  // Missing autoUpdate / avail / idle / telemetry / localTime / cooldown blocks it.
+  TEST_ASSERT_FALSE(direct_ota_policy::shouldTriggerAutoUpdate(
+      false, true, true, true, t, true, 3, false));
+  TEST_ASSERT_FALSE(direct_ota_policy::shouldTriggerAutoUpdate(
+      true, false, true, true, t, true, 3, false));
+  TEST_ASSERT_FALSE(direct_ota_policy::shouldTriggerAutoUpdate(
+      true, true, false, true, t, true, 3, false));
+  TEST_ASSERT_FALSE(direct_ota_policy::shouldTriggerAutoUpdate(
+      true, true, true, false, t, true, 3, false));
+  TEST_ASSERT_FALSE(direct_ota_policy::shouldTriggerAutoUpdate(
+      true, true, true, true, t, false, 3, false));
+  TEST_ASSERT_FALSE(direct_ota_policy::shouldTriggerAutoUpdate(
+      true, true, true, true, t, true, 3, true));
+
+  // Must be asleep (IDLE_ASLEEP set).
+  CloudTelemetryPayload awake = t;
+  awake.rtcFlags = CLOUD_TEL_F_RTC_VALID;
+  TEST_ASSERT_FALSE(direct_ota_policy::shouldTriggerAutoUpdate(
+      true, true, true, true, awake, true, 3, false));
+
+  // Active pour or safety fault (leak / no-water / cold fault) blocks overnight update.
+  CloudTelemetryPayload pouring = t;
+  pouring.statusFlags = STATUS_F_POURING;
+  TEST_ASSERT_FALSE(direct_ota_policy::shouldTriggerAutoUpdate(
+      true, true, true, true, pouring, true, 3, false));
+
+  CloudTelemetryPayload leak = t;
+  leak.rtcFlags |= CLOUD_TEL_F_LEAK_FAULT;
+  TEST_ASSERT_FALSE(direct_ota_policy::shouldTriggerAutoUpdate(
+      true, true, true, true, leak, true, 3, false));
+
+  CloudTelemetryPayload coldFault = t;
+  coldFault.coldState = 0;
+  TEST_ASSERT_FALSE(direct_ota_policy::shouldTriggerAutoUpdate(
+      true, true, true, true, coldFault, true, 3, false));
+
+  // Quiet hours at 23:00 while asleep triggers auto-update.
+  CloudTelemetryPayload quietAsleep = t;
+  quietAsleep.rtcFlags |= CLOUD_TEL_F_QUIET_NOW;
+  TEST_ASSERT_TRUE(direct_ota_policy::shouldTriggerAutoUpdate(
+      true, true, true, true, quietAsleep, true, 23, false));
+}
+
 int main(void) {
   UNITY_BEGIN();
   RUN_TEST(validates_ssid_and_password_bounds);
@@ -623,5 +889,9 @@ int main(void) {
   RUN_TEST(alert_warm_tank_hold_and_hysteresis);
   RUN_TEST(alert_low_flavor_validity_hold_and_clear);
   RUN_TEST(cloud_utc_epoch_to_civil_local_and_helpers);
+  RUN_TEST(phone_name_table_crud_eviction_and_sanitization);
+  RUN_TEST(trust_wire_sizes_and_proximity_boundary);
+  RUN_TEST(alert_water_leak_and_low_flavor_interaction);
+  RUN_TEST(direct_ota_busy_guard_and_overnight_window);
   return UNITY_END();
 }

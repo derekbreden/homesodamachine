@@ -122,4 +122,66 @@ private:
     uint32_t      filling_since_ms_;
 };
 
+// ── Unexplained refill watch ──────────────────────────────────────────────
+// A sealed carbonator only asks for a refill because water left it. Counting
+// flow-meter dispense pulses between completed CHI refills catches a buried
+// pressurized leak before the cold core saturates: if CLO triggers a refill
+// after less than kUnexplainedRefillMinDispenseMl of pouring, the counter
+// advances; a normal refill (>= 50 mL poured) resets it to zero. Two
+// consecutive unexplained refills latch a lockout that holds V-K and relay #2
+// off until cleared.
+constexpr uint32_t kFlowPulsesPerLitre             = 2280;
+constexpr uint32_t kUnexplainedRefillMinDispenseMl = 50;
+constexpr uint32_t kUnexplainedRefillMinPulses =
+    (kUnexplainedRefillMinDispenseMl * kFlowPulsesPerLitre) / 1000;
+constexpr uint8_t  kUnexplainedRefillLimit         = 2;
+
+uint32_t flowPulsesToMl(uint32_t pulses);
+
+class UnexplainedRefillWatch {
+public:
+    UnexplainedRefillWatch();
+
+    // Restore persisted count and lockout state at boot.
+    void load(uint8_t unexplainedCount, bool locked, bool armed);
+
+    // Accumulate flow-meter pulses from carbonated-water pours.
+    void onDispensePulses(uint32_t pulses);
+
+    // Called when a refill campaign is about to energize V-K / relay #2.
+    // Evaluates once per campaign. Returns true if the unexplained-refill
+    // lockout is now latched (either newly tripped or already latched).
+    bool onRefillStarting(bool cloTriggered);
+
+    // Called when a refill finishes at CHI: tank is known full, start a fresh
+    // dispense window for the next cycle.
+    void onRefillCompleted();
+
+    // Disarm the dispense window (e.g. sweep or move) without clearing a latch.
+    void disarm();
+
+    // Clear a latched lockout and reset the unexplained counter.
+    bool clearLockout();
+
+    // Advance one unexplained refill cycle through the same lockout threshold
+    // (for bench verification without draining the carbonator).
+    bool simulateUnexplained();
+
+    bool     armed() const;
+    bool     locked() const;
+    uint8_t  unexplainedCount() const;
+    uint32_t dispensedPulses() const;
+    uint32_t dispensedMl() const;
+    bool     dirty() const;
+    void     markSaved();
+
+private:
+    bool     armed_;
+    bool     locked_;
+    bool     campaign_evaluated_;
+    bool     dirty_;
+    uint8_t  unexplained_count_;
+    uint32_t dispensed_pulses_;
+};
+
 }  // namespace machine_policy

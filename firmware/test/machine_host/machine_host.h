@@ -11,6 +11,8 @@
 #include "../../src_appliance/pins.h"
 #include "../../src_appliance/pcba_expanders.cpp"
 #include "machine_log.h"
+#include "foam_health_policy.h"
+#include "leak_policy.h"
 #include "sound_policy.h"
 #include "sound.h"
 
@@ -69,6 +71,18 @@ bool     sweepMovingInFlash = false;
 
 // What refill_store keeps for good: that this carbonator has been filled.
 bool     refillFilledInFlash = false;
+uint8_t  refillUnexplainedInFlash = 0;
+bool     refillLeakLockInFlash = false;
+
+// What foam_store keeps in flash.
+machine_policy::FoamSnapshot foamInFlash;
+uint32_t foamWrites = 0;
+
+// What the sump leak stick PCNT driver answers on the host.
+bool     leakSensorEnabled = false;
+uint32_t leakRefHz = 0;
+uint32_t leakSenseHz = 0;
+uint32_t leakLastSampleMs = 0;
 
 class RegisterBus : public pcba::Transport {
 public:
@@ -209,6 +223,29 @@ bool sweepMovingLoad() { return host::sweepMovingInFlash && !host::flashForgets;
 void sweepMovingSave(bool moving) { host::sweepMovingInFlash = moving; }
 bool refillFilledLoad() { return host::refillFilledInFlash && !host::flashForgets; }
 void refillFilledSave(bool filled) { host::refillFilledInFlash = filled; }
+uint8_t refillUnexplainedLoad() { return host::flashForgets ? 0 : host::refillUnexplainedInFlash; }
+void refillUnexplainedSave(uint8_t count) { host::refillUnexplainedInFlash = count; }
+bool refillLeakLockLoad() { return host::refillLeakLockInFlash && !host::flashForgets; }
+void refillLeakLockSave(bool locked) { host::refillLeakLockInFlash = locked; }
+
+void foamStoreLoad(machine_policy::FoamSnapshot &out) {
+    out = host::flashForgets ? machine_policy::FoamSnapshot() : host::foamInFlash;
+}
+void foamStoreSave(const machine_policy::FoamSnapshot &snap) {
+    host::foamInFlash = snap;
+    host::foamWrites++;
+}
+
+void leakSensorBegin() { host::leakLastSampleMs = host::now; }
+bool leakSensorReady() { return host::leakSensorEnabled; }
+bool leakSensorService(uint32_t nowMs, uint32_t &refHz, uint32_t &senseHz) {
+    if (!host::leakSensorEnabled) return false;
+    if (nowMs - host::leakLastSampleMs < 500) return false;
+    host::leakLastSampleMs = nowMs;
+    refHz = host::leakRefHz;
+    senseHz = host::leakSenseHz;
+    return true;
+}
 
 // The recorder's queue and flash stay on the board; what machine.cpp notes is kept here.
 void recorderNote(machine_log::Kind kind, uint8_t detail,

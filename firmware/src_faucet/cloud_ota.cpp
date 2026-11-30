@@ -18,6 +18,7 @@
 #include "ble_link.h"
 #include "ble_ota.h"
 #include "cloud_link.h"
+#include "direct_ota_policy.h"
 #include "fw_version.h"
 #include "ota_receiver.h"
 #include "wifi_sta.h"
@@ -61,6 +62,7 @@ struct ManifestImage {
   uint8_t  otaTarget;
   uint8_t  otaKind;
   uint8_t  maskBit;
+  uint16_t estimatedSeconds;
   uint32_t bytes;
   uint32_t crc32;
   uint32_t artCrc32;
@@ -68,6 +70,11 @@ struct ManifestImage {
   uint8_t  sha256[32];
   char     version[FW_VERSION_MAX + 1];
   char     url[192];
+};
+
+struct ManifestMeta {
+  uint16_t estimatedMinutes;
+  char     summary[72];
 };
 
 enum class WorkerJob : uint8_t {
@@ -90,6 +97,8 @@ enum class InternalState : uint8_t {
 struct CloudOtaWork {
   ManifestImage manifest[SLOT_COUNT];
   ManifestImage parsedManifest[SLOT_COUNT];
+  ManifestMeta  manifestMeta;
+  ManifestMeta  parsedMeta;
   char          manifestBuf[kManifestBufCap];
   uint8_t       srcFrameBuf[4 + OTA_CHUNK_J3];
 };
@@ -150,6 +159,13 @@ bool            recoveryQueried  = false;
 VersionsPayload cachedVersions{};
 bool            haveVersions     = false;
 
+CloudTelemetryPayload lastTelemetry{};
+bool            haveTelemetry    = false;
+bool            autoUpdateEnabled        = false;
+bool            autoUpdateCooldownActive = false;
+uint32_t        autoUpdateCooldownAtMs   = 0;
+bool            autoInstallRun           = false;
+
 // Public status fields (mirrored under mux so any caller can read safely).
 uint8_t         pubPhase         = DIRECT_OTA_PHASE_IDLE;
 uint8_t         pubTarget        = OTA_TGT_NONE;
@@ -161,14 +177,21 @@ uint8_t         pubErr           = DIRECT_OTA_ERR_NONE;
 bool            pubUpdateAvail   = false;
 uint32_t        pubBytesDone     = 0;
 char            pubAvailVer[20]  = {};
+uint16_t        pubEstSeconds    = 0;
+bool            pubAutoUpdate    = false;
+char            pubSummary[72]   = {};
 
 // Broadcast / auto-check tracking (Core 1 only).
-bool                  lastWifiUp          = false;
-uint32_t              nextAutoCheckAtMs   = 0;
-uint32_t              lastBaseConnGen     = 0;
-uint32_t              lastBroadcastMs     = 0;
-bool                  haveLastBroadcast   = false;
+bool                  lastWifiUp            = false;
+uint32_t              nextAutoCheckAtMs     = 0;
+uint32_t              lastBaseConnGen       = 0;
+uint32_t              lastBroadcastMs       = 0;
+bool                  haveLastBroadcast     = false;
 DirectOtaStatePayload lastSentState{};
+bool                  haveLastInfoBroadcast = false;
+DirectOtaInfoPayload  lastSentInfo{};
+bool                  lastCloudOnline       = false;
+uint8_t               lastCloudPhones       = 0;
 
 bool isWifiConnected() {
   WifiStatusPayload wst{};
@@ -225,6 +248,30 @@ void setPublicAvailability(bool avail, const char *verStr) {
   pubUpdateAvail = avail;
   memcpy(pubAvailVer, clean, sizeof(pubAvailVer));
   portEXIT_CRITICAL(&mux);
+}
+
+void setPublicInfo(uint16_t estSeconds, const char *summary) {
+  char clean[72] = {};
+  if (summary && summary[0]) {
+    strncpy(clean, summary, sizeof(clean) - 1);
+  }
+  portENTER_CRITICAL(&mux);
+  pubEstSeconds = estSeconds;
+  memcpy(pubSummary, clean, sizeof(pubSummary));
+  portEXIT_CRITICAL(&mux);
+}
+
+void broadcastInfoNow(bool force) {
+  DirectOtaInfoPayload info{};
+  cloudOtaFillInfo(info);
+  if (!force && haveLastInfoBroadcast &&
+      memcmp(&info, &lastSentInfo, sizeof(info)) == 0) {
+    return;
+  }
+  if (baseLinkSendDirectOtaInfo(info)) {
+    lastSentInfo = info;
+    haveLastInfoBroadcast = true;
+  }
 }
 
 void broadcastStatusNow(bool force) {
@@ -404,9 +451,19 @@ bool objReadBool(const char *obj, const char *objEnd, const char *key, bool &out
   return false;
 }
 
-bool parseManifestJson(const char *json, size_t len, ManifestImage out[SLOT_COUNT]) {
+bool parseManifestJson(const char *json, size_t len, ManifestImage out[SLOT_COUNT],
+                       ManifestMeta &outMeta) {
   memset(out, 0, sizeof(ManifestImage) * SLOT_COUNT);
+  memset(&outMeta, 0, sizeof(outMeta));
   const char *end = json + len;
+
+  objReadString(json, end, "summary", outMeta.summary, sizeof(outMeta.summary));
+  uint32_t estMin = 0;
+  if (objReadUint32(json, end, "estimatedMinutes", estMin)) {
+    outMeta.estimatedMinutes =
+        estMin > UINT16_MAX ? UINT16_MAX : static_cast<uint16_t>(estMin);
+  }
+
   const char *arr = findObjField(json, end, "images");
   if (!arr || arr >= end || *arr != '[') return false;
 
@@ -474,6 +531,11 @@ bool parseManifestJson(const char *json, size_t len, ManifestImage out[SLOT_COUN
     objReadUint32(objStart, objEnd, "crc32", img.crc32);
     objReadUint32(objStart, objEnd, "artCrc32", img.artCrc32);
     objReadUint32(objStart, objEnd, "buildEpoch", img.buildEpoch);
+    uint32_t estSec = 0;
+    if (objReadUint32(objStart, objEnd, "estimatedSeconds", estSec)) {
+      img.estimatedSeconds =
+          estSec > UINT16_MAX ? UINT16_MAX : static_cast<uint16_t>(estSec);
+    }
     objReadString(objStart, objEnd, "version", img.version, sizeof(img.version));
 
     char shaHex[72] = {};
@@ -576,6 +638,7 @@ void refreshAvailabilityFromManifest() {
   bool anyBehind = false;
   const char *verLabel = "";
   const char *fallbackAppVer = "";
+  uint32_t estSecSum = 0;
 
   for (uint8_t s = 0; s < SLOT_COUNT; ++s) {
     const ManifestImage &img = work->manifest[s];
@@ -585,6 +648,7 @@ void refreshAvailabilityFromManifest() {
     }
     if (isManifestImageBehind(img)) {
       anyBehind = true;
+      estSecSum += img.estimatedSeconds;
       if (verLabel[0] == '\0' && img.version[0] != '\0') {
         verLabel = img.version;
       }
@@ -593,7 +657,17 @@ void refreshAvailabilityFromManifest() {
   if (anyBehind && verLabel[0] == '\0') {
     verLabel = fallbackAppVer[0] != '\0' ? fallbackAppVer : "Artwork";
   }
+  if (!anyBehind) {
+    estSecSum = 0;
+  } else if (estSecSum == 0 && work->manifestMeta.estimatedMinutes > 0) {
+    estSecSum = static_cast<uint32_t>(work->manifestMeta.estimatedMinutes) * 60u;
+  }
+  if (estSecSum > UINT16_MAX) estSecSum = UINT16_MAX;
+
   setPublicAvailability(anyBehind, verLabel);
+  setPublicInfo(static_cast<uint16_t>(estSecSum),
+                anyBehind ? work->manifestMeta.summary : "");
+  broadcastInfoNow(false);
 }
 
 // ── Core-0 HTTPS download helper (single TLS socket via CloudLinkPauseGuard) ──
@@ -674,7 +748,7 @@ uint8_t runFetchManifestJob() {
   esp_http_client_cleanup(client);
 
   if (readErr || got == 0) return DIRECT_OTA_ERR_HTTP;
-  if (!parseManifestJson(work->manifestBuf, got, work->parsedManifest)) {
+  if (!parseManifestJson(work->manifestBuf, got, work->parsedManifest, work->parsedMeta)) {
     return DIRECT_OTA_ERR_HTTP;
   }
   return DIRECT_OTA_ERR_NONE;
@@ -686,6 +760,12 @@ uint8_t runDownloadTargetJob(const ManifestImage &target, uint8_t *&outBuf) {
     return DIRECT_OTA_ERR_VERIFY;
   }
   if (!isWifiConnected()) return DIRECT_OTA_ERR_NO_WIFI;
+
+  // Let cloud_link flush the DOWNLOADING status frame to remote phones before
+  // tearing down the persistent TLS WebSocket for HTTPS download.
+  if (cloudLinkActiveCount() > 0) {
+    cloudLinkFlushTxSync(250);
+  }
 
   // Release cloud_link's persistent TLS socket before allocating TLS for HTTPS.
   CloudLinkPauseGuard pauseGuard;
@@ -897,6 +977,9 @@ void failOta(uint8_t err) {
   state = InternalState::IDLE;
   installAfterCheck = false;
   silentAutoCheck = false;
+  autoInstallRun = false;
+  autoUpdateCooldownActive = true;
+  autoUpdateCooldownAtMs = millis();
   setPublicState(DIRECT_OTA_PHASE_FAILED, pubTarget, pubKind, pubPercent,
                  pubStepDone, pubStepTotal, err, pubBytesDone);
   broadcastStatusNow(true);
@@ -905,11 +988,14 @@ void failOta(uint8_t err) {
 void startNextPlanDownload() {
   if (!work || planIdx >= planCount) {
     state = InternalState::IDLE;
+    autoInstallRun = false;
     setPublicState(DIRECT_OTA_PHASE_DONE, OTA_TGT_NONE, OTA_KIND_APP, 100,
                    planCount, planCount, DIRECT_OTA_ERR_NONE, 0);
     setPublicAvailability(false, "");
+    setPublicInfo(0, "");
     baseLinkSendOtaSrc(MSG_VERSIONS_QUERY, nullptr, 0);
     broadcastStatusNow(true);
+    broadcastInfoNow(false);
     return;
   }
 
@@ -942,6 +1028,16 @@ void beginInstallAfterManifest() {
     return;
   }
 
+  if (haveTelemetry && direct_ota_policy::isMachineBusy(lastTelemetry)) {
+    if (autoInstallRun) {
+      state = InternalState::IDLE;
+      autoInstallRun = false;
+      return;
+    }
+    failOta(DIRECT_OTA_ERR_MACHINE_BUSY);
+    return;
+  }
+
   const uint8_t mask = (installMask == 0) ? DIRECT_OTA_MASK_ALL : installMask;
   const bool behindOnly = (mask == DIRECT_OTA_MASK_ALL);
 
@@ -957,6 +1053,7 @@ void beginInstallAfterManifest() {
 
   if (planCount == 0) {
     state = InternalState::IDLE;
+    autoInstallRun = false;
     setPublicState(DIRECT_OTA_PHASE_DONE, OTA_TGT_NONE, OTA_KIND_APP, 100,
                    0, 0, DIRECT_OTA_ERR_NONE, 0);
     broadcastStatusNow(true);
@@ -1125,9 +1222,23 @@ void cloudOtaOnVersions(const VersionsPayload &v) {
   }
 }
 
+void cloudOtaOnTelemetry(const CloudTelemetryPayload &t) {
+  lastTelemetry = t;
+  haveTelemetry = true;
+}
+
+void cloudOtaSetAutoUpdate(bool enabled) {
+  autoUpdateEnabled = enabled;
+  portENTER_CRITICAL(&mux);
+  pubAutoUpdate = enabled;
+  portEXIT_CRITICAL(&mux);
+  broadcastInfoNow(false);
+}
+
 void cloudOtaOnCmd(uint8_t action, uint8_t targetMask) {
   if (action == DIRECT_OTA_ACT_QUERY) {
     broadcastStatusNow(true);
+    broadcastInfoNow(true);
     return;
   }
   if (action == DIRECT_OTA_ACT_CHECK) {
@@ -1143,6 +1254,13 @@ void cloudOtaOnCmd(uint8_t action, uint8_t targetMask) {
       broadcastStatusNow(true);
       return;
     }
+    if (haveTelemetry && direct_ota_policy::isMachineBusy(lastTelemetry)) {
+      setPublicState(DIRECT_OTA_PHASE_FAILED, OTA_TGT_NONE, OTA_KIND_APP, 0,
+                     0, 0, DIRECT_OTA_ERR_MACHINE_BUSY, 0);
+      broadcastStatusNow(true);
+      return;
+    }
+    autoInstallRun = false;
     const uint8_t mask = (targetMask == 0) ? DIRECT_OTA_MASK_ALL : targetMask;
     launchManifestCheck(true, mask, false);
     return;
@@ -1184,10 +1302,13 @@ bool cloudOtaOnSrcEnd(const OtaStatePayload &st) {
     state = InternalState::WAIT_RECOVERY;
   } else {
     state = InternalState::IDLE;
+    autoInstallRun = false;
     setPublicState(DIRECT_OTA_PHASE_DONE, OTA_TGT_NONE, OTA_KIND_APP, 100,
                    planCount, planCount, DIRECT_OTA_ERR_NONE, 0);
     setPublicAvailability(false, "");
+    setPublicInfo(0, "");
     broadcastStatusNow(true);
+    broadcastInfoNow(false);
   }
   return true;
 }
@@ -1225,16 +1346,40 @@ void cloudOtaFillBleStatus(BleDirectOtaStatusPayload &out) {
   out.bytesDone = full.bytesDone;
 }
 
+void cloudOtaFillInfo(DirectOtaInfoPayload &out) {
+  memset(&out, 0, sizeof(out));
+  portENTER_CRITICAL(&mux);
+  out.estSeconds = pubEstSeconds;
+  out.autoUpdate = pubAutoUpdate ? 1 : 0;
+  memcpy(out.summary, pubSummary, sizeof(out.summary));
+  out.summary[sizeof(out.summary) - 1] = '\0';
+  portEXIT_CRITICAL(&mux);
+}
+
 void cloudOtaService() {
   const uint32_t now = millis();
 
-  // Track J3 reconnects so enclosure Settings -> Updates always gets fresh status.
+  // Track J3 reconnects so enclosure Settings -> Updates always gets fresh status & info.
   BaseLinkStatus link{};
   baseLinkReadStatus(link);
   if (link.connectionGeneration != lastBaseConnGen) {
     lastBaseConnGen = link.connectionGeneration;
     haveLastBroadcast = false;
+    haveLastInfoBroadcast = false;
   }
+
+  // Re-broadcast OTA status as soon as cloud_link resumes or a remote phone
+  // attaches after the download pause.
+  const bool cloudOnline = cloudLinkConnected();
+  const uint8_t cloudPhones = cloudLinkActiveCount();
+  if (((cloudOnline && !lastCloudOnline) || (cloudPhones > lastCloudPhones)) &&
+      (cloudOtaActive() || pubPhase != DIRECT_OTA_PHASE_IDLE)) {
+    BleDirectOtaStatusPayload bleSt{};
+    cloudOtaFillBleStatus(bleSt);
+    bleLinkBroadcastDirectOtaStatus(bleSt);
+  }
+  lastCloudOnline = cloudOnline;
+  lastCloudPhones = cloudPhones;
 
   // Track home Wi-Fi connectivity for auto-check scheduling & WIFI_UP flag updates.
   const bool wifiUp = isWifiConnected();
@@ -1245,9 +1390,33 @@ void cloudOtaService() {
   }
   lastWifiUp = wifiUp;
 
+  if (autoUpdateCooldownActive &&
+      static_cast<uint32_t>(now - autoUpdateCooldownAtMs) >=
+          direct_ota_policy::kAutoUpdateFailCooldownMs) {
+    autoUpdateCooldownActive = false;
+  }
+
   // ── State machine ───────────────────────────────────────────────────────
   switch (state) {
     case InternalState::IDLE: {
+      if (wifiUp && isCapable() && autoUpdateEnabled && cloudOtaUpdateAvailable() &&
+          bleOtaTarget() == OTA_TGT_NONE && !bleImageBusy()) {
+        RtcSetPayload localNow{};
+        const bool timeValid = cloudLinkLocalTime(localNow);
+        if (direct_ota_policy::shouldTriggerAutoUpdate(
+                autoUpdateEnabled, cloudOtaUpdateAvailable(),
+                true, haveTelemetry, lastTelemetry,
+                timeValid, localNow.hour, autoUpdateCooldownActive)) {
+          autoInstallRun = true;
+          launchManifestCheck(true, DIRECT_OTA_MASK_ALL, true);
+          if (state == InternalState::IDLE) {
+            autoInstallRun = false;
+            autoUpdateCooldownActive = true;
+            autoUpdateCooldownAtMs = now;
+          }
+          break;
+        }
+      }
       if (wifiUp && nextAutoCheckAtMs != 0 &&
           static_cast<int32_t>(now - nextAutoCheckAtMs) >= 0 &&
           bleOtaTarget() == OTA_TGT_NONE && !bleImageBusy() &&
@@ -1271,9 +1440,15 @@ void cloudOtaService() {
 
       if (err != DIRECT_OTA_ERR_NONE) {
         const bool wasSilent = silentAutoCheck;
+        const bool wasInstall = installAfterCheck;
         state = InternalState::IDLE;
         silentAutoCheck = false;
         installAfterCheck = false;
+        autoInstallRun = false;
+        if (wasInstall) {
+          autoUpdateCooldownActive = true;
+          autoUpdateCooldownAtMs = now;
+        }
         if (!wasSilent) {
           setPublicState(DIRECT_OTA_PHASE_FAILED, OTA_TGT_NONE, OTA_KIND_APP, 0,
                          0, 0, err, 0);
@@ -1284,6 +1459,7 @@ void cloudOtaService() {
 
       if (work) {
         memcpy(work->manifest, work->parsedManifest, sizeof(work->manifest));
+        work->manifestMeta = work->parsedMeta;
       }
       refreshAvailabilityFromManifest();
 
@@ -1436,4 +1612,5 @@ void cloudOtaService() {
   }
 
   broadcastStatusNow(false);
+  broadcastInfoNow(false);
 }

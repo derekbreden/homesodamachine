@@ -50,6 +50,7 @@ void bleLinkOnSrcEnd(const OtaStatePayload &state);
 // antenna and one PHY: what BLE costs WiFi is exactly the question, so it has
 // to be possible to take BLE out of the way and measure without it.
 void bleLinkQuiet(bool quiet);
+void bleLinkRequestReAdvertise();
 
 bool bleLinkConnected();
 void bleLinkFillStatus(BleStatusPayload &out);

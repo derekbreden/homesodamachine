@@ -14,7 +14,7 @@ constexpr size_t kWifiPasswordMaxLen = WIFI_PASS_MAX;
 
 enum class KeyboardLayer : uint8_t { Letters, Numbers, Symbols };
 enum class ShiftState : uint8_t { Off, Once, Lock };
-enum class WifiStep : uint8_t { Idle, NetworkName, Password, Connecting };
+enum class WifiStep : uint8_t { Idle, NetworkName, Password, Connecting, CustomText };
 
 struct KeyboardState {
   KeyboardLayer layer = KeyboardLayer::Letters;
@@ -70,6 +70,10 @@ constexpr bool wifiCanSubmit(WifiStep step, bool customNetwork, size_t length) {
   return step == WifiStep::NetworkName ? (length > 0 && length <= kWifiSsidMaxLen)
        : step == WifiStep::Password    ? ((customNetwork || length > 0) && length <= kWifiPasswordMaxLen)
                                        : false;
+}
+
+constexpr bool textEntryCanSubmit(size_t length, size_t maxLen, bool allowEmpty) {
+  return (allowEmpty || length > 0) && length <= maxLen;
 }
 
 // Printable characters reachable from each keyboard layer, excluding space.

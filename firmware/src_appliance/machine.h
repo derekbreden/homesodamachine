@@ -115,6 +115,61 @@ extern void (*machineOnPumpDone)(uint8_t channel);
 
 void machineBegin();
 void machineService();   // call every loop; the deadlines are read here
+void machinePersistService(bool mayWrite);  // flush NVS protection/foam state when idle & quiet
+
+// ── Leak protection & cold-core foam health ──────────────────────────────
+struct MachineProtection {
+    uint8_t  leakState;           // LEAK_ST_*
+    bool     leakLatched;
+    bool     leakLiveDry;
+    bool     leakLiveWet;
+    bool     leakSilenced;
+    bool     leakSimulated;
+    uint32_t leakRefHz;
+    uint32_t leakSenseHz;
+    uint16_t leakRatioX1000;
+    uint8_t  leakLastSample;      // machine_policy::LeakSampleKind
+
+    bool     refillArmed;
+    bool     refillLocked;
+    uint8_t  unexplainedCount;
+    uint32_t dispensedPulses;
+    uint32_t dispensedMl;
+
+    uint8_t  foamStatus;          // FOAM_ST_*
+    bool     foamSimulated;
+    bool     foamTracking;
+    uint32_t foamTrackingElapsedS;
+    float    foamBaselineCPerHr;
+    float    foamCurrentCPerHr;
+    float    foamRatio;
+    uint16_t foamBaselineX100;
+    uint16_t foamCurrentX100;
+    uint16_t foamRatioX100;
+    uint16_t foamSamples;
+    uint8_t  foamDegradedStreak;
+    uint32_t foamLastOffS;
+};
+
+void        machineProtection(MachineProtection &out);
+bool        machineLeakTripped();
+bool        machineLeakSilence();
+bool        machineLeakClear(bool force = false);
+bool        machineRefillLeakLocked();
+bool        machineRefillLeakClear();
+bool        machineFoamDegraded();
+void        machineFoamReset();
+
+const char *machineLeakStateName(uint8_t leakState);
+const char *machineFoamStatusName(uint8_t foamStatus);
+
+// Bench console simulation controls (never persisted to NVS; cleared on reboot or sim off).
+void        machineSimLeakFreq(uint32_t refHz, uint32_t senseHz);
+void        machineSimLeakClear();
+bool        machineSimUnexplainedRefill();
+bool        machineSimFoamCycle(float rateCPerHr, uint32_t offSeconds);
+void        machineSimFoamPreset(bool degraded);
+void        machineSimFoamOff();
 
 // ── Intents ───────────────────────────────────────────────────────────────
 // Each answers whether the machine took it. A refusal is announced too, so a

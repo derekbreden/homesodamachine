@@ -12,6 +12,8 @@ int index(uint8_t kind, uint8_t channel) {
     if (kind == SETTING_SELECTION && channel == SETTING_GLOBAL) return 4;
     if (kind == SETTING_ART && channel < 2) return 5 + channel;
     if (kind == SETTING_TEMPERATURE_UNIT && channel == SETTING_GLOBAL) return kTemperatureField;
+    if (kind == SETTING_FLAVOR_NAME && channel < 2) return kFlavorNameField0 + channel;
+    if (kind == SETTING_AUTO_UPDATE && channel == SETTING_GLOBAL) return kAutoUpdateField;
     return -1;
 }
 
@@ -21,8 +23,16 @@ void key(uint8_t i, uint8_t &kind, uint8_t &channel) {
     else if (i == 2) kind = SETTING_SOUND;
     else if (i == 3) kind = SETTING_NAME;
     else if (i == 4) kind = SETTING_SELECTION;
+    else if (i == 5 || i == 6) { kind = SETTING_ART; channel = i - 5; }
     else if (i == kTemperatureField) kind = SETTING_TEMPERATURE_UNIT;
-    else { kind = SETTING_ART; channel = i - 5; }
+    else if (i == kFlavorNameField0 || i == kFlavorNameField1) {
+        kind = SETTING_FLAVOR_NAME;
+        channel = i - kFlavorNameField0;
+    } else if (i == kAutoUpdateField) {
+        kind = SETTING_AUTO_UPDATE;
+    } else {
+        kind = 0xFF;
+    }
 }
 
 static bool utf8(const uint8_t *p, uint8_t n) {
@@ -55,9 +65,12 @@ bool validValue(uint8_t kind, const uint8_t *p, uint8_t n) {
     case SETTING_ART: return n == 1 && p[0] < FLAVOR_ART_COUNT;
     case SETTING_SELECTION: return n == 1 && p[0] < 2;
     case SETTING_TEMPERATURE_UNIT: return n == 1 && (p[0] == TEMP_UNIT_FAHRENHEIT || p[0] == TEMP_UNIT_CELSIUS);
+    case SETTING_AUTO_UPDATE: return n == 1 && (p[0] == 0 || p[0] == 1);
     case SETTING_SOUND:
         return n == 6 && p[0] <= 100 && p[1] <= 1 && p[2] < 24 && p[3] < 24 && p[4] <= 100 && p[5] == 0;
-    case SETTING_NAME: return utf8(p, n);
+    case SETTING_NAME:
+    case SETTING_FLAVOR_NAME:
+        return utf8(p, n);
     default: return false;
     }
 }
@@ -86,12 +99,32 @@ Image defaults() {
     image.values[3].length = 0;
     image.values[6].bytes[0] = 1;
     image.values[kTemperatureField].bytes[0] = TEMP_UNIT_FAHRENHEIT;
+    image.values[kFlavorNameField0].length = 0;
+    image.values[kFlavorNameField1].length = 0;
+    image.values[kAutoUpdateField].bytes[0] = 0;
     return image;
 }
 
 void restoreTemperatureUnit(Image &image, uint8_t saved) {
     // Damage to this independent key must never discard valid picture, mix or name fields.
+    image.values[kTemperatureField].length = 1;
     image.values[kTemperatureField].bytes[0] = saved == TEMP_UNIT_CELSIUS ? saved : TEMP_UNIT_FAHRENHEIT;
+}
+
+void restoreFlavorName(Image &image, uint8_t channel, const char *str, size_t len) {
+    if (channel >= 2) return;
+    Value &dst = image.values[kFlavorNameField0 + channel];
+    dst = Value{};
+    if (!str || len == 0) return;
+    uint8_t n = len > FLAVOR_NAME_MAX ? FLAVOR_NAME_MAX : static_cast<uint8_t>(len);
+    while (n > 0 && !validValue(SETTING_FLAVOR_NAME, reinterpret_cast<const uint8_t *>(str), n)) --n;
+    dst.length = n;
+    if (n) memcpy(dst.bytes, str, n);
+}
+
+void restoreAutoUpdate(Image &image, uint8_t saved) {
+    image.values[kAutoUpdateField].length = 1;
+    image.values[kAutoUpdateField].bytes[0] = saved == 1 ? 1 : 0;
 }
 
 uint64_t readLE64(const uint8_t *p) {
@@ -152,13 +185,13 @@ uint8_t Authority::set(const Mutation *changes, uint8_t count) {
     if (storageFailed()) return SETTING_STORAGE_FAILURE;
     if (!changes || count == 0 || count > kFields) return SETTING_INVALID;
     Image next = image_;
-    uint8_t touched = 0;
+    uint16_t touched = 0;
     for (uint8_t n = 0; n < count; ++n) {
         const Mutation &m = changes[n];
         const int i = index(m.kind, m.channel);
-        if (i < 0 || (touched & (1 << i)) || !validValue(m.kind, m.bytes, m.length)) return SETTING_INVALID;
+        if (i < 0 || (touched & (1u << i)) || !validValue(m.kind, m.bytes, m.length)) return SETTING_INVALID;
         if (next.counters[i] == UINT32_MAX) return SETTING_STORAGE_FAILURE;
-        touched |= 1 << i;
+        touched |= static_cast<uint16_t>(1u << i);
         next.values[i] = Value{};
         next.values[i].length = m.length;
         if (m.length) memcpy(next.values[i].bytes, m.bytes, m.length);
@@ -167,6 +200,20 @@ uint8_t Authority::set(const Mutation *changes, uint8_t count) {
     image_ = next;
     dirty_ = true;
     return SETTING_OK;
+}
+
+bool Authority::resetToDefaults(uint32_t nextEpoch) {
+    const bool ok = nextEpoch != 0 && nextEpoch > image_.epoch;
+    Image next = defaults();
+    next.epoch = ok ? nextEpoch : image_.epoch;
+    for (uint8_t i = 0; i < kFields; ++i) {
+        next.counters[i] = image_.counters[i] < UINT32_MAX ? image_.counters[i] + 1u : 1u;
+    }
+    image_ = next;
+    ready_ = ok;
+    dirty_ = false;
+    storageFailed_ = !ok;
+    return ok;
 }
 
 bool Authority::flush(Persist persist, void *context) {

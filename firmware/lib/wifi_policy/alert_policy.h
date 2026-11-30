@@ -14,6 +14,7 @@
 //
 // Standard notifications (always included when Notifications are on):
 //   - gas_alarm     : CO2 / gas detector tripped
+//   - water_leak    : sump leak stick tripped or unexplained-refill lockout latched
 //   - no_water      : carbonator refill timeout / no-water notice
 //   - refill_fault  : carbonator refill fault without no_water notice
 //   - cold_fault    : cold loop fault or freeze cutoff
@@ -33,7 +34,8 @@ enum AlertId : uint8_t {
   ALERT_WARM_TANK = 4,
   ALERT_LOW_FLAVOR_A = 5,
   ALERT_LOW_FLAVOR_B = 6,
-  ALERT_COUNT = 7,
+  ALERT_WATER_LEAK = 7,
+  ALERT_COUNT = 8,
 };
 
 inline const char *alertCode(AlertId id) {
@@ -45,6 +47,7 @@ inline const char *alertCode(AlertId id) {
     case ALERT_WARM_TANK:    return "warm_tank";
     case ALERT_LOW_FLAVOR_A: return "low_flavor_a";
     case ALERT_LOW_FLAVOR_B: return "low_flavor_b";
+    case ALERT_WATER_LEAK:   return "water_leak";
     default:                 return "";
   }
 }
@@ -87,6 +90,12 @@ class AlertTracker {
     // 1. Gas alarm (immediate)
     if ((t.statusFlags & STATUS_F_GAS_TRIP) != 0) {
       next |= alertBit(ALERT_GAS);
+    }
+
+    // 1b. Sump leak or unexplained-refill lockout (immediate)
+    if (t.notice == NOTICE_LEAK || t.notice == NOTICE_REFILL_LEAK ||
+        (t.rtcFlags & CLOUD_TEL_F_LEAK_FAULT) != 0) {
+      next |= alertBit(ALERT_WATER_LEAK);
     }
 
     // 2. No-water / refill timeout (collapsed into one clear alert)

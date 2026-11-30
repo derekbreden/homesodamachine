@@ -11,6 +11,7 @@
 #include "ble_link.h"
 #include "cloud_link.h"
 #include "cloud_ota.h"
+#include "lan_link.h"
 #include "wifi_sta.h"
 #include "phone_trust.h"
 #include "trust_text.h"
@@ -1320,6 +1321,8 @@ enum : uint8_t {
   NOTICE_FACE_MOVE_ASK,      // nothing is leaving
   NOTICE_FACE_MOVE_HOLD,     // the meter is turning
   NOTICE_FACE_MOVE_STOPPED,  // the float is below the low reed and nothing is leaving
+  NOTICE_FACE_LEAK,          // sump leak detected
+  NOTICE_FACE_REFILL_LEAK,   // unexplained-refill lockout
 };
 
 // A finger on the notice is a finger: it wakes the glass and is reported, and
@@ -1343,7 +1346,9 @@ static void buildNoticeLayer(lv_obj_t *scr) {
 // The words for what the main board last said.
 static void noticeDress() {
   uint8_t face = NOTICE_FACE_NO_WATER;
-  if (noticeKind == NOTICE_SWEEP_DONE) face = NOTICE_FACE_SWEEP_DONE;
+  if (noticeKind == NOTICE_LEAK) face = NOTICE_FACE_LEAK;
+  else if (noticeKind == NOTICE_REFILL_LEAK) face = NOTICE_FACE_REFILL_LEAK;
+  else if (noticeKind == NOTICE_SWEEP_DONE) face = NOTICE_FACE_SWEEP_DONE;
   else if (noticeKind == NOTICE_SWEEP)
     face = noticeFlowing    ? NOTICE_FACE_SWEEP_HOLD
          : noticeProgress   ? NOTICE_FACE_SWEEP_AGAIN
@@ -1398,6 +1403,16 @@ static void noticeDress() {
       body  = "Then unplug\nthe machine.";
       color = COL_TEXT;
       break;
+    case NOTICE_FACE_LEAK:
+      title = "Leak detected";
+      body  = "Water shut off.\nSee machine display.";
+      color = COL_WARN;
+      break;
+    case NOTICE_FACE_REFILL_LEAK:
+      title = "Refill locked";
+      body  = "Possible leak.\nSee machine display.";
+      color = COL_WARN;
+      break;
     default:
       break;
   }
@@ -1413,7 +1428,8 @@ static void noticeDress() {
 void faucetApplyNotice(const NoticePayload &notice) {
   // A reason this glass has no words for is not shown as one it has.
   uint8_t kind = notice.kind;
-  if (kind != NOTICE_NO_WATER && kind != NOTICE_SWEEP && kind != NOTICE_SWEEP_DONE && kind != NOTICE_MOVE)
+  if (kind != NOTICE_NO_WATER && kind != NOTICE_SWEEP && kind != NOTICE_SWEEP_DONE &&
+      kind != NOTICE_MOVE && kind != NOTICE_LEAK && kind != NOTICE_REFILL_LEAK)
     kind = NOTICE_NONE;
   const uint8_t progress = kind == NOTICE_SWEEP_DONE ? 100
                          : kind != NOTICE_SWEEP      ? 0
@@ -1450,6 +1466,95 @@ void faucetTrustHide() {
   if (trustPressed && touchInput) lv_indev_wait_release(touchInput);
   trustShownAsk = 0;
   faceService(nullptr);
+}
+
+// ════════════════════════════════════════════════════════════
+//  Factory reset orchestration (main board coordinated over J3)
+// ════════════════════════════════════════════════════════════
+
+enum class FactoryResetPhase : uint8_t {
+  IDLE = 0,
+  WAIT_CLOUD,
+  WAIT_ACK_TX,
+  WAIT_REBOOT,
+};
+
+static FactoryResetPhase factoryResetPhase = FactoryResetPhase::IDLE;
+static uint32_t          factoryResetAtMs  = 0;
+static constexpr uint32_t FACTORY_RESET_CLOUD_TIMEOUT_MS = 2000;
+static constexpr uint32_t FACTORY_RESET_ACK_TIMEOUT_MS   = 4000;
+static constexpr uint32_t FACTORY_RESET_REBOOT_DELAY_MS  = 1500;
+
+static void completeFaucetFactoryReset(bool cloudAcked) {
+  phoneTrustFactoryReset(cloudAcked);
+
+  flavorDirty = false;
+  activeFlavor = 0;
+  if (flavorStoreOpen) prefs.remove("flavor");
+
+  // Erase custom image slots 0..3 ONLY — factory slots 4..7 stay intact.
+  for (uint8_t slot = 0; slot < FLAVOR_ART_CUSTOM; ++slot) {
+    imageStoreErase(slot);
+  }
+  flavorArt[0] = 0;
+  flavorArt[1] = 1;
+  faucetRebindLogos();
+
+  baseLinkClearCachedFlavorNames();
+  cloudLinkOnFlavorName(0, "");
+  cloudLinkOnFlavorName(1, "");
+  cloudOtaSetAutoUpdate(false);
+
+  if (cloudAcked) {
+    cloudLinkStopSync(500);
+  }
+
+  FactoryResetAckPayload ack{0, 1};
+  factoryResetAtMs = millis();
+  if (baseLinkSendFactoryResetAck(ack)) {
+    factoryResetPhase = FactoryResetPhase::WAIT_REBOOT;
+  } else {
+    factoryResetPhase = FactoryResetPhase::WAIT_ACK_TX;
+  }
+}
+
+void faucetBeginFactoryReset() {
+  if (factoryResetPhase != FactoryResetPhase::IDLE) return;
+  Serial.println("Factory reset started");
+  lanLinkCloseAll();
+  if (cloudLinkConnected() && cloudLinkRequestFactoryReset()) {
+    factoryResetPhase = FactoryResetPhase::WAIT_CLOUD;
+    factoryResetAtMs = millis();
+  } else {
+    completeFaucetFactoryReset(false);
+  }
+}
+
+static void faucetFactoryResetService() {
+  if (factoryResetPhase == FactoryResetPhase::IDLE) return;
+  const uint32_t now = millis();
+  if (factoryResetPhase == FactoryResetPhase::WAIT_CLOUD) {
+    bool done = false;
+    bool ok = false;
+    if (cloudLinkFactoryResetResult(done, ok) && done) {
+      completeFaucetFactoryReset(ok);
+    } else if (now - factoryResetAtMs >= FACTORY_RESET_CLOUD_TIMEOUT_MS) {
+      completeFaucetFactoryReset(false);
+    }
+  } else if (factoryResetPhase == FactoryResetPhase::WAIT_ACK_TX) {
+    FactoryResetAckPayload ack{0, 1};
+    if (baseLinkSendFactoryResetAck(ack) ||
+        now - factoryResetAtMs >= FACTORY_RESET_ACK_TIMEOUT_MS) {
+      factoryResetPhase = FactoryResetPhase::WAIT_REBOOT;
+      factoryResetAtMs = now;
+    }
+  } else if (factoryResetPhase == FactoryResetPhase::WAIT_REBOOT) {
+    if (now - factoryResetAtMs >= FACTORY_RESET_REBOOT_DELAY_MS) {
+      Serial.println("Factory reset complete — rebooting faucet");
+      delay(50);
+      ESP.restart();
+    }
+  }
 }
 
 // ════════════════════════════════════════════════════════════
@@ -1691,6 +1796,7 @@ void loop() {
   bleLinkService();
   cloudLinkService();
   cloudOtaService();
+  faucetFactoryResetService();
   BaseLinkStatus liveLink;
   baseLinkReadStatus(liveLink);
   primeService(liveLink);

@@ -41,7 +41,10 @@ constexpr uint32_t    kTaskStackBytes     = 10240;
 constexpr UBaseType_t kTaskPriority       = 3;
 constexpr BaseType_t  kTaskCore           = 0;
 
-constexpr uint8_t     kTxQueueSlots       = 16;
+constexpr uint8_t     kTxQueueSlots       = 20;
+constexpr uint8_t     kClosePhoneQueueCap = 4;
+constexpr uint8_t     kRevokeKeyQueueCap  = 8;
+constexpr uint32_t    kRekeyAckTimeoutMs  = 5000;
 constexpr uint16_t    kMaxWireRecord      = 2 + LAN_MAX_FRAME + LAN_TAG_LEN;
 constexpr size_t      kWsRxRawCap         = 2048;
 constexpr size_t      kWsMsgCap           = 2048;
@@ -159,12 +162,26 @@ bool         stopped         = true;
 bool         wsOnline        = false;
 bool         reconnectNow    = false;
 uint8_t      activeOpenCount = 0;
+bool         closeAllPhonesPending = false;
+PhoneId      closePhoneQueue[kClosePhoneQueueCap] = {};
+uint8_t      closePhoneCount = 0;
+bool         rekeyPending    = false;
+uint32_t     ackedTokenSeq   = 0;
+uint8_t      revokeKeyQueue[kRevokeKeyQueueCap][LAN_KEY_ID_LEN] = {};
+uint8_t      revokeKeyHead   = 0;
+uint8_t      revokeKeyTail   = 0;
+uint8_t      revokeKeyCount  = 0;
+bool         factoryResetPending = false;
+bool         factoryResetDone    = false;
+bool         factoryResetOk      = false;
+bool         metaPending         = false;
 
-// Cached machine identity (idMux).
+// Cached machine identity & flavor names (idMux).
 bool    idHave = false;
 uint8_t idUnit[3] = {0, 0, 0};
 uint8_t idModel = 0;
 char    idDisplayName[kDisplayNameCap] = {};
+char    idFlavorNames[2][FLAVOR_NAME_MAX + 1] = {{}, {}};
 
 // Workspace pointer (txMux for safe Core 1 access).
 CloudWorkspace *ws = nullptr;
@@ -195,13 +212,19 @@ bool               sentCloudStatus    = false;
 CloudStatusPayload lastCloudStatus{};
 
 // Core-0 task-owned TLS/WebSocket state.
-esp_tls_t *tlsConn      = nullptr;
-int        tlsSockFd    = -1;
-bool       wsAuthed     = false;
-uint32_t   wsAuthedAtMs = 0;
-uint32_t   lastWsRxMs   = 0;
-uint32_t   lastWsTxMs   = 0;
-uint32_t   lastPingMs   = 0;
+esp_tls_t *tlsConn            = nullptr;
+int        tlsSockFd          = -1;
+bool       wsAuthed           = false;
+uint32_t   wsAuthedAtMs       = 0;
+uint32_t   lastWsRxMs         = 0;
+uint32_t   lastWsTxMs         = 0;
+uint32_t   lastPingMs         = 0;
+uint16_t   lastWsCloseCode    = 0;
+uint32_t   authTokenSeq       = 0;
+bool       authSentPrevToken  = false;
+uint32_t   pendingRekeySeq    = 0;
+uint32_t   pendingRekeyAtMs   = 0;
+bool       awaitingFactoryReset = false;
 
 void secureZero(void *ptr, size_t len) {
   volatile uint8_t *p = static_cast<volatile uint8_t *>(ptr);
@@ -295,6 +318,19 @@ void copyDisplayNameEscaped(char *dst, size_t cap) {
   char raw[kDisplayNameCap] = {};
   portENTER_CRITICAL(&idMux);
   memcpy(raw, idDisplayName, sizeof(raw));
+  portEXIT_CRITICAL(&idMux);
+  jsonEscapeCopy(dst, cap, raw);
+}
+
+void copyFlavorNameEscaped(uint8_t ch, char *dst, size_t cap) {
+  if (!dst || cap == 0) return;
+  if (ch >= 2) {
+    dst[0] = '\0';
+    return;
+  }
+  char raw[FLAVOR_NAME_MAX + 1] = {};
+  portENTER_CRITICAL(&idMux);
+  memcpy(raw, idFlavorNames[ch], sizeof(raw));
   portEXIT_CRITICAL(&idMux);
   jsonEscapeCopy(dst, cap, raw);
 }
@@ -889,12 +925,153 @@ bool drainAlertsTx() {
     if (!code || !code[0]) continue;
     char cleanName[kDisplayNameCap * 2];
     copyDisplayNameEscaped(cleanName, sizeof(cleanName));
-    char json[256];
-    snprintf(json, sizeof(json),
-             "{\"t\":\"alert\",\"code\":\"%s\",\"active\":%s,\"name\":\"%s\"}",
-             code, ev.active ? "true" : "false", cleanName);
+    char json[320];
+    if (ev.alertId == alert_policy::ALERT_LOW_FLAVOR_A ||
+        ev.alertId == alert_policy::ALERT_LOW_FLAVOR_B) {
+      const uint8_t ch = (ev.alertId == alert_policy::ALERT_LOW_FLAVOR_A) ? 0 : 1;
+      char cleanFlavor[FLAVOR_NAME_MAX * 2 + 1];
+      copyFlavorNameEscaped(ch, cleanFlavor, sizeof(cleanFlavor));
+      snprintf(json, sizeof(json),
+               "{\"t\":\"alert\",\"code\":\"%s\",\"active\":%s,\"name\":\"%s\",\"flavor\":\"%s\"}",
+               code, ev.active ? "true" : "false", cleanName, cleanFlavor);
+    } else {
+      snprintf(json, sizeof(json),
+               "{\"t\":\"alert\",\"code\":\"%s\",\"active\":%s,\"name\":\"%s\"}",
+               code, ev.active ? "true" : "false", cleanName);
+    }
     if (!wsSendText(json)) return false;
   }
+  return true;
+}
+
+bool anyControlPending() {
+  bool any = false;
+  portENTER_CRITICAL(&ctrlMux);
+  any = closeAllPhonesPending || closePhoneCount > 0 ||
+        (wsAuthed && (factoryResetPending || rekeyPending || metaPending || revokeKeyCount > 0));
+  portEXIT_CRITICAL(&ctrlMux);
+  return any;
+}
+
+bool drainControlTx() {
+  if (!ws || !tlsConn) return true;
+
+  bool doCloseAll = false;
+  PhoneId closeTargets[kClosePhoneQueueCap] = {};
+  uint8_t closeCount = 0;
+  bool doFactoryReset = false;
+  bool doRekey = false;
+  bool doMeta = false;
+
+  portENTER_CRITICAL(&ctrlMux);
+  doCloseAll = closeAllPhonesPending;
+  closeAllPhonesPending = false;
+  closeCount = closePhoneCount;
+  if (closeCount > 0) {
+    memcpy(closeTargets, closePhoneQueue, sizeof(PhoneId) * closeCount);
+    closePhoneCount = 0;
+  }
+  if (wsAuthed) {
+    if (factoryResetPending) {
+      doFactoryReset = true;
+      factoryResetPending = false;
+      rekeyPending = false;
+      metaPending = false;
+      revokeKeyHead = revokeKeyTail = revokeKeyCount = 0;
+    } else {
+      if (rekeyPending) {
+        doRekey = true;
+        rekeyPending = false;
+      }
+      if (metaPending) {
+        doMeta = true;
+        metaPending = false;
+      }
+    }
+  }
+  portEXIT_CRITICAL(&ctrlMux);
+
+  if (doCloseAll || doFactoryReset) {
+    closeAllSlots(wsAuthed);
+  } else {
+    for (uint8_t t = 0; t < closeCount; ++t) {
+      for (uint8_t i = 0; i < CLOUD_MAX_LINKS; ++i) {
+        CloudClient &c = ws->clients[i];
+        if (c.phase == Phase::EMPTY) continue;
+        if (c.phoneId.type == closeTargets[t].type &&
+            memcmp(c.phoneId.addr, closeTargets[t].addr, sizeof(c.phoneId.addr)) == 0) {
+          closeSlot(c, wsAuthed);
+        }
+      }
+    }
+  }
+
+  if (!wsAuthed) return true;
+
+  if (doFactoryReset) {
+    awaitingFactoryReset = true;
+    if (!wsSendText("{\"t\":\"factory_reset\"}")) return false;
+    return true;
+  }
+
+  if (doMeta) {
+    char cleanName[96];
+    copyDisplayNameEscaped(cleanName, sizeof(cleanName));
+    char cleanFlavor0[FLAVOR_NAME_MAX * 2 + 1];
+    char cleanFlavor1[FLAVOR_NAME_MAX * 2 + 1];
+    copyFlavorNameEscaped(0, cleanFlavor0, sizeof(cleanFlavor0));
+    copyFlavorNameEscaped(1, cleanFlavor1, sizeof(cleanFlavor1));
+    char metaJson[320];
+    snprintf(metaJson, sizeof(metaJson),
+             "{\"t\":\"meta\",\"name\":\"%s\",\"flavorNames\":[\"%s\",\"%s\"]}",
+             cleanName, cleanFlavor0, cleanFlavor1);
+    if (!wsSendText(metaJson)) return false;
+  }
+
+  if (doRekey) {
+    uint8_t curTok[CLOUD_TOKEN_LEN] = {};
+    uint8_t prevTok[CLOUD_TOKEN_LEN] = {};
+    bool hasPrev = false;
+    uint32_t tokSeq = 0;
+    if (phoneTrustCloudTokens(curTok, prevTok, hasPrev, tokSeq)) {
+      char newHex[CLOUD_TOKEN_LEN * 2 + 1];
+      lan_policy::formatHexLower(curTok, CLOUD_TOKEN_LEN, newHex);
+      char msg[128];
+      snprintf(msg, sizeof(msg), "{\"t\":\"rekey\",\"newToken\":\"%s\"}", newHex);
+      secureZero(newHex, sizeof(newHex));
+      secureZero(curTok, sizeof(curTok));
+      secureZero(prevTok, sizeof(prevTok));
+      const bool sent = wsSendText(msg);
+      secureZero(msg, sizeof(msg));
+      if (!sent) return false;
+      pendingRekeySeq = tokSeq;
+      pendingRekeyAtMs = millis();
+    } else {
+      secureZero(curTok, sizeof(curTok));
+      secureZero(prevTok, sizeof(prevTok));
+    }
+  }
+
+  for (;;) {
+    uint8_t keyId[LAN_KEY_ID_LEN] = {};
+    bool haveKey = false;
+    portENTER_CRITICAL(&ctrlMux);
+    if (revokeKeyCount > 0) {
+      memcpy(keyId, revokeKeyQueue[revokeKeyTail], LAN_KEY_ID_LEN);
+      revokeKeyTail = static_cast<uint8_t>((revokeKeyTail + 1) % kRevokeKeyQueueCap);
+      --revokeKeyCount;
+      haveKey = true;
+    }
+    portEXIT_CRITICAL(&ctrlMux);
+    if (!haveKey) break;
+
+    char keyHex[LAN_KEY_ID_LEN * 2 + 1];
+    lan_policy::formatHexLower(keyId, LAN_KEY_ID_LEN, keyHex);
+    char msg[64];
+    snprintf(msg, sizeof(msg), "{\"t\":\"revoke_phone\",\"keyId\":\"%s\"}", keyHex);
+    if (!wsSendText(msg)) return false;
+  }
+
   return true;
 }
 
@@ -922,7 +1099,11 @@ void handleWsText(const char *msg, size_t len) {
     wsAuthedAtMs = millis();
     portENTER_CRITICAL(&ctrlMux);
     wsOnline = true;
+    if (authTokenSeq != 0 && authTokenSeq > ackedTokenSeq) {
+      ackedTokenSeq = authTokenSeq;
+    }
     portEXIT_CRITICAL(&ctrlMux);
+    authSentPrevToken = false;
 
     int64_t epoch = 0;
     int64_t tz = 0;
@@ -933,6 +1114,26 @@ void handleWsText(const char *msg, size_t len) {
     if (freshAuth) {
       enqueueActiveAlertsSnapshot();
     }
+    return;
+  }
+
+  if (strcmp(type, "rekey_ok") == 0) {
+    if (pendingRekeySeq != 0) {
+      const uint32_t seq = pendingRekeySeq;
+      pendingRekeySeq = 0;
+      portENTER_CRITICAL(&ctrlMux);
+      if (seq > ackedTokenSeq) ackedTokenSeq = seq;
+      portEXIT_CRITICAL(&ctrlMux);
+    }
+    return;
+  }
+
+  if (strcmp(type, "factory_reset_ok") == 0) {
+    awaitingFactoryReset = false;
+    portENTER_CRITICAL(&ctrlMux);
+    factoryResetDone = true;
+    factoryResetOk = true;
+    portEXIT_CRITICAL(&ctrlMux);
     return;
   }
 
@@ -1067,6 +1268,9 @@ bool processWsRxBuffer() {
       if (opcode == kWsOpPing) {
         if (!wsSendFrame(kWsOpPong, ctrlCopy, ctrlLen)) return false;
       } else if (opcode == kWsOpClose) {
+        lastWsCloseCode = (ctrlLen >= 2)
+            ? static_cast<uint16_t>((static_cast<uint16_t>(ctrlCopy[0]) << 8) | ctrlCopy[1])
+            : 0;
         wsSendFrame(kWsOpClose, nullptr, 0);
         return false;
       }
@@ -1138,9 +1342,21 @@ void closeWsConnection() {
   wsAuthed = false;
   wsAuthedAtMs = 0;
   tlsSockFd = -1;
+  authTokenSeq = 0;
+  authSentPrevToken = false;
+  pendingRekeySeq = 0;
+  pendingRekeyAtMs = 0;
+
+  const bool wasWaitingReset = awaitingFactoryReset;
+  awaitingFactoryReset = false;
 
   portENTER_CRITICAL(&ctrlMux);
   wsOnline = false;
+  if (wasWaitingReset || factoryResetPending) {
+    factoryResetPending = false;
+    factoryResetDone = true;
+    factoryResetOk = false;
+  }
   portEXIT_CRITICAL(&ctrlMux);
 
   if (ws) {
@@ -1205,8 +1421,23 @@ bool openWsConnection() {
   portEXIT_CRITICAL(&idMux);
   if (!readyId) return false;
 
-  uint8_t token[CLOUD_TOKEN_LEN];
-  if (!phoneTrustCloudToken(token)) return false;
+  // Clear any queued live rekey before snapshotting tokens: this auth message
+  // already carries the newest token and optional prevToken.
+  portENTER_CRITICAL(&ctrlMux);
+  rekeyPending = false;
+  metaPending = false;
+  portEXIT_CRITICAL(&ctrlMux);
+
+  uint8_t token[CLOUD_TOKEN_LEN] = {};
+  uint8_t prevToken[CLOUD_TOKEN_LEN] = {};
+  bool hasPrevToken = false;
+  uint32_t tokenSeq = 0;
+  if (!phoneTrustCloudTokens(token, prevToken, hasPrevToken, tokenSeq)) {
+    secureZero(token, sizeof(token));
+    secureZero(prevToken, sizeof(prevToken));
+    return false;
+  }
+  lastWsCloseCode = 0;
 
   // Mark TLS active BEFORE esp_tls_init() so cloudLinkPauseSync() waits until
   // esp_tls_conn_destroy() has returned its ~40 KB internal DRAM.
@@ -1214,6 +1445,7 @@ bool openWsConnection() {
   if (stopRequested || pauseRequested || !wantRun) {
     portEXIT_CRITICAL(&ctrlMux);
     secureZero(token, sizeof(token));
+    secureZero(prevToken, sizeof(prevToken));
     return false;
   }
   tlsActive = true;
@@ -1222,6 +1454,7 @@ bool openWsConnection() {
   esp_tls_t *tls = esp_tls_init();
   if (!tls) {
     secureZero(token, sizeof(token));
+    secureZero(prevToken, sizeof(prevToken));
     closeWsConnection();
     return false;
   }
@@ -1244,6 +1477,7 @@ bool openWsConnection() {
   while (connRc == 0) {
     if (shouldYieldTls() || millis() - tConnect >= kConnectTimeoutMs) {
       secureZero(token, sizeof(token));
+      secureZero(prevToken, sizeof(prevToken));
       closeWsConnection();
       return false;
     }
@@ -1255,6 +1489,7 @@ bool openWsConnection() {
   }
   if (connRc != 1) {
     secureZero(token, sizeof(token));
+    secureZero(prevToken, sizeof(prevToken));
     closeWsConnection();
     return false;
   }
@@ -1286,21 +1521,24 @@ bool openWsConnection() {
                         sha1Out, sizeof(sha1Out));
   expectedAccept[expectedAcceptLen] = '\0';
 
-  char req[320];
-  const int reqLen = snprintf(
-      req, sizeof(req),
-      "GET %s HTTP/1.1\r\n"
-      "Host: %s\r\n"
-      "Upgrade: websocket\r\n"
-      "Connection: Upgrade\r\n"
-      "Sec-WebSocket-Key: %s\r\n"
-      "Sec-WebSocket-Version: 13\r\n"
-      "\r\n",
-      kCloudPath, kCloudHost, reinterpret_cast<const char *>(keyB64));
-  if (reqLen <= 0 || !tlsWriteAll(reinterpret_cast<const uint8_t *>(req), static_cast<size_t>(reqLen))) {
-    secureZero(token, sizeof(token));
-    closeWsConnection();
-    return false;
+  {
+    char req[320];
+    const int reqLen = snprintf(
+        req, sizeof(req),
+        "GET %s HTTP/1.1\r\n"
+        "Host: %s\r\n"
+        "Upgrade: websocket\r\n"
+        "Connection: Upgrade\r\n"
+        "Sec-WebSocket-Key: %s\r\n"
+        "Sec-WebSocket-Version: 13\r\n"
+        "\r\n",
+        kCloudPath, kCloudHost, reinterpret_cast<const char *>(keyB64));
+    if (reqLen <= 0 || !tlsWriteAll(reinterpret_cast<const uint8_t *>(req), static_cast<size_t>(reqLen))) {
+      secureZero(token, sizeof(token));
+      secureZero(prevToken, sizeof(prevToken));
+      closeWsConnection();
+      return false;
+    }
   }
 
   // Read HTTP 101 Switching Protocols response, preserving any trailing WS bytes.
@@ -1310,6 +1548,7 @@ bool openWsConnection() {
   while (hdrEnd == 0) {
     if (shouldYieldTls() || millis() - tUpgrade >= kUpgradeTimeoutMs) {
       secureZero(token, sizeof(token));
+      secureZero(prevToken, sizeof(prevToken));
       closeWsConnection();
       return false;
     }
@@ -1329,11 +1568,13 @@ bool openWsConnection() {
       }
       if (n == 0 || (n < 0 && n != ESP_TLS_ERR_SSL_WANT_READ && n != ESP_TLS_ERR_SSL_WANT_WRITE)) {
         secureZero(token, sizeof(token));
+        secureZero(prevToken, sizeof(prevToken));
         closeWsConnection();
         return false;
       }
     } else {
       secureZero(token, sizeof(token));
+      secureZero(prevToken, sizeof(prevToken));
       closeWsConnection();
       return false;
     }
@@ -1349,6 +1590,7 @@ bool openWsConnection() {
                                             reinterpret_cast<const char *>(expectedAccept));
   if (!acceptOk) {
     secureZero(token, sizeof(token));
+    secureZero(prevToken, sizeof(prevToken));
     closeWsConnection();
     return false;
   }
@@ -1360,24 +1602,47 @@ bool openWsConnection() {
   ws->wsFragActive = false;
 
   // Send machine authentication JSON.
-  char unitHex[7];
-  lan_policy::formatUnitHexUpper(unit, unitHex);
-  char tokHex[CLOUD_TOKEN_LEN * 2 + 1];
-  lan_policy::formatHexLower(token, CLOUD_TOKEN_LEN, tokHex);
-  secureZero(token, sizeof(token));
+  bool sentAuth = false;
+  {
+    char unitHex[7];
+    lan_policy::formatUnitHexUpper(unit, unitHex);
+    char tokHex[CLOUD_TOKEN_LEN * 2 + 1];
+    lan_policy::formatHexLower(token, CLOUD_TOKEN_LEN, tokHex);
+    secureZero(token, sizeof(token));
 
-  char cleanName[kDisplayNameCap * 2];
-  copyDisplayNameEscaped(cleanName, sizeof(cleanName));
+    char cleanName[96];
+    copyDisplayNameEscaped(cleanName, sizeof(cleanName));
+    char cleanFlavor0[FLAVOR_NAME_MAX * 2 + 1];
+    char cleanFlavor1[FLAVOR_NAME_MAX * 2 + 1];
+    copyFlavorNameEscaped(0, cleanFlavor0, sizeof(cleanFlavor0));
+    copyFlavorNameEscaped(1, cleanFlavor1, sizeof(cleanFlavor1));
 
-  char authJson[320];
-  snprintf(authJson, sizeof(authJson),
-           "{\"t\":\"auth\",\"role\":\"machine\",\"unit\":\"%s\",\"token\":\"%s\","
-           "\"fw\":\"%s\",\"name\":\"%s\"}",
-           unitHex, tokHex, FW_VERSION, cleanName);
-  secureZero(tokHex, sizeof(tokHex));
+    char authJson[512];
+    if (hasPrevToken) {
+      char prevTokHex[CLOUD_TOKEN_LEN * 2 + 1];
+      lan_policy::formatHexLower(prevToken, CLOUD_TOKEN_LEN, prevTokHex);
+      secureZero(prevToken, sizeof(prevToken));
+      snprintf(authJson, sizeof(authJson),
+               "{\"t\":\"auth\",\"role\":\"machine\",\"unit\":\"%s\",\"token\":\"%s\","
+               "\"prevToken\":\"%s\",\"fw\":\"%s\",\"name\":\"%s\","
+               "\"flavorNames\":[\"%s\",\"%s\"]}",
+               unitHex, tokHex, prevTokHex, FW_VERSION, cleanName,
+               cleanFlavor0, cleanFlavor1);
+      secureZero(prevTokHex, sizeof(prevTokHex));
+    } else {
+      secureZero(prevToken, sizeof(prevToken));
+      snprintf(authJson, sizeof(authJson),
+               "{\"t\":\"auth\",\"role\":\"machine\",\"unit\":\"%s\",\"token\":\"%s\","
+               "\"fw\":\"%s\",\"name\":\"%s\","
+               "\"flavorNames\":[\"%s\",\"%s\"]}",
+               unitHex, tokHex, FW_VERSION, cleanName,
+               cleanFlavor0, cleanFlavor1);
+    }
+    secureZero(tokHex, sizeof(tokHex));
 
-  const bool sentAuth = wsSendText(authJson);
-  secureZero(authJson, sizeof(authJson));
+    sentAuth = wsSendText(authJson);
+    secureZero(authJson, sizeof(authJson));
+  }
   if (!sentAuth) {
     closeWsConnection();
     return false;
@@ -1386,6 +1651,8 @@ bool openWsConnection() {
   const uint32_t now = millis();
   wsAuthed = false;
   wsAuthedAtMs = now;
+  authTokenSeq = tokenSeq;
+  authSentPrevToken = hasPrevToken;
   lastWsRxMs = now;
   lastWsTxMs = now;
   lastPingMs = now;
@@ -1395,7 +1662,8 @@ bool openWsConnection() {
 bool serviceWsOnce() {
   if (!tlsConn || !ws) return false;
 
-  // Drain any queued outbound HSML records and alert notifications first.
+  // Drain control requests (revocations, rekey, factory reset), HSML frames, and alerts.
+  if (!drainControlTx()) return false;
   if (!drainAllSlotsTx()) return false;
   if (!drainAlertsTx()) return false;
 
@@ -1409,7 +1677,7 @@ bool serviceWsOnce() {
     if (!readFromTlsOnce()) return false;
     if (!processWsRxBuffer()) return false;
   } else if (tlsSockFd >= 0) {
-    const bool hasPendingTx = anySlotTxPending() || anyAlertPending();
+    const bool hasPendingTx = anyControlPending() || anySlotTxPending() || anyAlertPending();
     if (!hasPendingTx) {
       fd_set readfds;
       fd_set errfds;
@@ -1420,7 +1688,7 @@ bool serviceWsOnce() {
       }
       FD_SET(tlsSockFd, &errfds);
 
-      bool anySlot = !wsAuthed;
+      bool anySlot = !wsAuthed || pendingRekeySeq != 0 || awaitingFactoryReset;
       for (uint8_t i = 0; i < CLOUD_MAX_LINKS && !anySlot; ++i) {
         if (ws->clients[i].phase != Phase::EMPTY) anySlot = true;
       }
@@ -1447,6 +1715,10 @@ bool serviceWsOnce() {
 
   if (!wsAuthed && now - wsAuthedAtMs >= kAuthTimeoutMs) {
     return false;
+  }
+  if (pendingRekeySeq != 0 && now - pendingRekeyAtMs >= kRekeyAckTimeoutMs) {
+    pendingRekeySeq = 0;
+    return false;  // reconnect and rekey via auth prevToken
   }
   if (now - lastWsRxMs >= kWsDeadTimeoutMs) {
     return false;
@@ -1542,11 +1814,19 @@ void cloudTaskFn(void *) {
 
     if (!serviceWsOnce()) {
       const bool wasAuthed = wsAuthed;
+      const uint16_t closeCode = lastWsCloseCode;
+      lastWsCloseCode = 0;
       closeWsConnection();
-      if (wasAuthed) backoffIdx = 0;
-      const uint32_t delayMs = kBackoffTableMs[backoffIdx < 4 ? backoffIdx : 3];
-      if (backoffIdx < 3) ++backoffIdx;
-      nextAttemptAtMs = millis() + delayMs;
+      if (closeCode == 1012 || closeCode == 1001) {
+        backoffIdx = 0;
+        const uint32_t jitterMs = 1000u + (esp_random() % 2000u);
+        nextAttemptAtMs = millis() + jitterMs;
+      } else {
+        if (wasAuthed) backoffIdx = 0;
+        const uint32_t delayMs = kBackoffTableMs[backoffIdx < 4 ? backoffIdx : 3];
+        if (backoffIdx < 3) ++backoffIdx;
+        nextAttemptAtMs = millis() + delayMs;
+      }
     } else if (wsAuthed) {
       backoffIdx = 0;
     }
@@ -1689,6 +1969,128 @@ void cloudLinkPauseSync(bool pause, uint32_t timeoutMs) {
   }
 }
 
+void cloudLinkFlushTxSync(uint32_t timeoutMs) {
+  if (!cloudLinkConnected() || !anySlotTxPending()) return;
+  wakeTask();
+  const uint32_t t0 = millis();
+  while (millis() - t0 < timeoutMs) {
+    if (!cloudLinkConnected() || !anySlotTxPending()) return;
+    wakeTask();
+    vTaskDelay(pdMS_TO_TICKS(5));
+  }
+}
+
+void cloudLinkCloseAllPhones() {
+  portENTER_CRITICAL(&ctrlMux);
+  closeAllPhonesPending = true;
+  closePhoneCount = 0;
+  portEXIT_CRITICAL(&ctrlMux);
+  wakeTask();
+}
+
+void cloudLinkClosePhone(const PhoneId &id) {
+  portENTER_CRITICAL(&ctrlMux);
+  if (!closeAllPhonesPending) {
+    if (closePhoneCount < kClosePhoneQueueCap) {
+      closePhoneQueue[closePhoneCount++] = id;
+    } else {
+      closeAllPhonesPending = true;
+      closePhoneCount = 0;
+    }
+  }
+  portEXIT_CRITICAL(&ctrlMux);
+  wakeTask();
+}
+
+void cloudLinkRequestRekey() {
+  portENTER_CRITICAL(&ctrlMux);
+  rekeyPending = true;
+  if (!wsOnline) reconnectNow = true;
+  portEXIT_CRITICAL(&ctrlMux);
+  wakeTask();
+}
+
+void cloudLinkRevokePhone(const uint8_t keyId[LAN_KEY_ID_LEN]) {
+  if (!keyId) return;
+  portENTER_CRITICAL(&ctrlMux);
+  if (revokeKeyCount >= kRevokeKeyQueueCap) {
+    revokeKeyTail = static_cast<uint8_t>((revokeKeyTail + 1) % kRevokeKeyQueueCap);
+    --revokeKeyCount;
+  }
+  memcpy(revokeKeyQueue[revokeKeyHead], keyId, LAN_KEY_ID_LEN);
+  revokeKeyHead = static_cast<uint8_t>((revokeKeyHead + 1) % kRevokeKeyQueueCap);
+  ++revokeKeyCount;
+  portEXIT_CRITICAL(&ctrlMux);
+  wakeTask();
+}
+
+bool cloudLinkRequestFactoryReset() {
+  bool online = false;
+  portENTER_CRITICAL(&ctrlMux);
+  online = wsOnline;
+  if (online) {
+    factoryResetPending = true;
+    factoryResetDone = false;
+    factoryResetOk = false;
+  } else {
+    factoryResetPending = false;
+    factoryResetDone = true;
+    factoryResetOk = false;
+  }
+  portEXIT_CRITICAL(&ctrlMux);
+  if (online) wakeTask();
+  return online;
+}
+
+bool cloudLinkFactoryResetResult(bool &outDone, bool &outOk) {
+  portENTER_CRITICAL(&ctrlMux);
+  outDone = factoryResetDone;
+  outOk = factoryResetOk;
+  portEXIT_CRITICAL(&ctrlMux);
+  return outDone;
+}
+
+void cloudLinkOnFlavorName(uint8_t ch, const char *name) {
+  if (ch >= 2) return;
+  char clean[FLAVOR_NAME_MAX + 1] = {};
+  if (name && name[0]) {
+    strncpy(clean, name, FLAVOR_NAME_MAX);
+    clean[FLAVOR_NAME_MAX] = '\0';
+  }
+  bool changed = false;
+  portENTER_CRITICAL(&idMux);
+  if (strcmp(idFlavorNames[ch], clean) != 0) {
+    memcpy(idFlavorNames[ch], clean, sizeof(idFlavorNames[ch]));
+    changed = true;
+  }
+  portEXIT_CRITICAL(&idMux);
+  if (changed && cloudLinkConnected()) {
+    portENTER_CRITICAL(&ctrlMux);
+    metaPending = true;
+    portEXIT_CRITICAL(&ctrlMux);
+    wakeTask();
+  }
+}
+
+bool cloudLinkLocalTime(RtcSetPayload &out) {
+  bool haveTime = false;
+  int64_t epochSample = 0;
+  int16_t tzSample = 0;
+  uint32_t sampleMs = 0;
+
+  portENTER_CRITICAL(&timeMux);
+  haveTime = cloudTimeValid;
+  epochSample = cloudEpochSec;
+  tzSample = cloudTzMin;
+  sampleMs = cloudSampleMs;
+  portEXIT_CRITICAL(&timeMux);
+
+  if (!haveTime) return false;
+  const int64_t curEpoch =
+      epochSample + static_cast<int64_t>((millis() - sampleMs) / 1000u);
+  return alert_policy::utcEpochToCivilLocal(curEpoch, tzSample, out);
+}
+
 void cloudLinkUpdateIdentity(const uint8_t unit[3], uint8_t model, const char *displayName) {
   if (!unit) return;
   char cleanName[kDisplayNameCap] = {};
@@ -1698,8 +2100,10 @@ void cloudLinkUpdateIdentity(const uint8_t unit[3], uint8_t model, const char *d
   const bool validUnit = lan_policy::unitIsSet(unit);
 
   bool becameReady = false;
+  bool nameChanged = false;
   portENTER_CRITICAL(&idMux);
   const bool wasReady = idHave && lan_policy::unitIsSet(idUnit);
+  nameChanged = (strcmp(idDisplayName, cleanName) != 0);
   idHave = validUnit;
   memcpy(idUnit, unit, 3);
   idModel = model;
@@ -1707,7 +2111,14 @@ void cloudLinkUpdateIdentity(const uint8_t unit[3], uint8_t model, const char *d
   becameReady = !wasReady && validUnit;
   portEXIT_CRITICAL(&idMux);
 
-  if (becameReady) wakeTask();
+  if (nameChanged && cloudLinkConnected()) {
+    portENTER_CRITICAL(&ctrlMux);
+    metaPending = true;
+    portEXIT_CRITICAL(&ctrlMux);
+    wakeTask();
+  } else if (becameReady) {
+    wakeTask();
+  }
 }
 
 bool cloudLinkSend(uint16_t handle, uint32_t gen, const uint8_t *frame, uint16_t frameLen) {
@@ -1763,6 +2174,16 @@ void cloudLinkOnTelemetry(const CloudTelemetryPayload &t) {
 }
 
 void cloudLinkService() {
+  // 0. Clear persisted prevtok on Core 1 once Core 0 confirms server accepted auth/rekey.
+  uint32_t ackSeq = 0;
+  portENTER_CRITICAL(&ctrlMux);
+  ackSeq = ackedTokenSeq;
+  ackedTokenSeq = 0;
+  portEXIT_CRITICAL(&ctrlMux);
+  if (ackSeq != 0) {
+    phoneTrustClearPrevCloudTokenIfSeq(ackSeq);
+  }
+
   BaseLinkStatus link{};
   baseLinkReadStatus(link);
   const bool connChanged = (link.connectionGeneration != lastBaseConnGen);

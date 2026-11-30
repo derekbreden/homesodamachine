@@ -528,6 +528,39 @@ void test_an_entry_reads_as_one_line() {
     machine_log::format(sweep, line, sizeof(line));
     TEST_ASSERT_EQUAL_STRING("48 4 0 - sweep end=done ms=14200 pulses=8697", line);
 
+    Entry leak;
+    leak.seq    = 49;
+    leak.boot   = 4;
+    leak.kind   = Kind::Leak;
+    leak.detail = static_cast<uint8_t>(machine_log::LeakLogDetail::SumpTrip);
+    leak.a      = 300000;
+    leak.b      = 120000;
+    leak.d      = 400;
+    machine_log::format(leak, line, sizeof(line));
+    TEST_ASSERT_EQUAL_STRING("49 4 0 - leak sump-trip ref=300000 sense=120000 ratio=0.400", line);
+
+    Entry refillLock;
+    refillLock.seq    = 50;
+    refillLock.boot   = 4;
+    refillLock.kind   = Kind::Leak;
+    refillLock.detail = static_cast<uint8_t>(machine_log::LeakLogDetail::RefillLocked);
+    refillLock.a      = 2;
+    refillLock.b      = 12;
+    machine_log::format(refillLock, line, sizeof(line));
+    TEST_ASSERT_EQUAL_STRING("50 4 0 - leak refill-locked count=2 disp_ml=12", line);
+
+    Entry foam;
+    foam.seq    = 51;
+    foam.boot   = 4;
+    foam.kind   = Kind::Foam;
+    foam.detail = static_cast<uint8_t>(machine_log::FoamLogDetail::Degraded);
+    foam.a      = 6260;
+    foam.b      = 12;
+    foam.d      = 115;
+    foam.e      = 45;
+    machine_log::format(foam, line, sizeof(line));
+    TEST_ASSERT_EQUAL_STRING("51 4 0 - foam degraded cur=1.15 base=0.45 samples=12 off_s=6260", line);
+
     // A line that does not fit is cut, and still ends.
     char small[12];
     const size_t wrote = machine_log::format(pour, small, sizeof(small));

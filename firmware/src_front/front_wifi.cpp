@@ -619,6 +619,32 @@ void WifiUi::openPreviewKeyboard() {
   openNetworkPassword(status_.ssid[0] ? status_.ssid : "Home-2.4G");
 }
 
+void WifiUi::openTextEntry(const TextEntryConfig &cfg) {
+  if (!keyScreen_ || !field_) return;
+  wifi_policy::copyBounded(customBackLabel_, sizeof(customBackLabel_),
+                           cfg.backLabel ? cfg.backLabel : "Back");
+  wifi_policy::copyBounded(customTitle_, sizeof(customTitle_), cfg.title ? cfg.title : "");
+  wifi_policy::copyBounded(customPrompt_, sizeof(customPrompt_), cfg.prompt ? cfg.prompt : "");
+  wifi_policy::copyBounded(customPlaceholder_, sizeof(customPlaceholder_),
+                           cfg.placeholder ? cfg.placeholder : "");
+  wifi_policy::copyBounded(customActionLabel_, sizeof(customActionLabel_),
+                           cfg.actionLabel ? cfg.actionLabel : "Save");
+  wifi_policy::copyBounded(customInitial_, sizeof(customInitial_),
+                           cfg.initialText ? cfg.initialText : "");
+  customMaxLen_ = cfg.maxLen == 0 ? 1
+                : cfg.maxLen > kWifiPasswordMaxLen ? kWifiPasswordMaxLen
+                                                   : cfg.maxLen;
+  customAllowEmpty_ = cfg.allowEmpty;
+  customOnSubmit_ = cfg.onSubmit;
+  customOnCancel_ = cfg.onCancel;
+  customCtx_ = cfg.ctx;
+  customNetwork_ = false;
+  passwordHidden_ = false;
+  keyError_[0] = '\0';
+  kbState_.reset();
+  enterStep(WifiStep::CustomText);
+}
+
 void WifiUi::closeKeyboard() {
   if (lv_indev_t *indev = lv_indev_get_act()) lv_indev_wait_release(indev);
   step_ = WifiStep::Idle;
@@ -627,6 +653,9 @@ void WifiUi::closeKeyboard() {
   keyError_[0] = '\0';
   kbRepeated_ = false;
   kbPressSounded_ = false;
+  customOnSubmit_ = nullptr;
+  customOnCancel_ = nullptr;
+  customCtx_ = nullptr;
   pop_.reset();
   renderPop(lv_tick_get());
   if (field_) lv_obj_clear_state(field_, LV_STATE_FOCUSED);
@@ -787,6 +816,11 @@ void WifiUi::enterStep(WifiStep step) {
     lv_textarea_set_placeholder_text(
         field_, customNetwork_ ? "Optional for open networks" : "Enter password");
     lv_textarea_set_text(field_, "");
+  } else if (step == WifiStep::CustomText) {
+    lv_textarea_set_max_length(field_, uint32_t(customMaxLen_));
+    lv_textarea_set_password_mode(field_, false);
+    lv_textarea_set_placeholder_text(field_, customPlaceholder_);
+    lv_textarea_set_text(field_, customInitial_);
   }
 
   lv_textarea_set_cursor_pos(field_, LV_TEXTAREA_CURSOR_LAST);
@@ -794,6 +828,7 @@ void WifiUi::enterStep(WifiStep step) {
   lv_obj_clear_state(keyboard_, LV_STATE_DISABLED);
 
   showIf(keyScreen_, true);
+  lv_obj_move_foreground(keyScreen_);
   updateFieldGeometry();
   refreshInputHeader();
   applyKeyboardMap();
@@ -802,7 +837,8 @@ void WifiUi::enterStep(WifiStep step) {
 void WifiUi::updateFieldGeometry() {
   const bool isPwd = step_ == WifiStep::Password;
   const bool hasText = field_ && lv_textarea_get_text(field_)[0] != '\0';
-  const bool editing = step_ == WifiStep::NetworkName || step_ == WifiStep::Password;
+  const bool editing = step_ == WifiStep::NetworkName || step_ == WifiStep::Password ||
+                       step_ == WifiStep::CustomText;
 
   showIf(eyeBtn_, isPwd && editing);
   showIf(clearBtn_, editing);
@@ -843,6 +879,23 @@ void WifiUi::updateFieldGeometry() {
 }
 
 void WifiUi::refreshInputHeader() {
+  if (step_ == WifiStep::CustomText) {
+    updateLabel(keyBackLabel_, customBackLabel_[0] ? customBackLabel_ : "Back");
+    updateLabel(keyTitle_, customTitle_);
+    updateLabel(keyStepNote_, "");
+    updateLabel(promptLabel_, customPrompt_);
+    if (keyError_[0] != '\0') {
+      updateLabel(statusLabel_, keyError_);
+      setLabelColor(statusLabel_, kColWarn);
+      return;
+    }
+    const size_t len = field_ ? strlen(lv_textarea_get_text(field_)) : 0;
+    char count[32] = {};
+    if (len > 0) snprintf(count, sizeof(count), "%u / %u", unsigned(len), unsigned(customMaxLen_));
+    updateLabel(statusLabel_, count);
+    setLabelColor(statusLabel_, kColDim);
+    return;
+  }
   const bool isSsid = step_ == WifiStep::NetworkName;
   const bool isConnecting = step_ == WifiStep::Connecting;
   updateLabel(keyBackLabel_, isConnecting ? "Cancel"
@@ -876,7 +929,9 @@ void WifiUi::refreshInputHeader() {
 void WifiUi::refreshSubmitState() {
   if (!keyboard_) return;
   const size_t len = field_ ? strlen(lv_textarea_get_text(field_)) : 0;
-  const bool ok = wifiCanSubmit(step_, customNetwork_, len);
+  const bool ok = step_ == WifiStep::CustomText
+                      ? textEntryCanSubmit(len, customMaxLen_, customAllowEmpty_)
+                      : wifiCanSubmit(step_, customNetwork_, len);
   const uint16_t actionId = isLetterLayer(kbState_.layer) ? kLetterActionId : kSymActionId;
   const bool wasDisabled = lv_btnmatrix_has_btn_ctrl(keyboard_, actionId, LV_BTNMATRIX_CTRL_DISABLED);
   if (ok && wasDisabled) lv_btnmatrix_clear_btn_ctrl(keyboard_, actionId, LV_BTNMATRIX_CTRL_DISABLED);
@@ -885,7 +940,10 @@ void WifiUi::refreshSubmitState() {
 
 void WifiUi::applyKeyboardMap() {
   if (!keyboard_) return;
-  const char *action = step_ == WifiStep::NetworkName ? "Next" : "Join";
+  const char *action = step_ == WifiStep::NetworkName ? "Next"
+                     : step_ == WifiStep::CustomText
+                         ? (customActionLabel_[0] ? customActionLabel_ : "Save")
+                         : "Join";
   kMapLower[kLetterActionSlot] = action;
   kMapUpper[kLetterActionSlot] = action;
   kMapNumbers[kSymActionSlot] = action;
@@ -1140,7 +1198,8 @@ void WifiUi::renderPop(uint32_t nowMs) {
 }
 
 void WifiUi::handleKeyAction(uint16_t id, bool repeating) {
-  if (step_ != WifiStep::NetworkName && step_ != WifiStep::Password) return;
+  if (step_ != WifiStep::NetworkName && step_ != WifiStep::Password &&
+      step_ != WifiStep::CustomText) return;
   const bool letters = isLetterLayer(kbState_.layer);
   const uint16_t backId = letters ? kLetterBackId : kSymBackId;
   const uint16_t leftId = letters ? kLetterLeftId : kSymLeftId;
@@ -1185,6 +1244,16 @@ void WifiUi::handleKeyAction(uint16_t id, bool repeating) {
   }
   if (id == actionId) {
     const char *text = lv_textarea_get_text(field_);
+    if (step_ == WifiStep::CustomText) {
+      if (!textEntryCanSubmit(strlen(text), customMaxLen_, customAllowEmpty_)) return;
+      char submitted[kWifiPasswordMaxLen + 1];
+      wifi_policy::copyBounded(submitted, sizeof(submitted), text);
+      auto cb = customOnSubmit_;
+      void *ctx = customCtx_;
+      closeKeyboard();
+      if (cb) cb(submitted, ctx);
+      return;
+    }
     if (!wifiCanSubmit(step_, customNetwork_, strlen(text))) return;
     if (step_ == WifiStep::NetworkName) {
       wifi_policy::copyBounded(draftSsid_, sizeof(draftSsid_), text);
@@ -1284,6 +1353,13 @@ void WifiUi::pageNextCb(lv_event_t *e) {
 void WifiUi::keyBackCb(lv_event_t *e) {
   auto *self = static_cast<WifiUi *>(lv_event_get_user_data(e));
   if (!self) return;
+  if (self->step_ == WifiStep::CustomText) {
+    auto cb = self->customOnCancel_;
+    void *ctx = self->customCtx_;
+    self->closeKeyboard();
+    if (cb) cb(ctx);
+    return;
+  }
   if (self->step_ == WifiStep::Connecting) {
     self->closeKeyboard();
     if (self->hooks_.onCancelAttempt) self->hooks_.onCancelAttempt();

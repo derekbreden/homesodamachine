@@ -177,6 +177,100 @@ static void relayService();
 static void reconcileService();
 static void removePicture(uint8_t slot, bool tellFaucet);
 
+// ── Factory reset orchestration ───────────────────────────────────────────
+// Triggerable from the enclosure (J9), faucet BLE (J3), or console. Refuses if
+// any pour or cycle is active. Coordinates faucet cloud/trust/image wipe,
+// enclosure custom-logo wipe, and local NVS + history wipe before restarting,
+// keeping the loop watchdog fed throughout and preserving calibration and epoch.
+enum class FactoryResetPhase : uint8_t {
+    Idle = 0,
+    WaitFaucetAck,
+    WaitEnclosureFlush,
+    ExecuteLocal,
+    WaitReboot,
+};
+static FactoryResetPhase factoryResetPhase = FactoryResetPhase::Idle;
+static uint32_t factoryResetDeadlineMs = 0;
+static bool factoryResetSentToFaucet = false;
+
+bool factoryResetActive() {
+    return factoryResetPhase != FactoryResetPhase::Idle;
+}
+
+bool factoryResetRequest(const char *origin) {
+    if (factoryResetPhase != FactoryResetPhase::Idle) return true;
+    if (machineState() != ST_IDLE) {
+        Serial.printf("\n[reset] refused (%s) — machine is %s\n",
+                      origin ? origin : "?", machineStateName());
+        soundPlay(SND_REFUSE);
+        return false;
+    }
+    idleTouched();
+    faucetLinkClearFactoryResetAck();
+    factoryResetSentToFaucet = faucetLinkSendFactoryReset();
+    factoryResetPhase = FactoryResetPhase::WaitFaucetAck;
+    factoryResetDeadlineMs = millis() + 3500UL;
+    Serial.printf("\n[reset] factory reset started (%s) — waiting for faucet ack...\n",
+                  origin ? origin : "?");
+    return true;
+}
+
+static void factoryResetService() {
+    if (factoryResetPhase == FactoryResetPhase::Idle) return;
+    idleTouched();
+    feedLoopWDT();
+    const uint32_t now = millis();
+
+    if (factoryResetPhase == FactoryResetPhase::WaitFaucetAck) {
+        if (!factoryResetSentToFaucet && faucetLinkConnected()) {
+            factoryResetSentToFaucet = faucetLinkSendFactoryReset();
+        }
+        FactoryResetAckPayload ack{};
+        const bool acked = faucetLinkTakeFactoryResetAck(ack);
+        const bool timedOut = static_cast<int32_t>(now - factoryResetDeadlineMs) >= 0;
+        if (!acked && !timedOut) return;
+
+        if (acked) {
+            Serial.printf("\n[reset] faucet ack received (stage=%u, ok=%u)\n",
+                          (unsigned)ack.stage, (unsigned)ack.ok);
+        } else {
+            Serial.println("\n[reset] faucet ack timed out after 3.5 s — continuing reset");
+        }
+        linkQueueFactoryReset();
+        factoryResetPhase = FactoryResetPhase::WaitEnclosureFlush;
+        factoryResetDeadlineMs = now + 1000UL;
+        return;
+    }
+
+    if (factoryResetPhase == FactoryResetPhase::WaitEnclosureFlush) {
+        if (!linkFactoryResetFlushed() &&
+            static_cast<int32_t>(now - factoryResetDeadlineMs) < 0) {
+            return;
+        }
+        factoryResetPhase = FactoryResetPhase::ExecuteLocal;
+        return;
+    }
+
+    if (factoryResetPhase == FactoryResetPhase::ExecuteLocal) {
+        // Erase Wi-Fi credentials, user settings (preserving and advancing epoch),
+        // and the spiffs history partition. Never touch foam, refill, or sweep NVS.
+        wifiStoreForget(WIFI_FORGET_ALL);
+        wifiStoreFlushNow();
+        settingsResetToDefaults();
+        recorderEraseAll();
+        factoryResetPhase = FactoryResetPhase::WaitReboot;
+        factoryResetDeadlineMs = millis() + 400UL;
+        return;
+    }
+
+    if (factoryResetPhase == FactoryResetPhase::WaitReboot) {
+        if (static_cast<int32_t>(now - factoryResetDeadlineMs) < 0) return;
+        Serial.println("\n[reset] factory reset complete — restarting");
+        Serial.flush();
+        ESP.restart();
+    }
+}
+
 // The camera's test screen is showing until this instant. Both glasses stay lit for as long as
 // it does: a photograph of a dark panel is no photograph, so the finger is reported again.
 static uint32_t testScreenUntilMs = 0;
@@ -188,8 +282,10 @@ void loop() {
     machineService();   // the deadlines a held pump is measured against
     linkService();      // J9 frames in, replies out
     faucetLinkService();// J3 frames in, replies out
+    factoryResetService();
+    const bool resetting = factoryResetActive();
     settingsService(); // stamped changes out; value snapshots persist only idle and quiet
-    wifiStoreService(machineState() == ST_IDLE && !soundBusy());
+    wifiStoreService(machineState() == ST_IDLE && !soundBusy() && !resetting);
     versionsService();  // ask each display what it is running
     soundService();     // U8's step boundaries — nothing here blocks, and it must
                         // run every pass: LEDC keeps oscillating on its own, so a
@@ -197,18 +293,19 @@ void loop() {
 
     // The record reaches flash on the same terms as the selection below: a write stalls
     // this loop, so it waits for nothing to be running and nothing to be sounding.
-    recorderService(machineState() == ST_IDLE && !soundBusy());
-    updateTrialService(machineState() == ST_IDLE && !soundBusy());
+    recorderService(machineState() == ST_IDLE && !soundBusy() && !resetting);
+    machinePersistService(machineState() == ST_IDLE && !soundBusy() && !resetting);
+    updateTrialService(machineState() == ST_IDLE && !soundBusy() && !resetting);
 
     // Preferences can occasionally compact a flash page. Keep that work out of
     // every pump deadline and sound step; the logo already changed locally.
-    if (machineState() == ST_IDLE && !soundBusy()) flavorService();
+    if (machineState() == ST_IDLE && !soundBusy() && !resetting) flavorService();
 
     // A picture the faucet has taken in, carried the last hop. This blocks for
     // seconds and takes the enclosure's panel down with it, so it waits for a
     // dark machine and for the sounder to finish — and the phone is long gone
     // by then, because nothing about the upload waited on this.
-    if (machineState() == ST_IDLE && !soundBusy()) {
+    if (machineState() == ST_IDLE && !soundBusy() && !resetting) {
         const uint8_t slot = faucetLinkTakeRelayRequest();
         if (slot != 0xFF) relayOwe(slot);
         relayService();
@@ -216,14 +313,14 @@ void loop() {
 
     // A picture removed from the phone. The faucet has dropped its own copy and
     // told the machine; the rest of the removal is the machine's.
-    if (machineState() == ST_IDLE) {
+    if (machineState() == ST_IDLE && !resetting) {
         const uint8_t gone = faucetLinkTakeEraseRequest();
         if (gone != 0xFF) removePicture(gone, false);
     }
 
     // And whatever the two stores were never told, or were told while nobody
     // was listening.
-    reconcileService();
+    if (!resetting) reconcileService();
 
     // Presence crosses both links, so a change is published to whichever glass
     // gives the main board its next turn.
@@ -253,7 +350,8 @@ void loop() {
         if (moving.flowing) idleTouched();
     }
     // Someone watching a cycle or the restart countdown sees its ending before the glasses sleep.
-    if (machineIsFilling() || machineIsCleaning() || machineIsAiring() || machineStartupCoolingHeld())
+    if (machineIsFilling() || machineIsCleaning() || machineIsAiring() ||
+        machineStartupCoolingHeld() || machineLeakTripped())
         idleTouched();
     if (idleService()) {
         // An offered action is withdrawn with the light. Both glasses learn of
@@ -302,6 +400,8 @@ static const NoticeName kNoticeNames[] = {
     {"welcome", NOTICE_SWEEP},
     {"welcome", NOTICE_SWEEP_DONE},
     {"move", NOTICE_MOVE},
+    {"leak", NOTICE_LEAK},
+    {"refill-leak", NOTICE_REFILL_LEAK},
 };
 
 static const char *noticeName(uint8_t kind) {
@@ -393,6 +493,13 @@ static void help() {
     Serial.println("  refill forget     drop a refill that is owed, and the flash's note of it");
     Serial.println("  refill fill       fill the carbonator now, whatever its reeds read: until the high");
     Serial.println("                    reed closes or the pumping ceiling, as any refill");
+    Serial.println("  refill status     carbonator refill & unexplained-refill watch status");
+    Serial.println("  refill sim unexplained   advance unexplained-refill counter (2 trips lockout)");
+    Serial.println("  refill leak clear clear latched unexplained-refill lockout");
+    Serial.println("  leak [status|silence|clear [force]|sim <dry|leak|flood|fault|sel-fault|off|freq <r> <s>>]");
+    Serial.println("                    HSM-0589 sump leak stick (SIG-13 IO23/IO27) status & bench simulation");
+    Serial.println("  foam [status|reset|sim <cycle <C/hr> [off_s]|healthy|degraded|off>]");
+    Serial.println("                    passive cold-core idle warm-up foam health watch");
     Serial.println("  sweep             whether the carbonator owes a sweep of its air, and how far one has got");
     Serial.println("  sweep owe         the tank was drained and opened: hold its first fill until the lever at");
     Serial.println("                    the faucet has let CO2 carry the air out; drops any refill that is owed");
@@ -404,6 +511,7 @@ static void help() {
     Serial.println("                    the faucet says to empty the tank, and the start after the plug comes");
     Serial.println("                    out owes a sweep, as Move the machine on its display does");
     Serial.println("  move cancel       call the move off");
+    Serial.println("  factory-reset confirm   erase Wi-Fi, trusted phones, flavor names, custom logos, settings & history");
     Serial.println("  hang              stop the loop turning, to see the watchdog restart the board");
     Serial.printf("  log [n|all|status]   the machine's record: its newest n entries (default %ld),\n",
                   kLogDefaultEntries);
@@ -426,8 +534,8 @@ static void help() {
     Serial.println("  wake              light both glasses, as a finger on either would");
     Serial.println("  idle              awake or asleep, and how far into the quiet stretch");
     Serial.println("  test [s|off]      the camera's test screen on the enclosure, s seconds (default 120)");
-    Serial.println("  ui <page> [a|b] [go]   a customer page on the enclosure: choose, prime, fill, clean");
-    Serial.println("                    or settings; with a flavor, that flavor's own page; go presses its START");
+    Serial.println("  ui <page> [a|b] [go]   a customer page on the enclosure: choose, prime, fill, clean,");
+    Serial.println("                    settings or sensors; with a flavor, that flavor's own page; go presses START");
     Serial.println("  ui notice [go|no]      the notice the enclosure puts up, and one of its two answers: no");
     Serial.println("                    water's Try again or Not now, the welcome's OK or Skip, then Skip's Skip");
     Serial.println("                    or Cancel; a move answers only to no, its Cancel");
@@ -499,6 +607,9 @@ static void status() {
                   flavorEstablished() ? "main-board-owned" : "awaiting first faucet sync",
                   flavorPersisted() ? ", persisted" : ", persistence pending");
     Serial.printf("  ratio    A 1:%u, B 1:%u\n", flavorRatio(0), flavorRatio(1));
+    if (flavorName(0)[0] || flavorName(1)[0]) {
+        Serial.printf("  names    A '%s', B '%s'\n", flavorName(0), flavorName(1));
+    }
     Serial.printf("  flow     %lu pulses since boot on IO%d\n", (unsigned long)machineFlowPulsesTotal(), PIN_FLOW);
     {
         MachineLevels lv;
@@ -559,6 +670,39 @@ static void status() {
         Serial.println();
         if (t.simulated)
             Serial.println("  SIMULATED — readings injected from this console, not read off a probe");
+    }
+    {
+        MachineProtection p;
+        machineProtection(p);
+        Serial.printf("  leak     %s%s%s (ref=%lu Hz, sense=%lu Hz, ratio=%.3f)%s\n",
+                      machineLeakStateName(p.leakState),
+                      p.leakLatched ? " LATCHED" : "",
+                      p.leakSilenced ? " silenced" : "",
+                      (unsigned long)p.leakRefHz, (unsigned long)p.leakSenseHz,
+                      p.leakRatioX1000 / 1000.0f,
+                      p.leakSimulated ? " [SIM]" : "");
+        Serial.printf("  unexp    %u/%u%s (dispensed %lu mL since last CHI, %s)\n",
+                      (unsigned)p.unexplainedCount,
+                      (unsigned)machine_policy::kUnexplainedRefillLimit,
+                      p.refillLocked ? " LOCKED" : "",
+                      (unsigned long)p.dispensedMl,
+                      p.refillArmed ? "armed" : "unarmed");
+        Serial.printf("  foam     %s — %u clean cycles",
+                      machineFoamStatusName(p.foamStatus), (unsigned)p.foamSamples);
+        if (p.foamSamples > 0) {
+            Serial.printf(", cur %.2f C/hr", p.foamCurrentCPerHr);
+            if (p.foamBaselineCPerHr > 0.0f) {
+                Serial.printf(", base %.2f C/hr (%.2fx)", p.foamBaselineCPerHr, p.foamRatio);
+            }
+            if (p.foamLastOffS > 0) {
+                Serial.printf(", last off %lu min", (unsigned long)(p.foamLastOffS / 60UL));
+            }
+        }
+        if (p.foamTracking) {
+            Serial.printf(", tracking %lu s", (unsigned long)p.foamTrackingElapsedS);
+        }
+        if (p.foamSimulated) Serial.print(" [SIM]");
+        Serial.println();
     }
     noticeReport();
 
@@ -807,6 +951,16 @@ static void cmdCloud() {
         if (ota.err != DIRECT_OTA_ERR_NONE)
             Serial.printf(", err=%s", faucetLinkDirectOtaErrName(ota.err));
         Serial.println();
+    }
+    DirectOtaInfoPayload otaInfo{};
+    if (faucetLinkReadDirectOtaInfo(otaInfo)) {
+        Serial.printf("  ota info est=%us, auto_update=%s",
+                      (unsigned)otaInfo.estSeconds,
+                      settingsAutoUpdate() ? "on" : "off");
+        if (otaInfo.summary[0]) Serial.printf(", summary=\"%s\"", otaInfo.summary);
+        Serial.println();
+    } else {
+        Serial.printf("  auto upd %s\n", settingsAutoUpdate() ? "on" : "off");
     }
 }
 
@@ -1147,12 +1301,198 @@ static void cmdBench(const String &line) {
         Serial.println("J3 would not take it");
 }
 
+static void printLeakStatus() {
+    MachineProtection p;
+    machineProtection(p);
+    Serial.printf("\n[leak] state=%s%s%s%s\n",
+                  machineLeakStateName(p.leakState),
+                  p.leakLatched ? " (LATCHED)" : "",
+                  p.leakSilenced ? " [silenced]" : "",
+                  p.leakSimulated ? " [SIM]" : "");
+    Serial.printf("       f_ref=%lu Hz (SEL=LOW), f_sense=%lu Hz (SEL=HIGH), ratio=%.3f, live=%s\n",
+                  (unsigned long)p.leakRefHz, (unsigned long)p.leakSenseHz,
+                  p.leakRatioX1000 / 1000.0f,
+                  p.leakLiveWet ? "wet" : p.leakLiveDry ? "dry" : "unconfirmed");
+    Serial.printf("       unexplained refills=%u/%u%s, dispensed=%lu mL (%lu pulses), watch=%s\n",
+                  (unsigned)p.unexplainedCount,
+                  (unsigned)machine_policy::kUnexplainedRefillLimit,
+                  p.refillLocked ? " (LOCKED)" : "",
+                  (unsigned long)p.dispensedMl, (unsigned long)p.dispensedPulses,
+                  p.refillArmed ? "armed" : "unarmed");
+}
+
+static void cmdLeak(const String &line) {
+    String rest = line.length() > 4 ? line.substring(4) : String("");
+    rest.trim();
+    if (!rest.length() || rest == "status") {
+        printLeakStatus();
+        return;
+    }
+    if (rest == "silence") {
+        Serial.println(machineLeakSilence()
+                           ? "\n[leak] alarm silenced — latch remains active until dry and cleared"
+                           : "\n[leak] no sump leak stands latched");
+        return;
+    }
+    if (rest == "clear" || rest == "clear force") {
+        const bool force = (rest == "clear force");
+        if (machineLeakClear(force)) {
+            Serial.printf("\n[leak] sump leak latch cleared%s\n", force ? " (forced)" : "");
+        } else {
+            Serial.println("\n[leak] refused — not latched, or sump sensor does not read dry (use 'leak clear force' on bench)");
+        }
+        return;
+    }
+    if (rest.startsWith("sim")) {
+        String sub = rest.substring(3);
+        sub.trim();
+        if (sub == "off") {
+            machineSimLeakClear();
+            Serial.println("\n[leak] simulation off — reading SIG-13 PCNT hardware again");
+            return;
+        }
+        if (sub == "dry") {
+            machineSimLeakFreq(300000, 200000);
+            printLeakStatus();
+            return;
+        }
+        if (sub == "leak") {
+            machineSimLeakFreq(300000, 120000);
+            printLeakStatus();
+            return;
+        }
+        if (sub == "flood" || sub == "deep-flood") {
+            machineSimLeakFreq(80000, 50000);
+            printLeakStatus();
+            return;
+        }
+        if (sub == "fault") {
+            machineSimLeakFreq(0, 0);
+            printLeakStatus();
+            return;
+        }
+        if (sub == "sel-fault") {
+            machineSimLeakFreq(300000, 285000);
+            printLeakStatus();
+            return;
+        }
+        if (sub.startsWith("freq ")) {
+            unsigned long r = 0, s = 0;
+            if (sscanf(sub.c_str() + 5, "%lu %lu", &r, &s) == 2) {
+                machineSimLeakFreq((uint32_t)r, (uint32_t)s);
+                printLeakStatus();
+                return;
+            }
+        }
+        Serial.println("\nusage: leak sim <dry|leak|flood|fault|sel-fault|off|freq <refHz> <senseHz>>");
+        return;
+    }
+    Serial.println("\nusage: leak [status|silence|clear [force]|sim <dry|leak|flood|fault|sel-fault|off|freq <r> <s>>]");
+}
+
+static void printFoamStatus() {
+    MachineProtection p;
+    machineProtection(p);
+    Serial.printf("\n[foam] status=%s%s, clean_cycles=%u, degraded_streak=%u\n",
+                  machineFoamStatusName(p.foamStatus),
+                  p.foamSimulated ? " [SIM]" : "",
+                  (unsigned)p.foamSamples, (unsigned)p.foamDegradedStreak);
+    Serial.printf("       baseline=%.2f C/hr, current=%.2f C/hr, ratio=%.2fx, last_off=%lu min\n",
+                  p.foamBaselineCPerHr, p.foamCurrentCPerHr, p.foamRatio,
+                  (unsigned long)(p.foamLastOffS / 60UL));
+    if (p.foamTracking) {
+        Serial.printf("       idle warm-up tracking: %lu s elapsed\n",
+                      (unsigned long)p.foamTrackingElapsedS);
+    }
+}
+
+static void cmdFoam(const String &line) {
+    String rest = line.length() > 4 ? line.substring(4) : String("");
+    rest.trim();
+    if (!rest.length() || rest == "status") {
+        printFoamStatus();
+        return;
+    }
+    if (rest == "reset") {
+        machineFoamReset();
+        printFoamStatus();
+        return;
+    }
+    if (rest.startsWith("sim")) {
+        String sub = rest.substring(3);
+        sub.trim();
+        if (sub == "off") {
+            machineSimFoamOff();
+            Serial.println("\n[foam] simulation off — restored live foam health state");
+            printFoamStatus();
+            return;
+        }
+        if (sub == "healthy") {
+            machineSimFoamPreset(false);
+            printFoamStatus();
+            return;
+        }
+        if (sub == "degraded") {
+            machineSimFoamPreset(true);
+            printFoamStatus();
+            return;
+        }
+        if (sub.startsWith("cycle ")) {
+            float rate = 0.0f;
+            unsigned long offS = 7200;
+            const int n = sscanf(sub.c_str() + 6, "%f %lu", &rate, &offS);
+            if (n >= 1 && machineSimFoamCycle(rate, (uint32_t)offS)) {
+                printFoamStatus();
+                return;
+            }
+            Serial.println("\n[foam] cycle refused — rate must be 0.01..50.0 C/hr");
+            return;
+        }
+        Serial.println("\nusage: foam sim <cycle <C/hr> [off_s]|healthy|degraded|off>");
+        return;
+    }
+    Serial.println("\nusage: foam [status|reset|sim <cycle <C/hr> [off_s]|healthy|degraded|off>]");
+}
+
 static void console(const String &line) {
     if (line == "help")        { help(); return; }
     if (line == "status")      { status(); return; }
     if (line == "link")        { linkReport(); faucetLinkReport(); return; }
     if (line == "thermal")     { oneWireDump(); return; }
     if (line == "notice" || line.startsWith("notice ")) { cmdNotice(line); return; }
+    if (line == "leak" || line.startsWith("leak "))     { cmdLeak(line); return; }
+    if (line == "foam" || line.startsWith("foam "))     { cmdFoam(line); return; }
+    if (line == "refill" || line == "refill status") {
+        MachineThermal t;
+        machineThermal(t);
+        MachineProtection p;
+        machineProtection(p);
+        Serial.printf("\n[refill] state=%s, pumped=%lu s, unexplained=%u/%u%s, dispensed=%lu mL (%s)\n",
+                      machineRefillStateName(t.refillState),
+                      (unsigned long)(t.refillPumpedMs / 1000UL),
+                      (unsigned)p.unexplainedCount,
+                      (unsigned)machine_policy::kUnexplainedRefillLimit,
+                      p.refillLocked ? " LOCKED" : "",
+                      (unsigned long)p.dispensedMl,
+                      p.refillArmed ? "armed" : "unarmed");
+        return;
+    }
+    if (line == "refill sim unexplained") {
+        const bool locked = machineSimUnexplainedRefill();
+        MachineProtection p;
+        machineProtection(p);
+        Serial.printf("\n[refill] simulated unexplained refill %u/%u — %s\n",
+                      (unsigned)p.unexplainedCount,
+                      (unsigned)machine_policy::kUnexplainedRefillLimit,
+                      locked ? "LOCKOUT LATCHED (V-K & refill pump locked)" : "counted (one more latches lockout)");
+        return;
+    }
+    if (line == "refill leak clear") {
+        Serial.println(machineRefillLeakClear()
+                           ? "\n[refill] unexplained-refill lockout cleared"
+                           : "\n[refill] no unexplained-refill lockout or count stands");
+        return;
+    }
     if (line == "refill clear") {
         Serial.println(machineRefillRetry() ? "\n[machine] refill latch cleared — trying again"
                                             : "\n[machine] no refill stands latched");
@@ -1216,6 +1556,18 @@ static void console(const String &line) {
     if (line == "move cancel") {
         Serial.println(machineMoveCancel() ? "\n[machine] the move is called off"
                                            : "\n[machine] the machine is not moving");
+        return;
+    }
+    if (line == "factory-reset") {
+        Serial.println("\nusage: factory-reset confirm");
+        Serial.println("  erases Wi-Fi, trusted phones, flavor names, custom logos, settings, cloud link & history");
+        Serial.println("  preserves cold-core foam calibration, refill state, sweep state & setting epoch");
+        return;
+    }
+    if (line == "factory-reset confirm") {
+        if (!factoryResetRequest("console")) {
+            Serial.printf("\nrefused — the machine is %s\n", machineStateName());
+        }
         return;
     }
     if (line == "hang") {
@@ -1549,9 +1901,10 @@ static void console(const String &line) {
         else if (page == "fill")     rail = UI_RAIL_FILL;
         else if (page == "clean")    rail = UI_RAIL_CLEAN;
         else if (page == "settings") rail = UI_RAIL_SETTINGS;
+        else if (page == "sensors")  rail = UI_RAIL_SENSORS;
         else if (page == "notice")   rail = UI_RAIL_NOTICE;
         if (rail == 0xFF) {
-            Serial.println("\nusage: ui <choose|prime|fill|clean|settings> [a|b] [go], ui notice [go|no]");
+            Serial.println("\nusage: ui <choose|prime|fill|clean|settings|sensors> [a|b] [go], ui notice [go|no]");
             return;
         }
         uint8_t channel = UI_CHANNEL_NONE;
@@ -1568,7 +1921,10 @@ static void console(const String &line) {
         const char *pressed =
             !act                               ? ""
             : rail == UI_RAIL_SETTINGS         ? ", and started the preview burst"
+            : rail == UI_RAIL_SENSORS          ? ""
             : rail != UI_RAIL_NOTICE           ? ", and pressed START"
+            : notice == NOTICE_LEAK            ? (act == UI_ACT_COMMIT ? ", and pressed Reset" : ", and pressed Silence alarm")
+            : notice == NOTICE_REFILL_LEAK     ? (act == UI_ACT_COMMIT ? ", and pressed Reset" : ", which answers only to Reset")
             : notice == NOTICE_NO_WATER        ? (act == UI_ACT_COMMIT ? ", and pressed Try again" : ", and pressed Not now")
             : notice == NOTICE_MOVE            ? (act == UI_ACT_DECLINE ? ", and pressed Cancel" : ", which answers only to Cancel")
             : notice == NOTICE_SWEEP_DONE      ? (act == UI_ACT_COMMIT ? ", and pressed OK" : ", which says Done and has no Skip")

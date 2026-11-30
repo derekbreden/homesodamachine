@@ -1,6 +1,10 @@
 #include <Arduino.h>
 
 #include "flavor.h"
+#include "foam_health_policy.h"
+#include "foam_store.h"
+#include "leak_policy.h"
+#include "leak_sensor.h"
 #include "machine.h"
 #include "cold_policy.h"
 #include "machine_policy.h"
@@ -48,6 +52,22 @@ static_assert(PRIME_OUTCOME_CANCELED ==
 static_assert(PRIME_OUTCOME_LEASE_EXPIRED ==
                   static_cast<uint8_t>(machine_policy::PrimeSessionOutcome::LeaseExpired),
               "prime session outcome drift: lease expired");
+static_assert(LEAK_ST_UNKNOWN == static_cast<uint8_t>(machine_policy::LeakState::Unknown),
+              "leak state drift: unknown");
+static_assert(LEAK_ST_DRY == static_cast<uint8_t>(machine_policy::LeakState::Dry),
+              "leak state drift: dry");
+static_assert(LEAK_ST_LEAK == static_cast<uint8_t>(machine_policy::LeakState::Leak),
+              "leak state drift: leak");
+static_assert(LEAK_ST_DEEP_FLOOD == static_cast<uint8_t>(machine_policy::LeakState::DeepFlood),
+              "leak state drift: deep flood");
+static_assert(LEAK_ST_SENSOR_FAULT == static_cast<uint8_t>(machine_policy::LeakState::SensorFault),
+              "leak state drift: sensor fault");
+static_assert(FOAM_ST_CALIBRATING == static_cast<uint8_t>(machine_policy::FoamStatus::Calibrating),
+              "foam status drift: calibrating");
+static_assert(FOAM_ST_HEALTHY == static_cast<uint8_t>(machine_policy::FoamStatus::Healthy),
+              "foam status drift: healthy");
+static_assert(FOAM_ST_DEGRADED == static_cast<uint8_t>(machine_policy::FoamStatus::Degraded),
+              "foam status drift: degraded");
 
 // ── The two flavor pumps ──────────────────────────────────────────────────
 struct PumpChannel { const char *who; int pin; const char *driver; const char *j13; };
@@ -112,6 +132,15 @@ static bool  simReedsOn = false;
 static bool  simCarbLow = false, simCarbHigh = false;
 
 static void refillStop(const char *why, machine_log::RefillEnd end, uint32_t now);
+static bool leakAlarmSounding();
+static void foamNoteDisturbance();
+static void foamObserveCold(uint32_t now, machine_policy::ColdState prev,
+                            machine_policy::ColdState next, float tankC, bool tankValid);
+static void unexplainedOnDispense(uint32_t pulses);
+static bool unexplainedOnRefillStart(bool cloTriggered, uint32_t now);
+static void unexplainedOnRefillComplete();
+static void unexplainedDisarm();
+static void leakService(uint32_t now);
 
 // ── Indicators ────────────────────────────────────────────────────────────
 // ERR hangs off 3V3, so LOW lights it; RUN and ACT run to GND and light HIGH.
@@ -227,7 +256,7 @@ static void gasService() {
             soundPlay(SND_ALARM);
         } else {
             Serial.println("\n[machine] gas clear");
-            if (soundPlaying() == SND_ALARM) soundStop();
+            if (soundPlaying() == SND_ALARM && !leakAlarmSounding()) soundStop();
         }
     }
     // The alarm loops forever, so re-asserting it costs nothing and covers a
@@ -485,7 +514,8 @@ static void endPumping(uint8_t primeState) {
 
 static void primeSafetyService(uint32_t now) {
     if (state != ST_PUMPING || hold != HOLD_PRIME) return;
-    if (primeIoFaulted || machineGasTripped() || !pcba::expanders().initialized()) {
+    if (primeIoFaulted || machineGasTripped() || machineLeakTripped() ||
+        !pcba::expanders().initialized()) {
         endPumping(PRIME_REFUSED);
         return;
     }
@@ -627,6 +657,7 @@ bool machineFillBegin(uint8_t channel, uint32_t plannedMs) {
     uint8_t refusal = FILL_OUTCOME_NONE;
     if (channel > 1 || state != ST_IDLE || movingNow()) refusal = FILL_OUTCOME_BUSY;
     else if (machineGasTripped())                       refusal = FILL_OUTCOME_GAS;
+    else if (machineLeakTripped())                      refusal = FILL_OUTCOME_FAULT;
     else if (!pcba::expanders().initialized())          refusal = FILL_OUTCOME_NO_IO;
     fillChannel   = channel & 1;
     fillPlannedMs = plannedMs ? plannedMs : machine_policy::kFillPlannedMs;
@@ -669,6 +700,7 @@ bool machineFillBegin(uint8_t channel, uint32_t plannedMs) {
     fillDrawing    = true;
     fillOutcome    = FILL_OUTCOME_NONE;
     state          = ST_FILLING;
+    foamNoteDisturbance();
     led(PIN_LED_ACT, true);
     char names[24];
     Serial.printf("\n[machine] fill %s: valves %s open, pump %s drawing for %lu ms "
@@ -987,6 +1019,7 @@ bool machineCleanBegin(uint8_t channel, uint8_t rounds, uint32_t stepPlannedMs) 
     uint8_t refusal = CLEAN_OUTCOME_NONE;
     if (channel > 1 || state != ST_IDLE || movingNow()) refusal = CLEAN_OUTCOME_BUSY;
     else if (machineGasTripped())                       refusal = CLEAN_OUTCOME_GAS;
+    else if (machineLeakTripped())                      refusal = CLEAN_OUTCOME_FAULT;
     else if (!pcba::expanders().initialized())          refusal = CLEAN_OUTCOME_NO_IO;
     cleanChannel        = channel & 1;
     cleanRounds         = rounds ? rounds : machine_policy::kCleanRounds;
@@ -1012,6 +1045,7 @@ bool machineCleanBegin(uint8_t channel, uint8_t rounds, uint32_t stepPlannedMs) 
     }
 
     state = ST_CLEANING;
+    foamNoteDisturbance();
     led(PIN_LED_ACT, true);
     cleanOutcome = CLEAN_OUTCOME_NONE;
     Serial.printf("\n[machine] clean %s: the funnel for %lu ms, then %u round%s, water fill %lu ms "
@@ -1272,6 +1306,7 @@ bool machineAirBegin(uint8_t mode, uint8_t channel, uint32_t stepPlannedMs) {
     if (mode > AIR_MODE_PURGE || channel > 1 || state != ST_IDLE || movingNow())
         refusal = AIR_OUTCOME_BUSY;
     else if (machineGasTripped())              refusal = AIR_OUTCOME_GAS;
+    else if (machineLeakTripped())             refusal = AIR_OUTCOME_FAULT;
     else if (!pcba::expanders().initialized()) refusal = AIR_OUTCOME_NO_IO;
     airMode           = mode > AIR_MODE_PURGE ? AIR_MODE_DRY : mode;
     airChannel        = channel & 1;
@@ -1295,6 +1330,7 @@ bool machineAirBegin(uint8_t mode, uint8_t channel, uint32_t stepPlannedMs) {
     }
 
     state = ST_AIRING;
+    foamNoteDisturbance();
     led(PIN_LED_ACT, true);
     airOutcome = AIR_OUTCOME_NONE;
     Serial.printf("\n[machine] %s: %u steps, the funnel dry and open to air\n",
@@ -1474,6 +1510,10 @@ static void pourService(uint32_t now) {
         // being emptied out, and is no part of the count.
         if (moveMode.moving()) moveMode.sample(n, carbonatorReading());
         else sweepSample(n, now);
+        if (n > 0 && !sweep.owed() && !moveMode.moving()) {
+            unexplainedOnDispense(n);
+            foamNoteDisturbance();
+        }
     }
     // A sweep that is owed has the meter: its pulses are gas, and no flavor follows them. A
     // machine that is moving has it too: what leaves goes down the sink.
@@ -1485,13 +1525,15 @@ static void pourService(uint32_t now) {
         return;
     }
     if (state != ST_IDLE && state != ST_POURING && state != ST_REFILLING) { pour.reset(); return; }
-    if (state == ST_IDLE && (machineGasTripped() || !pcba::expanders().initialized())) {
+    if (state == ST_IDLE &&
+        (machineGasTripped() || machineLeakTripped() || !pcba::expanders().initialized())) {
         pour.reset();
         return;
     }
-    if (state == ST_POURING && machineGasTripped()) {
+    if (state == ST_POURING && (machineGasTripped() || machineLeakTripped())) {
         pour.reset();
-        pourClose("gas alarm", machine_log::PourEnd::Gas);
+        pourClose(machineGasTripped() ? "gas alarm" : "sump leak",
+                  machineGasTripped() ? machine_log::PourEnd::Gas : machine_log::PourEnd::Stopped);
         return;
     }
     const uint8_t ratio = flavorRatio(state == ST_POURING ? pourChannel : flavorSelected());
@@ -1664,6 +1706,7 @@ static void coldService(uint32_t now) {
     if (machineGasTripped()) {
         if (compressorRelay) compressorRelaySet(false);
         cold.reset(now);
+        foamNoteDisturbance();
         return;
     }
 
@@ -1672,6 +1715,7 @@ static void coldService(uint32_t now) {
     if (!pcba::expanders().initialized()) {
         if (compressorRelay) compressorRelaySet(false);
         cold.reset(now);
+        foamNoteDisturbance();
         return;
     }
 
@@ -1682,6 +1726,7 @@ static void coldService(uint32_t now) {
     } else {
         oneWireRead(r.tankC, r.tankValid, r.coilC, r.coilValid);
     }
+    const machine_policy::ColdState prevCold = cold.state();
     cold.reading(r, now);
     if (compressorRelay && r.coilValid) {
         const int16_t coil = tenths(r.coilC, true);
@@ -1695,6 +1740,7 @@ static void coldService(uint32_t now) {
         case machine_policy::ColdAction::CompressorOff: compressorRelaySet(false); break;
         case machine_policy::ColdAction::None: break;
     }
+    foamObserveCold(now, prevCold, cold.state(), r.tankC, r.tankValid);
     if (cold.state() == machine_policy::ColdState::Off || cold.state() == machine_policy::ColdState::Freeze)
         startupCooling = false;
 
@@ -1790,6 +1836,7 @@ static void refillStop(const char *why, machine_log::RefillEnd end, uint32_t now
 // have lost. A sweep that is owed asks for the fill itself, when its lever is let go.
 static bool refillFilledKept = false;   // what the flash holds: a refill has ended at the high reed
 static bool startAskDue      = false;   // this start has not yet looked at the high reed
+static bool refillFromClo    = false;   // current campaign started from debounced CLO closing
 
 static void refillService(uint32_t now) {
     // Nothing else reads the reeds while ST_REFILLING stands.
@@ -1811,13 +1858,53 @@ static void refillService(uint32_t now) {
 
     machine_policy::RefillContext ctx;
     ctx.dispenseOpen = machineDispenseWindowOpen();
-    // No water goes in over air that a sweep has still to take out, and none into a tank
-    // that is being emptied for a move.
+    // No water goes in over air that a sweep has still to take out, none into a tank
+    // that is being emptied for a move, and none while sump leak or unexplained-refill
+    // lockout stands latched.
     ctx.machineIdle  = (state == ST_IDLE || state == ST_REFILLING) &&
-                       !machineGasTripped() && pcba::expanders().initialized() && !sweep.owed() &&
-                       !moveMode.moving();
+                       !machineGasTripped() && !machineLeakTripped() &&
+                       !machineRefillLeakLocked() && pcba::expanders().initialized() &&
+                       !sweep.owed() && !moveMode.moving();
 
+    const machine_policy::RefillState beforeState = refill.state();
     const machine_policy::RefillAction action = refill.service(now, ctx);
+    if (beforeState == machine_policy::RefillState::Idle &&
+        refill.state() != machine_policy::RefillState::Idle) {
+        refillFromClo = true;
+    }
+
+    switch (action) {
+        case machine_policy::RefillAction::Start:
+            foamNoteDisturbance();
+            if (unexplainedOnRefillStart(refillFromClo, now)) {
+                refill.reset(now);
+                refillFromClo = false;
+            } else {
+                refillStart(now);
+            }
+            break;
+        case machine_policy::RefillAction::Stop: {
+            const machine_log::RefillEnd end =
+                refill.state() == machine_policy::RefillState::Timeout ? machine_log::RefillEnd::Timeout
+                : (rd.valid && rd.highClosed)                          ? machine_log::RefillEnd::Full
+                                                                       : machine_log::RefillEnd::Held;
+            refillStop("the policy stood it down", end, now);
+            if (end == machine_log::RefillEnd::Full) {
+                refillFromClo = false;
+                unexplainedOnRefillComplete();
+                // A reading put in from the console is not the water, and fills no tank.
+                if (!simReedsOn && !refillFilledKept) {
+                    refillFilledKept = true;
+                    refillFilledSave(true);
+                }
+            }
+            // The machine has stopped making soda and will not start again by itself.
+            if (end == machine_log::RefillEnd::Timeout) soundPlay(SND_FAULT);
+            break;
+        }
+        case machine_policy::RefillAction::None:  break;
+    }
+    if (refill.state() == machine_policy::RefillState::Idle) refillFromClo = false;
 
     // The flash follows the ask and the pumping time spent on it, so a power cut loses
     // neither. A reading put in from the console is not the water, and what it asks for is
@@ -1831,26 +1918,6 @@ static void refillService(uint32_t now) {
             refillSpentKept = refill.keptMs();
             refillSpentSave(refillSpentKept);
         }
-    }
-
-    switch (action) {
-        case machine_policy::RefillAction::Start: refillStart(now); break;
-        case machine_policy::RefillAction::Stop: {
-            const machine_log::RefillEnd end =
-                refill.state() == machine_policy::RefillState::Timeout ? machine_log::RefillEnd::Timeout
-                : (rd.valid && rd.highClosed)                          ? machine_log::RefillEnd::Full
-                                                                       : machine_log::RefillEnd::Held;
-            refillStop("the policy stood it down", end, now);
-            // A reading put in from the console is not the water, and fills no tank.
-            if (end == machine_log::RefillEnd::Full && !simReedsOn && !refillFilledKept) {
-                refillFilledKept = true;
-                refillFilledSave(true);
-            }
-            // The machine has stopped making soda and will not start again by itself.
-            if (end == machine_log::RefillEnd::Timeout) soundPlay(SND_FAULT);
-            break;
-        }
-        case machine_policy::RefillAction::None:  break;
     }
 }
 
@@ -1972,6 +2039,8 @@ void machineSimClear() {
         refill.reset(millis());
     }
     simReedsOn = false;
+    machineSimLeakClear();
+    machineSimFoamOff();
 }
 
 bool machineRefillRetry() { return refill.clear(millis()); }
@@ -1986,6 +2055,8 @@ static uint8_t  noticeHoldKinds   = 0;
 static uint32_t noticeHoldSinceMs = 0;
 
 uint8_t machineNoticeStanding() {
+    if (machineLeakTripped()) return NOTICE_LEAK;
+    if (machineRefillLeakLocked()) return NOTICE_REFILL_LEAK;
     if (moveMode.moving()) return NOTICE_MOVE;
     // A sweep forgotten with the lever down is nothing to tell anyone: it only keeps the meter.
     if (!sweepNoFill) {
@@ -2026,6 +2097,7 @@ void machineSweep(MachineSweep &s) {
 
 void machineSweepOwe() {
     machineRefillForget();
+    unexplainedDisarm();
     sweep.owe();
     sweepBeganMs = 0;
     sweepDoneMs  = 0;
@@ -2083,6 +2155,7 @@ bool machineMoveBegin() {
     // has had none added. One that is running is stood down by its own gate on the next pass,
     // and stays owed.
     moveMode.begin(refill.owed() && refill.pumpedMs(millis()) == 0);
+    unexplainedDisarm();
     moveKeep(true);
     return true;
 }
@@ -2241,10 +2314,12 @@ static void selfTestService(uint32_t now) {
 }
 
 bool machineSelfTestBegin() {
-    if (state != ST_IDLE || movingNow() || machineGasTripped() || !pcba::expanders().initialized()) {
+    if (state != ST_IDLE || movingNow() || machineGasTripped() || machineLeakTripped() ||
+        !pcba::expanders().initialized()) {
         soundPlay(SND_REFUSE);
         return false;
     }
+    foamNoteDisturbance();
     selfTestStep    = 0;
     selfTestPhaseMs = 0;
     selfTestStarted = false;
@@ -2263,6 +2338,384 @@ void machineSelfTestStop() {
     if (state != ST_SELFTEST) return;
     if (selfTestOn) selfTestParkStep(selfTestStep);
     selfTestEnd("stopped on request");
+}
+
+// ── Leak protection, unexplained refills & cold-core foam health ──────────
+static machine_policy::LeakMonitor            leakMonitor;
+static machine_policy::UnexplainedRefillWatch unexplainedRefill;
+static machine_policy::FoamHealth             foamHealth;
+
+static bool     leakSilenced    = false;
+static bool     leakFaultSeen   = false;
+static NoteGate leakFaultGate   = {};
+static bool     simLeakOn       = false;
+static uint32_t simLeakRefHz    = 0;
+static uint32_t simLeakSenseHz  = 0;
+static uint32_t simLeakNextMs   = 0;
+static bool     simUnexpOn      = false;
+static bool     simFoamOn       = false;
+static machine_policy::FoamSnapshot foamBackup;
+static machine_policy::FoamStatus   foamStatusSeen = machine_policy::FoamStatus::Calibrating;
+
+static bool leakAlarmSounding() {
+    return leakMonitor.tripped() && !leakSilenced;
+}
+
+static void foamNoteDisturbance() {
+    if (!simFoamOn) foamHealth.onDisturbance();
+}
+
+static void foamLogTransition(machine_policy::FoamStatus next) {
+    if (next == foamStatusSeen) return;
+    const machine_policy::FoamStatus prev = foamStatusSeen;
+    foamStatusSeen = next;
+    if (simFoamOn) return;
+    machine_log::FoamLogDetail detail = machine_log::FoamLogDetail::Calibrated;
+    if (next == machine_policy::FoamStatus::Degraded) {
+        detail = machine_log::FoamLogDetail::Degraded;
+    } else if (next == machine_policy::FoamStatus::Healthy &&
+               prev == machine_policy::FoamStatus::Degraded) {
+        detail = machine_log::FoamLogDetail::Recovered;
+    } else if (next == machine_policy::FoamStatus::Healthy) {
+        detail = machine_log::FoamLogDetail::Calibrated;
+    } else {
+        return;
+    }
+    recorderNote(machine_log::Kind::Foam, static_cast<uint8_t>(detail),
+                 foamHealth.lastOffS(), foamHealth.sampleCount(),
+                 static_cast<int16_t>(foamHealth.currentRateX100()),
+                 static_cast<int16_t>(foamHealth.baselineRateX100()));
+}
+
+static void foamObserveCold(uint32_t now, machine_policy::ColdState prev,
+                            machine_policy::ColdState next, float tankC, bool tankValid) {
+    if (simFoamOn) return;
+
+    // Evaluate passive warm-up while compressor was OFF before a new On/Holding transition.
+    if (prev == machine_policy::ColdState::Off) {
+        if (state != ST_IDLE) {
+            foamHealth.onDisturbance();
+        } else if (foamHealth.onTankReading(now, tankC, tankValid)) {
+            Serial.printf("\n[machine] foam: clean idle cycle #%u — %.2f C/hr (off %lu min), %s",
+                          (unsigned)foamHealth.sampleCount(), foamHealth.currentRate(),
+                          (unsigned long)(foamHealth.lastOffS() / 60), foamHealth.statusName());
+            if (foamHealth.calibrated()) {
+                Serial.printf(" (base %.2f C/hr, %.2fx)", foamHealth.baselineRate(), foamHealth.ratio());
+            }
+            Serial.println("");
+            foamLogTransition(foamHealth.status());
+        }
+    }
+
+    if (next == machine_policy::ColdState::Off && prev != machine_policy::ColdState::Off &&
+        !compressorRelay && state == ST_IDLE) {
+        foamHealth.onCompressorOff(now, tankC, tankValid);
+    } else if (next != machine_policy::ColdState::Off) {
+        foamHealth.onDisturbance();
+    }
+}
+
+static void unexplainedOnDispense(uint32_t pulses) {
+    unexplainedRefill.onDispensePulses(pulses);
+}
+
+static bool unexplainedOnRefillStart(bool cloTriggered, uint32_t now) {
+    (void)now;
+    const bool wasLocked = unexplainedRefill.locked();
+    const bool locked = unexplainedRefill.onRefillStarting(cloTriggered);
+    if (locked && !wasLocked) {
+        Serial.printf("\n[machine] UNEXPLAINED REFILL LOCKOUT — %u consecutive refills with %lu mL dispensed; V-K & refill pump locked\n",
+                      (unsigned)unexplainedRefill.unexplainedCount(),
+                      (unsigned long)unexplainedRefill.dispensedMl());
+        recorderNote(machine_log::Kind::Leak,
+                     static_cast<uint8_t>(machine_log::LeakLogDetail::RefillLocked),
+                     unexplainedRefill.unexplainedCount(), unexplainedRefill.dispensedMl());
+        soundPlay(SND_FAULT);
+    }
+    return locked;
+}
+
+static void unexplainedOnRefillComplete() {
+    unexplainedRefill.onRefillCompleted();
+}
+
+static void unexplainedDisarm() {
+    unexplainedRefill.disarm();
+}
+
+static void leakShutdownActuators(uint32_t now) {
+    // Cut refill pump & V-K first, then halt any active liquid operation immediately.
+    if (refillRelay) {
+        relayDrive(PIN_RELAY_REFILL, false);
+        refillRelay = false;
+    }
+    if (state == ST_REFILLING) {
+        refillStop("sump leak detected", machine_log::RefillEnd::Stopped, now);
+    } else if (state == ST_POURING) {
+        pour.reset();
+        flowSimUntilMs = 0;
+        pourClose("sump leak detected", machine_log::PourEnd::Stopped);
+    } else if (state == ST_FILLING) {
+        fillEnd(FILL_OUTCOME_FAULT, now);
+        fillParked();
+    } else if (state == ST_CLEANING) {
+        cleanParked(CLEAN_OUTCOME_FAULT);
+    } else if (state == ST_AIRING) {
+        airParked(AIR_OUTCOME_FAULT);
+    } else if (state == ST_SELFTEST) {
+        if (selfTestOn) selfTestParkStep(selfTestStep);
+        selfTestEnd("stopped by sump leak");
+    } else if (state == ST_PUMPING) {
+        endPumping(PRIME_REFUSED);
+    }
+    pumpPark(0);
+    pumpPark(1);
+    if (pcba::expanders().initialized()) {
+        if (!applyOutputs(0)) pcba::expanders().parkAll();
+    }
+    refill.reset(now);
+    refillFromClo = false;
+}
+
+static void leakService(uint32_t now) {
+    uint32_t refHz = 0, senseHz = 0;
+    bool haveSample = false;
+
+    if (simLeakOn) {
+        if ((int32_t)(now - simLeakNextMs) >= 0) {
+            simLeakNextMs = now + 500;
+            refHz   = simLeakRefHz;
+            senseHz = simLeakSenseHz;
+            haveSample = true;
+        }
+    } else {
+        haveSample = leakSensorService(now, refHz, senseHz);
+    }
+
+    if (haveSample) {
+        const bool wasTripped = leakMonitor.tripped();
+        const machine_policy::LeakState prevState = leakMonitor.state();
+        leakMonitor.sample(refHz, senseHz);
+
+        const bool nowTripped = leakMonitor.tripped();
+        const machine_policy::LeakState curState = leakMonitor.state();
+
+        if (nowTripped && (!wasTripped || curState != prevState)) {
+            leakSilenced = false;
+            const bool deep = curState == machine_policy::LeakState::DeepFlood;
+            Serial.printf("\n[machine] %s — closing V-K and parking all valves/pumps (ref=%lu Hz, sense=%lu Hz, ratio=%.3f)\n",
+                          deep ? "SUMP DEEP FLOOD DETECTED" : "SUMP LEAK DETECTED",
+                          (unsigned long)refHz, (unsigned long)senseHz, leakMonitor.ratio());
+            leakShutdownActuators(now);
+            recorderNote(machine_log::Kind::Leak,
+                         static_cast<uint8_t>(deep ? machine_log::LeakLogDetail::DeepFloodTrip
+                                                   : machine_log::LeakLogDetail::SumpTrip),
+                         refHz, senseHz, static_cast<int16_t>(leakMonitor.ratioX1000()));
+            soundPlay(SND_ALARM);
+        }
+
+        const bool nowFault = leakMonitor.sensorFault();
+        if (nowFault != leakFaultSeen) {
+            leakFaultSeen = nowFault;
+            if (nowFault && !simLeakOn) {
+                leakFaultGate.changes++;
+            }
+        }
+    }
+
+    if (leakAlarmSounding()) {
+        soundPlay(SND_ALARM);
+    }
+
+    if (!simLeakOn && leakFaultSeen && noteDue(leakFaultGate, now)) {
+        recorderNote(machine_log::Kind::Leak,
+                     static_cast<uint8_t>(machine_log::LeakLogDetail::SensorFault),
+                     leakMonitor.lastRefHz(), leakMonitor.lastSenseHz(),
+                     static_cast<int16_t>(leakMonitor.ratioX1000()));
+        leakFaultGate.changes = 0;
+    }
+}
+
+void machinePersistService(bool mayWrite) {
+    if (!mayWrite) return;
+
+    if (!simFoamOn && foamHealth.dirty()) {
+        machine_policy::FoamSnapshot snap;
+        foamHealth.snapshot(snap);
+        foamStoreSave(snap);
+        foamHealth.markSaved();
+    }
+
+    if (!simReedsOn && !simUnexpOn && unexplainedRefill.dirty()) {
+        refillUnexplainedSave(unexplainedRefill.unexplainedCount());
+        refillLeakLockSave(unexplainedRefill.locked());
+        unexplainedRefill.markSaved();
+    }
+}
+
+void machineProtection(MachineProtection &out) {
+    out = {};
+    out.leakState           = static_cast<uint8_t>(leakMonitor.state());
+    out.leakLatched         = leakMonitor.tripped();
+    out.leakLiveDry         = leakMonitor.liveDry();
+    out.leakLiveWet         = leakMonitor.liveWet();
+    out.leakSilenced        = leakSilenced;
+    out.leakSimulated       = simLeakOn;
+    out.leakRefHz           = leakMonitor.lastRefHz();
+    out.leakSenseHz         = leakMonitor.lastSenseHz();
+    out.leakRatioX1000      = leakMonitor.ratioX1000();
+    out.leakLastSample      = static_cast<uint8_t>(leakMonitor.lastSample());
+
+    out.refillArmed         = unexplainedRefill.armed();
+    out.refillLocked        = unexplainedRefill.locked();
+    out.unexplainedCount    = unexplainedRefill.unexplainedCount();
+    out.dispensedPulses     = unexplainedRefill.dispensedPulses();
+    out.dispensedMl         = unexplainedRefill.dispensedMl();
+
+    out.foamStatus          = static_cast<uint8_t>(foamHealth.status());
+    out.foamSimulated       = simFoamOn;
+    out.foamTracking        = foamHealth.tracking();
+    out.foamTrackingElapsedS = foamHealth.trackingElapsedS(millis());
+    out.foamBaselineCPerHr  = foamHealth.baselineRate();
+    out.foamCurrentCPerHr   = foamHealth.currentRate();
+    out.foamRatio           = foamHealth.ratio();
+    out.foamBaselineX100    = foamHealth.baselineRateX100();
+    out.foamCurrentX100     = foamHealth.currentRateX100();
+    out.foamRatioX100       = foamHealth.ratioX100();
+    out.foamSamples         = foamHealth.sampleCount();
+    out.foamDegradedStreak  = foamHealth.degradedStreak();
+    out.foamLastOffS        = foamHealth.lastOffS();
+}
+
+bool machineLeakTripped()      { return leakMonitor.tripped(); }
+bool machineRefillLeakLocked() { return unexplainedRefill.locked(); }
+bool machineFoamDegraded()     { return foamHealth.degraded(); }
+
+bool machineLeakSilence() {
+    if (!leakMonitor.tripped()) return false;
+    leakSilenced = true;
+    if (soundPlaying() == SND_ALARM && !gasTrip) soundStop();
+    Serial.println("\n[machine] sump leak alarm silenced (latch remains active until dry and reset)");
+    return true;
+}
+
+bool machineLeakClear(bool force) {
+    if (!leakMonitor.clear(force)) {
+        soundPlay(SND_REFUSE);
+        return false;
+    }
+    leakSilenced = false;
+    if (soundPlaying() == SND_ALARM && !gasTrip) soundStop();
+    recorderNote(machine_log::Kind::Leak,
+                 static_cast<uint8_t>(machine_log::LeakLogDetail::SumpCleared),
+                 leakMonitor.lastRefHz(), leakMonitor.lastSenseHz(),
+                 static_cast<int16_t>(leakMonitor.ratioX1000()));
+    soundPlay(SND_ACK);
+    Serial.printf("\n[machine] sump leak latch cleared%s\n", force ? " (forced)" : "");
+    return true;
+}
+
+bool machineRefillLeakClear() {
+    if (!unexplainedRefill.clearLockout()) {
+        soundPlay(SND_REFUSE);
+        return false;
+    }
+    simUnexpOn = false;
+    recorderNote(machine_log::Kind::Leak,
+                 static_cast<uint8_t>(machine_log::LeakLogDetail::RefillCleared),
+                 0, 0);
+    soundPlay(SND_ACK);
+    Serial.println("\n[machine] unexplained-refill lockout cleared");
+    return true;
+}
+
+void machineFoamReset() {
+    if (simFoamOn) {
+        simFoamOn = false;
+        foamHealth.load(foamBackup);
+    }
+    foamHealth.reset();
+    foamStatusSeen = foamHealth.status();
+    recorderNote(machine_log::Kind::Foam,
+                 static_cast<uint8_t>(machine_log::FoamLogDetail::Reset), 0, 0);
+    Serial.println("\n[machine] foam health baseline reset — calibrating over next 5 clean idle cycles");
+}
+
+const char *machineLeakStateName(uint8_t leakState) {
+    return machine_policy::leakStateName(static_cast<machine_policy::LeakState>(leakState));
+}
+
+const char *machineFoamStatusName(uint8_t foamStatus) {
+    return machine_policy::foamStatusName(static_cast<machine_policy::FoamStatus>(foamStatus));
+}
+
+void machineSimLeakFreq(uint32_t refHz, uint32_t senseHz) {
+    simLeakOn      = true;
+    simLeakRefHz   = refHz;
+    simLeakSenseHz = senseHz;
+    simLeakNextMs  = millis();
+    // Feed immediately so single-step bench tests see the transition promptly.
+    for (uint8_t i = 0; i < machine_policy::kLeakConfirmSamples; i++) {
+        simLeakNextMs = millis();
+        leakService(millis());
+    }
+}
+
+void machineSimLeakClear() {
+    simLeakOn = false;
+}
+
+bool machineSimUnexplainedRefill() {
+    simUnexpOn = true;
+    const bool wasLocked = unexplainedRefill.locked();
+    const bool locked = unexplainedRefill.simulateUnexplained();
+    if (locked && !wasLocked) {
+        if (state == ST_REFILLING) {
+            refillStop("unexplained refill lockout", machine_log::RefillEnd::Stopped, millis());
+        }
+        refill.reset(millis());
+        refillFromClo = false;
+        recorderNote(machine_log::Kind::Leak,
+                     static_cast<uint8_t>(machine_log::LeakLogDetail::RefillLocked),
+                     unexplainedRefill.unexplainedCount(), unexplainedRefill.dispensedMl());
+        soundPlay(SND_FAULT);
+    }
+    return locked;
+}
+
+static void foamEnterSim() {
+    if (!simFoamOn) {
+        foamHealth.snapshot(foamBackup);
+        simFoamOn = true;
+    }
+}
+
+bool machineSimFoamCycle(float rateCPerHr, uint32_t offSeconds) {
+    foamEnterSim();
+    const bool ok = foamHealth.recordCleanCycle(rateCPerHr, offSeconds);
+    foamStatusSeen = foamHealth.status();
+    return ok;
+}
+
+void machineSimFoamPreset(bool degraded) {
+    foamEnterSim();
+    foamHealth.reset();
+    for (uint8_t i = 0; i < machine_policy::kFoamBaselineSamples; i++) {
+        foamHealth.recordCleanCycle(0.45f, 16000);
+    }
+    if (degraded) {
+        for (uint8_t i = 0; i < machine_policy::kFoamRollingWindow + machine_policy::kFoamDegradedConfirm; i++) {
+            foamHealth.recordCleanCycle(1.15f, 6260);
+        }
+    }
+    foamStatusSeen = foamHealth.status();
+}
+
+void machineSimFoamOff() {
+    if (!simFoamOn) return;
+    simFoamOn = false;
+    foamHealth.load(foamBackup);
+    foamStatusSeen = foamHealth.status();
 }
 
 // ── Setup and service ─────────────────────────────────────────────────────
@@ -2306,6 +2759,27 @@ void machineBegin() {
     }
     refillFilledKept = refillFilledLoad();
     startAskDue      = refillFilledKept;
+    refillFromClo    = false;
+    {
+        const uint8_t unexpCount = refillUnexplainedLoad();
+        const bool    leakLocked = refillLeakLockLoad();
+        const bool    armed      = refillFilledKept && !sweep.owed() && !moveMode.moving() && !refillOwedKept;
+        unexplainedRefill.load(unexpCount, leakLocked, armed);
+        simUnexpOn = false;
+    }
+    {
+        machine_policy::FoamSnapshot snap;
+        foamStoreLoad(snap);
+        foamHealth.load(snap);
+        foamStatusSeen = foamHealth.status();
+        simFoamOn = false;
+    }
+    leakMonitor.reset();
+    leakSilenced  = false;
+    leakFaultSeen = false;
+    leakFaultGate = {};
+    simLeakOn     = false;
+    leakSensorBegin();
     // A bench's hold is the bench's to renew: a board that restarts starts with none.
     noticeHoldKinds = 0;
     compressorRelay = false;
@@ -2386,6 +2860,7 @@ void machineService() {
     heartbeat();
     gasService();
     const uint32_t now = millis();
+    leakService(now);
     primeSessionLeaseService(now);
     primeSafetyService(now);
     fillService(now);
@@ -2439,6 +2914,7 @@ static bool claimPump(uint8_t channel, PumpHold why, uint32_t requestedMs = 0,
     if (channel > 1)         return false;
     if (state != ST_IDLE)    return false;   // one operation at a time is the interlock
     if (movingNow())         return false;   // and a machine that is moving starts none
+    if (machineLeakTripped()) return false;
     if (why == HOLD_PRIME) {
         if (machineGasTripped() || !pcba::expanders().initialized() || !readReeds())
             return false;
@@ -2453,6 +2929,7 @@ static bool claimPump(uint8_t channel, PumpHold why, uint32_t requestedMs = 0,
         if (why == HOLD_PRIME && !applyOutputs(0)) pcba::expanders().parkAll();
         return false;
     }
+    foamNoteDisturbance();
 
     const uint32_t now = millis();
     if (why == HOLD_PRIME) {

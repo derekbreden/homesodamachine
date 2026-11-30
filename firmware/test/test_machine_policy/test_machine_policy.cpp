@@ -1,6 +1,7 @@
 #include <unity.h>
 
 #include "machine_policy.h"
+#include "leak_policy.h"
 #include "proto_msg.h"
 #include "j9_query_policy.h"
 #include "ratio_session_policy.h"
@@ -939,6 +940,119 @@ void test_prime_session_wire_contract_has_dedicated_ids_and_exact_layouts() {
         static_cast<uint8_t>(PrimeSessionOutcome::LeaseExpired));
 }
 
+void test_leak_sample_classification_covers_every_hsm0589_band() {
+    // Dry nominal: R2=200k / R1=300k => ratio 0.667 inside [0.60, 0.74].
+    TEST_ASSERT_EQUAL(LeakSampleKind::Dry, classifyLeakSample(300000, 200000));
+    TEST_ASSERT_EQUAL(LeakSampleKind::Dry, classifyLeakSample(250000, 150000));   // 0.600
+    TEST_ASSERT_EQUAL(LeakSampleKind::Dry, classifyLeakSample(400000, 296000));   // 0.740
+
+    // Marginal hysteresis bands: [0.55, 0.60) and (0.74, 0.85].
+    TEST_ASSERT_EQUAL(LeakSampleKind::Marginal, classifyLeakSample(300000, 174000));  // 0.580
+    TEST_ASSERT_EQUAL(LeakSampleKind::Marginal, classifyLeakSample(300000, 240000));  // 0.800
+
+    // Wet leak: ratio < 0.55.
+    TEST_ASSERT_EQUAL(LeakSampleKind::Wet, classifyLeakSample(300000, 162000));   // 0.540
+    TEST_ASSERT_EQUAL(LeakSampleKind::Wet, classifyLeakSample(300000, 90000));    // 0.300
+
+    // Deep flood: 0 < f_ref < 120 kHz, even if f_sense collapses or matches f_ref.
+    TEST_ASSERT_EQUAL(LeakSampleKind::DeepFlood, classifyLeakSample(119999, 80000));
+    TEST_ASSERT_EQUAL(LeakSampleKind::DeepFlood, classifyLeakSample(60000, 60000));
+    TEST_ASSERT_EQUAL(LeakSampleKind::DeepFlood, classifyLeakSample(40000, 0));
+
+    // Sensor faults: unplugged (0 Hz), SEL open/short (ratio > 0.85), or noise > 2 MHz.
+    TEST_ASSERT_EQUAL(LeakSampleKind::SensorFault, classifyLeakSample(0, 0));
+    TEST_ASSERT_EQUAL(LeakSampleKind::SensorFault, classifyLeakSample(300000, 0));
+    TEST_ASSERT_EQUAL(LeakSampleKind::SensorFault, classifyLeakSample(300000, 258000));  // 0.860
+    TEST_ASSERT_EQUAL(LeakSampleKind::SensorFault, classifyLeakSample(300000, 300000));  // 1.000 SEL stuck LOW
+    TEST_ASSERT_EQUAL(LeakSampleKind::SensorFault, classifyLeakSample(2100000, 1400000));
+}
+
+void test_leak_monitor_debounces_latches_and_requires_dry_to_clear() {
+    LeakMonitor m;
+    TEST_ASSERT_EQUAL(LeakState::Unknown, m.state());
+    TEST_ASSERT_FALSE(m.tripped());
+
+    // 3 consecutive dry readings confirm Dry.
+    m.sample(300000, 200000);
+    m.sample(300000, 200000);
+    TEST_ASSERT_EQUAL(LeakState::Unknown, m.state());
+    m.sample(300000, 200000);
+    TEST_ASSERT_EQUAL(LeakState::Dry, m.state());
+    TEST_ASSERT_TRUE(m.liveDry());
+    TEST_ASSERT_EQUAL_UINT16(667, m.ratioX1000());
+
+    // Two wet glitches broken by a dry sample do not latch.
+    m.sample(300000, 120000);
+    m.sample(300000, 120000);
+    TEST_ASSERT_FALSE(m.tripped());
+    m.sample(300000, 200000);
+    TEST_ASSERT_FALSE(m.tripped());
+    TEST_ASSERT_EQUAL_UINT8(0, m.wetStreak());
+
+    // Three consecutive wet readings confirm and latch Leak.
+    m.sample(300000, 120000);
+    m.sample(300000, 120000);
+    TEST_ASSERT_FALSE(m.tripped());
+    m.sample(300000, 120000);
+    TEST_ASSERT_TRUE(m.tripped());
+    TEST_ASSERT_EQUAL(LeakState::Leak, m.state());
+    TEST_ASSERT_TRUE(m.liveWet());
+    TEST_ASSERT_FALSE(m.liveDry());
+
+    // Cannot clear while still wet; escalates to DeepFlood if reference comb submerges.
+    TEST_ASSERT_FALSE(m.clear(false));
+    m.sample(80000, 40000);
+    m.sample(80000, 40000);
+    m.sample(80000, 40000);
+    TEST_ASSERT_EQUAL(LeakState::DeepFlood, m.state());
+    // Wet readings do not downgrade a latched DeepFlood.
+    m.sample(300000, 120000);
+    m.sample(300000, 120000);
+    m.sample(300000, 120000);
+    TEST_ASSERT_EQUAL(LeakState::DeepFlood, m.state());
+
+    // Unplugging the stick while latched keeps the latch active and refuses normal clear.
+    m.sample(0, 0);
+    m.sample(0, 0);
+    m.sample(0, 0);
+    TEST_ASSERT_TRUE(m.tripped());
+    TEST_ASSERT_FALSE(m.clear(false));
+
+    // Drying out needs 3 confirmed dry readings before clear(false) succeeds.
+    m.sample(300000, 200000);
+    m.sample(300000, 200000);
+    TEST_ASSERT_FALSE(m.clear(false));
+    m.sample(300000, 200000);
+    TEST_ASSERT_TRUE(m.liveDry());
+    TEST_ASSERT_TRUE(m.tripped());  // still latched until explicit clear
+    TEST_ASSERT_TRUE(m.clear(false));
+    TEST_ASSERT_FALSE(m.tripped());
+    TEST_ASSERT_EQUAL(LeakState::Dry, m.state());
+}
+
+void test_leak_monitor_unplugged_reports_sensor_fault_without_tripping() {
+    LeakMonitor m;
+    for (int i = 0; i < 5; ++i) m.sample(0, 0);
+    TEST_ASSERT_EQUAL(LeakState::SensorFault, m.state());
+    TEST_ASSERT_TRUE(m.sensorFault());
+    TEST_ASSERT_FALSE(m.tripped());
+    TEST_ASSERT_FALSE(m.clear(true));  // nothing latched
+
+    // Force-clear works on a latched wet state (bench utility).
+    for (int i = 0; i < 3; ++i) m.sample(300000, 110000);
+    TEST_ASSERT_TRUE(m.tripped());
+    TEST_ASSERT_TRUE(m.clear(true));
+    TEST_ASSERT_FALSE(m.tripped());
+}
+
+void test_protection_wire_contract_has_dedicated_ids_and_exact_layouts() {
+    TEST_ASSERT_EQUAL_UINT8(0x8B, MSG_PROTECTION_REQ);
+    TEST_ASSERT_EQUAL_UINT8(0x8C, MSG_RESP_PROTECTION);
+    TEST_ASSERT_EQUAL_UINT8(0x8D, MSG_LEAK_CLEAR);
+    TEST_ASSERT_EQUAL_UINT32(1, sizeof(LeakClearPayload));
+    TEST_ASSERT_EQUAL_UINT32(26, sizeof(ProtectionPayload));
+}
+
 }  // namespace
 
 void setUp() {}
@@ -1321,5 +1435,9 @@ int main(int, char **) {
     RUN_TEST(test_cancel_while_running_stays_off_after_physical_stop_completes);
     RUN_TEST(test_prime_session_lease_is_exact_and_rollover_safe);
     RUN_TEST(test_prime_session_wire_contract_has_dedicated_ids_and_exact_layouts);
+    RUN_TEST(test_leak_sample_classification_covers_every_hsm0589_band);
+    RUN_TEST(test_leak_monitor_debounces_latches_and_requires_dry_to_clear);
+    RUN_TEST(test_leak_monitor_unplugged_reports_sensor_fault_without_tripping);
+    RUN_TEST(test_protection_wire_contract_has_dedicated_ids_and_exact_layouts);
     return UNITY_END();
 }

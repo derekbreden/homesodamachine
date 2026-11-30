@@ -28,7 +28,11 @@ uint32_t flavorRevision();
 // RAM replicas applied only by the main-board settings authority. Persistence
 // and stamps belong to that authority, including physical-display changes.
 void flavorApplySettings(uint8_t selected, uint8_t r0, uint8_t r1, uint8_t a0, uint8_t a1);
+void flavorApplyNames(const uint8_t *n0, uint8_t l0, const uint8_t *n1, uint8_t l1);
 void flavorSettingsDurabilityChanged();
+
+// Optional custom drink name per channel (empty "" by default).
+const char *flavorName(uint8_t channel);
 
 // Which logo a channel wears, and the pair as a whole. A set naming a logo no
 // image carries artwork for is refused rather than clamped.

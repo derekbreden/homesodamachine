@@ -31,3 +31,6 @@ void recorderPrint(uint32_t count);
 
 // Where the ring stands: its size, the next entry's number, what is waiting and what was lost.
 void recorderReport();
+
+// Factory reset: erase the entire spiffs history partition in WDT-fed chunks and reset ring state.
+bool recorderEraseAll();

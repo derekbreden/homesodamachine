@@ -1,5 +1,6 @@
 #include <Arduino.h>
 #include <Preferences.h>
+#include <string.h>
 
 #include "flavor.h"
 #include "flavor_selection.h"
@@ -30,6 +31,9 @@ uint32_t artPersistDueMs = 0;
 uint8_t ratio[2] = {FLAVOR_RATIO_DEFAULT, FLAVOR_RATIO_DEFAULT};
 bool ratioDirty = false;
 uint32_t ratioPersistDueMs = 0;
+
+// Optional user-assigned drink name per channel (empty by default).
+char customName[2][FLAVOR_NAME_MAX + 1] = {{}, {}};
 
 // The Ratio page open on the machine display, and so on the faucet. Kept in RAM: a restart
 // closes it, and the machine display's next statement opens it again.
@@ -199,6 +203,18 @@ void flavorApplySettings(uint8_t selected, uint8_t r0, uint8_t r1, uint8_t a0, u
     art[0] = a0; art[1] = a1;
     artDirty = ratioDirty = false;
     if (moved) ++revision;
+}
+
+const char *flavorName(uint8_t channel) { return customName[channel & 1]; }
+
+void flavorApplyNames(const uint8_t *n0, uint8_t l0, const uint8_t *n1, uint8_t l1) {
+    const uint8_t *src[2] = {n0, n1};
+    const uint8_t len[2] = {l0, l1};
+    for (uint8_t ch = 0; ch < 2; ++ch) {
+        const uint8_t n = len[ch] <= FLAVOR_NAME_MAX ? len[ch] : FLAVOR_NAME_MAX;
+        if (n && src[ch]) memcpy(customName[ch], src[ch], n);
+        customName[ch][n] = '\0';
+    }
 }
 
 void flavorSettingsDurabilityChanged() { ++revision; }

@@ -16,7 +16,7 @@
 // board volunteers waits here for the enclosure's next turn, so a payload that
 // outgrows this is silently truncated on the way out — hence the asserts at
 // every site that queues one.
-constexpr uint8_t LINK_ANNOUNCE_MAX = 32;
+constexpr uint8_t LINK_ANNOUNCE_MAX = 96;
 
 void linkBegin();
 
@@ -75,6 +75,14 @@ bool linkTestScreen(uint16_t seconds);
 // trust ask showing or closing, and what forgetting the trusted phones found.
 void linkRelay(uint8_t type, const void *data, uint8_t len);
 
+// Queue MSG_FACTORY_RESET for the enclosure display and report once it has left J9.
+void linkQueueFactoryReset();
+bool linkFactoryResetFlushed();
+
+// Factory reset entry point (defined in main.cpp), triggerable from J9, J3, or console.
+bool factoryResetRequest(const char *origin);
+bool factoryResetActive();
+
 // A customer page on the enclosure display, from the console — and, with act,
 // that page's one commitment pressed, through the handlers a finger reaches.
 // True when the display answered that it showed it.
@@ -90,6 +98,7 @@ bool linkUiShowAnswered(uint32_t askedAt, bool &shown);
 // fill's and the clean cycle's complete state.
 void linkFillStatus(StatusPayload &s);
 void linkFillCloudTelemetry(CloudTelemetryPayload &t);
+void linkFillProtection(ProtectionPayload &p);
 void linkFillSoundCfg(SoundCfgPayload &c);
 void linkReadFillState(FillStatePayload &p);
 void linkReadCleanState(CleanStatePayload &p);

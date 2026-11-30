@@ -3,6 +3,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#include "lan_protocol.h"
+#include "phone_trust.h"
 #include "proto_msg.h"
 
 // ════════════════════════════════════════════════════════════
@@ -21,11 +23,22 @@
 void cloudLinkStart(uint32_t ip);
 void cloudLinkStopSync(uint32_t timeoutMs = 1500);
 void cloudLinkPauseSync(bool pause, uint32_t timeoutMs = 1500);
+void cloudLinkFlushTxSync(uint32_t timeoutMs = 250);
 void cloudLinkUpdateIdentity(const uint8_t unit[3], uint8_t model, const char *displayName);
 bool cloudLinkSend(uint16_t handle, uint32_t gen, const uint8_t *frame, uint16_t frameLen);
 
-// Core-1 hooks driven from base_link and loop().
+// Revocation, token rotation & factory reset controls (safe from Core 1).
+void cloudLinkCloseAllPhones();
+void cloudLinkClosePhone(const PhoneId &id);
+void cloudLinkRequestRekey();
+void cloudLinkRevokePhone(const uint8_t keyId[LAN_KEY_ID_LEN]);
+bool cloudLinkRequestFactoryReset();
+bool cloudLinkFactoryResetResult(bool &outDone, bool &outOk);
+
+// Core-1 hooks driven from base_link, cloud_ota, and loop().
 void cloudLinkOnTelemetry(const CloudTelemetryPayload &t);
+void cloudLinkOnFlavorName(uint8_t ch, const char *name);
+bool cloudLinkLocalTime(RtcSetPayload &out);
 void cloudLinkService();
 
 bool    cloudLinkConnected();

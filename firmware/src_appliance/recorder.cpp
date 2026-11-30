@@ -29,6 +29,9 @@ public:
         return part_ && esp_partition_erase_range(part_, (size_t)sector * part_->erase_size,
                                                   part_->erase_size) == ESP_OK;
     }
+    bool eraseRange(uint32_t offset, uint32_t len) {
+        return part_ && esp_partition_erase_range(part_, offset, len) == ESP_OK;
+    }
 
 private:
     const esp_partition_t *part_ = nullptr;
@@ -200,4 +203,40 @@ void recorderReport() {
     Serial.printf("         waiting %u, lost %lu, flash refusals %lu\n", (unsigned)queued,
                   (unsigned long)lost, (unsigned long)refusals);
     Serial.printf("         clock %s, uptime %lu s\n", when, (unsigned long)upS);
+}
+
+bool recorderEraseAll() {
+    printing = false;
+    printLen = 0;
+    queueFirst = 0;
+    queued = 0;
+    attempts = 0;
+    lost = 0;
+    refusals = 0;
+
+    const uint32_t sectorBytes = flash.sectorBytes();
+    const uint32_t sectors = flash.sectorCount();
+    if (!sectorBytes || !sectors) return false;
+
+    const uint32_t totalBytes = sectors * sectorBytes;
+    const uint32_t chunkBytes = sectorBytes * 16u;  // 64 KB block erase chunks (16 x 4 KB)
+    bool ok = true;
+    for (uint32_t off = 0; off < totalBytes;) {
+        uint32_t len = totalBytes - off;
+        if (len > chunkBytes) len = chunkBytes;
+        const uint32_t rem = len % sectorBytes;
+        if (rem != 0) len -= rem;
+        if (len == 0) len = sectorBytes;
+        feedLoopWDT();
+        if (!flash.eraseRange(off, len)) ok = false;
+        feedLoopWDT();
+        delay(1);
+        off += len;
+    }
+
+    store.begin();
+    bootNumber = store.ready() ? static_cast<uint16_t>(store.newestBoot() + 1) : 0;
+    Serial.printf("\n[record] history partition erased (%lu KB)%s\n",
+                  (unsigned long)(totalBytes / 1024u), ok ? "" : " (with errors)");
+    return ok;
 }

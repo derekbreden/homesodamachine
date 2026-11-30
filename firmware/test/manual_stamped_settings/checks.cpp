@@ -83,6 +83,8 @@ int main() {
     const uint8_t selected = 1;
     const uint8_t art = 3;
     const uint8_t celsius = TEMP_UNIT_CELSIUS;
+    const uint8_t fname0[] = {'D', 'i', 'e', 't', ' ', 'D', 'e', 'w'};
+    const uint8_t autoUpd = 1;
     const Mutation fields[] = {
         {SETTING_SOUND, SETTING_GLOBAL, 6, sound},
         {SETTING_NAME, SETTING_GLOBAL, sizeof(name), name},
@@ -90,6 +92,9 @@ int main() {
         {SETTING_ART, 0, 1, &art},
         {SETTING_ART, 1, 1, &art},
         {SETTING_TEMPERATURE_UNIT, SETTING_GLOBAL, 1, &celsius},
+        {SETTING_FLAVOR_NAME, 0, sizeof(fname0), fname0},
+        {SETTING_FLAVOR_NAME, 1, 0, nullptr},
+        {SETTING_AUTO_UPDATE, SETTING_GLOBAL, 1, &autoUpd},
     };
     for (const auto &field : fields) {
         const auto base = a.snapshot(field.kind, field.channel);

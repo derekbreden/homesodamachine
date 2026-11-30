@@ -12,6 +12,7 @@
 #include "front_temperature_unit.h"
 #include "front_touch_queue.h"
 #include "front_ui_policy.h"
+#include "front_protection.h"
 #include "front_updates_policy.h"
 #include "front_wifi.h"
 #include "proto_link.h"
@@ -84,6 +85,13 @@ extern "C" uint32_t home_soda_rgb_restart_count(void);
 #define COL_GOOD     COL_ACCENT
 #define COL_WARN     0xffb183
 #define COL_OFF      0x6287e0
+#define COL_ALERT_BG     0x5c1118
+#define COL_ALERT_CARD   0x7d1922
+#define COL_ALERT_BORDER 0xff6b6b
+#define COL_ALERT_GOLD   0xffd27d
+#define COL_ALERT_PILL   0x4a0d13
+#define COL_ALERT_RED    0xff6b6b
+#define COL_OK_GREEN     0x7cf29c
 
 // What a target answers to. START CLEAN CYCLE answers to LV_EVENT_CLICKED instead.
 #define ACT_EVENT LV_EVENT_PRESSED
@@ -252,8 +260,11 @@ static_assert(4 * TILE_BTN_W + 3 * TILE_GAP <= DETAIL_W, "four whole portraits p
 #define REST_GAUGE_INSET       3   // the cells from the outline's inside edge
 #define REST_GAUGE_GAP         2
 #define REST_ROW_Y           124
-#define REST_ROW_H            60
-#define REST_GROUP_GAP        30   // Fill, Prime and Clean; then Change image and Ratio
+#define REST_ROW_H            52
+#define REST_GROUP_GAP        20   // Fill, Prime and Clean; then Change image, Ratio and Name
+static_assert(REST_ROW_H >= 44, "resting rows must meet 44 px minimum touch target");
+static_assert(REST_ROW_Y + 6 * REST_ROW_H + REST_GROUP_GAP <= SCREEN_H,
+              "resting pane six rows must fit 480 px screen");
 
 // ── Back ──
 // A task's pane has Back in the band the resting pane runs through: the band is its target,
@@ -276,15 +287,24 @@ enum RailPage { RAIL_CHOOSE, RAIL_PRIME, RAIL_FILL, RAIL_CLEAN,
                 RAIL_PAGE_COUNT };
 
 static lv_obj_t *pageObj[PAGE_COUNT];
-static lv_obj_t *flavorRail, *heroPanel, *heroImage, *heroCaption;
+static lv_obj_t *flavorRail, *heroPanel, *heroImage, *heroCaption, *heroCustomName;
 static lv_obj_t *taskHeader, *backRow, *systemBand, *systemBack, *systemBackLabel, *systemTitle;
-enum SettingsView { SET_OVERVIEW, SET_SENSORS, SET_WIFI, SET_UPDATES };
-static lv_obj_t *settingsOverview, *sensorDetail, *wifiDetail, *updatesDetail;
-static lv_obj_t *wifiRowValue, *updatesRowValue, *simulatedNote;
-static lv_obj_t *updatesAccentBar, *updatesKicker, *updatesHeadline, *updatesDetailLbl;
+enum SettingsView { SET_OVERVIEW, SET_SENSORS, SET_WIFI, SET_UPDATES, SET_PHONES, SET_MACHINE };
+static lv_obj_t *settingsOverview, *sensorDetail, *wifiDetail, *updatesDetail, *phonesDetail, *machineDetail;
+static lv_obj_t *wifiRowValue, *updatesRowValue, *sensorsRowValue, *phonesRowValue, *simulatedNote;
+static lv_obj_t *statusLeakDot = nullptr;
+static lv_obj_t *sensorSump = nullptr, *sensorUnexp = nullptr;
+static lv_obj_t *sensorFoamStatus = nullptr, *sensorFoamRate = nullptr, *sensorFoamCycles = nullptr;
+static ProtectionPayload ctrlProt{};
+static unsigned long ctrlProtMs = 0;
+static unsigned long protAskedMs = 0;
+static lv_obj_t *updatesAccentBar, *updatesKicker, *updatesHeadline, *updatesDetailLbl, *updatesEstimateLbl;
 static lv_obj_t *updatesBar, *updatesProgressLbl, *updatesActionBtn, *updatesActionLbl, *updatesFooter;
+static lv_obj_t *autoUpdateChoices[2] = {}, *autoUpdateNote = nullptr;
+static lv_obj_t *homeFlavorNameValue = nullptr;
 static SettingsView activeSettingsView = SET_OVERVIEW;
 static front_ui::WifiUi wifiUi;
+static front_ui::AutoUpdateSetting autoUpdateSetting;
 static lv_obj_t *homeGauge, *homeLevelCaption;
 static lv_obj_t *homeLevelSegments[LEVEL_SEGMENTS];
 // The highlight sits behind the flavor buttons so the whole card stays tappable.
@@ -685,6 +705,17 @@ static bool      statusFreshShown = false;
 // Both ratios are mirrored from the main board's persistent configuration.
 static uint8_t flavorRatio[2] = {20, 20};
 static uint8_t flavorSel = PUMP_CHANNEL_B;   // which flavor the detail and hold pages act on
+
+// Optional drink names mirrored from the main board's stamped settings (blank by default).
+static char flavorCustomName[2][FLAVOR_NAME_MAX + 1] = {{}, {}};
+static uint64_t flavorNameRev[2] = {0, 0};
+static bool flavorNameKnown[2] = {false, false};
+static bool flavorNameUnsupported[2] = {false, false};
+static uint32_t flavorNameAskedMs[2] = {0, 0};
+static bool flavorNameWritePending[2] = {false, false};
+static char flavorNameWriteDraft[2][FLAVOR_NAME_MAX + 1] = {{}, {}};
+static bool factoryResetWaiting = false;
+static unsigned long factoryResetWaitUntilMs = 0;
 
 // The flavor used for dispensing is separate from flavorSel above, which is
 // only the target currently open in a service/configuration view. The
@@ -1974,6 +2005,7 @@ static void applyAirState(const AirStatePayload &state);
 static void refreshHomeLevel();
 static void refreshStatusReeds();
 static void refreshStatusThermal();
+static void refreshProtectionUi();
 static void refreshFlavorText();
 static bool uiShow(const UiShowPayload &req);
 static void trustShow(const TrustShowPayload &ask);
@@ -1982,10 +2014,18 @@ static void trustForgot(uint8_t count);
 static void noWaterService();
 static void welcomeService();
 static void moveService();
+static void leakService();
 static void wifiOnStatus(const WifiStatusPayload &st);
 static void wifiOnScanItem(const WifiScanItemPayload &item);
 static void updatesOnState(const DirectOtaStatePayload &st);
+static void updatesOnInfo(const DirectOtaInfoPayload &info);
 static void cloudOnStatus(const CloudStatusPayload &st);
+static void phonesOnList(const TrustListRespPayload &resp);
+static void flavorNameOnState(const uint8_t *payload, uint16_t plen, uint32_t now);
+static void refreshFlavorNameUi();
+static void refreshUpdatesUi();
+static void showSettingsNote();
+static void showSettingsMessage(const char *msg);
 
 static void j9OnMessage(HdlcLink *link, const uint8_t *frame, uint16_t len) {
   awaitingAnswer = false;   // the main board has spoken; the wire is ours again
@@ -2126,6 +2166,35 @@ static void j9OnMessage(HdlcLink *link, const uint8_t *frame, uint16_t len) {
     return;
   }
 
+  if (type == MSG_RESP_TRUST_LIST && plen >= sizeof(TrustListRespPayload)) {
+    TrustListRespPayload resp{};
+    memcpy(&resp, payload, sizeof(resp));
+    phonesOnList(resp);
+    return;
+  }
+
+  if (type == MSG_FACTORY_RESET && plen >= sizeof(FactoryResetPayload)) {
+    FactoryResetPayload req{};
+    memcpy(&req, payload, sizeof(req));
+    if (req.magic == FACTORY_RESET_MAGIC) {
+      factoryResetWaiting = false;
+      if (uiReady && lockTitle) {
+        askHide();
+        wifiUi.closeKeyboard();
+        lockScreenShow("FACTORY RESET", "Restarting...", "Clearing custom images.");
+        for (int i = 0; i < 10; ++i) { lv_timer_handler(); delay(25); }
+      }
+      otaStopPanel();
+      // Erase custom logo slots 0..3 ONLY — never touch factory slots 4..7.
+      for (uint8_t slot = 0; slot < FLAVOR_ART_CUSTOM; ++slot) {
+        imageStoreErase(slot);
+      }
+      delay(250);
+      ESP.restart();
+    }
+    return;
+  }
+
   if (type == MSG_TEST_SCREEN && plen >= sizeof(TestScreenPayload)) {
     TestScreenPayload req;
     memcpy(&req, payload, sizeof(req));
@@ -2210,9 +2279,18 @@ static void j9OnMessage(HdlcLink *link, const uint8_t *frame, uint16_t len) {
     return;
   }
 
-  if (type == MSG_SETTING_STATE) {
-    temperatureUnit.receive(payload, plen, millis());
-    refreshStatusThermal();
+  if (type == MSG_SETTING_STATE && plen >= SETTING_STATE_HEADER_SIZE) {
+    const uint32_t now = millis();
+    const uint8_t kind = payload[0];
+    if (kind == SETTING_TEMPERATURE_UNIT) {
+      temperatureUnit.receive(payload, plen, now);
+      refreshStatusThermal();
+    } else if (kind == SETTING_FLAVOR_NAME) {
+      flavorNameOnState(payload, plen, now);
+    } else if (kind == SETTING_AUTO_UPDATE) {
+      autoUpdateSetting.receive(payload, plen, now);
+      refreshUpdatesUi();
+    }
     return;
   }
 
@@ -2238,10 +2316,27 @@ static void j9OnMessage(HdlcLink *link, const uint8_t *frame, uint16_t len) {
     return;
   }
 
+  if (type == MSG_DIRECT_OTA_INFO && plen >= sizeof(DirectOtaInfoPayload)) {
+    DirectOtaInfoPayload info{};
+    memcpy(&info, payload, sizeof(info));
+    info.summary[sizeof(info.summary) - 1] = '\0';
+    updatesOnInfo(info);
+    return;
+  }
+
   if (type == MSG_CLOUD_STATUS && plen >= sizeof(CloudStatusPayload)) {
     CloudStatusPayload st{};
     memcpy(&st, payload, sizeof(st));
     cloudOnStatus(st);
+    return;
+  }
+
+  if (type == MSG_RESP_PROTECTION && plen >= sizeof(ProtectionPayload)) {
+    memcpy(&ctrlProt, payload, sizeof(ctrlProt));
+    ctrlProtMs = millis();
+    refreshProtectionUi();
+    refreshStatusThermal();
+    leakService();
     return;
   }
 
@@ -2312,7 +2407,20 @@ static void j9OnMessage(HdlcLink *link, const uint8_t *frame, uint16_t len) {
     ctrlStatusThermal = taken >= offsetof(StatusPayload, notice);
     if (taken < sizeof(ctrlStatus)) ctrlStatus.startupCoolingS = 0;
     const uint32_t now = millis();
-    if (ctrlStatusMs) temperatureUnit.observeControllerUptime(previousUptime, ctrlStatus.uptimeS, now - ctrlStatusMs);
+    if (ctrlStatusMs) {
+      const uint32_t elapsed = now - ctrlStatusMs;
+      temperatureUnit.observeControllerUptime(previousUptime, ctrlStatus.uptimeS, elapsed);
+      autoUpdateSetting.observeControllerUptime(previousUptime, ctrlStatus.uptimeS, elapsed);
+      if (ctrlStatus.uptimeS < previousUptime ||
+          (previousUptime && ctrlStatus.uptimeS <= elapsed / 1000)) {
+        for (uint8_t ch = 0; ch < 2; ++ch) {
+          flavorNameKnown[ch] = false;
+          flavorNameUnsupported[ch] = false;
+          flavorNameRev[ch] = 0;
+          flavorNameAskedMs[ch] = 0;
+        }
+      }
+    }
     ctrlStatusMs = now;
     // The gauges, and — unless a step of this glass's is still unanswered —
     // what each channel pours at.
@@ -2348,6 +2456,13 @@ static void j9OnMessage(HdlcLink *link, const uint8_t *frame, uint16_t len) {
     noWaterService();
     welcomeService();
     moveService();
+    leakService();
+    if (front_ui::isLeakNotice(ctrlStatus.notice) &&
+        !front_ui::readingFresh(ctrlProtMs, now, 1500) &&
+        (now - protAskedMs >= 400)) {
+      protAskedMs = now;
+      j9Post(MSG_PROTECTION_REQ, nullptr, 0);
+    }
     // A fill this glass did not start — the console's, or one whose answer
     // lost its turn — is still the machine being busy, and is shown as such.
     if ((ctrlStatus.flags & STATUS_F_FILLING) && !fillLockShown && !fillStartSentMs)
@@ -2379,6 +2494,12 @@ static void j9OnMessage(HdlcLink *link, const uint8_t *frame, uint16_t len) {
   }
 
   if (type == MSG_ERR_BUSY) {
+    if (factoryResetWaiting) {
+      factoryResetWaiting = false;
+      lockScreenHide();
+      showSettingsMessage("Finish pouring or active cycle first.");
+      return;
+    }
     setPrimeMsg("main board busy");
     return;
   }
@@ -2685,6 +2806,7 @@ static void refreshHomeSelection() {
     lv_img_set_src(heroImage, &flavorAnchor[art]);
   }
   refreshHomeLevel();
+  refreshFlavorNameUi();
 }
 
 // ── Prime-ready session — shared main board truth and one local hold ──
@@ -3335,6 +3457,7 @@ static void homeFlavorPickCb(lv_event_t *e) {
   flavorSel = flavor;
   refreshFlavorImages();
   refreshHomeLevel();
+  refreshFlavorNameUi();
 }
 
 static void primePickCb(lv_event_t *e) {
@@ -3568,7 +3691,9 @@ static void refreshHomeLevel() {
                           (font->line_height - font->base_line);
   lv_obj_set_style_text_font(heroCaption, font, 0);
   lv_label_set_text(heroCaption, connecting ? "Connecting" : pouring ? "Pouring." : "On tap.");
-  lv_obj_align(heroCaption, LV_ALIGN_TOP_MID, 0, HERO_CAPTION_Y + rise);
+  const bool hasCustomName = !connecting && flavorCustomName[flavorSel & 1][0] != '\0';
+  lv_obj_align(heroCaption, LV_ALIGN_TOP_MID, 0, HERO_CAPTION_Y - (hasCustomName ? 8 : 0) + rise);
+  refreshFlavorNameUi();
 }
 
 // Open and closed level switches share a physical position on the side view.
@@ -3695,7 +3820,9 @@ static void refreshStatusThermal() {
   static const char *const refill[] = {"Idle", "Waiting", "Refilling", "Timed out", "Level fault"};
   updateReading(sensorRefill, available && ctrlStatus.refillState < sizeof(refill) / sizeof(*refill)
                               ? refill[ctrlStatus.refillState] : "--");
-  const bool simulated = connected && (ctrlStatus.levelFlags & LEVEL_F_SIMULATED);
+  const bool protFresh = front_ui::readingFresh(ctrlProtMs, now, STATUS_ANSWER_MS * 2);
+  const bool protSim = protFresh && ((ctrlProt.flags & (PROT_F_LEAK_SIM | PROT_F_FOAM_SIM)) != 0);
+  const bool simulated = (connected && (ctrlStatus.levelFlags & LEVEL_F_SIMULATED)) || protSim;
   if (simulated == lv_obj_has_flag(simulatedNote, LV_OBJ_FLAG_HIDDEN)) {
     showIf(simulatedNote, simulated);
     lv_obj_align(systemTitle, LV_ALIGN_CENTER, 0, simulated ? -11 : 0);
@@ -4609,17 +4736,32 @@ static void testScreenHide() {
 #define ASK_MS     75000   // the longest an ask stands unanswered
 #define FORGOT_MS   6000   // how long what Forget found stays above it
 
-enum AskMode : uint8_t { ASK_NONE, ASK_FORGET, ASK_NO_WATER, ASK_SWEEP_SKIP, ASK_MOVE, ASK_WIFI_FORGET };
+enum AskMode : uint8_t {
+  ASK_NONE,
+  ASK_FORGET,
+  ASK_NO_WATER,
+  ASK_SWEEP_SKIP,
+  ASK_MOVE,
+  ASK_WIFI_FORGET,
+  ASK_REVOKE_ONE,
+  ASK_FACTORY_RESET_1,
+  ASK_FACTORY_RESET_2,
+};
 static AskMode askMode = ASK_NONE;
 static unsigned long noWaterTriedMs = 0;   // nonzero: Try again went out then, and no status has answered it
 static uint8_t trustAskId = 0;           // the faucet's number for the ask on the glass
 static unsigned long askShownMs = 0;
-static lv_obj_t *askScreen, *askTitle, *askBody, *askNoLabel, *askYesLabel;
+static lv_obj_t *askScreen, *askTitle, *askBody, *askNoLabel, *askYesBtn, *askYesLabel;
 static lv_obj_t *forgotNote;
 static unsigned long forgotUntilMs = 0;  // nonzero: the note is up until then
 static lv_obj_t *trustInbox, *trustTaskTitle, *trustTaskBody, *trustTaskNo, *trustTaskYes;
 static uint32_t trustReceivedMs = 0;
 static uint8_t trustAnsweredAskId = 0;
+
+static void phonesRequestList(uint8_t offset);
+static void phonesRevokePending();
+static void factoryResetConfirmSecondStep();
+static void factoryResetSend();
 
 static void askNoCb(lv_event_t *e);
 static void askYesCb(lv_event_t *e);
@@ -4702,7 +4844,7 @@ static void buildAsk(lv_obj_t *scr) {
   askNoLabel = mkText(no, "", &lv_font_montserrat_24, COL_TEXT);
   lv_obj_center(askNoLabel);
 
-  lv_obj_t *yes = mkBtn(modal, bw, ASK_BTN_H, COL_ACCENT);
+  lv_obj_t *yes = askYesBtn = mkBtn(modal, bw, ASK_BTN_H, COL_ACCENT);
   lv_obj_align(yes, LV_ALIGN_BOTTOM_RIGHT, 0, 0);
   lv_obj_clear_flag(yes, LV_OBJ_FLAG_PRESS_LOCK);
   lv_obj_add_event_cb(yes, askYesCb, LV_EVENT_CLICKED, NULL);
@@ -4727,6 +4869,12 @@ static void askShow(AskMode mode, const char *title, const char *body,
   lv_label_set_text(askBody, body);
   lv_label_set_text(askNoLabel, no);
   lv_label_set_text(askYesLabel, yes);
+  const bool danger = (mode == ASK_FACTORY_RESET_2);
+  if (askYesBtn) {
+    lv_obj_set_style_bg_color(askYesBtn, lv_color_hex(danger ? 0xc93535 : COL_ACCENT), 0);
+    lv_obj_set_style_bg_color(askYesBtn, lv_color_hex(danger ? 0xe05252 : COL_DIM), LV_STATE_PRESSED);
+  }
+  lv_obj_set_style_text_color(askYesLabel, lv_color_hex(danger ? COL_TEXT : COL_INK), 0);
   lv_obj_clear_flag(askScreen, LV_OBJ_FLAG_HIDDEN);
   lv_obj_move_foreground(askScreen);
   if (testActive) lv_obj_move_foreground(testScreen);   // the camera reads it through anything
@@ -4791,16 +4939,27 @@ static void askNoCb(lv_event_t *e) {
 // move.
 static void askYesCb(lv_event_t *e) {
   (void)e;
-  if (askMode == ASK_FORGET) j9Post(MSG_TRUST_FORGET, nullptr, 0);
-  if (askMode == ASK_NO_WATER) {
+  const AskMode mode = askMode;
+  if (mode == ASK_FACTORY_RESET_1) {
+    factoryResetConfirmSecondStep();
+    return;
+  }
+  if (mode == ASK_FORGET) j9Post(MSG_TRUST_FORGET, nullptr, 0);
+  if (mode == ASK_REVOKE_ONE) phonesRevokePending();
+  if (mode == ASK_NO_WATER) {
     j9Post(MSG_REFILL_RETRY, nullptr, 0);
     noWaterTriedMs = millis() ? millis() : 1;
   }
-  if (askMode == ASK_SWEEP_SKIP) welcomeSkip();
-  if (askMode == ASK_MOVE) moveBegin();
-  if (askMode == ASK_WIFI_FORGET) {
+  if (mode == ASK_SWEEP_SKIP) welcomeSkip();
+  if (mode == ASK_MOVE) moveBegin();
+  if (mode == ASK_WIFI_FORGET) {
     WifiForgetPayload req{WIFI_FORGET_ALL};
     j9Post(MSG_WIFI_FORGET, &req, sizeof(req));
+  }
+  if (mode == ASK_FACTORY_RESET_2) {
+    askHide();
+    factoryResetSend();
+    return;
   }
   askHide();
 }
@@ -4820,6 +4979,28 @@ static void moveAskCb(lv_event_t *e) {
           "Cancel", "Move");
 }
 
+static void factoryResetAsk1Cb(lv_event_t *e) {
+  (void)e;
+  askShow(ASK_FACTORY_RESET_1, "Factory reset?",
+          "Erases Wi-Fi, trusted phones, flavor names, custom images, settings, and cloud link.",
+          "Cancel", "Continue");
+}
+
+static void factoryResetConfirmSecondStep() {
+  askShow(ASK_FACTORY_RESET_2, "Erase and reset?",
+          "This cannot be undone. Every phone and Wi-Fi network will need to be set up again.",
+          "Cancel", "Erase and reset");
+}
+
+static void factoryResetSend() {
+  FactoryResetPayload req{FACTORY_RESET_MAGIC};
+  j9Post(MSG_FACTORY_RESET, &req, sizeof(req));
+  factoryResetWaiting = true;
+  factoryResetWaitUntilMs = millis() + 8000UL;
+  lockScreenShow("FACTORY RESET", "Resetting...",
+                 "Clearing settings and unlinking cloud.\nDo not unplug the machine.");
+}
+
 // Action results have a reserved line below the Settings rows.
 static void showSettingsNote() {
   lv_obj_clear_flag(forgotNote, LV_OBJ_FLAG_HIDDEN);
@@ -4827,7 +5008,16 @@ static void showSettingsNote() {
   if (!forgotUntilMs) forgotUntilMs = 1;
 }
 
+static void showSettingsMessage(const char *msg) {
+  if (!forgotNote || !msg) return;
+  lv_label_set_text(forgotNote, msg);
+  showSettingsNote();
+}
+
 static void trustForgot(uint8_t count) {
+  if (activePage == PAGE_SETUP && activeSettingsView == SET_PHONES) {
+    phonesRequestList(0);
+  }
   if (!forgotNote) return;
   if (count == 0)      lv_label_set_text(forgotNote, "No phones were trusted.");
   else if (count == 1) lv_label_set_text(forgotNote, "Forgot 1 trusted phone.");
@@ -5217,6 +5407,259 @@ static void moveService() {
   moveShow();
 }
 
+// ── Leak protection & cold-core foam health ───────────────────────────────
+// A latched sump leak (NOTICE_LEAK) or unexplained-refill lockout
+// (NOTICE_REFILL_LEAK) covers the screen in high-contrast crimson until cleared.
+// While wet, Reset is disabled so the operator must dry the sump first; Silence
+// alarm quiets the main-board buzzer while keeping the latch and V-K shutoff.
+#define LEAK_W              700
+#define LEAK_H              408
+#define LEAK_PAD             32
+#define LEAK_BTN_H           64
+#define LEAK_BTN_GAP         18
+
+static lv_obj_t *leakScreen = nullptr;
+static lv_obj_t *leakKicker = nullptr, *leakTitle = nullptr, *leakBody = nullptr;
+static lv_obj_t *leakLiveBox = nullptr, *leakLiveLbl = nullptr;
+static lv_obj_t *leakSilenceBtn = nullptr, *leakSilenceLbl = nullptr;
+static lv_obj_t *leakResetBtn = nullptr, *leakResetLbl = nullptr;
+static bool leakUp = false;
+static uint8_t leakShownNotice = NOTICE_NONE;
+
+static uint32_t protectionToneColor(front_ui::ProtectionTone tone) {
+  switch (tone) {
+    case front_ui::ProtectionTone::Good:  return COL_OK_GREEN;
+    case front_ui::ProtectionTone::Warn:  return COL_WARN;
+    case front_ui::ProtectionTone::Alert: return COL_ALERT_RED;
+    default:                              return COL_TEXT;
+  }
+}
+
+static void leakSilenceCb(lv_event_t *e) {
+  (void)e;
+  if (leakShownNotice != NOTICE_LEAK) return;
+  if (lv_obj_has_state(leakSilenceBtn, LV_STATE_DISABLED)) return;
+  LeakClearPayload p{LEAK_ACT_SILENCE};
+  j9Post(MSG_LEAK_CLEAR, &p, sizeof(p));
+}
+
+static void leakResetCb(lv_event_t *e) {
+  (void)e;
+  if (lv_obj_has_state(leakResetBtn, LV_STATE_DISABLED)) return;
+  LeakClearPayload p{leakShownNotice == NOTICE_REFILL_LEAK
+                         ? LEAK_ACT_CLEAR_REFILL
+                         : LEAK_ACT_CLEAR_SUMP};
+  j9Post(MSG_LEAK_CLEAR, &p, sizeof(p));
+}
+
+static void buildLeakScreen(lv_obj_t *scr) {
+  leakScreen = mkFlat(scr, 0, 0, SCREEN_W, SCREEN_H, lv_color_hex(COL_ALERT_BG));
+  lv_obj_add_flag(leakScreen, LV_OBJ_FLAG_CLICKABLE);
+
+  lv_obj_t *card = lv_obj_create(leakScreen);
+  lv_obj_set_size(card, LEAK_W, LEAK_H);
+  lv_obj_center(card);
+  lv_obj_set_style_bg_color(card, lv_color_hex(COL_ALERT_CARD), 0);
+  lv_obj_set_style_bg_opa(card, LV_OPA_COVER, 0);
+  lv_obj_set_style_border_width(card, 2, 0);
+  lv_obj_set_style_border_color(card, lv_color_hex(COL_ALERT_BORDER), 0);
+  lv_obj_set_style_radius(card, 0, 0);
+  lv_obj_set_style_pad_all(card, LEAK_PAD, 0);
+  lv_obj_clear_flag(card, LV_OBJ_FLAG_SCROLLABLE);
+
+  const lv_coord_t innerW = LEAK_W - 2 * LEAK_PAD;
+  const lv_coord_t textX  = 22;
+  const lv_coord_t textW  = innerW - textX;
+
+  lv_obj_t *accent = lv_obj_create(card);
+  lv_obj_set_size(accent, 6, 256);
+  lv_obj_set_pos(accent, 0, 2);
+  lv_obj_set_style_bg_color(accent, lv_color_hex(COL_ALERT_GOLD), 0);
+  lv_obj_set_style_bg_opa(accent, LV_OPA_COVER, 0);
+  lv_obj_set_style_border_width(accent, 0, 0);
+  lv_obj_set_style_radius(accent, 3, 0);
+  lv_obj_set_style_pad_all(accent, 0, 0);
+  lv_obj_clear_flag(accent, LV_OBJ_FLAG_SCROLLABLE);
+
+  leakKicker = mkText(card, "WATER LEAK ALERT", &lv_font_montserrat_20, COL_ALERT_GOLD);
+  lv_obj_set_pos(leakKicker, textX, 0);
+
+  leakTitle = mkText(card, "Sump leak detected", &lv_font_montserrat_40, COL_TEXT);
+  lv_obj_set_pos(leakTitle, textX, 26);
+
+  leakBody = mkText(card, "", &lv_font_montserrat_24, 0xffe8ea);
+  lv_obj_set_width(leakBody, textW);
+  lv_obj_set_style_text_line_space(leakBody, 5, 0);
+  lv_obj_set_pos(leakBody, textX, 80);
+
+  leakLiveBox = lv_obj_create(card);
+  lv_obj_set_size(leakLiveBox, textW, 42);
+  lv_obj_set_pos(leakLiveBox, textX, 214);
+  lv_obj_set_style_bg_color(leakLiveBox, lv_color_hex(COL_ALERT_PILL), 0);
+  lv_obj_set_style_bg_opa(leakLiveBox, LV_OPA_COVER, 0);
+  lv_obj_set_style_border_width(leakLiveBox, 1, 0);
+  lv_obj_set_style_border_color(leakLiveBox, lv_color_hex(0xb84a54), 0);
+  lv_obj_set_style_radius(leakLiveBox, 4, 0);
+  lv_obj_set_style_pad_hor(leakLiveBox, 14, 0);
+  lv_obj_set_style_pad_ver(leakLiveBox, 0, 0);
+  lv_obj_clear_flag(leakLiveBox, LV_OBJ_FLAG_SCROLLABLE);
+
+  leakLiveLbl = mkText(leakLiveBox, "", &lv_font_montserrat_20, 0xffe8ea);
+  lv_obj_set_width(leakLiveLbl, textW - 28);
+  lv_label_set_long_mode(leakLiveLbl, LV_LABEL_LONG_DOT);
+  lv_obj_align(leakLiveLbl, LV_ALIGN_LEFT_MID, 0, 0);
+
+  const lv_coord_t btnW = (innerW - LEAK_BTN_GAP) / 2;
+
+  leakSilenceBtn = mkBtn(card, btnW, LEAK_BTN_H, COL_ALERT_BG);
+  lv_obj_align(leakSilenceBtn, LV_ALIGN_BOTTOM_LEFT, 0, 0);
+  lv_obj_set_style_border_width(leakSilenceBtn, 2, 0);
+  lv_obj_set_style_border_color(leakSilenceBtn, lv_color_hex(COL_ALERT_BORDER), 0);
+  lv_obj_set_style_opa(leakSilenceBtn, LV_OPA_50, LV_STATE_DISABLED);
+  lv_obj_set_style_color_filter_opa(leakSilenceBtn, LV_OPA_TRANSP, LV_STATE_DISABLED);
+  lv_obj_clear_flag(leakSilenceBtn, LV_OBJ_FLAG_PRESS_LOCK);
+  lv_obj_add_event_cb(leakSilenceBtn, leakSilenceCb, LV_EVENT_CLICKED, nullptr);
+  leakSilenceLbl = mkText(leakSilenceBtn, "Silence alarm", &lv_font_montserrat_24, COL_TEXT);
+  lv_obj_center(leakSilenceLbl);
+
+  leakResetBtn = mkBtn(card, btnW, LEAK_BTN_H, COL_TEXT);
+  lv_obj_align(leakResetBtn, LV_ALIGN_BOTTOM_RIGHT, 0, 0);
+  lv_obj_set_style_opa(leakResetBtn, LV_OPA_40, LV_STATE_DISABLED);
+  lv_obj_set_style_color_filter_opa(leakResetBtn, LV_OPA_TRANSP, LV_STATE_DISABLED);
+  lv_obj_clear_flag(leakResetBtn, LV_OBJ_FLAG_PRESS_LOCK);
+  lv_obj_add_event_cb(leakResetBtn, leakResetCb, LV_EVENT_CLICKED, nullptr);
+  leakResetLbl = mkText(leakResetBtn, "Reset", &lv_font_montserrat_24, COL_ALERT_BG);
+  lv_obj_center(leakResetLbl);
+
+  lv_obj_add_flag(leakScreen, LV_OBJ_FLAG_HIDDEN);
+}
+
+static void leakDress(uint8_t noticeKind) {
+  if (!leakScreen) return;
+  const bool protFresh = front_ui::readingFresh(ctrlProtMs, millis(), STATUS_ANSWER_MS * 3);
+  front_ui::LeakAlertView v{};
+  front_ui::formatLeakAlert(noticeKind, protFresh, ctrlProt, v);
+  if (!v.visible) return;
+
+  leakShownNotice = noticeKind;
+  updateReading(leakKicker, v.kicker);
+  updateReading(leakTitle, v.title);
+  updateReading(leakBody, v.body);
+  updateReading(leakLiveLbl, v.liveLine);
+  lv_obj_set_style_text_color(leakLiveLbl,
+                              lv_color_hex(v.liveDry ? COL_OK_GREEN : 0xffe8ea), 0);
+
+  showIf(leakSilenceBtn, v.showSilence);
+  if (v.showSilence) {
+    updateReading(leakSilenceLbl, v.silenceLabel);
+    if (v.silenceEnabled) lv_obj_clear_state(leakSilenceBtn, LV_STATE_DISABLED);
+    else lv_obj_add_state(leakSilenceBtn, LV_STATE_DISABLED);
+  }
+
+  updateReading(leakResetLbl, v.resetLabel);
+  if (v.resetEnabled) lv_obj_clear_state(leakResetBtn, LV_STATE_DISABLED);
+  else lv_obj_add_state(leakResetBtn, LV_STATE_DISABLED);
+}
+
+static void leakShow(uint8_t noticeKind) {
+  if (!leakScreen) return;
+  wifiUi.closeKeyboard();
+  if (touchInput) lv_indev_wait_release(touchInput);
+  tileDisarm();
+  leakUp = true;
+  leakDress(noticeKind);
+  lv_obj_clear_flag(leakScreen, LV_OBJ_FLAG_HIDDEN);
+  lv_obj_move_foreground(leakScreen);
+  if (testActive) lv_obj_move_foreground(testScreen);
+}
+
+static void leakHide() {
+  if (!leakUp) return;
+  leakUp = false;
+  leakShownNotice = NOTICE_NONE;
+  if (touchInput) lv_indev_wait_release(touchInput);
+  lv_obj_add_flag(leakScreen, LV_OBJ_FLAG_HIDDEN);
+}
+
+static void leakService() {
+  if (!front_ui::readingFresh(ctrlStatusMs, millis(), STATUS_ANSWER_MS)) return;
+  const uint8_t kind = ctrlStatusThermal ? ctrlStatus.notice : NOTICE_NONE;
+  if (!front_ui::isLeakNotice(kind)) {
+    leakHide();
+    return;
+  }
+  if (leakUp) {
+    leakDress(kind);
+    return;
+  }
+  if (!uiReady || screenIdle || testActive) return;
+  leakShow(kind);
+}
+
+static void refreshProtectionUi() {
+  if (!uiReady) return;
+  const unsigned long now = millis();
+  const bool fresh = front_ui::readingFresh(ctrlProtMs, now, STATUS_ANSWER_MS * 3);
+  char text[40];
+  front_ui::ProtectionTone tone = front_ui::ProtectionTone::Neutral;
+
+  if (sensorsRowValue) {
+    front_ui::formatSensorsSummary(fresh, ctrlProt, text, sizeof(text), tone);
+    updateReading(sensorsRowValue, text);
+    const uint32_t rowCol = tone == front_ui::ProtectionTone::Neutral ? COL_DIM
+                          : protectionToneColor(tone);
+    lv_obj_set_style_text_color(sensorsRowValue, lv_color_hex(rowCol), 0);
+  }
+
+  if (sensorSump) {
+    front_ui::formatSumpStickValue(fresh, ctrlProt, text, sizeof(text), tone);
+    updateReading(sensorSump, text);
+    lv_obj_set_style_text_color(sensorSump, lv_color_hex(protectionToneColor(tone)), 0);
+  }
+
+  if (sensorUnexp) {
+    front_ui::formatUnexplainedValue(fresh, ctrlProt, text, sizeof(text), tone);
+    updateReading(sensorUnexp, text);
+    lv_obj_set_style_text_color(sensorUnexp, lv_color_hex(protectionToneColor(tone)), 0);
+  }
+
+  if (sensorFoamStatus) {
+    front_ui::formatFoamStatusValue(fresh, ctrlProt, text, sizeof(text), tone);
+    updateReading(sensorFoamStatus, text);
+    lv_obj_set_style_text_color(sensorFoamStatus, lv_color_hex(protectionToneColor(tone)), 0);
+  }
+
+  if (sensorFoamRate) {
+    front_ui::formatFoamRateValue(fresh, ctrlProt, text, sizeof(text));
+    updateReading(sensorFoamRate, text);
+  }
+
+  if (sensorFoamCycles) {
+    front_ui::formatFoamCyclesValue(fresh, ctrlProt, text, sizeof(text));
+    updateReading(sensorFoamCycles, text);
+  }
+
+  if (statusLeakDot) {
+    uint32_t bg = COL_BLUE;
+    uint32_t border = COL_OFF;
+    if (fresh) {
+      if (ctrlProt.leakState == LEAK_ST_LEAK || ctrlProt.leakState == LEAK_ST_DEEP_FLOOD ||
+          (ctrlProt.flags & PROT_F_LEAK_LATCHED)) {
+        bg = COL_ALERT_RED;
+        border = COL_TEXT;
+      } else if (ctrlProt.leakState == LEAK_ST_DRY) {
+        bg = COL_OK_GREEN;
+        border = COL_OK_GREEN;
+      } else if (ctrlProt.leakState == LEAK_ST_SENSOR_FAULT) {
+        bg = COL_BLUE;
+        border = COL_WARN;
+      }
+    }
+    lv_obj_set_style_bg_color(statusLeakDot, lv_color_hex(bg), 0);
+    lv_obj_set_style_border_color(statusLeakDot, lv_color_hex(border), 0);
+  }
+}
+
 static lv_obj_t *mkOutline(lv_obj_t *parent, lv_coord_t x, lv_coord_t y, lv_coord_t w,
                            lv_coord_t h, lv_coord_t radius);
 
@@ -5286,6 +5729,12 @@ static void buildRail(lv_obj_t *scr) {
   lv_obj_clear_flag(heroImage, LV_OBJ_FLAG_CLICKABLE);
   heroCaption = mkText(heroPanel, "On tap.", &lv_font_montserrat_44, COL_INK);
   lv_obj_align(heroCaption, LV_ALIGN_TOP_MID, 0, HERO_CAPTION_Y);
+  heroCustomName = mkText(heroPanel, "", &lv_font_montserrat_20, COL_INK);
+  lv_obj_set_width(heroCustomName, HERO_W - 20);
+  lv_label_set_long_mode(heroCustomName, LV_LABEL_LONG_DOT);
+  lv_obj_set_style_text_align(heroCustomName, LV_TEXT_ALIGN_CENTER, 0);
+  lv_obj_align(heroCustomName, LV_ALIGN_TOP_MID, 0, HERO_CAPTION_Y + 50);
+  lv_obj_add_flag(heroCustomName, LV_OBJ_FLAG_HIDDEN);
 }
 
 // The page owns the joined background. The check follows what is on tap on either page.
@@ -5447,12 +5896,33 @@ static void wifiAskForget(const char *ssid) {
 
 static DirectOtaStatePayload directOtaState{};
 static bool directOtaKnown = false;
+static DirectOtaInfoPayload directOtaInfo{};
+static bool directOtaInfoKnown = false;
+static unsigned long directOtaInfoAskedMs = 0;
 static uint8_t directOtaButtonAction = DIRECT_OTA_ACT_CHECK;
 static unsigned long directOtaAskedMs = 0;
 static unsigned long directOtaFastUntilMs = 0;
 static CloudStatusPayload cloudStatus{};
 static bool cloudStatusKnown = false;
 static unsigned long cloudStatusAskedMs = 0;
+
+static TrustListRespPayload trustList{};
+static bool trustListKnown = false;
+static bool trustListLoading = false;
+static uint8_t trustListOffset = 0;
+static unsigned long trustListAskedMs = 0;
+static unsigned long trustListRefreshAtMs = 0;
+static TrustListEntry pendingRevokeEntry{};
+static char pendingRevokeName[32] = {};
+static lv_obj_t *phonesHeaderCount = nullptr;
+static lv_obj_t *phonesEmptyNote = nullptr;
+static lv_obj_t *phonesRow[TRUST_LIST_PAGE_MAX] = {};
+static lv_obj_t *phonesNameLbl[TRUST_LIST_PAGE_MAX] = {};
+static lv_obj_t *phonesRemoveBtn[TRUST_LIST_PAGE_MAX] = {};
+static lv_obj_t *phonesPagerPrev = nullptr;
+static lv_obj_t *phonesPagerLbl = nullptr;
+static lv_obj_t *phonesPagerNext = nullptr;
+static lv_obj_t *phonesForgetAllBtn = nullptr;
 
 static void sendDirectOtaCmd(uint8_t action) {
   DirectOtaCmdPayload cmd{action, DIRECT_OTA_MASK_ALL};
@@ -5473,10 +5943,152 @@ static void setObjBgColorIfChanged(lv_obj_t *obj, uint32_t hex, lv_style_selecto
     lv_obj_set_style_bg_color(obj, want, sel);
 }
 
+static void flavorNameSendSet(uint8_t ch, const char *text) {
+  ch &= 1;
+  size_t len = text ? strlen(text) : 0;
+  if (len > FLAVOR_NAME_MAX) len = FLAVOR_NAME_MAX;
+  if (!flavorNameKnown[ch]) {
+    flavorNameWritePending[ch] = true;
+    if (len) memcpy(flavorNameWriteDraft[ch], text, len);
+    flavorNameWriteDraft[ch][len] = '\0';
+    const uint8_t key[] = {SETTING_FLAVOR_NAME, ch};
+    j9Post(MSG_SETTING_GET, key, sizeof(key));
+    flavorNameAskedMs[ch] = millis();
+    return;
+  }
+  uint8_t frame[SETTING_SET_HEADER_SIZE + FLAVOR_NAME_MAX];
+  frame[0] = SETTING_FLAVOR_NAME;
+  frame[1] = ch;
+  memcpy(frame + 2, &flavorNameRev[ch], sizeof(uint64_t));
+  frame[10] = static_cast<uint8_t>(len);
+  if (len) memcpy(frame + SETTING_SET_HEADER_SIZE, text, len);
+  j9Post(MSG_SETTING_SET_IF, frame, static_cast<uint8_t>(SETTING_SET_HEADER_SIZE + len));
+  flavorNameWritePending[ch] = false;
+}
+
+static void refreshFlavorNameUi() {
+  if (!uiReady) return;
+  const uint8_t ch = activeFlavor & 1;
+  if (homeFlavorNameValue) {
+    const char *name = flavorCustomName[ch];
+    const bool set = name[0] != '\0';
+    updateReading(homeFlavorNameValue, set ? name : "Optional");
+    setObjTextColorIfChanged(homeFlavorNameValue, set ? COL_DIM : COL_OFF);
+  }
+  if (heroCustomName) {
+    const bool connecting = homeFlavorShown < 0;
+    const char *shownName = flavorCustomName[flavorSel & 1];
+    const bool showName = !connecting && shownName[0] != '\0';
+    if (showName) updateReading(heroCustomName, shownName);
+    showIf(heroCustomName, showName);
+    if (heroCaption) {
+      const lv_font_t *font = connecting ? &lv_font_montserrat_36 : &lv_font_montserrat_44;
+      const lv_coord_t rise = (lv_font_montserrat_44.line_height - lv_font_montserrat_44.base_line) -
+                              (font->line_height - font->base_line);
+      lv_obj_align(heroCaption, LV_ALIGN_TOP_MID, 0,
+                   HERO_CAPTION_Y - (showName ? 8 : 0) + rise);
+    }
+  }
+}
+
+static void flavorNameOnState(const uint8_t *payload, uint16_t plen, uint32_t now) {
+  (void)now;
+  if (plen < SETTING_STATE_HEADER_SIZE || payload[0] != SETTING_FLAVOR_NAME) return;
+  const uint8_t ch = payload[1];
+  if (ch >= 2) return;
+  const uint8_t result = payload[2];
+  const uint8_t valLen = payload[11];
+  uint64_t rev = 0;
+  memcpy(&rev, payload + 3, sizeof(rev));
+  if (result == SETTING_INVALID && valLen == 0 && rev == 0) {
+    flavorNameUnsupported[ch] = true;
+    flavorNameWritePending[ch] = false;
+    return;
+  }
+  if (valLen > FLAVOR_NAME_MAX || plen != SETTING_STATE_HEADER_SIZE + valLen) return;
+  if (result > SETTING_STORAGE_FAILURE || (!rev && result != SETTING_STORAGE_FAILURE)) return;
+
+  flavorNameUnsupported[ch] = false;
+  flavorNameRev[ch] = rev;
+  flavorNameKnown[ch] = true;
+
+  char next[FLAVOR_NAME_MAX + 1] = {};
+  if (valLen) memcpy(next, payload + SETTING_STATE_HEADER_SIZE, valLen);
+  next[valLen] = '\0';
+  if (strcmp(flavorCustomName[ch], next) != 0) {
+    memcpy(flavorCustomName[ch], next, valLen + 1);
+    refreshFlavorNameUi();
+  }
+  if (flavorNameWritePending[ch] && result == SETTING_OK) {
+    flavorNameSendSet(ch, flavorNameWriteDraft[ch]);
+  }
+}
+
+static void flavorNameSubmitCb(const char *text, void *ctx) {
+  const uint8_t ch = static_cast<uint8_t>(reinterpret_cast<uintptr_t>(ctx)) & 1u;
+  flavorNameSendSet(ch, text ? text : "");
+}
+
+static void flavorNameEditCb(lv_event_t *e) {
+  (void)e;
+  if (!front_ui::allows(front_ui::Action::Settings, lockActive, holding)) return;
+  if (!flavorSynchronized || flavorRequestPending) return;
+  const uint8_t ch = activeFlavor & 1;
+  flavorSel = ch;
+  front_ui::WifiUi::TextEntryConfig cfg{};
+  cfg.backLabel = "Back";
+  cfg.title = ch == 0 ? "Flavor 1 name" : "Flavor 2 name";
+  cfg.prompt = "Optional drink name";
+  cfg.placeholder = "Leave blank for default";
+  cfg.actionLabel = "Save";
+  cfg.initialText = flavorCustomName[ch];
+  cfg.maxLen = FLAVOR_NAME_MAX;
+  cfg.allowEmpty = true;
+  cfg.onSubmit = flavorNameSubmitCb;
+  cfg.ctx = reinterpret_cast<void *>(uintptr_t(ch));
+  wifiUi.openTextEntry(cfg);
+}
+
+static void refreshAutoUpdateChoice(uint32_t now) {
+  if (!autoUpdateChoices[0] || !autoUpdateChoices[1]) return;
+  using State = front_ui::AutoUpdateSetting::State;
+  const char *note = "";
+  switch (autoUpdateSetting.state(now)) {
+    case State::Waiting:          note = ""; break;
+    case State::Updating:         note = "Updating"; break;
+    case State::ChangedElsewhere: note = "Changed elsewhere"; break;
+    case State::Unconfirmed:      note = "No confirmation"; break;
+    case State::Unsupported:      note = "Update controller"; break;
+    case State::StorageError:     note = "Cannot save"; break;
+    case State::Ready:            break;
+  }
+  if (autoUpdateNote) updateReading(autoUpdateNote, note);
+  const bool canEdit = autoUpdateSetting.canChange(now);
+  for (uint8_t i = 0; i < 2; ++i) {
+    lv_obj_t *btn = autoUpdateChoices[i];
+    if (i == autoUpdateSetting.value()) lv_obj_add_state(btn, LV_STATE_CHECKED);
+    else lv_obj_clear_state(btn, LV_STATE_CHECKED);
+    if (canEdit) lv_obj_clear_state(btn, LV_STATE_DISABLED);
+    else lv_obj_add_state(btn, LV_STATE_DISABLED);
+  }
+}
+
+static void autoUpdateCb(lv_event_t *e) {
+  if (!front_ui::allows(front_ui::Action::Edit, lockActive, holding)) return;
+  const uint8_t val = static_cast<uint8_t>(reinterpret_cast<uintptr_t>(lv_event_get_user_data(e)));
+  uint8_t frame[SETTING_SET_HEADER_SIZE + 1];
+  if (autoUpdateSetting.select(val, millis(), frame)) {
+    j9Post(MSG_SETTING_SET_IF, frame, sizeof(frame));
+    clickPending = false;
+    refreshUpdatesUi();
+  }
+}
+
 static void refreshUpdatesUi() {
   if (!updatesRowValue && !updatesHeadline) return;
   front_ui::UpdatesView view;
-  front_ui::formatUpdatesView(directOtaState, directOtaKnown, FW_VERSION, view);
+  front_ui::formatUpdatesView(directOtaState, directOtaKnown, FW_VERSION, view,
+                              directOtaInfoKnown ? &directOtaInfo : nullptr);
 
   const uint32_t toneCol = view.tone == front_ui::UpdatesTone::Accent ? COL_ACCENT
                          : view.tone == front_ui::UpdatesTone::Warn   ? COL_WARN
@@ -5504,6 +6116,11 @@ static void refreshUpdatesUi() {
       lv_bar_set_value(updatesBar, view.percent, LV_ANIM_OFF);
     updateReading(updatesProgressLbl, view.progressNote);
   }
+  if (updatesEstimateLbl) {
+    const bool showEst = !view.showProgress && view.estimateNote[0] != '\0';
+    showIf(updatesEstimateLbl, showEst);
+    if (showEst) updateReading(updatesEstimateLbl, view.estimateNote);
+  }
 
   directOtaButtonAction = view.buttonAction;
   showIf(updatesActionBtn, view.showButton);
@@ -5521,6 +6138,8 @@ static void refreshUpdatesUi() {
     }
   }
 
+  refreshAutoUpdateChoice(millis());
+
   char footer[72];
   if (cloudOnline) {
     snprintf(footer, sizeof(footer), "Enclosure firmware %s  " LV_SYMBOL_BULLET "  Cloud online", FW_VERSION);
@@ -5534,6 +6153,149 @@ static void updatesOnState(const DirectOtaStatePayload &st) {
   directOtaState = st;
   directOtaKnown = true;
   refreshUpdatesUi();
+}
+
+static void updatesOnInfo(const DirectOtaInfoPayload &info) {
+  directOtaInfo = info;
+  directOtaInfo.summary[sizeof(directOtaInfo.summary) - 1] = '\0';
+  directOtaInfoKnown = true;
+  refreshUpdatesUi();
+}
+
+static void formatPhoneDisplayName(const TrustListEntry &entry, uint8_t fallbackNum,
+                                   char *out, size_t outSize) {
+  if (entry.name[0] != '\0') {
+    size_t n = strnlen(entry.name, TRUST_NAME_MAX);
+    if (n >= outSize) n = outSize - 1;
+    memcpy(out, entry.name, n);
+    out[n] = '\0';
+    return;
+  }
+  snprintf(out, outSize, "Phone %u", unsigned(fallbackNum));
+}
+
+static void refreshPhonesUi() {
+  if (phonesRowValue && trustListKnown) {
+    char sum[24];
+    if (trustList.total == 0) snprintf(sum, sizeof(sum), "None");
+    else if (trustList.total == 1) snprintf(sum, sizeof(sum), "1 phone");
+    else snprintf(sum, sizeof(sum), "%u phones", unsigned(trustList.total));
+    updateReading(phonesRowValue, sum);
+  }
+  if (!phonesHeaderCount) return;
+
+  if (trustListLoading && !trustListKnown) {
+    updateReading(phonesHeaderCount, "Loading...");
+  } else if (trustList.total == 0) {
+    updateReading(phonesHeaderCount, "None");
+  } else if (trustList.total == 1) {
+    updateReading(phonesHeaderCount, "1 phone");
+  } else {
+    char cnt[24];
+    snprintf(cnt, sizeof(cnt), "%u phones", unsigned(trustList.total));
+    updateReading(phonesHeaderCount, cnt);
+  }
+
+  const uint8_t count = trustList.count <= TRUST_LIST_PAGE_MAX ? trustList.count : TRUST_LIST_PAGE_MAX;
+  const bool showEmpty = (count == 0);
+  showIf(phonesEmptyNote, showEmpty);
+  if (showEmpty) {
+    updateReading(phonesEmptyNote,
+                  trustListLoading && !trustListKnown
+                      ? "Loading trusted phones..."
+                      : "No phones are trusted yet.\nApprove a phone from the home screen.");
+  }
+
+  for (uint8_t i = 0; i < TRUST_LIST_PAGE_MAX; ++i) {
+    const bool present = !showEmpty && i < count;
+    showIf(phonesRow[i], present);
+    if (!present) continue;
+    char label[32];
+    formatPhoneDisplayName(trustList.entries[i], uint8_t(trustList.offset + i + 1),
+                           label, sizeof(label));
+    updateReading(phonesNameLbl[i], label);
+  }
+
+  const uint8_t totalPages = trustList.total > TRUST_LIST_PAGE_MAX
+                                 ? uint8_t((trustList.total + TRUST_LIST_PAGE_MAX - 1) / TRUST_LIST_PAGE_MAX)
+                                 : 1;
+  const uint8_t curPage = uint8_t(trustListOffset / TRUST_LIST_PAGE_MAX);
+  const bool showPager = totalPages > 1;
+  showIf(phonesPagerPrev, showPager);
+  showIf(phonesPagerLbl, showPager);
+  showIf(phonesPagerNext, showPager);
+  if (showPager) {
+    char pbuf[16];
+    snprintf(pbuf, sizeof(pbuf), "%u / %u", unsigned(curPage + 1), unsigned(totalPages));
+    updateReading(phonesPagerLbl, pbuf);
+    if (curPage == 0) lv_obj_add_state(phonesPagerPrev, LV_STATE_DISABLED);
+    else lv_obj_clear_state(phonesPagerPrev, LV_STATE_DISABLED);
+    if (curPage + 1 >= totalPages) lv_obj_add_state(phonesPagerNext, LV_STATE_DISABLED);
+    else lv_obj_clear_state(phonesPagerNext, LV_STATE_DISABLED);
+  }
+
+  if (phonesForgetAllBtn) {
+    const bool disableForget = trustListKnown && trustList.total == 0;
+    if (disableForget) lv_obj_add_state(phonesForgetAllBtn, LV_STATE_DISABLED);
+    else lv_obj_clear_state(phonesForgetAllBtn, LV_STATE_DISABLED);
+  }
+}
+
+static void phonesRequestList(uint8_t offset) {
+  trustListOffset = offset;
+  trustListLoading = true;
+  trustListAskedMs = millis();
+  trustListRefreshAtMs = 0;
+  TrustListReqPayload req{offset};
+  j9Post(MSG_TRUST_LIST_REQ, &req, sizeof(req));
+  refreshPhonesUi();
+}
+
+static void phonesOnList(const TrustListRespPayload &resp) {
+  trustList = resp;
+  trustListKnown = true;
+  trustListLoading = false;
+  if (trustList.total > 0 && trustListOffset >= trustList.total) {
+    const uint8_t lastPage = uint8_t((trustList.total - 1) / TRUST_LIST_PAGE_MAX);
+    phonesRequestList(uint8_t(lastPage * TRUST_LIST_PAGE_MAX));
+    return;
+  }
+  refreshPhonesUi();
+}
+
+static void phonesRemoveCb(lv_event_t *e) {
+  if (!front_ui::allows(front_ui::Action::Edit, lockActive, holding)) return;
+  const uint8_t slot = static_cast<uint8_t>(reinterpret_cast<uintptr_t>(lv_event_get_user_data(e)));
+  if (slot >= trustList.count || slot >= TRUST_LIST_PAGE_MAX) return;
+  pendingRevokeEntry = trustList.entries[slot];
+  formatPhoneDisplayName(pendingRevokeEntry, uint8_t(trustList.offset + slot + 1),
+                         pendingRevokeName, sizeof(pendingRevokeName));
+  char body[160];
+  snprintf(body, sizeof(body),
+           "Remove %s? It will need approval on the machine to make changes again.",
+           pendingRevokeName);
+  askShow(ASK_REVOKE_ONE, "Remove trusted phone?", body, "Cancel", "Remove");
+}
+
+static void phonesRevokePending() {
+  TrustRevokeOnePayload req{};
+  req.index = pendingRevokeEntry.index;
+  memcpy(req.keyId, pendingRevokeEntry.keyId, sizeof(req.keyId));
+  j9Post(MSG_TRUST_REVOKE_ONE, &req, sizeof(req));
+  trustListRefreshAtMs = millis() + 350UL;
+  if (!trustListRefreshAtMs) trustListRefreshAtMs = 1;
+}
+
+static void phonesPagerPrevCb(lv_event_t *) {
+  if (trustListOffset >= TRUST_LIST_PAGE_MAX) {
+    phonesRequestList(uint8_t(trustListOffset - TRUST_LIST_PAGE_MAX));
+  }
+}
+
+static void phonesPagerNextCb(lv_event_t *) {
+  if (uint8_t(trustListOffset + TRUST_LIST_PAGE_MAX) < trustList.total) {
+    phonesRequestList(uint8_t(trustListOffset + TRUST_LIST_PAGE_MAX));
+  }
 }
 
 static void cloudOnStatus(const CloudStatusPayload &st) {
@@ -5601,7 +6363,7 @@ static void wifiLinkService() {
     return;
   }
   const bool fast = (activePage == PAGE_SETUP && activeSettingsView == SET_WIFI) ||
-                    wifiUi.keyboardOpen() || wifiUi.connecting() || wifiUi.scanning();
+                    wifiUi.wifiKeyboardOpen() || wifiUi.connecting() || wifiUi.scanning();
   const unsigned long interval = fast ? 500UL : 5000UL;
   if (wifiStatusAskedMs == 0 || now - wifiStatusAskedMs >= interval) {
     wifiStatusAskedMs = now;
@@ -5612,7 +6374,12 @@ static void wifiLinkService() {
   const bool onUpdates = activePage == PAGE_SETUP && activeSettingsView == SET_UPDATES;
   const bool onOverview = activePage == PAGE_SETUP && activeSettingsView == SET_OVERVIEW;
   const bool onWifi = activePage == PAGE_SETUP && activeSettingsView == SET_WIFI;
+  const bool onPhones = activePage == PAGE_SETUP && activeSettingsView == SET_PHONES;
   const bool otaBusy = directOtaKnown && front_ui::updatesPhaseBusy(directOtaState.phase);
+  if (onPhones && trustListRefreshAtMs != 0 && (long)(now - trustListRefreshAtMs) >= 0) {
+    phonesRequestList(trustListOffset);
+    return;
+  }
   if (onUpdates || onOverview || otaBusy) {
     const bool fastFollowUp = directOtaFastUntilMs != 0 && (long)(now - directOtaFastUntilMs) < 0;
     const unsigned long otaInterval = fastFollowUp ? 350UL
@@ -5620,6 +6387,14 @@ static void wifiLinkService() {
     if (directOtaAskedMs == 0 || now - directOtaAskedMs >= otaInterval) {
       directOtaAskedMs = now;
       sendDirectOtaCmd(DIRECT_OTA_ACT_QUERY);
+      return;
+    }
+    const bool needInfo = onUpdates ||
+                          (directOtaKnown && (directOtaState.flags & DIRECT_OTA_F_UPDATE_AVAIL) &&
+                           !directOtaInfoKnown);
+    if (needInfo && (directOtaInfoAskedMs == 0 || now - directOtaInfoAskedMs >= 3000UL)) {
+      directOtaInfoAskedMs = now;
+      j9Post(MSG_DIRECT_OTA_INFO, nullptr, 0);
       return;
     }
   }
@@ -5639,9 +6414,13 @@ static void showSettingsView(SettingsView view, bool autoScan = true) {
   showIf(sensorDetail, view == SET_SENSORS);
   showIf(wifiDetail, view == SET_WIFI);
   showIf(updatesDetail, view == SET_UPDATES);
+  showIf(phonesDetail, view == SET_PHONES);
+  showIf(machineDetail, view == SET_MACHINE);
   updateReading(systemTitle, view == SET_SENSORS ? "Water & sensors"
                            : view == SET_WIFI    ? "Wi-Fi"
                            : view == SET_UPDATES ? "Updates"
+                           : view == SET_PHONES  ? "Trusted phones"
+                           : view == SET_MACHINE ? "Move & reset"
                                                  : "Settings");
   updateReading(systemBackLabel, view == SET_OVERVIEW ? "Back" : "Settings");
   const unsigned long now = millis();
@@ -5662,14 +6441,31 @@ static void showSettingsView(SettingsView view, bool autoScan = true) {
     directOtaAskedMs = now;
     directOtaFastUntilMs = now + 1500UL;
     sendDirectOtaCmd(DIRECT_OTA_ACT_QUERY);
+    directOtaInfoAskedMs = now;
+    j9Post(MSG_DIRECT_OTA_INFO, nullptr, 0);
     cloudStatusAskedMs = now;
     j9Post(MSG_CLOUD_STATUS, nullptr, 0);
+    if (autoUpdateSetting.queryDue(now, true)) {
+      const uint8_t key[] = {SETTING_AUTO_UPDATE, SETTING_GLOBAL};
+      j9Post(MSG_SETTING_GET, key, sizeof(key));
+    }
     refreshUpdatesUi();
+  } else if (view == SET_PHONES) {
+    phonesRequestList(0);
+  } else if (view == SET_SENSORS) {
+    protAskedMs = now;
+    j9Post(MSG_PROTECTION_REQ, nullptr, 0);
+    refreshProtectionUi();
   } else if (view == SET_OVERVIEW) {
     if (directOtaAskedMs == 0 || now - directOtaAskedMs >= 2000UL) {
       directOtaAskedMs = now;
       sendDirectOtaCmd(DIRECT_OTA_ACT_QUERY);
     }
+    if (protAskedMs == 0 || now - protAskedMs >= 2000UL) {
+      protAskedMs = now;
+      j9Post(MSG_PROTECTION_REQ, nullptr, 0);
+    }
+    refreshProtectionUi();
   }
 }
 
@@ -5683,6 +6479,14 @@ static void wifiDetailCb(lv_event_t *) {
 
 static void updatesDetailCb(lv_event_t *) {
   if (front_ui::allows(front_ui::Action::Settings, lockActive, holding)) showSettingsView(SET_UPDATES);
+}
+
+static void phonesDetailCb(lv_event_t *) {
+  if (front_ui::allows(front_ui::Action::Settings, lockActive, holding)) showSettingsView(SET_PHONES);
+}
+
+static void machineDetailCb(lv_event_t *) {
+  if (front_ui::allows(front_ui::Action::Settings, lockActive, holding)) showSettingsView(SET_MACHINE);
 }
 
 static void temperatureUnitCb(lv_event_t *e) {
@@ -5814,12 +6618,21 @@ static void buildHome(lv_obj_t *page) {
       {"Clean", railCb, RAIL_CLEAN, true},
       {"Change image", homeSettingsCb, FLV_IMAGES, false},
       {"Ratio", homeSettingsCb, FLV_DETAIL, true},
+      {"Name", flavorNameEditCb, 0, true},
   };
   lv_coord_t y = REST_ROW_Y;
   for (uint8_t i = 0; i < sizeof(rows) / sizeof(rows[0]); ++i) {
     if (i == 3) y += REST_GROUP_GAP;
-    addMenuRow(page, PANE_PAD, y, DETAIL_W, rows[i].label, rows[i].cb,
-               (void *)rows[i].to, rows[i].ruled);
+    lv_obj_t *row = addMenuRow(page, PANE_PAD, y, DETAIL_W, rows[i].label, rows[i].cb,
+                               (void *)rows[i].to, rows[i].ruled);
+    if (i == 5) {
+      homeFlavorNameValue = mkText(row, "Optional", &lv_font_montserrat_20, COL_OFF);
+      lv_obj_set_width(homeFlavorNameValue, 230);
+      lv_label_set_long_mode(homeFlavorNameValue, LV_LABEL_LONG_DOT);
+      lv_obj_set_style_text_align(homeFlavorNameValue, LV_TEXT_ALIGN_RIGHT, 0);
+      lv_obj_align(homeFlavorNameValue, LV_ALIGN_RIGHT_MID, -34, 0);
+      lv_obj_clear_flag(homeFlavorNameValue, LV_OBJ_FLAG_CLICKABLE);
+    }
     y += REST_ROW_H;
   }
 }
@@ -6020,6 +6833,17 @@ static lv_coord_t buildStatusDiagram(lv_obj_t *card, lv_coord_t w, lv_coord_t to
     lv_obj_clear_flag(dot, LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE);
     statusReed[i] = dot;
   }
+
+  // Front-bay sump leak stick (HSM-0589 at world Y=88.4 mm, Z=24.1 mm).
+  statusLeakDot = lv_obj_create(diag);
+  lv_obj_set_size(statusLeakDot, 10, 22);
+  lv_obj_set_pos(statusLeakDot, PX(88.4f) - 5, PZ(24.1f) - 11);
+  lv_obj_set_style_radius(statusLeakDot, 4, 0);
+  lv_obj_set_style_bg_color(statusLeakDot, THEME_BG, 0);
+  lv_obj_set_style_border_width(statusLeakDot, 2, 0);
+  lv_obj_set_style_border_color(statusLeakDot, lv_color_hex(COL_OFF), 0);
+  lv_obj_set_style_pad_all(statusLeakDot, 0, 0);
+  lv_obj_clear_flag(statusLeakDot, LV_OBJ_FLAG_SCROLLABLE | LV_OBJ_FLAG_CLICKABLE);
   #undef PX
   #undef PZ
   return h;
@@ -6039,6 +6863,8 @@ static void buildSettings(lv_obj_t *page) {
   sensorDetail = mkView(page);
   wifiDetail = mkView(page);
   updatesDetail = mkView(page);
+  phonesDetail = mkView(page);
+  machineDetail = mkView(page);
 
   lv_obj_t *card = mkFlat(settingsOverview, 0, L::kCoolingY, SETTINGS_CONTENT_W, L::kCoolingH, lv_color_hex(COL_DIM));
   lv_obj_clear_flag(card, LV_OBJ_FLAG_CLICKABLE);
@@ -6098,46 +6924,81 @@ static void buildSettings(lv_obj_t *page) {
   lv_obj_align(updatesRowValue, LV_ALIGN_RIGHT_MID, -34, 0);
   lv_obj_clear_flag(updatesRowValue, LV_OBJ_FLAG_CLICKABLE);
 
-  addMenuRow(settingsOverview, 0, L::rowY(2), SETTINGS_CONTENT_W, "Water & sensors",
-             sensorDetailCb, nullptr, true, rowH);
-  addMenuRow(settingsOverview, 0, L::rowY(3), SETTINGS_CONTENT_W, "Move the machine",
-             moveAskCb, nullptr, true, rowH);
-  addMenuRow(settingsOverview, 0, L::rowY(4), SETTINGS_CONTENT_W, "Forget trusted phones",
-             forgetAskCb, nullptr, true, rowH);
+  lv_obj_t *sensorsRow = addMenuRow(settingsOverview, 0, L::rowY(2), SETTINGS_CONTENT_W, "Water & sensors",
+                                    sensorDetailCb, nullptr, true, rowH);
+  sensorsRowValue = mkText(sensorsRow, "", &lv_font_montserrat_20, COL_DIM);
+  lv_obj_set_width(sensorsRowValue, 260);
+  lv_label_set_long_mode(sensorsRowValue, LV_LABEL_LONG_DOT);
+  lv_obj_set_style_text_align(sensorsRowValue, LV_TEXT_ALIGN_RIGHT, 0);
+  lv_obj_align(sensorsRowValue, LV_ALIGN_RIGHT_MID, -34, 0);
+  lv_obj_clear_flag(sensorsRowValue, LV_OBJ_FLAG_CLICKABLE);
+
+  lv_obj_t *phonesMenuRow = addMenuRow(settingsOverview, 0, L::rowY(3), SETTINGS_CONTENT_W, "Trusted phones",
+                                       phonesDetailCb, nullptr, true, rowH);
+  phonesRowValue = mkText(phonesMenuRow, "", &lv_font_montserrat_20, COL_DIM);
+  lv_obj_set_width(phonesRowValue, 220);
+  lv_label_set_long_mode(phonesRowValue, LV_LABEL_LONG_DOT);
+  lv_obj_set_style_text_align(phonesRowValue, LV_TEXT_ALIGN_RIGHT, 0);
+  lv_obj_align(phonesRowValue, LV_ALIGN_RIGHT_MID, -34, 0);
+  lv_obj_clear_flag(phonesRowValue, LV_OBJ_FLAG_CLICKABLE);
+
+  addMenuRow(settingsOverview, 0, L::rowY(4), SETTINGS_CONTENT_W, "Move & reset",
+             machineDetailCb, nullptr, true, rowH);
   forgotNote = mkText(settingsOverview, "", &lv_font_montserrat_20, COL_TEXT);
   lv_obj_set_pos(forgotNote, 0, L::kForgotNoteY);
   showIf(forgotNote, false);
 
-  lv_obj_set_pos(mkText(sensorDetail, "Level switches", &lv_font_montserrat_24, COL_TEXT), 0, 18);
+  lv_obj_set_pos(mkText(sensorDetail, "Level switches & sump", &lv_font_montserrat_24, COL_TEXT), 0, 12);
   const lv_coord_t diagramW = 334;
-  const lv_coord_t diagramBottom = 58 + buildStatusDiagram(sensorDetail, diagramW, 58);
-  // Labels sit below the three vessels, in their physical order from front to back.
-  const char *const vessels[] = {"Flavor 2", "Tank", "Flavor 1"};
-  const lv_coord_t centers[] = {150, 226, 300};
-  for (uint8_t i = 0; i < 3; ++i) {
+  const lv_coord_t diagramBottom = 46 + buildStatusDiagram(sensorDetail, diagramW, 46);
+  // Labels sit below the front sump and the three vessels in physical order front to back.
+  const char *const vessels[] = {"Sump", "Flavor 2", "Tank", "Flavor 1"};
+  const lv_coord_t centers[] = {65, 150, 226, 300};
+  const lv_coord_t widths[]  = {72, 82, 68, 82};
+  for (uint8_t i = 0; i < 4; ++i) {
     lv_obj_t *name = mkText(sensorDetail, vessels[i], &lv_font_montserrat_20, COL_DIM);
-    lv_obj_set_width(name, 82);
+    lv_obj_set_width(name, widths[i]);
     lv_obj_set_style_text_align(name, LV_TEXT_ALIGN_CENTER, 0);
-    lv_obj_set_pos(name, centers[i] - 41, diagramBottom + 5);
+    lv_obj_set_pos(name, centers[i] - widths[i] / 2, diagramBottom + 5);
   }
   statusNote = mkText(sensorDetail, "No level sensor reading", &lv_font_montserrat_20, COL_DIM);
-  lv_obj_set_pos(statusNote, 0, diagramBottom + 48);
+  lv_obj_set_pos(statusNote, 0, diagramBottom + 40);
 
-  const lv_coord_t fieldsX = 368;
-  lv_obj_set_pos(mkText(sensorDetail, "Temperature probes", &lv_font_montserrat_24, COL_TEXT), fieldsX, 18);
-  lv_obj_t **const values[] = {&sensorTank, &sensorCoil, &sensorProbes};
-  const char *const labels[] = {"Tank wall", "Cooling coil", "Probes found"};
+  const lv_coord_t fieldsX = 356;
+  const lv_coord_t fieldsW = SETTINGS_CONTENT_W - fieldsX;
+  lv_obj_set_pos(mkText(sensorDetail, "Temperature probes", &lv_font_montserrat_24, COL_TEXT), fieldsX, 12);
+  lv_obj_t **const tempValues[] = {&sensorTank, &sensorCoil, &sensorProbes};
+  const char *const tempLabels[] = {"Tank wall", "Cooling coil", "Probes found"};
   for (uint8_t i = 0; i < 3; ++i) {
-    const lv_coord_t y = 72 + i * 45;
-    lv_obj_set_pos(mkText(sensorDetail, labels[i], &lv_font_montserrat_20, COL_DIM), fieldsX, y);
-    *values[i] = mkText(sensorDetail, "--", &lv_font_montserrat_20, COL_TEXT);
-    lv_obj_align(*values[i], LV_ALIGN_TOP_RIGHT, 0, y);
+    const lv_coord_t y = 44 + i * 28;
+    lv_obj_set_pos(mkText(sensorDetail, tempLabels[i], &lv_font_montserrat_20, COL_DIM), fieldsX, y);
+    *tempValues[i] = mkText(sensorDetail, "--", &lv_font_montserrat_20, COL_TEXT);
+    lv_obj_align(*tempValues[i], LV_ALIGN_TOP_RIGHT, 0, y);
   }
-  lv_obj_t *rule = mkFlat(sensorDetail, fieldsX, 222, SETTINGS_CONTENT_W - fieldsX, 1, lv_color_hex(COL_OFF));
-  lv_obj_clear_flag(rule, LV_OBJ_FLAG_CLICKABLE);
-  lv_obj_set_pos(mkText(sensorDetail, "Water refill", &lv_font_montserrat_24, COL_TEXT), fieldsX, 249);
-  sensorRefill = mkText(sensorDetail, "--", &lv_font_montserrat_32, COL_DIM);
-  lv_obj_set_pos(sensorRefill, fieldsX, 289);
+
+  lv_obj_t *rule1 = mkFlat(sensorDetail, fieldsX, 134, fieldsW, 1, lv_color_hex(COL_OFF));
+  lv_obj_clear_flag(rule1, LV_OBJ_FLAG_CLICKABLE);
+  lv_obj_set_pos(mkText(sensorDetail, "Water & leak", &lv_font_montserrat_24, COL_TEXT), fieldsX, 144);
+  lv_obj_t **const waterValues[] = {&sensorRefill, &sensorSump, &sensorUnexp};
+  const char *const waterLabels[] = {"Refill", "Sump stick", "Unexplained"};
+  for (uint8_t i = 0; i < 3; ++i) {
+    const lv_coord_t y = 176 + i * 28;
+    lv_obj_set_pos(mkText(sensorDetail, waterLabels[i], &lv_font_montserrat_20, COL_DIM), fieldsX, y);
+    *waterValues[i] = mkText(sensorDetail, "--", &lv_font_montserrat_20, COL_TEXT);
+    lv_obj_align(*waterValues[i], LV_ALIGN_TOP_RIGHT, 0, y);
+  }
+
+  lv_obj_t *rule2 = mkFlat(sensorDetail, fieldsX, 266, fieldsW, 1, lv_color_hex(COL_OFF));
+  lv_obj_clear_flag(rule2, LV_OBJ_FLAG_CLICKABLE);
+  lv_obj_set_pos(mkText(sensorDetail, "Cold-core foam", &lv_font_montserrat_24, COL_TEXT), fieldsX, 276);
+  lv_obj_t **const foamValues[] = {&sensorFoamStatus, &sensorFoamRate, &sensorFoamCycles};
+  const char *const foamLabels[] = {"Status", "Warm-up", "Clean cycles"};
+  for (uint8_t i = 0; i < 3; ++i) {
+    const lv_coord_t y = 308 + i * 28;
+    lv_obj_set_pos(mkText(sensorDetail, foamLabels[i], &lv_font_montserrat_20, COL_DIM), fieldsX, y);
+    *foamValues[i] = mkText(sensorDetail, "--", &lv_font_montserrat_20, COL_TEXT);
+    lv_obj_align(*foamValues[i], LV_ALIGN_TOP_RIGHT, 0, y);
+  }
   showIf(sensorDetail, false);
 
   wifiUi.buildList(wifiDetail, SETTINGS_CONTENT_W,
@@ -6146,25 +7007,37 @@ static void buildSettings(lv_obj_t *page) {
                     wifiCancelOrRetrySaved});
   showIf(wifiDetail, false);
 
-  // Settings -> Updates card, progress bar, primary action button, and firmware note.
-  lv_obj_t *updatesCard = mkFlat(updatesDetail, 0, 16, SETTINGS_CONTENT_W, 216, lv_color_hex(COL_CARD));
+  // Settings -> Updates card, progress bar, primary action button, automatic updates, and footer.
+  namespace UL = front_ui::updates_layout;
+  static_assert(SETTINGS_CONTENT_W == UL::kViewportW, "updates viewport width drift");
+  static_assert(SCREEN_H - HEADER_H == UL::kViewportH, "updates viewport height drift");
+
+  lv_obj_t *updatesCard = mkFlat(updatesDetail, 0, UL::kCardY, SETTINGS_CONTENT_W, UL::kCardH, lv_color_hex(COL_CARD));
   lv_obj_clear_flag(updatesCard, LV_OBJ_FLAG_CLICKABLE);
-  updatesAccentBar = mkFlat(updatesCard, 0, 0, 6, 216, lv_color_hex(COL_DIM));
+  updatesAccentBar = mkFlat(updatesCard, 0, 0, 6, UL::kCardH, lv_color_hex(COL_DIM));
   lv_obj_clear_flag(updatesAccentBar, LV_OBJ_FLAG_CLICKABLE);
   updatesKicker = mkText(updatesCard, "SOFTWARE UPDATES", &lv_font_montserrat_20, COL_DIM);
-  lv_obj_set_pos(updatesKicker, 26, 18);
+  lv_obj_set_pos(updatesKicker, 26, UL::kKickerY);
   updatesHeadline = mkText(updatesCard, "Connect to Wi-Fi", &lv_font_montserrat_32, COL_TEXT);
   lv_obj_set_width(updatesHeadline, SETTINGS_CONTENT_W - 52);
   lv_label_set_long_mode(updatesHeadline, LV_LABEL_LONG_DOT);
-  lv_obj_set_pos(updatesHeadline, 26, 48);
+  lv_obj_set_pos(updatesHeadline, 26, UL::kHeadlineY);
   updatesDetailLbl = mkText(updatesCard, "Connect to Wi-Fi in Settings to update directly.",
                             &lv_font_montserrat_20, COL_DIM);
   lv_obj_set_width(updatesDetailLbl, SETTINGS_CONTENT_W - 52);
-  lv_obj_set_pos(updatesDetailLbl, 26, 94);
+  lv_label_set_long_mode(updatesDetailLbl, LV_LABEL_LONG_WRAP);
+  lv_obj_set_style_text_line_space(updatesDetailLbl, 4, 0);
+  lv_obj_set_pos(updatesDetailLbl, 26, UL::kDetailY);
+
+  updatesEstimateLbl = mkText(updatesCard, "", &lv_font_montserrat_20, COL_DIM);
+  lv_obj_set_width(updatesEstimateLbl, SETTINGS_CONTENT_W - 52);
+  lv_label_set_long_mode(updatesEstimateLbl, LV_LABEL_LONG_DOT);
+  lv_obj_set_pos(updatesEstimateLbl, 26, UL::kEstimateY);
+  showIf(updatesEstimateLbl, false);
 
   updatesBar = lv_bar_create(updatesCard);
-  lv_obj_set_pos(updatesBar, 26, 152);
-  lv_obj_set_size(updatesBar, SETTINGS_CONTENT_W - 52, 12);
+  lv_obj_set_pos(updatesBar, 26, UL::kBarY);
+  lv_obj_set_size(updatesBar, SETTINGS_CONTENT_W - 52, UL::kBarH);
   lv_bar_set_range(updatesBar, 0, 100);
   lv_bar_set_value(updatesBar, 0, LV_ANIM_OFF);
   lv_obj_set_style_bg_color(updatesBar, lv_color_hex(COL_OFF), LV_PART_MAIN);
@@ -6177,11 +7050,11 @@ static void buildSettings(lv_obj_t *page) {
 
   updatesProgressLbl = mkText(updatesCard, "", &lv_font_montserrat_20, COL_DIM);
   lv_obj_set_width(updatesProgressLbl, SETTINGS_CONTENT_W - 52);
-  lv_obj_set_pos(updatesProgressLbl, 26, 174);
+  lv_obj_set_pos(updatesProgressLbl, 26, UL::kProgressY);
   showIf(updatesProgressLbl, false);
 
-  updatesActionBtn = mkBtn(updatesDetail, 290, 62, COL_DIM);
-  lv_obj_set_pos(updatesActionBtn, 0, 252);
+  updatesActionBtn = mkBtn(updatesDetail, UL::kActionW, UL::kActionH, COL_DIM);
+  lv_obj_set_pos(updatesActionBtn, 0, UL::kActionY);
   lv_obj_set_style_opa(updatesActionBtn, LV_OPA_50, LV_STATE_DISABLED);
   lv_obj_set_style_color_filter_opa(updatesActionBtn, LV_OPA_TRANSP, LV_STATE_DISABLED);
   lv_obj_clear_flag(updatesActionBtn, LV_OBJ_FLAG_PRESS_LOCK);
@@ -6190,12 +7063,132 @@ static void buildSettings(lv_obj_t *page) {
   lv_obj_center(updatesActionLbl);
   showIf(updatesActionBtn, false);
 
-  updatesFooter = mkText(updatesDetail, "Enclosure firmware " FW_VERSION, &lv_font_montserrat_20, COL_DIM);
+  lv_obj_t *autoRule = mkFlat(updatesDetail, 0, UL::kAutoRuleY, SETTINGS_CONTENT_W, 1, lv_color_hex(COL_OFF));
+  lv_obj_clear_flag(autoRule, LV_OBJ_FLAG_CLICKABLE);
+  lv_obj_set_pos(mkText(updatesDetail, "Automatic updates", &lv_font_montserrat_28, COL_TEXT), 0, UL::kAutoRowY + 6);
+  autoUpdateNote = mkText(updatesDetail, "", &lv_font_montserrat_20, COL_DIM);
+  lv_obj_align(autoUpdateNote, LV_ALIGN_TOP_RIGHT, -2 * UL::kSegmentW - 16, UL::kAutoRowY + 10);
+  for (uint8_t i = 0; i < 2; ++i) {
+    lv_obj_t *button = autoUpdateChoices[i] = mkBtn(updatesDetail, UL::kSegmentW, UL::kAutoRowH, COL_CARD);
+    lv_obj_set_pos(button, SETTINGS_CONTENT_W - (2 - i) * UL::kSegmentW, UL::kAutoRowY);
+    lv_obj_set_style_border_width(button, 1, 0);
+    lv_obj_set_style_border_color(button, lv_color_hex(COL_DIM), 0);
+    lv_obj_set_style_bg_color(button, lv_color_hex(COL_DIM), LV_STATE_CHECKED);
+    lv_obj_set_style_bg_color(button, lv_color_hex(COL_TEXT), LV_STATE_PRESSED);
+    lv_obj_set_style_text_color(button, lv_color_hex(COL_TEXT), 0);
+    lv_obj_set_style_text_color(button, lv_color_hex(COL_INK), LV_STATE_CHECKED);
+    lv_obj_set_style_text_color(button, lv_color_hex(COL_INK), LV_STATE_PRESSED);
+    lv_obj_set_style_opa(button, LV_OPA_70, LV_STATE_DISABLED);
+    lv_obj_set_style_color_filter_opa(button, LV_OPA_TRANSP, LV_STATE_DISABLED);
+    lv_obj_t *label = lv_label_create(button);
+    lv_label_set_text(label, i == 0 ? "Off" : "On");
+    lv_obj_set_style_text_font(label, &lv_font_montserrat_24, 0);
+    lv_obj_center(label);
+    lv_obj_add_event_cb(button, autoUpdateCb, ACT_EVENT, (void *)(uintptr_t)i);
+  }
+  lv_obj_set_pos(mkText(updatesDetail, "Installs overnight when idle.", &lv_font_montserrat_20, COL_DIM),
+                 0, UL::kAutoNoteY);
+
+  updatesFooter = mkText(updatesDetail, "Enclosure firmware " FW_VERSION, &lv_font_montserrat_20, COL_OFF);
   lv_obj_set_width(updatesFooter, SETTINGS_CONTENT_W);
-  lv_obj_set_pos(updatesFooter, 0, 342);
+  lv_obj_set_pos(updatesFooter, 0, UL::kFooterY);
 
   showIf(updatesDetail, false);
   refreshUpdatesUi();
+
+  // Settings -> Trusted phones sub-view.
+  namespace PL = front_ui::phones_layout;
+  static_assert(SETTINGS_CONTENT_W == PL::kViewportW, "phones viewport width drift");
+  static_assert(SCREEN_H - HEADER_H == PL::kViewportH, "phones viewport height drift");
+
+  lv_obj_set_pos(mkText(phonesDetail, "Approved to change settings", &lv_font_montserrat_20, COL_DIM),
+                 0, PL::kHeaderY + 4);
+  phonesHeaderCount = mkText(phonesDetail, "", &lv_font_montserrat_20, COL_DIM);
+  lv_obj_align(phonesHeaderCount, LV_ALIGN_TOP_RIGHT, 0, PL::kHeaderY + 4);
+
+  phonesEmptyNote = mkText(phonesDetail, "Loading trusted phones...", &lv_font_montserrat_24, COL_DIM);
+  lv_obj_set_width(phonesEmptyNote, SETTINGS_CONTENT_W);
+  lv_obj_set_style_text_align(phonesEmptyNote, LV_TEXT_ALIGN_CENTER, 0);
+  lv_obj_set_style_text_line_space(phonesEmptyNote, 6, 0);
+  lv_obj_set_pos(phonesEmptyNote, 0, 130);
+
+  for (uint8_t i = 0; i < TRUST_LIST_PAGE_MAX; ++i) {
+    lv_obj_t *row = phonesRow[i] = mkFlat(phonesDetail, 0, PL::rowY(i), SETTINGS_CONTENT_W, PL::kRowH,
+                                          lv_color_hex(COL_CARD));
+    lv_obj_clear_flag(row, LV_OBJ_FLAG_CLICKABLE);
+
+    phonesNameLbl[i] = mkText(row, "", &lv_font_montserrat_28, COL_TEXT);
+    lv_obj_set_width(phonesNameLbl[i], SETTINGS_CONTENT_W - PL::kRemoveBtnW - 44);
+    lv_label_set_long_mode(phonesNameLbl[i], LV_LABEL_LONG_DOT);
+    lv_obj_align(phonesNameLbl[i], LV_ALIGN_LEFT_MID, 18, 0);
+
+    lv_obj_t *rem = phonesRemoveBtn[i] = mkBtn(row, PL::kRemoveBtnW, PL::kRemoveBtnH, COL_BLUE);
+    lv_obj_align(rem, LV_ALIGN_RIGHT_MID, -12, 0);
+    lv_obj_set_style_border_width(rem, 2, 0);
+    lv_obj_set_style_border_color(rem, lv_color_hex(0x7d9eed), 0);
+    lv_obj_clear_flag(rem, LV_OBJ_FLAG_PRESS_LOCK);
+    lv_obj_add_event_cb(rem, phonesRemoveCb, LV_EVENT_CLICKED, (void *)(uintptr_t)i);
+    lv_obj_center(mkText(rem, "Remove", &lv_font_montserrat_20, COL_TEXT));
+    showIf(row, false);
+  }
+
+  phonesPagerPrev = mkBtn(phonesDetail, 54, PL::kPagerH, COL_CARD);
+  lv_obj_set_pos(phonesPagerPrev, 0, PL::kPagerY);
+  lv_obj_add_event_cb(phonesPagerPrev, phonesPagerPrevCb, ACT_EVENT, nullptr);
+  lv_obj_center(mkText(phonesPagerPrev, LV_SYMBOL_LEFT, &lv_font_montserrat_20, COL_TEXT));
+
+  phonesPagerLbl = mkText(phonesDetail, "1 / 1", &lv_font_montserrat_20, COL_DIM);
+  lv_obj_set_width(phonesPagerLbl, 80);
+  lv_obj_set_style_text_align(phonesPagerLbl, LV_TEXT_ALIGN_CENTER, 0);
+  lv_obj_set_pos(phonesPagerLbl, 62, PL::kPagerY + 13);
+
+  phonesPagerNext = mkBtn(phonesDetail, 54, PL::kPagerH, COL_CARD);
+  lv_obj_set_pos(phonesPagerNext, 150, PL::kPagerY);
+  lv_obj_add_event_cb(phonesPagerNext, phonesPagerNextCb, ACT_EVENT, nullptr);
+  lv_obj_center(mkText(phonesPagerNext, LV_SYMBOL_RIGHT, &lv_font_montserrat_20, COL_TEXT));
+  showIf(phonesPagerPrev, false);
+  showIf(phonesPagerLbl, false);
+  showIf(phonesPagerNext, false);
+
+  phonesForgetAllBtn = mkBtn(phonesDetail, PL::kForgetW, PL::kForgetH, COL_CARD);
+  lv_obj_set_pos(phonesForgetAllBtn, 0, PL::kForgetY);
+  lv_obj_set_style_border_width(phonesForgetAllBtn, 2, 0);
+  lv_obj_set_style_border_color(phonesForgetAllBtn, lv_color_hex(0x7d9eed), 0);
+  lv_obj_set_style_opa(phonesForgetAllBtn, LV_OPA_50, LV_STATE_DISABLED);
+  lv_obj_set_style_color_filter_opa(phonesForgetAllBtn, LV_OPA_TRANSP, LV_STATE_DISABLED);
+  lv_obj_clear_flag(phonesForgetAllBtn, LV_OBJ_FLAG_PRESS_LOCK);
+  lv_obj_add_event_cb(phonesForgetAllBtn, forgetAskCb, LV_EVENT_CLICKED, nullptr);
+  lv_obj_center(mkText(phonesForgetAllBtn, "Forget all trusted phones", &lv_font_montserrat_20, COL_TEXT));
+  showIf(phonesDetail, false);
+
+  // Settings -> Move & reset sub-view.
+  namespace ML = front_ui::machine_layout;
+  static_assert(SETTINGS_CONTENT_W == ML::kViewportW, "machine viewport width drift");
+  static_assert(SCREEN_H - HEADER_H == ML::kViewportH, "machine viewport height drift");
+
+  addMenuRow(machineDetail, 0, ML::kMoveRowY, SETTINGS_CONTENT_W, "Move the machine",
+             moveAskCb, nullptr, false, ML::kMoveRowH);
+  lv_obj_t *moveNote = mkText(machineDetail, "Drain the tank safely before unplugging or moving.",
+                              &lv_font_montserrat_20, COL_DIM);
+  lv_obj_set_width(moveNote, SETTINGS_CONTENT_W);
+  lv_obj_set_pos(moveNote, 0, ML::kMoveNoteY);
+
+  lv_obj_t *machRule = mkFlat(machineDetail, 0, ML::kRuleY, SETTINGS_CONTENT_W, 1, lv_color_hex(COL_OFF));
+  lv_obj_clear_flag(machRule, LV_OBJ_FLAG_CLICKABLE);
+
+  lv_obj_t *resetRow = addMenuRow(machineDetail, 0, ML::kResetRowY, SETTINGS_CONTENT_W, "Factory reset",
+                                  factoryResetAsk1Cb, nullptr, false, ML::kResetRowH);
+  if (lv_obj_t *resetLbl = lv_obj_get_child(resetRow, 0)) {
+    lv_obj_set_style_text_color(resetLbl, lv_color_hex(COL_WARN), 0);
+  }
+  lv_obj_t *resetNote = mkText(machineDetail,
+                               "Erase Wi-Fi, trusted phones, flavor names, custom images, and settings.",
+                               &lv_font_montserrat_20, COL_DIM);
+  lv_obj_set_width(resetNote, SETTINGS_CONTENT_W);
+  lv_label_set_long_mode(resetNote, LV_LABEL_LONG_WRAP);
+  lv_obj_set_style_text_line_space(resetNote, 4, 0);
+  lv_obj_set_pos(resetNote, 0, ML::kResetNoteY);
+  showIf(machineDetail, false);
 }
 
 // GPIO43 reads RS485_RXD on Waveshare's table and is the S3's U0TXD. The pair is a
@@ -6297,6 +7290,7 @@ static void idleReset(uint8_t stage) {
     else if (activePage == PAGE_FLAVOR) showPage(PAGE_HOME);
     else if (activePage == PAGE_SETUP && (activeSettingsView != SET_OVERVIEW || wifiUi.keyboardOpen()))
       showSettingsView(SET_OVERVIEW);
+    else if (wifiUi.keyboardOpen()) wifiUi.closeKeyboard();
   } else if (stage == 3) {
     wifiUi.closeKeyboard();
     showPage(PAGE_HOME);
@@ -6412,7 +7406,21 @@ static bool uiShow(const UiShowPayload &req) {
         }
       }
       return true;
+    case UI_RAIL_SENSORS:
+      wifiBurstStop();
+      showPage(PAGE_SETUP);
+      showSettingsView(SET_SENSORS);
+      return true;
     case UI_RAIL_NOTICE:
+      if (ctrlStatusThermal && front_ui::isLeakNotice(ctrlStatus.notice)) {
+        if (!leakUp) {
+          if (testActive) return false;
+          leakShow(ctrlStatus.notice);
+        }
+        if (req.act == UI_ACT_COMMIT) leakResetCb(nullptr);
+        else if (req.act == UI_ACT_DECLINE) leakSilenceCb(nullptr);
+        return true;
+      }
       // The notice as it puts itself up, the no-water ask, the welcome or the move, and its
       // answers.
       if (noWaterLatched()) {
@@ -6483,10 +7491,12 @@ static void buildUi() {
   buildAsk(scr);          // local confirmations
   buildWelcome(scr);      // a new machine's first start
   buildMove(scr);         // and the drain before a move
+  buildLeakScreen(scr);   // latched sump leak & unexplained-refill lockout
   buildTestScreen(scr);   // above the lock: the camera reads it through anything
 
   uiReady = true;
   refreshFlavorText();
+  refreshFlavorNameUi();
   refreshHomeSelection();
   showPage(PAGE_HOME);
   lockScreenShow("HOME SODA MACHINE", "Powering on", "Getting everything ready.");
@@ -7116,10 +8126,20 @@ void loop() {
   noWaterService();
   welcomeService();
   moveService();
+  leakService();
   wifiBurstService();
   wifiLinkService();
   wifiUi.service(millis());
   touchRolloverWanted = wifiUi.keyboardOpen();
+
+  if (factoryResetWaiting && (long)(millis() - factoryResetWaitUntilMs) >= 0) {
+    factoryResetWaiting = false;
+    lockScreenHide();
+    if (forgotNote) {
+      lv_label_set_text(forgotNote, "Reset timed out — try again.");
+      showSettingsNote();
+    }
+  }
 
   // The status request keeps main board truth fresh once a second whenever a
   // shared prime hold or queued keyboard ticks do not own the pair.
@@ -7128,13 +8148,38 @@ void loop() {
     // pump that finished waits for a frame to answer. This poll is what collects
     // those, so it is the ceiling on how stale news from the base can be. A poll
     // pair is ~50 bytes; at 460800 that is a quarter of a percent of the pair.
-    if (millis() - statusAskedMs >= 1000) {
-      statusAskedMs = millis();
+    const uint32_t now = millis();
+    if (now - statusAskedMs >= 1000) {
+      statusAskedMs = now;
       j9Post(MSG_STATUS_REQ, nullptr, 0);
     }
-    if (outCount < OUT_Q_DEPTH / 2 && temperatureUnit.queryDue(millis())) {
-      const uint8_t key[] = {SETTING_TEMPERATURE_UNIT, SETTING_GLOBAL};
-      j9Post(MSG_SETTING_GET, key, sizeof(key));
+    const unsigned long protInterval =
+        (leakUp || activePage == PAGE_SETUP ||
+         (ctrlStatusThermal && front_ui::isLeakNotice(ctrlStatus.notice)))
+            ? 1000UL : 3000UL;
+    if (outCount < OUT_Q_DEPTH / 2 && (protAskedMs == 0 || now - protAskedMs >= protInterval)) {
+      protAskedMs = now;
+      j9Post(MSG_PROTECTION_REQ, nullptr, 0);
+    }
+    if (outCount < OUT_Q_DEPTH / 2) {
+      if (temperatureUnit.queryDue(now)) {
+        const uint8_t key[] = {SETTING_TEMPERATURE_UNIT, SETTING_GLOBAL};
+        j9Post(MSG_SETTING_GET, key, sizeof(key));
+      } else if (autoUpdateSetting.queryDue(now, activePage == PAGE_SETUP && activeSettingsView == SET_UPDATES)) {
+        const uint8_t key[] = {SETTING_AUTO_UPDATE, SETTING_GLOBAL};
+        j9Post(MSG_SETTING_GET, key, sizeof(key));
+      } else {
+        for (uint8_t ch = 0; ch < 2; ++ch) {
+          const uint32_t interval = flavorNameUnsupported[ch] ? 5000u :
+                                    !flavorNameKnown[ch] ? 600u : 3000u;
+          if (flavorNameAskedMs[ch] == 0 || now - flavorNameAskedMs[ch] >= interval) {
+            flavorNameAskedMs[ch] = now;
+            const uint8_t key[] = {SETTING_FLAVOR_NAME, ch};
+            j9Post(MSG_SETTING_GET, key, sizeof(key));
+            break;
+          }
+        }
+      }
     }
   }
 
@@ -7159,7 +8204,11 @@ void loop() {
       lastSlow = millis();
       padWatch();
       if (activePage == PAGE_HOME)   refreshHomeSelection();
-      if (activePage == PAGE_SETUP) refreshStatusReeds();
+      if (activePage == PAGE_SETUP) {
+        refreshStatusReeds();
+        refreshProtectionUi();
+        if (activeSettingsView == SET_UPDATES) refreshAutoUpdateChoice(millis());
+      }
       refreshStatusThermal();
       refreshHomeLevel();
     }
@@ -7172,7 +8221,7 @@ void loop() {
   if (testActive && (long)(millis() - testUntilMs) >= 0) testScreenHide();
 
   if (displayReady && !screenIdle && idleAsleepKnown && idleAsleepWanted &&
-      !holding && !lockActive && !testActive && askMode == ASK_NONE &&
+      !holding && !lockActive && !testActive && !leakUp && askMode == ASK_NONE &&
       !touchUnconfirmedSince) {
     const bool primeRunning = primeSessionKnown && !primeLinkLost &&
                               primeSession.phase == PRIME_SESSION_RUNNING;

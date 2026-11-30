@@ -322,6 +322,8 @@ constexpr uint8_t SETTING_NAME      = 2;
 constexpr uint8_t SETTING_SELECTION = 3;
 constexpr uint8_t SETTING_ART       = 4;
 constexpr uint8_t SETTING_TEMPERATURE_UNIT = 5;  // global, one byte; probe telemetry is always tenths Celsius
+constexpr uint8_t SETTING_FLAVOR_NAME      = 6;  // per-channel (0/1), optional 0..20 B UTF-8 drink name ("" = default)
+constexpr uint8_t SETTING_AUTO_UPDATE      = 7;  // global, one byte (0 = manual, 1 = automatic overnight when idle)
 constexpr uint8_t TEMP_UNIT_FAHRENHEIT = 0;
 constexpr uint8_t TEMP_UNIT_CELSIUS    = 1;
 constexpr uint8_t SETTING_GLOBAL    = 0xFF;
@@ -330,6 +332,7 @@ constexpr uint8_t SETTING_CONFLICT        = 1;
 constexpr uint8_t SETTING_INVALID         = 2;
 constexpr uint8_t SETTING_STORAGE_FAILURE = 3;
 constexpr uint8_t SETTING_VALUE_MAX = 20;
+constexpr uint8_t FLAVOR_NAME_MAX   = SETTING_VALUE_MAX;
 constexpr uint8_t SETTING_SET_HEADER_SIZE = 11;
 constexpr uint8_t SETTING_STATE_HEADER_SIZE = 12;
 
@@ -535,6 +538,7 @@ constexpr uint8_t UI_RAIL_FILL     = 2;
 constexpr uint8_t UI_RAIL_CLEAN    = 3;
 constexpr uint8_t UI_RAIL_SETTINGS = 4;      // the corner: the system status
 constexpr uint8_t UI_RAIL_NOTICE   = 5;      // the notice standing: no water, or the welcome while a sweep is owed
+constexpr uint8_t UI_RAIL_SENSORS  = 6;      // Settings -> Water & sensors
 constexpr uint8_t UI_CHANNEL_NONE  = 0xFF;   // the rail's own page rather than a channel's
 
 constexpr uint8_t UI_ACT_NONE    = 0;        // show the page and press nothing
@@ -1049,6 +1053,7 @@ constexpr uint8_t BRIDGE_ERR_BUSY      = 0xD2;  // the faucet holds as many requ
 constexpr uint8_t BRIDGE_ERR_NO_ANSWER = 0xD3;  // asked, and the main board did not answer in time
 constexpr uint8_t BRIDGE_ERR_NO_BRIDGE = 0xD4;  // the main board's firmware predates the bridge
 constexpr uint8_t BRIDGE_ERR_UNTRUSTED = 0xD5;  // a change from a phone the machine does not trust
+constexpr uint8_t BRIDGE_ERR_PROXIMITY = 0xD6;  // physical/wet action requires Bluetooth proximity
 
 // What the faucet tells a phone about the bridge when the phone asks who the
 // machine is. A faucet that predates it never sends one.
@@ -1106,11 +1111,13 @@ constexpr uint8_t MSG_SWEEP_SKIP   = 0x7A;  // no payload: enclosure → main bo
 constexpr uint8_t MSG_MOVE_BEGIN   = 0x7B;  // no payload: enclosure → main board, answered with StatusPayload
 constexpr uint8_t MSG_MOVE_CANCEL  = 0x7C;  // no payload: enclosure → main board, answered with StatusPayload
 
-constexpr uint8_t NOTICE_NONE       = 0;
-constexpr uint8_t NOTICE_NO_WATER   = 1;  // a refill stands latched at its pumping ceiling
-constexpr uint8_t NOTICE_SWEEP      = 2;  // the dry tank's air goes out at the faucet before its first fill
-constexpr uint8_t NOTICE_SWEEP_DONE = 3;  // that sweep has met its target: let go of the lever
-constexpr uint8_t NOTICE_MOVE       = 4;  // the machine is moving: its tank is being emptied at the faucet
+constexpr uint8_t NOTICE_NONE        = 0;
+constexpr uint8_t NOTICE_NO_WATER    = 1;  // a refill stands latched at its pumping ceiling
+constexpr uint8_t NOTICE_SWEEP       = 2;  // the dry tank's air goes out at the faucet before its first fill
+constexpr uint8_t NOTICE_SWEEP_DONE  = 3;  // that sweep has met its target: let go of the lever
+constexpr uint8_t NOTICE_MOVE        = 4;  // the machine is moving: its tank is being emptied at the faucet
+constexpr uint8_t NOTICE_LEAK        = 5;  // sump leak stick tripped — water shut off and latched
+constexpr uint8_t NOTICE_REFILL_LEAK = 6;  // consecutive unexplained refills — carbonator refill locked out
 
 constexpr uint8_t NOTICE_F_FLOWING = 1 << 0;  // NOTICE_SWEEP, NOTICE_MOVE: the meter is turning now
 constexpr uint8_t NOTICE_F_BELOW   = 1 << 1;  // NOTICE_MOVE: the float has passed down through the low reed
@@ -1285,6 +1292,7 @@ constexpr uint8_t DIRECT_OTA_ERR_BUSY          = 4;
 constexpr uint8_t DIRECT_OTA_ERR_FLASH         = 5;
 constexpr uint8_t DIRECT_OTA_ERR_UNTRUSTED     = 6;
 constexpr uint8_t DIRECT_OTA_ERR_NO_MEM        = 7;
+constexpr uint8_t DIRECT_OTA_ERR_MACHINE_BUSY  = 8;  // active pour or wet cycle in progress
 
 constexpr uint8_t DIRECT_OTA_F_UPDATE_AVAIL = 1 << 0;
 constexpr uint8_t DIRECT_OTA_F_CAPABLE      = 1 << 1;
@@ -1293,6 +1301,12 @@ constexpr uint8_t DIRECT_OTA_F_WIFI_UP      = 1 << 2;
 constexpr uint8_t CLOUD_ST_F_CONNECTED    = 1 << 0;
 constexpr uint8_t CLOUD_ST_F_UPDATE_AVAIL = 1 << 1;
 constexpr uint8_t CLOUD_ST_F_RTC_SYNCED   = 1 << 2;
+
+constexpr uint8_t CLOUD_TEL_F_RTC_VALID     = 1 << 0;
+constexpr uint8_t CLOUD_TEL_F_QUIET_NOW     = 1 << 1;
+constexpr uint8_t CLOUD_TEL_F_IDLE_ASLEEP   = 1 << 2;
+constexpr uint8_t CLOUD_TEL_F_FOAM_DEGRADED = 1 << 3;
+constexpr uint8_t CLOUD_TEL_F_LEAK_FAULT    = 1 << 4;
 
 struct __attribute__((packed)) CloudTelemetryPayload {
   uint8_t  statusFlags;      // STATUS_F_*
@@ -1303,7 +1317,7 @@ struct __attribute__((packed)) CloudTelemetryPayload {
   uint16_t startupCoolingS;  // 0 once cooled
   uint8_t  level[2];         // 0..4 or LEVEL_UNKNOWN
   uint8_t  levelFlags;       // LEVEL_F_*
-  uint8_t  rtcFlags;         // bit0=rtcValid, bit1=quietNow, bit2=idleAsleep
+  uint8_t  rtcFlags;         // CLOUD_TEL_F_*
 };
 
 struct __attribute__((packed)) RtcSetPayload {
@@ -1345,6 +1359,125 @@ static_assert(sizeof(RtcSetPayload) == 8, "rtc set wire layout drift");
 static_assert(sizeof(DirectOtaCmdPayload) == 2, "direct ota cmd wire layout drift");
 static_assert(sizeof(DirectOtaStatePayload) == 32, "direct ota state wire layout drift");
 static_assert(sizeof(CloudStatusPayload) == 4, "cloud status wire layout drift");
+
+// ── Sump leak, unexplained refill & cold-core foam health (0x8B..) ───────
+// The main board owns HSM-0589 sump leak sensing, unexplained-refill lockout,
+// and passive cold-core foam health. The enclosure polls ProtectionPayload on
+// J9 and sends MSG_LEAK_CLEAR when the operator silences the alarm or resets
+// a latched fault.
+constexpr uint8_t MSG_PROTECTION_REQ  = 0x8B;  // empty: answer with ProtectionPayload
+constexpr uint8_t MSG_RESP_PROTECTION = 0x8C;  // ProtectionPayload
+constexpr uint8_t MSG_LEAK_CLEAR      = 0x8D;  // LeakClearPayload: answered with ProtectionPayload
+
+// Mirrors machine_policy::LeakState
+constexpr uint8_t LEAK_ST_UNKNOWN      = 0;
+constexpr uint8_t LEAK_ST_DRY          = 1;
+constexpr uint8_t LEAK_ST_LEAK         = 2;
+constexpr uint8_t LEAK_ST_DEEP_FLOOD   = 3;
+constexpr uint8_t LEAK_ST_SENSOR_FAULT = 4;
+
+// Mirrors machine_policy::FoamStatus
+constexpr uint8_t FOAM_ST_CALIBRATING  = 0;
+constexpr uint8_t FOAM_ST_HEALTHY      = 1;
+constexpr uint8_t FOAM_ST_DEGRADED     = 2;
+
+constexpr uint8_t PROT_F_LEAK_LATCHED   = 1 << 0;  // sump leak latched (V-K & valves locked)
+constexpr uint8_t PROT_F_LEAK_LIVE_DRY  = 1 << 1;  // sump stick currently reads dry
+constexpr uint8_t PROT_F_LEAK_SILENCED  = 1 << 2;  // sump leak buzzer silenced by operator
+constexpr uint8_t PROT_F_REFILL_LOCKED  = 1 << 3;  // unexplained-refill lockout latched
+constexpr uint8_t PROT_F_LEAK_SIM       = 1 << 4;  // sump stick reading simulated from console
+constexpr uint8_t PROT_F_FOAM_SIM       = 1 << 5;  // foam health state simulated from console
+constexpr uint8_t PROT_F_FOAM_TRACKING  = 1 << 6;  // quiet idle warm-up cycle in progress
+constexpr uint8_t PROT_F_REFILL_ARMED   = 1 << 7;  // unexplained-refill watch armed since last CHI
+
+constexpr uint8_t LEAK_ACT_CLEAR_SUMP   = 0;  // clear latched sump leak (requires live dry)
+constexpr uint8_t LEAK_ACT_SILENCE      = 1;  // silence latched sump leak buzzer (keeps latch)
+constexpr uint8_t LEAK_ACT_CLEAR_REFILL = 2;  // clear unexplained-refill lockout
+
+struct __attribute__((packed)) LeakClearPayload {
+  uint8_t action;  // LEAK_ACT_*
+};
+
+struct __attribute__((packed)) ProtectionPayload {
+  uint8_t  leakState;           // LEAK_ST_*
+  uint8_t  flags;               // PROT_F_*
+  uint16_t leakRatioX1000;      // f_sense / f_ref * 1000; 0 if unread
+  uint32_t leakRefHz;           // U1B reference frequency (SEL=LOW)
+  uint32_t leakSenseHz;         // U1A sense frequency (SEL=HIGH)
+  uint8_t  unexplainedCount;    // consecutive unexplained refills since last normal dispense
+  uint8_t  foamStatus;          // FOAM_ST_*
+  uint16_t dispensedMl;         // flow-meter dispense volume since last CHI refill (capped 65535)
+  uint16_t foamBaselineX100;    // calibrated baseline warm-up rate (C/hr * 100)
+  uint16_t foamCurrentX100;     // rolling average warm-up rate (C/hr * 100)
+  uint16_t foamRatioX100;       // current / baseline * 100
+  uint16_t foamSamples;         // completed clean idle warm-up cycles
+  uint16_t foamLastOffMin;      // last clean idle off-time in minutes (capped 65535)
+};
+
+static_assert(sizeof(LeakClearPayload) == 1, "leak clear wire layout drift");
+static_assert(sizeof(ProtectionPayload) == 26, "protection wire layout drift");
+static_assert(sizeof(ProtectionPayload) <= sizeof(StatusPayload),
+              "protection answer must fit in the status reply buffer");
+
+// ── Trusted phone list/revoke, factory reset & direct OTA metadata (0x8E..) ─
+constexpr uint8_t MSG_TRUST_LIST_REQ    = 0x8E;  // TrustListReqPayload: enclosure → main → faucet
+constexpr uint8_t MSG_RESP_TRUST_LIST   = 0x8F;  // TrustListRespPayload: faucet → main → enclosure
+constexpr uint8_t MSG_TRUST_REVOKE_ONE  = 0x90;  // TrustRevokeOnePayload: enclosure → main → faucet
+constexpr uint8_t MSG_FACTORY_RESET     = 0x91;  // FactoryResetPayload: enclosure/faucet ↔ main board
+constexpr uint8_t MSG_FACTORY_RESET_ACK = 0x92;  // FactoryResetAckPayload: faucet → main board
+constexpr uint8_t MSG_DIRECT_OTA_INFO   = 0x93;  // DirectOtaInfoPayload: faucet → main → enclosure
+
+constexpr uint32_t FACTORY_RESET_MAGIC  = 0x54535246u;  // "FRST" LE
+constexpr uint8_t  TRUST_NAME_MAX       = 20;
+constexpr uint8_t  TRUST_LIST_PAGE_MAX  = 3;
+constexpr uint8_t  TRUST_ENTRY_F_HAS_KEY = 1 << 0;
+
+struct __attribute__((packed)) TrustListReqPayload {
+  uint8_t offset;  // 0-based entry offset
+};
+
+struct __attribute__((packed)) TrustListEntry {
+  uint8_t index;                 // 0..TRUST_MAX-1
+  uint8_t flags;                 // TRUST_ENTRY_F_*
+  uint8_t keyId[8];              // 0s when BLE-only
+  char    name[TRUST_NAME_MAX];  // NUL-padded UTF-8 ("" if unnamed)
+};
+
+struct __attribute__((packed)) TrustListRespPayload {
+  uint8_t        total;
+  uint8_t        offset;
+  uint8_t        count;          // 0..TRUST_LIST_PAGE_MAX
+  TrustListEntry entries[TRUST_LIST_PAGE_MAX];
+};
+
+struct __attribute__((packed)) TrustRevokeOnePayload {
+  uint8_t index;                 // 0..TRUST_MAX-1 (fallback when keyId all zero)
+  uint8_t keyId[8];              // preferred match when non-zero
+};
+
+struct __attribute__((packed)) FactoryResetPayload {
+  uint32_t magic;                // FACTORY_RESET_MAGIC
+};
+
+struct __attribute__((packed)) FactoryResetAckPayload {
+  uint8_t stage;                 // 0 = faucet done (cloud reset acked or queued via prevtok)
+  uint8_t ok;                    // 1 = success
+};
+
+struct __attribute__((packed)) DirectOtaInfoPayload {
+  uint16_t estSeconds;           // rough total duration for pending update (0 if unknown)
+  uint8_t  autoUpdate;           // mirrored SETTING_AUTO_UPDATE (0/1)
+  uint8_t  reserved;
+  char     summary[72];          // NUL-terminated short plain-English release note summary
+};
+
+static_assert(sizeof(TrustListReqPayload) == 1, "trust list req wire layout drift");
+static_assert(sizeof(TrustListEntry) == 30, "trust list entry wire layout drift");
+static_assert(sizeof(TrustListRespPayload) == 93, "trust list resp wire layout drift");
+static_assert(sizeof(TrustRevokeOnePayload) == 9, "trust revoke one wire layout drift");
+static_assert(sizeof(FactoryResetPayload) == 4, "factory reset wire layout drift");
+static_assert(sizeof(FactoryResetAckPayload) == 2, "factory reset ack wire layout drift");
+static_assert(sizeof(DirectOtaInfoPayload) == 76, "direct ota info wire layout drift");
 
 // ── The radio bench ──────────────────────────────────────────────────────
 // The enclosure display raises the access point and sinks the bytes; the

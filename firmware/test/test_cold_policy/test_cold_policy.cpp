@@ -1,6 +1,7 @@
 #include <unity.h>
 
 #include "cold_policy.h"
+#include "foam_health_policy.h"
 
 using namespace machine_policy;
 
@@ -215,6 +216,85 @@ void test_reset_parks_and_restarts_the_minimum_off_time() {
     TEST_ASSERT_EQUAL(ColdAction::CompressorOn, carry(c, reset_at + 1001, reset_at + kMinOffMs + 1, 8.0f, 5.0f));
 }
 
+void test_foam_health_calibrates_ignores_disturbances_and_flags_degradation() {
+    FoamHealth f;
+    TEST_ASSERT_EQUAL(FoamStatus::Calibrating, f.status());
+    TEST_ASSERT_FALSE(f.calibrated());
+
+    // Undershoot below kCompOffC refreshes the start anchor; 2.0 -> 4.0 C in 4 hours = 0.50 C/hr.
+    uint32_t t = 10000;
+    f.onCompressorOff(t, 2.0f, true);
+    TEST_ASSERT_TRUE(f.tracking());
+    t += 120000;
+    TEST_ASSERT_FALSE(f.onTankReading(t, 1.7f, true));  // undershoot
+    t += 180000;
+    TEST_ASSERT_FALSE(f.onTankReading(t, 2.0f, true));  // passes back through 2.0 C: anchor here
+    t += 7200000;
+    TEST_ASSERT_FALSE(f.onTankReading(t, 3.0f, true));
+    t += 7200000;  // 4 hours since 2.0 C anchor
+    TEST_ASSERT_TRUE(f.onTankReading(t, 4.0f, true));
+    TEST_ASSERT_EQUAL_UINT16(1, f.sampleCount());
+    TEST_ASSERT_FLOAT_WITHIN(0.01f, 0.50f, f.currentRate());
+    TEST_ASSERT_EQUAL_UINT32(14400, f.lastOffS());
+    TEST_ASSERT_FALSE(f.tracking());
+
+    // Any disturbance (pour/refill/op) cancels the in-progress interval cleanly.
+    f.onCompressorOff(t + 1000, 2.0f, true);
+    TEST_ASSERT_TRUE(f.tracking());
+    f.onDisturbance();
+    TEST_ASSERT_FALSE(f.tracking());
+    TEST_ASSERT_FALSE(f.onTankReading(t + 7200000, 4.0f, true));
+    TEST_ASSERT_EQUAL_UINT16(1, f.sampleCount());
+
+    // Invalid probe reading cancels tracking.
+    f.onCompressorOff(t + 2000, 2.0f, true);
+    TEST_ASSERT_FALSE(f.onTankReading(t + 60000, 2.5f, false));
+    TEST_ASSERT_FALSE(f.tracking());
+
+    // Complete 4 more clean cycles at 0.50 C/hr to reach 5-cycle baseline.
+    for (int i = 0; i < 4; ++i) {
+        TEST_ASSERT_TRUE(f.recordCleanCycle(0.50f, 14400));
+    }
+    TEST_ASSERT_EQUAL(FoamStatus::Healthy, f.status());
+    TEST_ASSERT_TRUE(f.calibrated());
+    TEST_ASSERT_EQUAL_UINT16(5, f.sampleCount());
+    TEST_ASSERT_FLOAT_WITHIN(0.01f, 0.50f, f.baselineRate());
+    TEST_ASSERT_FLOAT_WITHIN(0.02f, 1.00f, f.ratio());
+
+    // Simulate waterlogged insulation warming at 1.30 C/hr (2.6x baseline).
+    // Rolling 5-cycle average climbs past 2.0x and confirms across kFoamDegradedConfirm cycles.
+    for (int i = 0; i < 3; ++i) {
+        TEST_ASSERT_TRUE(f.recordCleanCycle(1.30f, 5538));
+        TEST_ASSERT_EQUAL(FoamStatus::Healthy, f.status());
+    }
+    TEST_ASSERT_TRUE(f.recordCleanCycle(1.30f, 5538));  // avg = 1.14 (2.28x) -> streak 1
+    TEST_ASSERT_EQUAL(FoamStatus::Healthy, f.status());
+    TEST_ASSERT_EQUAL_UINT8(1, f.degradedStreak());
+    TEST_ASSERT_TRUE(f.recordCleanCycle(1.30f, 5538));  // avg = 1.30 (2.60x) -> streak 2 -> Degraded
+    TEST_ASSERT_EQUAL(FoamStatus::Degraded, f.status());
+    TEST_ASSERT_TRUE(f.degraded());
+
+    // Snapshot & reload round-trips through NVS without losing baseline or degraded status.
+    FoamSnapshot snap;
+    f.snapshot(snap);
+    FoamHealth reloaded;
+    reloaded.load(snap);
+    TEST_ASSERT_EQUAL(FoamStatus::Degraded, reloaded.status());
+    TEST_ASSERT_FLOAT_WITHIN(0.01f, 0.50f, reloaded.baselineRate());
+    TEST_ASSERT_FLOAT_WITHIN(0.01f, 1.30f, reloaded.currentRate());
+    TEST_ASSERT_EQUAL_UINT16(10, reloaded.sampleCount());
+
+    // Recovery hysteresis: stays degraded above 1.6x, recovers once rolling avg <= 1.6x.
+    for (int i = 0; i < 5; ++i) reloaded.recordCleanCycle(0.50f, 14400);
+    TEST_ASSERT_EQUAL(FoamStatus::Healthy, reloaded.status());
+
+    // Reset clears calibration.
+    reloaded.reset();
+    TEST_ASSERT_EQUAL(FoamStatus::Calibrating, reloaded.status());
+    TEST_ASSERT_EQUAL_UINT16(0, reloaded.sampleCount());
+    TEST_ASSERT_TRUE(reloaded.dirty());
+}
+
 int main(int, char **) {
     UNITY_BEGIN();
     RUN_TEST(test_setpoints_are_the_commissioned_figures);
@@ -230,5 +310,6 @@ int main(int, char **) {
     RUN_TEST(test_a_reading_that_stops_arriving_parks_a_running_compressor);
     RUN_TEST(test_a_probe_going_bad_mid_run_parks_the_compressor);
     RUN_TEST(test_reset_parks_and_restarts_the_minimum_off_time);
+    RUN_TEST(test_foam_health_calibrates_ignores_disturbances_and_flags_degradation);
     return UNITY_END();
 }

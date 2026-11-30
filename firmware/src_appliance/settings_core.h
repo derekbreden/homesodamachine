@@ -11,7 +11,12 @@ namespace stamped_settings {
 
 constexpr uint8_t kStoredFields = 7;  // the original NVS "state" record
 constexpr uint8_t kTemperatureField = kStoredFields;
-constexpr uint8_t kFields = kStoredFields + 1;
+constexpr uint8_t kFlavorNameField0 = kStoredFields + 1;
+constexpr uint8_t kFlavorNameField1 = kStoredFields + 2;
+constexpr uint8_t kAutoUpdateField = kStoredFields + 3;
+constexpr uint8_t kFields = kStoredFields + 4;
+static_assert(kFields == 11, "Expected 11 stamped settings fields");
+static_assert(kFields <= 16, "Bitmasks in settings support at most 16 fields");
 constexpr uint32_t kMagic = 0x48534D32;
 constexpr uint16_t kSchema = 1;
 
@@ -73,6 +78,8 @@ bool validValue(uint8_t kind, const uint8_t *bytes, uint8_t length);
 bool validImage(const Image &image);
 Image defaults();
 void restoreTemperatureUnit(Image &image, uint8_t saved);
+void restoreFlavorName(Image &image, uint8_t channel, const char *str, size_t len);
+void restoreAutoUpdate(Image &image, uint8_t saved);
 // Returns zero unless a strictly newer epoch was committed successfully.
 uint32_t reserveBootEpoch(uint32_t previous, PersistEpoch persist, void *context);
 uint64_t readLE64(const uint8_t *bytes);
@@ -93,6 +100,8 @@ public:
     // Legacy console and display setters use the same authority. A pair is one
     // live transaction, and advances both supplied fields even at equal values.
     uint8_t set(const Mutation *changes, uint8_t count);
+    // Factory reset: restore all fields to defaults while advancing epoch and counters.
+    bool resetToDefaults(uint32_t nextEpoch);
     // Called only in a quiet part of the main loop. A failed write leaves live
     // accepted state intact and dirty; a later quiet retry can make it durable.
     bool flush(Persist persist, void *context);

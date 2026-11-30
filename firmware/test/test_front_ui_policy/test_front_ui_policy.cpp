@@ -4,6 +4,7 @@
 #include "../../src_front/front_temperature_unit.h"
 #include "../../src_front/front_touch_queue.h"
 #include "../../src_front/front_ui_policy.h"
+#include "../../src_front/front_protection.h"
 #include "../../src_front/front_updates_policy.h"
 #include "../../src_front/front_wifi_policy.h"
 using namespace front_ui;
@@ -331,6 +332,13 @@ static void wifi_submit_requires_ssid_and_enforces_wpa_limits() {
     TEST_ASSERT_TRUE(wifiCanSubmit(WifiStep::Password, true, 0));
     TEST_ASSERT_TRUE(wifiCanSubmit(WifiStep::Password, false, kWifiPasswordMaxLen));
     TEST_ASSERT_FALSE(wifiCanSubmit(WifiStep::Password, false, kWifiPasswordMaxLen + 1));
+
+    // Reusable single-field text entry (e.g. optional 0..20 B flavor name).
+    TEST_ASSERT_FALSE(wifiCanSubmit(WifiStep::CustomText, false, 4));
+    TEST_ASSERT_TRUE(textEntryCanSubmit(0, FLAVOR_NAME_MAX, true));
+    TEST_ASSERT_FALSE(textEntryCanSubmit(0, FLAVOR_NAME_MAX, false));
+    TEST_ASSERT_TRUE(textEntryCanSubmit(FLAVOR_NAME_MAX, FLAVOR_NAME_MAX, true));
+    TEST_ASSERT_FALSE(textEntryCanSubmit(FLAVOR_NAME_MAX + 1, FLAVOR_NAME_MAX, true));
 }
 
 static void touch_queue_preserves_rapid_single_finger_349_burst() {
@@ -552,19 +560,28 @@ static void updates_view_formats_every_direct_ota_phase(void) {
     TEST_ASSERT_EQUAL_STRING("Check for updates", v.buttonLabel);
     TEST_ASSERT_EQUAL_UINT8(DIRECT_OTA_ACT_CHECK, v.buttonAction);
 
-    // Idle with update available.
+    // Idle with update available (fallback without info, then with release notes & estimate).
     st.flags = DIRECT_OTA_F_WIFI_UP | DIRECT_OTA_F_CAPABLE | DIRECT_OTA_F_UPDATE_AVAIL;
     snprintf(st.availVersion, sizeof(st.availVersion), "2026.11.29 4f7b9e1");
     formatUpdatesView(st, true, "2026.11.28", v);
     TEST_ASSERT_EQUAL_STRING("Update available", v.rowSummary);
     TEST_ASSERT_EQUAL_STRING("Update available", v.headline);
     TEST_ASSERT_EQUAL_STRING("Version 2026.11.29 4f7b9e1 is ready to install.", v.detail);
+    TEST_ASSERT_EQUAL_STRING("Pouring pauses briefly during install", v.estimateNote);
     TEST_ASSERT_TRUE(v.showButton);
     TEST_ASSERT_FALSE(v.buttonDisabled);
     TEST_ASSERT_TRUE(v.buttonAccent);
     TEST_ASSERT_EQUAL_STRING("Update now", v.buttonLabel);
     TEST_ASSERT_EQUAL_UINT8(DIRECT_OTA_ACT_INSTALL, v.buttonAction);
     TEST_ASSERT_EQUAL(UpdatesTone::Accent, v.tone);
+
+    DirectOtaInfoPayload info{};
+    info.estSeconds = 180;
+    info.autoUpdate = 1;
+    snprintf(info.summary, sizeof(info.summary), "Faster pour response and overnight updates.");
+    formatUpdatesView(st, true, "2026.11.28", v, &info);
+    TEST_ASSERT_EQUAL_STRING("Faster pour response and overnight updates.", v.detail);
+    TEST_ASSERT_EQUAL_STRING("About ~3 min  \xE2\x80\xA2  pouring pauses briefly", v.estimateNote);
 
     // Checking.
     st.phase = DIRECT_OTA_PHASE_CHECKING;
@@ -579,8 +596,8 @@ static void updates_view_formats_every_direct_ota_phase(void) {
     // Downloading.
     st.phase = DIRECT_OTA_PHASE_DOWNLOADING;
     st.percent = 42;
-    st.stepDone = 0;
-    st.stepTotal = 3;
+    st.stepDone = 1;
+    st.stepTotal = 4;
     TEST_ASSERT_TRUE(updatesPhaseBusy(st.phase));
     formatUpdatesView(st, true, "2026.11.28", v);
     TEST_ASSERT_EQUAL_STRING("Downloading 42%", v.rowSummary);
@@ -588,7 +605,7 @@ static void updates_view_formats_every_direct_ota_phase(void) {
     TEST_ASSERT_EQUAL_STRING("Version 2026.11.29 4f7b9e1", v.detail);
     TEST_ASSERT_TRUE(v.showProgress);
     TEST_ASSERT_EQUAL_UINT8(42, v.percent);
-    TEST_ASSERT_EQUAL_STRING("42%  \xE2\x80\xA2  Board 1 of 3", v.progressNote);
+    TEST_ASSERT_EQUAL_STRING("42%  \xE2\x80\xA2  Step 2 of 4", v.progressNote);
     TEST_ASSERT_TRUE(v.buttonDisabled);
 
     // Verifying.
@@ -601,7 +618,7 @@ static void updates_view_formats_every_direct_ota_phase(void) {
     TEST_ASSERT_EQUAL_STRING("Verifying...", v.rowSummary);
     TEST_ASSERT_EQUAL_STRING("Verifying...", v.headline);
     TEST_ASSERT_TRUE(v.showProgress);
-    TEST_ASSERT_EQUAL_STRING("100%  \xE2\x80\xA2  Board 2 of 3", v.progressNote);
+    TEST_ASSERT_EQUAL_STRING("100%  \xE2\x80\xA2  Step 2 of 3", v.progressNote);
     TEST_ASSERT_TRUE(v.buttonDisabled);
 
     // Installing.
@@ -615,7 +632,7 @@ static void updates_view_formats_every_direct_ota_phase(void) {
     TEST_ASSERT_EQUAL_STRING("Installing update...", v.headline);
     TEST_ASSERT_TRUE(v.showProgress);
     TEST_ASSERT_EQUAL_UINT8(65, v.percent);
-    TEST_ASSERT_EQUAL_STRING("65%  \xE2\x80\xA2  Board 3 of 3", v.progressNote);
+    TEST_ASSERT_EQUAL_STRING("65%  \xE2\x80\xA2  Step 3 of 3", v.progressNote);
     TEST_ASSERT_TRUE(v.buttonDisabled);
 
     // Rebooting.
@@ -628,7 +645,7 @@ static void updates_view_formats_every_direct_ota_phase(void) {
     TEST_ASSERT_EQUAL_STRING("Restarting...", v.headline);
     TEST_ASSERT_TRUE(v.showProgress);
     TEST_ASSERT_EQUAL_UINT8(100, v.percent);
-    TEST_ASSERT_EQUAL_STRING("Board 3 of 3", v.progressNote);
+    TEST_ASSERT_EQUAL_STRING("Step 3 of 3", v.progressNote);
     TEST_ASSERT_TRUE(v.buttonDisabled);
 
     // Done.
@@ -675,6 +692,7 @@ static void updates_view_formats_every_direct_ota_error(void) {
         {DIRECT_OTA_ERR_FLASH, "Could not write update to board."},
         {DIRECT_OTA_ERR_UNTRUSTED, "Update request was not authorized."},
         {DIRECT_OTA_ERR_NO_MEM, "Not enough memory to update."},
+        {DIRECT_OTA_ERR_MACHINE_BUSY, "Finish pouring or active cycle first."},
         {99, "Update failed."},
     };
     TEST_ASSERT_EQUAL_STRING("", updatesErrorText(DIRECT_OTA_ERR_NONE));
@@ -704,6 +722,154 @@ static void settings_overview_five_rows_and_forgot_note_fit_viewport(void) {
     TEST_ASSERT_LESS_OR_EQUAL_INT(L::kViewportH, L::contentBottom());
 }
 
+static void protection_alert_and_sensor_formatters_cover_all_states(void) {
+    ProtectionPayload p{};
+    LeakAlertView v{};
+    char buf[64];
+    ProtectionTone tone = ProtectionTone::Neutral;
+
+    // Non-leak notice stays hidden.
+    formatLeakAlert(NOTICE_NO_WATER, true, p, v);
+    TEST_ASSERT_FALSE(v.visible);
+
+    // Latched sump leak while wet disables Reset and offers Silence alarm.
+    p.leakState = LEAK_ST_LEAK;
+    p.flags = PROT_F_LEAK_LATCHED;
+    p.leakRefHz = 300000;
+    p.leakSenseHz = 120000;
+    p.leakRatioX1000 = 400;
+    formatLeakAlert(NOTICE_LEAK, true, p, v);
+    TEST_ASSERT_TRUE(v.visible);
+    TEST_ASSERT_FALSE(v.isDeepFlood);
+    TEST_ASSERT_TRUE(v.showSilence);
+    TEST_ASSERT_TRUE(v.silenceEnabled);
+    TEST_ASSERT_FALSE(v.resetEnabled);
+    TEST_ASSERT_EQUAL_STRING("Sump leak detected", v.title);
+    TEST_ASSERT_EQUAL_STRING("Silence alarm", v.silenceLabel);
+    TEST_ASSERT_NOT_NULL(strstr(v.liveLine, "WET"));
+
+    // Silenced + dry enables Reset and updates Silence button text.
+    p.flags = PROT_F_LEAK_LATCHED | PROT_F_LEAK_SILENCED | PROT_F_LEAK_LIVE_DRY;
+    p.leakRatioX1000 = 667;
+    formatLeakAlert(NOTICE_LEAK, true, p, v);
+    TEST_ASSERT_FALSE(v.silenceEnabled);
+    TEST_ASSERT_EQUAL_STRING("Alarm silenced", v.silenceLabel);
+    TEST_ASSERT_TRUE(v.resetEnabled);
+    TEST_ASSERT_TRUE(v.liveDry);
+    TEST_ASSERT_NOT_NULL(strstr(v.liveLine, "DRY"));
+
+    // Deep flood switches kicker/title.
+    p.leakState = LEAK_ST_DEEP_FLOOD;
+    p.flags = PROT_F_LEAK_LATCHED;
+    p.leakRefHz = 80000;
+    formatLeakAlert(NOTICE_LEAK, true, p, v);
+    TEST_ASSERT_TRUE(v.isDeepFlood);
+    TEST_ASSERT_EQUAL_STRING("Deep sump flood", v.title);
+
+    // Unexplained-refill lockout enables Reset lockout with no Silence button.
+    p.flags = PROT_F_REFILL_LOCKED;
+    p.unexplainedCount = 2;
+    p.dispensedMl = 10;
+    formatLeakAlert(NOTICE_REFILL_LEAK, true, p, v);
+    TEST_ASSERT_TRUE(v.visible);
+    TEST_ASSERT_TRUE(v.isRefillLock);
+    TEST_ASSERT_FALSE(v.showSilence);
+    TEST_ASSERT_TRUE(v.resetEnabled);
+    TEST_ASSERT_EQUAL_STRING("Unexplained refills", v.title);
+    TEST_ASSERT_EQUAL_STRING("Reset lockout", v.resetLabel);
+
+    // Sensor detail & overview summary formatters.
+    p = ProtectionPayload{};
+    p.leakState = LEAK_ST_DRY;
+    p.leakRatioX1000 = 667;
+    p.foamStatus = FOAM_ST_DEGRADED;
+    p.foamBaselineX100 = 45;
+    p.foamCurrentX100 = 115;
+    p.foamRatioX100 = 256;
+    p.foamSamples = 12;
+    p.foamLastOffMin = 104;
+
+    formatSumpStickValue(true, p, buf, sizeof(buf), tone);
+    TEST_ASSERT_EQUAL_STRING("Dry (0.66)", buf);
+    TEST_ASSERT_EQUAL(ProtectionTone::Good, tone);
+
+    formatUnexplainedValue(true, p, buf, sizeof(buf), tone);
+    TEST_ASSERT_EQUAL_STRING("0 / 2", buf);
+    TEST_ASSERT_EQUAL(ProtectionTone::Good, tone);
+
+    formatFoamStatusValue(true, p, buf, sizeof(buf), tone);
+    TEST_ASSERT_EQUAL_STRING("DEGRADED (2.56x)", buf);
+    TEST_ASSERT_EQUAL(ProtectionTone::Warn, tone);
+
+    formatFoamRateValue(true, p, buf, sizeof(buf));
+    TEST_ASSERT_EQUAL_STRING("1.15 / 0.45 °C/h", buf);
+
+    formatFoamCyclesValue(true, p, buf, sizeof(buf));
+    TEST_ASSERT_EQUAL_STRING("12 (104 min off)", buf);
+
+    formatSensorsSummary(true, p, buf, sizeof(buf), tone);
+    TEST_ASSERT_EQUAL_STRING("Foam degraded", buf);
+    TEST_ASSERT_EQUAL(ProtectionTone::Warn, tone);
+
+    // Unconnected stick on bench shows clean non-alarming status.
+    p.leakState = LEAK_ST_SENSOR_FAULT;
+    p.leakRefHz = 0;
+    p.foamStatus = FOAM_ST_CALIBRATING;
+    p.foamSamples = 0;
+    formatSumpStickValue(true, p, buf, sizeof(buf), tone);
+    TEST_ASSERT_EQUAL_STRING("Not connected", buf);
+    formatSensorsSummary(true, p, buf, sizeof(buf), tone);
+    TEST_ASSERT_EQUAL_STRING("No leak stick", buf);
+    TEST_ASSERT_EQUAL(ProtectionTone::Neutral, tone);
+}
+
+static void settings_subview_layouts_and_auto_update_setting_hold_invariants(void) {
+    namespace UL = updates_layout;
+    TEST_ASSERT_EQUAL_INT(646, UL::kViewportW);
+    TEST_ASSERT_EQUAL_INT(418, UL::kViewportH);
+    TEST_ASSERT_GREATER_OR_EQUAL_INT(44, UL::kActionH);
+    TEST_ASSERT_GREATER_OR_EQUAL_INT(44, UL::kAutoRowH);
+    TEST_ASSERT_LESS_OR_EQUAL_INT(UL::kViewportH, UL::kFooterY + UL::kFooterH);
+
+    namespace PL = phones_layout;
+    TEST_ASSERT_EQUAL_INT(TRUST_LIST_PAGE_MAX, PL::kRowsPerPage);
+    TEST_ASSERT_GREATER_OR_EQUAL_INT(44, PL::kRemoveBtnH);
+    TEST_ASSERT_LESS_OR_EQUAL_INT(PL::kViewportH, PL::kForgetY + PL::kForgetH);
+
+    namespace ML = machine_layout;
+    TEST_ASSERT_GREATER_OR_EQUAL_INT(44, ML::kMoveRowH);
+    TEST_ASSERT_GREATER_OR_EQUAL_INT(44, ML::kResetRowH);
+    TEST_ASSERT_LESS_OR_EQUAL_INT(ML::kViewportH, ML::kResetNoteY + ML::kResetNoteH);
+
+    AutoUpdateSetting s;
+    uint8_t write[SETTING_SET_HEADER_SIZE + 1];
+    TEST_ASSERT_FALSE(s.enabled());
+    TEST_ASSERT_FALSE(s.select(1, 100, write));
+
+    uint8_t stateFrame[SETTING_STATE_HEADER_SIZE + 1] = {
+        SETTING_AUTO_UPDATE, SETTING_GLOBAL, SETTING_OK
+    };
+    const uint64_t rev = 0x0000000100000005ull;
+    for (uint8_t i = 0; i < 8; ++i) stateFrame[3 + i] = uint8_t(rev >> (i * 8));
+    stateFrame[11] = 1;
+    stateFrame[12] = 0;
+    s.receive(stateFrame, sizeof(stateFrame), 1000);
+    TEST_ASSERT_TRUE(s.canChange(1010));
+    TEST_ASSERT_FALSE(s.enabled());
+    TEST_ASSERT_TRUE(s.select(1, 1020, write));
+    TEST_ASSERT_EQUAL_UINT8(SETTING_AUTO_UPDATE, write[0]);
+    TEST_ASSERT_EQUAL_UINT8(SETTING_GLOBAL, write[1]);
+    TEST_ASSERT_EQUAL_UINT8(1, write[10]);
+    TEST_ASSERT_EQUAL_UINT8(1, write[11]);
+
+    const uint64_t rev2 = 0x0000000100000006ull;
+    for (uint8_t i = 0; i < 8; ++i) stateFrame[3 + i] = uint8_t(rev2 >> (i * 8));
+    stateFrame[12] = 1;
+    s.receive(stateFrame, sizeof(stateFrame), 1050);
+    TEST_ASSERT_TRUE(s.enabled());
+    TEST_ASSERT_EQUAL(AutoUpdateSetting::State::Ready, s.state(1060));
+}
+
 int main() {
     UNITY_BEGIN();
     RUN_TEST(queued_and_running_operations_allow_only_stop);
@@ -731,5 +897,7 @@ int main() {
     RUN_TEST(updates_view_formats_every_direct_ota_phase);
     RUN_TEST(updates_view_formats_every_direct_ota_error);
     RUN_TEST(settings_overview_five_rows_and_forgot_note_fit_viewport);
+    RUN_TEST(protection_alert_and_sensor_formatters_cover_all_states);
+    RUN_TEST(settings_subview_layouts_and_auto_update_setting_hold_invariants);
     return UNITY_END();
 }

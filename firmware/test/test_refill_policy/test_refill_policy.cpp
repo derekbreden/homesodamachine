@@ -384,6 +384,79 @@ void test_a_level_that_recovers_while_queued_stands_the_ask_down() {
     TEST_ASSERT_EQUAL(RefillState::Idle, r.state());
 }
 
+void test_unexplained_refill_watch_latches_on_two_consecutive_low_dispense_refills() {
+    UnexplainedRefillWatch w;
+    TEST_ASSERT_FALSE(w.armed());
+    TEST_ASSERT_FALSE(w.locked());
+
+    // Before first completed CHI refill, CLO refills are unarmed and never trip.
+    TEST_ASSERT_FALSE(w.onRefillStarting(true));
+    TEST_ASSERT_EQUAL_UINT8(0, w.unexplainedCount());
+
+    // First CHI completion arms the watch with 0 mL dispensed.
+    w.onRefillCompleted();
+    TEST_ASSERT_TRUE(w.armed());
+    TEST_ASSERT_EQUAL_UINT32(0, w.dispensedMl());
+
+    // Normal pour (~335 mL) resets/keeps count at 0.
+    w.onDispensePulses(764);
+    TEST_ASSERT_TRUE(w.dispensedMl() >= 300);
+    TEST_ASSERT_FALSE(w.onRefillStarting(true));
+    TEST_ASSERT_EQUAL_UINT8(0, w.unexplainedCount());
+    w.onRefillCompleted();
+    TEST_ASSERT_EQUAL_UINT32(0, w.dispensedPulses());
+
+    // Refill #1 with < 50 mL dispensed increments count to 1 without locking yet.
+    w.onDispensePulses(kUnexplainedRefillMinPulses - 1);
+    TEST_ASSERT_FALSE(w.onRefillStarting(true));
+    TEST_ASSERT_EQUAL_UINT8(1, w.unexplainedCount());
+    TEST_ASSERT_FALSE(w.locked());
+    TEST_ASSERT_TRUE(w.dirty());
+    w.markSaved();
+
+    // Resuming the same campaign (after a mid-refill pour) does NOT double-count.
+    TEST_ASSERT_FALSE(w.onRefillStarting(true));
+    TEST_ASSERT_EQUAL_UINT8(1, w.unexplainedCount());
+    w.onRefillCompleted();
+
+    // A normal pour (>= 50 mL) before the next refill resets the counter to 0.
+    w.onDispensePulses(kUnexplainedRefillMinPulses);
+    TEST_ASSERT_FALSE(w.onRefillStarting(true));
+    TEST_ASSERT_EQUAL_UINT8(0, w.unexplainedCount());
+    TEST_ASSERT_TRUE(w.dirty());
+    w.onRefillCompleted();
+
+    // Two consecutive unexplained refills latch lockout on the second start.
+    TEST_ASSERT_FALSE(w.onRefillStarting(true));
+    TEST_ASSERT_EQUAL_UINT8(1, w.unexplainedCount());
+    TEST_ASSERT_FALSE(w.locked());
+    w.onRefillCompleted();
+
+    // Manual/startup top-ups (cloTriggered=false) do not trigger lockout.
+    TEST_ASSERT_FALSE(w.onRefillStarting(false));
+    TEST_ASSERT_EQUAL_UINT8(1, w.unexplainedCount());
+    TEST_ASSERT_FALSE(w.locked());
+
+    // Second CLO-triggered refill with 0 mL dispensed latches lockout!
+    TEST_ASSERT_TRUE(w.onRefillStarting(true));
+    TEST_ASSERT_EQUAL_UINT8(2, w.unexplainedCount());
+    TEST_ASSERT_TRUE(w.locked());
+
+    // Disarming (sweep/move) does not clear a latched lockout.
+    w.disarm();
+    TEST_ASSERT_TRUE(w.locked());
+
+    // Persisted reload restores count and lockout.
+    UnexplainedRefillWatch rebooted;
+    rebooted.load(w.unexplainedCount(), w.locked(), false);
+    TEST_ASSERT_TRUE(rebooted.locked());
+    TEST_ASSERT_EQUAL_UINT8(2, rebooted.unexplainedCount());
+    TEST_ASSERT_TRUE(rebooted.clearLockout());
+    TEST_ASSERT_FALSE(rebooted.locked());
+    TEST_ASSERT_EQUAL_UINT8(0, rebooted.unexplainedCount());
+    TEST_ASSERT_FALSE(rebooted.clearLockout());
+}
+
 int main(int, char **) {
     UNITY_BEGIN();
     RUN_TEST(test_an_idle_carbonator_asks_for_nothing);
@@ -402,5 +475,6 @@ int main(int, char **) {
     RUN_TEST(test_the_pumping_time_to_keep_runs_ahead_of_the_pump_and_never_back);
     RUN_TEST(test_a_restart_takes_up_the_pumping_time_it_left);
     RUN_TEST(test_a_level_that_recovers_while_queued_stands_the_ask_down);
+    RUN_TEST(test_unexplained_refill_watch_latches_on_two_consecutive_low_dispense_refills);
     return UNITY_END();
 }

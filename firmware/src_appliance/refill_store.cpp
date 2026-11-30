@@ -7,6 +7,8 @@ const char *const kNamespace = "refill";
 const char *const kKey       = "owed";
 const char *const kSpentKey  = "spent";
 const char *const kFilledKey = "filled";
+const char *const kUnexpKey  = "unexp";
+const char *const kLeakKey   = "lk_lock";
 }  // namespace
 
 bool refillOwedLoad() {
@@ -53,5 +55,35 @@ void refillFilledSave(bool filled) {
     Preferences prefs;
     if (!prefs.begin(kNamespace, false)) return;
     prefs.putBool(kFilledKey, filled);
+    prefs.end();
+}
+
+uint8_t refillUnexplainedLoad() {
+    Preferences prefs;
+    if (!prefs.begin(kNamespace, true)) return 0;
+    const uint8_t count = prefs.getUChar(kUnexpKey, 0);
+    prefs.end();
+    return count;
+}
+
+void refillUnexplainedSave(uint8_t count) {
+    Preferences prefs;
+    if (!prefs.begin(kNamespace, false)) return;
+    prefs.putUChar(kUnexpKey, count);
+    prefs.end();
+}
+
+bool refillLeakLockLoad() {
+    Preferences prefs;
+    if (!prefs.begin(kNamespace, true)) return false;
+    const bool locked = prefs.getBool(kLeakKey, false);
+    prefs.end();
+    return locked;
+}
+
+void refillLeakLockSave(bool locked) {
+    Preferences prefs;
+    if (!prefs.begin(kNamespace, false)) return;
+    prefs.putBool(kLeakKey, locked);
     prefs.end();
 }

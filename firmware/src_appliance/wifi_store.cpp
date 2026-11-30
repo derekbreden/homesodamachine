@@ -485,6 +485,17 @@ void wifiStoreForget(uint8_t mode) {
     lastRadioStatus.ssid[0] = '\0';
 }
 
+bool wifiStoreFlushNow() {
+    const bool ok = flushNvs();
+    if (ok) {
+        coord.markPersisted();
+        storageError = false;
+    } else {
+        storageError = true;
+    }
+    return ok;
+}
+
 bool wifiStoreUserBusy() {
     if (!faucetLinkConnected()) return false;
     const uint32_t now = millis();

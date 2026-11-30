@@ -27,7 +27,25 @@ enum class Kind : uint8_t {
     Update,      // detail: nonzero kept, zero could not be confirmed; a: the image's build epoch
     Io,          // detail: the valve drivers' fault, zero once they verify again; a: changes since the last entry
     Sweep,       // detail: SweepEnd; a: ms from the first gas to the end; b: meter pulses counted
+    Leak,        // detail: LeakLogDetail; a: f_ref Hz (or unexplained count); b: f_sense Hz (or dispensed mL); d: ratio x1000
+    Foam,        // detail: FoamLogDetail; a: last off s; b: sample count; d: current C/hr x100; e: baseline C/hr x100
     Count,
+};
+
+enum class LeakLogDetail : uint8_t {
+    SumpTrip = 0,
+    DeepFloodTrip,
+    SumpCleared,
+    SensorFault,
+    RefillLocked,
+    RefillCleared,
+};
+
+enum class FoamLogDetail : uint8_t {
+    Calibrated = 0,
+    Degraded,
+    Recovered,
+    Reset,
 };
 
 // How a pour ended.

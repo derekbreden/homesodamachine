@@ -11,6 +11,11 @@ bool settingsReady();
 bool settingsDirty();
 bool settingsStorageFailed();
 uint8_t settingsTemperatureUnit();
+bool settingsAutoUpdate();
+
+// Factory reset: restores all fields to defaults while preserving and advancing
+// the monotonic boot epoch, clearing user keys and legacy namespaces.
+bool settingsResetToDefaults();
 
 // Console and physical-display mutations are unconditional authoritative writes.
 // Each explicitly supplied field advances, even when its value is unchanged.

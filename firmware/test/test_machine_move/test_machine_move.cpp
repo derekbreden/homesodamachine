@@ -430,6 +430,185 @@ void test_a_reading_put_in_at_the_console_fills_no_tank() {
     machineSimClear();
 }
 
+// ── Leak protection, unexplained refills & foam health end-to-end ─────────
+
+void test_sump_leak_cuts_refill_closes_vk_sounds_alarm_and_requires_dry_clear() {
+    fillTheTank();
+    host::leakSensorEnabled = true;
+    host::leakRefHz = 300000;
+    host::leakSenseHz = 200000;
+    sampleFor(2000);
+
+    MachineProtection prot;
+    machineProtection(prot);
+    TEST_ASSERT_EQUAL_UINT8(LEAK_ST_DRY, prot.leakState);
+    TEST_ASSERT_FALSE(machineLeakTripped());
+
+    // Start a carbonator refill so V-K and relay #2 are energized.
+    carbonatorReeds(true, false);
+    sampleFor(2000);
+    TEST_ASSERT_EQUAL(ST_REFILLING, machineState());
+    TEST_ASSERT_TRUE(refillRelayClosed());
+    TEST_ASSERT_TRUE((machineValvesOpen() & machine_policy::valveBit(machine_policy::Valve::K)) != 0);
+
+    // Sump leak occurs (ratio = 0.40 < 0.55) for 3 samples (1.5 s).
+    host::leakSenseHz = 120000;
+    sampleFor(2000);
+
+    TEST_ASSERT_TRUE(machineLeakTripped());
+    TEST_ASSERT_EQUAL_UINT8(NOTICE_LEAK, machineNotice());
+    TEST_ASSERT_EQUAL(ST_IDLE, machineState());
+    TEST_ASSERT_FALSE(refillRelayClosed());
+    TEST_ASSERT_EQUAL_UINT16(0, machineValvesOpen());
+    TEST_ASSERT_EQUAL(SND_ALARM, host::sounding);
+
+    // Liquid operations are refused while latched.
+    TEST_ASSERT_FALSE(machineFillBegin(0));
+    TEST_ASSERT_FALSE(machineCleanBegin(0));
+    TEST_ASSERT_FALSE(machineAirBegin(AIR_MODE_DRY, 0));
+    TEST_ASSERT_FALSE(machinePrimeBegin(0));
+    TEST_ASSERT_FALSE(machineSelfTestBegin());
+
+    // Silence quiets the buzzer while preserving the latch and V-K shutoff.
+    TEST_ASSERT_TRUE(machineLeakSilence());
+    TEST_ASSERT_EQUAL(SND_NONE, host::sounding);
+    TEST_ASSERT_TRUE(machineLeakTripped());
+    TEST_ASSERT_FALSE(machineLeakClear(false));  // still wet
+
+    // Once sump dries out for 3 samples, clear succeeds and operations resume.
+    host::leakSenseHz = 200000;
+    sampleFor(2000);
+    TEST_ASSERT_TRUE(machineLeakTripped());  // still latched until cleared
+    TEST_ASSERT_TRUE(machineLeakClear(false));
+    TEST_ASSERT_FALSE(machineLeakTripped());
+    TEST_ASSERT_EQUAL_UINT8(NOTICE_NONE, machineNotice());
+    TEST_ASSERT_TRUE(machinePumpRun(0, 200));
+    sampleFor(500);
+}
+
+void test_unconnected_leak_stick_reports_sensor_fault_without_bricking_machine() {
+    host::leakSensorEnabled = true;
+    host::leakRefHz = 0;
+    host::leakSenseHz = 0;
+    sampleFor(2000);
+
+    MachineProtection prot;
+    machineProtection(prot);
+    TEST_ASSERT_EQUAL_UINT8(LEAK_ST_SENSOR_FAULT, prot.leakState);
+    TEST_ASSERT_FALSE(machineLeakTripped());
+    TEST_ASSERT_EQUAL_UINT8(NOTICE_NONE, machineNotice());
+    TEST_ASSERT_NOT_EQUAL(SND_ALARM, host::sounding);
+
+    // Normal machine operations continue unaffected.
+    TEST_ASSERT_TRUE(machinePumpRun(0, 200));
+    sampleFor(500);
+    TEST_ASSERT_EQUAL(ST_IDLE, machineState());
+}
+
+void test_two_unexplained_clo_refills_latch_lockout_and_block_vk_and_relay() {
+    fillTheTank();
+    MachineProtection prot;
+    machineProtection(prot);
+    TEST_ASSERT_TRUE(prot.refillArmed);
+    TEST_ASSERT_EQUAL_UINT8(0, prot.unexplainedCount);
+
+    // 1st CLO refill with 0 mL dispensed: runs, increments unexplained count to 1.
+    carbonatorReeds(true, false);
+    sampleFor(2000);
+    TEST_ASSERT_EQUAL(ST_REFILLING, machineState());
+    TEST_ASSERT_TRUE(refillRelayClosed());
+    machineProtection(prot);
+    TEST_ASSERT_EQUAL_UINT8(1, prot.unexplainedCount);
+    TEST_ASSERT_FALSE(prot.refillLocked);
+    carbonatorReeds(false, true);
+    sampleFor(2000);
+    TEST_ASSERT_EQUAL(ST_IDLE, machineState());
+
+    // Normal pour (~250 mL) resets unexplained count back to 0 on next refill.
+    machineFlowSimulate(20, 1500);  // 30 samples * 20 = 600 pulses (~263 mL)
+    sampleFor(4000);
+    TEST_ASSERT_EQUAL(ST_IDLE, machineState());
+    carbonatorReeds(true, false);
+    sampleFor(3000);
+    TEST_ASSERT_EQUAL(ST_REFILLING, machineState());
+    machineProtection(prot);
+    TEST_ASSERT_EQUAL_UINT8(0, prot.unexplainedCount);
+    carbonatorReeds(false, true);
+    sampleFor(2000);
+    TEST_ASSERT_EQUAL(ST_IDLE, machineState());
+
+    // Now two consecutive CLO refills with ZERO pours:
+    // #1 allowed (count=1)
+    carbonatorReeds(true, false);
+    sampleFor(3000);
+    TEST_ASSERT_EQUAL(ST_REFILLING, machineState());
+    carbonatorReeds(false, true);
+    sampleFor(2000);
+    TEST_ASSERT_EQUAL(ST_IDLE, machineState());
+
+    // #2 blocked BEFORE opening V-K or closing relay #2!
+    carbonatorReeds(true, false);
+    sampleFor(3000);
+    TEST_ASSERT_TRUE(machineRefillLeakLocked());
+    TEST_ASSERT_EQUAL_UINT8(NOTICE_REFILL_LEAK, machineNotice());
+    TEST_ASSERT_EQUAL(ST_IDLE, machineState());
+    TEST_ASSERT_FALSE(refillRelayClosed());
+    TEST_ASSERT_EQUAL_UINT16(0, machineValvesOpen());
+
+    // Persists across reboot and clears on explicit clear.
+    machinePersistService(true);
+    TEST_ASSERT_TRUE(host::refillLeakLockInFlash);
+    restart();
+    TEST_ASSERT_TRUE(machineRefillLeakLocked());
+    TEST_ASSERT_EQUAL_UINT8(NOTICE_REFILL_LEAK, machineNotice());
+    TEST_ASSERT_TRUE(machineRefillLeakClear());
+    TEST_ASSERT_FALSE(machineRefillLeakLocked());
+    TEST_ASSERT_EQUAL_UINT8(NOTICE_NONE, machineNotice());
+}
+
+void test_idle_foam_health_calibrates_and_persists_through_cold_loop() {
+    host::probeTankValid = true;
+    host::probeCoilValid = true;
+    host::probeCount = 2;
+    host::probeCoilC = 2.0f;
+
+    // Warm start -> compressor runs -> cools to 2.0 C -> enters ColdState::Off.
+    auto runIdleWarmup = [&](uint32_t warmMinutes) {
+        host::probeTankC = 5.0f;
+        sampleFor(machine_policy::kMinOffMs + 3000);
+        // Cool to 2.0 C and hold past kMinOnMs so compressor turns off normally.
+        host::probeTankC = 1.9f;
+        sampleFor(machine_policy::kMinOnMs + 3000);
+        // Anchor at 2.0 C, then warm cleanly to 4.0 C over warmMinutes.
+        host::probeTankC = 2.0f;
+        sampleFor(2000);
+        const uint32_t warmMs = warmMinutes * 60000UL;
+        host::now += warmMs - 2000;
+        host::probeTankC = 3.0f;
+        sampleFor(1500);
+        host::probeTankC = 4.0f;
+        sampleFor(2000);
+    };
+
+    // 5 clean idle cycles warming 2.0 -> 4.0 C in 240 min (0.50 C/hr).
+    for (int i = 0; i < 5; ++i) runIdleWarmup(240);
+
+    MachineProtection prot;
+    machineProtection(prot);
+    TEST_ASSERT_EQUAL_UINT8(FOAM_ST_HEALTHY, prot.foamStatus);
+    TEST_ASSERT_EQUAL_UINT16(5, prot.foamSamples);
+    TEST_ASSERT_FLOAT_WITHIN(0.05f, 0.50f, prot.foamBaselineCPerHr);
+
+    machinePersistService(true);
+    TEST_ASSERT_TRUE(host::foamWrites >= 1);
+
+    // Reboot preserves calibrated baseline.
+    restart();
+    machineProtection(prot);
+    TEST_ASSERT_EQUAL_UINT8(FOAM_ST_HEALTHY, prot.foamStatus);
+    TEST_ASSERT_EQUAL_UINT16(5, prot.foamSamples);
+}
+
 }  // namespace
 
 void setUp() {
@@ -444,6 +623,13 @@ void setUp() {
     host::refillOwedWrites = 0;
     host::refillSpentWrites = 0;
     host::refillFilledInFlash = false;
+    host::refillUnexplainedInFlash = 0;
+    host::refillLeakLockInFlash = false;
+    host::foamInFlash = machine_policy::FoamSnapshot();
+    host::foamWrites = 0;
+    host::leakSensorEnabled = false;
+    host::leakRefHz = 0;
+    host::leakSenseHz = 0;
     host::sweepOwedInFlash = false;
     host::sweepOwedWrites = 0;
     host::sweepMovingInFlash = false;
@@ -490,5 +676,9 @@ int main(int, char **) {
     RUN_TEST(test_a_start_that_owes_a_sweep_leaves_the_asking_to_the_sweep);
     RUN_TEST(test_a_refill_already_owed_at_a_start_is_the_one_that_runs);
     RUN_TEST(test_a_reading_put_in_at_the_console_fills_no_tank);
+    RUN_TEST(test_sump_leak_cuts_refill_closes_vk_sounds_alarm_and_requires_dry_clear);
+    RUN_TEST(test_unconnected_leak_stick_reports_sensor_fault_without_bricking_machine);
+    RUN_TEST(test_two_unexplained_clo_refills_latch_lockout_and_block_vk_and_relay);
+    RUN_TEST(test_idle_foam_health_calibrates_and_persists_through_cold_loop);
     return UNITY_END();
 }

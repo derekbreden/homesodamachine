@@ -154,4 +154,97 @@ uint32_t Refill::pumpedMs(uint32_t now_ms) const {
 
 uint32_t Refill::keptMs() const { return kept_ms_; }
 
+// ── Unexplained refill watch ──────────────────────────────────────────────
+
+uint32_t flowPulsesToMl(uint32_t pulses) {
+    return static_cast<uint32_t>((static_cast<uint64_t>(pulses) * 1000ULL) / kFlowPulsesPerLitre);
+}
+
+UnexplainedRefillWatch::UnexplainedRefillWatch()
+    : armed_(false),
+      locked_(false),
+      campaign_evaluated_(false),
+      dirty_(false),
+      unexplained_count_(0),
+      dispensed_pulses_(0) {}
+
+void UnexplainedRefillWatch::load(uint8_t unexplainedCount, bool locked, bool armed) {
+    unexplained_count_  = unexplainedCount;
+    locked_             = locked || (unexplained_count_ >= kUnexplainedRefillLimit);
+    armed_              = armed || (unexplained_count_ > 0) || locked_;
+    campaign_evaluated_ = false;
+    dispensed_pulses_   = 0;
+    dirty_              = false;
+}
+
+void UnexplainedRefillWatch::onDispensePulses(uint32_t pulses) {
+    if (pulses == 0) return;
+    if (UINT32_MAX - dispensed_pulses_ < pulses) {
+        dispensed_pulses_ = UINT32_MAX;
+    } else {
+        dispensed_pulses_ += pulses;
+    }
+}
+
+bool UnexplainedRefillWatch::onRefillStarting(bool cloTriggered) {
+    if (locked_) return true;
+    if (!cloTriggered || !armed_ || campaign_evaluated_) return false;
+
+    campaign_evaluated_ = true;
+    if (dispensed_pulses_ >= kUnexplainedRefillMinPulses) {
+        if (unexplained_count_ != 0) {
+            unexplained_count_ = 0;
+            dirty_             = true;
+        }
+        return false;
+    }
+
+    if (unexplained_count_ < 255) unexplained_count_++;
+    if (unexplained_count_ >= kUnexplainedRefillLimit) locked_ = true;
+    dirty_ = true;
+    return locked_;
+}
+
+void UnexplainedRefillWatch::onRefillCompleted() {
+    armed_              = true;
+    campaign_evaluated_ = false;
+    dispensed_pulses_   = 0;
+}
+
+void UnexplainedRefillWatch::disarm() {
+    armed_              = false;
+    campaign_evaluated_ = false;
+    dispensed_pulses_   = 0;
+}
+
+bool UnexplainedRefillWatch::clearLockout() {
+    const bool hadAny = locked_ || unexplained_count_ != 0;
+    locked_             = false;
+    unexplained_count_  = 0;
+    campaign_evaluated_ = false;
+    dispensed_pulses_   = 0;
+    if (hadAny) dirty_ = true;
+    return hadAny;
+}
+
+bool UnexplainedRefillWatch::simulateUnexplained() {
+    armed_              = true;
+    campaign_evaluated_ = false;
+    dispensed_pulses_   = 0;
+    const bool tripped  = onRefillStarting(true);
+    if (!tripped) {
+        // Prepare for the next simulated cycle as if that refill reached CHI.
+        campaign_evaluated_ = false;
+    }
+    return tripped;
+}
+
+bool     UnexplainedRefillWatch::armed() const            { return armed_; }
+bool     UnexplainedRefillWatch::locked() const           { return locked_; }
+uint8_t  UnexplainedRefillWatch::unexplainedCount() const { return unexplained_count_; }
+uint32_t UnexplainedRefillWatch::dispensedPulses() const  { return dispensed_pulses_; }
+uint32_t UnexplainedRefillWatch::dispensedMl() const      { return flowPulsesToMl(dispensed_pulses_); }
+bool     UnexplainedRefillWatch::dirty() const            { return dirty_; }
+void     UnexplainedRefillWatch::markSaved()              { dirty_ = false; }
+
 }  // namespace machine_policy
