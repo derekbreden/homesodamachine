@@ -15,6 +15,7 @@ export function materialHash(id, {
   tab = null,
   panel = null,
   instance = null,
+  assembly = null,
   view = null,
   benchCase = null,
   landmark = null,
@@ -26,8 +27,9 @@ export function materialHash(id, {
   if (view === "clearances") view = "fit";
   const query = new URLSearchParams();
   if (materialTab(tab).tab) query.set("tab", tab);
-  if (panel === "materials") query.set("panel", panel);
+  if (assembly) query.set("assembly", assembly);
   if (instance) query.set("instance", instance);
+  if (panel === "materials") query.set("panel", panel);
   if (["pcb", "print", "bench", "fit", "sim"].includes(view)) query.set("view", view);
   if (view === "bench" && benchCase) query.set("case", benchCase);
   if (view === "bench" && landmark) query.set("landmark", landmark);

@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { materialHash, materialTab } from "../contracts/material-tabs.js";
+import { locationMaterialHash } from "../contracts/material-instances.js";
 
 test("relationship links enter the shared tree at their named section", () => {
   assert.deepEqual(materialTab("bom"), { tab: "structure", section: "bom" });
@@ -38,4 +39,19 @@ test("physics simulations carry Sim view routes with optional event and scenario
     "material:HSM-0020?view=sim&sim=condensation&case=post_pour",
   );
   assert.equal(materialHash("HSM-0020", { simId: "condensation" }), "material:HSM-0020");
+});
+
+test("location routes carry canonical tab, instance, panel and optional multi-assembly params", () => {
+  assert.equal(
+    locationMaterialHash("HSM-0042", { assembly: "HSM-0001", instance: "vk-solenoid", multiAssembly: false }),
+    "material:HSM-0042?tab=location&instance=vk-solenoid&panel=materials",
+  );
+  assert.equal(
+    locationMaterialHash("HSM-0107", { assembly: "HSM-0002", instance: "tube-1", multiAssembly: true }),
+    "material:HSM-0107?tab=location&assembly=HSM-0002&instance=tube-1&panel=materials",
+  );
+  assert.equal(
+    materialHash("HSM-0042", { tab: "location", assembly: "HSM-0001", instance: "vk-solenoid", panel: "materials" }),
+    "material:HSM-0042?tab=location&assembly=HSM-0001&instance=vk-solenoid&panel=materials",
+  );
 });

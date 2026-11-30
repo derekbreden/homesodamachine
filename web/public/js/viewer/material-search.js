@@ -1,9 +1,9 @@
 // Viewer search queries the unified site index with live scene context, match highlights and in-viewer actions.
 import { state } from "./state.js";
 import { HSM_EVENTS } from "/contracts/client-events.js";
-import { searchCatalog, materialIndex, bomCounts, bomCountText, materialForFile } from "/contracts/materials.js";
+import { searchCatalog, materialIndex, bomCounts, bomCountText, materialForFile, whereUsed } from "/contracts/materials.js";
 import { instanceLabel, matchFeatures } from "/contracts/features.js";
-import { allInstancesInScene } from "/contracts/material-instances.js";
+import { allInstancesInScene, locationMaterialHash } from "/contracts/material-instances.js";
 import { featureUrl } from "/contracts/step-locations.js";
 import { COST_KINDS } from "/contracts/part-costs.js";
 import { materialHash } from "/contracts/material-tabs.js";
@@ -160,6 +160,18 @@ function navigateToUrl(href) {
   }
 }
 
+function multiAssemblyMaterial(catalog, materialId) {
+  if (!catalog || !materialId) return false;
+  const roots = new Set((catalog.roots || []).filter(rootId => rootId !== materialId));
+  if (roots.size < 2) return false;
+  const matched = new Set();
+  for (const row of whereUsed(catalog, materialId, { finish: state.faucetFinish })) {
+    if (roots.has(row.material.id)) matched.add(row.material.id);
+    if (matched.size > 1) return true;
+  }
+  return false;
+}
+
 function fallbackSearch(query, { activeAssembly, activeOwner, activeFile, mountedInstancesList, liveFeatures }) {
   const catalog = state.materialCatalog;
   const catalogById = materialIndex(catalog);
@@ -250,6 +262,7 @@ function fallbackSearch(query, { activeAssembly, activeOwner, activeFile, mounte
         if (!res.score) continue;
         const mat = catalogById.get(inst.material);
         const subtitle = [mat?.description, activeOwner?.description].filter(Boolean).join(" · ");
+        const multiAssembly = multiAssemblyMaterial(catalog, inst.material);
         exactHits.push({
           item: {
             uid: `location:${activeAssembly}:${inst.name}`,
@@ -258,11 +271,16 @@ function fallbackSearch(query, { activeAssembly, activeOwner, activeFile, mounte
             badge: "Location",
             title: inst.label,
             subtitle,
-            href: "/parts#" + materialHash(activeAssembly, { instance: inst.name }),
+            href: "/parts#" + locationMaterialHash(inst.material, {
+              assembly: activeAssembly,
+              instance: inst.name,
+              multiAssembly,
+            }),
             materialId: inst.material,
             assemblyId: activeAssembly,
             file,
             instance: inst.name,
+            multiAssembly,
             authored: inst.authored,
           },
           score: res.score + (inst.authored ? 8 : -4),
@@ -436,6 +454,21 @@ export function makeMaterialSearch({
         return { href, open: () => openMaterial(id, true, costView) };
       }
     }
+    if (item.type === "location" && item.materialId && item.instance) {
+      const multiAssembly = Boolean(item.multiAssembly);
+      const view = {
+        tab: "location",
+        panel: "materials",
+        instance: item.instance,
+        ...(multiAssembly && item.assemblyId ? { assembly: item.assemblyId } : {}),
+      };
+      const href = "/parts#" + locationMaterialHash(item.materialId, {
+        assembly: item.assemblyId || null,
+        instance: item.instance,
+        multiAssembly,
+      });
+      return { href, open: () => openMaterial(item.materialId, true, view) };
+    }
     if (item.type === "location" && item.assemblyId && item.instance) {
       const view = { instance: item.instance };
       const href = "/parts#" + materialHash(item.assemblyId, view);
@@ -514,14 +547,20 @@ export function makeMaterialSearch({
     });
   }
 
-  function installedAction(assembly, instance, labelText, destination) {
-    const view = { instance: instance.name };
+  function installedAction(assembly, instance, labelText, destination, { multiAssembly = false } = {}) {
+    const materialId = instance.material;
+    const view = {
+      tab: "location",
+      panel: "materials",
+      instance: instance.name,
+      ...(multiAssembly ? { assembly } : {}),
+    };
     const link = document.createElement("a");
-    link.href = `/parts#${materialHash(assembly, view)}`;
+    link.href = `/parts#${locationMaterialHash(materialId, { assembly, instance: instance.name, multiAssembly })}`;
     const title = document.createElement("strong");
     title.textContent = labelText;
     link.append(title);
-    bindNavigation(link, () => openMaterial(assembly, true, view));
+    bindNavigation(link, () => openMaterial(materialId, true, view));
     destination.append(link);
     return link;
   }
@@ -735,6 +774,9 @@ export function makeMaterialSearch({
 
         if (activeAssembly && activeOwner) {
           const instances = mountedByMaterial.get(materialId) || [];
+          const multiAssembly = Array.isArray(item.locations)
+            ? item.locations.some(loc => loc.multiAssembly)
+            : multiAssemblyMaterial(state.materialCatalog, materialId);
           if (instances.length > 1) {
             const locations = document.createElement("details");
             locations.className = "material-search-locations";
@@ -743,11 +785,12 @@ export function makeMaterialSearch({
             summary.textContent = `Show installed locations in ${activeOwner.description}`;
             locations.append(summary);
             for (const instance of instances) {
-              installedAction(activeAssembly, instance, instance.label, locations).classList.add("material-search-location");
+              installedAction(activeAssembly, instance, instance.label, locations, { multiAssembly })
+                .classList.add("material-search-location");
             }
             entry.append(locations);
           } else if (instances.length === 1) {
-            installedAction(activeAssembly, instances[0], `Show in ${activeOwner.description}`, entry)
+            installedAction(activeAssembly, instances[0], `Show in ${activeOwner.description}`, entry, { multiAssembly })
               .classList.add("material-search-installed");
           }
         }

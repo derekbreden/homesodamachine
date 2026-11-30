@@ -80,10 +80,26 @@ test("vk, v-k and V-K valve rank V-K location #1, HSM-0042 top 3, feature and si
     assert.equal(res.match, "exact", query);
     assert.equal(res.hits[0].item.type, "location", query);
     assert.equal(res.hits[0].item.title, "V-K valve", query);
+    assert.equal(
+      res.hits[0].item.href,
+      "/parts#material:HSM-0042?tab=location&instance=vk-solenoid&panel=materials",
+      query,
+    );
+    assert.equal(res.hits[0].item.materialId, "HSM-0042", query);
+    assert.equal(res.hits[0].item.assemblyId, "HSM-0001", query);
+    assert.equal(res.hits[0].item.instance, "vk-solenoid", query);
+    assert.equal(res.hits[0].item.multiAssembly, false, query);
     assert.ok(
       res.hits.slice(0, 3).some((h) => h.item.uid === "material:HSM-0042"),
       `${query}: expected HSM-0042 in top 3, got ${res.hits.slice(0, 3).map((h) => h.item.uid)}`,
     );
+    const mat42 = res.hits.find((h) => h.item.uid === "material:HSM-0042")?.item;
+    const vkSub = mat42?.locations?.find((loc) => loc.instance === "vk-solenoid");
+    assert.ok(vkSub, `${query}: expected vk-solenoid sub-location on HSM-0042`);
+    assert.equal(vkSub.href, "/parts#material:HSM-0042?tab=location&instance=vk-solenoid&panel=materials", query);
+    assert.equal(vkSub.materialId, "HSM-0042", query);
+    assert.equal(vkSub.assemblyId, "HSM-0001", query);
+    assert.equal(vkSub.multiAssembly, false, query);
     assert.ok(
       res.hits.some((h) => h.item.type === "feature" && h.item.title === "Rear valve mounting seats"),
       `${query}: expected Rear valve mounting seats feature`,
@@ -285,6 +301,14 @@ test("named installed locations rank #1 for flavor a pump, drain bulkhead and re
     assert.equal(res.match, "exact", query);
     assert.equal(res.hits[0].item.type, "location", query);
     assert.equal(res.hits[0].item.title, title, query);
+    assert.match(res.hits[0].item.href, /^\/parts#material:HSM-\d+\?tab=location&(?:assembly=HSM-\d+&)?instance=[^&]+&panel=materials$/, query);
+  }
+  const relay2 = searchSite(index, "relay 2", { limit: 5 }).hits[0].item;
+  assert.equal(relay2.href, "/parts#material:HSM-0047?tab=location&instance=relay-2&panel=materials");
+
+  const multiLoc = index.items.find((item) => item.type === "location" && item.multiAssembly);
+  if (multiLoc) {
+    assert.ok(multiLoc.href.includes(`assembly=${encodeURIComponent(multiLoc.assemblyId)}`), multiLoc.href);
   }
 });
 

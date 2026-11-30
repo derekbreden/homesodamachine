@@ -2,6 +2,7 @@
 import { explodeBom, occurrenceBindings, materialIndex, materialForFile, materialForComponent, matchesBody } from "./materials.js";
 import { instanceBody, instanceLabel } from "./features.js";
 import { stepLocation } from "./step-locations.js";
+import { materialHash } from "./material-tabs.js";
 
 // Enclosure-level groups collect installed geometry while retaining its original body identities.
 export function componentGroupsInModel(catalog, file, names) {
@@ -196,6 +197,15 @@ export function membersOfInstance(catalog, file, name, names, options = {}) {
   const unit = owner && material && instancesInScene(catalog, owner.id, material.id, available, options)
     .find(instance => instance.bodies.includes(name));
   return unit?.bodies || available.filter(body => matchesBody(body, name));
+}
+
+export function locationMaterialHash(materialId, { assembly = null, instance = null, multiAssembly = false } = {}) {
+  return materialHash(materialId, {
+    tab: "location",
+    panel: "materials",
+    instance,
+    assembly: multiAssembly ? assembly : null,
+  });
 }
 
 export function instanceMaterialHash(assembly, name) {

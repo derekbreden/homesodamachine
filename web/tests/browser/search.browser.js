@@ -8,7 +8,9 @@ import { start } from "../../server.js";
 import { launchBrowser, closeBrowser, closeServer } from "../../../tools/render/browser.js";
 
 const reviewDir = fileURLToPath(new URL("../../.cache/search-review", import.meta.url));
+const locationReviewDir = fileURLToPath(new URL("../../.cache/location-review", import.meta.url));
 const machineFile = "manifold-layout/enclosure-assembly.step";
+const solenoidFile = "reference/beduan-solenoid/beduan-solenoid.step";
 
 let browser;
 let server;
@@ -16,6 +18,7 @@ let baseUrl;
 
 before(async () => {
   fs.mkdirSync(reviewDir, { recursive: true });
+  fs.mkdirSync(locationReviewDir, { recursive: true });
   browser = await launchBrowser({ headless: true, protocolTimeout: 120_000 });
   ({ server } = await start({ port: 0 }));
   baseUrl = `http://127.0.0.1:${server.address().port}`;
@@ -125,7 +128,11 @@ test("global search on desktop (/parts) handles /, vk, category chips, v-k and o
     const vkHits = await readSiteHits(page);
     assert.ok(vkHits.length >= 4, `expected multiple vk hits, got ${vkHits.length}`);
     assert.equal(vkHits[0].title, "V-K valve");
-    assert.ok(vkHits[0].href.includes("instance=vk-solenoid"), `unexpected #1 href: ${vkHits[0].href}`);
+    assert.equal(
+      vkHits[0].href,
+      "/parts#material:HSM-0042?tab=location&instance=vk-solenoid&panel=materials",
+      `unexpected #1 href: ${vkHits[0].href}`,
+    );
     assert.ok(
       vkHits.some((h) => h.title === "Beduan 12 V solenoid valve" && h.href.includes("HSM-0042")),
       `missing HSM-0042 in vk hits: ${JSON.stringify(vkHits)}`,
@@ -184,19 +191,116 @@ test("global search on desktop (/parts) handles /, vk, category chips, v-k and o
     await page.click("#site-search-results [data-search-result]");
     await waitMountedFile(page, machineFile, 60_000);
     await page.waitForFunction(
-      () => document.querySelector(".component-panel.show .edge-panel-file")?.title === "vk-solenoid",
+      () => document.querySelector(".cad-workspace.materials-open .material-locations")?.dataset.instance === "vk-solenoid"
+        && document.querySelector(".location-position")?.textContent === "2 / 11"
+        && !document.querySelector(".component-hidden")?.hidden,
       { timeout: 30_000 },
     );
 
-    const panelText = await page.$eval(".component-panel.show", (el) => el.innerText);
-    assert.ok(panelText.includes("V-K valve"), `expected "V-K valve" in component panel, got: ${panelText}`);
-    assert.ok(!panelText.includes("Vk solenoid"), `unexpected "Vk solenoid" in component panel: ${panelText}`);
+    assert.match(await page.$eval(".material-panel h2", (el) => el.textContent.trim()), /Beduan 12 V solenoid valve/);
+    assert.equal(await page.$eval('.material-tabs [aria-selected="true"]', (el) => el.dataset.tab), "location");
+    assert.equal(await page.$eval(".location-position", (el) => el.textContent.trim()), "2 / 11");
+    assert.equal(await page.$eval(".location-label", (el) => el.textContent.trim()), "V-K valve");
+    assert.equal(await page.$eval(".material-locations", (el) => el.dataset.instance), "vk-solenoid");
+    const headerTitle = await page.$eval(".cad-location-title", (el) => ({
+      text: el.textContent.trim(),
+      visible: getComputedStyle(el).display !== "none" && el.getBoundingClientRect().width > 0,
+    }));
+    assert.equal(headerTitle.visible, true, `expected visible .cad-location-title: ${JSON.stringify(headerTitle)}`);
+    assert.equal(headerTitle.text, "V-K valve · Soda machine");
+    const viewButtons = await page.$$eval(".material-view-switch button", (nodes) => nodes.map((n) => n.textContent.trim()));
+    assert.deepEqual(viewButtons, ["3D", "Sim"]);
+    assert.match(await page.$eval(".component-hidden", (el) => el.innerText.trim()), /Hidden\s+1/);
+
+    const listItems = await page.$$eval(".location-list .location-item", (nodes) => nodes.map((btn) => ({
+      index: btn.querySelector(".location-item-index")?.textContent?.trim(),
+      name: btn.querySelector(".location-item-name")?.textContent?.trim(),
+      instance: btn.dataset.instance,
+      current: btn.getAttribute("aria-current"),
+    })));
+    assert.equal(listItems.length, 11, `expected 11 solenoid locations, got ${listItems.length}`);
+    const currentItem = listItems.find((item) => item.current === "true");
+    assert.equal(currentItem?.name, "V-K valve");
+    assert.equal(currentItem?.instance, "vk-solenoid");
 
     await page.waitForFunction(() => document.getElementById("site-search-input")?.value === ""
       && document.getElementById("site-search-results")?.hidden === true, { timeout: 5_000 });
 
     await settle(page, 800);
+    await page.screenshot({ path: path.join(locationReviewDir, "desktop-vk-location.png") });
     await page.screenshot({ path: path.join(reviewDir, "desktop-vk-3d-landed.png") });
+
+    // Clicking another valve in the location list updates label, position, header title and URL hash.
+    const firstValve = listItems[0];
+    await page.click(`.location-list .location-item[data-instance="${firstValve.instance}"]`);
+    await page.waitForFunction(
+      (inst) => document.querySelector(".material-locations")?.dataset.instance === inst
+        && document.querySelector(".location-position")?.textContent === "1 / 11",
+      { timeout: 15_000 },
+      firstValve.instance,
+    );
+    assert.equal(await page.$eval(".location-label", (el) => el.textContent.trim()), firstValve.name);
+    assert.equal(await page.$eval(".cad-location-title", (el) => el.textContent.trim()), `${firstValve.name} · Soda machine`);
+    assert.ok(
+      (await page.evaluate(() => location.hash)).includes(`instance=${encodeURIComponent(firstValve.instance)}`),
+      `expected hash to update to ${firstValve.instance}: ${await page.evaluate(() => location.hash)}`,
+    );
+
+    // Return to V-K valve via the list, switch to Stock & Cost without unloading the machine, then return to Location.
+    await page.click('.location-list .location-item[data-instance="vk-solenoid"]');
+    await page.waitForFunction(
+      () => document.querySelector(".material-locations")?.dataset.instance === "vk-solenoid"
+        && document.querySelector(".location-position")?.textContent === "2 / 11",
+      { timeout: 15_000 },
+    );
+
+    await page.click('.material-tabs [data-tab="stock-cost"]');
+    await settle(page, 300);
+    assert.equal(await page.evaluate(() => window.__hsm?.mountedStepFile), machineFile, "Stock & Cost must keep the assembly mounted");
+    assert.match(await page.evaluate(() => location.hash), /material:HSM-0042\?tab=stock-cost/);
+
+    await page.click('.material-tabs [data-tab="location"]');
+    await page.waitForFunction(
+      () => document.querySelector(".material-locations")?.dataset.instance === "vk-solenoid"
+        && document.querySelector(".location-position")?.textContent === "2 / 11",
+      { timeout: 15_000 },
+    );
+
+    // Inspect in Soda machine closes Materials and enters Component mode on V-K valve.
+    assert.equal(await page.$eval(".location-go", (el) => el.textContent.trim()), "Inspect in Soda machine");
+    await page.click(".location-go");
+    await page.waitForFunction(
+      () => !document.querySelector(".cad-workspace").classList.contains("materials-open")
+        && document.querySelector(".component-panel.show .edge-panel-file")?.title === "vk-solenoid",
+      { timeout: 15_000 },
+    );
+    const panelText = await page.$eval(".component-panel.show", (el) => el.innerText);
+    assert.ok(panelText.includes("V-K valve"), `expected "V-K valve" in component panel, got: ${panelText}`);
+    assert.ok(!panelText.includes("Vk solenoid"), `unexpected "Vk solenoid" in component panel: ${panelText}`);
+    await settle(page, 600);
+    await page.screenshot({ path: path.join(locationReviewDir, "desktop-vk-inspect.png") });
+
+    // Reopening Materials and switching to Location preserves V-K valve (2 / 11) and reports accurate subassembly quantity.
+    await page.click(".materials-toggle");
+    await page.waitForSelector(".cad-workspace.materials-open .material-tabs [data-tab=\"location\"]", { visible: true });
+    const headMeta = await page.$eval(".material-panel-head", (el) => el.innerText);
+    assert.match(headMeta, /2 ea in Enclosure back top assembly/, `unexpected quantity context: ${headMeta}`);
+    assert.doesNotMatch(headMeta, /2 ea in Soda machine/, `stale assembly quantity bug: ${headMeta}`);
+
+    await page.click('.material-tabs [data-tab="location"]');
+    await page.waitForFunction(
+      () => document.querySelector(".material-locations")?.dataset.instance === "vk-solenoid"
+        && document.querySelector(".location-position")?.textContent === "2 / 11",
+      { timeout: 15_000 },
+    );
+
+    // Open part alone loads the standalone Beduan solenoid STEP.
+    assert.equal(await page.$eval(".location-solo", (el) => el.textContent.trim()), "Open part alone");
+    await page.click(".location-solo");
+    await waitMountedFile(page, solenoidFile, 45_000);
+    await settle(page, 600);
+    await page.screenshot({ path: path.join(locationReviewDir, "desktop-vk-solo.png") });
+
     assert.deepEqual(errors, []);
   } finally {
     await page.close();
@@ -347,12 +451,21 @@ test("3D viewer Find searches across the machine from a single part, preserves m
 
     await waitMountedFile(page, machineFile, 60_000);
     await page.waitForFunction(
-      () => document.querySelector(".component-panel.show .edge-panel-file")?.title === "vk-solenoid",
+      () => document.querySelector(".cad-workspace.materials-open .material-locations")?.dataset.instance === "vk-solenoid"
+        && document.querySelector(".location-position")?.textContent === "2 / 11",
       { timeout: 30_000 },
     );
+    assert.equal(await page.$eval(".location-label", (el) => el.textContent.trim()), "V-K valve");
+    assert.equal(await page.$eval(".cad-location-title", (el) => el.textContent.trim()), "V-K valve · Soda machine");
+
+    await page.click(".location-go");
+    await page.waitForFunction(
+      () => document.querySelector(".component-panel.show .edge-panel-file")?.title === "vk-solenoid",
+      { timeout: 15_000 },
+    );
     const panelText = await page.$eval(".component-panel.show", (el) => el.innerText);
-    assert.ok(panelText.includes("V-K valve"), `expected "V-K valve" after Enter jump, got: ${panelText}`);
-    assert.ok(!panelText.includes("Vk solenoid"), `unexpected "Vk solenoid" after Enter jump: ${panelText}`);
+    assert.ok(panelText.includes("V-K valve"), `expected "V-K valve" after Inspect jump, got: ${panelText}`);
+    assert.ok(!panelText.includes("Vk solenoid"), `unexpected "Vk solenoid" after Inspect jump: ${panelText}`);
     const contextText = await page.$eval(".cad-workspace-header .cad-context", (el) => el.textContent.trim());
     assert.ok(contextText.includes("Soda machine"), `expected Soda machine header context, got: ${contextText}`);
 
@@ -401,10 +514,30 @@ test("mobile global search on /parts fits 390×844 without overflow or iOS zoom"
 
     const hits = await readSiteHits(page);
     assert.equal(hits[0].title, "V-K valve");
-    assert.ok(hits[0].href.includes("instance=vk-solenoid"));
+    assert.equal(hits[0].href, "/parts#material:HSM-0042?tab=location&instance=vk-solenoid&panel=materials");
 
     await waitImagesSettled(page, "#site-search-results img");
     await page.screenshot({ path: path.join(reviewDir, "phone-global-v-k.png") });
+
+    await page.tap("#site-search-results [data-search-result]");
+    await waitMountedFile(page, machineFile, 60_000);
+    await page.waitForFunction(
+      () => document.querySelector(".cad-workspace.materials-open .material-locations")?.dataset.instance === "vk-solenoid"
+        && document.querySelector(".location-position")?.textContent === "2 / 11"
+        && !document.querySelector(".component-hidden")?.hidden,
+      { timeout: 30_000 },
+    );
+    assert.equal(await page.$eval(".cad-location-title", (el) => el.textContent.trim()), "V-K valve · Soda machine");
+    assert.ok(await page.$eval(".location-go", (node) => {
+      const rect = node.getBoundingClientRect();
+      const pane = node.closest(".material-panel").getBoundingClientRect();
+      return rect.top >= pane.top && rect.bottom <= pane.bottom;
+    }), "Inspect button must stay visible without scrolling on phone");
+    assert.ok(await page.$eval(".cad-workspace-header", (el) => el.getBoundingClientRect().height <= 80), "phone 3D header stays on one row");
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no horizontal overflow on phone Location view");
+
+    await settle(page, 800);
+    await page.screenshot({ path: path.join(locationReviewDir, "phone-vk-location.png") });
     assert.deepEqual(errors, []);
   } finally {
     await page.close();

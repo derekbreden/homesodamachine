@@ -9,7 +9,7 @@ import {
 } from "./cad-detail.js";
 import { routeToStep, parseStepHash, stepFind, walkDepth } from "./step-nav.js";
 import { findWhenMounted } from "./pick-find.js";
-import { openMaterial } from "./material-nav.js";
+import { openMaterial, resolveLocationFile } from "./material-nav.js";
 import { modelForMaterial } from "/contracts/materials.js";
 import { materialTab } from "/contracts/material-tabs.js";
 import { ASSEMBLIES } from "/contracts/parts-tree.js";
@@ -34,15 +34,19 @@ function wantFromHash(raw) {
     const tab = materialTab(params.get("tab")).tab ? params.get("tab") : null;
     const panel = params.get("panel");
     const instance = params.get("instance");
+    const assembly = params.get("assembly");
     const rawView = params.get("view") || (["clearances", "fit"].includes(params.get("tab")) ? "fit" : null);
     const view = rawView === "clearances" ? "fit" : rawView;
     const fitHost = view === "fit" ? params.get("host") : null;
     const simId = view === "sim" ? params.get("sim") : null;
     const simCase = view === "sim" ? params.get("case") : null;
-    const file = modelForMaterial(state.materialCatalog, id)?.file;
+    const isLocation = materialTab(tab).tab === "location";
+    const file = (isLocation
+      ? resolveLocationFile(state.materialCatalog, id, { assembly, instance })
+      : null) || modelForMaterial(state.materialCatalog, id)?.file;
     const remembered = history.state?.materialPath;
     const path = file && Array.isArray(remembered) && remembered.at(-1) === file ? remembered : [file];
-    return { type: file ? "step" : "material", file: file || id, path: file ? path : null, material: id, tab, panel, instance, view,
+    return { type: file ? "step" : "material", file: file || id, path: file ? path : null, material: id, tab, panel, instance, assembly, view,
       benchCase: view === "bench" ? params.get("case") : null, landmark: params.get("landmark"), fitHost, simId, simCase };
   }
   for (const [prefix, type] of Object.entries(HASH_PREFIXES)) {
@@ -66,11 +70,15 @@ function followViewerHistory() {
   const want = wantFromHash(location.hash ? location.hash.slice(1) : "");
   const target = stepTarget(want);
   if (want.find) findWhenMounted(want.file, want.find);
+  const isLocation = materialTab(want.tab).tab === "location";
   // Already showing the right thing? Nothing to do.
   if (want.type && state.currentDetail
       && state.currentDetail.type === want.type && state.currentDetail.file === want.file) {
     const apply = () => {
-      if (want.material) state.materialPanel?.setRoot(want.material);
+      if (want.material) state.materialPanel?.setRoot(want.material, {
+        preserveLocation: isLocation,
+        deferShow: isLocation || Boolean(want.instance),
+      });
       state.materialPanel?.applyRoute(want);
     };
     if (want.type === "step" && state.mountedDetail?.file === want.file) routeToStep(want.path, target, history.state?.viewerDepth).then(apply);
@@ -84,11 +92,14 @@ function followViewerHistory() {
   if (want.type === "step" && state.currentDetail && state.currentDetail.type === "step"
       && ContentViewer.isOpen()) {
     const apply = () => {
-      if (want.material) state.materialPanel?.setRoot(want.material);
+      if (want.material) state.materialPanel?.setRoot(want.material, {
+        preserveLocation: isLocation,
+        deferShow: isLocation || Boolean(want.instance),
+      });
       state.materialPanel?.applyRoute(want);
     };
     const move = routeToStep(want.path, target, history.state?.viewerDepth);
-    if (want.instance) apply();
+    if (want.instance || isLocation) apply();
     else move.then(apply);
     return;
   }

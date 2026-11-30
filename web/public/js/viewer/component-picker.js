@@ -651,11 +651,9 @@ function focusComponentControls(preferred = null) {
 
 function hiddenNames() {
   const names = new Set(state.hiddenComponents);
-  if (!state.currentGroup?.userData.instanceView?.preview) {
-    const units = installedUnits();
-    for (const name of state.autoHiddenComponents) {
-      if (!state.hiddenComponents.has(units?.groupByBody.get(name)?.name)) names.add(name);
-    }
+  const units = installedUnits();
+  for (const name of state.autoHiddenComponents) {
+    if (!state.hiddenComponents.has(units?.groupByBody.get(name)?.name)) names.add(name);
   }
   return [...names].sort();
 }

@@ -5,7 +5,7 @@ import path from "node:path";
 import { SEARCH_INDEX_VERSION, categoryForType } from "../contracts/search.js";
 import { normalizeText, searchWords, sameWords } from "../contracts/search-text.js";
 import { explodeBom, materialIndex, modelForMaterial } from "../contracts/materials.js";
-import { allInstancesInScene, instanceMaterialHash } from "../contracts/material-instances.js";
+import { allInstancesInScene, locationMaterialHash } from "../contracts/material-instances.js";
 import { instanceBody, instanceLabel } from "../contracts/features.js";
 import { SIMULATIONS, simsForMaterial } from "../contracts/material-sims.js";
 import { materialHash } from "../contracts/material-tabs.js";
@@ -395,6 +395,8 @@ async function collectScenesAndFeatures({ hardwareDir, catalog, store, thumbFor 
   const featureItems = [];
   const seenLocationUids = new Set();
   const seenFeatureFiles = new Set();
+  const scenes = [];
+  const assembliesByMaterial = new Map();
 
   for (const assemblyId of catalog.roots || []) {
     const assemblyMat = byId.get(assemblyId);
@@ -412,12 +414,30 @@ async function collectScenesAndFeatures({ hardwareDir, catalog, store, thumbFor 
     const meshNames = (header.meshes || []).map((node) => node.name).filter(Boolean);
     const instances = allInstancesInScene(catalog, assemblyId, meshNames, { finish: "black" });
     const assemblyDesc = assemblyMat?.shortName || assemblyMat?.description || assemblyId;
+    scenes.push({ assemblyId, assemblyDesc, file, instances });
+
+    for (const inst of instances) {
+      let set = assembliesByMaterial.get(inst.material);
+      if (!set) {
+        set = new Set();
+        assembliesByMaterial.set(inst.material, set);
+      }
+      set.add(assemblyId);
+    }
+  }
+
+  for (const { assemblyId, assemblyDesc, file, instances } of scenes) {
     const bodyToPlacement = new Map();
 
     for (const inst of instances) {
       const mat = byId.get(inst.material);
       if (!mat) continue;
-      const href = "/parts#" + instanceMaterialHash(assemblyId, inst.name);
+      const multiAssembly = (assembliesByMaterial.get(inst.material)?.size || 0) > 1;
+      const href = "/parts#" + locationMaterialHash(inst.material, {
+        assembly: assemblyId,
+        instance: inst.name,
+        multiAssembly,
+      });
 
       // Map every body in this instance (and its leaf) to its display label for feature enrichment.
       for (const body of inst.bodies || [inst.name]) {
@@ -439,8 +459,12 @@ async function collectScenesAndFeatures({ hardwareDir, catalog, store, thumbFor 
           _k: locKey,
           label: inst.label,
           name: inst.name,
+          instance: inst.name,
+          materialId: mat.id,
           assembly: assemblyId,
+          assemblyId,
           assemblyLabel: assemblyDesc,
+          multiAssembly,
           authored: inst.authored,
           href,
         });
@@ -500,6 +524,7 @@ async function collectScenesAndFeatures({ hardwareDir, catalog, store, thumbFor 
         assemblyId,
         file,
         instance: inst.name,
+        multiAssembly,
         ...(inst.authored ? { authored: true } : {}),
         ...(genericCopy ? { genericCopy: true } : {}),
         priority,

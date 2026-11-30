@@ -175,7 +175,8 @@ async function showStep(file, push, view = null, { preview = false, target = nul
   if (!from || (file === from && !retarget)) return false;
   if (!preview) state.materialPanel?.applyRoute();
   if (state.mountedDetail?.file === from) saveCameraState(from);
-  const detail = state.currentDetail = { type: "step", file, preview };
+  const keepNonPreview = retarget && file === from && state.currentDetail && !state.currentDetail.preview;
+  const detail = state.currentDetail = { type: "step", file, preview: keepNonPreview ? false : preview };
   if (push) {
     location.hash = stepHash([...trail, file]);
     pushed += 1;

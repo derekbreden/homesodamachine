@@ -1,16 +1,16 @@
 // The material panel connects a selected material's contents, records and geometry in its model context.
 import { state } from "./state.js";
 import { holdCameraPose } from "./scene.js";
-import { materialIndex, materialForFile, explodeBom, bomItems, bomCountText, bomCounts, materialDocuments, materialUses, occurrenceBodies, occurrenceForBody, matchesBody } from "/contracts/materials.js";
+import { materialIndex, materialForFile, materialForComponent, modelForMaterial, explodeBom, bomItems, bomCountText, bomCounts, materialDocuments, materialUses, occurrenceBodies, occurrenceForBody, matchesBody } from "/contracts/materials.js";
 import { HSM_EVENTS } from "/contracts/client-events.js";
 import { instanceBody } from "/contracts/features.js";
 import { highlightParts, clearHighlight, leaveHighlight, scenePartNames } from "./part-highlight.js";
 import { clearComponentSelection, hiddenContainsBody } from "./component-picker.js";
-import { instancesInScene, membersOfInstance } from "/contracts/material-instances.js";
+import { instancesInScene, locationMaterialHash, membersOfInstance } from "/contracts/material-instances.js";
 import { materialTab } from "/contracts/material-tabs.js";
 import { makeMaterialLocations } from "./material-locations.js";
-import { clearMaterialView, enterInstance, uncoverMaterialParts } from "./instance-view.js";
-import { openMaterial, materialHash } from "./material-nav.js";
+import { clearInstancePreview, clearMaterialView, enterInstance, uncoverMaterialParts } from "./instance-view.js";
+import { openMaterial, materialHash, resolveLocationFile } from "./material-nav.js";
 import { makeMaterialSearch } from "./material-search.js";
 import { sceneFeatures } from "./features.js";
 import { componentLocation, stepLabel, stepLocation } from "/contracts/step-locations.js";
@@ -89,9 +89,14 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
   }
   const viewHost = wrapper || workspace.querySelector(".material-record-stage");
   const drawingView = viewHost ? mountMaterialDrawing(viewHost, { hideMaterials: () => setOpen(false), recordOnly: !wrapper }) : null;
+  const contextHost = workspace.querySelector(".cad-context");
+  const locationTitle = contextHost ? el("span", "cad-location-title") : null;
+  if (locationTitle) contextHost.prepend(locationTitle);
+  let locationTitleText = "";
   let root = material || materialForFile(state.materialCatalog, file)?.id;
   let selected = root, selectedPath = [], tab = null;
   let selectedBody = null;
+  let activeInstance = null, activeAssembly = null, locationCameFromPart = false;
   let sortByCost = false;
   const expanded = new Set();
   let lastFile = file;
@@ -200,23 +205,34 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
     if (note) note.textContent = text;
   }
 
+  function updateHeaderTitle(current, rootMaterial) {
+    if (!locationTitle) return;
+    if (locations && locationTitleText) {
+      locationTitle.textContent = locationTitleText;
+    } else {
+      locationTitle.textContent = current?.description || rootMaterial?.description || (lastFile ? stepLabel(lastFile) : "");
+    }
+  }
+
   // The material this panel is open on. A material shown inside a larger model gives way to
   // that model's own; the URL follows, so a reload opens what is shown.
   function reroot(id) {
     const open = workspace.classList.contains("materials-open");
     history.replaceState(history.state, "", "#" + materialHash(id, { panel: open ? "materials" : null }));
+    activeInstance = null; activeAssembly = null; locationCameFromPart = false;
     root = id; selected = id; selectedPath = []; selectedBody = null; expanded.clear(); tab = null;
   }
 
-  function setRoot(id) {
-    stopLocations();
+  function setRoot(id, { preserveLocation = false, deferShow = false } = {}) {
+    if (!(preserveLocation && locations?.material === id)) stopLocations();
     pendingInstance = null;
+    activeInstance = null; activeAssembly = null; locationCameFromPart = false;
     lastFile = state.currentDetail?.type === "step" ? state.currentDetail.file : lastFile;
     clearComponentSelection();
     modelPick = false;
     root = id; selected = id; selectedPath = []; selectedBody = null; expanded.clear(); tab = null;
     render();
-    show();
+    if (!deferShow) show();
   }
 
   // `fromModel`: the reader picked it in the model, so the camera stays, the model stays
@@ -224,7 +240,11 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
   function select(id, path = [], { fromModel = false } = {}) {
     pendingSection = null;
     if (locations?.material !== id) stopLocations();
-    if (!fromModel) clearComponentSelection();
+    if (!fromModel) {
+      clearComponentSelection();
+      activeInstance = null;
+      activeAssembly = null;
+    }
     modelPick = fromModel;
     if (!fromModel) sheet?.reveal();
     selectedBody = null;
@@ -259,9 +279,11 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
   // Answers whether there was a selection to let go of.
   function leave({ fromModel = false } = {}) {
     const marked = !fromModel && clearComponentSelection();
+    clearInstancePreview();
     if (!hasSubject()) return marked;
     const model = contextPath().length ? materialForFile(state.materialCatalog, lastFile) : null;
     if (model) reroot(model.id);
+    activeInstance = null; activeAssembly = null;
     selectedBody = null; selected = root; selectedPath = []; modelPick = false;
     render({ fromPick: fromModel });
     show({ fly: !fromModel });
@@ -271,6 +293,7 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
   function stopLocations(options) {
     const previous = locations;
     locations = null;
+    locationTitleText = "";
     return previous?.dispose(options);
   }
 
@@ -308,10 +331,12 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
   // Reset and other selection surfaces release the panel's selection and its temporary hides.
   function released() {
     clearMaterialView();
+    clearInstancePreview();
     if (disposed || !hasSubject()) return;
     clearComponentSelection();
     const model = contextPath().length ? materialForFile(state.materialCatalog, lastFile) : null;
     if (model) reroot(model.id);
+    activeInstance = null; activeAssembly = null;
     selectedBody = null; selected = root; selectedPath = []; status = ""; modelPick = false;
     render();
   }
@@ -343,6 +368,7 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
     drawingView?.setPcb(current?.pcb);
     drawingView?.setClearances(current, state.materialCatalog.fittedClearances, state.materialCatalog.wagoFits?.[current?.id] || null);
     drawingView?.setSim(current);
+    updateHeaderTitle(current, rootMaterial);
     const title = current?.description || (selectedBody || stepLabel(lastFile)).replace(/[-_]/g, " ") || "Material explorer";
     if (deferDetails) {
       // The selected identity and toolbar are immediate. Build the record tree when its pane can use it.
@@ -393,8 +419,15 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
     if (selectedPath.length) {
       const row = explodeBom(state.materialCatalog, root, options()).find((r) => pathKey(r.path) === pathKey(selectedPath));
       const cost = costedCurrent && row?.quantity != null && costOf(current.id);
-      if (row) identity.append(el("p", "material-meta", `${quantity(row.quantity, row.item.unit)} in ${rootMaterial.description}` +
-        (cost?.costed && row.quantity !== 1 ? ` · ${money(row.quantity * cost.usd)}` : "")));
+      if (row) {
+        const container = parent?.material || rootMaterial;
+        const perParent = parent?.material && parent.material.id !== rootMaterial?.id ? row.item.quantity : row.quantity;
+        const totalNote = perParent != null && row.quantity != null && row.quantity !== perParent
+          ? ` (${quantity(row.quantity, row.item.unit)} total)` : "";
+        identity.append(el("p", "material-meta",
+          `${quantity(perParent, row.item.unit)} in ${container.description}${totalNote}` +
+          (cost?.costed && row.quantity !== 1 ? ` · ${money(row.quantity * cost.usd)}` : "")));
+      }
     }
     if (current) {
       const permanent = materialLink(current, "Permanent link");
@@ -434,13 +467,40 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
       button.dataset.tab = key;
       button.setAttribute("role", "tab"); button.setAttribute("aria-selected", String(tab === key));
       button.addEventListener("click", () => {
+        const wasLocations = tab === "location";
         tab = key;
         pendingSection = null;
         scroll.scrollTop = panel.scrollTop = 0;
-        const restoring = key !== "location" && stopLocations({ restore: true });
-        history.replaceState(history.state, "", "#" + materialHash(key === "location" ? current.id : root, { tab: key, panel: "materials" }));
+        if (key === "location" && current) {
+          const ownFile = modelForMaterial(state.materialCatalog, current.id)?.file;
+          const assemblyFile = resolveLocationFile(state.materialCatalog, current.id, {
+            assembly: activeAssembly,
+            instance: activeInstance,
+          });
+          locationCameFromPart = Boolean(lastFile && ownFile === lastFile && ownFile !== assemblyFile);
+          if (root !== current.id) {
+            root = current.id;
+            selected = current.id;
+            selectedPath = [];
+            selectedBody = null;
+            expanded.clear();
+          }
+        }
+        const shouldRestore = wasLocations && key !== "location" && locationCameFromPart;
+        const keepAssemblyView = wasLocations && key !== "location" && !locationCameFromPart;
+        const restoring = key !== "location" && stopLocations({
+          restore: shouldRestore,
+          keepView: keepAssemblyView,
+          keepHighlight: keepAssemblyView,
+        });
+        history.replaceState(history.state, "", "#" + materialHash(
+          key === "location" ? current.id : root,
+          key === "location"
+            ? { tab: key, panel: "materials", instance: activeInstance }
+            : { tab: key, panel: "materials" },
+        ));
         render();
-        if (restoring) restoring.then(() => { if (tab === key) show({ fly: false }); });
+        if (shouldRestore && restoring) restoring.then(() => { if (tab === key) show({ fly: false }); });
       }); tabs.append(button);
     }
     tabsHost.replaceChildren(tabs);
@@ -735,12 +795,38 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
     if (!current) return;
     if (wrapper) {
       if (locations?.material !== current.id) {
-        stopLocations();
-        locations = makeMaterialLocations({ material: current.id,
+        stopLocations({ keepView: !locationCameFromPart });
+        const soloFile = modelForMaterial(state.materialCatalog, current.id)?.file || null;
+        locations = makeMaterialLocations({
+          material: current.id,
+          initialAssembly: activeAssembly,
+          initialInstance: activeInstance,
+          cameFromPart: locationCameFromPart,
+          soloFile,
           beforeScene: file => { lastFile = file; },
           onEnter: (group, instance) => {
             stopLocations({ keepView: true });
             openMaterial(group.assembly, true, { instance: instance.name, fly: false });
+          },
+          onOpenSolo: () => {
+            stopLocations({ keepView: false });
+            locationCameFromPart = false;
+            activeInstance = null;
+            activeAssembly = null;
+            openMaterial(current.id, true, { panel: "materials" });
+          },
+          onLocationChange: ({ group, instance, count, multiAssembly }) => {
+            activeInstance = instance?.name || null;
+            activeAssembly = group.assembly;
+            locationTitleText = instance
+              ? `${instance.label} · ${group.label}`
+              : `All ${count} locations · ${group.label}`;
+            if (locationTitle) locationTitle.textContent = locationTitleText;
+            history.replaceState(history.state, "", "#" + locationMaterialHash(current.id, {
+              assembly: group.assembly,
+              instance: instance?.name || null,
+              multiAssembly,
+            }));
           },
         });
       }
@@ -786,6 +872,7 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
     const mountedFile = state.mountedDetail?.file || file;
     if (file && mountedFile !== lastFile) {
       stopLocations(); pendingInstance = null;
+      activeInstance = null; activeAssembly = null; locationCameFromPart = false;
       // Another model: its own material, nothing selected, under the camera it opened with.
       drawingView?.closeView();
       selectedBody = null; pending = null; status = ""; modelPick = false;
@@ -809,12 +896,55 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
   function picked(event) {
     if (event.detail.file !== state.mountedDetail?.file) return;
     if (event.detail.feature) return;
-    if (locations) {
-      stopLocations();
-      const model = materialForFile(state.materialCatalog, lastFile);
-      if (model) reroot(model.id);
+    if (!event.detail.name) {
+      activeInstance = null;
+      activeAssembly = null;
+      if (locations) {
+        stopLocations();
+        const model = materialForFile(state.materialCatalog, lastFile);
+        if (model) reroot(model.id);
+      }
+      leave({ fromModel: true });
+      return;
     }
-    if (!event.detail.name) { leave({ fromModel: true }); return; }
+    activeInstance = event.detail.name;
+    activeAssembly = materialForFile(state.materialCatalog, lastFile)?.id || null;
+    if (locations) {
+      const index = materialIndex(state.materialCatalog);
+      const parent = materialForFile(state.materialCatalog, lastFile);
+      const context = contextPath();
+      const row = context.length ? explodeBom(state.materialCatalog, root, options()).filter(r =>
+        occurrenceBodies(state.materialCatalog, [...context, ...r.path], [event.detail.name], options()).length)
+        .sort((a, b) => b.depth - a.depth)[0] : occurrenceForBody(state.materialCatalog, root, event.detail.name, options());
+      const relation = index.get(root)?.relations?.find((r) =>
+        r.bodies?.some((body) => matchesBody(event.detail.name, body)));
+      const outside = parent && occurrenceForBody(state.materialCatalog, parent.id, event.detail.name, options());
+      const clickedMaterial = row?.material
+        || (relation && index.get(relation.material))
+        || outside?.material
+        || materialForComponent(state.materialCatalog, lastFile, event.detail.name, options());
+      if (clickedMaterial && materialUses(state.materialCatalog, clickedMaterial.id, options()).assemblies.length) {
+        clearComponentSelection();
+        modelPick = false;
+        locationCameFromPart = false;
+        tab = "location";
+        root = clickedMaterial.id;
+        selected = clickedMaterial.id;
+        selectedPath = [];
+        selectedBody = null;
+        expanded.clear();
+        if (locations.material === clickedMaterial.id) {
+          locations.selectInstance(event.detail.name, activeAssembly);
+          render();
+        } else {
+          stopLocations({ keepView: true });
+          render();
+        }
+        return;
+      }
+      stopLocations();
+      if (parent) reroot(parent.id);
+    }
     const pick = { fromModel: true };
     const rootMaterial = materialIndex(state.materialCatalog).get(root);
     const names = [...scenePartNames()];
@@ -870,16 +1000,40 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
   document.addEventListener("keydown", onFindShortcut, true);
   // Visibility belongs to this navigation. Manual toggles last for this view;
   // model links start closed, and material lookups open the pane.
-  function applyRoute({ panel = null, tab: requestedTab = null, instance = null, view = null, fly = true, benchCase = null, landmark = null, fitHost = null, simId = null, simCase = null, drawingPath = null } = {}) {
-    stopLocations();
-    pendingInstance = instance ? { name: instance, fly } : null;
+  function applyRoute({ panel = null, tab: requestedTab = null, instance = null, assembly = null, view = null, fly = true, benchCase = null, landmark = null, fitHost = null, simId = null, simCase = null, drawingPath = null } = {}) {
     if (requestedTab === "clearances" || requestedTab === "fit") view ||= "fit";
     if (view === "clearances") view = "fit";
     const route = materialTab(requestedTab);
     tab = route.tab; pendingSection = route.section;
-    setOpen(panel === "materials" || !!tab);
-    render();
-    showInstalled();
+    if (route.tab === "location") {
+      pendingInstance = null;
+      activeInstance = instance || null;
+      activeAssembly = assembly || null;
+      const ownFile = modelForMaterial(state.materialCatalog, selected)?.file;
+      const assemblyFile = resolveLocationFile(state.materialCatalog, selected, {
+        assembly: activeAssembly,
+        instance: activeInstance,
+      });
+      locationCameFromPart = Boolean(lastFile && ownFile === lastFile && ownFile !== assemblyFile);
+      setOpen(true);
+      if (locations && locations.material === selected) {
+        locations.selectInstance(activeInstance, activeAssembly);
+        render();
+      } else {
+        stopLocations();
+        render();
+      }
+    } else {
+      stopLocations();
+      pendingInstance = instance ? { name: instance, fly } : null;
+      if (instance) {
+        activeInstance = instance;
+        activeAssembly = materialForFile(state.materialCatalog, lastFile)?.id || null;
+      }
+      setOpen(panel === "materials" || !!tab);
+      render();
+      showInstalled();
+    }
     if (view === "drawing") {
       const current = materialIndex(state.materialCatalog).get(selected);
       const drawings = current?.documents?.filter(doc => doc.kind === "engineering-drawing" && doc.path.endsWith(".pdf")) || [];
@@ -894,6 +1048,7 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
     cancelAnimationFrame(detailFrame);
     clearTimeout(detailTask);
     stopLocations();
+    locationTitle?.remove();
     if (state.materialPanel === handle) clearMaterialView();
     search.dispose?.();
     drawingView?.dispose();

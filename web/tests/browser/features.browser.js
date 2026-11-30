@@ -153,10 +153,14 @@ test("feature links and component drill-down use the same exported identity on d
         await page.$eval('.material-panel .material-search-locations > summary', node => node.click());
         const instances=await page.$$eval('.material-panel .material-search-location',links=>links.map(a=>decodeURIComponent(a.href)));
         assert.equal(new Set(instances).size,2);
+        assert.ok(instances.every(href=>href.includes('material:HSM-0047?') && href.includes('tab=location')));
         await page.evaluate(()=>[...document.querySelectorAll('.material-panel .material-search-results a')]
           .find(a=>decodeURIComponent(a.href).includes('instance=relay-2')).click());
-        await page.waitForFunction(()=>document.querySelector('.component-panel .component-identity')?.textContent.includes('relay-2'));
-        assert.match(await page.$eval('.component-panel .component-identity',el=>el.textContent),/relay-2/);
+        await page.waitForFunction(()=>document.querySelector('.material-locations')?.dataset.instance === 'relay-2'
+          && document.querySelector('.location-go')?.hidden === false);
+        await page.click('.location-go');
+        await page.waitForFunction(()=>document.querySelector('.component-panel.show .edge-panel-file')?.title === 'relay-2');
+        assert.match(await page.$eval('.component-panel.show',el=>el.innerText),/relay\s*2/i);
         if (await page.$eval('.materials-toggle', button => button.getAttribute('aria-expanded') !== 'true'))
           await page.click('.materials-toggle');
         const search=await page.$('.material-panel .material-search input');
