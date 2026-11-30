@@ -25,7 +25,7 @@ An output, check, report or costly site detail that serves none of these can go.
 
 Minimize the time from Derek's request to the first relevant source-authored change
 visible on the site. Publish completed parts while other parts and focused review
-continue. Tell Derek what he can see, what geometry is checked and what is ready to print.
+continue. Tell Derek what he can see, what you looked at or ran, and what is ready to print.
 
 ## What Runs Every Time
 
