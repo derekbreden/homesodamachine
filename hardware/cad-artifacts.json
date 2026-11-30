@@ -4891,9 +4891,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.step": {
-      "commit": "3ecc97b05bc557a2ae6d0e4cfa53ebda5974d980",
-      "inputs": "d04b93222fde43a46a7806aa3dcec3b462a8d07921de94193b6eae7d92fd920b",
-      "unproven": true
+      "commit": "8f3bbabc89f455b86b6a9e8b65388d99a187c9ea",
+      "inputs": "d04b93222fde43a46a7806aa3dcec3b462a8d07921de94193b6eae7d92fd920b"
     },
     "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.step.mesh": {
       "commit": "8fd8de5c25a20821e17c44c427d25e3696dd35ab",
@@ -4901,9 +4900,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.stl": {
-      "commit": "3ecc97b05bc557a2ae6d0e4cfa53ebda5974d980",
-      "inputs": "d04b93222fde43a46a7806aa3dcec3b462a8d07921de94193b6eae7d92fd920b",
-      "unproven": true
+      "commit": "8f3bbabc89f455b86b6a9e8b65388d99a187c9ea",
+      "inputs": "d04b93222fde43a46a7806aa3dcec3b462a8d07921de94193b6eae7d92fd920b"
     },
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step": {
       "commit": "3ecc97b05bc557a2ae6d0e4cfa53ebda5974d980",
@@ -5452,7 +5450,8 @@
     },
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl": {
       "commit": "9008072f0f99a63cde6cd932948cf5a082b9d6ec",
-      "inputs": "2dc1f8820d22a8ae8022701293aa1168d514d9a5426fce6750df6cc8dabca325"
+      "inputs": "2dc1f8820d22a8ae8022701293aa1168d514d9a5426fce6750df6cc8dabca325",
+      "unproven": true
     },
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.step.mesh": {
       "commit": "2f931b455ab45a2a9c4bfa9c8f64dcc0e75f3bae",
