@@ -686,19 +686,19 @@
   },
   "HSM-0078": {
     "title": "Enclosure front bottom · Mark1 print plan",
-    "sha256": "b65926db2e4946684aae724cc84213385df6c41931b920619d027329fca008e3",
-    "slice": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-liner-pocket-mark1/2026-11-29-front-bottom-mark1-b96c5c34/2026-11-29-front-bottom-mark1-b96c5c34.gcode.3mf",
+    "sha256": "38be2437bb8e853245e1cfdda4b2c7cc35185a75b8100313d7cb1a24771a51f9",
+    "slice": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-liner-pocket-mark1/2026-11-29-front-bottom-mark1-797fb707/2026-11-29-front-bottom-mark1-797fb707.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "front-bottom",
-    "recipe_sha256": "52a473eb2838176a8dc906245f1a6d53b9555bc6ea8214dae3c1b6a3270b1b40",
-    "project_sha256": "70ca8511bc36e3ce6b20d32b027c85db25f961a417c40d0d1d8afa1f75a99e68",
-    "archive_sha256": "61272bcfc570fedb8ea669a533c4bd8b26b4b68c434136f7e4d706fdd7b4b0d9",
-    "gcode_sha256": "e159bc4cc19dafb8cd6478c06d40b5599cce5fffe99c77412b949b8de5ced45a",
+    "recipe_sha256": "9987682e04e6525267fb96f038f887ccc556c4a413ab9b4636f6abfd85562c75",
+    "project_sha256": "6e376ba2aaba27aa5956d3f59a549b4325839fc39ee9c7b0a9f1a6dbadbf5ee7",
+    "archive_sha256": "9aa202a1e0a16d0b210f35eff420a2d4ec42777c68f6a4c53cbf92db0018a64e",
+    "gcode_sha256": "bce2310ed45fd9d738d91248937557cc5c75238ab7fe7b6a2c624f70e63bf0c2",
     "kind": "plan",
     "layers": 754,
-    "recipe_commit": "145d3c307c43309d2c1741cb8136ecb52c3ef4e3",
-    "model_sha256": "2dc4d286ba693b7292cfd6c5235733e487111c6fd1b7b4f215433ea783df0917",
+    "recipe_commit": "500c9b84b89cf1d7ba13b7c20a09209e842b577e",
+    "model_sha256": "9a51f52ea6c48188697235fdd4514f4657280512c6c37fbcc8006cc8537a979c",
     "process": {
       "Material": "Polymaker Fiberon PET-GF15, black",
       "Printer": "Mark1",
@@ -2031,15 +2031,15 @@
   },
   "HSM-0590": {
     "title": "Front-bay TPU floor basin liner · Mark2 print plan",
-    "sha256": "aecc18e51c0868bd1e5fc19a0acec21e1a5d16fd65e632e85943c55d9605e913",
-    "slice": "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-4fa61e9e/2026-11-29-floor-liner-mark2-4fa61e9e.gcode.3mf",
+    "sha256": "11b1832c02060614de015910f1c4169366afe91fef98256da698d23fbfc224b5",
+    "slice": "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-5ac76dd6/2026-11-29-floor-liner-mark2-5ac76dd6.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "floor-liner",
-    "recipe_sha256": "52a473eb2838176a8dc906245f1a6d53b9555bc6ea8214dae3c1b6a3270b1b40",
-    "project_sha256": "e6aee937e1e1830806843d5358d2506989f5a309530c26c2ec72d30d7bffe734",
-    "archive_sha256": "19282dd2f4a6c460ad16069674245f15bd1a8aff89fe7c5dfc6ec003e35c3503",
-    "gcode_sha256": "e8ec82b1bd821f10ed6934cca569aa2e7527128926d9be643be3be414ecd958f",
+    "recipe_sha256": "9987682e04e6525267fb96f038f887ccc556c4a413ab9b4636f6abfd85562c75",
+    "project_sha256": "a771c9d3cdc9f12b36e44f67346a5c0c6e5622068abc75a897e2b106cd4f7763",
+    "archive_sha256": "2f1ee9f04a997653a4e83a6a5228b48f7434e492f65d2c07e6d59fbb4bb7de11",
+    "gcode_sha256": "85d4722e049d33499635c85ebeedc6de2f0cf112d56a60788742ed86ffab815c",
     "kind": "plan",
     "layers": 189,
     "process": {
@@ -2054,7 +2054,7 @@
       "Brim": "None",
       "Supports": "None in emitted slice"
     },
-    "model_sha256": "e853f468b2e3e465bd11d4bc1f829b32276110c9ed03832946c336d3038587b6",
-    "recipe_commit": "9ee29effdd0ed76cb19a380e7a397f587e2c6c8d"
+    "model_sha256": "59c56e7e736f9b456fda0aca49e91b91ba421524761a691441c28e0e82180d8c",
+    "recipe_commit": "500c9b84b89cf1d7ba13b7c20a09209e842b577e"
   }
 }

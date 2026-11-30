@@ -5,8 +5,8 @@
   "printer": "Mark1",
   "connection_key": "H2C",
   "status": "prepared",
-  "prepared_utc": "2026-11-30T00:26:40+00:00",
-  "source_revision": "145d3c307c43309d2c1741cb8136ecb52c3ef4e3",
+  "prepared_utc": "2026-11-30T03:52:42+00:00",
+  "source_revision": "500c9b84b89cf1d7ba13b7c20a09209e842b577e",
   "material": "Polymaker Fiberon PET-GF15, black",
   "nozzle": {
     "diameter_mm": 0.4,
@@ -24,27 +24,27 @@
     0.02
   ],
   "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
-  "recipe_sha256": "52a473eb2838176a8dc906245f1a6d53b9555bc6ea8214dae3c1b6a3270b1b40",
+  "recipe_sha256": "9987682e04e6525267fb96f038f887ccc556c4a413ab9b4636f6abfd85562c75",
   "profile": "hardware/printed-parts/petgf.profile.json",
   "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
   "source_stl": "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl",
-  "source_stl_sha256": "2dc4d286ba693b7292cfd6c5235733e487111c6fd1b7b4f215433ea783df0917",
+  "source_stl_sha256": "9a51f52ea6c48188697235fdd4514f4657280512c6c37fbcc8006cc8537a979c",
   "source_fine_archive": "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.npz",
-  "source_fine_archive_sha256": "a6eb7a4b5051269cebb29e2db5cc0642ef4b8f2e1772b1d6b1dcec4be2f84692",
+  "source_fine_archive_sha256": "df5760baeeb9e55b60934ca763d8953b138ad5f922ce55a9553e7e7a138d5089",
   "print_regions": "hardware/printed-parts/enclosure/enclosure/heat-set-review/print-regions.json",
-  "print_regions_sha256": "21d257098a4a3f788f6eabdcd66eacafbee51b34f84b57776d634d3f88d315b7",
-  "archive": "2026-11-29-front-bottom-mark1-b96c5c34/2026-11-29-front-bottom-mark1-b96c5c34.gcode.3mf",
-  "archive_sha256": "61272bcfc570fedb8ea669a533c4bd8b26b4b68c434136f7e4d706fdd7b4b0d9",
-  "gcode_sha256": "e159bc4cc19dafb8cd6478c06d40b5599cce5fffe99c77412b949b8de5ced45a",
-  "project": "2026-11-29-front-bottom-mark1-b96c5c34/2026-11-29-front-bottom-mark1-b96c5c34.3mf",
-  "project_sha256": "70ca8511bc36e3ce6b20d32b027c85db25f961a417c40d0d1d8afa1f75a99e68",
-  "preparation": "2026-11-29-front-bottom-mark1-b96c5c34/preparation.json",
-  "native_review": "2026-11-29-front-bottom-mark1-b96c5c34/review.json",
+  "print_regions_sha256": "e723f6d48e8cd7185f6e04f27ba439bf33886efa6d59e1a86c14d669e296cb5f",
+  "archive": "2026-11-29-front-bottom-mark1-797fb707/2026-11-29-front-bottom-mark1-797fb707.gcode.3mf",
+  "archive_sha256": "9aa202a1e0a16d0b210f35eff420a2d4ec42777c68f6a4c53cbf92db0018a64e",
+  "gcode_sha256": "bce2310ed45fd9d738d91248937557cc5c75238ab7fe7b6a2c624f70e63bf0c2",
+  "project": "2026-11-29-front-bottom-mark1-797fb707/2026-11-29-front-bottom-mark1-797fb707.3mf",
+  "project_sha256": "6e376ba2aaba27aa5956d3f59a549b4325839fc39ee9c7b0a9f1a6dbadbf5ee7",
+  "preparation": "2026-11-29-front-bottom-mark1-797fb707/preparation.json",
+  "native_review": "2026-11-29-front-bottom-mark1-797fb707/review.json",
   "support_audits": [
-    "2026-11-29-front-bottom-mark1-b96c5c34/support-audit-1901.json"
+    "2026-11-29-front-bottom-mark1-797fb707/support-audit-1901.json"
   ],
   "layers": 754,
-  "estimated_seconds": 81521.9594570859,
+  "estimated_seconds": 81564.3697813435,
   "minimum_bead_bed_margin_mm": 51.853639499999986,
   "native_slicer_warnings": [],
   "project_source_mesh_checks": [
@@ -75,10 +75,10 @@
       "seam_painted_facets": 0,
       "source_comparison": "source triangles in order",
       "source_sha256_matches": true,
-      "vertices": 124815
+      "vertices": 124781
     }
   ],
-  "replay_sha256": "b65926db2e4946684aae724cc84213385df6c41931b920619d027329fca008e3",
-  "replay": "print-playbacks/b65926db2e4946684aae724cc84213385df6c41931b920619d027329fca008e3.json.gz",
-  "replaced_replay_sha256": "8e624919b6f726664738428c33b74e4a20f813558bb6422bd0f2e62389ca91e1"
+  "replay_sha256": "38be2437bb8e853245e1cfdda4b2c7cc35185a75b8100313d7cb1a24771a51f9",
+  "replay": "print-playbacks/38be2437bb8e853245e1cfdda4b2c7cc35185a75b8100313d7cb1a24771a51f9.json.gz",
+  "replaced_replay_sha256": "b65926db2e4946684aae724cc84213385df6c41931b920619d027329fca008e3"
 }
