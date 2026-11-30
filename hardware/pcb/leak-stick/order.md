@@ -14,7 +14,7 @@ files that must be selected on the JLCPCB order form.
 | Parameter | Value | Why |
 |---|---|---|
 | Layers | **2** | Top logic + upper `GND` pour + dual-face matched `C_sense`/`C_ref` combs |
-| Dimensions | **34.5 × 56.0 mm** (L-shaped outline) | Lower `16.0 mm` blade drops into integral `enclosure-front-bottom` C-rails (`16.30 mm` slot); upper fore-stepped tab clears the compressor shell by `1.9–8.5 mm` and clears `tube-refrig-1` by `1.43 mm` on vertical drop-in |
+| Dimensions | **34.5 × 56.0 mm** (L-shaped outline) | Lower `16.0 mm` blade drops into monolithic Bambu TPU 90A C-rails on `enclosure-floor-liner` (`HSM-0590`, `16.30 mm` slot, `Z −2.88..+53.12 mm`); upper fore-stepped tab clears `compressor/1` by `1.965 mm`, `condenser+fan` by `2.250 mm`, and `tube-refrig-1` by `19.18 mm` seated |
 | PCB Thickness | **0.8 mm** | **Required** (not 1.6 mm) — matches the `1.10 mm` C-rail slip slot (`0.15 mm` per side) and keeps `J1` + mated `XHP-4` plug clear of the compressor. \$0 standard 2-layer option at JLCPCB |
 | Outer copper | **1 oz** | Standard 2-layer weight |
 | Surface finish | **Lead-Free HASL** | Coarse `1.27 mm` (`U1`) and `2.50 mm` (`J1`) pitch, **zero via-in-pad** — no ENIG needed |
@@ -22,7 +22,7 @@ files that must be selected on the JLCPCB order form.
 | Via covering | **Tented** | **Required** — tents all 18 `Ø0.30 mm` through-vias (including the 6 vias at the edges of `C_sense` and `C_ref`) so no bare copper or solder is exposed to sump liquid. Zero via-in-pad → no POFV needed |
 | Min trace / space | **0.30 mm** trace / **0.346 mm** realized Gerber floor | Nearly 3× JLCPCB's `0.127 mm` standard process |
 | Mark on PCB | **Remove Mark** | Keeps the top face free of order-number silk over the combs and `GND` pour |
-| Edge / Panelization | **Single PCB** (depaneled) | Must arrive depaneled to the routed `Edge_Cuts.gbr` outline with **no side break-away rails attached** so the `16.0 mm` lower blade slides straight into the `16.30 mm` PET-GF C-rails with zero trimming |
+| Edge / Panelization | **Single PCB** (depaneled) | Must arrive depaneled to the routed `Edge_Cuts.gbr` outline with **no side break-away rails attached** so the `16.0 mm` lower blade slides straight into the `16.30 mm` TPU 90A C-rails on `enclosure-floor-liner` (`HSM-0590`) with zero trimming |
 
 ## Assembly parameters
 
@@ -45,12 +45,13 @@ files that must be selected on the JLCPCB order form.
 
 ## Post-delivery bench prep (before installation)
 
-1. **Conformal edge seal:** Brush one thin coat (`~25–50 µm`) of clear silicone
-   conformal coating ([`B0FH22F8SB`](https://www.amazon.com/dp/B0FH22F8SB)) over
-   both faces and the cut FR4 edges of the lower `30 mm` (`by <= +2.0 mm`,
-   covering `C_sense`, `C_ref`, and their 6 tented edge vias). Keep coating
-   below `R1`/`R2` and completely off `J1`. Cure per label before insertion.
-2. **Dry / wet bench check:** Plug into main board `J4` (`1:IO23`, `2:IO27`) +
+1. **Conformal edge & circuit seal:** Brush one thin coat (`~25–50 µm`) of clear
+   silicone conformal coating ([`B0FH22F8SB`](https://www.amazon.com/dp/B0FH22F8SB))
+   over the upper active electronics zone (`by > +6 mm`, masking `J1`'s mating
+   mouth) and all cut FR4 board edges, leaving the soldermask-sealed `C_sense` /
+   `C_ref` combs bare for nominal wet-film dielectric coupling. Cure per label
+   before insertion.
+2. **Dry / wet bench check:** Plug into main board `J4` (`7:IO23`, `6:IO27`) +
    `J8` (`1:GND`, `2:3V3`, cavities 3–4 empty). Confirm dry `f_ref` (`SEL=0`) ≈
    `250–400 kHz`, dry `f_sense / f_ref` ≈ `0.67`, and a clean drop to
    `ratio < 0.50` when `0.5 mL` of tap water or RO water touches the lower
