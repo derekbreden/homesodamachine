@@ -116,7 +116,7 @@
     "hardware/install-guide/plumbing/modern/art/modern-water-off.png": "208d30cfa3bad79f7173b338a3fe1f6f9fd42f8c2d7aae402fa4720906752e9d",
     "hardware/install-guide/plumbing/modern/art/modern-water-on.png": "28ae8937a70f7a55571a37a303b38477bef45d5c4c9d2aef2c22fe58da4c34f8",
     "hardware/magnetic-float-guide/magnetic-float-guide.pdf": "a859dec2d803a66ba4801399af7366562be0f24813922d9e410b2b6895968341",
-    "hardware/manifold-layout/enclosure-assembly.facts.json": "933246af9185292b936bcc2c3ee9206549d92a1d72cb2b994bb323a19f37dd18",
+    "hardware/manifold-layout/enclosure-assembly.facts.json": "872da7a7da0f8553023314def8653ec48cf189681905b37c8896b7a33e3fdee9",
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": "96be0d51a69a4bfce5f3984d9f08a82c5a97fa6c220bf7d72d389c15af217370",
     "hardware/manifold-layout/enclosure-assembly.step.mesh": "c9ee00c5b7ebe8b8da7bcb9f8f2dc5e7ef1927deb1448369012173bda34c8bce",
     "hardware/manifold-layout/manifold-layout.step": "3fd31ca1b78af2be4868175bb325370c9cfdebf1bb465778901b55c1912ec7eb",
@@ -1026,7 +1026,7 @@
       "hardware/gun-positioner-guide/gun-positioner-guide.pdf": "30312203b212860160e6abcc678521440e5652395b94f76c59354637cb6eb19b",
       "hardware/install-guide/install-guide.pdf": "7468f01e45d723fe47e353c512fa512460bbf46e783849343446faad377de607",
       "hardware/magnetic-float-guide/magnetic-float-guide.pdf": "a859dec2d803a66ba4801399af7366562be0f24813922d9e410b2b6895968341",
-      "hardware/manifold-layout/enclosure-assembly.facts.json": "933246af9185292b936bcc2c3ee9206549d92a1d72cb2b994bb323a19f37dd18",
+      "hardware/manifold-layout/enclosure-assembly.facts.json": "872da7a7da0f8553023314def8653ec48cf189681905b37c8896b7a33e3fdee9",
       "hardware/manifold-layout/enclosure-assembly.step.mesh": "c9ee00c5b7ebe8b8da7bcb9f8f2dc5e7ef1927deb1448369012173bda34c8bce",
       "hardware/mold-guide/mold-guide.pdf": "7e9621d8a3fd121ee2c27a2676cc4f2f3713f0229e2dd73f439889ed4ccb7622",
       "hardware/pcb/leak-stick/out/leak-stick.bom.csv": "79c2d23908cc753ab592501aca5013219dab8e7b165ba0f32b13d71032c49efd",
@@ -3655,7 +3655,7 @@
     "hardware/install-guide/plumbing/modern/art/modern-water-off.png": 1793830497,
     "hardware/install-guide/plumbing/modern/art/modern-water-on.png": 1793830497,
     "hardware/magnetic-float-guide/magnetic-float-guide.pdf": 1795765666.951245,
-    "hardware/manifold-layout/enclosure-assembly.facts.json": 1795998285.812109,
+    "hardware/manifold-layout/enclosure-assembly.facts.json": 1795998601.648747,
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": 1793858653,
     "hardware/manifold-layout/enclosure-assembly.step.mesh": 1795998565.810208,
     "hardware/manifold-layout/manifold-layout.step": 1794269272.362814,
@@ -4752,7 +4752,8 @@
       "unproven": true
     },
     "hardware/manifold-layout/enclosure-assembly.facts.json": {
-      "commit": "4ecd9ba3d564afb7c509eb417c1d208a97f19749",
+      "commit": "665259fa4cd3d284a00e6cfb38bd994b3d657794",
+      "inputs": "14877c04aa14319d1843d4e29456589a716632eb40a9223c01cf8fa917017d2b",
       "unproven": true
     },
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": {
@@ -5475,6 +5476,10 @@
       "commit": "4bb284d5b0633437fe9ce97fcd9b9bf379f2aa83",
       "unproven": true
     },
+    "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step": {
+      "commit": "665259fa4cd3d284a00e6cfb38bd994b3d657794",
+      "unproven": true
+    },
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": {
       "commit": "684d909494d04ac9036d275512e843e8065b939f",
       "unproven": true
@@ -5484,8 +5489,16 @@
       "inputs": "c0548d9202e11c7c92d68580c5863165e1780e53f8be8033c9fee27a91410ff7",
       "unproven": true
     },
+    "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.step": {
+      "commit": "665259fa4cd3d284a00e6cfb38bd994b3d657794",
+      "unproven": true
+    },
     "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.step.mesh": {
       "commit": "9cb10c20ed040196542256e11a0b9884dacad3eb",
+      "unproven": true
+    },
+    "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.stl": {
+      "commit": "665259fa4cd3d284a00e6cfb38bd994b3d657794",
       "unproven": true
     },
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step": {
