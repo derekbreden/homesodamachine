@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { SEARCH_INDEX_VERSION, categoryForType } from "../contracts/search.js";
 import { normalizeText, searchWords, sameWords } from "../contracts/search-text.js";
-import { explodeBom, materialIndex, modelForMaterial } from "../contracts/materials.js";
+import { explodeBom, locationAssemblies, materialIndex } from "../contracts/materials.js";
 import { allInstancesInScene, locationMaterialHash } from "../contracts/material-instances.js";
 import { instanceBody, instanceLabel } from "../contracts/features.js";
 import { SIMULATIONS, simsForMaterial } from "../contracts/material-sims.js";
@@ -398,21 +398,23 @@ async function collectScenesAndFeatures({ hardwareDir, catalog, store, thumbFor 
   const scenes = [];
   const assembliesByMaterial = new Map();
 
-  for (const assemblyId of catalog.roots || []) {
-    const assemblyMat = byId.get(assemblyId);
-    const model = modelForMaterial(catalog, assemblyId);
-    if (!model) continue;
+  const { roots, fallbacks } = locationAssemblies(catalog);
+  const addScene = ({ id: assemblyId, material: assemblyMat, model }, onlyMissing = false) => {
     const { file } = stepLocation(model.file);
     const meshFile = path.join(hardwareDir, file + ".mesh");
     let header;
     try {
       header = readMeshHeader(meshFile);
     } catch {
-      continue;
+      return;
     }
 
     const meshNames = (header.meshes || []).map((node) => node.name).filter(Boolean);
-    const instances = allInstancesInScene(catalog, assemblyId, meshNames, { finish: "black" });
+    const rawInstances = allInstancesInScene(catalog, assemblyId, meshNames, { finish: "black" });
+    const instances = onlyMissing
+      ? rawInstances.filter((inst) => !assembliesByMaterial.has(inst.material))
+      : rawInstances;
+    if (!instances.length) return;
     const assemblyDesc = assemblyMat?.shortName || assemblyMat?.description || assemblyId;
     scenes.push({ assemblyId, assemblyDesc, file, instances });
 
@@ -424,7 +426,9 @@ async function collectScenesAndFeatures({ hardwareDir, catalog, store, thumbFor 
       }
       set.add(assemblyId);
     }
-  }
+  };
+  for (const entry of roots) addScene(entry, false);
+  for (const entry of fallbacks) addScene(entry, true);
 
   for (const { assemblyId, assemblyDesc, file, instances } of scenes) {
     const bodyToPlacement = new Map();

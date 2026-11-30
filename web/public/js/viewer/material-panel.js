@@ -1,7 +1,7 @@
 // The material panel connects a selected material's contents, records and geometry in its model context.
 import { state } from "./state.js";
 import { holdCameraPose } from "./scene.js";
-import { materialIndex, materialForFile, materialForComponent, modelForMaterial, explodeBom, bomItems, bomCountText, bomCounts, materialDocuments, materialUses, occurrenceBodies, occurrenceForBody, matchesBody } from "/contracts/materials.js";
+import { materialIndex, materialForFile, materialForComponent, materialForView, ownStepModel, hasDrawnLocation, explodeBom, bomItems, bomCountText, bomCounts, materialDocuments, materialUses, occurrenceBodies, occurrenceForBody, matchesBody } from "/contracts/materials.js";
 import { HSM_EVENTS } from "/contracts/client-events.js";
 import { instanceBody } from "/contracts/features.js";
 import { highlightParts, clearHighlight, leaveHighlight, scenePartNames } from "./part-highlight.js";
@@ -93,7 +93,7 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
   const locationTitle = contextHost ? el("span", "cad-location-title") : null;
   if (locationTitle) contextHost.prepend(locationTitle);
   let locationTitleText = "";
-  let root = material || materialForFile(state.materialCatalog, file)?.id;
+  let root = material || materialForView(state.materialCatalog, file, options())?.id;
   let selected = root, selectedPath = [], tab = null;
   let selectedBody = null;
   let activeInstance = null, activeAssembly = null, locationCameFromPart = false;
@@ -124,20 +124,32 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
   let locations = null, pendingInstance = null, pendingSection = null;
   const recordsVersion = () => state.materialCatalogTag || state.materialCatalog;
   let shownRecords = recordsVersion();
-  function contextPath() {
+  const isIsolatedComponentView = () => Boolean(
+    lastFile && stepLocation(lastFile).component
+    && materialForView(state.materialCatalog, lastFile, options())?.id === root
+  );
+  function contextPaths() {
+    if (!lastFile || isIsolatedComponentView()) return [];
     const parent = materialForFile(state.materialCatalog, lastFile);
     if (!parent || parent.id === root) return [];
-    const occurrence = explodeBom(state.materialCatalog, parent.id, options()).find((r) => r.material.id === root);
-    if (occurrence) return occurrence.path;
+    const occurrences = explodeBom(state.materialCatalog, parent.id, options())
+      .filter((r) => r.material.id === root)
+      .map((r) => r.path);
+    if (occurrences.length) return occurrences;
     const relation = parent.relations?.find((r) => r.material === root && r.bodies?.length);
-    return relation ? [relation] : [];
+    return relation ? [[relation]] : [];
   }
-  const bindingsFor = (path, names) => occurrenceBodies(state.materialCatalog, [...contextPath(), ...path], names, options());
+  const bindingsFor = (path, names) => {
+    const prefixes = contextPaths();
+    if (!prefixes.length) return occurrenceBodies(state.materialCatalog, path, names, options());
+    return [...new Set(prefixes.flatMap((prefix) =>
+      occurrenceBodies(state.materialCatalog, [...prefix, ...path], names, options())))];
+  };
 
   // A material chosen in the panel or from search is framed with its obstructions hidden.
   // The model's own material opens whole, and a canvas pick keeps the reader's camera.
   function hasSubject() {
-    return Boolean(selectedBody || selectedPath.length || selected !== root || contextPath().length);
+    return Boolean(selectedBody || selectedPath.length || selected !== root || contextPaths().length);
   }
   function subjectNames(names) {
     if (selectedBody) return [...names].filter((name) => hiddenContainsBody(selectedBody, name));
@@ -146,7 +158,8 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
       const relation = materialIndex(state.materialCatalog).get(root)?.relations?.find((r) => r.material === selected && r.bodies?.length);
       return relation ? [...names].filter((name) => relation.bodies.some((body) => matchesBody(name, body))) : [];
     }
-    return occurrenceBodies(state.materialCatalog, contextPath(), names, options());
+    return [...new Set(contextPaths().flatMap((path) =>
+      occurrenceBodies(state.materialCatalog, path, names, options())))];
   }
 
   // Bring the model into line with the panel. `fly` frames a new selection, or flies back out
@@ -264,7 +277,7 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
       return material ? { material, path } : null;
     }
     if (selectedBody || selected !== root) return index.has(root) ? { material: index.get(root), path: [] } : null;
-    const model = contextPath().length ? materialForFile(state.materialCatalog, lastFile) : null;
+    const model = contextPaths().length ? materialForFile(state.materialCatalog, lastFile) : null;
     return model ? { material: model, path: [], reroot: true } : null;
   }
   function up() {
@@ -281,7 +294,7 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
     const marked = !fromModel && clearComponentSelection();
     clearInstancePreview();
     if (!hasSubject()) return marked;
-    const model = contextPath().length ? materialForFile(state.materialCatalog, lastFile) : null;
+    const model = contextPaths().length ? materialForFile(state.materialCatalog, lastFile) : null;
     if (model) reroot(model.id);
     activeInstance = null; activeAssembly = null;
     selectedBody = null; selected = root; selectedPath = []; modelPick = false;
@@ -334,7 +347,7 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
     clearInstancePreview();
     if (disposed || !hasSubject()) return;
     clearComponentSelection();
-    const model = contextPath().length ? materialForFile(state.materialCatalog, lastFile) : null;
+    const model = contextPaths().length ? materialForFile(state.materialCatalog, lastFile) : null;
     if (model) reroot(model.id);
     activeInstance = null; activeAssembly = null;
     selectedBody = null; selected = root; selectedPath = []; status = ""; modelPick = false;
@@ -456,7 +469,7 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
     const docs = materialDocuments(state.materialCatalog, (current || rootMaterial)?.id, options());
     const counts = { structure: rows.length + used.assemblies.length + used.tools.length + used.equipment.length,
       "stock-cost": Number(costedCurrent || Boolean(current && state.materialCatalog.stock)),
-      location: Number(Boolean(wrapper && current && used.assemblies.length)), docs: docs.length };
+      location: Number(Boolean(wrapper && current && hasDrawnLocation(state.materialCatalog, current.id, options()))), docs: docs.length };
     if (!tab) tab = rows.length ? "structure" : counts.docs ? "docs" : counts.structure ? "structure" : counts["stock-cost"] ? "stock-cost" : "structure";
     panel.classList.toggle("locations-active", tab === "location" && !!counts.location);
     panel.classList.toggle("records-compact", ["structure", "stock-cost", "location"].includes(tab));
@@ -472,12 +485,14 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
         pendingSection = null;
         scroll.scrollTop = panel.scrollTop = 0;
         if (key === "location" && current) {
-          const ownFile = modelForMaterial(state.materialCatalog, current.id)?.file;
+          const ownFile = ownStepModel(state.materialCatalog, current.id)?.file || null;
           const assemblyFile = resolveLocationFile(state.materialCatalog, current.id, {
             assembly: activeAssembly,
             instance: activeInstance,
           });
-          locationCameFromPart = Boolean(lastFile && ownFile === lastFile && ownFile !== assemblyFile);
+          locationCameFromPart = Boolean(lastFile
+            && ((ownFile && ownFile === lastFile) || isIsolatedComponentView())
+            && lastFile !== assemblyFile);
           if (root !== current.id) {
             root = current.id;
             selected = current.id;
@@ -796,27 +811,53 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
     if (wrapper) {
       if (locations?.material !== current.id) {
         stopLocations({ keepView: !locationCameFromPart });
-        const soloFile = modelForMaterial(state.materialCatalog, current.id)?.file || null;
+        const soloFile = ownStepModel(state.materialCatalog, current.id)?.file || null;
+        const canIsolate = !soloFile && current.kind !== "assembly" && !current.bom?.items?.length;
         locations = makeMaterialLocations({
           material: current.id,
           initialAssembly: activeAssembly,
           initialInstance: activeInstance,
           cameFromPart: locationCameFromPart,
           soloFile,
+          canIsolate,
           beforeScene: file => { lastFile = file; },
           onEnter: (group, instance) => {
             stopLocations({ keepView: true });
             openMaterial(group.assembly, true, { instance: instance.name, fly: false });
           },
-          onOpenSolo: () => {
+          onOpenSolo: async (chosen) => {
+            if (soloFile && soloFile !== chosen?.group?.file) {
+              stopLocations({ keepView: false });
+              locationCameFromPart = false;
+              activeInstance = null;
+              activeAssembly = null;
+              openMaterial(current.id, true, { panel: "materials" });
+              return;
+            }
+            if (!chosen?.group || !chosen?.instance) return;
+            const { group, instance, fromAll } = chosen;
             stopLocations({ keepView: false });
             locationCameFromPart = false;
             activeInstance = null;
             activeAssembly = null;
-            openMaterial(current.id, true, { panel: "materials" });
+            const { drillTo, drillToComponent, parseStepHash, stepHash, walkDepth } = await import("./step-nav.js");
+            history.replaceState({ ...history.state, viewerDepth: walkDepth() }, "");
+            const targetFile = componentLocation(group.file, instance.name);
+            if (fromAll) await drillTo(targetFile);
+            else await drillToComponent(targetFile, instance.bodies);
+            if (state.mountedDetail?.file !== targetFile) return;
+            const raw = location.hash.slice(1);
+            const trailFiles = raw.startsWith("step:") ? parseStepHash(raw) : [group.file, targetFile];
+            history.replaceState(
+              { materialPath: trailFiles, viewerDepth: walkDepth() },
+              "",
+              "#" + stepHash(trailFiles, { panel: "materials" }),
+            );
+            setOpen(true);
           },
           onLocationChange: ({ group, instance, count, multiAssembly }) => {
-            activeInstance = instance?.name || null;
+            const hashInstance = instance?.name || (count > 1 ? "all" : null);
+            activeInstance = hashInstance;
             activeAssembly = group.assembly;
             locationTitleText = instance
               ? `${instance.label} · ${group.label}`
@@ -824,7 +865,7 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
             if (locationTitle) locationTitle.textContent = locationTitleText;
             history.replaceState(history.state, "", "#" + locationMaterialHash(current.id, {
               assembly: group.assembly,
-              instance: instance?.name || null,
+              instance: hashInstance,
               multiAssembly,
             }));
           },
@@ -876,7 +917,7 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
       // Another model: its own material, nothing selected, under the camera it opened with.
       drawingView?.closeView();
       selectedBody = null; pending = null; status = ""; modelPick = false;
-      lastFile = mountedFile; root = materialForFile(state.materialCatalog, mountedFile)?.id; selected = root; selectedPath = []; expanded.clear(); tab = null;
+      lastFile = mountedFile; root = materialForView(state.materialCatalog, mountedFile, options())?.id; selected = root; selectedPath = []; expanded.clear(); tab = null;
       render();
       show({ fly: false });
       return;
@@ -912,9 +953,9 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
     if (locations) {
       const index = materialIndex(state.materialCatalog);
       const parent = materialForFile(state.materialCatalog, lastFile);
-      const context = contextPath();
-      const row = context.length ? explodeBom(state.materialCatalog, root, options()).filter(r =>
-        occurrenceBodies(state.materialCatalog, [...context, ...r.path], [event.detail.name], options()).length)
+      const contexts = contextPaths();
+      const row = contexts.length ? explodeBom(state.materialCatalog, root, options()).filter(r =>
+        contexts.some(prefix => occurrenceBodies(state.materialCatalog, [...prefix, ...r.path], [event.detail.name], options()).length))
         .sort((a, b) => b.depth - a.depth)[0] : occurrenceForBody(state.materialCatalog, root, event.detail.name, options());
       const relation = index.get(root)?.relations?.find((r) =>
         r.bodies?.some((body) => matchesBody(event.detail.name, body)));
@@ -923,7 +964,7 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
         || (relation && index.get(relation.material))
         || outside?.material
         || materialForComponent(state.materialCatalog, lastFile, event.detail.name, options());
-      if (clickedMaterial && materialUses(state.materialCatalog, clickedMaterial.id, options()).assemblies.length) {
+      if (clickedMaterial && hasDrawnLocation(state.materialCatalog, clickedMaterial.id, options())) {
         clearComponentSelection();
         modelPick = false;
         locationCameFromPart = false;
@@ -948,13 +989,19 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
     const pick = { fromModel: true };
     const rootMaterial = materialIndex(state.materialCatalog).get(root);
     const names = [...scenePartNames()];
-    if (rootMaterial && names.length && names.every(name => matchesBody(name, event.detail.name)) &&
-        (!stepLocation(lastFile).component || !explodeBom(state.materialCatalog, root, options()).some(row => row.item.bodies?.length || row.item.placements?.length || row.item.prefix) || rootMaterial.models?.some(model => model.file === lastFile))) {
+    const hasDrawnChildren = explodeBom(state.materialCatalog, root, options())
+      .some(row => row.item.bodies?.length || row.item.placements?.length || row.item.prefix);
+    if (rootMaterial && (
+      (isIsolatedComponentView() && !hasDrawnChildren
+        && materialForComponent(state.materialCatalog, lastFile, event.detail.name, options())?.id === root)
+      || (names.length && names.every(name => matchesBody(name, event.detail.name))
+        && (!stepLocation(lastFile).component || !hasDrawnChildren || rootMaterial.models?.some(model => model.file === lastFile)))
+    )) {
       select(root, [], pick); return;
     }
-    const context = contextPath();
-    const row = context.length ? explodeBom(state.materialCatalog, root, options()).filter(r =>
-      occurrenceBodies(state.materialCatalog, [...context, ...r.path], [event.detail.name], options()).length)
+    const contexts = contextPaths();
+    const row = contexts.length ? explodeBom(state.materialCatalog, root, options()).filter(r =>
+      contexts.some(prefix => occurrenceBodies(state.materialCatalog, [...prefix, ...r.path], [event.detail.name], options()).length))
       .sort((a, b) => b.depth - a.depth)[0] : occurrenceForBody(state.materialCatalog, root, event.detail.name, options());
     if (row) { row.path.forEach((_, i) => expanded.add(pathKey(row.path.slice(0, i + 1)))); select(row.material.id, row.path, pick); }
     else {
@@ -1009,12 +1056,14 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
       pendingInstance = null;
       activeInstance = instance || null;
       activeAssembly = assembly || null;
-      const ownFile = modelForMaterial(state.materialCatalog, selected)?.file;
+      const ownFile = ownStepModel(state.materialCatalog, selected)?.file || null;
       const assemblyFile = resolveLocationFile(state.materialCatalog, selected, {
         assembly: activeAssembly,
         instance: activeInstance,
       });
-      locationCameFromPart = Boolean(lastFile && ownFile === lastFile && ownFile !== assemblyFile);
+      locationCameFromPart = Boolean(lastFile
+        && ((ownFile && ownFile === lastFile) || isIsolatedComponentView())
+        && lastFile !== assemblyFile);
       setOpen(true);
       if (locations && locations.material === selected) {
         locations.selectInstance(activeInstance, activeAssembly);
@@ -1025,9 +1074,10 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
       }
     } else {
       stopLocations();
-      pendingInstance = instance ? { name: instance, fly } : null;
-      if (instance) {
-        activeInstance = instance;
+      const bodyTarget = instance && instance !== "all" ? instance : null;
+      pendingInstance = bodyTarget ? { name: bodyTarget, fly } : null;
+      if (bodyTarget) {
+        activeInstance = bodyTarget;
         activeAssembly = materialForFile(state.materialCatalog, lastFile)?.id || null;
       }
       setOpen(panel === "materials" || !!tab);

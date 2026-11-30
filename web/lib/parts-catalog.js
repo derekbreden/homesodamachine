@@ -3,7 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { materialHash } from "../contracts/material-tabs.js";
-import { explodeBom, materialForFile, materialIndex, modelForMaterial } from "../contracts/materials.js";
+import { locationMaterialHash } from "../contracts/material-instances.js";
+import { explodeBom, hasDrawnLocation, materialForFile, materialIndex, modelForMaterial, ownStepModel } from "../contracts/materials.js";
 import { FAUCET_FINISHES } from "../contracts/faucet-options.js";
 import { rollupCost } from "../contracts/part-costs.js";
 import { ASSEMBLIES } from "../contracts/parts-tree.js";
@@ -80,13 +81,18 @@ export function readPartsCatalog(hardwareDir) {
     const name = `${id}.webp`;
     return id && images.has(name) ? `/parts-thumbnails/${name}` : null;
   };
+  const catalogOptions = { finish: FAUCET_FINISHES[0].id };
   const cards = (parts) => parts.map(({ material, provider, section }) => {
-    const workspace = material.pcb ? { view: "pcb" } : { panel: "materials" };
+    const useLocations = !material.pcb
+      && !ownStepModel(catalog, material.id)
+      && hasDrawnLocation(catalog, material.id, catalogOptions);
+    const hash = useLocations
+      ? locationMaterialHash(material.id, { instance: "all" })
+      : materialHash(material.id, material.pcb ? { view: "pcb" } : { panel: "materials" });
     return {
       id: material.id,
       name: material.description,
-      href: provider === "Lulu" ? "/read/install-guide/install-guide.pdf"
-        : `/parts#${materialHash(material.id, workspace)}`,
+      href: provider === "Lulu" ? "/read/install-guide/install-guide.pdf" : `/parts#${hash}`,
       image: thumbnail(material.id),
       ...(provider && { provider }),
       ...(section && { section }),

@@ -124,7 +124,7 @@ function followViewerHistory() {
 // Extension → the surface a `?file=` link opens. Anything the table does not
 // name is a STEP, which is what a hand-written link and every render tool pass.
 const FILE_KINDS = { ".dxf": "dxf", ".glb": "glb" };
-const stepTarget = ({ instance, find }) => instance ? { instance } : find ? { find } : null;
+const stepTarget = ({ instance, find }) => instance && instance !== "all" ? { instance } : find ? { find } : null;
 
 function openFile(want, pushHistory) {
   const { type, file, path, find } = want;

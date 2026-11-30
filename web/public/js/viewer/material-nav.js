@@ -1,5 +1,5 @@
 import { state } from "./state.js";
-import { explodeBom, matchesBody, materialIndex, modelForMaterial, occurrenceBindings } from "/contracts/materials.js";
+import { explodeBom, locationAssemblies, matchesBody, materialIndex, modelForMaterial, occurrenceBindings } from "/contracts/materials.js";
 import { parseStepHash, walkDepth } from "./step-nav.js";
 import { dismissViewerHistory } from "./viewer-history.js";
 import { materialHash, materialTab } from "/contracts/material-tabs.js";
@@ -17,27 +17,36 @@ export function resolveLocationFile(catalog, id, { assembly = null, instance = n
     if (file) return file;
   }
   const opts = { finish: state.faucetFinish };
-  let firstMatch = null;
-  for (const rootId of catalog.roots || []) {
-    if (rootId === materialId) continue;
-    const file = modelForMaterial(catalog, rootId)?.file;
-    if (!file) continue;
-    const rows = explodeBom(catalog, rootId, opts).filter(row => row.material.id === materialId);
-    if (!rows.length) continue;
-    if (!firstMatch) firstMatch = file;
-    if (instance) {
-      const bound = rows.some(row => {
-        for (const binding of occurrenceBindings(catalog, row.path, opts)) {
-          if (matchesBody(instance, binding)) return true;
-        }
-        return false;
-      });
-      if (bound) return file;
-    } else {
-      return file;
+  const bodyTarget = instance && instance !== "all" ? instance : null;
+  const { roots, fallbacks } = locationAssemblies(catalog);
+  const scan = (entries) => {
+    let firstMatch = null;
+    for (const { id: rootId, model } of entries) {
+      if (rootId === materialId) continue;
+      const file = model.file;
+      const rows = explodeBom(catalog, rootId, opts)
+        .filter(row => row.material.id === materialId && occurrenceBindings(catalog, row.path, opts).size > 0);
+      if (!rows.length) continue;
+      if (!firstMatch) firstMatch = file;
+      if (bodyTarget) {
+        const bound = rows.some(row => {
+          for (const binding of occurrenceBindings(catalog, row.path, opts)) {
+            if (matchesBody(bodyTarget, binding)) return true;
+          }
+          return false;
+        });
+        if (bound) return { exact: file, first: firstMatch };
+      } else {
+        return { exact: file, first: firstMatch };
+      }
     }
-  }
-  return firstMatch || modelForMaterial(catalog, materialId)?.file || null;
+    return { exact: null, first: firstMatch };
+  };
+  const rootMatch = scan(roots);
+  if (rootMatch.exact) return rootMatch.exact;
+  const fallbackMatch = scan(fallbacks);
+  if (fallbackMatch.exact) return fallbackMatch.exact;
+  return rootMatch.first || fallbackMatch.first || modelForMaterial(catalog, materialId)?.file || null;
 }
 
 export async function openMaterial(id, pushHistory = true, options = {}) {
@@ -58,7 +67,8 @@ export async function openMaterial(id, pushHistory = true, options = {}) {
     ? resolveLocationFile(state.materialCatalog, id, { assembly, instance })
     : null) || modelForMaterial(state.materialCatalog, id)?.file;
   if (file) {
-    const target = instance ? { instance } : null;
+    const bodyTarget = instance && instance !== "all" ? instance : null;
+    const target = bodyTarget ? { instance: bodyTarget } : null;
     const nextHash = "#" + materialHash(id, options);
     let moving = null;
     const originHash = location.hash.slice(1);
@@ -66,7 +76,7 @@ export async function openMaterial(id, pushHistory = true, options = {}) {
     const originFile = originID && modelForMaterial(state.materialCatalog, canonicalId(originID))?.file;
     const alreadyMounted = state.mountedDetail?.file === file;
     const fromPreview = Boolean(state.currentDetail?.preview);
-    const enterPreview = !isLocation && instance && pushHistory && fromPreview && originFile && originFile !== file && alreadyMounted;
+    const enterPreview = !isLocation && bodyTarget && pushHistory && fromPreview && originFile && originFile !== file && alreadyMounted;
     if (state.currentCadWrapper && (pushHistory || alreadyMounted)) {
       const { drillTo, jumpToStep, enterStepPreview } = await import("./step-nav.js");
       if (isLocation) {
@@ -88,12 +98,12 @@ export async function openMaterial(id, pushHistory = true, options = {}) {
         history.replaceState({ ...history.state, viewerDepth: walkDepth() }, "");
         const parents = history.state?.materialPath;
         enterStepPreview(file, parents?.at(-1) === originFile ? parents : [originFile]);
-      } else if (instance && alreadyMounted) {
+      } else if (bodyTarget && alreadyMounted) {
         if (pushHistory && location.hash !== nextHash) {
           history.replaceState({ ...history.state, viewerDepth: walkDepth() }, "");
           enterStepPreview(file, []);
         }
-      } else if (instance) {
+      } else if (bodyTarget) {
         if (pushHistory) {
           history.replaceState({ ...history.state, viewerDepth: walkDepth() }, "");
           enterStepPreview(file, []);
@@ -114,7 +124,7 @@ export async function openMaterial(id, pushHistory = true, options = {}) {
     const remembered = raw.startsWith("step:") ? parseStepHash(raw) : history.state?.materialPath;
     const materialPath = remembered?.at(-1) === file ? remembered : [file];
     history.replaceState({ materialPath, viewerDepth: walkDepth() }, "", nextHash);
-    state.materialPanel?.setRoot(id, { preserveLocation: isLocation, deferShow: isLocation || Boolean(instance) });
+    state.materialPanel?.setRoot(id, { preserveLocation: isLocation, deferShow: isLocation || Boolean(bodyTarget) });
     state.materialPanel?.applyRoute(options);
     await moving;
   } else {

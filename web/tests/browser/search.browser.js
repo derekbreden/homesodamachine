@@ -589,3 +589,159 @@ test("page-local search filters work on /guides and /cost", async () => {
     await page.close();
   }
 });
+
+test("context-only parts clicked from /parts grid open directly in All locations with cyan highlights and working solo isolation", async () => {
+  const { page, errors } = await newTrackedPage({ width: 1440, height: 900 });
+  try {
+    await page.goto(`${baseUrl}/parts`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector('a[href*="material:HSM-0383"]', { visible: true, timeout: 15_000 });
+
+    // 1. Click HSM-0383 (neoFit ACVUS-44, 2 locations) directly from the /parts grid.
+    await page.click('a[href*="material:HSM-0383"]');
+    await waitMountedFile(page, machineFile, 60_000);
+    await page.waitForFunction(
+      () => document.querySelector(".cad-workspace.materials-open .material-tabs [aria-selected=\"true\"]")?.dataset.tab === "location"
+        && document.querySelector(".location-all")?.getAttribute("aria-pressed") === "true"
+        && document.querySelector(".location-position")?.textContent === "All 2"
+        && document.querySelectorAll(".location-item").length === 2,
+      { timeout: 30_000 },
+    );
+    await settle(page, 800);
+    assert.equal(await page.$eval(".cad-location-title", (el) => el.textContent.trim()), "All 2 locations · Soda machine");
+    assert.equal(await page.$eval(".location-solo", (el) => el.hidden), false);
+    assert.equal(await page.$eval(".location-go", (el) => el.hidden), true);
+
+    const highlightState = await page.evaluate(() => {
+      const overlay = window.__hsm?.scene?.getObjectByName("part-highlight");
+      const viewNames = [...(window.__hsm?.currentGroup?.userData?.instanceView?.names || [])];
+      let fillMeshes = 0;
+      let lines = 0;
+      overlay?.traverse((child) => {
+        if (child.isMesh) fillMeshes++;
+        if (child.isLineSegments) lines++;
+      });
+      return { viewNames, fillMeshes, lines };
+    });
+    assert.ok(
+      ["gas-check", "cold-core/discharge-chain"].every((n) =>
+        highlightState.viewNames.some((k) => k === n || k.startsWith(n + "/"))),
+      `HSM-0383 All locations must target both check valves, got ${JSON.stringify(highlightState)}`,
+    );
+    assert.ok(
+      highlightState.fillMeshes >= 2 && highlightState.lines >= 2,
+      `HSM-0383 All locations must draw cyan fill + edges for both check valves, got ${JSON.stringify(highlightState)}`,
+    );
+    await page.screenshot({ path: path.join(locationReviewDir, "desktop-hsm0383-all-locations.png") });
+
+    // Click Open part alone from All locations -> isolates gas-check in 3D, keeps Materials pane open on HSM-0383.
+    await page.click(".location-solo");
+    await waitMountedFile(page, `${machineFile}?component=gas-check`, 30_000);
+    await page.waitForFunction(
+      () => document.querySelector(".cad-workspace.materials-open .material-panel h2")?.textContent?.includes("neoFit ACVUS-44")
+        && document.querySelector(".cad-crumb-here")?.textContent?.includes("neoFit ACVUS-44"),
+      { timeout: 15_000 },
+    );
+    await settle(page, 600);
+    const soloMeshes = await page.evaluate(() => ({
+      solids: window.__hsm.currentGroup.children.filter((m) => m.isMesh && m.userData?.side === "front").map((m) => m.name),
+      highlighted: (window.__hsm.scene.getObjectByName("part-highlight")?.children || []).length,
+    }));
+    assert.ok(soloMeshes.solids.length >= 1 && soloMeshes.solids.every((n) => n === "gas-check" || n.startsWith("gas-check/")),
+      `expected only gas-check solids, got ${JSON.stringify(soloMeshes)}`);
+    assert.equal(soloMeshes.highlighted, 0, "solo part view should show natural part colors without cyan highlight");
+    await page.screenshot({ path: path.join(locationReviewDir, "desktop-hsm0383-solo.png") });
+
+    // Browser Back returns to HSM-0383 All locations cleanly.
+    await page.goBack();
+    await waitMountedFile(page, machineFile, 30_000);
+    await page.waitForFunction(
+      () => document.querySelector(".location-all")?.getAttribute("aria-pressed") === "true"
+        && document.querySelector(".location-position")?.textContent === "All 2",
+      { timeout: 30_000 },
+    );
+
+    // Close modal, then click HSM-0453 (John Guest PI4512F6S, 1 location) directly from /parts grid.
+    await page.click(".cv-close");
+    await page.waitForFunction(() => !document.querySelector("dialog[open]") && !location.hash, { timeout: 10_000 });
+    await page.click('a[href*="material:HSM-0453"]');
+    await waitMountedFile(page, machineFile, 60_000);
+    await page.waitForFunction(
+      () => document.querySelector(".cad-workspace.materials-open .material-locations")?.dataset.instance === "jg-pi4512f6s"
+        && document.querySelector(".location-position")?.textContent === "1 / 1",
+      { timeout: 30_000 },
+    );
+    await settle(page, 800);
+    assert.equal(await page.$eval(".cad-location-title", (el) => el.textContent.trim()), "Jg pi4512f6s · Soda machine");
+    assert.equal(await page.$eval(".location-go", (el) => el.hidden), false);
+    assert.equal(await page.$eval(".location-solo", (el) => el.hidden), false);
+    await page.screenshot({ path: path.join(locationReviewDir, "desktop-hsm0453-location.png") });
+
+    // Click Open part alone on HSM-0453 -> isolates jg-pi4512f6s in 3D.
+    await page.click(".location-solo");
+    await waitMountedFile(page, `${machineFile}?component=jg-pi4512f6s`, 30_000);
+    await page.waitForFunction(
+      () => document.querySelector(".cad-workspace.materials-open .material-panel h2")?.textContent?.includes("PI4512F6S"),
+      { timeout: 15_000 },
+    );
+
+    // Close modal, then click HSM-0010 (TAISHER street elbow, explicit cold-core context) -> opens Soda machine All 2 locations, and Open part alone isolates the elbow (not Cold core).
+    await page.click(".cv-close");
+    await page.waitForFunction(() => !document.querySelector("dialog[open]") && !location.hash, { timeout: 10_000 });
+    await page.click('a[href*="material:HSM-0010"]');
+    await waitMountedFile(page, machineFile, 60_000);
+    await page.waitForFunction(
+      () => document.querySelector(".location-all")?.getAttribute("aria-pressed") === "true"
+        && document.querySelector(".location-position")?.textContent === "All 2"
+        && document.querySelector(".cad-location-title")?.textContent?.trim() === "All 2 locations · Soda machine",
+      { timeout: 30_000 },
+    );
+    await page.click(".location-solo");
+    await page.waitForFunction(
+      () => decodeURIComponent(window.__hsm?.mountedStepFile || "").includes("?component=cold-core/carbonator-elbow")
+        && document.querySelector(".cad-workspace.materials-open .material-panel h2")?.textContent?.includes("TAISHER"),
+      { timeout: 30_000 },
+    );
+
+    // Root Soda machine (HSM-0001) should NOT show a dead Location tab.
+    await page.evaluate(async () => (await import("/js/viewer/material-nav.js")).openMaterial("HSM-0001", true, { panel: "materials" }));
+    await waitMountedFile(page, machineFile, 30_000);
+    await page.waitForFunction(
+      () => document.querySelector(".material-panel h2")?.textContent?.trim() === "Soda machine",
+      { timeout: 15_000 },
+    );
+    const machineTabs = await page.$$eval(".material-tabs button", (nodes) => nodes.map((n) => n.dataset.tab));
+    assert.ok(!machineTabs.includes("location"), `Soda machine root should not show Location tab, got ${JSON.stringify(machineTabs)}`);
+
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+
+test("mobile /parts tap on HSM-0383 opens All 2 locations cleanly on 390×844", async () => {
+  const { page, errors } = await newTrackedPage({
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true,
+  });
+  try {
+    await page.goto(`${baseUrl}/parts`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector('a[href*="material:HSM-0383"]', { visible: true, timeout: 15_000 });
+    await page.tap('a[href*="material:HSM-0383"]');
+    await waitMountedFile(page, machineFile, 60_000);
+    await page.waitForFunction(
+      () => document.querySelector(".cad-workspace.materials-open .location-all")?.getAttribute("aria-pressed") === "true"
+        && document.querySelector(".location-position")?.textContent === "All 2",
+      { timeout: 30_000 },
+    );
+    await settle(page, 800);
+    assert.equal(await page.$eval(".cad-location-title", (el) => el.textContent.trim()), "All 2 locations · Soda machine");
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), "no horizontal overflow on phone");
+    await page.screenshot({ path: path.join(locationReviewDir, "phone-hsm0383-all-locations.png") });
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});

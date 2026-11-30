@@ -21,6 +21,7 @@ export function makeMaterialLocations({
   initialInstance = null,
   cameFromPart = false,
   soloFile = null,
+  canIsolate = false,
   beforeScene,
   onEnter,
   onOpenSolo,
@@ -74,7 +75,7 @@ export function makeMaterialLocations({
       const idx = groups.findIndex(group => group.assembly === targetAssembly);
       if (idx >= 0) return idx;
     }
-    if (targetInstance) {
+    if (targetInstance && targetInstance !== "all") {
       const idx = groups.findIndex(group => group.instances.some(inst => matchesInstance(inst, targetInstance)));
       if (idx >= 0) return idx;
     }
@@ -84,6 +85,7 @@ export function makeMaterialLocations({
 
   function findInstanceIndex(group, targetInstance) {
     if (!group || !targetInstance) return 0;
+    if (targetInstance === "all") return group.instances.length > 1 ? -1 : 0;
     const idx = group.instances.findIndex(inst => matchesInstance(inst, targetInstance));
     return idx >= 0 ? idx : 0;
   }
@@ -151,7 +153,7 @@ export function makeMaterialLocations({
       go.href = item.url;
       go.textContent = `Inspect in ${group.label}`;
     }
-    solo.hidden = !(soloFile && soloFile !== group.file);
+    solo.hidden = !((soloFile && soloFile !== group.file) || (canIsolate && (item || group.instances.length)));
     actionsRow.hidden = go.hidden && solo.hidden;
     renderList(group, scrollActive);
     node.dataset.instance = item?.name || "";
@@ -227,7 +229,16 @@ export function makeMaterialLocations({
   next.addEventListener("click", () => { at = (at + 1) % current().instances.length; requestPreview({ scrollActive: true }); });
   all.addEventListener("click", () => { at = at < 0 ? 0 : -1; requestPreview(); });
   assembly.addEventListener("change", () => { groupIndex = Number(assembly.value); at = 0; requestPreview(); });
-  solo.addEventListener("click", () => { onOpenSolo?.(); });
+  solo.addEventListener("click", () => {
+    const group = current();
+    const picked = selection();
+    const chosen = picked
+      ? { ...picked, fromAll: false }
+      : group?.instances.length
+        ? { group, instance: group.instances[0], fromAll: true }
+        : null;
+    onOpenSolo?.(chosen);
+  });
   async function enter() {
     const run = generation;
     if (!await ready) return;

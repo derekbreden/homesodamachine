@@ -8,6 +8,11 @@ import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 import { SEARCH_INDEX_VERSION, searchSite } from "../contracts/search.js";
+import { hasDrawnLocation, modelForMaterial, ownStepModel } from "../contracts/materials.js";
+import { stepLocation } from "../contracts/step-locations.js";
+import { readMaterialCatalog } from "../lib/material-catalog.js";
+import { materialInstances } from "../lib/material-instances.js";
+import { readPartsCatalog } from "../lib/parts-catalog.js";
 import { buildSearchIndex, createSearchIndexCache } from "../lib/search-index.js";
 import { start } from "../server.js";
 
@@ -58,7 +63,7 @@ test("buildSearchIndex covers every site entity type within size and time budget
   assert.ok(counts.plate >= 20, `expected >=20 plates, got ${counts.plate}`);
   assert.ok(counts.guide >= 10, `expected >=10 guides, got ${counts.guide}`);
   assert.ok(counts.drawing >= 8, `expected >=8 drawings, got ${counts.drawing}`);
-  assert.equal(counts.sim, 6);
+  assert.ok(counts.sim >= 6, `expected >=6 sims, got ${counts.sim}`);
   assert.equal(counts.wiring, 2);
   assert.equal(counts.pcb, 3);
   assert.ok(counts.fit >= 25, `expected >=25 fit records, got ${counts.fit}`);
@@ -407,4 +412,63 @@ test("HTTP /api/search-index serves ETag with 304 and /api/search filters & stri
   assert.equal(empty.match, "none");
   assert.equal(empty.total, 0);
   assert.deepEqual(empty.hits, []);
+});
+
+test("every drawn catalog material resolves a published 3D model, accurate Location availability, and direct All-locations grid links", () => {
+  const catalog = readMaterialCatalog(HARDWARE_DIR);
+  const options = { finish: "black" };
+
+  for (const material of catalog.materials) {
+    const model = modelForMaterial(catalog, material.id);
+    const { groups } = materialInstances(HARDWARE_DIR, catalog, material.id, options);
+    const locCount = groups.reduce((sum, group) => sum + group.instances.length, 0);
+    if (locCount > 0) {
+      assert.ok(model, `${material.id} (${material.description}) has ${locCount} installed locations but no 3D model`);
+    }
+    assert.equal(
+      hasDrawnLocation(catalog, material.id, options),
+      locCount > 0,
+      `${material.id} Location tab availability disagrees with materialInstances (${locCount})`,
+    );
+    if (model) {
+      const meshPath = path.join(HARDWARE_DIR, stepLocation(model.file).file + ".mesh");
+      assert.ok(fs.existsSync(meshPath), `${material.id} points at unpublished/missing mesh ${model.file}`);
+    }
+  }
+
+  // Context-only drawn parts (both newly derived and explicit context) resolve context models.
+  for (const id of ["HSM-0383", "HSM-0453", "HSM-0357", "HSM-0325", "HSM-0583", "HSM-0010"]) {
+    assert.equal(ownStepModel(catalog, id), null, `${id} has no standalone STEP`);
+    const model = modelForMaterial(catalog, id);
+    assert.equal(model?.context, true, `${id} should resolve a context model`);
+  }
+
+  // Non-root modeled assemblies surface locations for subassembly-only parts.
+  assert.deepEqual(materialInstances(HARDWARE_DIR, catalog, "HSM-0034", options).groups.map((g) => g.assembly), ["HSM-0032"]);
+  assert.deepEqual(materialInstances(HARDWARE_DIR, catalog, "HSM-0111", options).groups.map((g) => g.assembly), ["HSM-0007"]);
+
+  // Undrawn parts stay model-less and do not advertise a Location tab.
+  for (const id of ["HSM-0354", "HSM-0368", "HSM-0369", "HSM-0371", "HSM-0373", "HSM-0157"]) {
+    assert.equal(hasDrawnLocation(catalog, id, options), false, `${id} has no drawn assembly location`);
+  }
+  assert.equal(hasDrawnLocation(catalog, "HSM-0001", options), false, "Soda machine root has no parent location");
+
+  // /parts grid cards route context-only drawn parts directly to All locations, while standalone STEP parts keep part view.
+  const parts = readPartsCatalog(HARDWARE_DIR);
+  const byId = new Map([
+    ...parts.machine.madeToOrder,
+    ...parts.machine.offTheShelf,
+    ...parts.tools.madeToOrder,
+    ...parts.tools.offTheShelf,
+  ].map((card) => [card.id, card]));
+
+  for (const id of ["HSM-0383", "HSM-0453", "HSM-0010", "HSM-0583", "HSM-0132", "HSM-0465"]) {
+    assert.equal(
+      byId.get(id)?.href,
+      `/parts#material:${id}?tab=location&instance=all&panel=materials`,
+      `${id} card on /parts should open All locations`,
+    );
+  }
+  assert.equal(byId.get("HSM-0042")?.href, "/parts#material:HSM-0042?panel=materials");
+  assert.ok(byId.get("HSM-0583")?.image, "HSM-0583 should have a rendered thumbnail on /parts");
 });

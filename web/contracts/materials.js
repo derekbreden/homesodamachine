@@ -16,7 +16,7 @@ function catalogIndex(catalog) {
   let entry = catalogIndexes.get(materials);
   if (!entry || entry.count !== materials.length) {
     const byId = new Map(materials.map(material => [material.id, material]));
-    entry = { count: materials.length, byId, bodyBindings: new Map() };
+    entry = { count: materials.length, byId, bodyBindings: new Map(), derivedContexts: new Map(), locationAssemblies: null };
     catalogIndexes.set(materials, entry);
   }
   return entry;
@@ -28,6 +28,60 @@ export function materialIndex(catalog) {
 export function materialForFile(catalog, file) {
   file = stepLocation(file).file;
   return catalog?.materials?.find((m) => m.models?.some((model) => model.file === file && !model.context)) || null;
+}
+
+export function ownStepModel(catalog, id) {
+  const models = materialIndex(catalog).get(id)?.models?.filter((m) => !m.type || m.type === "step") || [];
+  return models.find((m) => !m.context) || null;
+}
+
+// Modeled assemblies that carry BOM geometry: root assemblies first (cost_root
+// leading), then subassemblies or variants with their own STEP files.
+export function locationAssemblies(catalog) {
+  const entry = catalogIndex(catalog);
+  if (!entry) return { roots: [], fallbacks: [] };
+  if (entry.locationAssemblies) return entry.locationAssemblies;
+  const rootOrder = [];
+  if (catalog.cost_root) rootOrder.push(catalog.cost_root);
+  for (const id of catalog.roots || []) if (!rootOrder.includes(id)) rootOrder.push(id);
+  const rootSet = new Set(rootOrder);
+  const roots = [];
+  for (const id of rootOrder) {
+    const material = entry.byId.get(id);
+    const model = ownStepModel(catalog, id);
+    if (material?.bom?.items?.length && model) roots.push({ id, material, model });
+  }
+  const fallbacks = [];
+  for (const material of catalog.materials || []) {
+    if (rootSet.has(material.id) || !material.bom?.items?.length) continue;
+    const model = ownStepModel(catalog, material.id);
+    if (model) fallbacks.push({ id: material.id, material, model });
+  }
+  entry.locationAssemblies = { roots, fallbacks };
+  return entry.locationAssemblies;
+}
+
+function derivedContextModels(catalog, options = {}) {
+  const entry = catalogIndex(catalog);
+  if (!entry) return new Map();
+  const key = JSON.stringify(options);
+  if (entry.derivedContexts.has(key)) return entry.derivedContexts.get(key);
+  const derived = new Map();
+  const { roots, fallbacks } = locationAssemblies(catalog);
+  for (const { id, model } of [...roots, ...fallbacks]) {
+    for (const row of explodeBom(catalog, id, options)) {
+      if (derived.has(row.material.id)) continue;
+      if (occurrenceBindings(catalog, row.path, options).size > 0) {
+        derived.set(row.material.id, { ...model, context: true });
+      }
+    }
+  }
+  entry.derivedContexts.set(key, derived);
+  return derived;
+}
+
+export function hasDrawnLocation(catalog, id, options = {}) {
+  return derivedContextModels(catalog, options).has(id);
 }
 
 // The site lists a model only when a material names it.
@@ -48,7 +102,7 @@ export function modelForMaterial(catalog, id, seen = new Set()) {
     const model = modelForMaterial(catalog, context.material, new Set([...seen, id]));
     if (model) return { ...model, context: true };
   }
-  return null;
+  return derivedContextModels(catalog).get(id) || null;
 }
 
 export function bomItems(material, options = {}) {
