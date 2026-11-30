@@ -24,8 +24,8 @@ electronics and side lanes toward the front-bottom drainage basin:
   `R11.7` rear corners. Each eave slopes continuously inward from a `1.0 mm` outer crest
   land (`|X| = 96.8–97.8`) down into a 45°-chamfered trough with planar end miters meeting
   the intersecting cross-troughs and no thin freestanding vertical outer lip or sharp inner
-  90° step-up. Four `2.3 mm` solid dams isolate the side M5 screw counterbores from the
-  troughs while preserving full `Ø9.0 mm` vertical driver access.
+  90° step-up. Four `2.3 mm` solid dams with 45°-beveled fore/aft ramps isolate the side M5
+  screw counterbores from the troughs while preserving full `Ø9.0 mm` vertical driver access.
 - **PCB cofferdam & chamfered gravity channels:** A chamfered `1.6 mm` raised berm
   (`Z253.4 → 255.0`, `3.4 mm` base tapering to a `1.0 mm` crest) along `Y 282.6–286.0` and
   `X 18.4–21.8` shields the main PCB and front-west WAGO wells, backed by a narrow-apex

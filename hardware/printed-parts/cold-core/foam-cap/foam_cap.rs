@@ -799,6 +799,41 @@ fn plane_stop_y(
     )
 }
 
+/// Symmetric 45°-ramped bridge-abutment prism along Y for a side M5 counterbore dam.
+/// Flat crown spans `sy ± half_top` at `z_top`, ramping down at 45° fore and aft to `z_ramp_bot`
+/// (below the trough floor) and vertical down to `z_bot`, with optional vertical cap up to
+/// `z_cap` (used for `dry_islands` shielding).
+fn m5_dam_prism(
+    x0: f64,
+    x1: f64,
+    sy: f64,
+    half_top: f64,
+    z_bot: f64,
+    z_ramp_bot: f64,
+    z_top: f64,
+    z_cap: f64,
+) -> Result<Solid> {
+    let ramp = z_top - z_ramp_bot;
+    let y_bot0 = sy - half_top - ramp;
+    let y_bot1 = sy + half_top + ramp;
+    let y_top0 = sy - half_top;
+    let y_top1 = sy + half_top;
+    let mut pts = vec![
+        v2(y_bot0, z_bot),
+        v2(y_bot1, z_bot),
+        v2(y_bot1, z_ramp_bot),
+        v2(y_top1, z_top),
+    ];
+    if z_cap > z_top {
+        pts.push(v2(y_top1, z_cap));
+        pts.push(v2(y_top0, z_cap));
+    }
+    pts.push(v2(y_top0, z_top));
+    pts.push(v2(y_bot0, z_ramp_bot));
+    let (lo, hi) = (x0.min(x1), x0.max(x1));
+    Plane::YZ.at(v3(lo, 0., 0.)).extrude(&Profile::polygon(&pts), hi - lo)
+}
+
 /// Integral above-core watershed drainage in appliance world coordinates, transformed into the
 /// cap's native frame: solid inward-sloping outboard east/west eave ramps (`|X| = 90.2 -> 97.8`,
 /// flat on `Z246.0`, tapered 45° at both ends, no thin vertical outer lip), side M5 counterbore
@@ -840,16 +875,18 @@ fn apply_watershed(body: Solid, h: f64) -> Result<Solid> {
     )?;
 
     // Seal the open outward slots of the four side M5 head pockets with 2.3 mm walls while
-    // preserving their full Ø9.0 mm counterbores and vertical driver paths.
+    // preserving their full Ø9.0 mm counterbores and vertical driver paths, ramping fore/aft ends
+    // at 45° smoothly down into the side troughs with no abrupt 90° vertical faces.
     let cbore_r = core::HEAD_CBORE_RADIUS;
+    let dam_ramp_bot = 248.6;
     let mut additions = vec![east_wing, west_wing];
     for sy in [368.8_f64, 433.8] {
         additions.push(
-            box3(88.5, 91.2, sy - 6.0, sy + 6.0, z_bot, z_top)
+            m5_dam_prism(88.5, 91.2, sy, 6.0, z_bot, dam_ramp_bot, z_top, z_top)?
                 .cut(&cylinder(v2(84.4, sy), z_bot - 1., z_top + 1., cbore_r)?)?,
         );
         additions.push(
-            box3(-91.2, -88.5, sy - 6.0, sy + 6.0, z_bot, z_top)
+            m5_dam_prism(-91.2, -88.5, sy, 6.0, z_bot, dam_ramp_bot, z_top, z_top)?
                 .cut(&cylinder(v2(-84.4, sy), z_bot - 1., z_top + 1., cbore_r)?)?,
         );
     }
@@ -883,20 +920,20 @@ fn apply_watershed(body: Solid, h: f64) -> Result<Solid> {
     let added = Solid::union_all(&additions)?.transformed(&t);
     let body = body.union(&added)?;
 
-    // Dry islands keeping all six conduit bores, the four side M5 counterbore dams (exact sy ± 6.0),
-    // and the Reservoir A level-lead hook root proud at Z253.4.
+    // Dry islands keeping all six conduit bores and the four 45°-ramped side M5 counterbore dams
+    // proud at Z253.4. West trough's inner chamfer stays strictly outboard of pump_discharge_clip
+    // (X >= -87.43) and water-in's guide wall (X >= -87.24), so no middle ridge interrupts it.
     let dry_islands = Solid::union_all(&[
         cylinder(v2(59.10, 354.66), z_bot, z_cut_top + 1.0, 6.5)?,  // co2-in
         cylinder(v2(77.50, 359.51), z_bot, z_cut_top + 1.0, 6.5)?,  // soda-out
         cylinder(v2(45.00, 408.00), z_bot, z_cut_top + 1.0, 7.0)?,  // reservoir-a draw
         cylinder(v2(56.00, 426.30), z_bot, z_cut_top + 1.0, 7.0)?,  // reservoir-a fill
         cylinder(v2(-78.00, 320.00), z_bot, z_cut_top + 1.0, 6.5)?, // sensor-cable
-        cylinder(v2(-82.50, 420.00), z_bot, z_cut_top + 1.0, 6.5)?, // water-in
-        box3(77.0, 91.2, 362.8, 374.8, z_bot, z_cut_top + 1.0),     // east fore M5 dam
-        box3(77.0, 91.2, 427.8, 439.8, z_bot, z_cut_top + 1.0),     // east aft M5 dam
-        box3(-91.2, -77.0, 362.8, 374.8, z_bot, z_cut_top + 1.0),   // west fore M5 dam
-        box3(-91.2, -77.0, 427.8, 439.8, z_bot, z_cut_top + 1.0),   // west aft M5 dam
-        box3(-91.2, -70.0, 398.0, 418.0, z_bot, z_cut_top + 1.0),   // level-lead hook root
+        cylinder(v2(-81.64, 420.00), z_bot, z_cut_top + 1.0, 5.8)?, // water-in guide collar
+        m5_dam_prism(63.0, 91.2, 368.8, 6.0, z_bot, dam_ramp_bot, z_top, z_cut_top + 1.0)?,   // east fore M5 dam
+        m5_dam_prism(63.0, 91.2, 433.8, 6.0, z_bot, dam_ramp_bot, z_top, z_cut_top + 1.0)?,   // east aft M5 dam
+        m5_dam_prism(-91.2, -54.0, 368.8, 6.0, z_bot, dam_ramp_bot, z_top, z_cut_top + 1.0)?, // west fore M5 dam
+        m5_dam_prism(-91.2, -77.0, 433.8, 6.0, z_bot, dam_ramp_bot, z_top, z_cut_top + 1.0)?, // west aft M5 dam
     ])?;
 
     // 3. Monotonically gravity-sloped 45°-chamfered drainage channels (Z251.6 -> Z248.4 at front
@@ -924,6 +961,9 @@ fn apply_watershed(body: Solid, h: f64) -> Result<Solid> {
     .cut(&rear_stop_east)?
     .cut(&dry_islands)?;
 
+    // West trough bottom runs X=-92.6..-90.2 (starting its inner chamfer right under the main lid's
+    // X=-90.2 edge so no tapered Z=250.0 wing sliver can form), with a ~60° inner chamfer hitting
+    // Z253.4 at X=-87.8..−87.9 (outboard of pump_discharge_clip at X=-87.43 and water-in at X=-87.24).
     let fore_stop_west = plane_stop_y([-99.0, -80.0], 280.0, 289.45, 249.05, 286.0, z_top, z_bot - 1.0, z_cut_top + 1.0)?;
     let rear_stop_west = plane_stop_y([-99.0, -80.0], 462.0, 452.0, 249.30, 456.1, z_top, z_bot - 1.0, z_cut_top + 1.0)?;
     let west_trough = wing_trough_stations(
@@ -931,11 +971,11 @@ fn apply_watershed(body: Solid, h: f64) -> Result<Solid> {
             (285.0, 249.0432), // linear extension: exact Z=249.0500 at Y=289.45
             (458.0, 249.3092), // linear extension: exact Z=249.3000 at Y=452.00
         ],
-        [-92.6, -91.2],
+        [-92.6, -90.2],
         -96.8,
         250.0,
         false,
-        1.0,
+        0.56,
         z_top,
         z_cut_top,
     )?
@@ -1043,8 +1083,8 @@ fn apply_watershed(body: Solid, h: f64) -> Result<Solid> {
     // 4. Shallow sloped wet-deck aprons overlapping cleanly into adjacent troughs so zero hairline
     //    wedges remain, keeping all conduit bores and side M5 bosses on proud Z253.4 dry islands.
     let apron_east_mid = slope_x([292.0, 350.0], 26.0, z_top, 90.0, 252.2, z_cut_top)?.cut(&dry_islands)?;
-    let apron_east_aft = slope_x([374.8, 451.0], 64.0, z_top, 90.0, 252.2, z_cut_top)?.cut(&dry_islands)?;
-    let apron_west_mid = slope_x([292.0, 362.8], -90.0, 252.2, -55.0, z_top, z_cut_top)?.cut(&dry_islands)?;
+    let apron_east_aft = slope_x([372.0, 451.0], 64.0, z_top, 90.0, 252.2, z_cut_top)?.cut(&dry_islands)?;
+    let apron_west_mid = slope_x([292.0, 364.0], -90.0, 252.2, -55.0, z_top, z_cut_top)?.cut(&dry_islands)?;
     let apron_vb = slope_x([231.5, 261.0], 62.0, z_top, 90.0, 252.2, z_cut_top)?;
 
     let cuts = Solid::union_all(&[
