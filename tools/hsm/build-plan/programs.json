@@ -176,11 +176,6 @@
       "name": "equipment-clamps",
       "output": "hardware/printed-parts/enclosure/equipment-clamps"
     },
-    "hardware/printed-parts/enclosure/floor-liner/floor_liner.rs": {
-      "crate": "enclosure-floor-liner",
-      "name": "enclosure-floor-liner",
-      "output": "hardware/printed-parts/enclosure/floor-liner"
-    },
     "hardware/printed-parts/enclosure/nameplate/nameplate.rs": {
       "crate": "enclosure-components",
       "name": "nameplate",

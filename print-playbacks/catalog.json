@@ -2028,33 +2028,5 @@
       "Supports": "Off · zero support bodies",
       "Orientation": "Continuous rail tops on the bed"
     }
-  },
-  "HSM-0590": {
-    "title": "Front-bay TPU floor basin liner · Mark2 print plan",
-    "sha256": "11b1832c02060614de015910f1c4169366afe91fef98256da698d23fbfc224b5",
-    "slice": "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-5ac76dd6/2026-11-29-floor-liner-mark2-5ac76dd6.gcode.3mf",
-    "plate": 1,
-    "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
-    "recipe_target": "floor-liner",
-    "recipe_sha256": "9987682e04e6525267fb96f038f887ccc556c4a413ab9b4636f6abfd85562c75",
-    "project_sha256": "a771c9d3cdc9f12b36e44f67346a5c0c6e5622068abc75a897e2b106cd4f7763",
-    "archive_sha256": "2f1ee9f04a997653a4e83a6a5228b48f7434e492f65d2c07e6d59fbb4bb7de11",
-    "gcode_sha256": "85d4722e049d33499635c85ebeedc6de2f0cf112d56a60788742ed86ffab815c",
-    "kind": "plan",
-    "layers": 189,
-    "process": {
-      "Printer": "Mark2",
-      "Nozzle": "Right 0.6 mm Standard",
-      "Build plate": "Glued Engineering Plate",
-      "Material": "Bambu TPU 90A, black",
-      "Orientation": "Flat underside on bed",
-      "Layer heights": "0.3 mm first, 0.18 mm nominal",
-      "Walls": "2",
-      "Infill": "100% zig-zag",
-      "Brim": "None",
-      "Supports": "None in emitted slice"
-    },
-    "model_sha256": "59c56e7e736f9b456fda0aca49e91b91ba421524761a691441c28e0e82180d8c",
-    "recipe_commit": "500c9b84b89cf1d7ba13b7c20a09209e842b577e"
   }
 }

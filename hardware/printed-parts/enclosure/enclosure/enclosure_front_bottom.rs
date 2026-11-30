@@ -11,7 +11,7 @@ use hsm_enclosure_numbers::field::{Field, Rail};
 use hsm_enclosure_numbers::quadrant::Quadrant;
 use hsm_enclosure_numbers::{Color, catalog, rear_wall, structure};
 use hsm_enclosure_quadrants::handholds::{finish_handholds, handholds};
-use hsm_enclosure_quadrants::liner::{
+use hsm_enclosure_quadrants::basin::{
     self, STICK_BACK_X, STICK_FRONT_X, STICK_ORIGIN_Y, STICK_ORIGIN_Z,
 };
 use hsm_enclosure_quadrants::piece::Build;
@@ -118,8 +118,8 @@ fn pipeline(g: &mut Graph, k: &Build) -> Shape {
     piece = g.scoped("y-joint-fasteners", "Front-back joint screw stations", &[], |g| y_stacks(g, piece, inner, k.silhouette, y_joint, q, None));
     piece = g.scoped("handholds", "Lifting handholds", &[], |g| finish_handholds(g, piece, inner));
     piece = g.scoped("joint-fit-reliefs", "Joint fit reliefs", &[], |g| seam_fit_reliefs(g, piece, b, q, &[]));
-    g.scoped("liner-pocket", "Flat front-bay pocket for drop-in TPU floor liner", &[], |g| {
-        liner::front_bottom_liner_pocket(g, piece, b)
+    g.scoped("drainage-basin", "Monolithic PET-GF front-bay drainage basin and leak-stick rails", &["leak-stick"], |g| {
+        basin::front_bottom_drainage_basin(g, piece, b)
     })
 }
 
@@ -127,7 +127,7 @@ fn pipeline(g: &mut Graph, k: &Build) -> Shape {
 /// `hardware/pcb/leak-stick/leak-stick.tsx` and verified EasyEDA 3D OBJ bounds.
 fn leak_stick_board() -> (Graph, Shape) {
     let mut g = Graph::new();
-    // 7-vertex L-shaped 0.80 mm FR4 substrate (X 37.70..38.50, Y 61.90..96.40, Z -2.88..+53.12).
+    // 7-vertex L-shaped 0.80 mm FR4 substrate (X 38.45..39.25, Y 61.90..96.40, Z -2.88..+53.12).
     let fr4 = g.yz_prism(
         STICK_FRONT_X,
         STICK_BACK_X,

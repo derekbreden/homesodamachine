@@ -1410,18 +1410,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "hsm-enclosure-floor-liner"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "hsm-enclosure-numbers",
- "hsm-enclosure-quadrants",
- "hsm-enclosure-solid",
- "hsm-kernel",
- "serde_json",
-]
-
-[[package]]
 name = "hsm-enclosure-front"
 version = "0.1.0"
 dependencies = [

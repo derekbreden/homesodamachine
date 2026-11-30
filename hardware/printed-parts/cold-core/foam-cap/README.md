@@ -40,7 +40,7 @@ electronics and side lanes toward the front-bottom drainage basin:
   basin (`X 74–88, Y 201.4–229.0`) to a single `5.0 mm`-top front scupper
   (`X 47.25–52.25, Y 182.6, Z248.4`), centered between `wago-sensors` and front M5 #1
   (`≥ 3.2 mm` solid wall on each side) and discharging down the foil-taped front core face
-  onto `enclosure-floor-liner`'s integral aft wiper lip and east coaxial cone into the
+  onto `enclosure-front-bottom`'s flush PET-GF aft drainage skirt and east ramp into the
   `HSM-0589` sump.
 
 The PCB, pump bearing, V-B socket, junction wells and tube/cable retainers belong to

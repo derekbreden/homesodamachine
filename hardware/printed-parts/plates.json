@@ -29,7 +29,7 @@
     "scope": "machine",
     "material": "HSM-0078",
     "filament": "PET-GF",
-    "detail": "Flat front-bay TPU liner pocket · three cold-core counterbores · Mark1",
+    "detail": "Mark1 \u00b7 PET-GF \u00b7 monolithic front-bay drainage basin with thickened 1.92 mm top shell and integral leak-stick C-rails",
     "download": "/print-archive/41bbd8232e1b5468bf9576d31cfbe99db397936b/enclosure-front-bottom.3mf",
     "thumbnail": "/parts/plates/front-bottom.webp",
     "href": "/parts#material:HSM-0078?view=print",
@@ -37,30 +37,6 @@
       {
         "label": "Enclosure front bottom",
         "material": "HSM-0078"
-      }
-    ],
-    "relatedPrints": [
-      {
-        "label": "Front-bay floor liner · TPU",
-        "material": "HSM-0590",
-        "href": "/parts#material:HSM-0590?view=print"
-      }
-    ]
-  },
-  {
-    "id": "floor-liner",
-    "label": "Front-bay TPU floor liner",
-    "scope": "machine",
-    "material": "HSM-0590",
-    "filament": "TPU",
-    "detail": "Mark2 · 100%-solid Bambu TPU 90A · five-layer sump, aft cold-core wiper lip, four post-sealing collars and buttressed leak-stick C-rails · zero supports",
-    "download": "/print-archive/2c5d70bc50b750d14802b9c4d480750fba4e05ef/enclosure-floor-liner.3mf",
-    "thumbnail": "/parts/plates/floor-liner.webp",
-    "href": "/parts#material:HSM-0590?view=print",
-    "parts": [
-      {
-        "label": "Front-bay floor basin liner",
-        "material": "HSM-0590"
       }
     ]
   },
@@ -174,7 +150,7 @@
     "scope": "machine",
     "material": "HSM-0020",
     "filament": "PET-GF",
-    "detail": "Mark1 or Mark2 \u00b7 PET-GF \u00b7 sloped watershed eave ramps, chamfered PCB cofferdam and transitions, front drain scupper, four top-loading 221-413 wells and peaked V-B valve sockets",
+    "detail": "Mark1 or Mark2 · PET-GF · sloped watershed eave ramps, chamfered PCB cofferdam and transitions, front drain scupper, four top-loading 221-413 wells and peaked V-B valve sockets",
     "thumbnail": "/parts/plates/foam-cap-lid-top.webp",
     "href": "/parts#material:HSM-0020?view=print",
     "download": "/print-archive/bb4b87a90f834860f281a6982b000018b79242e4/cold-core-equipment-lid-mark2.3mf",
@@ -186,7 +162,7 @@
     ],
     "relatedPrints": [
       {
-        "label": "Equipment lid on Mark2 \u00b7 sliced 3MF",
+        "label": "Equipment lid on Mark2 · sliced 3MF",
         "material": "HSM-0020",
         "href": "/print-archive/e5ae9a7cc9a5bd59c6e4bea699b46260d525ec94/cold-core-equipment-lid-mark2.gcode.3mf"
       },

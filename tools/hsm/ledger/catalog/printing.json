@@ -193,9 +193,6 @@
     "Display gasket": [
       "enclosure/display-gasket/display-gasket.step"
     ],
-    "Front-bay floor basin liner": [
-      "enclosure/floor-liner/enclosure-floor-liner.step"
-    ],
     "ASSE drain adapter": [
       "asse-drain-adapter/asse-drain-adapter.step"
     ],
@@ -332,10 +329,6 @@
       "solid"
     ],
     [
-      "Front-bay floor basin liner",
-      "solid"
-    ],
-    [
       "ASSE drain adapter",
       "solid"
     ],
@@ -353,7 +346,6 @@
     "Reservoir air-tube grips": 2,
     "Reservoir cap gaskets": 2,
     "Display gasket": 1,
-    "Front-bay floor basin liner": 1,
     "ASSE drain adapter": 1
   },
   "material_sources": {

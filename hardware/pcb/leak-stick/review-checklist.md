@@ -17,7 +17,7 @@ Verified against the rendered fabrication set, automated audits
 - [x] **Power rail topology** — `3.3 V` enters at `J1.V3V3` (from main board `J8` pin 2), passes through `R6` (`220 Ω`) into local `C1` (`100 nF`) and `U1.VCC` (`pin14`). `J8` cavities 3 (`SDA`) and 4 (`SCL`) remain empty in the `XHP-4` plug so the main-board I²C expander bus never leaves the dry electronics bay.
 - [x] **Pull-ups / pull-downs** — `R4` (`100 kΩ`) pulls `SEL` (`U1.1A`, `U1.3A`, `U1.3B`) cleanly to `GND` so an open `IO23` wire never floats a CMOS gate and instead forces deterministic `SEL = 0` (`ratio ≈ 1.00 → SENSOR FAULT`).
 - [x] **Decoupling / bypass caps** — `C1` (`100 nF` X7R, `C14663`) sits immediately north of `U1.VCC` (`cap-audit.ts`: `0` flagged, well inside the `5.0 mm` HF budget).
-- [x] **Reference / analog integrity** — Both `C_sense` and `C_ref` have identical dual-face 4-finger geometry (`72 mm²` driven + `72 mm²` GND across `F_Cu` + `B_Cu`), clear of the upper-zone `GNDTOP` pour (`y >= +17.6 mm` on the left) and clear of the TPU 90A C-rails on `enclosure-floor-liner` (`bx = ±6.9 mm`). Mutually gated oscillators on the same `74HC132D` die eliminate injection locking and cancel threshold/temperature drift.
+- [x] **Reference / analog integrity** — Both `C_sense` and `C_ref` have identical dual-face 4-finger geometry (`72 mm²` driven + `72 mm²` GND across `F_Cu` + `B_Cu`), clear of the upper-zone `GNDTOP` pour (`y >= +17.6 mm` on the left) and clear of the integral PET-GF15 C-rails on `enclosure-front-bottom` (`bx = ±6.9 mm`). Mutually gated oscillators on the same `74HC132D` die eliminate injection locking and cancel threshold/temperature drift.
 - [x] **Reset & boot straps** — `J4.IO23` and `J4.IO27` are non-strapping ESP32 GPIOs; neither affects boot mode.
 - [x] **Unused pins** — Zero unused pins on `U1` (all four gates active); `J1` mechanical anchor tabs (`SH1`, `SH2`) tie to `net.GND` and stitch through FR4 via dedicated offset through-vias.
 
@@ -57,7 +57,7 @@ Verified against the rendered fabrication set, automated audits
 
 ## 7. Documentation — driven from the board
 
-- [x] **BOM, wiring, and CAD match the board** — `quadrants/liner.rs` (`enclosure-floor-liner`, `HSM-0590`) TPU 90A C-rails (`X 38.45..39.25, Z −2.88..+53.12`), `leak-stick-board.step`, `installed-machine`, wiring (`J4` pin 7 `IO23` / pin 6 `IO27` + `J8` pin 1 `GND` / pin 2 `3V3`), ledgers, and `HSM-0589` website PCB view mode all derive from the exact board coordinates.
+- [x] **BOM, wiring, and CAD match the board** — `quadrants/basin.rs` (`enclosure-front-bottom`, `HSM-0078`) integral PET-GF15 C-rails (`X 38.45..39.25, Z −2.88..+53.12`), `leak-stick-board.step`, `installed-machine`, wiring (`J4` pin 7 `IO23` / pin 6 `IO27` + `J8` pin 1 `GND` / pin 2 `3V3`), ledgers, and `HSM-0589` website PCB view mode all derive from the exact board coordinates.
 - [x] **Snapshots dated & honest** — Stock snapshot in [`jlcpcb-parts.md`](jlcpcb-parts.md) dated 2026-11-28.
 
 ---

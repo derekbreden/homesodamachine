@@ -14,7 +14,7 @@ files that must be selected on the JLCPCB order form.
 | Parameter | Value | Why |
 |---|---|---|
 | Layers | **2** | Top logic + upper `GND` pour + dual-face matched `C_sense`/`C_ref` combs |
-| Dimensions | **34.5 × 56.0 mm** (L-shaped outline) | Lower `16.0 mm` blade drops into monolithic Bambu TPU 90A C-rails on `enclosure-floor-liner` (`HSM-0590`, `16.30 mm` slot, `Z −2.88..+53.12 mm`); upper fore-stepped tab clears `compressor/1` by `1.965 mm`, `condenser+fan` by `2.250 mm`, and `tube-refrig-1` by `19.18 mm` seated |
+| Dimensions | **34.5 × 56.0 mm** (L-shaped outline) | Lower `16.0 mm` blade drops into integral PET-GF15 C-rails on `enclosure-front-bottom` (`HSM-0078`, `16.30 mm` slot, `Z −2.88..+53.12 mm`); upper fore-stepped tab clears `compressor/1` by `1.965 mm`, `condenser+fan` by `2.250 mm`, and `tube-refrig-1` by `19.18 mm` seated |
 | PCB Thickness | **0.8 mm** | **Required** (not 1.6 mm) — matches the `1.10 mm` C-rail slip slot (`0.15 mm` per side) and keeps `J1` + mated `XHP-4` plug clear of the compressor. \$0 standard 2-layer option at JLCPCB |
 | Outer copper | **1 oz** | Standard 2-layer weight |
 | Surface finish | **Lead-Free HASL** | Coarse `1.27 mm` (`U1`) and `2.50 mm` (`J1`) pitch, **zero via-in-pad** — no ENIG needed |
@@ -22,7 +22,7 @@ files that must be selected on the JLCPCB order form.
 | Via covering | **Tented** | **Required** — tents all 18 `Ø0.30 mm` through-vias (including the 6 vias at the edges of `C_sense` and `C_ref`) so no bare copper or solder is exposed to sump liquid. Zero via-in-pad → no POFV needed |
 | Min trace / space | **0.30 mm** trace / **0.346 mm** realized Gerber floor | Nearly 3× JLCPCB's `0.127 mm` standard process |
 | Mark on PCB | **Remove Mark** | Keeps the top face free of order-number silk over the combs and `GND` pour |
-| Edge / Panelization | **Single PCB** (depaneled) | Must arrive depaneled to the routed `Edge_Cuts.gbr` outline with **no side break-away rails attached** so the `16.0 mm` lower blade slides straight into the `16.30 mm` TPU 90A C-rails on `enclosure-floor-liner` (`HSM-0590`) with zero trimming |
+| Edge / Panelization | **Single PCB** (depaneled) | Must arrive depaneled to the routed `Edge_Cuts.gbr` outline with **no side break-away rails attached** so the `16.0 mm` lower blade slides straight into the `16.30 mm` PET-GF15 C-rails on `enclosure-front-bottom` (`HSM-0078`) with zero trimming |
 
 ## Assembly parameters
 

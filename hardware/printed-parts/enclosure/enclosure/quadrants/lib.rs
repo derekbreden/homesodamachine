@@ -8,12 +8,12 @@ pub use hsm_enclosure_numbers::{catalog, disposal, faces, field, junctions, layo
 pub use hsm_enclosure_solid::plan;
 
 pub mod above;
+pub mod basin;
 pub mod columns;
 pub mod display;
 pub mod floor;
 pub mod funnel;
 pub mod handholds;
-pub mod liner;
 pub mod piece;
 pub mod rails;
 pub mod routes;
