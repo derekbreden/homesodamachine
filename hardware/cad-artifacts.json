@@ -18,18 +18,18 @@
   },
   "solids": {
     "hardware/assembly-letter-guide/assembly-drill-and-weld-letter.pdf": "afe9cb32db3df9d7f88c42fda2261f21ae8bdbba267810a90d9d302faf347ad7",
-    "hardware/assembly/scenes/glb/back-half.glb.mesh": "e9ae3e59a8631d034dcf250df680c28ee9e602269b68eb2d568d1cea13a564c7",
-    "hardware/assembly/scenes/glb/back-top.glb.mesh": "1d331e34a34d317587d8fda0648480d2f8bcfbf8a85fce6675431b945acacc03",
-    "hardware/assembly/scenes/glb/cap-lid-fill.glb.mesh": "709b62d4615ffa8ba5c44a9958a473d94fc34cec3f9e1cbb291c319904c37d98",
-    "hardware/assembly/scenes/glb/cap-lid.glb.mesh": "4773bd9f1b572a7503d0dd79e0857a2a2ddd97875a9f176b6e92f0f017917f5d",
+    "hardware/assembly/scenes/glb/back-half.glb.mesh": "908e4accce53539e0d24fa6e3a6e5620060f5bdaa4cc6e37cb9bdf6f7104bee8",
+    "hardware/assembly/scenes/glb/back-top.glb.mesh": "f50edbf036cbfc8e3188341f97809aa77d7bd419803fb883cd5aae97c97ba890",
+    "hardware/assembly/scenes/glb/cap-lid-fill.glb.mesh": "baafe4a8580209f6f8736cd7c31131a8d79bea66bba122464081cc486a8c4ca4",
+    "hardware/assembly/scenes/glb/cap-lid.glb.mesh": "cd313b94b15e6884f3c59dd96a3522c399433d75af21900499eb4a27f823aa06",
     "hardware/assembly/scenes/glb/cold-core-open.glb.mesh": "8295361334ce8082943f9d391e50c0defebc3a3689a59ed0841fe638253032ef",
-    "hardware/assembly/scenes/glb/cold-core.glb.mesh": "60a68afa6fe83e50c0cd4f384a5876a766e82a808c6a3ab857d9416bd4fb7b7a",
-    "hardware/assembly/scenes/glb/en04-compressor-bay.glb.mesh": "88c26d26791422ae18f805a432fa6d3fcc419915ba4c88a192be196f40f808d7",
-    "hardware/assembly/scenes/glb/en07-electronics-bay.glb.mesh": "628817077b82a70309368ddbc0afd1a461143b0c44fcca25c3a58e1da2543a1c",
-    "hardware/assembly/scenes/glb/front-top.glb.mesh": "ccd38cee9046419b9af14e74f9d742dc16770c53742380b4ba642f511756ef78",
-    "hardware/assembly/scenes/glb/funnel-drain.glb.mesh": "ab13f34a414bc00320cd35e9604141c9548b8da7581433ec32b96644e8dcf342",
+    "hardware/assembly/scenes/glb/cold-core.glb.mesh": "68142217e9e1390ee2eda8d855e2303ecbce18c1159a728082be9c658b80f4c4",
+    "hardware/assembly/scenes/glb/en04-compressor-bay.glb.mesh": "8b1839e13f00484228d7064c13b5520f911ba15e6825ea5c6963257f95203215",
+    "hardware/assembly/scenes/glb/en07-electronics-bay.glb.mesh": "72dc60efbd3ff5186b2333a5d38f55146d406243a5063f83754ddd62a013716b",
+    "hardware/assembly/scenes/glb/front-top.glb.mesh": "45f3e6f9215a058f242b4cf60dd653b6ea390608f49ba1da7c49b6099f932b28",
+    "hardware/assembly/scenes/glb/funnel-drain.glb.mesh": "d11d665f8c89e2cdd11810296ca48e686f2c0a73db252eab46aa059aab147e31",
     "hardware/assembly/scenes/glb/pump-cartridge.glb": "8329920973ebf1302d8a0d0e3053f8fbd41766bd3e5fe57909db932a2c1ecb2e",
-    "hardware/assembly/scenes/glb/pump-mount.glb.mesh": "0e1299596c7100ba89531e1a3efcaa5508049dfe3a9545c4ce7f93f86ecfb0d5",
+    "hardware/assembly/scenes/glb/pump-mount.glb.mesh": "d028a41e788237ba9d6137b9be473900e7cb20eff9254673797865471aca5ee9",
     "hardware/carbonator-filming-guide/carbonator-filming-guide.pdf": "2736c5bff75bbb02c5f316c0fecc21923465f8618fd265e81161cff288cff2aa",
     "hardware/cold-core-layout/cold-core-assembly.step": "3b1ab288af7a352c10288c041c1a3e544d610a41a94a87bda15743fd03aa5553",
     "hardware/cold-core-layout/cold-core-assembly.step.mesh": "08ce67d255e3235722a7796df83568b80a83124d3722541c0cedd0889db3671f",
@@ -941,18 +941,18 @@
   "website": {
     "solids": {
       "hardware/assembly-letter-guide/assembly-drill-and-weld-letter.pdf": "afe9cb32db3df9d7f88c42fda2261f21ae8bdbba267810a90d9d302faf347ad7",
-      "hardware/assembly/scenes/glb/back-half.glb.mesh": "e9ae3e59a8631d034dcf250df680c28ee9e602269b68eb2d568d1cea13a564c7",
-      "hardware/assembly/scenes/glb/back-top.glb.mesh": "1d331e34a34d317587d8fda0648480d2f8bcfbf8a85fce6675431b945acacc03",
-      "hardware/assembly/scenes/glb/cap-lid-fill.glb.mesh": "709b62d4615ffa8ba5c44a9958a473d94fc34cec3f9e1cbb291c319904c37d98",
-      "hardware/assembly/scenes/glb/cap-lid.glb.mesh": "4773bd9f1b572a7503d0dd79e0857a2a2ddd97875a9f176b6e92f0f017917f5d",
+      "hardware/assembly/scenes/glb/back-half.glb.mesh": "908e4accce53539e0d24fa6e3a6e5620060f5bdaa4cc6e37cb9bdf6f7104bee8",
+      "hardware/assembly/scenes/glb/back-top.glb.mesh": "f50edbf036cbfc8e3188341f97809aa77d7bd419803fb883cd5aae97c97ba890",
+      "hardware/assembly/scenes/glb/cap-lid-fill.glb.mesh": "baafe4a8580209f6f8736cd7c31131a8d79bea66bba122464081cc486a8c4ca4",
+      "hardware/assembly/scenes/glb/cap-lid.glb.mesh": "cd313b94b15e6884f3c59dd96a3522c399433d75af21900499eb4a27f823aa06",
       "hardware/assembly/scenes/glb/cold-core-open.glb.mesh": "8295361334ce8082943f9d391e50c0defebc3a3689a59ed0841fe638253032ef",
-      "hardware/assembly/scenes/glb/cold-core.glb.mesh": "60a68afa6fe83e50c0cd4f384a5876a766e82a808c6a3ab857d9416bd4fb7b7a",
-      "hardware/assembly/scenes/glb/en04-compressor-bay.glb.mesh": "88c26d26791422ae18f805a432fa6d3fcc419915ba4c88a192be196f40f808d7",
-      "hardware/assembly/scenes/glb/en07-electronics-bay.glb.mesh": "628817077b82a70309368ddbc0afd1a461143b0c44fcca25c3a58e1da2543a1c",
-      "hardware/assembly/scenes/glb/front-top.glb.mesh": "ccd38cee9046419b9af14e74f9d742dc16770c53742380b4ba642f511756ef78",
-      "hardware/assembly/scenes/glb/funnel-drain.glb.mesh": "ab13f34a414bc00320cd35e9604141c9548b8da7581433ec32b96644e8dcf342",
+      "hardware/assembly/scenes/glb/cold-core.glb.mesh": "68142217e9e1390ee2eda8d855e2303ecbce18c1159a728082be9c658b80f4c4",
+      "hardware/assembly/scenes/glb/en04-compressor-bay.glb.mesh": "8b1839e13f00484228d7064c13b5520f911ba15e6825ea5c6963257f95203215",
+      "hardware/assembly/scenes/glb/en07-electronics-bay.glb.mesh": "72dc60efbd3ff5186b2333a5d38f55146d406243a5063f83754ddd62a013716b",
+      "hardware/assembly/scenes/glb/front-top.glb.mesh": "45f3e6f9215a058f242b4cf60dd653b6ea390608f49ba1da7c49b6099f932b28",
+      "hardware/assembly/scenes/glb/funnel-drain.glb.mesh": "d11d665f8c89e2cdd11810296ca48e686f2c0a73db252eab46aa059aab147e31",
       "hardware/assembly/scenes/glb/pump-cartridge.glb": "8329920973ebf1302d8a0d0e3053f8fbd41766bd3e5fe57909db932a2c1ecb2e",
-      "hardware/assembly/scenes/glb/pump-mount.glb.mesh": "0e1299596c7100ba89531e1a3efcaa5508049dfe3a9545c4ce7f93f86ecfb0d5",
+      "hardware/assembly/scenes/glb/pump-mount.glb.mesh": "d028a41e788237ba9d6137b9be473900e7cb20eff9254673797865471aca5ee9",
       "hardware/carbonator-filming-guide/carbonator-filming-guide.pdf": "2736c5bff75bbb02c5f316c0fecc21923465f8618fd265e81161cff288cff2aa",
       "hardware/cold-core-layout/cold-core-assembly.step": "3b1ab288af7a352c10288c041c1a3e544d610a41a94a87bda15743fd03aa5553",
       "hardware/cold-core-layout/cold-core-assembly.step.mesh": "08ce67d255e3235722a7796df83568b80a83124d3722541c0cedd0889db3671f",
@@ -3584,18 +3584,18 @@
   ],
   "moved": {
     "hardware/assembly-letter-guide/assembly-drill-and-weld-letter.pdf": 1795765666.951245,
-    "hardware/assembly/scenes/glb/back-half.glb.mesh": 1796013221.582051,
-    "hardware/assembly/scenes/glb/back-top.glb.mesh": 1796013221.582051,
-    "hardware/assembly/scenes/glb/cap-lid-fill.glb.mesh": 1796013221.582051,
-    "hardware/assembly/scenes/glb/cap-lid.glb.mesh": 1796013221.582051,
+    "hardware/assembly/scenes/glb/back-half.glb.mesh": 1796013530.393451,
+    "hardware/assembly/scenes/glb/back-top.glb.mesh": 1796013530.393451,
+    "hardware/assembly/scenes/glb/cap-lid-fill.glb.mesh": 1796013530.393451,
+    "hardware/assembly/scenes/glb/cap-lid.glb.mesh": 1796013530.393451,
     "hardware/assembly/scenes/glb/cold-core-open.glb.mesh": 1795996638.435003,
-    "hardware/assembly/scenes/glb/cold-core.glb.mesh": 1796013221.582051,
-    "hardware/assembly/scenes/glb/en04-compressor-bay.glb.mesh": 1796013221.582051,
-    "hardware/assembly/scenes/glb/en07-electronics-bay.glb.mesh": 1796013221.582051,
-    "hardware/assembly/scenes/glb/front-top.glb.mesh": 1796013221.582051,
-    "hardware/assembly/scenes/glb/funnel-drain.glb.mesh": 1796013221.582051,
+    "hardware/assembly/scenes/glb/cold-core.glb.mesh": 1796013530.393451,
+    "hardware/assembly/scenes/glb/en04-compressor-bay.glb.mesh": 1796013530.393451,
+    "hardware/assembly/scenes/glb/en07-electronics-bay.glb.mesh": 1796013530.393451,
+    "hardware/assembly/scenes/glb/front-top.glb.mesh": 1796013530.393451,
+    "hardware/assembly/scenes/glb/funnel-drain.glb.mesh": 1796013530.393451,
     "hardware/assembly/scenes/glb/pump-cartridge.glb": 1792921613,
-    "hardware/assembly/scenes/glb/pump-mount.glb.mesh": 1796013221.582051,
+    "hardware/assembly/scenes/glb/pump-mount.glb.mesh": 1796013530.393451,
     "hardware/carbonator-filming-guide/carbonator-filming-guide.pdf": 1795765666.951245,
     "hardware/cold-core-layout/cold-core-assembly.step": 1796010825.040441,
     "hardware/cold-core-layout/cold-core-assembly.step.mesh": 1796010810.483122,
@@ -4505,20 +4505,20 @@
   },
   "made": {
     "hardware/assembly/scenes/glb/back-half.glb.mesh": {
-      "commit": "af2f83cae2e5203133d9e142d4993c3ffbf5d30e",
+      "commit": "eadddd8bc2b3558ebcdef70d7ae2fb79971c3478",
       "unproven": true
     },
     "hardware/assembly/scenes/glb/back-top.glb.mesh": {
-      "commit": "af2f83cae2e5203133d9e142d4993c3ffbf5d30e",
+      "commit": "eadddd8bc2b3558ebcdef70d7ae2fb79971c3478",
       "unproven": true
     },
     "hardware/assembly/scenes/glb/cap-lid-fill.glb.mesh": {
-      "commit": "af2f83cae2e5203133d9e142d4993c3ffbf5d30e",
+      "commit": "eadddd8bc2b3558ebcdef70d7ae2fb79971c3478",
       "inputs": "28c63a0577528f514fb04e534605997066cd7569f6d0c5f9e05c499efc425efb",
       "unproven": true
     },
     "hardware/assembly/scenes/glb/cap-lid.glb.mesh": {
-      "commit": "af2f83cae2e5203133d9e142d4993c3ffbf5d30e",
+      "commit": "eadddd8bc2b3558ebcdef70d7ae2fb79971c3478",
       "inputs": "28c63a0577528f514fb04e534605997066cd7569f6d0c5f9e05c499efc425efb",
       "unproven": true
     },
@@ -4528,31 +4528,31 @@
       "unproven": true
     },
     "hardware/assembly/scenes/glb/cold-core.glb.mesh": {
-      "commit": "af2f83cae2e5203133d9e142d4993c3ffbf5d30e",
+      "commit": "eadddd8bc2b3558ebcdef70d7ae2fb79971c3478",
       "inputs": "28c63a0577528f514fb04e534605997066cd7569f6d0c5f9e05c499efc425efb",
       "unproven": true
     },
     "hardware/assembly/scenes/glb/en04-compressor-bay.glb.mesh": {
-      "commit": "af2f83cae2e5203133d9e142d4993c3ffbf5d30e",
+      "commit": "eadddd8bc2b3558ebcdef70d7ae2fb79971c3478",
       "inputs": "28c63a0577528f514fb04e534605997066cd7569f6d0c5f9e05c499efc425efb",
       "unproven": true
     },
     "hardware/assembly/scenes/glb/en07-electronics-bay.glb.mesh": {
-      "commit": "af2f83cae2e5203133d9e142d4993c3ffbf5d30e",
+      "commit": "eadddd8bc2b3558ebcdef70d7ae2fb79971c3478",
       "inputs": "28c63a0577528f514fb04e534605997066cd7569f6d0c5f9e05c499efc425efb",
       "unproven": true
     },
     "hardware/assembly/scenes/glb/front-top.glb.mesh": {
-      "commit": "af2f83cae2e5203133d9e142d4993c3ffbf5d30e",
+      "commit": "eadddd8bc2b3558ebcdef70d7ae2fb79971c3478",
       "unproven": true
     },
     "hardware/assembly/scenes/glb/funnel-drain.glb.mesh": {
-      "commit": "af2f83cae2e5203133d9e142d4993c3ffbf5d30e",
+      "commit": "eadddd8bc2b3558ebcdef70d7ae2fb79971c3478",
       "inputs": "28c63a0577528f514fb04e534605997066cd7569f6d0c5f9e05c499efc425efb",
       "unproven": true
     },
     "hardware/assembly/scenes/glb/pump-mount.glb.mesh": {
-      "commit": "af2f83cae2e5203133d9e142d4993c3ffbf5d30e",
+      "commit": "eadddd8bc2b3558ebcdef70d7ae2fb79971c3478",
       "unproven": true
     },
     "hardware/cold-core-layout/cold-core-assembly.step": {
