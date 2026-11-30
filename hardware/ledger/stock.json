@@ -72,6 +72,7 @@
     "HSM-0461": "neoPure reinforced clear PVC tubing, 3/8\" ID × 0.594\" OD (10 ft)",
     "HSM-0462": "neoPure reinforced clear PVC tubing, 3/8\" ID × 0.594\" OD (10 ft)",
     "HSM-0580": "B08G4Z6KPV",
+    "HSM-0590": "tpu90a-black",
     "HSM-0383": "neofit-ACVUS-44",
     "HSM-0375": "neofit-AME4-N2-E",
     "HSM-0011": "B0FYCJJXCS-rod",
@@ -156,6 +157,30 @@
       "planning": {
         "root": "HSM-0340",
         "perUnit": 1.0,
+        "materialAllowance": 0
+      }
+    },
+    {
+      "id": "B0FH22F8SB",
+      "name": "1DFAUL clear silicone conformal coating, 100 mL brush bottle",
+      "unit": "mL",
+      "href": "https://www.amazon.com/dp/B0FH22F8SB",
+      "onHand": 0,
+      "incoming": 100,
+      "reserved": 0,
+      "estimated": false,
+      "asOf": "2026-11-29",
+      "basis": "reported",
+      "note": "One 100 mL bottle ordered Nov 29, 2026 (Amazon 112-5903113-6652247, $11.06 with estimated tax, arriving Dec 2, 2026). Estimated ~2 mL per leak stick.",
+      "sources": [
+        {
+          "path": "hardware/ledger/purchases.md",
+          "purchase": "pur-b9bafafdb5144a699d5736dc3fa62751"
+        }
+      ],
+      "planning": {
+        "root": "HSM-0340",
+        "perUnit": 2.0,
         "materialAllowance": 0
       }
     },
@@ -1473,13 +1498,18 @@
       "unit": "ft",
       "href": "https://www.amazon.com/dp/B091QCSQXK",
       "onHand": 0,
-      "incoming": 0,
+      "incoming": 150,
       "reserved": 0,
       "estimated": false,
-      "asOf": "2026-11-28",
-      "basis": "reported",
-      "note": "Selected exterior cold-core vapor-barrier foil tape; not yet ordered.",
-      "sources": [],
+      "asOf": "2026-11-29",
+      "basis": "ordered",
+      "note": "Amazon order 112-1331636-2246659 placed 2026-11-29 (1 × 150 ft roll, $47.88 landed, est. delivery 2026-12-02).",
+      "sources": [
+        {
+          "order": "112-1331636-2246659",
+          "quantity": 150
+        }
+      ],
       "planning": {
         "root": "HSM-0340",
         "perUnit": 29,
@@ -3276,13 +3306,22 @@
       "name": "SVLING M5 × 100 socket-head screw · 304 stainless",
       "unit": "ea",
       "onHand": 0,
-      "incoming": 0,
+      "incoming": 80,
       "reserved": 0,
       "estimated": false,
       "asOf": "2026-11-29",
-      "basis": "reported",
-      "note": "Selected 304 stainless M5 × 100 closure and Y-seam screws; not yet ordered (acquired black-oxide B0GHNNYVDH packs remain bench/prototype stock).",
-      "sources": [],
+      "basis": "ordered",
+      "note": "Two active unshipped Amazon orders of 2 × 20-pc packs each (112-3102840-5627456 est. 2026-12-02 and 112-8407113-9386631 est. 2026-12-03, $18.34 each = $9.17/20-pk landed); reduce incoming to 40 if one duplicate order is cancelled.",
+      "sources": [
+        {
+          "order": "112-3102840-5627456",
+          "quantity": 40
+        },
+        {
+          "order": "112-8407113-9386631",
+          "quantity": 40
+        }
+      ],
       "href": "https://www.amazon.com/dp/B0GHN4VRPH",
       "planning": {
         "root": "HSM-0340",

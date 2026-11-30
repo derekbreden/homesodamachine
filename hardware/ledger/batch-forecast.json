@@ -205,6 +205,25 @@
       "stock": "Front-bay sump leak stick \u2014 JLCPCB-assembled (order.md)"
     },
     {
+      "id": "B0FH22F8SB",
+      "name": "1DFAUL clear silicone conformal coating, 100 mL brush bottle",
+      "unit": "mL",
+      "supplier": "amazon",
+      "priceBasis": "merchandise",
+      "status": "listed",
+      "note": "Amazon Prime order 112-5903113-6652247 placed Nov 29, 2026 ($10.31 merchandise + $0.75 estimated tax = $11.06). Usage (~2 mL per HSM-0589 stick) is a BOM estimate.",
+      "options": [
+        {
+          "quantity": 100,
+          "priceCents": 1031,
+          "label": "100 mL brush bottle",
+          "available": true
+        }
+      ],
+      "sourceUrl": "https://www.amazon.com/dp/B0FH22F8SB",
+      "stock": "B0FH22F8SB"
+    },
+    {
       "id": "B0C15WJXL2",
       "name": "Duracell CR2032 3 V lithium cell (9-ct)",
       "unit": "pieces",

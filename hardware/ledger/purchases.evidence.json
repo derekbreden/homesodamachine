@@ -10438,6 +10438,18 @@
         "src-58cbb59903954b19a978a8cccf0f3e38",
         "src-8cad966d8f6a4f14bc2067b956d73d3e"
       ]
+    },
+    "pur-b9bafafdb5144a699d5736dc3fa62751": {
+      "vendor": "Amazon",
+      "purpose": "consumables_materials",
+      "amount_evidence": "estimate",
+      "order_ids": [
+        "amazon:112-5903113-6652247"
+      ],
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-b9e1354dc6984607a233c080e7f07e76"
+      ]
     }
   },
   "orders": {
@@ -16980,6 +16992,18 @@
         "src-58cbb59903954b19a978a8cccf0f3e38",
         "src-8cad966d8f6a4f14bc2067b956d73d3e"
       ]
+    },
+    "amazon:112-5903113-6652247": {
+      "vendor": "Amazon",
+      "reference": "112-5903113-6652247",
+      "order_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-b9e1354dc6984607a233c080e7f07e76"
+      ]
     }
   },
   "events": [
@@ -21703,6 +21727,23 @@
       "order_ids": [
         "amazon:112-8407113-9386631"
       ]
+    },
+    {
+      "event_id": "evt-731100d8da264efb889eb0e8a4d330b8",
+      "vendor": "Amazon",
+      "event_type": "charge",
+      "confirmation": "expected",
+      "event_date": null,
+      "amount_minor": 1106,
+      "currency": "USD",
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-b9e1354dc6984607a233c080e7f07e76"
+      ],
+      "verified_at": "2026-11-29",
+      "order_ids": [
+        "amazon:112-5903113-6652247"
+      ]
     }
   ],
   "allocations": [
@@ -23656,6 +23697,14 @@
       "purchase_id": "pur-102a420aa468471e96598b29a19cf4e6",
       "order_id": "amazon:112-8407113-9386631",
       "amount_minor": 1834,
+      "currency": "USD"
+    },
+    {
+      "allocation_id": "alloc-36d86ee216e047d7ba74cebdff526be9",
+      "event_id": "evt-731100d8da264efb889eb0e8a4d330b8",
+      "purchase_id": "pur-b9bafafdb5144a699d5736dc3fa62751",
+      "order_id": "amazon:112-5903113-6652247",
+      "amount_minor": 1106,
       "currency": "USD"
     }
   ],
@@ -36605,6 +36654,21 @@
       "proves": [],
       "verified_at": "2026-11-29",
       "note": "Amazon order confirmation email received 2026-11-29 corroborates order 112-8407113-9386631 (2 Fasteners), Grand Total USD 18.34, arriving Thursday. No completed payment or shipment proved."
+    },
+    "src-b9e1354dc6984607a233c080e7f07e76": {
+      "vendor": "Amazon",
+      "document_type": "merchant_order_page",
+      "reference": "112-5903113-6652247",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "verified_at": "2026-11-29",
+      "note": "Signed-in Mac Chrome Amazon Order Details identify quantity 1 (100 mL brush bottle) of 1DFAUL clear silicone conformal coating (B0FH22F8SB), sold by YIXING US, ordered 2026-11-29 for USD 10.31 subtotal plus USD 0.00 shipping and USD 0.75 estimated tax (Grand Total USD 11.06). Status Ordered, arriving Wednesday (2026-12-02). Order-scoped Your Payments transactions page reports no transactions yet; shipment, delivery, final tax and completed payment are pending."
     }
   },
   "coverage": [
@@ -39247,6 +39311,26 @@
         "amazon:112-8407113-9386631"
       ],
       "note": "Scoped to named Amazon order 112-8407113-9386631 verified in signed-in Mac Chrome Order Details, printable summary, order-scoped Your Payments transactions, and Amazon order confirmation email; no account-completeness claim."
+    },
+    {
+      "coverage_id": "coverage-7188286c97054157819317cd85fdd659",
+      "vendor": "Amazon",
+      "stream": "named sump leak-stick conformal coating order",
+      "evidence_type": "merchant_order_page",
+      "checked_at": "2026-11-29",
+      "examined_period": {
+        "start": "2026-11-29",
+        "end": "2026-11-29"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-b9e1354dc6984607a233c080e7f07e76"
+      ],
+      "order_ids": [
+        "amazon:112-5903113-6652247"
+      ],
+      "note": "Scoped to named Amazon order 112-5903113-6652247 verified in signed-in Mac Chrome Order Details and order-scoped Your Payments transactions; no account-completeness claim."
     }
   ],
   "gaps": [
@@ -39890,6 +39974,26 @@
       "sources_checked": [
         "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-11-29",
         "Amazon order confirmation email received 2026-11-29"
+      ]
+    },
+    {
+      "gap_id": "gap-ebca5652bd8a4445ad91bc4a22589838",
+      "vendor": "Amazon",
+      "purchase_ids": [
+        "pur-b9bafafdb5144a699d5736dc3fa62751"
+      ],
+      "order_ids": [
+        "amazon:112-5903113-6652247"
+      ],
+      "event_ids": [
+        "evt-731100d8da264efb889eb0e8a4d330b8"
+      ],
+      "source_ids": [
+        "src-b9e1354dc6984607a233c080e7f07e76"
+      ],
+      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-11-29 with no merchant transactions posted yet.",
+      "sources_checked": [
+        "Signed-in Amazon Order Details and order-scoped Your Payments transactions checked 2026-11-29"
       ]
     }
   ],

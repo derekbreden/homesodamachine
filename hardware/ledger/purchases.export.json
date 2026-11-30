@@ -481,6 +481,14 @@
       "purchase_id": "pur-c773642cddad412e965da1ef58bbf340"
     },
     {
+      "allocation_id": "alloc-36d86ee216e047d7ba74cebdff526be9",
+      "amount_minor": 1106,
+      "currency": "USD",
+      "event_id": "evt-731100d8da264efb889eb0e8a4d330b8",
+      "order_id": "amazon:112-5903113-6652247",
+      "purchase_id": "pur-b9bafafdb5144a699d5736dc3fa62751"
+    },
+    {
       "allocation_id": "alloc-377a9e67716244059b5f5d549d8d5aa2",
       "amount_minor": 22333,
       "currency": "USD",
@@ -3093,6 +3101,26 @@
         "src-99247c55048248cc8a6d449077266285"
       ],
       "stream": "named cold-core 304 stainless closure screw order",
+      "vendor": "Amazon"
+    },
+    {
+      "checked_at": "2026-11-29",
+      "complete_period": null,
+      "coverage": "partial",
+      "coverage_id": "coverage-7188286c97054157819317cd85fdd659",
+      "evidence_type": "merchant_order_page",
+      "examined_period": {
+        "end": "2026-11-29",
+        "start": "2026-11-29"
+      },
+      "note": "Scoped to named Amazon order 112-5903113-6652247 verified in signed-in Mac Chrome Order Details and order-scoped Your Payments transactions; no account-completeness claim.",
+      "order_ids": [
+        "amazon:112-5903113-6652247"
+      ],
+      "source_ids": [
+        "src-b9e1354dc6984607a233c080e7f07e76"
+      ],
+      "stream": "named sump leak-stick conformal coating order",
       "vendor": "Amazon"
     },
     {
@@ -7078,6 +7106,30 @@
       "unallocated_to_purchase_minor": 0,
       "vendor": "Anthropic",
       "verified_at": "2026-10-04"
+    },
+    {
+      "allocation_ids": [
+        "alloc-36d86ee216e047d7ba74cebdff526be9"
+      ],
+      "allocation_status": "all_project",
+      "amount_minor": 1106,
+      "confirmation": "expected",
+      "currency": "USD",
+      "event_date": null,
+      "event_id": "evt-731100d8da264efb889eb0e8a4d330b8",
+      "event_type": "charge",
+      "order_ids": [
+        "amazon:112-5903113-6652247"
+      ],
+      "purchase_ids": [
+        "pur-b9bafafdb5144a699d5736dc3fa62751"
+      ],
+      "source_ids": [
+        "src-b9e1354dc6984607a233c080e7f07e76"
+      ],
+      "unallocated_to_purchase_minor": 0,
+      "vendor": "Amazon",
+      "verified_at": "2026-11-29"
     },
     {
       "allocation_ids": [
@@ -11331,6 +11383,25 @@
     },
     {
       "event_ids": [
+        "evt-731100d8da264efb889eb0e8a4d330b8"
+      ],
+      "gap_id": "gap-ebca5652bd8a4445ad91bc4a22589838",
+      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-11-29 with no merchant transactions posted yet.",
+      "order_ids": [
+        "amazon:112-5903113-6652247"
+      ],
+      "purchase_ids": [
+        "pur-b9bafafdb5144a699d5736dc3fa62751"
+      ],
+      "source_ids": [
+        "src-b9e1354dc6984607a233c080e7f07e76"
+      ],
+      "sources_checked": [
+        "Signed-in Amazon Order Details and order-scoped Your Payments transactions checked 2026-11-29"
+      ]
+    },
+    {
+      "event_ids": [
         "evt-3a8544ddbe8a4823b7685b21f54c008c"
       ],
       "gap_id": "gap-f68df098e9074bbbbe65127bdb70a3a2",
@@ -11411,7 +11482,7 @@
       ]
     }
   ],
-  "input_fingerprint": "sha256:0c3a5b1fa014546d47a16fe1d0745993b8089fdea9db851d492835c0ffbd091b",
+  "input_fingerprint": "sha256:bd2843fb5c0712e167fcfef0322065561e62a6ca8f0bacd21e31bef9a87dbe48",
   "orders": [
     {
       "allocation_status": "all_project",
@@ -14383,6 +14454,25 @@
       "reference": "112-5893072-9403444",
       "source_ids": [
         "saved-amazon:112-5893072-9403444"
+      ],
+      "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
+      "event_ids": [
+        "evt-731100d8da264efb889eb0e8a4d330b8"
+      ],
+      "order_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "order_id": "amazon:112-5903113-6652247",
+      "purchase_ids": [
+        "pur-b9bafafdb5144a699d5736dc3fa62751"
+      ],
+      "reference": "112-5903113-6652247",
+      "source_ids": [
+        "src-b9e1354dc6984607a233c080e7f07e76"
       ],
       "vendor": "Amazon"
     },
@@ -47772,6 +47862,52 @@
     },
     {
       "allocation_status": "all_project",
+      "amount_evidence": "estimate",
+      "amount_minor": 1106,
+      "contributes": true,
+      "currency": "USD",
+      "delivery_date": null,
+      "description": "1DFAUL clear silicone conformal coating, 100 mL brush bottle — moisture/edge sealant for the front-bay sump leak stick (HSM-0589, pcb/leak-stick/order.md). Sold by YIXING US; $10.31 item + $0.75 estimated tax, free shipping; estimated delivery Wednesday, 2026-12-02.",
+      "event_ids": [
+        "evt-731100d8da264efb889eb0e8a4d330b8"
+      ],
+      "fulfillment": "ON-ORDER",
+      "invoice_date": null,
+      "ledger_purchase_id": "pur-b9bafafdb5144a699d5736dc3fa62751",
+      "merchant_charge_allocated_minor": 0,
+      "merchant_refund_allocated_minor": 0,
+      "order_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "order_ids": [
+        "amazon:112-5903113-6652247"
+      ],
+      "payment_evidence": "unknown",
+      "price_basis": "row_total",
+      "purchase_id": "pur-b9bafafdb5144a699d5736dc3fa62751",
+      "purpose": "consumables_materials",
+      "quantity": 1,
+      "quantity_text": "1 bottle (100 mL)",
+      "receipt_date": null,
+      "record_role": "purchase",
+      "row_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "row_date_basis": "order_date",
+      "section": "14. Soldering + small-signal electrical tools",
+      "service_period": null,
+      "source_ids": [
+        "src-b9e1354dc6984607a233c080e7f07e76"
+      ],
+      "split_charge": false,
+      "stream": "purchase",
+      "unit_amount_minor": null,
+      "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
       "amount_evidence": "legacy_unverified",
       "amount_minor": 1180,
       "contributes": true,
@@ -69828,6 +69964,22 @@
       "verified_at": "2026-10-24"
     },
     {
+      "document_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "document_type": "merchant_order_page",
+      "note": "Signed-in Mac Chrome Amazon Order Details identify quantity 1 (100 mL brush bottle) of 1DFAUL clear silicone conformal coating (B0FH22F8SB), sold by YIXING US, ordered 2026-11-29 for USD 10.31 subtotal plus USD 0.00 shipping and USD 0.75 estimated tax (Grand Total USD 11.06). Status Ordered, arriving Wednesday (2026-12-02). Order-scoped Your Payments transactions page reports no transactions yet; shipment, delivery, final tax and completed payment are pending.",
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "reference": "112-5903113-6652247",
+      "source_id": "src-b9e1354dc6984607a233c080e7f07e76",
+      "vendor": "Amazon",
+      "verified_at": "2026-11-29"
+    },
+    {
       "document_date": null,
       "document_type": "merchant_order_details",
       "note": "Signed-in Mac Chrome Order Details identify ASIN B0FBWGTW9W, quantity, placed date, project amount and explicit delivery date 2026-11-07.",
@@ -72983,7 +73135,7 @@
           "unknown_amount_ids": []
         },
         {
-          "amount_minor": 36596,
+          "amount_minor": 37702,
           "currency": "USD",
           "fulfillment": "ON-ORDER",
           "purchase_ids": [
@@ -72991,6 +73143,7 @@
             "pur-301d68520c0d4f8bacf53735dcc47bd3",
             "pur-4eaf76e6557740d7b0e85e0be8664f71",
             "pur-5caf48bbb5b44f2bbac11f37b1608ead",
+            "pur-b9bafafdb5144a699d5736dc3fa62751",
             "pur-dbc71b375de04d3ea5faf605fd2d6f54",
             "pur-e6ed1077c0d343a98f43eff9a558103a",
             "pur-e7c4895c90354218bfaca6447544cc4c"
@@ -73015,6 +73168,7 @@
         "pur-4eaf76e6557740d7b0e85e0be8664f71",
         "pur-5caf48bbb5b44f2bbac11f37b1608ead",
         "pur-b6c01a5b012340fc888139c1070dc054",
+        "pur-b9bafafdb5144a699d5736dc3fa62751",
         "pur-c887374045604177851c4a81cc779f0e",
         "pur-dbc71b375de04d3ea5faf605fd2d6f54",
         "pur-e6ed1077c0d343a98f43eff9a558103a",
@@ -73032,6 +73186,7 @@
         "evt-4fd5e400299c4ee6ac80dde60ce9e9fa",
         "evt-5855ab6b917c4163aa3ef12f1b1d8d75",
         "evt-5fddb80e882c4533bf9042d5a74088cc",
+        "evt-731100d8da264efb889eb0e8a4d330b8",
         "evt-8733331cccaa40d2b47ffde578a9bcd0",
         "evt-95d9935a302643fdb1fa901b9d6b7c1d",
         "evt-a3c8a2e1a259405e85d14c27817deb58",
@@ -73414,6 +73569,7 @@
             "evt-66df2a83d9084e9d984fb5305fa95c49",
             "evt-6717a43cd68d4f1d80ba7a21e90df127",
             "evt-69d186cf3c4c436788b6706105b50532",
+            "evt-731100d8da264efb889eb0e8a4d330b8",
             "evt-81bd30c2e599483b94ba3150fdc59781",
             "evt-8733331cccaa40d2b47ffde578a9bcd0",
             "evt-88d09a48acef421f95613ba1f60d2f08",
@@ -74155,7 +74311,7 @@
         },
         {
           "currency": "USD",
-          "estimate_minor": 64450,
+          "estimate_minor": 65556,
           "evidence_scope": "retrieved_records_only",
           "final_vendor_amount_minor": 97151,
           "legacy_unverified_minor": 0,
@@ -74189,6 +74345,7 @@
             "pur-9a08e76abb825705aff0991b6c1bf389",
             "pur-9fe3b15945c3487da36214f92b80f9ee",
             "pur-a9aeeb7107e24ef68654ee86aa1fbe14",
+            "pur-b9bafafdb5144a699d5736dc3fa62751",
             "pur-c421deec9a2f4c7b868ae95b9e1499c1",
             "pur-c692f77e911c4e6fa40da3baf52ca7bd",
             "pur-cdb4735a3b244438a2d4e72bf5b582e7",
@@ -74202,7 +74359,7 @@
             "pur-fcd44116a7094087b680a7ae1ffd83af",
             "pur-fd0447880897405fb697a1c430b6bba0"
           ],
-          "total_minor": 161601,
+          "total_minor": 162707,
           "unknown_amount_ids": []
         },
         {
@@ -74224,7 +74381,7 @@
           "purpose": "components"
         },
         {
-          "amount_minor": 665416,
+          "amount_minor": 666522,
           "currency": "USD",
           "purpose": "consumables_materials"
         },
@@ -74257,10 +74414,10 @@
       "totals": [
         {
           "currency": "USD",
-          "estimate_minor": 282623,
+          "estimate_minor": 283729,
           "final_vendor_amount_minor": 2973765,
           "legacy_unverified_minor": 1898308,
-          "total_minor": 5154696
+          "total_minor": 5155802
         }
       ],
       "undated_unallocated": [
@@ -74428,6 +74585,7 @@
         "gap-d7417370fcd74c91a67a61308fd257a0",
         "gap-db00dcee3cd44f43be7acdc9cf7ce3d8",
         "gap-ea9234a1f7fe467ba032c78c31fe270e",
+        "gap-ebca5652bd8a4445ad91bc4a22589838",
         "gap-f68df098e9074bbbbe65127bdb70a3a2",
         "gap-f83ff884543e4158ac775f607e2c1fe3",
         "gap-f92babc0f56f4a308d3b38afb2902889",
@@ -74437,11 +74595,11 @@
       "by_currency": [
         {
           "currency": "USD",
-          "estimated_purchase_minor": 282623,
+          "estimated_purchase_minor": 283729,
           "legacy_unverified_purchase_minor": 1898308,
           "order_only_charge_allocation_minor": 6561,
           "partial_charge_purchase_minor": 0,
-          "purchases_without_merchant_charge_minor": 2496050,
+          "purchases_without_merchant_charge_minor": 2497156,
           "undated_charge_minor": 563952,
           "undated_refund_minor": 0,
           "undated_unallocated_purchase_minor": 1015275,
@@ -74479,6 +74637,7 @@
         "pur-9a08e76abb825705aff0991b6c1bf389",
         "pur-a667e3ee975c42218852bc7b225d75a8",
         "pur-b03a2dd1d7054c408d12d07ac3eaa1ec",
+        "pur-b9bafafdb5144a699d5736dc3fa62751",
         "pur-c421deec9a2f4c7b868ae95b9e1499c1",
         "pur-c692f77e911c4e6fa40da3baf52ca7bd",
         "pur-cdb4735a3b244438a2d4e72bf5b582e7",
@@ -74544,6 +74703,7 @@
         "coverage-6e94055bf3074d6eb35fed6a91a4a83a",
         "coverage-6ef6cf03f4f84bfbb645acce4d20418b",
         "coverage-6f09f0ecac974e95b9a132a416090dae",
+        "coverage-7188286c97054157819317cd85fdd659",
         "coverage-73c6e929ef054d8e8dd93989f037bd69",
         "coverage-76a3b357443d4aea9b4407572b138808",
         "coverage-78a9ed2f481043abade203167e2c5d18",
@@ -75477,6 +75637,7 @@
         "pur-b86a89ee080e491c901fb20e4ea4f353",
         "pur-b99113ad03d64fe5949323da4e824b1d",
         "pur-b9a4769ab999431fbe6835c337413839",
+        "pur-b9bafafdb5144a699d5736dc3fa62751",
         "pur-ba37925f40834a1ba912ff3579fabe98",
         "pur-bac58e8d11b645d5b6bc926f4a20c99c",
         "pur-bac9194045da4b729039b68e0a04aac4",
@@ -75644,6 +75805,7 @@
         "evt-66df2a83d9084e9d984fb5305fa95c49",
         "evt-6717a43cd68d4f1d80ba7a21e90df127",
         "evt-69d186cf3c4c436788b6706105b50532",
+        "evt-731100d8da264efb889eb0e8a4d330b8",
         "evt-81bd30c2e599483b94ba3150fdc59781",
         "evt-8733331cccaa40d2b47ffde578a9bcd0",
         "evt-88d09a48acef421f95613ba1f60d2f08",
@@ -75797,7 +75959,7 @@
   "validation": {
     "errors": [],
     "warnings": [
-      "28 authored evidence gap(s) remain",
+      "29 authored evidence gap(s) remain",
       "coverage-008d521abab24498bf9db4a8c5993e38: evidence coverage is unknown",
       "coverage-013f6586dbf840c8836ae7289d9827b3: evidence coverage is partial",
       "coverage-07575d26f1b2453ba683076fe7b7fa9c: evidence coverage is partial",
@@ -75847,6 +76009,7 @@
       "coverage-6e94055bf3074d6eb35fed6a91a4a83a: evidence coverage is partial",
       "coverage-6ef6cf03f4f84bfbb645acce4d20418b: evidence coverage is partial",
       "coverage-6f09f0ecac974e95b9a132a416090dae: evidence coverage is partial",
+      "coverage-7188286c97054157819317cd85fdd659: evidence coverage is partial",
       "coverage-73c6e929ef054d8e8dd93989f037bd69: evidence coverage is partial",
       "coverage-76a3b357443d4aea9b4407572b138808: evidence coverage is partial",
       "coverage-78a9ed2f481043abade203167e2c5d18: evidence coverage is unknown",
@@ -75922,7 +76085,7 @@
       "coverage-fee7edc5545c4ce58fba854587790eb4: evidence coverage is partial",
       "Legacy order 112-0019658-3684217: row valuation USD 139.80, preserved project invoice USD 139.81; historical allocation residual USD +0.01. Original prices retained; no balancing payment invented.",
       "Legacy order 112-0066205-0960237: row valuation USD 423.94, preserved project invoice USD 423.95; historical allocation residual USD +0.01. Original prices retained; no balancing payment invented.",
-      "35 legacy named order(s) lack an exact invoice allocation check",
+      "36 legacy named order(s) lack an exact invoice allocation check",
       "1 ON-ORDER purchase(s) older than 45 days require fulfillment evidence",
       "1 preserved potentially project order(s) have no named Markdown row"
     ]

@@ -681,6 +681,7 @@ Bench soldering capability for through-hole, wire-to-pad (pogo pin leads), and g
 | <!--purchase:pur-bac9194045da4b729039b68e0a04aac4--> Hakko FR-301 portable desoldering tool, 140 W — self-contained heated hollow nozzle + motorized vacuum pump, trigger-actuated; clears solder-blocked plated through-holes in one pull. Bought after braid/manual wicking couldn't clear the plated barrels on the pre-soldered MCP23017 GPIO + L298N control headers during the Dupont→JST migration | [B07BKSLLG9](https://www.amazon.com/dp/B07BKSLLG9) | 1 | $225.20 | 112-8278354-1449064 | 2026-06-14 | 2026-06-15 | ACQUIRED |
 | <!--purchase:pur-5372b0c6d4fd4f98a02d371fb1c2ea0a--> No-clean lead-free rosin solder flux paste, 4-pack 10cc syringes w/ assorted blunt dispensing tips — needle-tip paste flux for SMD/wire-to-pad rework; the dispensing-syringe form the jarred §14 8341 lacks | [B0GGQNNF98](https://www.amazon.com/dp/B0GGQNNF98) | 1 (4 syringes) | $13.93 | 112-4685860-9927453 | 2026-06-17 | 2026-06-18 | ACQUIRED |
 | <!--purchase:pur-9835cb05727440fa98029e6134ffd627--> CNCKitchen USA order #CNC3278 — **Installation Tips SET+ Adapter compatible with 900M & T18** (T18 adapter with a male M5 thread + M2–M8 straight insert tips) + **90° Installation Tip for Tricky Places, Full Set M2 to M8** — right-angle insert tips for the FX-888D. The 90° M3 presses the 17 M3 inserts on back-top's +X wall bosses from inside the box, with the iron parallel to the wall. The 90° tips' female M5 threads need this adapter; the B0CS662NVK kit's adapter takes male-stud tips | [tip set + adapter](https://cnckitchenus.store/products/soldering-tips-set-adapter-compatible-with-900m-t18-e-g-hakko), [90° tips](https://cnckitchenus.store/products/installation-tips-kopie) | 2 line items | $55.79 | CNC3278 | 2026-10-11 | 2026-10-15 | ACQUIRED (FedEx delivery 2026-10-15. Merchandise by line: tip set + adapter $19.90; 90° full set $23.90 — $43.80 merchandise + $11.99 shipping + $0.00 tax. Gmail order confirmation verified 2026-10-11) |
+| <!--purchase:pur-b9bafafdb5144a699d5736dc3fa62751--> 1DFAUL clear silicone conformal coating, 100 mL brush bottle — moisture/edge sealant for the front-bay sump leak stick (`HSM-0589`, [`pcb/leak-stick/order.md`](/hardware/pcb/leak-stick/order.md)). Sold by YIXING US; $10.31 item + $0.75 estimated tax, free shipping; estimated delivery Wednesday, 2026-12-02. | [B0FH22F8SB](https://www.amazon.com/dp/B0FH22F8SB) | 1 bottle (100 mL) | $11.06 | 112-5903113-6652247 | 2026-11-29 | — | ON-ORDER |
 
 ## 15. 3D printing equipment and filaments (Bambu Lab direct)
 
@@ -880,17 +881,17 @@ Printed copies of the [install guide](/hardware/install-guide/README.md). Lulu o
 | Acquired hardware valuation — includes replaced/returned originals | [$44,006.99](LEDGER_ACQUIRED_HW) |
 | Engineering services (§18) | [$7,120.94](LEDGER_LABOR) |
 | Acquired procurement valuation (combined) | [$51,127.93](LEDGER_ACQUIRED_COMBINED) |
-| ON-ORDER | [$365.96](LEDGER_ON_ORDER) |
+| ON-ORDER | [$377.02](LEDGER_ON_ORDER) |
 | MISSING — not in hand | [$53.07](LEDGER_MISSING) |
 | LIKELY-TO-BUY | $0.00 |
-| **Recorded procurement valuation — includes commitments** | [$51,546.96](LEDGER_GRAND_TOTAL) |
+| **Recorded procurement valuation — includes commitments** | [$51,558.02](LEDGER_GRAND_TOTAL) |
 
 Price evidence within the procurement valuation:
 
 | Amount basis | USD |
 |---|---|
 | Final vendor amounts | [$29,737.65](LEDGER_FINAL_VENDOR) |
-| Estimated amounts | [$2,826.23](LEDGER_ESTIMATES) |
+| Estimated amounts | [$2,837.29](LEDGER_ESTIMATES) |
 | Legacy / unverified amounts | [$18,983.08](LEDGER_LEGACY_UNVERIFIED) |
 
 Merchant-evidenced payments (project shares; includes the undated bucket):
