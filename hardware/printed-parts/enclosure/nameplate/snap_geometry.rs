@@ -106,6 +106,16 @@ fn corbelled_lower_edge(profile: Profile, face_y: f64, end_y: f64) -> Result<Sol
 pub fn cylinder_y(x: f64, z: f64, r: f64, y0: f64, y1: f64) -> Result<Solid> {
     xz(Profile::new(Loop::circle(v2(x, z), r)), y0, y1)
 }
+/// An interior insert host projecting fore from the rear wall, corbelled upward at 45° so its
+/// initial courses grow off the wall in the ceiling-down print.
+fn corbelled_boss_y(x: f64, z: f64, r: f64, y0: f64, y1: f64) -> Result<Solid> {
+    let profile = Profile::new(Loop::circle(v2(x, z), r));
+    let plane = Plane::XZ.at(v3(0., y0, 0.));
+    let depth = y1 - y0;
+    let cyl = plane.extrude(&profile, -depth)?;
+    let corbel = Solid::extrude(&profile.place(&plane), plane.z, v3(0., depth, depth * CORBEL_RISE_PER_DEPTH))?;
+    cyl.union(&corbel)
+}
 pub fn snap_plate_cuts(n: &Snap) -> Result<Solid> {
     let mut cuts = vec![];
     for (x, z) in n.stations() {
@@ -140,9 +150,9 @@ pub fn snap_receiver_stock(n: &Snap) -> Result<Solid> {
         v2(t + 1., face_top - CORBEL_RISE_PER_DEPTH),
     ]), 2. * n.frame_width)?;
     let mut parts = vec![frame.union(&crown)?.cut(&relief)?];
-    // The insert lands continue into the cold core's closed clearance recesses.
+    // The insert lands grow off the rear wall on 45° corbels and enter the cold core's closed recesses.
     for (x, z) in n.stations() {
-        parts.push(cylinder_y(x, z, n.insert_stock_radius,
+        parts.push(corbelled_boss_y(x, z, n.insert_stock_radius,
             n.insert_stock_rear, n.floor_rear + 0.1)?);
     }
     Solid::union_all(&parts)

@@ -36,9 +36,10 @@ from outside the assembled machine.
 
 The plate bears on its flat back. Its lower rear bevel follows the receiver
 mouth's corbel. The insert fronts finish flush with the seat. Each blind land
-retains stock behind the screw tip and enters a matching closed recess in the
-cold-core casing. The recesses preserve the foam cavity's closed wall and grow
-on corbelled undersides. The adjacent core clamp follows its shared station.
+grows off the rear wall on a 45° ceiling-down corbel, retains 3.0 mm of stock
+behind the screw tip, and enters a matching closed recess in the cold-core
+casing. The shell recesses carry matching 45° corbel roofs inside closed walls
+that grow on corbelled undersides. The adjacent core clamp follows its shared station.
 
 [`snap_dimensions.rs`](snap_dimensions.rs) supplies the shared mount record;
 [`snap_geometry.rs`](snap_geometry.rs) cuts the plate, receiver and separate

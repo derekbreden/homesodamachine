@@ -1,0 +1,16 @@
+{
+  "reported_date": "2026-11-29",
+  "reported_by": "Derek",
+  "original_quote": "These (close up) did not print well and should have been chamfered/corbeled, please fix them and tell me if our repo guides agents well enough already to avoid this in the future, with relevant instructions under the relevant conditions/circumstances not spammed to every agent always.",
+  "observation": "The two upper rear nameplate insert hosts (X-70.4 and X-12.4 at Z255.20, printed ceiling-down with manual painted supports) protruded 2.06 mm fore from the Y462.30 rear wall as uncorbeled horizontal Ø12 mm cylinders, causing sagging/drooping loops along their initial +Z outer arcs. In addition, core_fit_pocket ran after nameplate_receiver and sliced off the bottom 4.45 mm of both upper hosts (leaving a thin slit into the bottom 0.45 mm of each Ø4.0 mm pilot at Z253.65) and erased both lower insert hosts completely (leaving open Ø4.0 mm through-holes through a 4.39 mm wall at Z186.30 for 5.7 mm inserts).",
+  "printer": "Mark1",
+  "printer_task_id": "1496124068",
+  "launch_record": "../print-job.json",
+  "photos": [
+    "nameplate-hosts-closeup.jpg",
+    "rear-wall-nameplate-zone.jpg",
+    "back-top-interior.jpg"
+  ],
+  "bed_type": "Textured PEI Plate",
+  "material": "Polymaker Fiberon PET-GF15, black"
+}

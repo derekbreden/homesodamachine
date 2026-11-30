@@ -29,8 +29,8 @@ clearance depths. The casing wall remains continuous behind the host webs.
 
 The upper screws reach 97.6 mm beyond the insert mouth. The lower screws reach 96.75 mm in the nominal sliding position. Their heads seat at appliance Z−0.85 in printed Ø9 × 5.15 mm counterbores. Both enclosure floors are 8.05 mm across the footprint, with 2.90 mm of stock behind the heads. Seven screws pass through the rear quadrant and three through the front. All ten accept a 4 mm hex driver from below.
 
-The rear nameplate's two lower insert hosts dip into the shell's rear wall. Each takes a
-recess from outside, and a corbelled wall closes it off from the foam
+The rear nameplate's two lower corbelled insert hosts dip into the shell's rear wall. Each takes a
+recess with a matching 45° roof from outside, and a corbelled wall closes it off from the foam
 ([`nameplate_clearance.rs`](../nameplate_clearance.rs)). The closing walls are casing
 stock that every passage is cut through. The west one ends beside the rear west screw
 host and runs on into it, so its inner face meets the host's round.

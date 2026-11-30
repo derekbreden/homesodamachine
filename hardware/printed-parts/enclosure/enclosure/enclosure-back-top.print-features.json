@@ -491,7 +491,7 @@
       "name": "wiring-junction-pump-positive insertion pocket aft gripping cheek"
     }
   ],
-  "source_stl_sha256": "aa94e7c8eae8c41f83357e1d6b0870363c11b7c5771344338e62a8284e080e13",
+  "source_stl_sha256": "a9efa795a8cc2d33a4975f8f3c6eca3cf6ad368c47e34e5b3406871c67186100",
   "support_free_regions": [
     {
       "blocking_bounds_source_mm": [

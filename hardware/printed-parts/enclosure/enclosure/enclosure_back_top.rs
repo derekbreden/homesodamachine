@@ -338,6 +338,9 @@ fn pipeline(g: &mut Graph, k: &Build) -> Shape {
     piece = g.scoped("y-joint-fasteners", "Front-back joint screw stations", &[], |g| y_stacks(g, piece, inner, k.silhouette, y_joint, q, None));
     let lands = rear::seam_lands(g);
     piece = g.scoped("joint-fit-reliefs", "Joint fit reliefs", &[], |g| seam_fit_reliefs(g, piece, b, q, &lands));
+    // Apply the nameplate receiver after the cold-core relief so its four corbelled blind insert
+    // hosts remain whole and enter the core's closed clearance recesses.
+    piece = g.scoped("identification-mounts", "Nameplate and connector label mounts", &["nameplate"], |g| rear::nameplate_receiver(g, piece));
     RearAlignment::new(y_joint, zj).upper(g, piece)
 }
 

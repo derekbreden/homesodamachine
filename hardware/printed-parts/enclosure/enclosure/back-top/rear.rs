@@ -93,9 +93,7 @@ pub fn apply(g: &mut Graph, mut piece: Shape, b: &Box, keep_clear: Option<Shape>
     }
     let tips = g.scoped("receiver-catch-pockets", "Snap receiver catch pockets", &[], crate::supports::tip_clearances);
     piece = g.cut(piece, &tips);
-    // Integral seats share this wall; clear the complete blind pilots after their stock joins.
-    let plate_cuts = nameplate_cuts(g);
-    let piece = g.cut(piece, &[plate_cuts]);
+    // Integral seats share this wall; keep the inlet openings clear after their stock joins.
     g.cut(piece, &inlet)
 }
 
@@ -393,9 +391,9 @@ fn snap() -> Rc<Snap> {
     )))
 }
 
-/// The nameplate's four-screw receiver on the rear face: its frame stock fused, its mouth and
-/// insert pilots cut, with the plate's back at its seat.
-fn nameplate_receiver(g: &mut Graph, piece: Shape) -> Shape {
+/// The nameplate's four-screw receiver on the rear face: its frame stock and corbelled blind
+/// insert hosts fused, then its mouth and insert pilots cut, with the plate's back at its seat.
+pub fn nameplate_receiver(g: &mut Graph, piece: Shape) -> Shape {
     let s = snap();
     let p = &layout().rear_identification.nameplate;
     let shift = [p.center_x_mm, p.face_y_mm - s.thick, p.center_z_mm];
@@ -435,7 +433,7 @@ pub fn receiver_field(g: &mut Graph) -> Shape {
     nameplate_receiver(g, empty)
 }
 
-/// One open channel per column, its side rails and their roots, and the nameplate's receiver.
+/// One open channel per column, its side rails and their roots.
 fn identify(g: &mut Graph, mut piece: Shape, b: &Box) -> Shape {
     let lips = rail_bounds();
     for (index, mut channel) in label_channels().into_iter().enumerate() {
@@ -461,7 +459,7 @@ fn identify(g: &mut Graph, mut piece: Shape, b: &Box) -> Shape {
         let rail = g.box_(rail);
         piece = g.union(piece, &[rail]);
     }
-    nameplate_receiver(g, piece)
+    piece
 }
 
 /// One mounting hole the wall carries an insert boss for: the hole, the insert's face behind

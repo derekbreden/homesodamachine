@@ -28,6 +28,8 @@ pub fn clearances(envelope: &Solid, local: fn([f64; 3]) -> [f64; 3]) -> Result<V
     let radius = n["insert_stock_radius"].as_f64().unwrap() + catalog::running();
     let wall = core::OUTER_SHELL_WALL;
     let depth = rear - (floor - wall);
+    let rise = rear - floor;
+    let span = rear + 1. - floor;
     let peak = std::f64::consts::SQRT_2;
     let mut found = vec![];
     for station in n["stations"].as_array().unwrap() {
@@ -36,14 +38,18 @@ pub fn clearances(envelope: &Solid, local: fn([f64; 3]) -> [f64; 3]) -> Result<V
         let stock = Plane::YZ.at(v3(x - radius - wall, 0., 0.)).extrude(&Profile::polygon(&[
             v2(rear + 0.1, z - radius - wall - depth),
             v2(floor - wall, z - radius - wall),
-            v2(floor - wall, z + peak * (radius + wall)),
-            v2(rear + 0.1, z + peak * (radius + wall)),
+            v2(floor - wall, z + peak * (radius + wall) + rise),
+            v2(rear + 0.1, z + peak * (radius + wall) + rise),
         ]), 2. * (radius + wall))?.transformed(&frame).intersect(envelope)?;
-        let pocket = Plane::XZ.at(v3(0., rear + 1., 0.)).extrude(&Profile::polygon(&[
+        let gable = Profile::polygon(&[
             v2(x - radius, z - radius), v2(x + radius, z - radius),
             v2(x + radius, z + radius * (peak - 1.)), v2(x, z + peak * radius),
             v2(x - radius, z + radius * (peak - 1.)),
-        ]), rear + 1. - floor)?.transformed(&frame);
+        ]);
+        let straight = Plane::XZ.at(v3(0., rear + 1., 0.)).extrude(&gable, span)?;
+        let plane = Plane::XZ.at(v3(0., floor, 0.));
+        let corbel = Solid::extrude(&gable.place(&plane), plane.z, v3(0., span, span))?;
+        let pocket = straight.union(&corbel)?.transformed(&frame);
         let p = pocket.bounds();
         let e = envelope.bounds();
         if p.min.x >= e.max.x || p.max.x <= e.min.x

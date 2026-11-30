@@ -232,13 +232,14 @@ fn main() -> Result<()> {
     let plate = &read(ABOVE_CORE)?["rear_identification"]["nameplate"];
     let number = |v: &Value, key: &str| v[key].as_f64().with_context(|| format!("no {key}"));
     let (thick, radius) = (number(nameplate, "thick")?, number(nameplate, "insert_stock_radius")?);
+    let corbel_rise = number(nameplate, "floor_rear")? - number(nameplate, "insert_stock_rear")?;
     let back = number(plate, "face_y_mm")? - thick;
     for (n, station) in nameplate["stations"].as_array().into_iter().flatten().enumerate() {
         let [dx, dz]: [f64; 2] = floats(station).try_into().map_err(|_| anyhow::anyhow!("a nameplate station"))?;
         let (x, z) = (number(plate, "center_x_mm")? + dx, number(plate, "center_z_mm")? + dz);
         regions.add("back-top", &format!("Nameplate insert land and rear wall root {}", n + 1),
                     [x - radius, x + radius, b.inner[3].min(back + number(nameplate, "pilot_rear")? - number(nameplate, "floor_stock")?),
-                     back + thick, z - radius, z + radius]);
+                     back + thick, z - radius, z + radius + corbel_rise]);
     }
     let seat = funnel::seat_z(&b.outer);
     for row in funnel::fasteners(&b.inner, b.pack.funnel, seat).filter(|row| row.side > 0.0) {
