@@ -23,6 +23,7 @@ import { mountChangesRoutes } from "./lib/changes.js";
 import { mountLatestRoutes } from "./lib/latest.js";
 import { mountSearchRoutes } from "./lib/search-routes.js";
 import { mountStyleGuideRoutes } from "./lib/style-guide.js";
+import { mountNotFoundHandler } from "./lib/not-found.js";
 import { mountFirmwareRoutes } from "./lib/firmware.js";
 import { mountEvents } from "./lib/events.js";
 import { mountCloudPush } from "./lib/cloud-push.js";
@@ -292,6 +293,7 @@ export async function start({
   app.get("/vendor/meshoptimizer/LICENSE.md", (_req, res) =>
     res.type("text/plain").sendFile(path.join(path.dirname(simplifier), "LICENSE.md")));
   app.use(express.static(LANDING_PUBLIC));
+  mountNotFoundHandler(app);
 
   // Published files reach the viewer as the running site adopts their pointer file.
   if (deployed) mountArtifactsLive(app, { broadcast, setRecent, commit });
