@@ -61,6 +61,17 @@ export const SIMULATIONS = [
     ],
   },
   {
+    id: "lid-watershed",
+    title: "Above-core lid watershed & flood routing",
+    shortTitle: "Lid watershed flow",
+    kind: "mesh",
+    summary: "2D shallow-water flow rasterized directly on the published cold-core lid mesh: chamfered troughs, PCB cofferdam berm, front scupper choke, and cabinet tilt.",
+    parts: [
+      { id: "HSM-0020", role: "Chamfered watershed deck, PCB berm & front scupper", camera: "deck", scenario: "slow_weep" },
+      { id: "HSM-0081", role: "Side-lane eave clearance during lid overflow", camera: "west_eave", scenario: "fitting_burst" },
+    ],
+  },
+  {
     id: "condensation",
     title: "Under-sink condensation & dew point",
     shortTitle: "Condensation & dew point",
@@ -83,6 +94,18 @@ export const SIMULATIONS = [
       { id: "HSM-0455", role: "2.0 mm curved PET-GF pump snap cap", camera: "pump_cap", scenario: "pump_cap" },
       { id: "HSM-0020", role: "Cold-core lid 45° snap receivers", camera: "pump_cap", scenario: "pump_cap" },
       { id: "HSM-0096", role: "Bowed-side faucet display cover", camera: "display_cover", scenario: "display_cover" },
+    ],
+  },
+  {
+    id: "floor-drainage",
+    title: "Scupper fall, floor basin & leak-stick trip",
+    shortTitle: "Floor basin & leak trip",
+    kind: "mesh",
+    summary: "246 mm scupper drop onto the 45° TPU aft wiper, 2D shallow-water flow on the published floor-liner mesh, post-collar margin, and HSM-0589 capacitive trip.",
+    parts: [
+      { id: "HSM-0590", role: "TPU 90A basin slopes, 45° aft wiper & post collars", camera: "basin", scenario: "scupper_drip" },
+      { id: "HSM-0589", role: "Sealed capacitive comb immersion & 0.55 alarm trip", camera: "sump", scenario: "scupper_drip" },
+      { id: "HSM-0078", role: "Front-bay liner pocket & compressor post-bore margin", camera: "basin", scenario: "under_comp_tilt" },
     ],
   },
 ];

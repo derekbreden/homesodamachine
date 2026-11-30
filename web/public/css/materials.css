@@ -690,6 +690,11 @@
 }
 .sim-param-top strong { font-family: ui-monospace, monospace; color: var(--text); font-variant-numeric: tabular-nums; }
 .sim-param input[type="range"] { width: 100%; accent-color: var(--brand-orange); cursor: pointer; }
+.sim-param-select {
+  width: 100%; min-height: 30px; padding: 4px 8px;
+  border: 1px solid var(--border); border-radius: 5px;
+  background: var(--bg); color: var(--text); font: 500 .76rem/1.25 var(--font-sans);
+}
 .sim-facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: .71rem; color: var(--text-2); }
 .sim-facts li { display: flex; justify-content: space-between; gap: 8px; padding-top: 3px; border-top: 1px dashed color-mix(in srgb, var(--border) 45%, transparent); }
 .sim-facts li span:last-child { font-family: ui-monospace, monospace; color: var(--text); text-align: right; }

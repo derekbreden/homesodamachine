@@ -20,6 +20,8 @@ const MODULE_MAP = {
   "refill-chill": "./sims/refill-chill.js",
   "condensation": "./sims/condensation.js",
   "snap-strain": "./sims/snap-strain.js",
+  "lid-watershed": "./sims/lid-watershed.js",
+  "floor-drainage": "./sims/floor-drainage.js",
 };
 
 export function mountMaterialSim(wrapper, material, entries, catalog, initialOptions = {}) {
@@ -279,6 +281,21 @@ export function mountMaterialSim(wrapper, material, entries, catalog, initialOpt
         }
         continue;
       }
+      if (def.type === "select") {
+        const row = el("label", "sim-param");
+        const top = el("span", "sim-param-top");
+        top.append(document.createTextNode(def.label));
+        const select = el("select", "sim-param-select");
+        for (const opt of def.options || []) select.add(new Option(opt.label, opt.value));
+        select.value = String(paramValues[def.id] ?? "");
+        select.addEventListener("change", () => {
+          paramValues[def.id] = select.value;
+          recompute();
+        });
+        row.append(top, select);
+        paramList.append(row);
+        continue;
+      }
       const row = el("label", "sim-param");
       const top = el("span", "sim-param-top");
       const valText = el("strong", "", def.format ? def.format(paramValues[def.id]) : String(paramValues[def.id]));
@@ -412,15 +429,20 @@ export function mountMaterialSim(wrapper, material, entries, catalog, initialOpt
       scene.add(simRoot);
       activeInstance = instance;
 
-      // Initialize parameters
+      // Initialize parameters & apply scenario-specific defaults when declared
       paramValues = {};
-      for (const p of instance.params || []) paramValues[p.id] = p.value;
-      renderParams(instance.params || []);
+      for (const p of instance.params || []) paramValues[p.id] = p.value !== undefined ? p.value : p.default;
 
       // Scenarios
       scenarioSeg.replaceChildren();
       const wantedScen = scenario || entry.binding.scenario || instance.scenarios[0].id;
       activeScenario = instance.scenarios.some((s) => s.id === wantedScen) ? wantedScen : instance.scenarios[0].id;
+      const applyScenarioDefaults = (scId) => {
+        const scObj = instance.scenarios.find((s) => s.id === scId);
+        if (scObj?.defaults) Object.assign(paramValues, scObj.defaults);
+        renderParams(instance.params || []);
+      };
+      applyScenarioDefaults(activeScenario);
       for (const sc of instance.scenarios) {
         const btn = el("button", "", sc.label);
         btn.type = "button";
@@ -429,6 +451,7 @@ export function mountMaterialSim(wrapper, material, entries, catalog, initialOpt
         btn.addEventListener("click", () => {
           activeScenario = sc.id;
           for (const b of scenarioSeg.children) b.setAttribute("aria-pressed", String(b.dataset.scenario === sc.id));
+          applyScenarioDefaults(sc.id);
           progress = 0;
           scrub.value = "0";
           recompute();

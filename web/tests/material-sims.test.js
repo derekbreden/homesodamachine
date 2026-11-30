@@ -23,9 +23,14 @@ test("every simulation binding names a real material in the catalog", () => {
 
 test("multi-event parts expose every attached simulation with part-specific defaults", () => {
   const backTop = simsForMaterial("HSM-0081");
-  assert.deepEqual(backTop.map((e) => e.sim.id).sort(), ["condensation", "drop-carry", "vk-hammer"]);
+  assert.deepEqual(backTop.map((e) => e.sim.id).sort(), ["condensation", "drop-carry", "lid-watershed", "vk-hammer"]);
   const lid = simsForMaterial("HSM-0020");
-  assert.deepEqual(lid.map((e) => e.sim.id).sort(), ["condensation", "snap-strain"]);
+  assert.deepEqual(lid.map((e) => e.sim.id).sort(), ["condensation", "lid-watershed", "snap-strain"]);
+  const liner = simsForMaterial("HSM-0590");
+  assert.deepEqual(liner.map((e) => e.sim.id), ["floor-drainage"]);
+  const stick = simsForMaterial("HSM-0589");
+  assert.deepEqual(stick.map((e) => e.sim.id), ["floor-drainage"]);
+  assert.equal(stick[0].binding.camera, "sump");
   const vk = simsForMaterial("HSM-0042");
   assert.equal(vk.length, 1);
   assert.equal(vk[0].binding.camera, "valve");

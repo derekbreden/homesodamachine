@@ -64,13 +64,32 @@ test("multi-event cold-core lid loads real CAD condensation map and switches to 
   const { page, errors } = await openSimPage("/parts#material:HSM-0020?view=sim&sim=condensation", "condensation");
   try {
     const options = await page.$$eval(".sim-event-select option", (els) => els.map((o) => o.value));
-    assert.deepEqual(options.sort(), ["condensation", "snap-strain"]);
+    assert.deepEqual(options.sort(), ["condensation", "lid-watershed", "snap-strain"]);
     await page.select(".sim-event-select", "snap-strain");
     await page.waitForFunction(() => document.querySelector(".material-sim-view")?.dataset.sim === "snap-strain"
       && document.querySelector(".material-sim-view")?.dataset.ready === "true", { timeout: 30_000 });
     assert.deepEqual(errors, []);
   } finally {
     await page.close();
+  }
+});
+
+test("drainage fluid sims rasterize real lid and TPU floor-liner CAD meshes cleanly", async () => {
+  for (const [url, sim, scenarioClick] of [
+    ["/parts#material:HSM-0020?view=sim", "lid-watershed", "fitting_burst"],
+    ["/parts#material:HSM-0590?view=sim", "floor-drainage", "under_comp_tilt"],
+    ["/parts#material:HSM-0589?view=sim", "floor-drainage", "scupper_surge"],
+  ]) {
+    const { page, errors } = await openSimPage(url, sim);
+    try {
+      const kpiCount = await page.$$eval(".sim-kpi", (els) => els.length);
+      assert.equal(kpiCount, 4, `${sim} should render 4 KPIs`);
+      await page.click(`.sim-seg button[data-scenario="${scenarioClick}"]`);
+      await page.waitForFunction((sc) => location.hash.includes(`case=${sc}`), {}, scenarioClick);
+      assert.deepEqual(errors, [], `${sim} had console/page errors`);
+    } finally {
+      await page.close();
+    }
   }
 });
 
