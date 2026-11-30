@@ -14,8 +14,9 @@
 //! Two vertical support-free C-rails rise straight from the sump floor to hold the leak-stick
 //! PCBA (`HSM-0589`) on `0.30 mm` stand-off ledges at `Z = -2.88`.
 use crate::catalog::running;
-use crate::handholds::{band_x, handhold_y};
+use crate::handholds::{band_x, handhold_backing_end, handhold_y};
 use crate::plan::{Graph, Op, P2, Shape};
+use crate::quadrant::Y;
 use crate::shapes::rounded_prism;
 use crate::shell;
 use crate::spec::Box;
@@ -305,10 +306,14 @@ pub fn front_bottom_drainage_basin(g: &mut Graph, mut piece: Shape, b: &Box) -> 
     let ramps = g.intersect(ramps_raw, &[add_mask]);
     piece = g.union(piece, &[ramps]);
 
-    // Raise the 0.55 mm moat between each `core_stops` pocket wall and `core_floor` flush to
-    // `core_floor.top` (+2.05, still 0.35 mm below `foam-shell` at Z +2.40) so no deep hairline
-    // slot traps runoff behind the core stops.
+    // Raise the 0.55 mm moat between each `core_stops` pocket wall, the handhold inner wall
+    // (`|X| = 90.75`), and `core_floor` (`|X| = 90.20`) flush to `core_floor.top` (+2.05, still
+    // 0.35 mm below `foam-shell` at Z +2.40) all the way to `handhold_backing_end` (Y 214.55) so
+    // no hairline 0.55 mm slot traps runoff or breaks the Y-seam deck.
     let press = running();
+    let tongue_end_y = handhold_backing_end(b.y_joint, Y::Front);
+    let west_hand_cap = band_x(b.inner[0] - shell::WALL, 1.0)[1];
+    let east_hand_cap = band_x(b.inner[1] + shell::WALL, -1.0)[1];
     let mut stop_pads = Vec::new();
     for &[cx, cy, r] in &b.pack.core_stops {
         let face = cy - r - press;
@@ -325,7 +330,13 @@ pub fn front_bottom_drainage_basin(g: &mut Graph, mut piece: Shape, b: &Box) -> 
             core_top + 0.5,
         ]);
         let post_pad = g.intersect(post_pad, &[clip_y]);
-        stop_pads.push(g.union(slot_pad, &[post_pad]));
+        let (tx0, tx1) = if side > 0.0 {
+            (b.pack.core_floor.bounds[1] - 0.5, east_hand_cap + 0.5)
+        } else {
+            (west_hand_cap - 0.5, b.pack.core_floor.bounds[0] + 0.5)
+        };
+        let seam_pad = g.box_([tx0, tx1, cy - 1.0, tongue_end_y, anchor_z, core_top]);
+        stop_pads.push(g.union(slot_pad, &[post_pad, seam_pad]));
     }
     if !stop_pads.is_empty() {
         let pads = g.union(stop_pads[0], &stop_pads[1..]);
