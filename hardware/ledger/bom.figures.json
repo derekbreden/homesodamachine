@@ -1,10 +1,10 @@
 {
   "/hardware/ledger/bom.rs": {
     "AERO_FLOATS": "3",
-    "BOM_GRAND": "$1,482.27",
+    "BOM_GRAND": "$1,482.17",
     "BOM_SEC1": "$175.41",
     "BOM_SEC11": "$35.61",
-    "BOM_SEC12": "$79.92",
+    "BOM_SEC12": "$79.82",
     "BOM_SEC13": "$29.00",
     "BOM_SEC14": "$4.29",
     "BOM_SEC15": "$25.14",

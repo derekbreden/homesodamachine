@@ -299,7 +299,7 @@ trial articles have no pressure-life or wetted-service acceptance record.
 | Part | Notes | Qty | Unit $ | Line $ |
 |---|---|---:|---:|---:|
 | Front-bay sump leak stick — JLCPCB-assembled ([order.md](/hardware/pcb/leak-stick/order.md)) | Populated 2-layer 34.5 × 56.0 × 0.8 mm L-shaped single-sided SMD PCBA (`pcb/leak-stick/leak-stick.tsx`), ordered assembled from JLCPCB Economic PCBA (green mask, Lead-Free HASL, tented vias, zero via-in-pad): Nexperia `74HC132D,653` (`C5601`) dual-oscillator ratio-metric capacitive sense/reference IC, 2× onsemi `ESD9B3.3ST5G` (`C96512`) TVS clamps, 1× Megastar `ZX-XH2.54-4PWT` (`C7429673`) 4-pin RA SMD JST-XH header (`J1`), and 7 Basic 0603 passives over matched dual-face soldermask-sealed sense and reference combs (`0.000 mm²` exposed copper in the sump). Slides into integral PET-GF15 C-rails on `enclosure-front-bottom`. As-billed at the qty-5 prototype batch (order W2026112915138906, Nov 29, 2026 — [purchases.md](/hardware/ledger/purchases.md)): $95.59 all-in ($28.72 merch + $34.48 FedEx Express DDP + $10.06 customs + $17.74 disbursement fee + $4.59 tax) ÷ 5 = **$19.12/stick delivered**. Full inventory and drop-in second sources in [`pcb/leak-stick/jlcpcb-parts.md`](/hardware/pcb/leak-stick/jlcpcb-parts.md) + `pcb/leak-stick/out/leak-stick.bom.csv`. | 1 | $19.12 | $19.12 <!--@sensors--><!--parts HSM-0589--> |
-| [1DFAUL clear silicone conformal coating, 100 mL brush bottle](https://www.amazon.com/dp/B0FH22F8SB) | Applied over the upper active circuit (`by > +6 mm`) and cut FR4 board edges of `HSM-0589` with `J1`'s mouth masked, sealing the electronics zone against condensation and splash while leaving the soldermask-sealed sensing combs bare for nominal wet-film dielectric coupling. Current Amazon Prime listing: $14.99 + $1.09 estimated tax = $16.08 ÷ ~50 sticks (~1.5–2 mL/stick) = $0.32/unit; unpurchased. | ~2 mL (of 100 mL) | $0.32 | $0.32 <!--@consumables--><!--parts HSM-0549--> |
+| [1DFAUL clear silicone conformal coating, 100 mL brush bottle](https://www.amazon.com/dp/B0FH22F8SB) | Applied over the upper active circuit (`by > +6 mm`) and cut FR4 board edges of `HSM-0589` with `J1`'s mouth masked, sealing the electronics zone against condensation and splash while leaving the soldermask-sealed sensing combs bare for nominal wet-film dielectric coupling. Amazon 112-5903113-6652247 Nov 29: $10.31 + $0.75 estimated tax = $11.06 ÷ ~50 sticks (~2 mL/stick) = $0.22/unit; **ON-ORDER** ([purchases.md §14](/hardware/ledger/purchases.md)). | ~2 mL (of 100 mL) | $0.22 | $0.22 <!--@consumables--><!--parts HSM-0549--> |
 
 ## 13. Mechanical attach hardware
 
@@ -368,11 +368,11 @@ The papers packed with each machine ([`assembly/finish-pack-ship.md`](/hardware/
 | 9. Dispensing | [$79.53](BOM_SEC9) |
 | 10. UI | [$0.00](BOM_SEC10) |
 | 11. Wiring | [$35.61](BOM_SEC11) |
-| 12. Level sensing | [$79.92](BOM_SEC12) |
+| 12. Level sensing | [$79.82](BOM_SEC12) |
 | 13. Mechanical attach hardware | [$29.00](BOM_SEC13) |
 | 14. Cold kit | [$4.29](BOM_SEC14) |
 | 15. Customer documentation | [$25.14](BOM_SEC15) |
-| **Total** | **[$1,482.27](BOM_GRAND)** |
+| **Total** | **[$1,482.17](BOM_GRAND)** |
 
 ## External / user-supplied (not shipped)
 
