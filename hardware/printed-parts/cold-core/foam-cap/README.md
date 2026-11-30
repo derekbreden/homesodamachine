@@ -57,10 +57,16 @@ Install the straight fill, draw and air tubes through their reservoir grips befo
 the open-body foam pour. Cured foam locates their short dry spans below the lid;
 the dip sections inside the closed reservoirs remain free. The shell mouth remains clear for loading the vessels.
 
-The separate Reservoir B fill guide has a flush rectangular top and a lower
-exit over the reservoir's TPU grip. Locate the guide with a removable tube
-offcut and keep its approach clear during the pour. Before closing the core,
-line the lid's flat underside inside the shell footprint (`|X| ≤ 87.7 mm`) with
+The lid routes Reservoir B's 6.35 mm fill tube along a top-open U-groove at `X = −43.5 mm`
+(`Z = 251.04 mm` centerline, `R = 3.40 mm` cradle, 45° rim chamfers, flared front mouth),
+leaving a continuous 1.64 mm (seven-layer) unbroken bed floor across the front-west edge
+above the unbroken `foam-shell` rim (`Z = 245.85 mm`). The separate R14 Reservoir B fill guide
+seats through an enclosed 12.6 × 19.8 mm window 36.6 mm aft of the front edge; its
+single-ramp upper crown (`Z = 255.84 → 253.40 mm`) clears both the flat `Z = 257.0 mm` PCB
+underside (1.16 mm) and the `Z = 255.0 mm` through-hole pin-tail envelope (0.51 mm), and its
+vertical lower skirt reaches Reservoir B's cap clearance plane (`Z = 233.55 mm`). Locate the
+guide with a removable tube offcut and keep its approach clear during the pour. Before closing
+the core, line the lid's flat underside inside the shell footprint (`|X| ≤ 87.7 mm`) with
 single-layer 3M 3340 UL 181A-P foil tape trimmed ~2.5 mm inside the shell perimeter so the
 2.38 mm rim seats directly on the shell rim. Once the lid seats around the guide, feed the
 final tube lengthwise through the fore entry and into the TPU grip, pot Reservoir A's reed
@@ -70,8 +76,8 @@ underside of the outboard gutter wings along the `±X` flanks), B-fill seam and 
 penetrations with foil tape, leaving the air-tube lumens open.
 [Cold-core assembly](../../../assembly/cold-core.md#7-close-and-populate-the-top-lid)
 
-The guide and its rectangular top grow from the flat print face, with a
-self-supporting teardrop channel roof.
+The guide and its single-ramp crown grow from its flat print back, with a self-supporting
+teardrop channel roof.
 
 The bare G Ganen pump seats in one broad block carved into the lid and uses a
 separate upper clip. Its complete rubber feet and legs are removed. Both fixed

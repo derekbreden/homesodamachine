@@ -10,8 +10,14 @@ pub fn outer() -> f64 {
 }
 
 /// The full depth from the holder's print bed to the top of its dome.
-fn holder_depth() -> f64 {
+pub fn holder_depth() -> f64 {
     CHANNEL_CENTRE + DOME_LIFT + outer()
+}
+
+/// The vertical exit skirt length below the R14 bend end down to Reservoir B's cap clearance plane.
+pub fn exit_skirt() -> f64 {
+    let p = passage();
+    (p.bend_end[2] - p.cup_floor_z).max(0.0)
 }
 
 /// The bed-rooted stock in the holder's print frame that fills the window through the lid plate.
@@ -30,11 +36,11 @@ pub const WINDOW_CLEARANCE: f64 = 0.15;
 /// The installed holder's bounds in the lid's frame, used to size its mating window.
 pub fn holder_bounds() -> [P3; 2] {
     let p = passage();
-    let [x, y, z] = p.bend_end;
+    let [x, y, _] = p.bend_end;
     let world = [
         [x + CHANNEL_CENTRE - holder_depth(), x + CHANNEL_CENTRE],
         [y - BEND_RADIUS, y + outer()],
-        [z, p.lid_face_z],
+        [p.cup_floor_z, p.lid_face_z],
     ];
     let mut corners = vec![];
     for px in world[0] {

@@ -26,6 +26,13 @@ pub const TIP_DROP: f64 = 5.4;
 /// The cap stock round the passage, beside it and beyond its turn.
 pub const STOCK_HALF_WIDTH: f64 = 16.5;
 pub const STOCK_BEYOND_TURN: f64 = 15.;
+/// Continuous unbroken solid floor kept beneath the lid's top-open B-fill U-groove:
+/// exact 7 printed layers (0.20 + 6 x 0.24 mm), keeping the front bed perimeter unbroken
+/// while leaving >= 2.7 mm clearance under the flat Z=257.0 PCB underside.
+pub const CHANNEL_FLOOR_STOCK: f64 = 1.64;
+/// Crown height on the R14 bend holder ahead of the PCB pin-tail envelope:
+/// 1.40 mm roof above the entry bore, 1.16 mm clear below the flat Z=257.0 PCB underside.
+pub const HOLDER_CROWN_Z: f64 = 255.84;
 
 /// The passage, worked from the cap lid's pose and the casing.
 #[derive(Clone, Copy, Debug)]
@@ -85,20 +92,22 @@ pub fn passage() -> Passage {
     let [x, y, _] = pose.point([cx, cy, 0.]);
     let front = pose.point([core::OUTER_SHELL_X_LENGTH / 2., 0., 0.])[1];
     let face = crate::cap::cap_face_z();
-    let entry = [x, front, floor + BEND_RADIUS];
+    let entry_z = lid_bottom + CHANNEL_FLOOR_STOCK + CHANNEL_RADIUS;
+    let bend_z = entry_z - BEND_RADIUS;
+    let entry = [x, front, entry_z];
     let tip = [x, y, floor - TIP_DROP];
     Passage {
         entry,
         outward: [0., -1., 0.],
         route: [entry, [x, y, entry[2]], tip],
-        bend_end: [x, y, floor],
+        bend_end: [x, y, bend_z],
         outlet: [x, y, floor],
         tip,
         cup_floor_z: floor,
         cup_top_z: lid_bottom - core::cap_lid_clearance(&fits),
         lid_bottom_z: lid_bottom,
         lid_face_z: face,
-        roof_allowance: fits.supported_surface,
+        roof_allowance: 0.0,
         stock_min: [x - STOCK_HALF_WIDTH, front, floor],
         stock_max: [x + STOCK_HALF_WIDTH, y + STOCK_BEYOND_TURN, face],
     }

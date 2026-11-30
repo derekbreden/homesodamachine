@@ -5,12 +5,12 @@
   },
   "native_artifact_sha256": {
     "foam-cap-lid-top": {
-      ".step": "0e5dd877d0f995974330baf6a83308859f9532aacdff105fb2c52971d555d59d",
-      ".stl": "72bb7ef5eb1a3553b9eff268b9561b02715434af455d51416569602096fb15c2"
+      ".step": "aae5e2b11e5556e5870e971368c4bcda605b081f1037444e777dbd12659eb564",
+      ".stl": "e670abbe9a1894553415ebc71ca307855e8236c1e9c327eb73979f993302f35f"
     },
     "foam-shell": {
-      ".step": "4b33ee2e675461eb26be6c0f0a4d628eb37d970f2a805a44b77b63302fb0eb94",
-      ".stl": "d530089d0320dfb733857b63bc3a862565db904a0377bc8c5904f813a538f120"
+      ".step": "344313cad502771a8f250eb0086857ae08b793d33eeb852fec0490a74c963659",
+      ".stl": "bafb38e6ced29c5a3dd8f5cb5a316c649d51b0b9d1b2fd6790eb2847956379af"
     }
   },
   "part_process_overrides": {},
@@ -715,7 +715,7 @@
   "scope": "Solid infill through the pump catches, tube seats, casing screw hosts and bearings, and PCB insert posts. Keep supports outside the motor-cap pockets, V-B post sockets and open-top WAGO wells.",
   "source_sha256": {
     "hardware/cold-core-layout/layout/cap.rs": "d095bb82bd1bdc5163b87127323b8dcd1b8676cbc58abc91498d86a0919790a4",
-    "hardware/manifold-layout/above-core.json": "d83d7e1af9ad6d4fc1165297867ef0991fe4d068f385648ae856508bff7385e6",
+    "hardware/manifold-layout/above-core.json": "4d73e30d0e5830506ff7acfe3f5f4802c98981e547f5344965869d5247569f05",
     "hardware/printed-parts/cold-core/foam-cap/numbers/clips.rs": "aad4a6211b8cf82180a93169d9765251cb9a0f50162f2596c6dae15a63f76fdf",
     "hardware/printed-parts/cold-core/foam-cap/numbers/deck.rs": "db1643812b547b81a2be6f6c97b5033780d073860b966547cf0fc124e138c9d8",
     "hardware/printed-parts/cold-core/foam-cap/numbers/design.rs": "6f8aac00c5799dd6f20b87d1d0499f1c27baed901b22190e56eb552678b3f4f6",
@@ -731,7 +731,7 @@
     "hardware/printed-parts/enclosure/enclosure/numbers/shell.rs": "225cc3b273dafd90374131982909398a8e48594f7c4505ed65ea210d4637e20f",
     "hardware/printed-parts/valve-seat/numbers.rs": "b9beaf21e5f4ca81fc087fd921e64ea87babc7d2ab634e8df4a33ddabd7937ca"
   },
-  "source_stl_sha256": "72bb7ef5eb1a3553b9eff268b9561b02715434af455d51416569602096fb15c2",
+  "source_stl_sha256": "e670abbe9a1894553415ebc71ca307855e8236c1e9c327eb73979f993302f35f",
   "support_free_regions": [
     {
       "bounds_source_mm": [

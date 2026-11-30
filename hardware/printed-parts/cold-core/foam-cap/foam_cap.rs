@@ -227,23 +227,50 @@ fn b_mouth(tear: bool) -> Result<Solid> {
     Solid::loft(&sections)
 }
 
-/// The tube's channel through the lid: its straight inlet from the front face, the bend, and both
-/// mouths, with the supported roof's allowance toward print-up.
+/// The tube's top-open U-groove through the lid: rounded floor sitting `CHANNEL_FLOOR_STOCK`
+/// (1.64 mm = 7 solid unbroken bed layers) above the print bed, vertical side walls up to the
+/// lid face with 0.6 mm 45-degree top-edge lead-in chamfers, and a 0.5 mm flared front entry.
+/// Eliminates the bottom-face split, the horizontal bridge roof, and the lid's sole support tree.
 fn b_channel() -> Result<Solid> {
     let passage = tube::passage();
-    let inlet = passage.inlet_leg();
-    let section = Profile::circle(v2(tube::BEND_RADIUS, tube::CHANNEL_CENTRE), tube::CHANNEL_RADIUS);
-    let mut air = Plane::XZ
-        .revolve(&section, 90., v2(0., 0.), v2(0., 1.))?
-        .union(&Plane::XZ.extrude(&section, inlet)?)?;
-    let mouth = b_mouth(false)?;
-    air = air.union(&mouth.translate(v3(0., -inlet, 0.)))?.union(&mouth.mirror(V3::ZERO, v3(1., -1., 0.)))?;
-    let end = p3(passage.bend_end);
-    air = air
-        .rotate(V3::ZERO, V3::Y, -90.)
-        .translate(v3(end.x + tube::CHANNEL_CENTRE, end.y - tube::BEND_RADIUS, end.z));
-    air = air.union(&air.translate(V3::Z * passage.roof_allowance))?;
-    Ok(air.transformed(&world_to_cap()))
+    let x = passage.entry[0];
+    let y0 = passage.entry[1];
+    let y1 = passage.bend_end[1] - tube::BEND_RADIUS;
+    let zc = passage.entry[2];
+    let r = tube::CHANNEL_RADIUS;
+    let z_face = passage.lid_face_z;
+    let z_top = z_face + 1.0;
+    let rim_ch = 0.60;
+
+    // U-groove section in world XZ (extruded along +Y from y0 - 1.0 to y1 + 1.0):
+    // semicircular floor at (x, zc), vertical walls to z_face - rim_ch, 45-deg top lead-in.
+    let u_profile = |extra: f64| -> Result<Profile> {
+        let re = r + extra;
+        let z_ch = z_face - rim_ch;
+        let top_half = re + (z_top - z_ch);
+        Ok(Profile::new(
+            Pen::new(v2(x - re, zc))
+                .arc_through(v2(x, zc - re), v2(x + re, zc))?
+                .line_to(v2(x + re, z_ch))
+                .line_to(v2(x + top_half, z_top))
+                .line_to(v2(x - top_half, z_top))
+                .line_to(v2(x - re, z_ch))
+                .close()?,
+        ))
+    };
+
+    // Plane::XZ extrudes along -Y, so place at y1 + 1.0 and extrude by (y1 - y0 + 2.0).
+    let groove = Plane::XZ
+        .at(v3(0., y1 + 1.0, 0.))
+        .extrude(&u_profile(0.0)?, (y1 - y0) + 2.0)?;
+
+    // Front entry 45-degree flared lead-in at y = y0.
+    let mouth_front = Solid::loft(&[
+        u_profile(tube::MOUTH + tube::MOUTH_OVERRUN)?.place(&Plane::XZ.at(v3(0., y0 - tube::MOUTH_OVERRUN, 0.))),
+        u_profile(-tube::MOUTH_MERGE)?.place(&Plane::XZ.at(v3(0., y0 + tube::MOUTH + tube::MOUTH_MERGE, 0.))),
+    ])?;
+
+    Ok(groove.union(&mouth_front)?.transformed(&world_to_cap()))
 }
 
 /// A section whose arcs are halved so a turn swept through it keeps the combined chord error of
@@ -283,13 +310,57 @@ fn fine_section(profile: Profile) -> Result<Profile> {
     Ok(Profile::new(Loop::new(segments)?))
 }
 
-/// The R14 holder prints on its flat back. Its rectangular top fills the lid's window.
+/// The R14 holder prints on its flat back. Its lower skirt reaches Reservoir B's cap clearance
+/// plane and its stepped top fills the lid's window while clearing both the flat Z=257.0 PCB
+/// (Y < 226.2) and the Z=255.0 through-hole pin-tail envelope (Y >= 226.2).
 fn b_holder() -> Result<Solid> {
-    let body = Plane::XZ.revolve(&fine_section(b_body()?)?, 90., v2(0., 0.), v2(0., 1.))?;
-    let body = body.union(&cuboid(cap::b_fill::lid_fill_stock()))?;
-    let air = Plane::XZ.revolve(&fine_section(teardrop(tube::CHANNEL_RADIUS)?)?, 90., v2(0., 0.), v2(0., 1.))?;
+    let p = tube::passage();
+    let bend_z = p.bend_end[2];
+    let skirt = cap::b_fill::exit_skirt();
+    let depth = cap::b_fill::holder_depth();
+    let y_max = tube::BEND_RADIUS + cap::b_fill::outer();
+
+    let sec_body = fine_section(b_body()?)?;
+    let mut body = Plane::XZ.revolve(&sec_body, 90., v2(0., 0.), v2(0., 1.))?;
+    if skirt > 1e-6 {
+        let skirt_body = Plane::XZ.extrude(&sec_body, skirt)?.mirror(V3::ZERO, v3(1., -1., 0.));
+        body = body.union(&skirt_body)?;
+    }
+
+    // Single-ramp upper crown profile in holder XY (local X = Z_world - bend_z, local Y = Y_world - 219.3):
+    //   ly 0..3.80 (Y 219.3..223.1): Z = 255.84 (1.40 mm roof, 1.16 mm clear of flat Z=257.0 PCB)
+    //   ly 3.80..9.20:               single 5.93 mm bevel to flush lid deck Z = 253.40
+    //                                (>= 1.42 mm roof wall throughout; Z = 254.44 at Y = 226.2 pin box, 0.56 mm clear)
+    //   ly 9.20..19.40:              flush lid deck Z = 253.40 (1.60 mm clear of Z=255.0 pins)
+    let lx_bot = p.lid_bottom_z - bend_z;
+    let lx_deck = p.lid_face_z - bend_z;
+    let lx_crown = tube::HOLDER_CROWN_Z - bend_z;
+    let crown_profile = |x_lo: f64| -> Result<Profile> {
+        Ok(Profile::new(
+            Pen::new(v2(x_lo, 0.))
+                .line_to(v2(lx_crown, 0.))
+                .line_to(v2(lx_crown, 3.80))
+                .line_to(v2(lx_deck, 9.20))
+                .line_to(v2(lx_deck, y_max))
+                .line_to(v2(x_lo, y_max))
+                .close()?,
+        ))
+    };
+    let lid_fill = Plane::XY.extrude(&crown_profile(lx_bot)?, depth)?;
+    let env_clip = Plane::XY
+        .at(v3(0., 0., -1.))
+        .extrude(&crown_profile(-skirt - 1.0)?, depth + 2.0)?;
+    body = body.union(&lid_fill)?.intersect(&env_clip)?;
+
+    let sec_air = fine_section(teardrop(tube::CHANNEL_RADIUS)?)?;
+    let mut air = Plane::XZ.revolve(&sec_air, 90., v2(0., 0.), v2(0., 1.))?;
+    if skirt > 1e-6 {
+        let skirt_air = Plane::XZ.extrude(&sec_air, skirt + 0.5)?.mirror(V3::ZERO, v3(1., -1., 0.));
+        air = air.union(&skirt_air)?;
+    }
     let mouth = b_mouth(true)?;
-    body.cut(&air)?.cut(&mouth)?.cut(&mouth.mirror(V3::ZERO, v3(1., -1., 0.)))
+    let exit_mouth = mouth.translate(v3(0., -skirt, 0.)).mirror(V3::ZERO, v3(1., -1., 0.));
+    body.cut(&air)?.cut(&mouth)?.cut(&exit_mouth)
 }
 
 // --- The pump --------------------------------------------------------------------------------------
