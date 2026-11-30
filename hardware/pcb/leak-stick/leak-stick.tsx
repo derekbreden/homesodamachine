@@ -1,22 +1,14 @@
 /**
  * Front-bay sump differential sealed-capacitive leak-stick PCBA (HSM-0589).
  *
- * A 2-layer 0.8 mm single-sided SMD sensor blade that drops vertically into
- * integral support-free PET-GF C-rails above the plain front-bottom sump
- * (world X 37.70..38.50 mm, Y 80.40..96.40 mm blade, Y 61.90..80.40 mm upper
- * connector tab, Z -3.90..+52.10 mm).
- *
- * Mechanical datum (board (bx, by, bz) → world (X, Y, Z)):
- *   - world X = 38.50 - bz  (FR4 occupies X 37.70..38.50; component face points -X west)
- *   - world Y = 88.40 - bx  (+bx runs fore toward smaller Y where the compressor curves away)
- *   - world Z = 24.10 + by  (+by runs straight up +Z)
+ * A 2-layer 0.8 mm single-sided SMD sensor blade that drops vertically into the
+ * integral support-free PET-GF C-rails of the front-bottom sump. Its placement,
+ * board-to-world datum and conformal-coating zone are in README.md.
  *
  * Sensing architecture — zero exposed metal in the sump:
- *   - Two matched dual-face interdigitated capacitive combs (C_sense at by -26.8..-17.0 /
- *     world Z -2.7..+7.1 mm; dry reference C_ref at by -11.8..-2.0 / world Z +12.3..+22.1 mm)
- *     are drawn purely as copper traces on F_Cu and B_Cu — 100% covered by factory soldermask
- *     (zero mask or paste openings) plus a brushed silicone conformal edge coat over the
- *     lower 30 mm.
+ *   - Two matched dual-face interdigitated capacitive combs (C_sense at by -26.8..-17.0;
+ *     dry reference C_ref at by -11.8..-2.0) are drawn purely as copper traces on F_Cu and
+ *     B_Cu — 100% covered by factory soldermask (zero mask or paste openings).
  *   - One quad 2-input Schmitt-trigger NAND IC (U1, Nexperia 74HC132D, C5601) implements
  *     two mutually gated RC oscillators (zero injection locking) and an output combiner:
  *       * U1C (3A/3B → 3Y): inverts SEL (J4.IO23) to ~SEL.
