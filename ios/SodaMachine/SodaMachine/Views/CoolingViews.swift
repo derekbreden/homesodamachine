@@ -249,10 +249,10 @@ struct WaterSensorsView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     SectionTitle("Level switches")
                     Panel {
-                        switches("Flavor 1", mask: status?.reedMask(0), count: 4)
+                        switches(ble.flavorDisplayName(channel: 0), mask: status?.reedMask(0), count: 4)
                         let tank = status.flatMap { s in s.levelsRead ? UInt8((s.carbonatorLowReed ? 1 : 0) | (s.carbonatorHighReed ? 2 : 0)) : nil }
                         switches("Tank", mask: tank, count: 2)
-                        switches("Flavor 2", mask: status?.reedMask(1), count: 4)
+                        switches(ble.flavorDisplayName(channel: 1), mask: status?.reedMask(1), count: 4)
                         Note("Switches are shown from low to high. A filled dot means closed.")
                     }
                 }

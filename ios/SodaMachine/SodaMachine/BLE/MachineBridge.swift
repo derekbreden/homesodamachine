@@ -71,6 +71,8 @@ enum BridgeError: Error, Equatable {
     case rejected(UInt8)
     /// The machine does not trust this device, and asking ended this way.
     case untrusted(TrustOutcome)
+    /// Physical/wet action requires Bluetooth proximity to the machine (0xD6).
+    case proximityRequired
 }
 
 // ── What the machine says, as the app keeps it ───────────────────────────
@@ -348,6 +350,7 @@ extension BLEManager {
         case 0xD3: waiting.resume(returning: .failure(.noAnswer))
         case 0xD4: waiting.resume(returning: .failure(.needsUpdate))
         case 0xD5: waiting.resume(returning: .failure(.untrusted(.none)))
+        case 0xD6: waiting.resume(returning: .failure(.proximityRequired))
         case 0xE1...0xE9: waiting.resume(returning: .failure(.rejected(type)))
         default: waiting.resume(returning: .success(BridgeAnswer(type: type, body: body)))
         }
@@ -364,6 +367,8 @@ extension BLEManager {
         temperatureUnitSupportedOnLink = nil
         temperatureUnitQuery = nil
         temperatureUnitLastQuery = nil
+        flavorNameSupportedOnLink = nil
+        autoUpdateSupportedOnLink = nil
         demoCoolingStart = nil
     }
 
@@ -496,6 +501,11 @@ extension BLEManager {
             for key in [SettingKey.ratio(channel: 0), .ratio(channel: 1), .sound, .name, .selection,
                         .art(channel: 0), .art(channel: 1)] {
                 if case .failure(.needsUpdate) = await readSetting(key) { break }
+            }
+            if stampedSettingsSupported {
+                _ = await readSetting(.flavorName(channel: 0))
+                _ = await readSetting(.flavorName(channel: 1))
+                _ = await readSetting(.autoUpdate)
             }
         }
         await readSelection()

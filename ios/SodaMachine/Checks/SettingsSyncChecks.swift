@@ -60,4 +60,33 @@ func runSettingsSyncChecks(_ check: (Bool, String) -> Void) {
     check(SettingsWire.decode(unavailableWire)?.reply == .failure(.storageFailure),
           "An unavailable boot stamp reports storage failure instead of preserving an old stamp")
 
+    let flavorName0 = SettingKey.flavorName(channel: 0)
+    let flavorName1 = SettingKey.flavorName(channel: 1)
+    check(SettingsWire.get(flavorName0) == Data([6, 0])
+          && SettingsWire.get(flavorName1) == Data([6, 1])
+          && SettingsWire.get(SettingKey(.flavorName, channel: 2)) == nil
+          && SettingsWire.get(SettingKey(.flavorName, channel: 0xFF)) == nil,
+          "Flavor names use kind 6 with channel 0 or 1")
+    check(SettingsWire.set(flavorName0, expected: stamp, value: Data()) != nil
+          && SettingsWire.set(flavorName0, expected: stamp, value: Data("Diet Mtn Dew".utf8)) != nil
+          && SettingsWire.set(flavorName0, expected: stamp, value: Data(repeating: 65, count: 20)) != nil
+          && SettingsWire.set(flavorName0, expected: stamp, value: Data(repeating: 65, count: 21)) == nil
+          && SettingsWire.set(flavorName0, expected: stamp, value: Data([0xFF])) == nil,
+          "Flavor names accept blank or up to 20 bytes of valid UTF-8")
+    let unknownFlavorName = SettingSnapshot(key: flavorName0, revision: 0, value: Data())
+    check(SettingsWire.decode(SettingsWire.encode(.init(snapshot: unknownFlavorName, result: .invalid)))?.reply == .failure(.invalid),
+          "An older main board can refuse flavorName without supplying a snapshot")
+
+    let autoUpdate = SettingKey.autoUpdate
+    check(SettingsWire.get(autoUpdate) == Data([7, 0xFF])
+          && SettingsWire.get(SettingKey(.autoUpdate, channel: 0)) == nil,
+          "Auto-update is a global kind-7 setting")
+    check(SettingsWire.set(autoUpdate, expected: stamp, value: Data([0])) != nil
+          && SettingsWire.set(autoUpdate, expected: stamp, value: Data([1])) != nil
+          && SettingsWire.set(autoUpdate, expected: stamp, value: Data([2])) == nil
+          && SettingsWire.set(autoUpdate, expected: stamp, value: Data()) == nil,
+          "Auto-update accepts only 0 or 1")
+    let unknownAutoUpdate = SettingSnapshot(key: autoUpdate, revision: 0, value: Data())
+    check(SettingsWire.decode(SettingsWire.encode(.init(snapshot: unknownAutoUpdate, result: .invalid)))?.reply == .failure(.invalid),
+          "An older main board can refuse autoUpdate without supplying a snapshot")
 }

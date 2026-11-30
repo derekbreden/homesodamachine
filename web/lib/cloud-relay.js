@@ -2,13 +2,15 @@
 
 import { WebSocketServer } from "ws";
 
-import { isValidTzMin } from "./cloud-push.js";
+import { isValidKeyId, isValidTokenHex, isValidTzMin } from "./cloud-push.js";
 
 const MAX_WS_PAYLOAD_BYTES = 16 * 1024;
 const MAX_PHONE_BINARY_BYTES = 8 * 1024;
 const MAX_PHONE_SESSIONS = 3;
 const DEFAULT_AUTH_TIMEOUT_MS = 10_000;
 const DEFAULT_PING_INTERVAL_MS = 25_000;
+const DEFAULT_OFFLINE_ALERT_DELAY_MS = 30 * 60_000;
+const DEFAULT_RESTART_GRACE_MS = 5 * 60_000;
 
 function toBuffer(data) {
   if (Buffer.isBuffer(data)) return data;
@@ -42,11 +44,59 @@ export function mountCloudRelay(
     cloudPush,
     authTimeoutMs = DEFAULT_AUTH_TIMEOUT_MS,
     pingIntervalMs = DEFAULT_PING_INTERVAL_MS,
+    offlineAlertDelayMs = DEFAULT_OFFLINE_ALERT_DELAY_MS,
+    restartGraceMs = DEFAULT_RESTART_GRACE_MS,
     now = () => Date.now(),
   } = {},
 ) {
   const wss = new WebSocketServer({ noServer: true, maxPayload: MAX_WS_PAYLOAD_BYTES });
-  const units = new Map(); // unit -> { unit, ws, phones: Map<sid, phoneWs>, fw, name }
+  const units = new Map(); // unit -> { unit, ws, phones: Map<sid, { ws, keyId }>, fw, name, factoryReset }
+  const offlineTimers = new Map(); // unit -> Timeout
+  const startedAt = now();
+  let shuttingDown = false;
+
+  function clearOfflineTimer(unit) {
+    const existing = offlineTimers.get(unit);
+    if (existing) {
+      clearTimeout(existing);
+      offlineTimers.delete(unit);
+    }
+  }
+
+  function clearAllOfflineTimers() {
+    for (const timer of offlineTimers.values()) {
+      clearTimeout(timer);
+    }
+    offlineTimers.clear();
+  }
+
+  function armOfflineTimer(entry, delayMs = offlineAlertDelayMs) {
+    if (shuttingDown || entry.factoryReset) return;
+    if (!(offlineAlertDelayMs >= 0)) return;
+    clearOfflineTimer(entry.unit);
+    const waitMs = Math.max(0, Math.ceil(delayMs));
+    const timer = setTimeout(() => {
+      if (offlineTimers.get(entry.unit) !== timer) return;
+      offlineTimers.delete(entry.unit);
+      if (shuttingDown || entry.factoryReset || units.has(entry.unit)) return;
+      const elapsedSinceStart = now() - startedAt;
+      if (restartGraceMs > 0 && elapsedSinceStart < restartGraceMs) {
+        armOfflineTimer(entry, Math.max(10, restartGraceMs - elapsedSinceStart));
+        return;
+      }
+      Promise.resolve(
+        cloudPush.handleMachineAlert(entry.unit, {
+          code: "machine_offline",
+          active: true,
+          name: entry.name,
+        }),
+      ).catch((err) => {
+        console.error("[cloud-relay] offline alert error:", err);
+      });
+    }, waitMs);
+    timer.unref?.();
+    offlineTimers.set(entry.unit, timer);
+  }
 
   function handleUpgrade(req, socket, head) {
     wss.handleUpgrade(req, socket, head, (ws) => {
@@ -83,6 +133,11 @@ export function mountCloudRelay(
   }
 
   wss.on("connection", (ws) => {
+    if (shuttingDown) {
+      closeSocket(ws, 1012, "service_restart");
+      return;
+    }
+
     ws.isAlive = true;
     ws.on("pong", () => { ws.isAlive = true; });
     ws.on("error", () => {});
@@ -103,12 +158,44 @@ export function mountCloudRelay(
     async function handleAuth(msg) {
       if (msg.role === "machine") {
         role = "authenticating";
+        const hasPrevToken = msg.prevToken !== undefined && msg.prevToken !== null && msg.prevToken !== "";
         let auth;
+        let rekeyed = false;
         try {
-          auth = await cloudPush.verifyOrRegisterMachine(msg.unit, msg.token, {
-            fw: msg.fw,
-            name: msg.name,
-          });
+          if (hasPrevToken) {
+            if (!isValidTokenHex(msg.prevToken)) {
+              auth = { ok: false, reason: "invalid" };
+            } else {
+              const rekeyRes = await cloudPush.rekeyMachine(msg.unit, msg.prevToken, msg.token, {
+                fw: msg.fw,
+                name: msg.name,
+                flavorNames: msg.flavorNames,
+              });
+              if (rekeyRes.ok) {
+                auth = rekeyRes;
+                rekeyed = true;
+              } else {
+                // Retry tolerance if a prior rekey already committed msg.token before the faucet got ok.
+                const check = await cloudPush.verifyRegisteredMachine(msg.unit, msg.token);
+                if (check.status === "matched") {
+                  auth = await cloudPush.verifyOrRegisterMachine(msg.unit, msg.token, {
+                    fw: msg.fw,
+                    name: msg.name,
+                    flavorNames: msg.flavorNames,
+                  });
+                  rekeyed = auth.ok;
+                } else {
+                  auth = rekeyRes;
+                }
+              }
+            }
+          } else {
+            auth = await cloudPush.verifyOrRegisterMachine(msg.unit, msg.token, {
+              fw: msg.fw,
+              name: msg.name,
+              flavorNames: msg.flavorNames,
+            });
+          }
         } catch (err) {
           console.error("[cloud-relay] machine auth error:", err);
           clearTimeout(authTimer);
@@ -118,6 +205,10 @@ export function mountCloudRelay(
         }
         clearTimeout(authTimer);
         if (ws.readyState !== 1) return;
+        if (shuttingDown) {
+          closeSocket(ws, 1012, "service_restart");
+          return;
+        }
 
         if (!auth.ok) {
           sendJson(ws, { t: "err", code: "auth_failed" });
@@ -125,13 +216,20 @@ export function mountCloudRelay(
           return;
         }
 
+        clearOfflineTimer(msg.unit);
+        Promise.resolve(
+          cloudPush.handleMachineAlert(msg.unit, { code: "machine_offline", active: false }),
+        ).catch((err) => {
+          console.error("[cloud-relay] offline clear error:", err);
+        });
+
         const existing = units.get(msg.unit);
         if (existing) {
           units.delete(msg.unit);
           const stalePhones = [...existing.phones.values()];
           existing.phones.clear();
-          for (const phoneWs of stalePhones) {
-            closeSocket(phoneWs, 4004, "machine_reconnected");
+          for (const phone of stalePhones) {
+            closeSocket(phone.ws, rekeyed ? 4003 : 4004, rekeyed ? "rekeyed" : "machine_reconnected");
           }
           closeSocket(existing.ws, 4001, "replaced");
         }
@@ -142,15 +240,18 @@ export function mountCloudRelay(
           phones: new Map(),
           fw: typeof msg.fw === "string" ? msg.fw : "",
           name: typeof msg.name === "string" ? msg.name : "",
+          factoryReset: false,
         };
         units.set(msg.unit, machineEntry);
         role = "machine";
 
-        sendJson(ws, {
+        const okReply = {
           t: "ok",
           epoch: Math.floor(now() / 1000),
           tzMin: auth.tzMin ?? null,
-        });
+        };
+        if (rekeyed) okReply.rekeyed = true;
+        sendJson(ws, okReply);
         return;
       }
 
@@ -168,6 +269,10 @@ export function mountCloudRelay(
         }
         clearTimeout(authTimer);
         if (ws.readyState !== 1) return;
+        if (shuttingDown) {
+          closeSocket(ws, 1012, "service_restart");
+          return;
+        }
 
         if (auth.status === "invalid" || auth.status === "mismatch") {
           sendJson(ws, { t: "err", code: "auth_failed" });
@@ -184,10 +289,19 @@ export function mountCloudRelay(
             console.error("[cloud-relay] timezone update error:", err);
           }
           if (ws.readyState !== 1) return;
+          if (shuttingDown) {
+            closeSocket(ws, 1012, "service_restart");
+            return;
+          }
         }
 
         const targetMachine = units.get(msg.unit);
-        if (auth.status === "not_found" || !targetMachine || targetMachine.ws.readyState !== 1) {
+        if (
+          auth.status === "not_found" ||
+          !targetMachine ||
+          targetMachine.factoryReset ||
+          targetMachine.ws.readyState !== 1
+        ) {
           sendJson(ws, { t: "err", code: "machine_offline" });
           closeSocket(ws, 4004, "machine_offline");
           return;
@@ -208,7 +322,8 @@ export function mountCloudRelay(
           return;
         }
 
-        targetMachine.phones.set(sid, ws);
+        const normalizedKeyId = isValidKeyId(msg.keyId) ? msg.keyId.toLowerCase() : null;
+        targetMachine.phones.set(sid, { ws, keyId: normalizedKeyId });
         attachedMachine = targetMachine;
         assignedSid = sid;
         role = "phone";
@@ -257,10 +372,10 @@ export function mountCloudRelay(
           const buf = toBuffer(data);
           if (buf.length < 2) return;
           const sid = buf[0];
-          const phoneWs = machineEntry.phones.get(sid);
-          if (phoneWs && phoneWs.readyState === 1) {
+          const phone = machineEntry.phones.get(sid);
+          if (phone && phone.ws.readyState === 1) {
             try {
-              phoneWs.send(buf.subarray(1), { binary: true });
+              phone.ws.send(buf.subarray(1), { binary: true });
             } catch {}
           }
           return;
@@ -276,10 +391,10 @@ export function mountCloudRelay(
 
         if (msg.t === "close") {
           const sid = msg.sid;
-          const phoneWs = machineEntry.phones.get(sid);
-          if (phoneWs) {
+          const phone = machineEntry.phones.get(sid);
+          if (phone) {
             machineEntry.phones.delete(sid);
-            closeSocket(phoneWs, 1000, "closed");
+            closeSocket(phone.ws, 1000, "closed");
           }
         } else if (msg.t === "alert") {
           const alertName = typeof msg.name === "string" && msg.name.trim() ? msg.name : machineEntry.name;
@@ -288,10 +403,93 @@ export function mountCloudRelay(
               code: msg.code,
               active: msg.active,
               name: alertName,
+              flavor: msg.flavor,
+              flavorNames: msg.flavorNames,
             }),
           ).catch((err) => {
             console.error("[cloud-relay] alert error:", err);
           });
+        } else if (msg.t === "meta") {
+          if (typeof msg.name === "string") {
+            machineEntry.name = msg.name.trim().slice(0, 64);
+          }
+          if (typeof msg.fw === "string" && msg.fw.trim()) {
+            machineEntry.fw = msg.fw.trim().slice(0, 64);
+          }
+          Promise.resolve(
+            cloudPush.updateMachineMeta(machineEntry.unit, {
+              name: msg.name,
+              fw: msg.fw,
+              flavorNames: msg.flavorNames,
+            }),
+          ).catch((err) => {
+            console.error("[cloud-relay] meta error:", err);
+          });
+        } else if (msg.t === "rekey") {
+          if (!isValidTokenHex(msg.newToken)) {
+            sendJson(ws, { t: "err", code: "invalid_token" });
+            return;
+          }
+          const clearMeta = Boolean(msg.clearMeta);
+          Promise.resolve(
+            cloudPush.rekeyAuthenticatedMachine(machineEntry.unit, msg.newToken, { clearMeta }),
+          ).then((res) => {
+            if (!res.ok) {
+              sendJson(ws, { t: "err", code: res.reason || "rekey_failed" });
+              return;
+            }
+            if (clearMeta) machineEntry.name = "";
+            const attached = [...machineEntry.phones.values()];
+            machineEntry.phones.clear();
+            for (const phone of attached) {
+              closeSocket(phone.ws, 4003, "rekeyed");
+            }
+            sendJson(ws, { t: "rekey_ok" });
+          }).catch((err) => {
+            console.error("[cloud-relay] rekey error:", err);
+            sendJson(ws, { t: "err", code: "server_error" });
+          });
+        } else if (msg.t === "revoke_phone") {
+          if (!isValidKeyId(msg.keyId)) {
+            sendJson(ws, { t: "err", code: "invalid_key_id" });
+            return;
+          }
+          const normKeyId = msg.keyId.toLowerCase();
+          for (const [sid, phone] of [...machineEntry.phones.entries()]) {
+            if (phone.keyId === normKeyId) {
+              machineEntry.phones.delete(sid);
+              closeSocket(phone.ws, 4003, "revoked");
+              sendJson(ws, { t: "close", sid });
+            }
+          }
+          Promise.resolve(
+            cloudPush.deleteSubscriptions({ unit: machineEntry.unit, keyId: normKeyId }),
+          ).then(() => {
+            sendJson(ws, { t: "revoke_ok", keyId: normKeyId });
+          }).catch((err) => {
+            console.error("[cloud-relay] revoke_phone error:", err);
+            sendJson(ws, { t: "err", code: "server_error" });
+          });
+        } else if (msg.t === "factory_reset") {
+          machineEntry.factoryReset = true;
+          clearOfflineTimer(machineEntry.unit);
+          if (units.get(machineEntry.unit) === machineEntry) {
+            units.delete(machineEntry.unit);
+          }
+          const attached = [...machineEntry.phones.values()];
+          machineEntry.phones.clear();
+          for (const phone of attached) {
+            closeSocket(phone.ws, 4003, "factory_reset");
+          }
+          Promise.resolve(cloudPush.deleteMachine(machineEntry.unit))
+            .then(() => {
+              sendJson(ws, { t: "factory_reset_ok" });
+              closeSocket(ws, 1000, "factory_reset");
+            })
+            .catch((err) => {
+              console.error("[cloud-relay] factory_reset error:", err);
+              sendJson(ws, { t: "err", code: "server_error" });
+            });
         } else if (msg.t === "ping") {
           sendJson(ws, {
             t: "pong",
@@ -340,12 +538,19 @@ export function mountCloudRelay(
           units.delete(machineEntry.unit);
           const attached = [...machineEntry.phones.values()];
           machineEntry.phones.clear();
-          for (const phoneWs of attached) {
-            closeSocket(phoneWs, 4004, "machine_offline");
+          for (const phone of attached) {
+            closeSocket(
+              phone.ws,
+              shuttingDown ? 1012 : 4004,
+              shuttingDown ? "service_restart" : "machine_offline",
+            );
+          }
+          if (!shuttingDown && !machineEntry.factoryReset) {
+            armOfflineTimer(machineEntry);
           }
         }
       } else if (role === "phone" && attachedMachine) {
-        if (attachedMachine.phones.get(assignedSid) === ws) {
+        if (attachedMachine.phones.get(assignedSid)?.ws === ws) {
           attachedMachine.phones.delete(assignedSid);
           sendJson(attachedMachine.ws, { t: "close", sid: assignedSid });
         }
@@ -365,18 +570,28 @@ export function mountCloudRelay(
   }, pingIntervalMs);
   heartbeat.unref?.();
 
-  const onSigterm = () => {
+  function shutdown() {
+    shuttingDown = true;
+    clearAllOfflineTimers();
+    clearInterval(heartbeat);
     for (const ws of wss.clients) {
-      closeSocket(ws, 1001, "shutdown");
+      closeSocket(ws, 1012, "service_restart");
     }
-  };
-  process.on("SIGTERM", onSigterm);
+  }
+
+  function close() {
+    shuttingDown = true;
+    clearAllOfflineTimers();
+    clearInterval(heartbeat);
+    wss.close();
+  }
 
   wss.on("close", () => {
+    shuttingDown = true;
     clearInterval(heartbeat);
-    process.off("SIGTERM", onSigterm);
+    clearAllOfflineTimers();
   });
-  server?.on("close", () => wss.close());
+  server?.on("close", () => close());
 
   if (app) {
     app.get("/api/cloud/health", (_req, res) => {
@@ -394,6 +609,8 @@ export function mountCloudRelay(
     wss,
     handleUpgrade,
     pushTimeToUnit,
+    shutdown,
+    close,
     stats: () => ({
       machinesOnline: units.size,
       phonesOnline: countPhonesOnline(),

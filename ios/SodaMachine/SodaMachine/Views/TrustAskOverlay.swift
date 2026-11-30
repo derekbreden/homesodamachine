@@ -13,7 +13,8 @@ struct TrustStatusView: View {
                 Label(ask.title, systemImage: ask.symbol)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(ask.ended == .declined ? Theme.accent : Theme.textPrimary)
-                Text(ask.message).font(.subheadline).foregroundStyle(Theme.textSecondary)
+                Text(ask.message(remoteCapable: ble.hasRemoteTransport(for: ble.current)))
+                    .font(.subheadline).foregroundStyle(Theme.textSecondary)
                 if ask.asking, ask.ended == nil {
                     Text("Request ends in \(ask.remainingSeconds(at: tick.date)) seconds")
                         .font(.caption.monospacedDigit()).foregroundStyle(Theme.textSecondary)
@@ -80,7 +81,9 @@ extension TrustAsk {
         }
     }
 
-    var message: String {
+    var message: String { message(remoteCapable: false) }
+
+    func message(remoteCapable: Bool) -> String {
         switch ended {
         case nil:
             asking
@@ -90,7 +93,9 @@ extension TrustAsk {
         case .declined?: "Someone tapped Don’t Trust on the machine. Your changes are kept on this \(BLEManager.deviceWord). The app will ask again only when you choose."
         case .timedOut?: "The machine is no longer asking. Your changes are kept here. Ask again when you are at the machine."
         case .busy?: "Another request or the machine’s retry delay is in progress. Your changes are kept here."
-        case .lostLink?: "Your changes are kept here. Bring this \(BLEManager.deviceWord) near the machine to reconnect."
+        case .lostLink?: remoteCapable
+            ? "Your changes are kept here. Can’t reach your machine right now. Check Wi-Fi or move closer."
+            : "Your changes are kept here. Bring this \(BLEManager.deviceWord) near the machine to reconnect."
         default: "Your changes are kept here."
         }
     }

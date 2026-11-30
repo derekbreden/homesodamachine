@@ -28,6 +28,21 @@ nonisolated enum LanProtocol {
     static let directOtaStart: UInt8 = 0x2F
     static let directOtaStatus: UInt8 = 0x30
     static let directOtaQuery: UInt8 = 0x31
+    static let phoneName: UInt8 = 0x32
+    static let trustListReq: UInt8 = 0x33
+    static let trustListResp: UInt8 = 0x34
+    static let trustRevoke: UInt8 = 0x35
+    static let trustRevokeResp: UInt8 = 0x36
+    static let factoryReset: UInt8 = 0x37
+
+    // Phone trust management & factory reset constants
+    static let phoneNameMax = 24
+    static let trustListFlagCurrent: UInt8 = 1 << 0
+    static let trustListFlagHasKey: UInt8 = 1 << 1
+    static let trustRevokeByIndex: UInt8 = 0
+    static let trustRevokeByKeyId: UInt8 = 1
+    static let trustRevokeAll: UInt8 = 2
+    static let factoryResetMagic = Data([0x46, 0x52, 0x53, 0x54])  // "FRST"
 
     // Credential and hint flags
     static let credValid: UInt8 = 0x01
@@ -85,6 +100,43 @@ nonisolated enum LanProtocol {
 
     static func hexLower(_ data: Data) -> String {
         data.map { String(format: "%02x", $0) }.joined()
+    }
+
+    /// Truncates a display name safely on UTF-8 scalar boundaries to at most 24 bytes.
+    static func phoneNamePayload(_ name: String) -> Data {
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        var out = Data()
+        for scalar in trimmed.unicodeScalars {
+            let encoded = Array(scalar.utf8)
+            if out.count + encoded.count > phoneNameMax { break }
+            out.append(contentsOf: encoded)
+        }
+        return out
+    }
+
+    /// 9-byte BleTrustRevokePayload: [mode:u8, arg:8B].
+    static func trustRevokePayload(mode: UInt8, index: UInt8 = 0, keyId: Data? = nil) -> Data {
+        var out = Data(capacity: 9)
+        out.append(mode)
+        switch mode {
+        case trustRevokeByIndex:
+            out.append(index)
+            out.append(contentsOf: [UInt8](repeating: 0, count: keyIdLen - 1))
+        case trustRevokeByKeyId:
+            if let keyId, keyId.count == keyIdLen {
+                out.append(keyId)
+            } else {
+                out.append(contentsOf: [UInt8](repeating: 0, count: keyIdLen))
+            }
+        default:
+            out.append(contentsOf: [UInt8](repeating: 0, count: keyIdLen))
+        }
+        return out
+    }
+
+    /// 4-byte FactoryResetPayload ("FRST").
+    static func factoryResetPayload() -> Data {
+        factoryResetMagic
     }
 }
 
@@ -213,18 +265,73 @@ nonisolated enum DirectOtaError: UInt8, Equatable, Sendable {
     case flash = 5
     case untrusted = 6
     case noMem = 7
+    case machineBusy = 8
 
     var message: String {
         switch self {
-        case .none:      return "The update stopped. Your machine is unchanged."
-        case .noWifi:    return "Your machine isn’t connected to Wi-Fi right now."
-        case .http:      return "Your machine couldn’t download the update. Check its internet connection and try again."
-        case .verify:    return "The downloaded update didn’t verify cleanly. Your machine is unchanged."
-        case .busy:      return "Another update is already running on this machine."
-        case .flash:     return "Something went wrong installing the update. Your machine is unchanged."
-        case .untrusted: return "The machine doesn’t trust this device yet. Nothing changed."
-        case .noMem:     return "The machine ran low on memory while updating. Try again."
+        case .none:        return "The update stopped. Your machine is unchanged."
+        case .noWifi:      return "Your machine isn’t connected to Wi-Fi right now."
+        case .http:        return "Your machine couldn’t download the update. Check its internet connection and try again."
+        case .verify:      return "The downloaded update didn’t verify cleanly. Your machine is unchanged."
+        case .busy:        return "Another update is already running on this machine."
+        case .flash:       return "Something went wrong installing the update. Your machine is unchanged."
+        case .untrusted:   return "The machine doesn’t trust this device yet. Nothing changed."
+        case .noMem:       return "The machine ran low on memory while updating. Try again."
+        case .machineBusy: return "Finish pouring or wait for the current cycle to end, then try again."
         }
+    }
+}
+
+/// Packed 36-byte trusted-phone list entry (BleTrustListEntryPayload, frame 0x34).
+nonisolated struct TrustedPhoneEntry: Equatable, Identifiable, Sendable {
+    let index: UInt8
+    let total: UInt8
+    let flags: UInt8
+    let keyId: Data
+    let name: String
+
+    var isCurrent: Bool { (flags & LanProtocol.trustListFlagCurrent) != 0 }
+    var hasKey: Bool { (flags & LanProtocol.trustListFlagHasKey) != 0 }
+    var id: String { hasKey ? LanProtocol.hexLower(keyId) : "idx-\(index)" }
+    var displayName: String { name.isEmpty ? "Phone \(Int(index) + 1)" : name }
+
+    init(index: UInt8, total: UInt8, flags: UInt8, keyId: Data, name: String) {
+        self.index = index
+        self.total = total
+        self.flags = flags
+        self.keyId = keyId
+        self.name = name
+    }
+
+    init?(payload: Data) {
+        guard payload.count >= 36 else { return nil }
+        let b = [UInt8](payload)
+        self.index = b[0]
+        self.total = b[1]
+        self.flags = b[2]
+        self.keyId = Data(b[3..<11])
+        let len = min(Int(b[11]), LanProtocol.phoneNameMax)
+        let rawName = b[12..<(12 + len)].prefix { $0 != 0 }
+        self.name = String(data: Data(rawName), encoding: .utf8)?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+    }
+}
+
+/// Packed 2-byte trusted-phone revoke response (BleTrustRevokeRespPayload, frame 0x36).
+nonisolated struct TrustRevokeReply: Equatable, Sendable {
+    let ok: Bool
+    let remaining: UInt8
+
+    init(ok: Bool, remaining: UInt8) {
+        self.ok = ok
+        self.remaining = remaining
+    }
+
+    init?(payload: Data) {
+        guard payload.count >= 2 else { return nil }
+        let b = [UInt8](payload)
+        self.ok = b[0] != 0
+        self.remaining = b[1]
     }
 }
 

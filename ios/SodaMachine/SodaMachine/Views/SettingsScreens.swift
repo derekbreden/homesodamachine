@@ -7,6 +7,7 @@ import SwiftUI
 struct SettingsHomeView: View {
     @Environment(BLEManager.self) var ble
     @Environment(Navigator.self) var nav
+    @Environment(FirmwareCatalog.self) var firmwareCatalog
 
     var body: some View {
         let visible = nav.tab == .settings && nav.top == nil && !nav.managing
@@ -24,7 +25,15 @@ struct SettingsHomeView: View {
                     RowDivider()
                     SettingsRow(title: "Notifications", detail: notificationsDetail, icon: "bell") { nav.push(.notifications) }
                     RowDivider()
-                    SettingsRow(title: "Software Update", icon: "arrow.down.circle") { nav.push(.update) }
+                    SettingsRow(
+                        title: "Software Update",
+                        detail: firmwareCatalog.hasUpdateAvailable(for: ble) ? "Update available" : nil,
+                        icon: "arrow.down.circle"
+                    ) { nav.push(.update) }
+                    RowDivider()
+                    SettingsRow(title: "Trusted phones", icon: "iphone.radiowaves.left.and.right") { nav.push(.trustedPhones) }
+                    RowDivider()
+                    SettingsRow(title: "Factory reset", icon: "arrow.counterclockwise") { nav.push(.factoryReset) }
                 }
             }
             VStack(alignment: .leading, spacing: 12) {
@@ -116,8 +125,15 @@ struct FormSaveOutcome: View {
                         }
                         Button("Keep machine’s setting") { writer.discard(setting); discard() }
                     }.frame(minHeight: 44)
+                } else if ble.reconnectingGrace && !ble.canChange {
+                    HStack { ProgressView(); Text("Reconnecting…") }
+                    Note("Your change is kept on this device. It sends automatically when the machine reconnects.")
                 } else if !ble.canChange {
-                    Label(ble.connectionState == .bluetoothOff ? "Not sent · Bluetooth is off" : "Not sent · out of range", systemImage: "antenna.radiowaves.left.and.right.slash")
+                    let remote = ble.hasRemoteTransport(for: ble.current)
+                    let offlineTitle = ble.connectionState == .bluetoothOff
+                        ? "Not sent · Bluetooth is off"
+                        : (remote ? "Not sent · offline" : "Not sent · out of range")
+                    Label(offlineTitle, systemImage: "antenna.radiowaves.left.and.right.slash")
                         .font(.headline)
                     Note("Your change is kept on this device. It sends automatically when the machine reconnects.")
                 } else if pending.phase == .failed || pending.phase == .uncertain {
@@ -145,6 +161,13 @@ struct FormSaveOutcome: View {
     private func describe(_ data: Data?) -> String {
         guard let data else { return "a newer setting" }
         if setting == .name { return "the name “\(String(data: data, encoding: .utf8) ?? "")”" }
+        if setting.kind == .flavorName {
+            let text = (String(data: data, encoding: .utf8) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            return text.isEmpty ? "the default name" : "the name “\(text)”"
+        }
+        if setting == .autoUpdate, let byte = data.first {
+            return byte == 1 ? "automatic updates on" : "automatic updates off"
+        }
         if setting == .temperatureUnit, let byte = data.first, let unit = MachineTemperatureUnit(rawValue: byte) {
             return "\(unit.label) selected"
         }
@@ -166,9 +189,7 @@ struct DraftSettingConflict: View {
         if let current = ble.settingSnapshot(setting), current.revision != base.revision {
             VStack(alignment: .leading, spacing: 12) {
                 Label("Changed from another device", systemImage: "exclamationmark.triangle.fill").font(.headline)
-                Note(setting == .name
-                     ? "The machine is now named “\(String(data: current.value, encoding: .utf8) ?? "")”. Your name is kept here."
-                     : "The machine’s sound settings changed while you were editing. Your choices are kept here.")
+                Note(conflictMessage(current: current))
                 HStack(spacing: 24) {
                     Button("Use mine") {
                         if let token = writer.submit(setting, base: current, desired: desired) { submitted(token) }
@@ -179,6 +200,18 @@ struct DraftSettingConflict: View {
             .padding(16).frame(maxWidth: .infinity, alignment: .leading)
             .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14))
         }
+    }
+
+    private func conflictMessage(current: SettingSnapshot) -> String {
+        if setting == .name {
+            return "The machine is now named “\(String(data: current.value, encoding: .utf8) ?? "")”. Your name is kept here."
+        }
+        if setting.kind == .flavorName {
+            let text = (String(data: current.value, encoding: .utf8) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            let label = text.isEmpty ? "Flavor \(Int(setting.channel) + 1)" : "“\(text)”"
+            return "This flavor is now named \(label). Your name is kept here."
+        }
+        return "The machine’s sound settings changed while you were editing. Your choices are kept here."
     }
 }
 
@@ -204,8 +237,11 @@ struct SoundView: View {
     var body: some View {
         let s = displayedSound
         VStack(alignment: .leading, spacing: 22) {
-            if snapshot == nil {
-                Notice(title: "Sound settings unavailable", message: ble.canChange ? "Waiting for the machine’s saved settings." : "Bring your device near the machine to read them.")
+            if snapshot == nil && !ble.reconnectingGrace {
+                let offlineMsg = ble.hasRemoteTransport(for: ble.current)
+                    ? "Can’t reach your machine right now. Check Wi-Fi or move closer."
+                    : "Bring your device near the machine to read them."
+                Notice(title: "Sound settings unavailable", message: ble.canChange ? "Waiting for the machine’s saved settings." : offlineMsg)
             }
             if ble.appliance.sound?.value.clockSet == false, s.quietOn {
                 Notice(title: "Quiet hours need the machine clock", message: "The clock is unavailable. Your schedule can be saved, but quiet hours cannot take effect.", icon: "clock.badge.exclamationmark")

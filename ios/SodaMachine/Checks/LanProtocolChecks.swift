@@ -398,6 +398,70 @@ enum LanProtocolChecks {
               && DirectOtaStatus.targetMask(forTargets: []) == LanProtocol.directOtaMaskAll,
               "DirectOtaStatus.targetMask maps firmware target names to DIRECT_OTA_MASK bits")
 
+        check(DirectOtaError.machineBusy.rawValue == 8
+              && DirectOtaError.machineBusy.message == "Finish pouring or wait for the current cycle to end, then try again.",
+              "DirectOtaError.machineBusy maps wire code 8 to clear busy copy")
+
+        // Phone name truncation (0x32, 1..24 B UTF-8 on scalar boundary)
+        let asciiName = LanProtocol.phoneNamePayload("  Derek's Long Kitchen iPhone 15 Pro  ")
+        check(asciiName.count == LanProtocol.phoneNameMax
+              && String(data: asciiName, encoding: .utf8) == "Derek's Long Kitchen iPh",
+              "phoneNamePayload trims and truncates ASCII names to 24 bytes")
+        let emojiName = LanProtocol.phoneNamePayload(String(repeating: "🥤", count: 8))
+        check(emojiName.count == 24 && String(data: emojiName, encoding: .utf8) == String(repeating: "🥤", count: 6),
+              "phoneNamePayload preserves valid UTF-8 scalar boundaries")
+        let boundaryName = LanProtocol.phoneNamePayload(String(repeating: "a", count: 22) + "🥤")
+        check(boundaryName.count == 22 && String(data: boundaryName, encoding: .utf8) == String(repeating: "a", count: 22),
+              "phoneNamePayload drops a trailing multi-byte scalar that would exceed 24 bytes")
+
+        // TrustedPhoneEntry (36 B, frame 0x34)
+        let phoneNameBytes = Array("Derek's iPhone".utf8)
+        var trustEntryBytes = Data([
+            1, // index
+            3, // total
+            LanProtocol.trustListFlagCurrent | LanProtocol.trustListFlagHasKey,
+        ])
+        trustEntryBytes.append(Data([0x10, 0x20, 0x30, 0x40, 0x50, 0x60, 0x70, 0x80]))
+        trustEntryBytes.append(UInt8(phoneNameBytes.count))
+        trustEntryBytes.append(contentsOf: phoneNameBytes)
+        trustEntryBytes.append(contentsOf: [UInt8](repeating: 0, count: LanProtocol.phoneNameMax - phoneNameBytes.count))
+        check(trustEntryBytes.count == 36, "BleTrustListEntryPayload wire size is 36 bytes")
+        let trustEntry = TrustedPhoneEntry(payload: trustEntryBytes)
+        check(trustEntry?.index == 1 && trustEntry?.total == 3
+              && trustEntry?.isCurrent == true && trustEntry?.hasKey == true
+              && trustEntry?.keyId == Data([0x10, 0x20, 0x30, 0x40, 0x50, 0x60, 0x70, 0x80])
+              && trustEntry?.name == "Derek's iPhone"
+              && trustEntry?.displayName == "Derek's iPhone",
+              "TrustedPhoneEntry decodes all 36 wire bytes")
+        var unnamedEntry = trustEntryBytes
+        unnamedEntry[11] = 0
+        check(TrustedPhoneEntry(payload: unnamedEntry)?.displayName == "Phone 2",
+              "Unnamed trusted phone falls back to Phone N")
+        check(TrustedPhoneEntry(payload: trustEntryBytes.prefix(35)) == nil,
+              "Truncated TrustedPhoneEntry is rejected")
+
+        // Trust revoke request (9 B, frame 0x35) and reply (2 B, frame 0x36)
+        let revokeByIndex = LanProtocol.trustRevokePayload(mode: LanProtocol.trustRevokeByIndex, index: 2)
+        check(revokeByIndex == Data([0, 2, 0, 0, 0, 0, 0, 0, 0]),
+              "trustRevokePayload encodes byIndex as 9 bytes")
+        let keyArg = Data([1, 2, 3, 4, 5, 6, 7, 8])
+        let revokeByKey = LanProtocol.trustRevokePayload(mode: LanProtocol.trustRevokeByKeyId, keyId: keyArg)
+        check(revokeByKey == Data([1, 1, 2, 3, 4, 5, 6, 7, 8]),
+              "trustRevokePayload encodes byKeyId as 9 bytes")
+        let revokeAll = LanProtocol.trustRevokePayload(mode: LanProtocol.trustRevokeAll)
+        check(revokeAll == Data([2, 0, 0, 0, 0, 0, 0, 0, 0]),
+              "trustRevokePayload encodes revoke-all as 9 bytes")
+        let revokeResp = TrustRevokeReply(payload: Data([1, 2]))
+        check(revokeResp?.ok == true && revokeResp?.remaining == 2
+              && TrustRevokeReply(payload: Data([0, 0]))?.ok == false
+              && TrustRevokeReply(payload: Data([1])) == nil,
+              "TrustRevokeReply decodes ok and remaining count and rejects truncated payloads")
+
+        // Factory reset magic (4 B, frame 0x37)
+        check(LanProtocol.factoryReset == 0x37
+              && LanProtocol.factoryResetPayload() == Data([0x46, 0x52, 0x53, 0x54]),
+              "Factory reset frame uses 0x37 with FRST magic")
+
         // CloudRelayMessage JSON & URL helpers
         let keyId = Data([0x01, 0x23, 0x45, 0x67, 0x89, 0xAB, 0xCD, 0xEF])
         let authJSON = CloudRelayMessage.encodeAuth(unit: "7afc20", cloudToken: token, keyId: keyId, tzMin: -360)

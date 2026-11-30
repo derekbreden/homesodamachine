@@ -226,4 +226,38 @@ func runNavigationChecks(_ check: (Bool, String) -> Void) {
         nav.finish(notif)
         check(nav.top == nil, "Finishing Notifications returns to Settings home")
     }
+
+    // Deep-link navigation and new routes obey the operation lock.
+    do {
+        let nav = Navigator()
+        nav.navigate(to: .machine, route: .flavor(1))
+        check(nav.tab == .machine && nav.top?.route == .flavor(1),
+              "Navigator.navigate switches tab and sets the target route")
+        nav.navigate(to: .settings, route: .notifications)
+        check(nav.tab == .settings && nav.top?.route == .notifications,
+              "Navigator.navigate routes directly to Settings → Notifications")
+        nav.locked = true
+        nav.navigate(to: .machine, route: .flavor(0))
+        check(nav.tab == .settings && nav.top?.route == .notifications,
+              "Navigator.navigate obeys the operation lock")
+        nav.locked = false
+        nav.navigate(to: .settings, route: .trustedPhones)
+        check(nav.top?.route == .trustedPhones, "Settings supports the Trusted phones route")
+        nav.navigate(to: .settings, route: .factoryReset)
+        check(nav.top?.route == .factoryReset, "Settings supports the Factory reset route")
+        nav.navigate(to: .machine, route: .flavorName(0))
+        check(nav.top?.route == .flavorName(0), "Machine supports the optional Flavor name route")
+
+        let lowA = PushNotificationTap(unit: "7AFC20", code: "low_flavor_a").destination
+        let lowB = PushNotificationTap(unit: "7AFC20", code: "low_flavor_b").destination
+        let testTap = PushNotificationTap(unit: "7AFC20", code: "test").destination
+        let alarmTap = PushNotificationTap(unit: "7AFC20", code: "gas_alarm").destination
+        let offlineTap = PushNotificationTap(unit: "7AFC20", code: "machine_offline").destination
+        check(lowA.tab == .machine && lowA.route == .flavor(0)
+              && lowB.tab == .machine && lowB.route == .flavor(1)
+              && testTap.tab == .settings && testTap.route == .notifications
+              && alarmTap.tab == .machine && alarmTap.route == nil
+              && offlineTap.tab == .machine && offlineTap.route == nil,
+              "PushNotificationTap maps alert codes to their destination tab and route")
+    }
 }

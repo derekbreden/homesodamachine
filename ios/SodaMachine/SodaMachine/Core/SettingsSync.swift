@@ -5,7 +5,7 @@ import Foundation
 typealias SettingRevision = UInt64
 
 enum SettingKind: UInt8, Codable, CaseIterable {
-    case ratio = 0, sound = 1, name = 2, selection = 3, art = 4, temperatureUnit = 5
+    case ratio = 0, sound = 1, name = 2, selection = 3, art = 4, temperatureUnit = 5, flavorName = 6, autoUpdate = 7
 }
 
 /// The main board's display preference. Probe and history samples always arrive in Celsius.
@@ -38,15 +38,17 @@ struct SettingKey: Hashable, Codable {
 
     static func ratio(channel: Int) -> SettingKey { SettingKey(.ratio, channel: UInt8(clamping: channel)) }
     static func art(channel: Int) -> SettingKey { SettingKey(.art, channel: UInt8(clamping: channel)) }
+    static func flavorName(channel: Int) -> SettingKey { SettingKey(.flavorName, channel: UInt8(clamping: channel)) }
     static let sound = SettingKey(.sound)
     static let name = SettingKey(.name)
     static let selection = SettingKey(.selection)
     static let temperatureUnit = SettingKey(.temperatureUnit)
+    static let autoUpdate = SettingKey(.autoUpdate)
 
     var valid: Bool {
         switch kind {
-        case .ratio, .art: channel < 2
-        case .sound, .name, .selection, .temperatureUnit: channel == 0xFF
+        case .ratio, .art, .flavorName: channel < 2
+        case .sound, .name, .selection, .temperatureUnit, .autoUpdate: channel == 0xFF
         }
     }
 
@@ -62,7 +64,8 @@ struct SettingKey: Hashable, Codable {
         case .sound:
             return bytes.count == 6 && bytes[0] <= 100 && bytes[1] <= 1
                 && bytes[2] < 24 && bytes[3] < 24 && bytes[4] <= 100 && bytes[5] == 0
-        case .name: return bytes.count <= 20 && String(data: value, encoding: .utf8) != nil
+        case .name, .flavorName: return bytes.count <= 20 && String(data: value, encoding: .utf8) != nil
+        case .autoUpdate: return bytes.count == 1 && bytes[0] <= 1
         }
     }
 }

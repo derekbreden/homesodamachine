@@ -86,21 +86,24 @@ export function mountEvents(server, { commit = "unknown" } = {}) {
   heartbeat.unref?.();
 
   // On graceful shutdown (Render sends SIGTERM before SIGKILL on deploy),
-  // close all WebSocket connections immediately so clients reconnect to
-  // the new container without waiting for TCP RST when the process is
-  // killed.
-  const onSigterm = () => {
+  // close all WebSocket connections immediately with 1012 so clients reconnect
+  // to the new container without waiting for TCP RST when the process exits.
+  function shutdown() {
+    clearInterval(heartbeat);
     for (const ws of wss.clients) {
-      try { ws.close(1001, "shutdown"); } catch {}
+      try { ws.close(1012, "service_restart"); } catch {}
     }
-  };
-  process.on("SIGTERM", onSigterm);
+  }
+
+  function close() {
+    clearInterval(heartbeat);
+    wss.close();
+  }
 
   wss.on("close", () => {
     clearInterval(heartbeat);
-    process.off("SIGTERM", onSigterm);
   });
-  server?.on("close", () => wss.close());
+  server?.on("close", () => close());
 
-  return { broadcast, setRecent, wss, handleUpgrade };
+  return { broadcast, setRecent, wss, handleUpgrade, shutdown, close };
 }

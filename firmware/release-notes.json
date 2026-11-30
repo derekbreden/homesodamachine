@@ -1,0 +1,9 @@
+{
+  "summary": "Phone management, optional flavor names, auto-updates & factory reset",
+  "notes": [
+    "Manage and remove individual trusted phones, with full cloud revocation",
+    "Optional custom flavor names on the display, app, and low-flavor alerts",
+    "Automatic overnight updates, offline power alerts, and factory reset",
+    "Faster reconnects and Bluetooth proximity safety for wet cycles"
+  ]
+}

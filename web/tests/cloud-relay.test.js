@@ -498,3 +498,518 @@ test("auth timeout and non-auth initial frame close with 4000", async () => {
     await new Promise((resolve) => httpServer.close(resolve));
   }
 });
+
+async function waitForCount(arr, expected, timeoutMs = 2000) {
+  const deadline = Date.now() + timeoutMs;
+  while (arr.length < expected && Date.now() < deadline) {
+    await new Promise((r) => setTimeout(r, 10));
+  }
+}
+
+test("online WS rekey and offline auth with prevToken rotate credentials and revoke phones/subs", async () => {
+  const apns = makeTestApns();
+  const started = await start({ port: 0, apns: apns.client });
+  const { port } = started.server.address();
+  const base = `http://127.0.0.1:${port}`;
+  const wsUrl = `ws://127.0.0.1:${port}/ws/relay`;
+
+  try {
+    const unit = "AA5501";
+    const token1 = randomHex(32);
+    const token2 = randomHex(32);
+    const token3 = randomHex(32);
+    const keyA = randomHex(8);
+    const keyB = randomHex(8);
+
+    const machine = await openWs(wsUrl);
+    try {
+      machine.sendJson({ t: "auth", role: "machine", unit, token: token1, fw: "2.1.0", name: "Bar" });
+      assert.equal((await machine.nextMessage()).data.t, "ok");
+
+      // Register push subscriptions and connect two phones
+      for (const k of [keyA, keyB]) {
+        const r = await fetch(`${base}/api/cloud/push`, {
+          method: "PUT",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ unit, token: token1, keyId: k, deviceToken: randomHex(32), enabled: true }),
+        });
+        assert.equal(r.status, 200);
+      }
+      assert.equal((await started.cloudPush.getSubscriptions(unit)).length, 2);
+
+      const pA = await openWs(wsUrl);
+      const pB = await openWs(wsUrl);
+      try {
+        pA.sendJson({ t: "auth", role: "phone", unit, token: token1, keyId: keyA });
+        assert.deepEqual((await machine.nextMessage()).data, { t: "open", sid: 1 });
+        assert.deepEqual((await pA.nextMessage()).data, { t: "ok", sid: 1 });
+
+        pB.sendJson({ t: "auth", role: "phone", unit, token: token1, keyId: keyB });
+        assert.deepEqual((await machine.nextMessage()).data, { t: "open", sid: 2 });
+        assert.deepEqual((await pB.nextMessage()).data, { t: "ok", sid: 2 });
+
+        // Invalid newToken returns err without disconnecting machine
+        machine.sendJson({ t: "rekey", newToken: "not-hex" });
+        assert.deepEqual((await machine.nextMessage()).data, { t: "err", code: "invalid_token" });
+
+        // Online rekey rotates token, disconnects all phones with 4003 "rekeyed", wipes subs
+        machine.sendJson({ t: "rekey", newToken: token2 });
+        assert.deepEqual((await machine.nextMessage()).data, { t: "rekey_ok" });
+
+        const [closeA, closeB] = await Promise.all([pA.waitClose(), pB.waitClose()]);
+        assert.equal(closeA.code, 4003);
+        assert.equal(closeA.reason, "rekeyed");
+        assert.equal(closeB.code, 4003);
+        assert.equal(closeB.reason, "rekeyed");
+        assert.equal((await started.cloudPush.getSubscriptions(unit)).length, 0);
+
+        // Old token rejected for phone; new token2 accepted
+        const oldPhone = await openWs(wsUrl);
+        oldPhone.sendJson({ t: "auth", role: "phone", unit, token: token1, keyId: keyA });
+        assert.deepEqual((await oldPhone.nextMessage()).data, { t: "err", code: "auth_failed" });
+        assert.equal((await oldPhone.waitClose()).code, 4003);
+
+        const newPhone = await openWs(wsUrl);
+        try {
+          newPhone.sendJson({ t: "auth", role: "phone", unit, token: token2, keyId: keyA });
+          assert.deepEqual((await machine.nextMessage()).data, { t: "open", sid: 1 });
+          assert.deepEqual((await newPhone.nextMessage()).data, { t: "ok", sid: 1 });
+        } finally {
+          await newPhone.close();
+          assert.deepEqual((await machine.nextMessage()).data, { t: "close", sid: 1 });
+        }
+      } finally {
+        await Promise.all([pA.close(), pB.close()]);
+      }
+    } finally {
+      await machine.close();
+    }
+
+    // Add a push sub under token2, then perform offline rekey via auth.prevToken
+    await fetch(`${base}/api/cloud/push`, {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ unit, token: token2, keyId: keyA, deviceToken: randomHex(32), enabled: true }),
+    });
+    assert.equal((await started.cloudPush.getSubscriptions(unit)).length, 1);
+
+    // Wrong prevToken + unknown token rejected with 4003
+    const badOffline = await openWs(wsUrl);
+    badOffline.sendJson({ t: "auth", role: "machine", unit, token: token3, prevToken: randomHex(32) });
+    assert.deepEqual((await badOffline.nextMessage()).data, { t: "err", code: "auth_failed" });
+    assert.equal((await badOffline.waitClose()).code, 4003);
+
+    // Valid offline rekey via prevToken rotates to token3, wipes subs, returns rekeyed: true
+    const mRekey = await openWs(wsUrl);
+    try {
+      mRekey.sendJson({
+        t: "auth",
+        role: "machine",
+        unit,
+        token: token3,
+        prevToken: token2,
+        fw: "2.2.0",
+        name: "Bar",
+        flavorNames: ["Diet Dew", "Cola"],
+      });
+      const ok = await mRekey.nextMessage();
+      assert.equal(ok.data.t, "ok");
+      assert.equal(ok.data.rekeyed, true);
+      assert.equal((await started.cloudPush.getSubscriptions(unit)).length, 0);
+      assert.equal((await started.cloudPush.verifyRegisteredMachine(unit, token2)).status, "mismatch");
+      assert.equal((await started.cloudPush.verifyRegisteredMachine(unit, token3)).status, "matched");
+    } finally {
+      await mRekey.close();
+    }
+
+    // Retry with same (token3, prevToken: token2) stays idempotent so faucet clears prevToken
+    const mRetry = await openWs(wsUrl);
+    try {
+      mRetry.sendJson({ t: "auth", role: "machine", unit, token: token3, prevToken: token2 });
+      const okRetry = await mRetry.nextMessage();
+      assert.equal(okRetry.data.t, "ok");
+      assert.equal(okRetry.data.rekeyed, true);
+    } finally {
+      await mRetry.close();
+    }
+  } finally {
+    started.server.closeAllConnections?.();
+    await new Promise((resolve) => started.server.close(resolve));
+  }
+});
+
+test("revoke_phone closes matching active phone and deletes only its push subscription", async () => {
+  const apns = makeTestApns();
+  const started = await start({ port: 0, apns: apns.client });
+  const { port } = started.server.address();
+  const base = `http://127.0.0.1:${port}`;
+  const wsUrl = `ws://127.0.0.1:${port}/ws/relay`;
+
+  try {
+    const unit = "AA5502";
+    const token = randomHex(32);
+    const keyA = randomHex(8);
+    const keyB = randomHex(8);
+    const devA = randomHex(32);
+    const devB = randomHex(32);
+
+    const machine = await openWs(wsUrl);
+    const pA = await openWs(wsUrl);
+    const pB = await openWs(wsUrl);
+    try {
+      machine.sendJson({ t: "auth", role: "machine", unit, token, fw: "2.2.0", name: "Kitchen" });
+      assert.equal((await machine.nextMessage()).data.t, "ok");
+
+      for (const [k, d] of [[keyA, devA], [keyB, devB]]) {
+        const r = await fetch(`${base}/api/cloud/push`, {
+          method: "PUT",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ unit, token, keyId: k, deviceToken: d, enabled: true }),
+        });
+        assert.equal(r.status, 200);
+      }
+
+      pA.sendJson({ t: "auth", role: "phone", unit, token, keyId: keyA });
+      assert.deepEqual((await machine.nextMessage()).data, { t: "open", sid: 1 });
+      assert.deepEqual((await pA.nextMessage()).data, { t: "ok", sid: 1 });
+
+      pB.sendJson({ t: "auth", role: "phone", unit, token, keyId: keyB });
+      assert.deepEqual((await machine.nextMessage()).data, { t: "open", sid: 2 });
+      assert.deepEqual((await pB.nextMessage()).data, { t: "ok", sid: 2 });
+
+      // Invalid keyId returns error without dropping machine
+      machine.sendJson({ t: "revoke_phone", keyId: "bad" });
+      assert.deepEqual((await machine.nextMessage()).data, { t: "err", code: "invalid_key_id" });
+
+      // Revoke phone A (uppercase hex tests normalization)
+      machine.sendJson({ t: "revoke_phone", keyId: keyA.toUpperCase() });
+      assert.deepEqual((await machine.nextMessage()).data, { t: "close", sid: 1 });
+      assert.deepEqual((await machine.nextMessage()).data, { t: "revoke_ok", keyId: keyA });
+
+      const closeA = await pA.waitClose();
+      assert.equal(closeA.code, 4003);
+      assert.equal(closeA.reason, "revoked");
+
+      // Only keyB's push subscription remains
+      const subs = await started.cloudPush.getSubscriptions(unit);
+      assert.deepEqual(subs.map((s) => s.keyId), [keyB]);
+
+      // Phone B stays connected and can relay binary frames
+      const pingBuf = Buffer.from([0x01, 0x02, 0x03, 0x04]);
+      pB.sendBinary(pingBuf);
+      const rx = await machine.nextMessage();
+      assert.equal(rx.binary, true);
+      assert.equal(rx.data[0], 2);
+      assert.deepEqual(rx.data.subarray(1), pingBuf);
+    } finally {
+      await Promise.all([pA.close(), pB.close(), machine.close()]);
+    }
+  } finally {
+    started.server.closeAllConnections?.();
+    await new Promise((resolve) => started.server.close(resolve));
+  }
+});
+
+test("factory_reset deletes machine and subs, disconnects phones with 4003, and suppresses offline alert", async () => {
+  const apns = makeTestApns();
+  const started = await start({
+    port: 0,
+    apns: apns.client,
+    offlineAlertDelayMs: 50,
+    restartGraceMs: 0,
+  });
+  const { port } = started.server.address();
+  const base = `http://127.0.0.1:${port}`;
+  const wsUrl = `ws://127.0.0.1:${port}/ws/relay`;
+
+  try {
+    const unit = "AA5503";
+    const token1 = randomHex(32);
+    const token2 = randomHex(32);
+
+    const machine = await openWs(wsUrl);
+    const phone = await openWs(wsUrl);
+    try {
+      machine.sendJson({ t: "auth", role: "machine", unit, token: token1, fw: "2.2.0", name: "Workshop" });
+      assert.equal((await machine.nextMessage()).data.t, "ok");
+
+      await fetch(`${base}/api/cloud/push`, {
+        method: "PUT",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ unit, token: token1, keyId: randomHex(8), deviceToken: randomHex(32), enabled: true }),
+      });
+
+      phone.sendJson({ t: "auth", role: "phone", unit, token: token1, keyId: randomHex(8) });
+      assert.deepEqual((await machine.nextMessage()).data, { t: "open", sid: 1 });
+      assert.deepEqual((await phone.nextMessage()).data, { t: "ok", sid: 1 });
+
+      machine.sendJson({ t: "factory_reset" });
+      assert.deepEqual((await machine.nextMessage()).data, { t: "factory_reset_ok" });
+
+      const [mClose, pClose] = await Promise.all([machine.waitClose(), phone.waitClose()]);
+      assert.equal(mClose.code, 1000);
+      assert.equal(mClose.reason, "factory_reset");
+      assert.equal(pClose.code, 4003);
+      assert.equal(pClose.reason, "factory_reset");
+
+      assert.equal((await started.cloudPush.verifyRegisteredMachine(unit, token1)).status, "not_found");
+      assert.equal((await started.cloudPush.getSubscriptions(unit)).length, 0);
+
+      // Wait past offlineAlertDelayMs -> no machine_offline alert sent
+      await new Promise((r) => setTimeout(r, 120));
+      assert.equal(apns.sent.length, 0);
+
+      // Unit can TOFU-register cleanly with a brand-new token
+      const mFresh = await openWs(wsUrl);
+      try {
+        mFresh.sendJson({ t: "auth", role: "machine", unit, token: token2, fw: "2.2.0", name: "Fresh" });
+        assert.equal((await mFresh.nextMessage()).data.t, "ok");
+      } finally {
+        await mFresh.close();
+      }
+    } finally {
+      await Promise.all([phone.close(), machine.close()]);
+    }
+  } finally {
+    started.server.closeAllConnections?.();
+    await new Promise((resolve) => started.server.close(resolve));
+  }
+});
+
+test("machine_offline alert fires after delay, cancels on reconnect, and respects restartGraceMs", async () => {
+  const apns = makeTestApns();
+  const started = await start({
+    port: 0,
+    apns: apns.client,
+    offlineAlertDelayMs: 60,
+    restartGraceMs: 0,
+  });
+  const { port } = started.server.address();
+  const base = `http://127.0.0.1:${port}`;
+  const wsUrl = `ws://127.0.0.1:${port}/ws/relay`;
+
+  try {
+    const unit = "AA5504";
+    const token = randomHex(32);
+    const devTok = randomHex(32);
+
+    // 1. Disconnect then reconnect before offlineAlertDelayMs -> canceled, no alert
+    const m1 = await openWs(wsUrl);
+    m1.sendJson({ t: "auth", role: "machine", unit, token, fw: "2.2.0", name: "Garage Tap" });
+    assert.equal((await m1.nextMessage()).data.t, "ok");
+    await fetch(`${base}/api/cloud/push`, {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ unit, token, keyId: randomHex(8), deviceToken: devTok, enabled: true }),
+    });
+    await m1.close();
+
+    await new Promise((r) => setTimeout(r, 20));
+    const m2 = await openWs(wsUrl);
+    m2.sendJson({ t: "auth", role: "machine", unit, token, fw: "2.2.0", name: "Garage Tap" });
+    assert.equal((await m2.nextMessage()).data.t, "ok");
+
+    await new Promise((r) => setTimeout(r, 90));
+    assert.equal(apns.sent.length, 0);
+
+    // 2. Disconnect and stay offline -> alert fires
+    await m2.close();
+    await waitForCount(apns.sent, 1, 1000);
+    assert.equal(apns.sent.length, 1);
+    assert.equal(apns.sent[0].payload.code, "machine_offline");
+    assert.equal(apns.sent[0].payload.aps.alert.title, "Soda machine offline");
+    assert.equal(apns.sent[0].payload.aps.alert.subtitle, "Garage Tap");
+    assert.equal(
+      apns.sent[0].payload.aps.alert.body,
+      "Your soda machine has been offline for 30 minutes. Check power and Wi-Fi.",
+    );
+  } finally {
+    started.server.closeAllConnections?.();
+    await new Promise((resolve) => started.server.close(resolve));
+  }
+
+  // 3. restartGraceMs defers offline alert until grace window elapses
+  const graceApns = makeTestApns();
+  const graceStartMs = Date.now();
+  const graceStarted = await start({
+    port: 0,
+    apns: graceApns.client,
+    offlineAlertDelayMs: 30,
+    restartGraceMs: 160,
+  });
+  const gracePort = graceStarted.server.address().port;
+  try {
+    const unit = "AA5505";
+    const token = randomHex(32);
+    const m = await openWs(`ws://127.0.0.1:${gracePort}/ws/relay`);
+    m.sendJson({ t: "auth", role: "machine", unit, token, name: "Pantry" });
+    assert.equal((await m.nextMessage()).data.t, "ok");
+    await fetch(`http://127.0.0.1:${gracePort}/api/cloud/push`, {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ unit, token, keyId: randomHex(8), deviceToken: randomHex(32), enabled: true }),
+    });
+    await m.close();
+
+    // Past offlineAlertDelayMs (30ms) but still inside restartGraceMs (160ms): must not have fired yet
+    await new Promise((r) => setTimeout(r, 60));
+    assert.equal(graceApns.sent.length, 0);
+
+    // After restartGraceMs elapses, deferred offline alert fires
+    await waitForCount(graceApns.sent, 1, 1000);
+    assert.equal(graceApns.sent.length, 1);
+    assert.ok(Date.now() - graceStartMs >= 145);
+    assert.equal(graceApns.sent[0].payload.code, "machine_offline");
+  } finally {
+    graceStarted.server.closeAllConnections?.();
+    await new Promise((resolve) => graceStarted.server.close(resolve));
+  }
+});
+
+test("coordinated shutdown closes all sockets with 1012, suppresses offline alerts, and leaks no signal listeners", async () => {
+  const sigtermBefore = process.listenerCount("SIGTERM");
+  const sigintBefore = process.listenerCount("SIGINT");
+
+  const apns = makeTestApns();
+  const started = await start({
+    port: 0,
+    apns: apns.client,
+    offlineAlertDelayMs: 50,
+    restartGraceMs: 0,
+    installSignalHandlers: true,
+  });
+  const { port } = started.server.address();
+  const base = `http://127.0.0.1:${port}`;
+
+  assert.equal(process.listenerCount("SIGTERM"), sigtermBefore + 1);
+  assert.equal(process.listenerCount("SIGINT"), sigintBefore + 1);
+
+  const viewer = await openWs(`ws://127.0.0.1:${port}/ws`);
+  assert.equal((await viewer.nextMessage()).data.type, "hello");
+
+  const unit = "AA5506";
+  const token = randomHex(32);
+  const machine = await openWs(`ws://127.0.0.1:${port}/ws/relay`);
+  machine.sendJson({ t: "auth", role: "machine", unit, token, name: "ShutTest" });
+  assert.equal((await machine.nextMessage()).data.t, "ok");
+
+  await fetch(`${base}/api/cloud/push`, {
+    method: "PUT",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ unit, token, keyId: randomHex(8), deviceToken: randomHex(32), enabled: true }),
+  });
+
+  const phone = await openWs(`ws://127.0.0.1:${port}/ws/relay`);
+  phone.sendJson({ t: "auth", role: "phone", unit, token, keyId: randomHex(8) });
+  assert.deepEqual((await machine.nextMessage()).data, { t: "open", sid: 1 });
+  assert.deepEqual((await phone.nextMessage()).data, { t: "ok", sid: 1 });
+
+  const closedPromise = new Promise((resolve) => started.server.once("close", resolve));
+  started.shutdown();
+
+  const [viewerClose, machineClose, phoneClose] = await Promise.all([
+    viewer.waitClose(),
+    machine.waitClose(),
+    phone.waitClose(),
+  ]);
+  assert.equal(viewerClose.code, 1012);
+  assert.equal(viewerClose.reason, "service_restart");
+  assert.equal(machineClose.code, 1012);
+  assert.equal(machineClose.reason, "service_restart");
+  assert.equal(phoneClose.code, 1012);
+  assert.equal(phoneClose.reason, "service_restart");
+
+  started.server.closeAllConnections?.();
+  await closedPromise;
+
+  // Offline timer was never armed during shutdown
+  await new Promise((r) => setTimeout(r, 100));
+  assert.equal(apns.sent.length, 0);
+
+  // Repeated start/close cycles leak zero process signal listeners
+  assert.equal(process.listenerCount("SIGTERM"), sigtermBefore);
+  assert.equal(process.listenerCount("SIGINT"), sigintBefore);
+
+  for (let i = 0; i < 2; i++) {
+    const s = await start({ port: 0, installSignalHandlers: true });
+    s.server.closeAllConnections?.();
+    await new Promise((resolve) => s.server.close(resolve));
+  }
+  assert.equal(process.listenerCount("SIGTERM"), sigtermBefore);
+  assert.equal(process.listenerCount("SIGINT"), sigintBefore);
+});
+
+test("relay forwards flavor names on auth/meta/alert, water_leak alert, and POST /api/cloud/tz time push", async () => {
+  const apns = makeTestApns();
+  const started = await start({ port: 0, apns: apns.client });
+  const { port } = started.server.address();
+  const base = `http://127.0.0.1:${port}`;
+  const wsUrl = `ws://127.0.0.1:${port}/ws/relay`;
+
+  try {
+    const unit = "AA5507";
+    const token = randomHex(32);
+    const machine = await openWs(wsUrl);
+    try {
+      machine.sendJson({
+        t: "auth",
+        role: "machine",
+        unit,
+        token,
+        fw: "2.3.0",
+        name: "Bar Tap",
+        flavorNames: ["Diet Mountain Dew", "Root Beer"],
+      });
+      assert.equal((await machine.nextMessage()).data.t, "ok");
+
+      await fetch(`${base}/api/cloud/push`, {
+        method: "PUT",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          unit,
+          token,
+          keyId: randomHex(8),
+          deviceToken: randomHex(32),
+          enabled: true,
+          lowFlavor: true,
+        }),
+      });
+
+      // Low flavor A uses auth-provided flavor name
+      machine.sendJson({ t: "alert", code: "low_flavor_a", active: true });
+      await waitForCount(apns.sent, 1);
+      assert.equal(apns.sent[0].payload.aps.alert.title, "Diet Mountain Dew running low");
+      assert.equal(apns.sent[0].payload.aps.alert.body, "Refill Diet Mountain Dew soon so pours stay full strength.");
+
+      // Machine meta frame updates flavor names; low flavor B uses updated name
+      machine.sendJson({ t: "meta", flavorNames: ["Dr Pepper", "Sprite"] });
+      await new Promise((r) => setTimeout(r, 20));
+      machine.sendJson({ t: "alert", code: "low_flavor_b", active: true });
+      await waitForCount(apns.sent, 2);
+      assert.equal(apns.sent[1].payload.aps.alert.title, "Sprite running low");
+
+      // Water leak urgent alert forwarded through relay
+      machine.sendJson({ t: "alert", code: "water_leak", active: true });
+      await waitForCount(apns.sent, 3);
+      assert.equal(apns.sent[2].payload.code, "water_leak");
+      assert.equal(apns.sent[2].payload.aps.alert.title, "Water leak detected");
+
+      // POST /api/cloud/tz pushes time frame to online machine
+      const tzRes = await fetch(`${base}/api/cloud/tz`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ unit, token, tzMin: -300 }),
+      });
+      assert.equal(tzRes.status, 200);
+      assert.deepEqual(await tzRes.json(), { ok: true, changed: true, tzMin: -300 });
+      const timeFrame = await machine.nextMessage();
+      assert.equal(timeFrame.data.t, "time");
+      assert.equal(timeFrame.data.tzMin, -300);
+    } finally {
+      await machine.close();
+    }
+  } finally {
+    started.server.closeAllConnections?.();
+    await new Promise((resolve) => started.server.close(resolve));
+  }
+});

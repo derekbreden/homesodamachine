@@ -17,6 +17,7 @@ import SwiftUI
 struct RootView: View {
     @Environment(BLEManager.self) var ble
     @Environment(MachineDirectory.self) var directory
+    @Environment(CloudPushManager.self) var push
     @Environment(MachineAccess.self) var access
     @Environment(MixController.self) var mix
     @Environment(SettingWriter.self) var writer
@@ -25,6 +26,7 @@ struct RootView: View {
     @State private var nav = Navigator()
     @State private var edits = EditSessions()
     @State private var runs = RunLog()
+    @State private var suppressNextReset = false
 
     var body: some View {
         lifecycle.environment(nav).environment(edits).environment(runs)
@@ -45,7 +47,21 @@ struct RootView: View {
             }
         }
         .sheet(isPresented: Binding(get: { nav.managing }, set: { nav.managing = $0 })) { MachinesSheet() }
-        .onChange(of: directory.current?.id) { nav.reset(); mix.connectionChanged(); writer.poke() }
+        .onChange(of: directory.current?.id) {
+            if suppressNextReset {
+                suppressNextReset = false
+            } else {
+                nav.reset()
+            }
+            mix.connectionChanged()
+            writer.poke()
+        }
+        .onChange(of: push.pendingTap, initial: true) { _, tap in
+            if let tap { applyNotificationTap(tap) }
+        }
+        .onChange(of: nav.locked) { _, locked in
+            if !locked, let tap = push.pendingTap { applyNotificationTap(tap) }
+        }
         .onChange(of: pageContext, initial: true) { updateContext() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { foreground = false }
@@ -57,11 +73,16 @@ struct RootView: View {
     private var connections: some View {
         pages.onChange(of: writer.acceptedCommits) { _, records in
             for (id, record) in records {
-                guard id.setting == .name || id.setting == .sound else { continue }
-                let field: EditField = id.setting == .name ? .name : .sound
+                let field: EditField
+                switch id.setting.kind {
+                case .name: field = .name
+                case .sound: field = .sound
+                case .flavorName: field = .flavorName(channel: Int(id.setting.channel))
+                default: continue
+                }
                 let key = EditKey(machine: id.machine, field: field)
                 guard edits.base(key)?.revision == record.base.revision else { continue }
-                if id.setting == .name,
+                if id.setting == .name || id.setting.kind == .flavorName,
                    let draft = edits.draft(key, as: String.self),
                    Data(draft.trimmingCharacters(in: .whitespacesAndNewlines).utf8) == record.desired {
                     edits.settle(key, saved: draft)
@@ -75,6 +96,7 @@ struct RootView: View {
         .onChange(of: ble.trust) { mix.connectionChanged(); writer.poke() }
         .onChange(of: ble.current?.settingSnapshots) { mix.connectionChanged(); writer.poke() }
         .onChange(of: ble.temperatureUnitWritable) { writer.poke() }
+        .onChange(of: ble.autoUpdateWritable) { writer.poke() }
         // A machine added from anywhere opens, even one already in use; Your
         // machines closes over it.
         .onChange(of: access.added) {
@@ -182,10 +204,27 @@ extension RootView {
         switch nav.top?.route {
         case .sound?: setting = .sound
         case .rename?: setting = .name
+        case .flavorName(let ch)?: setting = .flavorName(channel: ch)
+        case .update?: setting = .autoUpdate
         case nil where nav.tab == .settings: setting = .temperatureUnit
         default: setting = nil
         }
         writer.contextChanged(setting: nav.managing ? nil : setting, foreground: foreground)
+    }
+
+    fileprivate func applyNotificationTap(_ tap: PushNotificationTap) {
+        guard !nav.locked else { return }
+        _ = push.consumePendingTap()
+        let dest = tap.destination
+        nav.managing = false
+        if let unit = tap.unit, !unit.isEmpty,
+           let target = directory.machine(unit: unit),
+           target.supported,
+           directory.current?.id != target.id {
+            suppressNextReset = true
+            ble.select(target)
+        }
+        nav.navigate(to: dest.tab, route: dest.route)
     }
     /// The page in front is minding what it shows: a run this phone started
     /// and can hear, or an update under way. Elsewhere nothing is held, so the
@@ -217,6 +256,7 @@ extension EnvironmentValues {
 struct AppShell: View {
     @Environment(BLEManager.self) var ble
     @Environment(Navigator.self) var nav
+    @Environment(FirmwareCatalog.self) var firmwareCatalog
 
     var body: some View {
         GeometryReader { geo in
@@ -242,6 +282,7 @@ extension AppShell {
     /// chosen; a system without disabled tabs refuses the choice instead.
     @ViewBuilder fileprivate var tabs: some View {
         let selection = Binding(get: { nav.tab }, set: { nav.select($0) })
+        let updateBadge = firmwareCatalog.hasUpdateAvailable(for: ble) ? 1 : 0
         if #available(iOS 18.4, *) {
             TabView(selection: selection) {
                 Tab(AppTab.machine.title, systemImage: AppTab.machine.icon, value: AppTab.machine) {
@@ -255,6 +296,7 @@ extension AppShell {
                 Tab(AppTab.settings.title, systemImage: AppTab.settings.icon, value: AppTab.settings) {
                     TabStack(tab: .settings)
                 }
+                .badge(updateBadge)
                 .disabled(nav.locked && nav.tab != .settings)
             }
         } else {
@@ -268,6 +310,7 @@ extension AppShell {
                 Tab(AppTab.settings.title, systemImage: AppTab.settings.icon, value: AppTab.settings) {
                     TabStack(tab: .settings)
                 }
+                .badge(updateBadge)
             }
         }
     }
@@ -344,6 +387,7 @@ struct RoutePage: View {
         PageScroll { width, _ in
             switch entry.route {
             case .flavor(let ch): FlavorDetailView(channel: ch, width: width, entry: entry)
+            case .flavorName(let ch): FlavorNameView(channel: ch, entry: entry)
             case .images(let ch): ImageLibraryView(channel: ch, width: width, entry: entry)
             case .fill(let ch): FillView(channel: ch, width: width, entry: entry)
             case .clean(let ch): CleanView(channel: ch, width: width, entry: entry)
@@ -354,9 +398,11 @@ struct RoutePage: View {
             case .rename: RenameView(entry: entry)
             case .history: HistoryView(entry: entry)
             case .waterSensors: WaterSensorsView(entry: entry)
+            case .trustedPhones: TrustedPhonesView(entry: entry)
+            case .factoryReset: FactoryResetView(entry: entry)
             }
         }
-        .modifier(PageTitle(title: entry.route.title, subtitle: ble.machineLine))
+        .modifier(PageTitle(title: ble.routeTitle(for: entry.route), subtitle: ble.machineLine))
         .navigationBarBackButtonHidden(nav.locked)
     }
 }
@@ -394,6 +440,7 @@ extension AppRoute {
     var title: String {
         switch self {
         case .flavor(let ch): "Flavor \(ch + 1)"
+        case .flavorName(let ch): "Flavor \(ch + 1) name"
         case .images(let ch): "Flavor \(ch + 1) image"
         case .fill(let ch): "Fill Flavor \(ch + 1)"
         case .clean(let ch): "Clean Flavor \(ch + 1)"
@@ -404,6 +451,21 @@ extension AppRoute {
         case .rename: "Machine name"
         case .history: "History"
         case .waterSensors: "Water & sensors"
+        case .trustedPhones: "Trusted phones"
+        case .factoryReset: "Factory reset"
+        }
+    }
+}
+
+extension BLEManager {
+    func routeTitle(for route: AppRoute) -> String {
+        switch route {
+        case .flavor(let ch): flavorDisplayName(channel: ch)
+        case .images(let ch): "\(flavorDisplayName(channel: ch)) image"
+        case .fill(let ch): "Fill \(flavorDisplayName(channel: ch))"
+        case .clean(let ch): "Clean \(flavorDisplayName(channel: ch))"
+        case .prime(let ch): "Prime \(flavorDisplayName(channel: ch))"
+        default: route.title
         }
     }
 }
@@ -532,6 +594,9 @@ extension BLEManager {
     var linkText: String {
         guard let m = current else { return "" }
         if m.isDemo { return "Demo" }
+        if reconnectingGrace && (connectionState == .searching || connectionState == .connecting) {
+            return "Reconnecting…"
+        }
         switch connectionState {
         case .connected:
             return trust == .viewer || trust == .unpaired ? "Connected · View only" : "Connected"

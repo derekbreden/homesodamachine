@@ -44,6 +44,21 @@ final class FirmwareCatalog {
 
     /// Image bytes, held only as long as the push that needs them.
     @ObservationIgnored private var payloads: [String: Data] = [:]
+    @ObservationIgnored private var lastRefreshedAt: Date?
+
+    func refreshIfStale(maxAge: TimeInterval = 300) async {
+        guard !loading else { return }
+        if let last = lastRefreshedAt, Date().timeIntervalSince(last) < maxAge, manifest != nil { return }
+        await refresh()
+    }
+
+    func hasUpdateAvailable(for ble: BLEManager) -> Bool {
+        guard !ble.demoMode, let machine = ble.current, machine.supported else { return false }
+        if ble.directOtaStatus?.updateAvailable == true { return true }
+        guard let manifest else { return false }
+        let published = manifest.images(for: machine.model)
+        return UpdateAssessment(published: published, versions: ble.machineVersions, model: machine.model).verdict == .updateAvailable
+    }
 
     func refresh() async {
         loading = true
@@ -58,6 +73,7 @@ final class FirmwareCatalog {
             }
             let decoded = try JSONDecoder().decode(FirmwareManifest.self, from: data)
             manifest = decoded
+            lastRefreshedAt = Date()
             log.info("Manifest: \(decoded.images.count) image(s) at \(decoded.commit ?? "?")")
         } catch {
             self.error = error.localizedDescription

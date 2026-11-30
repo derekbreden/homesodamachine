@@ -36,8 +36,11 @@ enum LinkTransport: Equatable {
 
 @Observable
 class BLEManager {
-    var connectionState: ConnectionState = .bluetoothOff
-    var activeTransport: LinkTransport = .none { didSet { updateTransferKeepAwake() } }
+    var connectionState: ConnectionState = .bluetoothOff { didSet { updateHandbackProbe() } }
+    var activeTransport: LinkTransport = .none { didSet { updateTransferKeepAwake(); updateHandbackProbe() } }
+    /// Short grace window after a local transport drops while a remote
+    /// transport is available, preventing an "Offline" flash during handoff.
+    var reconnectingGrace = false
 
     // ── The machine this phone is pointed at ──────────────────────────────
     // Everything a machine has said lives on its record, which outlives the
@@ -53,6 +56,13 @@ class BLEManager {
     /// Up, to the machine this phone is pointed at. The demo counts: it is
     /// always in range.
     var linked: Bool { connectionState == .connected }
+
+    /// True when connected directly over Bluetooth (or in demo mode), enabling
+    /// physical proximity-gated actions like wet cycles, trust revocation, and reset.
+    var isNearMachine: Bool { demoMode || (linked && activeTransport == .bluetooth) }
+
+    /// True when connected remotely over Cloud Relay or Local Wi-Fi.
+    var isRemoteTransport: Bool { !demoMode && linked && (activeTransport == .cloud || activeTransport == .wifi) }
 
     /// True when the active transport has a live bidirectional channel open.
     var hasActiveLink: Bool {
@@ -118,10 +128,22 @@ class BLEManager {
     var bridgeMissing = false
     /// Only a status received on this connection can supply a live reading.
     var statusReceivedOnLink = false
-    /// The main board behind a version 2 faucet can predate the unit preference.
+    /// The main board behind a version 2 faucet can predate newer optional settings.
     var temperatureUnitSupportedOnLink: Bool?
+    var flavorNameSupportedOnLink: Bool?
+    var autoUpdateSupportedOnLink: Bool?
     @ObservationIgnored var temperatureUnitQuery: UUID?
     @ObservationIgnored var temperatureUnitLastQuery: TimeInterval?
+
+    // ── Trusted phones management (0x32..0x37) ───────────────────────────
+    var trustedPhones: [TrustedPhoneEntry] = []
+    var trustedPhonesLoading = false
+    var trustedPhonesError: String? = nil
+    @ObservationIgnored var phoneNameSentGen = -1
+    @ObservationIgnored fileprivate var trustListBuffer: [TrustedPhoneEntry] = []
+    @ObservationIgnored fileprivate var trustListTimeoutWork: DispatchWorkItem?
+    @ObservationIgnored fileprivate var trustRevokeWaiter: CheckedContinuation<TrustRevokeReply?, Never>?
+    @ObservationIgnored fileprivate var trustRevokeTimeoutWork: DispatchWorkItem?
     @ObservationIgnored var bridgeNextID: UInt8 = 0
     @ObservationIgnored var bridgeWaiting: [UInt8: CheckedContinuation<Result<BridgeAnswer, BridgeError>, Never>] = [:]
     /// The demo's run in progress (DemoMachine.swift).
@@ -343,14 +365,27 @@ class BLEManager {
     @ObservationIgnored var lanSession: LanSession?
     @ObservationIgnored var cloudSession: CloudSession?
     @ObservationIgnored fileprivate var lanSessionEndpointKind: LanEndpointKind = .none
-    @ObservationIgnored fileprivate var lanCredRequestedGen = -1
-    @ObservationIgnored fileprivate var cloudCredRequestedGen = -1
+    @ObservationIgnored var lanCredRequestedGen = -1
+    @ObservationIgnored var cloudCredRequestedGen = -1
     @ObservationIgnored fileprivate var lanCredRetryWork: DispatchWorkItem?
     @ObservationIgnored fileprivate var cloudCredRetryWork: DispatchWorkItem?
     @ObservationIgnored fileprivate var lanRetryWork: DispatchWorkItem?
     @ObservationIgnored fileprivate var cloudRetryWork: DispatchWorkItem?
     @ObservationIgnored fileprivate var remoteGraceTimer: Timer?
+    @ObservationIgnored fileprivate var reconnectingGraceWork: DispatchWorkItem?
     @ObservationIgnored fileprivate var streamBackgroundTask: UIBackgroundTaskIdentifier = .invalid
+
+    // Background Cloud -> Bluetooth handback probe & staging connection
+    @ObservationIgnored fileprivate var handbackProbeTimer: Timer?
+    @ObservationIgnored fileprivate var handbackInitialProbeWork: DispatchWorkItem?
+    @ObservationIgnored fileprivate var handbackScanStopWork: DispatchWorkItem?
+    @ObservationIgnored fileprivate var handbackScanning = false
+    @ObservationIgnored fileprivate var handbackPeripheral: CBPeripheral?
+    @ObservationIgnored fileprivate var handbackRxCharacteristic: CBCharacteristic?
+    @ObservationIgnored fileprivate var handbackNusReady = false
+    @ObservationIgnored fileprivate var handbackConnectTimeoutWork: DispatchWorkItem?
+    @ObservationIgnored fileprivate var handbackMachineID: String?
+    @ObservationIgnored fileprivate var handbackBufferedFrames: [Data] = []
 
     init(directory: MachineDirectory) {
         self.directory = directory
@@ -384,6 +419,8 @@ class BLEManager {
             // second from up on every pull of Control Center or a notification.
             // One that never lands is let go by watchConnecting.
             point()
+        } else if connectionState == .connected && activeTransport == .cloud {
+            updateHandbackProbe()
         }
     }
 
@@ -395,6 +432,8 @@ class BLEManager {
     /// again when the app returns.
     func handleEnterBackground() {
         setTrustContext(trustContext, foreground: false)
+        stopHandbackProbe(cancelConnect: true)
+        endReconnectingGrace()
         guard !demoMode, current != nil, !transferInFlight else { return }
         guard centralManager != nil || lanSession != nil || cloudSession != nil || lanDiscovery.isRunning else { return }
         dropLink()
@@ -404,6 +443,7 @@ class BLEManager {
     /// OTA or custom image transfer is crossing Wi-Fi/Cloud so iOS does not
     /// suspend the socket.
     func updateTransferKeepAwake() {
+        updateHandbackProbe()
         let keepAwake = (activeTransport == .wifi || activeTransport == .cloud) && transferInFlight
         if UIApplication.shared.isIdleTimerDisabled != keepAwake {
             UIApplication.shared.isIdleTimerDisabled = keepAwake
@@ -652,6 +692,8 @@ class BLEManager {
     fileprivate func dropLink() {
         linkGeneration += 1
         unverified = false
+        stopHandbackProbe(cancelConnect: true)
+        endReconnectingGrace()
         centralManager?.stopScan()
         scanTimer?.invalidate()
         reconnectTimer?.invalidate()
@@ -676,6 +718,7 @@ class BLEManager {
         namePushed = false
         abandonBridgeRequests()
         abandonTrust()
+        abandonTrustManagement()
         interruptUploads()
         imageUploadState = .idle
         otaQueue = []
@@ -702,10 +745,12 @@ class BLEManager {
         namePushed = false
         abandonBridgeRequests()
         abandonTrust()
+        abandonTrustManagement()
         interruptUploads()
     }
 
     fileprivate func dropBleOnRadioDown() {
+        stopHandbackProbe(cancelConnect: true)
         let hadActiveBle = activeTransport == .bluetooth
         connectedPeripheral = nil
         rxCharacteristic = nil
@@ -719,6 +764,25 @@ class BLEManager {
         linkGeneration += 1
         activeTransport = .none
         resetPerLinkState()
+    }
+
+    fileprivate func beginReconnectingGrace() {
+        reconnectingGraceWork?.cancel()
+        reconnectingGrace = true
+        let work = DispatchWorkItem { [weak self] in
+            MainActor.assumeIsolated {
+                self?.reconnectingGraceWork = nil
+                self?.reconnectingGrace = false
+            }
+        }
+        reconnectingGraceWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3.5, execute: work)
+    }
+
+    fileprivate func endReconnectingGrace() {
+        reconnectingGraceWork?.cancel()
+        reconnectingGraceWork = nil
+        reconnectingGrace = false
     }
 
     // ── Cloud Relay, opt-in Wi-Fi LAN, session racing & silent key provisioning ──
@@ -825,7 +889,10 @@ class BLEManager {
             cloudCredRetryWork = nil
             log.info("Stored Cloud token for unit \(m.unit) (online=\(reply.cloudOnline), wifiUp=\(reply.wifiUp))")
             let unit = m.unit
-            Task { await self.pushManager?.syncIfNeeded(unit: unit) }
+            Task {
+                await self.pushManager?.syncTimezoneIfNeeded(unit: unit)
+                await self.pushManager?.syncIfNeeded(unit: unit)
+            }
         }
     }
 
@@ -1134,7 +1201,12 @@ class BLEManager {
             resetPerLinkState()
             let remoteEligible = hasRemoteTransport(for: current)
             connectionState = (radioDown && !remoteEligible) ? .bluetoothOff : .searching
-            scheduleReconnect()
+            if remoteEligible && !inBackground {
+                beginReconnectingGrace()
+                point()
+            } else {
+                scheduleReconnect()
+            }
             return
         }
 
@@ -1254,9 +1326,239 @@ class BLEManager {
             known.model = seen.model
             directory.touch()
         }
-        if let m = current, m.id == known.id, m.supported,
-           connectionState == .searching || connectionState == .searchingLong {
-            connect(m, peripheralID: seen.id, unit: seen.unit)
+        if let m = current, m.id == known.id, m.supported {
+            if connectionState == .searching || connectionState == .searchingLong {
+                connect(m, peripheralID: seen.id, unit: seen.unit)
+            } else if activeTransport == .cloud && connectionState == .connected,
+                      !inBackground, !transferInFlight,
+                      handbackPeripheral == nil,
+                      (-78...0).contains(seen.rssi) {
+                beginHandbackConnect(m, peripheralID: seen.id)
+            }
+        }
+    }
+
+    // ── Seamless Cloud -> Bluetooth handback ─────────────────────────────
+
+    fileprivate var handbackEligible: Bool {
+        activeTransport == .cloud
+            && connectionState == .connected
+            && !inBackground
+            && !demoMode
+            && radioAllowed
+            && !transferInFlight
+            && centralManager?.state == .poweredOn
+            && current?.supported == true
+    }
+
+    fileprivate func updateHandbackProbe() {
+        guard handbackEligible else {
+            stopHandbackProbe(cancelConnect: true)
+            return
+        }
+        guard handbackProbeTimer == nil else { return }
+        handbackProbeTimer = Timer.scheduledTimer(withTimeInterval: 12.0, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.runHandbackProbeCycle()
+            }
+        }
+        handbackInitialProbeWork?.cancel()
+        let initial = DispatchWorkItem { [weak self] in
+            MainActor.assumeIsolated {
+                self?.handbackInitialProbeWork = nil
+                self?.runHandbackProbeCycle()
+            }
+        }
+        handbackInitialProbeWork = initial
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3.0, execute: initial)
+    }
+
+    private func runHandbackProbeCycle() {
+        guard handbackEligible, handbackPeripheral == nil, !browsing, !handbackScanning,
+              let centralManager else { return }
+        handbackScanning = true
+        centralManager.scanForPeripherals(withServices: [nusServiceUUID], options: [
+            CBCentralManagerScanOptionAllowDuplicatesKey: true
+        ])
+        handbackScanStopWork?.cancel()
+        let stop = DispatchWorkItem { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self, self.handbackScanning else { return }
+                self.handbackScanning = false
+                self.handbackScanStopWork = nil
+                if !self.browsing && self.connectionState == .connected {
+                    self.centralManager?.stopScan()
+                }
+            }
+        }
+        handbackScanStopWork = stop
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3.0, execute: stop)
+    }
+
+    private func beginHandbackConnect(_ machine: KnownMachine, peripheralID: String) {
+        guard handbackEligible, handbackPeripheral == nil,
+              let centralManager,
+              let uuid = UUID(uuidString: peripheralID),
+              let peripheral = centralManager.retrievePeripherals(withIdentifiers: [uuid]).first else { return }
+        handbackScanning = false
+        handbackScanStopWork?.cancel()
+        handbackScanStopWork = nil
+        if !browsing { centralManager.stopScan() }
+
+        handbackPeripheral = peripheral
+        handbackRxCharacteristic = nil
+        handbackNusReady = false
+        handbackMachineID = machine.id
+        handbackBufferedFrames = []
+        machine.peripheralID = peripheralID
+
+        handbackConnectTimeoutWork?.cancel()
+        let timeout = DispatchWorkItem { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self, self.handbackPeripheral != nil else { return }
+                log.info("Handback: BLE connect timed out after 6 s; keeping Cloud Relay alive")
+                self.cancelHandbackConnect()
+            }
+        }
+        handbackConnectTimeoutWork = timeout
+        DispatchQueue.main.asyncAfter(deadline: .now() + 6.0, execute: timeout)
+
+        log.info("Handback: connecting over BLE to \(machine.displayName) while keeping Cloud Relay active")
+        centralManager.connect(peripheral, options: nil)
+    }
+
+    fileprivate func handbackDidConnect(_ peripheral: CBPeripheral, delegate: CBPeripheralDelegate) {
+        guard peripheral === handbackPeripheral else { return }
+        guard handbackEligible, current?.id == handbackMachineID else {
+            cancelHandbackConnect()
+            return
+        }
+        peripheral.delegate = delegate
+        peripheral.discoverServices([nusServiceUUID])
+    }
+
+    fileprivate func handbackNusOpened() {
+        guard handbackEligible,
+              current?.id == handbackMachineID,
+              let peripheral = handbackPeripheral,
+              let rx = handbackRxCharacteristic else {
+            cancelHandbackConnect()
+            return
+        }
+        let identity = Data("IDENTITY".utf8)
+        var frame = Data([0x01, UInt8(identity.count & 0xFF), UInt8((identity.count >> 8) & 0xFF)])
+        frame.append(identity)
+        peripheral.writeValue(frame, for: rx, type: .withResponse)
+    }
+
+    fileprivate func handleHandbackIncomingFrames(_ value: Data) {
+        guard handbackEligible, current?.id == handbackMachineID else {
+            cancelHandbackConnect()
+            return
+        }
+        if handbackBufferedFrames.count < 24 {
+            handbackBufferedFrames.append(value)
+        }
+        var buf = value
+        while buf.count >= 3 {
+            let type = buf[buf.startIndex]
+            let payloadLen = Int(buf[buf.startIndex + 1]) | (Int(buf[buf.startIndex + 2]) << 8)
+            let frameLen = 3 + payloadLen
+            guard buf.count >= frameLen else { break }
+            let payload = buf.subdata(in: (buf.startIndex + 3)..<(buf.startIndex + frameLen))
+            buf = buf.subdata(in: (buf.startIndex + frameLen)..<buf.endIndex)
+
+            if type == BLEManager.bleIdentity && payload.count > 25 {
+                let b = payload.startIndex
+                let unit = payload[(b + 1)..<(b + 4)].map { String(format: "%02X", $0) }.joined()
+                let reported = unit == "000000" ? "" : unit
+                if let m = current, !m.unit.isEmpty {
+                    if reported.isEmpty { continue }
+                    if reported != m.unit {
+                        log.info("Handback: peripheral reported unit \(reported), expected \(m.unit); keeping Cloud")
+                        cancelHandbackConnect()
+                        return
+                    }
+                }
+                promoteHandbackToBluetooth()
+                return
+            }
+        }
+    }
+
+    private func promoteHandbackToBluetooth() {
+        guard handbackEligible,
+              current?.id == handbackMachineID,
+              let peripheral = handbackPeripheral,
+              let rx = handbackRxCharacteristic else {
+            cancelHandbackConnect()
+            return
+        }
+        let buffered = handbackBufferedFrames
+        stopHandbackProbe(cancelConnect: false)
+        handbackPeripheral = nil
+        handbackRxCharacteristic = nil
+        handbackNusReady = false
+        handbackMachineID = nil
+        handbackBufferedFrames = []
+
+        // Any in-flight Cloud bridge requests will not be answered once the
+        // Cloud socket closes; finish them cleanly without dropping bridgeVersion.
+        let waiting = bridgeWaiting
+        bridgeWaiting = [:]
+        for (_, w) in waiting { w.resume(returning: .failure(.noAnswer)) }
+
+        linkGeneration += 1
+        phoneNameSentGen = -1
+        lanCredRequestedGen = -1
+        cloudCredRequestedGen = -1
+        stopCloud()
+
+        connectedPeripheral = peripheral
+        rxCharacteristic = rx
+        nusReady = true
+        unverified = false
+        activeTransport = .bluetooth
+        connectionState = .connected
+        log.info("Handback: atomically promoted Cloud Relay -> Bluetooth")
+
+        for chunk in buffered {
+            handleIncomingFrames(chunk)
+        }
+        sendPhoneNameIfNeeded()
+        maybeRequestLanCredential()
+        queryDirectOtaStatus()
+    }
+
+    fileprivate func cancelHandbackConnect() {
+        handbackConnectTimeoutWork?.cancel()
+        handbackConnectTimeoutWork = nil
+        let peripheral = handbackPeripheral
+        handbackPeripheral = nil
+        handbackRxCharacteristic = nil
+        handbackNusReady = false
+        handbackMachineID = nil
+        handbackBufferedFrames = []
+        if let peripheral {
+            centralManager?.cancelPeripheralConnection(peripheral)
+        }
+    }
+
+    fileprivate func stopHandbackProbe(cancelConnect: Bool) {
+        handbackProbeTimer?.invalidate()
+        handbackProbeTimer = nil
+        handbackInitialProbeWork?.cancel()
+        handbackInitialProbeWork = nil
+        handbackScanStopWork?.cancel()
+        handbackScanStopWork = nil
+        if handbackScanning {
+            handbackScanning = false
+            if !browsing && connectionState == .connected {
+                centralManager?.stopScan()
+            }
+        }
+        if cancelConnect {
+            cancelHandbackConnect()
         }
     }
 
@@ -1363,6 +1665,7 @@ class BLEManager {
     /// The machine this phone is pointed at is on the other end: say so, and
     /// ask it for what its page shows.
     fileprivate func linkReady() {
+        endReconnectingGrace()
         connectionState = .connected
         if let machine = current {
             machine.lastConnected = Date()
@@ -1376,6 +1679,7 @@ class BLEManager {
             send("IDENTITY")
             directory.save()
         }
+        sendPhoneNameIfNeeded()
         maybeRequestLanCredential()
         // A prototype is listed and can be removed. An appliance is asked
         // what pictures it holds and which one each channel wears; the rest
@@ -1409,6 +1713,216 @@ class BLEManager {
         unverified = true
         centralManager.connect(peripheral, options: nil)
         log.info("Waiting on \(machine.displayName) by its peripheral id")
+    }
+
+    // ── Phone name, Trusted phones & Factory reset (0x32..0x37) ─────────
+
+    /// Sends this device's display name (1..24 B UTF-8) once per trusted/bonded link.
+    func sendPhoneNameIfNeeded() {
+        guard !demoMode, linked, hasActiveLink, phoneNameSentGen != linkGeneration else { return }
+        let eligible = (activeTransport == .bluetooth && (trust == .trusted || trust == .viewer))
+            || trust == .trusted
+        guard eligible else { return }
+        let rawName = UIDevice.current.name
+        let payload = LanProtocol.phoneNamePayload(rawName.isEmpty ? Self.deviceWord : rawName)
+        guard !payload.isEmpty else { return }
+        phoneNameSentGen = linkGeneration
+        sendBLEFrame(type: LanProtocol.phoneName, payload: payload)
+        log.info("Sent phone name (\(payload.count) B)")
+    }
+
+    /// Requests the machine's list of trusted phones (`BLE_FRAME_TRUST_LIST_REQ = 0x33`).
+    func requestTrustedPhones() {
+        if demoMode {
+            trustedPhones = [
+                TrustedPhoneEntry(
+                    index: 0, total: 1,
+                    flags: LanProtocol.trustListFlagCurrent | LanProtocol.trustListFlagHasKey,
+                    keyId: Data([0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88]),
+                    name: UIDevice.current.name
+                )
+            ]
+            trustedPhonesLoading = false
+            trustedPhonesError = nil
+            return
+        }
+        guard linked, hasActiveLink else {
+            trustedPhonesLoading = false
+            trustedPhonesError = hasRemoteTransport(for: current)
+                ? "Can’t reach your machine right now. Check Wi-Fi or move closer."
+                : "Bring your device near the machine to load trusted phones."
+            return
+        }
+        trustListBuffer = []
+        trustedPhonesLoading = true
+        trustedPhonesError = nil
+        trustListTimeoutWork?.cancel()
+        let gen = linkGeneration
+        let timeout = DispatchWorkItem { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self, self.linkGeneration == gen, self.trustedPhonesLoading else { return }
+                self.trustedPhonesLoading = false
+                if !self.trustListBuffer.isEmpty {
+                    self.trustedPhones = self.trustListBuffer.sorted { $0.index < $1.index }
+                } else {
+                    self.trustedPhonesError = "The machine didn’t send its list of trusted phones. Its software may need an update."
+                }
+            }
+        }
+        trustListTimeoutWork = timeout
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4.0, execute: timeout)
+        sendBLEFrame(type: LanProtocol.trustListReq, payload: Data())
+        log.info("Requested trusted phones list")
+    }
+
+    fileprivate func handleTrustListResp(_ payload: Data) {
+        guard let entry = TrustedPhoneEntry(payload: payload) else { return }
+        if entry.total == 0 {
+            trustListTimeoutWork?.cancel()
+            trustListTimeoutWork = nil
+            trustListBuffer = []
+            trustedPhones = []
+            trustedPhonesLoading = false
+            trustedPhonesError = nil
+            return
+        }
+        if let idx = trustListBuffer.firstIndex(where: { $0.index == entry.index }) {
+            trustListBuffer[idx] = entry
+        } else {
+            trustListBuffer.append(entry)
+        }
+        trustListBuffer.sort { $0.index < $1.index }
+        trustedPhones = trustListBuffer
+        if trustListBuffer.count >= Int(entry.total) {
+            trustListTimeoutWork?.cancel()
+            trustListTimeoutWork = nil
+            trustedPhonesLoading = false
+            trustedPhonesError = nil
+        }
+    }
+
+    /// Revokes one trusted phone over Bluetooth (`BLE_FRAME_TRUST_REVOKE = 0x35`).
+    func revokeTrustedPhone(_ entry: TrustedPhoneEntry) async -> TrustRevokeReply? {
+        if demoMode {
+            trustedPhones.removeAll { $0.id == entry.id }
+            return TrustRevokeReply(ok: true, remaining: UInt8(clamping: trustedPhones.count))
+        }
+        guard isNearMachine, linked, hasActiveLink else { return nil }
+        let payload = entry.hasKey
+            ? LanProtocol.trustRevokePayload(mode: LanProtocol.trustRevokeByKeyId, keyId: entry.keyId)
+            : LanProtocol.trustRevokePayload(mode: LanProtocol.trustRevokeByIndex, index: entry.index)
+        let reply = await sendTrustRevoke(payload)
+        if reply?.ok == true, entry.isCurrent, let unit = current?.unit, !unit.isEmpty {
+            if let cloudToken = lanCredentials.loadCloudToken(unit: unit),
+               let keyId = lanCredentials.load(unit: unit)?.keyId {
+                pushManager?.unregisterPush(unit: unit, cloudToken: cloudToken, keyId: keyId)
+            }
+            lanCredentials.delete(unit: unit)
+        }
+        return reply
+    }
+
+    /// Revokes every trusted phone on the machine over Bluetooth (`TRUST_REVOKE_ALL`).
+    func revokeAllTrustedPhones() async -> TrustRevokeReply? {
+        if demoMode {
+            trustedPhones = []
+            return TrustRevokeReply(ok: true, remaining: 0)
+        }
+        guard isNearMachine, linked, hasActiveLink else { return nil }
+        let reply = await sendTrustRevoke(LanProtocol.trustRevokePayload(mode: LanProtocol.trustRevokeAll))
+        if reply?.ok == true, let unit = current?.unit, !unit.isEmpty {
+            if let cloudToken = lanCredentials.loadCloudToken(unit: unit),
+               let keyId = lanCredentials.load(unit: unit)?.keyId {
+                pushManager?.unregisterPush(unit: unit, cloudToken: cloudToken, keyId: keyId)
+            }
+            lanCredentials.delete(unit: unit)
+            lanCredentials.deleteCloudToken(unit: unit)
+        }
+        return reply
+    }
+
+    private func sendTrustRevoke(_ payload: Data) async -> TrustRevokeReply? {
+        guard linked, hasActiveLink else { return nil }
+        if let existing = trustRevokeWaiter {
+            trustRevokeWaiter = nil
+            existing.resume(returning: nil)
+        }
+        trustRevokeTimeoutWork?.cancel()
+        let gen = linkGeneration
+        sendBLEFrame(type: LanProtocol.trustRevoke, payload: payload)
+        return await withCheckedContinuation { continuation in
+            trustRevokeWaiter = continuation
+            let timeout = DispatchWorkItem { [weak self] in
+                MainActor.assumeIsolated {
+                    guard let self, self.linkGeneration == gen, let w = self.trustRevokeWaiter else { return }
+                    self.trustRevokeWaiter = nil
+                    self.trustRevokeTimeoutWork = nil
+                    w.resume(returning: nil)
+                }
+            }
+            trustRevokeTimeoutWork = timeout
+            DispatchQueue.main.asyncAfter(deadline: .now() + 4.0, execute: timeout)
+        }
+    }
+
+    fileprivate func handleTrustRevokeResp(_ payload: Data) {
+        guard let reply = TrustRevokeReply(payload: payload) else { return }
+        trustRevokeTimeoutWork?.cancel()
+        trustRevokeTimeoutWork = nil
+        if let waiter = trustRevokeWaiter {
+            trustRevokeWaiter = nil
+            waiter.resume(returning: reply)
+        }
+    }
+
+    /// Sends BLE-only factory reset (`BLE_FRAME_FACTORY_RESET = 0x37`, `"FRST"`),
+    /// clears local credentials & cloud token, and drops the link cleanly.
+    func sendFactoryReset() async -> Bool {
+        guard !demoMode, isNearMachine, linked, hasActiveLink, let machine = current else { return false }
+        guard await ensureTrusted(.anything) else { return false }
+        guard current?.id == machine.id, isNearMachine, linked, hasActiveLink else { return false }
+
+        let unit = machine.unit
+        let cloudToken = unit.isEmpty ? nil : lanCredentials.loadCloudToken(unit: unit)
+        let lanCred = unit.isEmpty ? nil : lanCredentials.load(unit: unit)
+
+        sendBLEFrame(type: LanProtocol.factoryReset, payload: LanProtocol.factoryResetPayload(), withResponse: true)
+        log.info("Sent BLE factory reset for unit \(unit.isEmpty ? machine.id : unit)")
+        try? await Task.sleep(for: .milliseconds(350))
+
+        if !unit.isEmpty {
+            if let cloudToken, let keyId = lanCred?.keyId {
+                pushManager?.unregisterPush(unit: unit, cloudToken: cloudToken, keyId: keyId)
+            }
+            lanCredentials.deleteAll(unit: unit)
+        }
+        machine.name = ""
+        machine.pendingName = nil
+        machine.lastLanHost = nil
+        machine.lastLanPort = nil
+        machine.settingSnapshots = [:]
+        machine.flavorArt = FlavorArt()
+        machine.imageSlots = ImageSlots()
+        machine.faces = [:]
+        directory.save()
+
+        trustedPhones = []
+        dropLink()
+        point()
+        return true
+    }
+
+    fileprivate func abandonTrustManagement() {
+        trustListTimeoutWork?.cancel()
+        trustListTimeoutWork = nil
+        trustedPhonesLoading = false
+        trustListBuffer = []
+        trustRevokeTimeoutWork?.cancel()
+        trustRevokeTimeoutWork = nil
+        if let waiter = trustRevokeWaiter {
+            trustRevokeWaiter = nil
+            waiter.resume(returning: nil)
+        }
     }
 
     // ── Direct-to-Machine Wi-Fi/Cloud OTA (0x2F..0x31) ──────────────────
@@ -1669,7 +2183,11 @@ class BLEManager {
                 unverified = false
                 bleLinkWon()
             }
+            sendPhoneNameIfNeeded()
             maybeRequestLanCredential()
+            if let unit = current?.unit, !unit.isEmpty, hasCloudCredential(for: current) {
+                Task { await self.pushManager?.syncTimezoneIfNeeded(unit: unit) }
+            }
         }
         // A name given while the machine was out of earshot stands until
         // the machine has answered the send — with that name, or with
@@ -1809,6 +2327,10 @@ class BLEManager {
                 handleCloudCred(payload)
             case LanProtocol.directOtaStatus: // machine-side direct OTA progress
                 handleDirectOtaStatus(payload)
+            case LanProtocol.trustListResp: // trusted phone entry
+                handleTrustListResp(payload)
+            case LanProtocol.trustRevokeResp: // trusted phone revoke result
+                handleTrustRevokeResp(payload)
             case LanProtocol.ping: // keepalive echo
                 sendBLEFrame(type: LanProtocol.pong, payload: Data(payload.prefix(16)))
             case LanProtocol.pong:
@@ -1847,11 +2369,13 @@ private class CBDelegateAdapter: NSObject, CBCentralManagerDelegate, CBPeriphera
                 ble.point()
             }
             if ble.browsing { ble.startScan() }
+            ble.updateHandbackProbe()
         } else {
             // The radio is down. If a Cloud Relay or Wi-Fi session is active,
             // keep it alive; otherwise let point() decide between remote search
             // and bluetoothOff.
             ble.radioOff = true
+            ble.stopHandbackProbe(cancelConnect: true)
             if (ble.activeTransport == .wifi || ble.activeTransport == .cloud) && ble.connectionState == .connected { return }
             if ble.activeTransport == .bluetooth || ble.connectedPeripheral != nil {
                 ble.dropBleOnRadioDown()
@@ -1904,6 +2428,10 @@ private class CBDelegateAdapter: NSObject, CBCentralManagerDelegate, CBPeriphera
     // phone turned away from answers later, on its own time — its cancel, its
     // drop, its services — and none of that is the link the phone holds now.
     func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
+        if peripheral === ble.handbackPeripheral {
+            ble.handbackDidConnect(peripheral, delegate: self)
+            return
+        }
         guard peripheral === ble.connectedPeripheral else { return }
         if (ble.activeTransport == .wifi || ble.activeTransport == .cloud) && ble.connectionState == .connected {
             ble.connectedPeripheral = nil
@@ -1925,6 +2453,10 @@ private class CBDelegateAdapter: NSObject, CBCentralManagerDelegate, CBPeriphera
     }
 
     func centralManager(_ central: CBCentralManager, didFailToConnect peripheral: CBPeripheral, error: Error?) {
+        if peripheral === ble.handbackPeripheral {
+            ble.cancelHandbackConnect()
+            return
+        }
         guard peripheral === ble.connectedPeripheral else { return }
         log.error("Connection failed: \(error?.localizedDescription ?? "unknown")")
         ble.connectedPeripheral = nil
@@ -1934,6 +2466,10 @@ private class CBDelegateAdapter: NSObject, CBCentralManagerDelegate, CBPeriphera
     }
 
     func centralManager(_ central: CBCentralManager, didDisconnectPeripheral peripheral: CBPeripheral, error: Error?) {
+        if peripheral === ble.handbackPeripheral {
+            ble.cancelHandbackConnect()
+            return
+        }
         guard peripheral === ble.connectedPeripheral else { return }
         log.info("Disconnected")
         ble.linkGeneration += 1
@@ -1948,19 +2484,44 @@ private class CBDelegateAdapter: NSObject, CBCentralManagerDelegate, CBPeriphera
         ble.resetPerLinkState()
         let remoteEligible = ble.hasRemoteTransport(for: ble.current)
         ble.connectionState = (ble.radioOff && !remoteEligible) ? .bluetoothOff : .searching
-        ble.scheduleReconnect()
+        if remoteEligible && !ble.inBackground {
+            ble.beginReconnectingGrace()
+            ble.point()
+        } else {
+            ble.scheduleReconnect()
+        }
     }
 
     // MARK: - CBPeripheralDelegate (GATT service/characteristic discovery)
 
     func peripheral(_ peripheral: CBPeripheral, didDiscoverServices error: Error?) {
-        guard peripheral === ble.connectedPeripheral, error == nil, let services = peripheral.services else { return }
+        let isPrimary = peripheral === ble.connectedPeripheral
+        let isHandback = peripheral === ble.handbackPeripheral
+        guard (isPrimary || isHandback), error == nil, let services = peripheral.services else { return }
         for service in services where service.uuid == nusServiceUUID {
             peripheral.discoverCharacteristics([nusRxUUID, nusTxUUID], for: service)
         }
     }
 
     func peripheral(_ peripheral: CBPeripheral, didDiscoverCharacteristicsFor service: CBService, error: Error?) {
+        if peripheral === ble.handbackPeripheral {
+            guard error == nil, let chars = service.characteristics else {
+                ble.cancelHandbackConnect()
+                return
+            }
+            for char in chars {
+                if char.uuid == nusTxUUID {
+                    peripheral.setNotifyValue(true, for: char)
+                } else if char.uuid == nusRxUUID {
+                    ble.handbackRxCharacteristic = char
+                }
+            }
+            if ble.handbackRxCharacteristic != nil {
+                ble.handbackNusReady = true
+                ble.handbackNusOpened()
+            }
+            return
+        }
         guard peripheral === ble.connectedPeripheral, error == nil, let chars = service.characteristics else { return }
         for char in chars {
             if char.uuid == nusTxUUID {
@@ -1980,6 +2541,7 @@ private class CBDelegateAdapter: NSObject, CBCentralManagerDelegate, CBPeriphera
     // rather than pulled, so this is what paces it: fill the link, stop when it
     // says stop, and carry on from here.
     func peripheralIsReady(toSendWriteWithoutResponse peripheral: CBPeripheral) {
+        guard peripheral === ble.connectedPeripheral else { return }
         ble.pumpImageFrames()
     }
 
@@ -1987,16 +2549,16 @@ private class CBDelegateAdapter: NSObject, CBCentralManagerDelegate, CBPeriphera
 
     // ONE NOTIFICATION IS ONE FRAME, AND A BAD ONE COSTS ONLY ITSELF. The board
     // builds [type][len][payload] and sends it in a single notification, so
-    // there is nothing to reassemble — and treating the notifications as a
-    // stream meant one short delivery desynchronised the parser for good. A
-    // notification larger than the negotiated MTU is truncated rather than
-    // split; the header then promises bytes that never arrive, the buffer waits
-    // for them, and everything the machine says afterwards is swallowed
-    // building a frame that will never complete. That is a phone that can still
-    // send and can no longer hear, which is exactly what an upload with no
-    // "kept it" looks like from the outside.
+    // there is nothing to reassemble. A notification larger than the negotiated
+    // MTU is truncated rather than split; the header then promises bytes that
+    // never arrive, the buffer waits for them, and everything the machine says
+    // afterwards is swallowed building a frame that will never complete.
     func peripheral(_ peripheral: CBPeripheral, didUpdateValueFor characteristic: CBCharacteristic, error: Error?) {
         guard error == nil, let value = characteristic.value, characteristic.uuid == nusTxUUID else { return }
+        if peripheral === ble.handbackPeripheral {
+            ble.handleHandbackIncomingFrames(value)
+            return
+        }
         // A frame from a machine this phone has turned away from would land on
         // the record of the one it turned toward.
         guard peripheral === ble.connectedPeripheral else { return }

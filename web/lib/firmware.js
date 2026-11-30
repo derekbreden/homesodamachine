@@ -21,7 +21,17 @@ import { fileURLToPath } from "url";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..", "..");
 const POINTERS = path.join(ROOT, "firmware", "firmware-images.json");
+const RELEASE_NOTES = path.join(ROOT, "firmware", "release-notes.json");
 const IMAGES = path.resolve(HERE, "..", "public", "firmware");
+
+// Effective transfer + flash speed (bytes/sec) and fixed verify/reboot overhead (sec) per target.
+const TARGET_FLASH_RATE = {
+  appliance: { bytesPerSec: 27_000, overheadSec: 5 },
+  enclosure: { bytesPerSec: 21_000, overheadSec: 5 },
+  faucet:    { bytesPerSec: 21_000, overheadSec: 6 },
+  art:       { bytesPerSec: 24_000, overheadSec: 7 },
+};
+const DEFAULT_FLASH_RATE = { bytesPerSec: 22_000, overheadSec: 6 };
 
 function readPointers() {
   try {
@@ -29,6 +39,28 @@ function readPointers() {
   } catch {
     return null;
   }
+}
+
+function readReleaseNotes() {
+  try {
+    const raw = JSON.parse(fs.readFileSync(RELEASE_NOTES, "utf-8"));
+    const summary = typeof raw?.summary === "string" && raw.summary.trim()
+      ? raw.summary.trim()
+      : null;
+    const releaseNotes = Array.isArray(raw?.notes)
+      ? raw.notes.filter((n) => typeof n === "string" && n.trim()).map((n) => n.trim())
+      : [];
+    return { summary, releaseNotes };
+  } catch {
+    return { summary: null, releaseNotes: [] };
+  }
+}
+
+function estimateImageSeconds(target, bytes) {
+  const size = typeof bytes === "number" && Number.isFinite(bytes) && bytes > 0 ? bytes : 0;
+  if (size === 0) return 0;
+  const profile = TARGET_FLASH_RATE[target] || DEFAULT_FLASH_RATE;
+  return Math.max(5, Math.round(size / profile.bytesPerSec + profile.overheadSec));
 }
 
 export function mountFirmwareRoutes(app, { commit } = {}) {
@@ -74,9 +106,11 @@ export function mountFirmwareRoutes(app, { commit } = {}) {
     const forwarded = String(req.headers["x-forwarded-proto"] || "").split(",")[0].trim();
     const scheme = forwarded || req.protocol;
     const origin = `${scheme}://${req.get("host")}`;
+    const notes = readReleaseNotes();
     const images = Object.entries(pointers.images ?? {}).map(([target, e]) => {
       const file = path.join(IMAGES, e.file);
       const available = fs.existsSync(file);
+      const estimatedSeconds = estimateImageSeconds(target, e.bytes);
       return {
         target,
         machine: e.machine,
@@ -96,14 +130,20 @@ export function mountFirmwareRoutes(app, { commit } = {}) {
         sha256: e.sha256,
         url: `${origin}/firmware/${e.file}`,
         available,
+        estimatedSeconds,
       };
     });
+    const totalSeconds = images.reduce((sum, img) => sum + (img.estimatedSeconds || 0), 0);
+    const estimatedMinutes = totalSeconds > 0 ? Math.max(1, Math.round(totalSeconds / 60)) : 0;
     res.json({
       commit: pointers.source?.commit ?? null,
       // The commit this container is serving, which moves independently of the pointer file's: a web
       // push deploys without republishing images.
       deployed: commit ?? null,
       unproven: pointers.unproven?.paths ?? [],
+      summary: notes.summary,
+      releaseNotes: notes.releaseNotes,
+      estimatedMinutes,
       images,
     });
   });

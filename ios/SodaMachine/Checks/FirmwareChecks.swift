@@ -154,4 +154,80 @@ func runFirmwareChecks(_ check: (Bool, String) -> Void) {
     check(UpdateAssessment.standing(of: image("legacy-prototype", machine: "prototype"),
                                     versions: versions, model: .appliance) == nil,
           "Standing ignores an image with no target on the selected appliance")
+
+    // Optional release notes & ETA metadata decode cleanly when present or absent.
+    let richJSON = """
+    {
+      "commit": "abc1234",
+      "deployed": "2026-11-30",
+      "unproven": [],
+      "summary": "Smoother remote control and overnight updates.",
+      "releaseNotes": ["Faster Bluetooth handback", "Optional flavor names"],
+      "estimatedMinutes": 4,
+      "images": [
+        {
+          "target": "appliance",
+          "machine": "appliance",
+          "what": "Main board",
+          "kind": "app",
+          "version": "2026.11.30 abc1234",
+          "buildEpoch": 1796000000,
+          "bytes": 1024,
+          "crc32": 66,
+          "sha256": "fixture",
+          "url": "https://example.invalid/appliance.bin",
+          "available": true,
+          "estimatedSeconds": 75
+        },
+        {
+          "target": "faucet",
+          "machine": "appliance",
+          "what": "Faucet display",
+          "kind": "app",
+          "version": "2026.11.30 abc1234",
+          "buildEpoch": 1796000000,
+          "bytes": 1024,
+          "crc32": 67,
+          "sha256": "fixture",
+          "url": "https://example.invalid/faucet.bin",
+          "available": true,
+          "estimatedSeconds": 65
+        }
+      ]
+    }
+    """
+    let richManifest = try? JSONDecoder().decode(FirmwareManifest.self, from: Data(richJSON.utf8))
+    check(richManifest?.summary == "Smoother remote control and overnight updates."
+          && richManifest?.releaseNotes == ["Faster Bluetooth handback", "Optional flavor names"]
+          && richManifest?.estimatedMinutes == 4
+          && richManifest?.images.first?.estimatedSeconds == 75
+          && richManifest?.estimatedMinutes(for: richManifest?.images ?? []) == 3,
+          "FirmwareManifest decodes release notes and computes rounded-up ETA minutes from per-image seconds")
+
+    let legacyJSON = """
+    {
+      "commit": "abc1234",
+      "deployed": "2026-10-27",
+      "unproven": [],
+      "images": [
+        {
+          "target": "appliance",
+          "machine": "appliance",
+          "what": "Main board",
+          "kind": "app",
+          "version": "2026.10.27 abc1234",
+          "bytes": 1024,
+          "crc32": 66,
+          "sha256": "fixture",
+          "url": "https://example.invalid/appliance.bin",
+          "available": true
+        }
+      ]
+    }
+    """
+    let legacyManifest = try? JSONDecoder().decode(FirmwareManifest.self, from: Data(legacyJSON.utf8))
+    check(legacyManifest != nil && legacyManifest?.summary == nil
+          && legacyManifest?.releaseNotes == nil && legacyManifest?.estimatedMinutes == nil
+          && legacyManifest?.images.first?.estimatedSeconds == nil,
+          "FirmwareManifest decodes legacy manifests without release notes or ETA fields")
 }

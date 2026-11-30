@@ -23,16 +23,21 @@ extension BLEManager {
 }
 
 extension BridgeError {
-    var message: String {
+    var message: String { message(remoteCapable: false) }
+
+    func message(remoteCapable: Bool) -> String {
         switch self {
         case .refused: "The machine turned that down."
         case .linkDown: "The faucet can’t reach the rest of the machine right now."
         case .busy: "The machine is busy. Try again in a moment."
         case .noAnswer: "The machine didn’t answer. Check it, then try again."
         case .needsUpdate: "Update the machine’s software to do this from the app."
-        case .offline: "Bring your device near the machine."
+        case .offline: remoteCapable
+            ? "Can’t reach your machine right now. Check Wi-Fi or move closer."
+            : "Bring your device near the machine."
         case .rejected: "The machine turned that down."
         case .untrusted: "Nothing changed."
+        case .proximityRequired: "Stand near the machine over Bluetooth to start this."
         }
     }
 }
@@ -123,7 +128,7 @@ struct MachineNotices: View {
         if ble.connectionState == .bluetoothOff && !ble.demoMode {
             Notice(title: "Turn on Bluetooth", message: "Bluetooth connects this device to your machine.",
                    icon: "antenna.radiowaves.left.and.right.slash")
-        } else if !ble.linked && !ble.demoMode && ble.appliance.status != nil {
+        } else if !ble.linked && !ble.reconnectingGrace && !ble.demoMode && ble.appliance.status != nil {
             Notice(title: "Last known readings",
                    message: LanTransportDecision.offlineNoticeMessage(
                        hasLanCredential: ble.hasLanCredential(for: ble.current),
@@ -176,6 +181,7 @@ struct FlavorCard: View {
     private var ratioText: String { state.ratio(channel).map { "1:\($0)" } ?? "—" }
     private var levelText: String { level.map(LevelGauge.word) ?? "—" }
     private var art: Int { ble.flavorArt.art.indices.contains(channel) ? ble.flavorArt.art[channel] : channel }
+    private var label: String { ble.flavorDisplayName(channel: channel) }
 
     var body: some View {
         Button { nav.push(.flavor(channel)) } label: {
@@ -185,7 +191,7 @@ struct FlavorCard: View {
                         FlavorArtView(art: art, height: 110)
                         VStack(alignment: .leading, spacing: 10) {
                             HStack(spacing: 4) {
-                                Text("Flavor \(channel + 1)").font(.headline)
+                                Text(label).font(.headline).lineLimit(1)
                                 Spacer(minLength: 0)
                                 Image(systemName: "chevron.right").font(.caption.weight(.semibold))
                             }
@@ -198,7 +204,7 @@ struct FlavorCard: View {
                 } else {
                     VStack(alignment: .leading, spacing: 14) {
                         HStack {
-                            Text("Flavor \(channel + 1)").font(.subheadline.weight(.semibold))
+                            Text(label).font(.subheadline.weight(.semibold)).lineLimit(1)
                             Spacer(minLength: 2)
                             Image(systemName: "chevron.right").font(.caption.weight(.semibold))
                         }
@@ -228,7 +234,7 @@ struct FlavorCard: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("Flavor \(channel + 1)\(active ? ", on tap" : ""), ratio \(ratioText), reservoir \(levelText)")
+        .accessibilityLabel("\(label)\(active ? ", on tap" : ""), ratio \(ratioText), reservoir \(levelText)")
     }
 }
 
@@ -349,6 +355,16 @@ struct FlavorDetailView: View {
                         }.frame(minHeight: 44)
                     }
                 }
+                if !ble.flavorNamesUnavailable {
+                    let customName = ble.flavorCustomName(channel: channel)
+                    GroupedPanel {
+                        SettingsRow(
+                            title: "Name",
+                            detail: customName.isEmpty ? "Optional" : customName,
+                            icon: "tag"
+                        ) { nav.push(.flavorName(channel)) }
+                    }
+                }
                 VStack(alignment: .leading, spacing: 12) {
                     SectionTitle("Care")
                     HStack(spacing: 12) {
@@ -377,10 +393,101 @@ struct FlavorDetailView: View {
             case .accepted: break
             case .conflict(let current):
                 selectionConflict = current
-                selectionProblem = "The machine is now using Flavor \((current.byte ?? 0) + 1). Choose whether to replace it."
+                selectionProblem = "The machine is now using \(ble.flavorDisplayName(channel: current.byte ?? 0)). Choose whether to replace it."
             case .failure(let failure): selectionProblem = failure.message
             }
         }
+    }
+}
+
+/// Optional per-channel flavor label. Clearing it reverts to "Flavor 1" / "Flavor 2".
+struct FlavorNameView: View {
+    @Environment(BLEManager.self) var ble
+    @Environment(Navigator.self) var nav
+    @Environment(EditSessions.self) var edits
+    @Environment(SettingWriter.self) var writer
+    let channel: Int
+    let entry: RouteEntry
+    @FocusState private var focused: Bool
+    @State private var submittedToken: UUID?
+    @State private var submittedValue: String?
+
+    private var settingKey: SettingKey { .flavorName(channel: channel) }
+    private var key: EditKey? { ble.current.map { EditKey(machine: $0.id, field: .flavorName(channel: channel)) } }
+    private var snapshot: SettingSnapshot? { ble.settingSnapshot(settingKey) }
+    private var standing: String {
+        snapshot.flatMap { String(data: $0.value, encoding: .utf8) }?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+    }
+    private var text: Binding<String> {
+        Binding(get: {
+            writer.commit(settingKey).flatMap { String(data: $0.desired, encoding: .utf8) }
+                ?? key.flatMap { edits.draft($0) }
+                ?? standing
+        }, set: { value in
+            if let key { edits.capture(snapshot, for: key); edits.setDraft(value, for: key) }
+        })
+    }
+    private var trimmed: String { text.wrappedValue.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var waiting: Bool { writer.commit(settingKey) != nil }
+    private var conflict: Bool { key.flatMap(edits.base).map { base in snapshot.map { base.revision != $0.revision } ?? false } ?? false }
+    private var accepted: UUID? { ble.current.flatMap { writer.accepted[FormSettingID(machine: $0.id, setting: settingKey)] } }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            if ble.flavorNamesUnavailable {
+                Notice(
+                    title: "Flavor names unavailable",
+                    message: "Update the machine’s software to set custom flavor names.",
+                    icon: "arrow.down.circle"
+                )
+            }
+            TextField("Name", text: text, prompt: Text("Flavor \(channel + 1) (optional)"))
+                .textInputAutocapitalization(.words).autocorrectionDisabled()
+                .submitLabel(.done).focused($focused).onSubmit(save)
+                .padding(16).background(Theme.surface, in: RoundedRectangle(cornerRadius: 12))
+                .disabled(waiting || snapshot == nil || ble.flavorNamesUnavailable)
+            Note("Optional. Leave blank to show Flavor \(channel + 1).")
+            if trimmed.utf8.count > 20 { Note("This name is too long. Try a shorter name.") }
+            if snapshot == nil && !ble.flavorNamesUnavailable {
+                Note(ble.hasRemoteTransport(for: ble.current)
+                     ? "Can’t reach your machine right now. Check Wi-Fi or move closer."
+                     : "Connect to the machine to read its saved flavor name.")
+            }
+            FormSaveOutcome(setting: settingKey, discard: { if let key { edits.discard(key) } }, submitted: { token in
+                submittedToken = token
+                submittedValue = text.wrappedValue
+            })
+            if !waiting && !ble.flavorNamesUnavailable {
+                if let key, let base = edits.base(key), let current = snapshot, current.revision != base.revision {
+                    DraftSettingConflict(setting: settingKey, base: base, desired: Data(trimmed.utf8), keepMachine: { edits.discard(key) }, submitted: { token in
+                        submittedToken = token; submittedValue = text.wrappedValue
+                    })
+                }
+                if !conflict {
+                    ActionButton(title: trimmed.isEmpty && !standing.isEmpty ? "Clear name" : "Save name") { save() }
+                        .disabled(snapshot == nil || trimmed.utf8.count > 20 || trimmed == standing)
+                }
+                if !conflict && key.flatMap({ edits.draft($0, as: String.self) }) != nil {
+                    Button("Discard changes") { if let key { edits.discard(key) } }.frame(minHeight: 44)
+                }
+            }
+        }
+        .frame(maxWidth: 460).frame(maxWidth: .infinity)
+        .onAppear { focused = true }
+        .task(id: ble.canChange) { if ble.canChange && !ble.flavorNamesUnavailable { _ = await ble.readSetting(settingKey) } }
+        .onChange(of: accepted) { _, token in
+            guard let token, token == submittedToken, nav.isOpen(entry), let key, let value = submittedValue else { return }
+            edits.settle(key, saved: value)
+            nav.finish(entry)
+        }
+    }
+
+    private func save() {
+        guard let key, let base = edits.base(key) ?? snapshot, trimmed.utf8.count <= 20, trimmed != standing else { return }
+        focused = false
+        submittedValue = text.wrappedValue
+        submittedToken = writer.submit(settingKey, base: base, desired: Data(trimmed.utf8))
     }
 }
 
@@ -404,8 +511,15 @@ struct MixOutcome: View {
                         Button("Use mine") { mix.useMine(channel: channel) }
                         Button("Keep machine’s mix") { mix.keepTheirs(channel: channel) }
                     }.frame(minHeight: 44)
+                } else if ble.reconnectingGrace && (!ble.canChange || pending.phase == .held) {
+                    HStack { ProgressView(); Text("Reconnecting…").font(.subheadline.weight(.semibold)) }
+                    Note("Your mix is kept here. It sends automatically when the machine reconnects.")
                 } else if !ble.canChange || pending.phase == .held {
-                    Label(ble.connectionState == .bluetoothOff ? "Not sent · Bluetooth is off" : "Not sent · out of range", systemImage: "antenna.radiowaves.left.and.right.slash").font(.headline)
+                    let remote = ble.hasRemoteTransport(for: ble.current)
+                    let offlineTitle = ble.connectionState == .bluetoothOff
+                        ? "Not sent · Bluetooth is off"
+                        : (remote ? "Not sent · offline" : "Not sent · out of range")
+                    Label(offlineTitle, systemImage: "antenna.radiowaves.left.and.right.slash").font(.headline)
                     Note(ble.connectionState == .bluetoothOff ? "Turn on Bluetooth. Your mix sends automatically when the machine reconnects." : "Your mix is kept here. It sends automatically when the machine reconnects.")
                 } else if pending.phase == .waitingForTrust {
                     Label("Trust needed to save", systemImage: "exclamationmark.triangle.fill").font(.headline)

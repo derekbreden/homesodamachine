@@ -173,6 +173,7 @@ export function createApnsClient({
     body,
     sound = "default",
     interruptionLevel,
+    critical = false,
     priority = 10,
     sandbox = false,
     data = {},
@@ -198,7 +199,16 @@ export function createApnsClient({
     if (subtitle) alert.subtitle = subtitle;
 
     const aps = { alert, sound };
-    if (interruptionLevel) aps["interruption-level"] = interruptionLevel;
+    if (critical) {
+      aps["interruption-level"] = "critical";
+      aps.sound = {
+        critical: 1,
+        name: typeof sound === "string" ? sound : "default",
+        volume: 1.0,
+      };
+    } else if (interruptionLevel) {
+      aps["interruption-level"] = interruptionLevel;
+    }
 
     const payload = { ...data, aps };
     const serialized = JSON.stringify(payload);

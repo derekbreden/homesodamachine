@@ -206,14 +206,16 @@ struct CareHomeView: View {
     }
 
     private func card(_ title: String, icon: String, detail: String, route: @escaping (Int) -> AppRoute) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        let name0 = ble.flavorDisplayName(channel: 0)
+        let name1 = ble.flavorDisplayName(channel: 1)
+        return VStack(alignment: .leading, spacing: 12) {
             Label(title, systemImage: icon).font(.title3.weight(.medium))
             Note(detail).frame(minHeight: 34, alignment: .topLeading)
             HStack(spacing: 12) {
-                ActionButton(title: "Flavor 1", primary: false) { nav.push(route(0)) }
-                    .accessibilityLabel("\(title), Flavor 1")
-                ActionButton(title: "Flavor 2", primary: false) { nav.push(route(1)) }
-                    .accessibilityLabel("\(title), Flavor 2")
+                ActionButton(title: name0, primary: false) { nav.push(route(0)) }
+                    .accessibilityLabel("\(title), \(name0)")
+                ActionButton(title: name1, primary: false) { nav.push(route(1)) }
+                    .accessibilityLabel("\(title), \(name1)")
             }
         }
         .padding(16).frame(maxWidth: .infinity, alignment: .topLeading)
@@ -228,7 +230,7 @@ struct RunningCard: View {
     @Environment(Navigator.self) var nav
 
     var body: some View {
-        if let blocker = Blocker.active(ble.appliance) {
+        if let blocker = Blocker.active(ble.appliance, flavorName: ble.flavorDisplayName(channel:)) {
             Button { nav.push(blocker.route) } label: {
                 HStack(spacing: 12) {
                     Image(systemName: blocker.icon).foregroundStyle(Theme.accent)
@@ -267,17 +269,17 @@ struct Blocker: Equatable {
     }
 
     /// Whatever the machine is running, on either flavor.
-    static func active(_ a: ApplianceState) -> Blocker? {
+    static func active(_ a: ApplianceState, flavorName: (Int) -> String = { "Flavor \($0 + 1)" }) -> Blocker? {
         if let f = a.fill?.value, f.running {
-            return Blocker(kind: .fill, channel: f.channel, title: "Filling Flavor \(f.channel + 1)",
+            return Blocker(kind: .fill, channel: f.channel, title: "Filling \(flavorName(f.channel))",
                            action: "View filling", icon: "arrow.down.to.line")
         }
         if let c = a.clean?.value, c.running {
-            return Blocker(kind: .clean, channel: c.channel, title: "Cleaning Flavor \(c.channel + 1)",
+            return Blocker(kind: .clean, channel: c.channel, title: "Cleaning \(flavorName(c.channel))",
                            action: "View cleaning", icon: "sparkles")
         }
         if let p = a.prime?.value, p.phase != .off {
-            return Blocker(kind: .prime, channel: p.channel, title: "Prime is open for Flavor \(p.channel + 1)",
+            return Blocker(kind: .prime, channel: p.channel, title: "Prime is open for \(flavorName(p.channel))",
                            action: "View Prime", icon: "hand.tap")
         }
         return nil
@@ -285,8 +287,9 @@ struct Blocker: Equatable {
 
     /// What stops `kind` starting on `channel`: any other operation, on
     /// either flavor.
-    static func against(_ kind: RunLog.Kind, channel: Int, in a: ApplianceState) -> Blocker? {
-        guard let b = active(a), b.kind != kind || b.channel != channel else { return nil }
+    static func against(_ kind: RunLog.Kind, channel: Int, in a: ApplianceState,
+                        flavorName: (Int) -> String = { "Flavor \($0 + 1)" }) -> Blocker? {
+        guard let b = active(a, flavorName: flavorName), b.kind != kind || b.channel != channel else { return nil }
         return b
     }
 }
@@ -314,7 +317,7 @@ struct CareFlavorColumn: View {
         let art = ble.flavorArt.art.indices.contains(channel) ? ble.flavorArt.art[channel] : channel
         VStack(spacing: 14) {
             FlavorArtView(art: art, height: 200)
-            Text("Flavor \(channel + 1)").font(.headline)
+            Text(ble.flavorDisplayName(channel: channel)).font(.headline)
             LevelGauge(level: ble.appliance.status?.value.level(channel)).frame(maxWidth: 140)
         }
         .frame(maxWidth: .infinity)
@@ -323,6 +326,7 @@ struct CareFlavorColumn: View {
 
 /// The big mark at the head of a run.
 struct RunHeading: View {
+    @Environment(BLEManager.self) var ble
     let icon: String
     let title: String
     let channel: Int
@@ -332,11 +336,16 @@ struct RunHeading: View {
             Image(systemName: icon).font(.system(size: 52, weight: .light)).foregroundStyle(Theme.accent)
                 .accessibilityHidden(true)
             Text(title).font(.title2.weight(.semibold))
-            Text("Flavor \(channel + 1)").foregroundStyle(Theme.textSecondary)
+            Text(ble.flavorDisplayName(channel: channel)).foregroundStyle(Theme.textSecondary)
         }
         .frame(maxWidth: .infinity).padding(.vertical, 28)
     }
 }
+
+private let proximityNotice = Notice(
+    title: "Move closer to start",
+    message: "Stand near the machine over Bluetooth to start this.",
+    icon: "wave.3.right")
 
 private let lostContact = Notice(
     title: "The cycle may still be running",
@@ -365,7 +374,7 @@ struct FillView: View {
     private var reading: Reading<FillState>? { ble.appliance.fill }
     private var fill: FillState? { reading?.value }
     private var runningHere: Bool { fill?.running == true && fill?.channel == channel }
-    private var blocker: Blocker? { Blocker.against(.fill, channel: channel, in: ble.appliance) }
+    private var blocker: Blocker? { Blocker.against(.fill, channel: channel, in: ble.appliance, flavorName: ble.flavorDisplayName(channel:)) }
 
     var body: some View {
         let wide = width >= 650 && !typeSize.isAccessibilitySize
@@ -415,8 +424,9 @@ struct FillView: View {
                             Label("Stops when full", systemImage: "drop.fill").font(.body.weight(.medium))
                             Note("Filling also ends when the planned run finishes. Concentrate may remain in the funnel if the reservoir fills first.")
                         }
+                        if ble.isRemoteTransport { proximityNotice }
                         ActionButton(title: "Start filling", working: record.phase == .starting) { start() }
-                            .disabled(!ble.canChange || record.phase == .starting || blocker != nil || record.unsureSince != nil)
+                            .disabled(!ble.canChange || ble.isRemoteTransport || record.phase == .starting || blocker != nil || record.unsureSince != nil)
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -452,12 +462,13 @@ struct FillView: View {
                     update(key) { $0.phase = .prepare; $0.problem = fill.map { refusal($0.outcome) } }
                 }
             case .failure(let e):
+                let msg = e.message(remoteCapable: ble.hasRemoteTransport(for: ble.current))
                 update(key) { r in
                     r.phase = .prepare
                     if e.mayHaveActed {
                         r.unsureSince = Date()
                     } else {
-                        r.problem = RunProblem(title: "Filling didn’t start", message: e.message)
+                        r.problem = RunProblem(title: "Filling didn’t start", message: msg)
                     }
                 }
                 await ble.readFill()
@@ -476,13 +487,14 @@ struct FillView: View {
             guard case .failure(let e) = await ble.stopFill() else { return }
             await ble.readFill()
             guard runs[key].phase == .stopping else { return }
+            let msg = e.message(remoteCapable: ble.hasRemoteTransport(for: ble.current))
             let fresh = ble.current?.id == key.machine ? reading.flatMap { $0.at > sent ? $0.value : nil } : nil
             update(key) { r in
                 r.phase = r.startedHere ? .running : .prepare
                 if let fresh, fresh.running, fresh.channel == channel {
-                    r.problem = RunProblem(title: "Filling didn’t stop", message: "\(e.message) It’s still running. Stop it at the machine if this keeps happening.")
+                    r.problem = RunProblem(title: "Filling didn’t stop", message: "\(msg) It’s still running. Stop it at the machine if this keeps happening.")
                 } else if fresh == nil {
-                    r.problem = RunProblem(title: "Stop not confirmed", message: "\(e.message) Check the machine display; reconnecting reads whether it stopped.")
+                    r.problem = RunProblem(title: "Stop not confirmed", message: "\(msg) Check the machine display; reconnecting reads whether it stopped.")
                 }
             }
         }
@@ -554,7 +566,7 @@ struct CleanView: View {
     private var clean: CleanState? { reading?.value }
     private var runningHere: Bool { clean?.running == true && clean?.channel == channel }
     private var rounds: Int { max(clean?.rounds ?? 3, 1) }
-    private var blocker: Blocker? { Blocker.against(.clean, channel: channel, in: ble.appliance) }
+    private var blocker: Blocker? { Blocker.against(.clean, channel: channel, in: ble.appliance, flavorName: ble.flavorDisplayName(channel:)) }
 
     var body: some View {
         let wide = width >= 650 && !typeSize.isAccessibilitySize
@@ -602,8 +614,9 @@ struct CleanView: View {
                             Label("Water exits at the faucet", systemImage: "arrow.down").font(.body.weight(.medium))
                             Note("Keep the pitcher in place until the cycle ends.")
                         }
+                        if ble.isRemoteTransport { proximityNotice }
                         ActionButton(title: "Start cleaning", working: record.phase == .starting) { start() }
-                            .disabled(!ble.canChange || record.phase == .starting || blocker != nil || record.unsureSince != nil)
+                            .disabled(!ble.canChange || ble.isRemoteTransport || record.phase == .starting || blocker != nil || record.unsureSince != nil)
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -659,12 +672,13 @@ struct CleanView: View {
                     update(key) { $0.phase = .prepare; $0.problem = clean.map { refusal($0.outcome) } }
                 }
             case .failure(let e):
+                let msg = e.message(remoteCapable: ble.hasRemoteTransport(for: ble.current))
                 update(key) { r in
                     r.phase = .prepare
                     if e.mayHaveActed {
                         r.unsureSince = Date()
                     } else {
-                        r.problem = RunProblem(title: "Cleaning didn’t start", message: e.message)
+                        r.problem = RunProblem(title: "Cleaning didn’t start", message: msg)
                     }
                 }
                 await ble.readClean()
@@ -680,13 +694,14 @@ struct CleanView: View {
             guard case .failure(let e) = await ble.stopClean() else { return }
             await ble.readClean()
             guard runs[key].phase == .stopping else { return }
+            let msg = e.message(remoteCapable: ble.hasRemoteTransport(for: ble.current))
             let fresh = ble.current?.id == key.machine ? reading.flatMap { $0.at > sent ? $0.value : nil } : nil
             update(key) { r in
                 r.phase = r.startedHere ? .running : .prepare
                 if let fresh, fresh.running, fresh.channel == channel {
-                    r.problem = RunProblem(title: "Cleaning didn’t stop", message: "\(e.message) It’s still running. Stop it at the machine if this keeps happening.")
+                    r.problem = RunProblem(title: "Cleaning didn’t stop", message: "\(msg) It’s still running. Stop it at the machine if this keeps happening.")
                 } else if fresh == nil {
-                    r.problem = RunProblem(title: "Stop not confirmed", message: "\(e.message) Check the machine display; reconnecting reads whether it stopped.")
+                    r.problem = RunProblem(title: "Stop not confirmed", message: "\(msg) Check the machine display; reconnecting reads whether it stopped.")
                 }
             }
         }
@@ -719,7 +734,7 @@ struct CleanView: View {
                    message: "It ended while this device wasn’t connected, so how isn’t known. Run a complete clean cycle before adding concentrate if you aren’t sure it finished.",
                    icon: "info.circle")
         case .done?:
-            Notice(title: "Flavor \(channel + 1) is clean",
+            Notice(title: "\(ble.flavorDisplayName(channel: channel)) is clean",
                    message: "The funnel path and \(clean.map { $0.rounds == 3 ? "three" : "\($0.rounds)" } ?? "the") rinse cycles are complete.",
                    icon: "checkmark.circle")
         case .none?:
@@ -762,7 +777,7 @@ struct PrimeView: View {
     private var record: RunLog.Record { key.map { runs[$0] } ?? RunLog.Record() }
     private var session: PrimeSession? { ble.appliance.prime?.value }
     private var ours: Bool { session.map { $0.phase != .off && $0.channel == channel } ?? false }
-    private var blocker: Blocker? { Blocker.against(.prime, channel: channel, in: ble.appliance) }
+    private var blocker: Blocker? { Blocker.against(.prime, channel: channel, in: ble.appliance, flavorName: ble.flavorDisplayName(channel:)) }
 
     var body: some View {
         let wide = width >= 650 && !typeSize.isAccessibilitySize
@@ -807,8 +822,9 @@ struct PrimeView: View {
                             Label("Hold on either machine display", systemImage: "hand.tap").font(.body.weight(.medium))
                             Note("The app follows the same Prime session as both displays.")
                         }
+                        if ble.isRemoteTransport { proximityNotice }
                         ActionButton(title: "Open Prime on machine", working: opening) { open() }
-                            .disabled(!ble.canChange || opening || blocker != nil || record.unsureSince != nil)
+                            .disabled(!ble.canChange || ble.isRemoteTransport || opening || blocker != nil || record.unsureSince != nil)
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -890,7 +906,8 @@ struct PrimeView: View {
                     update(key) { $0.unsureSince = Date() }
                     await ble.readPrime()
                 } else {
-                    update(key) { $0.problem = RunProblem(title: "Prime didn’t open", message: e.message) }
+                    let msg = e.message(remoteCapable: ble.hasRemoteTransport(for: ble.current))
+                    update(key) { $0.problem = RunProblem(title: "Prime didn’t open", message: msg) }
                 }
             }
             opening = false
@@ -904,7 +921,8 @@ struct PrimeView: View {
         update(key) { $0.problem = nil }
         Task {
             if case .failure(let e) = await ble.exitPrime(session) {
-                update(key) { $0.problem = RunProblem(title: "Prime is still open", message: e.message) }
+                let msg = e.message(remoteCapable: ble.hasRemoteTransport(for: ble.current))
+                update(key) { $0.problem = RunProblem(title: "Prime is still open", message: msg) }
             }
             exiting = false
         }

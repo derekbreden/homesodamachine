@@ -45,6 +45,8 @@ const LANDING_PUBLIC = path.join(__dirname, "public");
 // imports these by relative path; the browser imports them by this URL — the
 // same file either way.
 const CONTRACTS_DIR = path.join(__dirname, "contracts");
+// True when run directly (e.g. by Render as `node server.js`), false when imported by a test.
+const isMain = !!process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 
 function makePool() {
   if (!process.env.DATABASE_URL) return null;
@@ -139,7 +141,16 @@ function mountSiteIcons(app) {
     res.sendFile(path.join(PWA_ICONS_DIR, "favicon-64.png"), icon));
 }
 
-export async function start({ port, hardwareDir, apns, now } = {}) {
+export async function start({
+  port,
+  hardwareDir,
+  apns,
+  now,
+  offlineAlertDelayMs,
+  restartGraceMs,
+  criticalGasAlarm,
+  installSignalHandlers = isMain,
+} = {}) {
   // hardwareDir lets callers (e.g. the historical-render tools in
   // tools/render/) point the viewer at a git worktree's hardware/ subtree
   // instead of the live tree, so a render captures the source artifact as
@@ -171,9 +182,49 @@ export async function start({ port, hardwareDir, apns, now } = {}) {
 
   const events = mountEvents(server, { commit });
   const { broadcast, setRecent } = events;
-  const cloudPush = mountCloudPush(app, { pool, apns, now });
-  const cloudRelay = mountCloudRelay(app, { server, cloudPush, now });
-  server.on("close", () => cloudPush.close());
+  const cloudPush = mountCloudPush(app, { pool, apns, now, criticalGasAlarm });
+  const cloudRelay = mountCloudRelay(app, {
+    server,
+    cloudPush,
+    now,
+    offlineAlertDelayMs,
+    restartGraceMs,
+  });
+
+  let shuttingDown = false;
+  function shutdown(signal) {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    if (signal) console.log(`[server] ${signal} received, closing connections`);
+    cloudRelay.shutdown();
+    events.shutdown();
+    server.close(() => {
+      const finish = () => {
+        if (signal && isMain) process.exit(0);
+      };
+      if (pool) pool.end().catch(() => {}).finally(finish);
+      else finish();
+    });
+    server.closeIdleConnections?.();
+    if (signal && isMain) {
+      const forceExit = setTimeout(() => process.exit(0), 5000);
+      forceExit.unref?.();
+    }
+  }
+
+  const onSigterm = () => shutdown("SIGTERM");
+  const onSigint = () => shutdown("SIGINT");
+  if (installSignalHandlers) {
+    process.on("SIGTERM", onSigterm);
+    process.on("SIGINT", onSigint);
+  }
+  server.on("close", () => {
+    if (installSignalHandlers) {
+      process.off("SIGTERM", onSigterm);
+      process.off("SIGINT", onSigint);
+    }
+    cloudPush.close();
+  });
 
   server.on("upgrade", (req, socket, head) => {
     let pathname;
@@ -263,13 +314,12 @@ export async function start({ port, hardwareDir, apns, now } = {}) {
     console.log(`Listening on :${server.address().port}`);
   });
 
-  return { app, server, broadcast, hardwareDir: HARDWARE_DIR, cloudPush, cloudRelay };
+  return { app, server, broadcast, hardwareDir: HARDWARE_DIR, cloudPush, cloudRelay, events, shutdown };
 }
 
 // If run directly (i.e. by Render as `node server.js`), boot in production mode. A run that
 // names no script — `node -e`, the REPL, a test that imports this to boot it on its own port —
 // has no `argv[1]` to be, and importing the module is not running it.
-const isMain = !!process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
   start();
 }

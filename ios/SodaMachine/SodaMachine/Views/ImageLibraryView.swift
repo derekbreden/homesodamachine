@@ -55,14 +55,15 @@ struct ImageLibraryView: View {
                        icon: "exclamationmark.circle")
             }
             if let problem = write?.problem, currentConflict == nil {
-                Notice(title: "Flavor \(channel + 1) didn’t change", message: problem, icon: "exclamationmark.circle")
+                Notice(title: "\(ble.flavorDisplayName(channel: channel)) didn’t change", message: problem, icon: "exclamationmark.circle")
                 if let id = choice?.upload, ble.canRetryUpload(id), ble.linked {
                     ActionButton(title: "Try again") { retry(id) }.frame(maxWidth: 360)
                 }
             } else if write?.running == true, let choice {
+                let flavorLabel = ble.flavorDisplayName(channel: channel)
                 Note(choice.upload == nil || !uploading(choice.upload)
-                     ? "Putting it on Flavor \(channel + 1)…"
-                     : "Sending your picture. It goes on Flavor \(channel + 1) once the machine has it.")
+                     ? "Putting it on \(flavorLabel)…"
+                     : "Sending your picture. It goes on \(flavorLabel) once the machine has it.")
             }
             if let conflict = currentConflict, let chosen = choice?.art {
                 Notice(title: "Machine’s image changed", message: "The machine now uses Image \((ble.settingSnapshot(.art(channel: channel))?.byte ?? conflict.byte ?? 0) + 1). Your choice is Image \(chosen + 1).", icon: "exclamationmark.triangle.fill")
@@ -130,8 +131,11 @@ struct ImageLibraryView: View {
     private var footnote: String {
         if ble.activeUpload != nil { return "Sending picture to the machine. You can add another while it sends." }
         if !ble.linked && !ble.demoMode {
-            return ble.current?.picturesReadAt.map { "As of \(said($0)). Bring your device near the machine to change images." }
-                ?? "Bring your device near the machine to change images."
+            if ble.reconnectingGrace { return "Reconnecting to your machine…" }
+            let reach = ble.hasRemoteTransport(for: ble.current)
+                ? "Can’t reach your machine right now. Check Wi-Fi or move closer."
+                : "Bring your device near the machine to change images."
+            return ble.current?.picturesReadAt.map { "As of \(said($0)). \(reach)" } ?? reach
         }
         if ble.demoMode { return "Four included images. A real machine also holds four of your own." }
         if ble.nextFreeSlot() == nil && ble.imageSlots.count > 0 { return "Four included images and four of your own. Remove one of yours to add another." }
@@ -304,7 +308,10 @@ struct ImageLibraryView: View {
             }
             guard edits.isNewest(token, for: key) else { return }
             guard ble.current?.id == machine, let item = ble.retryUpload(id) else {
-                edits.end(token, for: key, problem: "The picture couldn’t be sent again here. Bring your device near the machine and try again.")
+                let msg = ble.hasRemoteTransport(for: ble.current)
+                    ? "The picture couldn’t be sent again here. Can’t reach your machine right now. Check Wi-Fi or move closer."
+                    : "The picture couldn’t be sent again here. Bring your device near the machine and try again."
+                edits.end(token, for: key, problem: msg)
                 return
             }
             await follow(item, base: base, token: token, key: key, machine: machine)

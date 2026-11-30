@@ -33,6 +33,7 @@ enum AppTab: String, CaseIterable {
 
 enum AppRoute: Hashable {
     case flavor(Int)
+    case flavorName(Int)
     case images(Int)
     case fill(Int)
     case clean(Int)
@@ -43,6 +44,25 @@ enum AppRoute: Hashable {
     case rename
     case history
     case waterSensors
+    case trustedPhones
+    case factoryReset
+}
+
+/// Deep-link target carried by a tapped remote notification.
+nonisolated struct PushNotificationTap: Equatable, Sendable {
+    let unit: String?
+    let code: String
+}
+
+extension PushNotificationTap {
+    var destination: (tab: AppTab, route: AppRoute?) {
+        switch code {
+        case "low_flavor_a": return (.machine, .flavor(0))
+        case "low_flavor_b": return (.machine, .flavor(1))
+        case "test": return (.settings, .notifications)
+        default: return (.machine, nil)
+        }
+    }
 }
 
 /// One opening of a page.
@@ -111,6 +131,13 @@ final class Navigator {
     func select(_ next: AppTab) {
         guard !locked else { return }
         if next == tab { stacks[next] = [] } else { tab = next }
+    }
+
+    /// Deep-link directly to a destination and optional single route while unlocked.
+    func navigate(to next: AppTab, route: AppRoute? = nil) {
+        guard !locked else { return }
+        tab = next
+        stacks[next] = route.map { [RouteEntry($0)] } ?? []
     }
 
     /// A machine opened deliberately, or none in use: the Machine overview,

@@ -19,6 +19,7 @@ enum EditField: Hashable {
     case ratio(channel: Int)
     case sound
     case name
+    case flavorName(channel: Int)
     case image(channel: Int)
 }
 

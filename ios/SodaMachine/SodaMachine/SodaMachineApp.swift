@@ -5,8 +5,10 @@ import UserNotifications
 final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     var onRegisterDeviceToken: ((Data) -> Void)?
     var onFailToRegister: ((Error) -> Void)?
+    var onNotificationTap: ((PushNotificationTap) -> Void)?
     private var pendingDeviceToken: Data?
     private var pendingError: Error?
+    private var pendingTap: PushNotificationTap?
 
     func application(
         _ application: UIApplication,
@@ -45,6 +47,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         onFailToRegister = { [weak pushManager] error in
             pushManager?.didFailToRegisterForRemoteNotifications(error: error)
         }
+        onNotificationTap = { [weak pushManager] tap in
+            pushManager?.handleNotificationTap(tap)
+        }
         if let token = pendingDeviceToken {
             pendingDeviceToken = nil
             pushManager.didRegisterForRemoteNotifications(deviceToken: token)
@@ -52,6 +57,10 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         if let error = pendingError {
             pendingError = nil
             pushManager.didFailToRegisterForRemoteNotifications(error: error)
+        }
+        if let tap = pendingTap {
+            pendingTap = nil
+            pushManager.handleNotificationTap(tap)
         }
     }
 
@@ -67,7 +76,22 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse
     ) async {
-        // Opening the notification brings the app to the foreground on the active machine.
+        let userInfo = response.notification.request.content.userInfo
+        let rawUnit = (userInfo["unit"] as? String)?
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .uppercased()
+        let unit = (rawUnit?.isEmpty == false) ? rawUnit : nil
+        let code = (userInfo["code"] as? String)
+            ?? (userInfo["event"] as? String)
+            ?? ""
+        let tap = PushNotificationTap(unit: unit, code: code)
+        await MainActor.run {
+            if let onNotificationTap = self.onNotificationTap {
+                onNotificationTap(tap)
+            } else {
+                self.pendingTap = tap
+            }
+        }
     }
 }
 
@@ -77,6 +101,7 @@ struct SodaMachineApp: App {
     @State private var directory: MachineDirectory
     @State private var bleManager: BLEManager
     @State private var pushManager: CloudPushManager
+    @State private var firmwareCatalog = FirmwareCatalog()
     @State private var writer: SettingWriter
     @State private var mix: MixController
     @State private var access: MachineAccess
@@ -103,18 +128,23 @@ struct SodaMachineApp: App {
                 .environment(bleManager)
                 .environment(directory)
                 .environment(pushManager)
+                .environment(firmwareCatalog)
                 .environment(access)
                 .environment(mix)
                 .environment(writer)
                 .task {
                     appDelegate.attach(pushManager: pushManager)
                     await pushManager.refreshAuthorizationStatus()
+                    await firmwareCatalog.refreshIfStale()
                 }
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .active {
                         bleManager.handleReturnToForeground()
                         access.becameActive()
-                        Task { await pushManager.handleReturnToForeground() }
+                        Task {
+                            await pushManager.handleReturnToForeground()
+                            await firmwareCatalog.refreshIfStale()
+                        }
                     } else if phase == .background {
                         bleManager.handleEnterBackground()
                     }

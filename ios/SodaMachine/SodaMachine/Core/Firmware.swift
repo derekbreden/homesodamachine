@@ -38,6 +38,25 @@ struct FirmwareImage: Codable, Identifiable, Equatable {
     let sha256: String
     let url: String
     let available: Bool
+    let estimatedSeconds: Int?
+
+    init(target: String, machine: String, what: String, kind: String, version: String?,
+         buildEpoch: UInt32?, bytes: Int, crc32: UInt32, artCrc32: UInt32?,
+         sha256: String, url: String, available: Bool, estimatedSeconds: Int? = nil) {
+        self.target = target
+        self.machine = machine
+        self.what = what
+        self.kind = kind
+        self.version = version
+        self.buildEpoch = buildEpoch
+        self.bytes = bytes
+        self.crc32 = crc32
+        self.artCrc32 = artCrc32
+        self.sha256 = sha256
+        self.url = url
+        self.available = available
+        self.estimatedSeconds = estimatedSeconds
+    }
 
     var id: String { target }
 
@@ -61,11 +80,38 @@ struct FirmwareManifest: Codable {
     let deployed: String?
     let unproven: [String]
     let images: [FirmwareImage]
+    let summary: String?
+    let releaseNotes: [String]?
+    let estimatedMinutes: Int?
+
+    init(commit: String?, deployed: String?, unproven: [String], images: [FirmwareImage],
+         summary: String? = nil, releaseNotes: [String]? = nil, estimatedMinutes: Int? = nil) {
+        self.commit = commit
+        self.deployed = deployed
+        self.unproven = unproven
+        self.images = images
+        self.summary = summary
+        self.releaseNotes = releaseNotes
+        self.estimatedMinutes = estimatedMinutes
+    }
 
     /// What is published for the machine the phone is pointed at.
     func images(for model: MachineModel) -> [FirmwareImage] {
         guard model == .appliance else { return [] }
         return images.filter { $0.machine == "appliance" && $0.available }
+    }
+
+    /// Rough duration in minutes for the given pending images.
+    func estimatedMinutes(for behind: [FirmwareImage]) -> Int? {
+        let secs = behind.compactMap(\.estimatedSeconds).filter { $0 > 0 }
+        if !secs.isEmpty && secs.count == behind.count {
+            return max(1, (secs.reduce(0, +) + 59) / 60)
+        }
+        if let estimatedMinutes, estimatedMinutes > 0 { return estimatedMinutes }
+        if !secs.isEmpty {
+            return max(1, (secs.reduce(0, +) + 59) / 60)
+        }
+        return nil
     }
 }
 

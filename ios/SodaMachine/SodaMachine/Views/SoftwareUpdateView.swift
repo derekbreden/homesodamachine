@@ -13,8 +13,9 @@ import SwiftUI
 struct SoftwareUpdateView: View {
     @Environment(BLEManager.self) var ble
     @Environment(Navigator.self) var nav
+    @Environment(FirmwareCatalog.self) var catalog
+    @Environment(SettingWriter.self) var writer
     let entry: RouteEntry
-    @State private var catalog = FirmwareCatalog()
     @State private var checking = false
     @State private var directOtaStarted = false
     @State private var sawDirectOtaActive = false
@@ -47,6 +48,9 @@ struct SoftwareUpdateView: View {
                 .font(.system(size: 56, weight: .light)).foregroundStyle(Theme.accent).padding(.top, 24)
                 .accessibilityHidden(true)
             content
+            if !ble.demoMode && ble.otaProgress == nil {
+                autoUpdateSection
+            }
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: 460).frame(maxWidth: .infinity).padding(.vertical, 20)
@@ -128,6 +132,27 @@ struct SoftwareUpdateView: View {
             if ble.linked { ActionButton(title: "Check again", primary: false) { Task { await check() } } }
         case .updateAvailable:
             title("An update is ready")
+            if let summary = catalog.manifest?.summary, !summary.isEmpty {
+                Note(summary)
+            }
+            if let notes = catalog.manifest?.releaseNotes, !notes.isEmpty {
+                Panel {
+                    Text("What’s new").font(.headline)
+                    VStack(alignment: .leading, spacing: 8) {
+                        ForEach(Array(notes.enumerated()), id: \.offset) { _, line in
+                            HStack(alignment: .top, spacing: 8) {
+                                Text("•").foregroundStyle(Theme.accent)
+                                Text(line).font(.subheadline).foregroundStyle(Theme.textSecondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                    }
+                }
+                .multilineTextAlignment(.leading)
+            }
+            if let mins = catalog.manifest?.estimatedMinutes(for: a.behind) {
+                Note("Takes about \(mins == 1 ? "1 minute" : "\(mins) minutes") · pouring pauses briefly")
+            }
             if ble.canDirectOta {
                 Note("Your machine will download and install this update over Wi-Fi. You don’t need to keep this \(BLEManager.deviceWord) nearby—leave the machine plugged in.")
             } else {
@@ -137,13 +162,13 @@ struct SoftwareUpdateView: View {
             ActionButton(title: "Update now") { install(a.behind) }
                 .disabled(!ble.linked)
             if !ble.linked {
-                Note(remoteAccess ? "Connect to the machine to install it."
+                Note(remoteAccess ? "Can’t reach your machine right now. Check Wi-Fi or move closer."
                                   : "Bring your device near the machine to install it.")
             }
         case .unverified:
             title(ble.linked || ble.current?.versionsReadAt != nil ? "Couldn’t check every part" : "Waiting for your machine")
             Note(ble.linked ? unheard(a.unknown)
-                            : (remoteAccess ? "Connect to the machine to check it."
+                            : (remoteAccess ? "Can’t reach your machine right now. Check Wi-Fi or move closer."
                                             : "Bring your device near the machine to check it."))
             if ble.linked { ActionButton(title: "Check again") { Task { await check() } } }
         case .nothingPublished:
@@ -279,6 +304,46 @@ struct SoftwareUpdateView: View {
         }
     }
 
+    private var autoUpdateBinding: Binding<Bool> {
+        Binding(
+            get: {
+                if let pending = writer.commit(.autoUpdate), let byte = pending.desired.first {
+                    return byte == 1
+                }
+                return ble.autoUpdateEnabled
+            },
+            set: { enabled in
+                guard ble.autoUpdateWritable,
+                      let base = ble.settingSnapshot(.autoUpdate) else { return }
+                writer.submit(.autoUpdate, base: base, desired: Data([enabled ? 1 : 0]))
+            }
+        )
+    }
+
+    @ViewBuilder private var autoUpdateSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Panel {
+                Toggle("Automatic overnight updates", isOn: autoUpdateBinding)
+                    .tint(Theme.accent)
+                    .disabled(!ble.autoUpdateWritable || writer.commit(.autoUpdate) != nil)
+                Note("Installs updates automatically overnight when the machine is idle.")
+                if ble.autoUpdateUnavailable {
+                    Note("Update the machine’s software to enable automatic overnight updates.")
+                } else if ble.current?.settingStorageProblem == true {
+                    Note("The machine can’t save settings right now.")
+                } else if !ble.autoUpdateWritable && ble.settingSnapshot(.autoUpdate) == nil {
+                    Note(ble.canChange ? "Waiting for the machine’s saved setting."
+                                       : (ble.hasRemoteTransport(for: ble.current)
+                                          ? "Can’t reach your machine right now. Check Wi-Fi or move closer."
+                                          : "Bring your device near the machine to change this setting."))
+                }
+            }
+            FormSaveOutcome(setting: .autoUpdate, discard: {}, submitted: { _ in })
+        }
+        .multilineTextAlignment(.leading)
+        .padding(.top, 8)
+    }
+
     private func title(_ text: String) -> some View {
         Text(text).font(.title2.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
     }
@@ -410,6 +475,9 @@ struct SoftwareUpdateView: View {
         if ble.linked {
             ble.send("IDENTITY")   // the faucet answers with what every board runs
             ble.queryDirectOtaStatus()
+            if ble.canChange && !ble.autoUpdateUnavailable {
+                _ = await ble.readSetting(.autoUpdate)
+            }
         }
         await catalog.refresh()
         try? await Task.sleep(for: .milliseconds(900))

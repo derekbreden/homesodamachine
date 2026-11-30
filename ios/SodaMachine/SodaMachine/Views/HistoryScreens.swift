@@ -90,9 +90,14 @@ struct HistoryView: View {
     /// What stands between this device and the record, when something does.
     @ViewBuilder private var notice: some View {
         if !reachable {
-            Notice(title: history.entries.isEmpty ? "History is read from the machine" : "Last read \(history.readAt.map(said) ?? "earlier")",
-                   message: "Bring your device near the machine to read its history.",
-                   icon: "antenna.radiowaves.left.and.right.slash")
+            if !ble.reconnectingGrace {
+                let remote = ble.hasRemoteTransport(for: ble.current)
+                Notice(title: history.entries.isEmpty ? "History is read from the machine" : "Last read \(history.readAt.map(said) ?? "earlier")",
+                       message: remote
+                           ? "Can’t reach your machine right now. Check Wi-Fi or move closer."
+                           : "Bring your device near the machine to read its history.",
+                       icon: "antenna.radiowaves.left.and.right.slash")
+            }
         } else if let problem {
             switch problem {
             case .untrusted:
@@ -116,7 +121,9 @@ struct HistoryView: View {
                        message: "Its software does not keep a history this app can read yet.",
                        icon: "arrow.down.circle")
             default:
-                Notice(title: "Couldn’t read the history", message: problem.message, icon: "exclamationmark.triangle.fill")
+                Notice(title: "Couldn’t read the history",
+                       message: problem.message(remoteCapable: ble.hasRemoteTransport(for: ble.current)),
+                       icon: "exclamationmark.triangle.fill")
             }
         }
     }

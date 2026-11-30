@@ -48,6 +48,7 @@ services:
     buildFilter:
       paths:
         - firmware/firmware-images.json
+        - firmware/release-notes.json
         - web/**
         # Shared player source ships with the site. The running site reads replay data from main.
         - tools/gcode/playback-page.html

@@ -162,6 +162,9 @@ extension BLEManager {
             (.art(channel: 0), Data([UInt8(clamping: machine.flavorArt.art[0])])),
             (.art(channel: 1), Data([UInt8(clamping: machine.flavorArt.art[1])])),
             (.temperatureUnit, MachineTemperatureUnit.fahrenheit.wire),
+            (.flavorName(channel: 0), Data()),
+            (.flavorName(channel: 1), Data()),
+            (.autoUpdate, Data([0])),
         ]
         for (key, value) in values where machine.settingSnapshots[key] == nil {
             machine.settingSnapshots[key] = SettingSnapshot(key: key, revision: 1, value: value)

@@ -261,6 +261,8 @@ struct MachineRecord: Codable {
     var settings: [SettingSnapshot]?
     /// Older app versions reject an unfamiliar kind in their settings array.
     var temperatureUnitSetting: SettingSnapshot?
+    var flavorNameSettings: [SettingSnapshot]?
+    var autoUpdateSetting: SettingSnapshot?
 
     init(_ m: KnownMachine) {
         id = m.id
@@ -285,8 +287,13 @@ struct MachineRecord: Codable {
         flavorArt = m.flavorArt
         picturesReadAt = m.picturesReadAt
         appliance = m.appliance
-        settings = m.settingSnapshots.values.filter { $0.key != .temperatureUnit }
+        settings = m.settingSnapshots.values.filter {
+            $0.key != .temperatureUnit && $0.key.kind != .flavorName && $0.key != .autoUpdate
+        }
         temperatureUnitSetting = m.settingSnapshots[.temperatureUnit]
+        let flavorNames = (0..<2).compactMap { m.settingSnapshots[.flavorName(channel: $0)] }
+        flavorNameSettings = flavorNames.isEmpty ? nil : flavorNames
+        autoUpdateSetting = m.settingSnapshots[.autoUpdate]
     }
 
     func restore() -> KnownMachine {
@@ -311,6 +318,12 @@ struct MachineRecord: Codable {
         }
         if let snapshot = temperatureUnitSetting, snapshot.key == .temperatureUnit, snapshot.valid {
             m.settingSnapshots[.temperatureUnit] = snapshot
+        }
+        for snapshot in flavorNameSettings ?? [] where snapshot.key.kind == .flavorName && snapshot.valid {
+            m.settingSnapshots[snapshot.key] = snapshot
+        }
+        if let snapshot = autoUpdateSetting, snapshot.key == .autoUpdate, snapshot.valid {
+            m.settingSnapshots[.autoUpdate] = snapshot
         }
         m.loadPictures()
         return m

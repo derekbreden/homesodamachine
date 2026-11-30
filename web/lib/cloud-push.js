@@ -13,12 +13,27 @@ export const SAFETY_ACTIVE_COOLDOWN_MS = 15 * 60_000;
 export const SAFETY_RETRIGGER_DEBOUNCE_MS = 60_000;
 export const LOW_FLAVOR_ACTIVE_COOLDOWN_MS = 6 * 3600_000;
 export const LOW_FLAVOR_RETRIGGER_DEBOUNCE_MS = 15 * 60_000;
+export const TEST_PUSH_RATE_LIMIT_MS = 15_000;
 
 export const ALERT_CATALOG = Object.freeze({
   gas_alarm: Object.freeze({
     category: "urgent",
     title: "Gas alarm",
     body: "Check your soda machine now. Dispensing and cycles are paused.",
+    interruptionLevel: "time-sensitive",
+    urgent: true,
+  }),
+  water_leak: Object.freeze({
+    category: "urgent",
+    title: "Water leak detected",
+    body: "Water was detected under your soda machine. Check the machine right away.",
+    interruptionLevel: "time-sensitive",
+    urgent: true,
+  }),
+  machine_offline: Object.freeze({
+    category: "urgent",
+    title: "Soda machine offline",
+    body: "Your soda machine has been offline for 30 minutes. Check power and Wi-Fi.",
     interruptionLevel: "time-sensitive",
     urgent: true,
   }),
@@ -101,6 +116,26 @@ function sanitizeShortText(value) {
   return typeof value === "string" ? value.trim().slice(0, 64) : "";
 }
 
+function extractFlavorNames(raw) {
+  if (!Array.isArray(raw)) return null;
+  const f1 = typeof raw[0] === "string" ? sanitizeShortText(raw[0]) : undefined;
+  const f2 = typeof raw[1] === "string" ? sanitizeShortText(raw[1]) : undefined;
+  if (f1 === undefined && f2 === undefined) return null;
+  return [f1, f2];
+}
+
+function isValidFlavorNamesField(raw) {
+  if (!Array.isArray(raw) || raw.length !== 2) return false;
+  return raw.every((v) => v === null || v === undefined || typeof v === "string");
+}
+
+function parseEnvBool(raw) {
+  if (typeof raw === "boolean") return raw;
+  if (typeof raw !== "string") return false;
+  const v = raw.trim().toLowerCase();
+  return v === "1" || v === "true" || v === "yes" || v === "on";
+}
+
 function resolveSubtitle(rawName) {
   const name = sanitizeShortText(rawName);
   if (!name || name.toLowerCase() === "soda machine") return undefined;
@@ -114,9 +149,13 @@ const SCHEMA_SQL = `
     name TEXT NOT NULL DEFAULT '',
     fw TEXT NOT NULL DEFAULT '',
     tz_offset_min INTEGER,
+    flavor1_name TEXT NOT NULL DEFAULT '',
+    flavor2_name TEXT NOT NULL DEFAULT '',
     last_seen TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
   );
+  ALTER TABLE cloud_machines ADD COLUMN IF NOT EXISTS flavor1_name TEXT NOT NULL DEFAULT '';
+  ALTER TABLE cloud_machines ADD COLUMN IF NOT EXISTS flavor2_name TEXT NOT NULL DEFAULT '';
   CREATE TABLE IF NOT EXISTS cloud_push_subscriptions (
     unit TEXT NOT NULL,
     key_id TEXT NOT NULL,
@@ -132,15 +171,38 @@ const SCHEMA_SQL = `
     ON cloud_push_subscriptions (unit);
 `;
 
-export function mountCloudPush(app, { pool = null, apns = null, now = () => Date.now() } = {}) {
+export function mountCloudPush(
+  app,
+  { pool = null, apns = null, now = () => Date.now(), criticalGasAlarm } = {},
+) {
   const apnsClient = apns || createApnsClient({ now });
-  const machines = new Map(); // unit -> { unit, tokenHash, name, fw, tzMin, lastSeen }
+  const machines = new Map(); // unit -> { unit, tokenHash, name, fw, tzMin, flavor1Name, flavor2Name, lastSeen }
   const subscriptions = new Map(); // unit -> Map<`${keyId}:${deviceToken}`, sub>
   const alertStates = new Map(); // `${unit}:${code}` -> { active, lastSentAt }
+  const testPushLastSent = new Map(); // `${unit}:${keyId}` -> timestampMs
 
   let pushTimeToUnit = null;
   let schemaReady = !pool;
   let schemaInitPromise = null;
+
+  function isCriticalGasAlarm() {
+    if (criticalGasAlarm !== undefined) return Boolean(criticalGasAlarm);
+    return parseEnvBool(process.env.APNS_CRITICAL_GAS_ALARM);
+  }
+
+  function clearUnitAlertStates(unit) {
+    const prefix = `${unit}:`;
+    for (const key of alertStates.keys()) {
+      if (key.startsWith(prefix)) alertStates.delete(key);
+    }
+  }
+
+  function clearUnitTestPushLimits(unit) {
+    const prefix = `${unit}:`;
+    for (const key of testPushLastSent.keys()) {
+      if (key.startsWith(prefix)) testPushLastSent.delete(key);
+    }
+  }
 
   function setTimePusher(fn) {
     pushTimeToUnit = typeof fn === "function" ? fn : null;
@@ -190,6 +252,8 @@ export function mountCloudPush(app, { pool = null, apns = null, now = () => Date
       name: row.name || "",
       fw: row.fw || "",
       tzMin: row.tz_offset_min === null || row.tz_offset_min === undefined ? null : Number(row.tz_offset_min),
+      flavor1Name: row.flavor1_name || "",
+      flavor2Name: row.flavor2_name || "",
       lastSeen: row.last_seen ? new Date(row.last_seen) : new Date(now()),
     };
   }
@@ -198,7 +262,7 @@ export function mountCloudPush(app, { pool = null, apns = null, now = () => Date
     if (pool) {
       await ensureSchema();
       const { rows } = await pool.query(
-        "SELECT unit, token_hash, name, fw, tz_offset_min, last_seen FROM cloud_machines WHERE unit = $1",
+        "SELECT unit, token_hash, name, fw, tz_offset_min, flavor1_name, flavor2_name, last_seen FROM cloud_machines WHERE unit = $1",
         [unit],
       );
       if (rows.length === 0) {
@@ -212,6 +276,37 @@ export function mountCloudPush(app, { pool = null, apns = null, now = () => Date
     return machines.get(unit) ?? null;
   }
 
+  async function insertMachineRecord({ unit, tokenHash, name, fw, tzMin, flavor1Name, flavor2Name }) {
+    if (pool) {
+      await ensureSchema();
+      const inserted = await pool.query(
+        `INSERT INTO cloud_machines (unit, token_hash, name, fw, tz_offset_min, flavor1_name, flavor2_name, last_seen)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, NOW())
+         ON CONFLICT (unit) DO NOTHING
+         RETURNING unit, token_hash, name, fw, tz_offset_min, flavor1_name, flavor2_name, last_seen`,
+        [unit, tokenHash, name, fw, tzMin, flavor1Name, flavor2Name],
+      );
+      if (inserted.rows.length === 1) {
+        const record = mapMachineRow(inserted.rows[0]);
+        machines.set(unit, record);
+        return record;
+      }
+      return null;
+    }
+    const record = {
+      unit,
+      tokenHash,
+      name,
+      fw,
+      tzMin,
+      flavor1Name,
+      flavor2Name,
+      lastSeen: new Date(now()),
+    };
+    machines.set(unit, record);
+    return record;
+  }
+
   async function verifyOrRegisterMachine(unit, tokenHex, meta = {}) {
     if (!isValidUnit(unit) || !isValidTokenHex(tokenHex)) {
       return { ok: false, reason: "invalid" };
@@ -220,35 +315,29 @@ export function mountCloudPush(app, { pool = null, apns = null, now = () => Date
     const metaName = sanitizeShortText(meta.name);
     const metaFw = sanitizeShortText(meta.fw);
     const metaTzMin = isValidTzMin(meta.tzMin) ? meta.tzMin : null;
+    const parsedFlavors = extractFlavorNames(meta.flavorNames);
 
     let existing = await fetchMachine(unit);
     if (!existing) {
-      if (pool) {
-        const inserted = await pool.query(
-          `INSERT INTO cloud_machines (unit, token_hash, name, fw, tz_offset_min, last_seen)
-           VALUES ($1, $2, $3, $4, $5, NOW())
-           ON CONFLICT (unit) DO NOTHING
-           RETURNING unit, token_hash, name, fw, tz_offset_min, last_seen`,
-          [unit, tokenHash, metaName, metaFw, metaTzMin],
-        );
-        if (inserted.rows.length === 1) {
-          const record = mapMachineRow(inserted.rows[0]);
-          machines.set(unit, record);
-          return { ok: true, tzMin: record.tzMin, name: record.name, fw: record.fw };
-        }
-        existing = await fetchMachine(unit);
-      } else {
-        const record = {
-          unit,
-          tokenHash,
-          name: metaName,
-          fw: metaFw,
-          tzMin: metaTzMin,
-          lastSeen: new Date(now()),
+      const created = await insertMachineRecord({
+        unit,
+        tokenHash,
+        name: metaName,
+        fw: metaFw,
+        tzMin: metaTzMin,
+        flavor1Name: parsedFlavors?.[0] ?? "",
+        flavor2Name: parsedFlavors?.[1] ?? "",
+      });
+      if (created) {
+        return {
+          ok: true,
+          tzMin: created.tzMin,
+          name: created.name,
+          fw: created.fw,
+          flavorNames: [created.flavor1Name, created.flavor2Name],
         };
-        machines.set(unit, record);
-        return { ok: true, tzMin: record.tzMin, name: record.name, fw: record.fw };
       }
+      existing = await fetchMachine(unit);
     }
 
     if (!existing || !hashesEqual(tokenHash, existing.tokenHash)) {
@@ -257,20 +346,34 @@ export function mountCloudPush(app, { pool = null, apns = null, now = () => Date
 
     const nextName = metaName || existing.name;
     const nextFw = metaFw || existing.fw;
+    const nextFlavor1 = parsedFlavors && parsedFlavors[0] !== undefined
+      ? parsedFlavors[0]
+      : existing.flavor1Name;
+    const nextFlavor2 = parsedFlavors && parsedFlavors[1] !== undefined
+      ? parsedFlavors[1]
+      : existing.flavor2Name;
     const updated = {
       ...existing,
       name: nextName,
       fw: nextFw,
+      flavor1Name: nextFlavor1,
+      flavor2Name: nextFlavor2,
       lastSeen: new Date(now()),
     };
     if (pool) {
       await pool.query(
-        "UPDATE cloud_machines SET name = $2, fw = $3, last_seen = NOW() WHERE unit = $1",
-        [unit, nextName, nextFw],
+        "UPDATE cloud_machines SET name = $2, fw = $3, flavor1_name = $4, flavor2_name = $5, last_seen = NOW() WHERE unit = $1",
+        [unit, nextName, nextFw, nextFlavor1, nextFlavor2],
       );
     }
     machines.set(unit, updated);
-    return { ok: true, tzMin: updated.tzMin, name: updated.name, fw: updated.fw };
+    return {
+      ok: true,
+      tzMin: updated.tzMin,
+      name: updated.name,
+      fw: updated.fw,
+      flavorNames: [updated.flavor1Name, updated.flavor2Name],
+    };
   }
 
   async function verifyRegisteredMachine(unit, tokenHex) {
@@ -285,7 +388,172 @@ export function mountCloudPush(app, { pool = null, apns = null, now = () => Date
     if (!hashesEqual(tokenHash, existing.tokenHash)) {
       return { status: "mismatch" };
     }
-    return { status: "matched", tzMin: existing.tzMin, name: existing.name, fw: existing.fw };
+    return {
+      status: "matched",
+      tzMin: existing.tzMin,
+      name: existing.name,
+      fw: existing.fw,
+      flavorNames: [existing.flavor1Name, existing.flavor2Name],
+    };
+  }
+
+  async function updateMachineMeta(unit, meta = {}) {
+    if (!isValidUnit(unit)) {
+      return { ok: false, reason: "invalid" };
+    }
+    const existing = await fetchMachine(unit);
+    if (!existing) {
+      return { ok: false, reason: "not_found" };
+    }
+    const parsedFlavors = extractFlavorNames(meta.flavorNames);
+    const nextName = typeof meta.name === "string" ? sanitizeShortText(meta.name) : existing.name;
+    const nextFw = typeof meta.fw === "string" && meta.fw.trim() ? sanitizeShortText(meta.fw) : existing.fw;
+    const nextFlavor1 = parsedFlavors && parsedFlavors[0] !== undefined
+      ? parsedFlavors[0]
+      : existing.flavor1Name;
+    const nextFlavor2 = parsedFlavors && parsedFlavors[1] !== undefined
+      ? parsedFlavors[1]
+      : existing.flavor2Name;
+    const updated = {
+      ...existing,
+      name: nextName,
+      fw: nextFw,
+      flavor1Name: nextFlavor1,
+      flavor2Name: nextFlavor2,
+      lastSeen: new Date(now()),
+    };
+    if (pool) {
+      await pool.query(
+        "UPDATE cloud_machines SET name = $2, fw = $3, flavor1_name = $4, flavor2_name = $5, last_seen = NOW() WHERE unit = $1",
+        [unit, nextName, nextFw, nextFlavor1, nextFlavor2],
+      );
+    }
+    machines.set(unit, updated);
+    return {
+      ok: true,
+      name: updated.name,
+      fw: updated.fw,
+      flavorNames: [updated.flavor1Name, updated.flavor2Name],
+    };
+  }
+
+  async function commitRekey(unit, existing, newHash, { clearMeta = false, name, fw, flavorNames } = {}) {
+    const parsedFlavors = clearMeta ? null : extractFlavorNames(flavorNames);
+    const nextName = clearMeta ? "" : (sanitizeShortText(name) || existing.name);
+    const nextFw = sanitizeShortText(fw) || existing.fw;
+    const nextTzMin = clearMeta ? null : existing.tzMin;
+    const nextFlavor1 = clearMeta
+      ? ""
+      : (parsedFlavors && parsedFlavors[0] !== undefined ? parsedFlavors[0] : existing.flavor1Name);
+    const nextFlavor2 = clearMeta
+      ? ""
+      : (parsedFlavors && parsedFlavors[1] !== undefined ? parsedFlavors[1] : existing.flavor2Name);
+
+    const updated = {
+      ...existing,
+      tokenHash: newHash,
+      name: nextName,
+      fw: nextFw,
+      tzMin: nextTzMin,
+      flavor1Name: nextFlavor1,
+      flavor2Name: nextFlavor2,
+      lastSeen: new Date(now()),
+    };
+    if (pool) {
+      await ensureSchema();
+      await pool.query(
+        `UPDATE cloud_machines
+         SET token_hash = $2, name = $3, fw = $4, tz_offset_min = $5,
+             flavor1_name = $6, flavor2_name = $7, last_seen = NOW()
+         WHERE unit = $1`,
+        [unit, newHash, nextName, nextFw, nextTzMin, nextFlavor1, nextFlavor2],
+      );
+    }
+    machines.set(unit, updated);
+    await deleteSubscriptionsForUnit(unit);
+    clearUnitAlertStates(unit);
+    clearUnitTestPushLimits(unit);
+    return { ok: true, tzMin: updated.tzMin, name: updated.name, fw: updated.fw };
+  }
+
+  async function rekeyMachine(unit, oldTokenHex, newTokenHex, { clearMeta = false, name, fw, flavorNames } = {}) {
+    if (!isValidUnit(unit) || !isValidTokenHex(oldTokenHex) || !isValidTokenHex(newTokenHex)) {
+      return { ok: false, reason: "invalid" };
+    }
+    const oldHash = hashTokenHex(oldTokenHex);
+    const newHash = hashTokenHex(newTokenHex);
+
+    let existing = await fetchMachine(unit);
+    if (!existing) {
+      const parsedFlavors = clearMeta ? null : extractFlavorNames(flavorNames);
+      const created = await insertMachineRecord({
+        unit,
+        tokenHash: newHash,
+        name: clearMeta ? "" : sanitizeShortText(name),
+        fw: sanitizeShortText(fw),
+        tzMin: null,
+        flavor1Name: parsedFlavors?.[0] ?? "",
+        flavor2Name: parsedFlavors?.[1] ?? "",
+      });
+      if (created) {
+        await deleteSubscriptionsForUnit(unit);
+        clearUnitAlertStates(unit);
+        clearUnitTestPushLimits(unit);
+        return { ok: true, tzMin: created.tzMin, name: created.name, fw: created.fw };
+      }
+      existing = await fetchMachine(unit);
+    }
+
+    if (!existing || !hashesEqual(oldHash, existing.tokenHash)) {
+      return { ok: false, reason: "auth_failed" };
+    }
+
+    return commitRekey(unit, existing, newHash, { clearMeta, name, fw, flavorNames });
+  }
+
+  async function rekeyAuthenticatedMachine(unit, newTokenHex, { clearMeta = false } = {}) {
+    if (!isValidUnit(unit) || !isValidTokenHex(newTokenHex)) {
+      return { ok: false, reason: "invalid" };
+    }
+    const newHash = hashTokenHex(newTokenHex);
+    let existing = await fetchMachine(unit);
+    if (!existing) {
+      const created = await insertMachineRecord({
+        unit,
+        tokenHash: newHash,
+        name: "",
+        fw: "",
+        tzMin: null,
+        flavor1Name: "",
+        flavor2Name: "",
+      });
+      if (created) {
+        await deleteSubscriptionsForUnit(unit);
+        clearUnitAlertStates(unit);
+        clearUnitTestPushLimits(unit);
+        return { ok: true, tzMin: created.tzMin, name: created.name, fw: created.fw };
+      }
+      existing = await fetchMachine(unit);
+    }
+    if (!existing) {
+      return { ok: false, reason: "not_found" };
+    }
+    return commitRekey(unit, existing, newHash, { clearMeta });
+  }
+
+  async function deleteMachine(unit) {
+    if (!isValidUnit(unit)) {
+      return { ok: false, reason: "invalid" };
+    }
+    await deleteSubscriptionsForUnit(unit);
+    if (pool) {
+      await ensureSchema();
+      await pool.query("DELETE FROM cloud_machines WHERE unit = $1", [unit]);
+    }
+    machines.delete(unit);
+    clearUnitAlertStates(unit);
+    clearUnitTestPushLimits(unit);
+    return { ok: true };
   }
 
   async function updateMachineTimezone(unit, tzMin) {
@@ -392,6 +660,18 @@ export function mountCloudPush(app, { pool = null, apns = null, now = () => Date
     }
   }
 
+  async function deleteSubscriptionsForUnit(unit) {
+    if (!isValidUnit(unit)) return;
+    if (pool) {
+      await ensureSchema();
+      await pool.query(
+        "DELETE FROM cloud_push_subscriptions WHERE unit = $1",
+        [unit],
+      );
+    }
+    subscriptions.delete(unit);
+  }
+
   async function getSubscriptions(unit) {
     if (pool) {
       await ensureSchema();
@@ -432,6 +712,10 @@ export function mountCloudPush(app, { pool = null, apns = null, now = () => Date
     const code = typeof msg.code === "string" ? msg.code.trim() : "";
     const spec = ALERT_CATALOG[code];
     if (!spec) return { sent: 0, skipped: "unknown_code" };
+
+    if (msg.flavorNames !== undefined) {
+      await updateMachineMeta(unit, { flavorNames: msg.flavorNames });
+    }
 
     const active = Boolean(msg.active);
     const stateKey = `${unit}:${code}`;
@@ -476,16 +760,33 @@ export function mountCloudPush(app, { pool = null, apns = null, now = () => Date
 
     alertStates.set(stateKey, { active: true, lastSentAt: nowMs });
 
-    const subtitle = resolveSubtitle(msg.name || machines.get(unit)?.name || "");
+    let machine = machines.get(unit) || null;
+    if (!machine && pool) {
+      machine = await fetchMachine(unit);
+    }
+
+    let title = spec.title;
+    let body = spec.body;
+    if (code === "low_flavor_a" || code === "low_flavor_b") {
+      const fallback = code === "low_flavor_a" ? "Flavor 1" : "Flavor 2";
+      const storedFlavor = code === "low_flavor_a" ? machine?.flavor1Name : machine?.flavor2Name;
+      const label = sanitizeShortText(msg.flavor) || sanitizeShortText(storedFlavor) || fallback;
+      title = `${label} running low`;
+      body = `Refill ${label} soon so pours stay full strength.`;
+    }
+
+    const subtitle = resolveSubtitle(msg.name || machine?.name || "");
+    const critical = code === "gas_alarm" && isCriticalGasAlarm();
     const results = await Promise.all(
       targets.map(async (sub) => {
         const res = await apnsClient.send({
           deviceToken: sub.deviceToken,
-          title: spec.title,
+          title,
           subtitle,
-          body: spec.body,
+          body,
           sound: "default",
           interruptionLevel: spec.interruptionLevel,
+          critical,
           priority: 10,
           sandbox: sub.sandbox,
           data: {
@@ -511,7 +812,7 @@ export function mountCloudPush(app, { pool = null, apns = null, now = () => Date
     app.put("/api/cloud/push", async (req, res) => {
       res.set("Cache-Control", "no-store");
       const body = req.body && typeof req.body === "object" ? req.body : {};
-      const { unit, token, keyId, deviceToken, enabled, lowFlavor, tzMin, sandbox } = body;
+      const { unit, token, keyId, deviceToken, enabled, lowFlavor, tzMin, sandbox, flavorNames } = body;
 
       if (!isValidUnit(unit)) {
         return res.status(400).json({ error: "invalid unit" });
@@ -535,6 +836,9 @@ export function mountCloudPush(app, { pool = null, apns = null, now = () => Date
       if (tzMin !== undefined && tzMin !== null && !isValidTzMin(tzMin)) {
         return res.status(400).json({ error: "invalid tzMin" });
       }
+      if (flavorNames !== undefined && flavorNames !== null && !isValidFlavorNamesField(flavorNames)) {
+        return res.status(400).json({ error: "invalid flavorNames" });
+      }
 
       const isClearingEmptyToken = deviceToken === "" && isEnabled === false;
       if (!isClearingEmptyToken && !isValidDeviceToken(deviceToken)) {
@@ -542,7 +846,7 @@ export function mountCloudPush(app, { pool = null, apns = null, now = () => Date
       }
 
       try {
-        const auth = await verifyOrRegisterMachine(unit, token);
+        const auth = await verifyOrRegisterMachine(unit, token, { flavorNames });
         if (!auth.ok) {
           return res.status(403).json({ error: "auth_failed" });
         }
@@ -616,12 +920,123 @@ export function mountCloudPush(app, { pool = null, apns = null, now = () => Date
         return res.status(500).json({ error: "internal error" });
       }
     });
+
+    app.post("/api/cloud/tz", async (req, res) => {
+      res.set("Cache-Control", "no-store");
+      const body = req.body && typeof req.body === "object" ? req.body : {};
+      const { unit, token, tzMin } = body;
+
+      if (!isValidUnit(unit)) {
+        return res.status(400).json({ error: "invalid unit" });
+      }
+      if (!isValidTokenHex(token)) {
+        return res.status(400).json({ error: "invalid token" });
+      }
+      if (!isValidTzMin(tzMin)) {
+        return res.status(400).json({ error: "invalid tzMin" });
+      }
+
+      try {
+        const auth = await verifyOrRegisterMachine(unit, token);
+        if (!auth.ok) {
+          return res.status(403).json({ error: "auth_failed" });
+        }
+        const tzUpdate = await updateMachineTimezone(unit, tzMin);
+        if (tzUpdate.changed && pushTimeToUnit) {
+          pushTimeToUnit(unit, tzMin);
+        }
+        return res.json({ ok: true, changed: tzUpdate.changed, tzMin: tzUpdate.tzMin });
+      } catch (err) {
+        console.error("[cloud-push] POST /api/cloud/tz error:", err);
+        return res.status(500).json({ error: "internal error" });
+      }
+    });
+
+    app.post("/api/cloud/push/test", async (req, res) => {
+      res.set("Cache-Control", "no-store");
+      const body = req.body && typeof req.body === "object" ? req.body : {};
+      const { unit, token, keyId, deviceToken, sandbox } = body;
+
+      if (!isValidUnit(unit)) {
+        return res.status(400).json({ error: "invalid unit" });
+      }
+      if (!isValidTokenHex(token)) {
+        return res.status(400).json({ error: "invalid token" });
+      }
+      if (!isValidKeyId(keyId)) {
+        return res.status(400).json({ error: "invalid keyId" });
+      }
+      if (!isValidDeviceToken(deviceToken)) {
+        return res.status(400).json({ error: "invalid deviceToken" });
+      }
+      if (sandbox !== undefined && typeof sandbox !== "boolean") {
+        return res.status(400).json({ error: "invalid sandbox" });
+      }
+
+      try {
+        const auth = await verifyOrRegisterMachine(unit, token);
+        if (!auth.ok) {
+          return res.status(403).json({ error: "auth_failed" });
+        }
+
+        const normKeyId = keyId.toLowerCase();
+        const rateKey = `${unit}:${normKeyId}`;
+        const nowMs = now();
+        const lastAt = testPushLastSent.get(rateKey);
+        if (lastAt !== undefined && nowMs - lastAt < TEST_PUSH_RATE_LIMIT_MS) {
+          const retryAfterSec = Math.max(1, Math.ceil((TEST_PUSH_RATE_LIMIT_MS - (nowMs - lastAt)) / 1000));
+          res.set("Retry-After", String(retryAfterSec));
+          return res.status(429).json({ ok: false, error: "rate_limited", retryAfterSec });
+        }
+        if (testPushLastSent.size > 1000) {
+          for (const [k, ts] of testPushLastSent) {
+            if (nowMs - ts >= TEST_PUSH_RATE_LIMIT_MS) testPushLastSent.delete(k);
+          }
+        }
+        testPushLastSent.set(rateKey, nowMs);
+
+        const subtitle = resolveSubtitle(auth.name || machines.get(unit)?.name || "");
+        const apnsRes = await apnsClient.send({
+          deviceToken: deviceToken.toLowerCase(),
+          title: "Test notification",
+          subtitle,
+          body: "Alerts from your soda machine will appear like this.",
+          sound: "default",
+          interruptionLevel: "active",
+          priority: 10,
+          sandbox: Boolean(sandbox),
+          data: {
+            unit,
+            code: "test",
+            urgent: false,
+          },
+        });
+        if (apnsRes.deadToken) {
+          await pruneDeadToken(unit, deviceToken);
+        }
+        return res.json({
+          ok: apnsRes.ok,
+          skipped: apnsRes.skipped,
+          status: apnsRes.status,
+          reason: apnsRes.reason,
+        });
+      } catch (err) {
+        console.error("[cloud-push] POST /api/cloud/push/test error:", err);
+        return res.status(500).json({ error: "internal error" });
+      }
+    });
   }
 
   return {
     verifyOrRegisterMachine,
     verifyRegisteredMachine,
+    rekeyMachine,
+    rekeyAuthenticatedMachine,
+    deleteMachine,
+    deleteSubscriptions,
+    deleteSubscriptionsForUnit,
     updateMachineTimezone,
+    updateMachineMeta,
     getMachineTzMin,
     getSubscriptions,
     handleMachineAlert,

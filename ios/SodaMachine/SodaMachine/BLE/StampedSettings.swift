@@ -29,6 +29,60 @@ extension BLEManager {
         if current?.settingSnapshots.removeValue(forKey: .temperatureUnit) != nil { directory.touch() }
     }
 
+    func flavorCustomName(channel: Int) -> String {
+        guard (0..<2).contains(channel), !flavorNamesUnavailable else { return "" }
+        guard let data = settingSnapshot(.flavorName(channel: channel))?.value,
+              let raw = String(data: data, encoding: .utf8) else { return "" }
+        return raw.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    func flavorDisplayName(channel: Int) -> String {
+        let custom = flavorCustomName(channel: channel)
+        return custom.isEmpty ? "Flavor \(channel + 1)" : custom
+    }
+
+    var flavorNamesUnavailable: Bool {
+        guard linked, !demoMode else { return false }
+        return bridgeMissing || bridgeVersion.map { $0 < SettingsWire.minimumBridgeVersion } == true
+            || current?.stampedSettingsUnavailable == true || flavorNameSupportedOnLink == false
+    }
+
+    func flavorNameWritable(channel: Int) -> Bool {
+        guard (0..<2).contains(channel), linked, stampedSettingsSupported,
+              current?.settingStorageProblem == false,
+              settingSnapshot(.flavorName(channel: channel))?.valid == true else { return false }
+        return demoMode || flavorNameSupportedOnLink == true
+    }
+
+    func markFlavorNameUnavailable() {
+        flavorNameSupportedOnLink = false
+        let r0 = current?.settingSnapshots.removeValue(forKey: .flavorName(channel: 0)) != nil
+        let r1 = current?.settingSnapshots.removeValue(forKey: .flavorName(channel: 1)) != nil
+        if r0 || r1 { directory.touch() }
+    }
+
+    var autoUpdateEnabled: Bool {
+        if autoUpdateUnavailable { return false }
+        return settingSnapshot(.autoUpdate)?.byte == 1
+    }
+
+    var autoUpdateUnavailable: Bool {
+        guard linked, !demoMode else { return false }
+        return bridgeMissing || bridgeVersion.map { $0 < SettingsWire.minimumBridgeVersion } == true
+            || current?.stampedSettingsUnavailable == true || autoUpdateSupportedOnLink == false
+    }
+
+    var autoUpdateWritable: Bool {
+        guard linked, stampedSettingsSupported, current?.settingStorageProblem == false,
+              settingSnapshot(.autoUpdate)?.valid == true else { return false }
+        return demoMode || autoUpdateSupportedOnLink == true
+    }
+
+    func markAutoUpdateUnavailable() {
+        autoUpdateSupportedOnLink = false
+        if current?.settingSnapshots.removeValue(forKey: .autoUpdate) != nil { directory.touch() }
+    }
+
     /// A status heartbeat also repairs missed unit notifications and detects a controller upgraded behind the same faucet.
     func readTemperatureUnitIfNeeded() async {
         guard demoMode || (bridgeVersion ?? 0) >= SettingsWire.minimumBridgeVersion,
@@ -63,9 +117,10 @@ extension BLEManager {
 
     private func settingRequest(_ type: UInt8, body: Data, key: SettingKey) async -> SettingReply {
         guard let machine = current?.id, linked || demoMode else { return .failure(.offline) }
-        let unitProbe = key == .temperatureUnit && type == SettingsWire.get
+        let optionalProbe = (key == .temperatureUnit || key.kind == .flavorName || key == .autoUpdate)
+                          && type == SettingsWire.get
                           && (bridgeVersion ?? 0) >= SettingsWire.minimumBridgeVersion
-        guard stampedSettingsSupported || unitProbe else { return .failure(.needsUpdate) }
+        guard stampedSettingsSupported || optionalProbe else { return .failure(.needsUpdate) }
         let generation = linkGeneration
         let answer = await request(type, Array(body))
         guard current?.id == machine, generation == linkGeneration else { return .failure(.offline) }
@@ -74,6 +129,8 @@ extension BLEManager {
             guard answer.type == SettingsWire.state, let state = SettingsWire.decode(answer.body),
                   state.snapshot.key == key else { return .failure(.malformed) }
             if key == .temperatureUnit, temperatureUnitSupportedOnLink == false { return .failure(.needsUpdate) }
+            if key.kind == .flavorName, flavorNameSupportedOnLink == false { return .failure(.needsUpdate) }
+            if key == .autoUpdate, autoUpdateSupportedOnLink == false { return .failure(.needsUpdate) }
             return state.reply
         case .failure(let error):
             let failure: SettingFailure
@@ -82,6 +139,10 @@ extension BLEManager {
             case .needsUpdate, .refused:
                 if key == .temperatureUnit {
                     markTemperatureUnitUnavailable()
+                } else if key.kind == .flavorName {
+                    markFlavorNameUnavailable()
+                } else if key == .autoUpdate {
+                    markAutoUpdateUnavailable()
                 } else {
                     current?.stampedSettingsUnavailable = true
                 }
@@ -90,7 +151,7 @@ extension BLEManager {
             case .untrusted: failure = .notTrusted
             case .busy: failure = .busy
             case .linkDown: failure = .linkDown
-            case .rejected: failure = .refused
+            case .rejected, .proximityRequired: failure = .refused
             }
             return .failure(failure)
         }
@@ -101,23 +162,40 @@ extension BLEManager {
     func takeSettingState(_ body: Data) {
         guard let state = SettingsWire.decode(body), let machine = current else { return }
         guard state.snapshot.valid else {
-            if state.snapshot.key == .temperatureUnit, state.result == .invalid,
-               state.snapshot.revision == 0, state.snapshot.value.isEmpty {
-                markTemperatureUnitUnavailable()
-                machine.stampedSettingsUnavailable = false
+            if state.result == .invalid, state.snapshot.revision == 0, state.snapshot.value.isEmpty {
+                switch state.snapshot.key.kind {
+                case .temperatureUnit:
+                    markTemperatureUnitUnavailable()
+                    machine.stampedSettingsUnavailable = false
+                case .flavorName:
+                    markFlavorNameUnavailable()
+                    machine.stampedSettingsUnavailable = false
+                case .autoUpdate:
+                    markAutoUpdateUnavailable()
+                    machine.stampedSettingsUnavailable = false
+                default:
+                    break
+                }
             } else if state.result == .storageFailure, state.snapshot.key.valid, state.snapshot.revision == 0 {
                 // An unusable boot epoch invalidates every cached stamp. Fresh
                 // telemetry must never be overwritten with a previous boot's values.
                 machine.settingSnapshots = [:]
                 machine.settingStorageProblem = true
-                if state.snapshot.key == .temperatureUnit { temperatureUnitSupportedOnLink = true }
+                switch state.snapshot.key.kind {
+                case .temperatureUnit: temperatureUnitSupportedOnLink = true
+                case .flavorName: flavorNameSupportedOnLink = true
+                case .autoUpdate: autoUpdateSupportedOnLink = true
+                default: break
+                }
                 directory.touch()
             }
             return
         }
         machine.settingStorageProblem = state.result == .storageFailure
         let snapshot = state.snapshot
-        let unitChanged = snapshot.key == .temperatureUnit && machine.settingSnapshots[.temperatureUnit] != snapshot
+        let snapshotChanged = machine.settingSnapshots[snapshot.key] != snapshot
+        let persistNow = snapshotChanged
+            && (snapshot.key == .temperatureUnit || snapshot.key.kind == .flavorName || snapshot.key == .autoUpdate)
         machine.settingSnapshots[snapshot.key] = snapshot
         var appliance = machine.appliance
         let now = Date()
@@ -142,8 +220,18 @@ extension BLEManager {
         case .temperatureUnit:
             machine.stampedSettingsUnavailable = false
             temperatureUnitSupportedOnLink = true
+        case .flavorName:
+            machine.stampedSettingsUnavailable = false
+            flavorNameSupportedOnLink = true
+            if snapshotChanged && !machine.isDemo && !machine.unit.isEmpty {
+                let unit = machine.unit
+                Task { await self.pushManager?.syncIfNeeded(unit: unit) }
+            }
+        case .autoUpdate:
+            machine.stampedSettingsUnavailable = false
+            autoUpdateSupportedOnLink = true
         }
         machine.appliance = appliance
-        if unitChanged { directory.save() } else { directory.touch() }
+        if persistNow { directory.save() } else { directory.touch() }
     }
 }

@@ -15,7 +15,17 @@ extension BLEManager {
         guard let report = TrustReport(payload) else { return }
         let previous = trust
         trust = report.standing
-        defer { maybeRequestLanCredential() }
+        if report.standing == .trusted && previous != .trusted {
+            // Newly trusted phones immediately push their display name and
+            // request LAN/Cloud credentials even if an earlier pre-trust ask ran.
+            phoneNameSentGen = -1
+            lanCredRequestedGen = -1
+            cloudCredRequestedGen = -1
+        }
+        defer {
+            sendPhoneNameIfNeeded()
+            maybeRequestLanCredential()
+        }
         // Trust itself is authoritative even if an acknowledgement was lost.
         if report.standing == .trusted {
             if trustAsk != nil { completeTrust(.trusted) }

@@ -132,15 +132,33 @@ final class SettingWriter {
             }
             return
         }
+        if id.setting.kind == .flavorName && !ble.flavorNameWritable(channel: Int(id.setting.channel)) {
+            if ble.flavorNamesUnavailable {
+                finish(id, original.id, phase: .failed, problem: SettingFailure.needsUpdate.message)
+            } else if ble.current?.settingStorageProblem == true {
+                finish(id, original.id, phase: .failed, problem: SettingFailure.storageFailure.message)
+            }
+            return
+        }
+        if id.setting == .autoUpdate && !ble.autoUpdateWritable {
+            if ble.autoUpdateUnavailable {
+                finish(id, original.id, phase: .failed, problem: SettingFailure.needsUpdate.message)
+            } else if ble.current?.settingStorageProblem == true {
+                finish(id, original.id, phase: .failed, problem: SettingFailure.storageFailure.message)
+            }
+            return
+        }
         if ble.trust != .trusted && !ble.demoMode {
             guard visible == id.setting else { return }
             commits[id]?.phase = .trust
             let reason: TrustReason = switch id.setting.kind {
-            case .name: .name
+            case .name, .flavorName: .name
             case .sound: .sound
+            case .autoUpdate: .update
             default: .anything
             }
-            let outcome = await ble.requestTrust(reason, quiet: true)
+            let channel: Int? = id.setting.kind == .flavorName ? Int(id.setting.channel) : nil
+            let outcome = await ble.requestTrust(reason, channel: channel, quiet: true)
             guard commits[id]?.id == original.id else { return }
             guard outcome == .trusted else {
                 commits[id]?.phase = outcome == .lostLink || outcome == .canceled ? .queued : .failed
@@ -148,7 +166,8 @@ final class SettingWriter {
                     commits[id]?.trustEnd = outcome.rawValue
                     commits[id]?.trustRetryAt = ble.trustAsk?.retryAt
                 }
-                commits[id]?.problem = ble.trustAsk?.message ?? "Trust is needed before this change can be sent."
+                let remote = ble.hasRemoteTransport(for: ble.current)
+                commits[id]?.problem = ble.trustAsk?.message(remoteCapable: remote) ?? "Trust is needed before this change can be sent."
                 persist(); return
             }
         }

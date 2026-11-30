@@ -12,6 +12,9 @@ struct NotificationsView: View {
     @Environment(CloudPushManager.self) var push
     @Environment(\.scenePhase) private var scenePhase
     let entry: RouteEntry
+    @State private var sendingTest = false
+    @State private var testStatusMessage: String?
+    @State private var testStatusIsError = false
 
     private var unit: String { ble.current?.unit ?? "" }
     private var preference: PushPreference {
@@ -19,6 +22,11 @@ struct NotificationsView: View {
     }
     private var hasCloudCredentials: Bool {
         ble.hasLanCredential(for: ble.current) && ble.hasCloudCredential(for: ble.current)
+    }
+    private var machineWifiKnownOff: Bool {
+        guard !ble.demoMode else { return false }
+        if let status = ble.directOtaStatus, !status.wifiUp { return true }
+        return false
     }
 
     var body: some View {
@@ -45,18 +53,26 @@ struct NotificationsView: View {
                     }
                 }
 
+                if pref.enabled && machineWifiKnownOff {
+                    Notice(
+                        title: "Machine Wi-Fi is off",
+                        message: "Connect your machine to Wi-Fi in Settings on the machine so alerts can reach this \(BLEManager.deviceWord).",
+                        icon: "wifi.slash"
+                    )
+                }
+
                 Panel {
                     Toggle("Notifications", isOn: notificationsBinding)
                         .tint(Theme.accent)
                         .disabled(unit.isEmpty || push.syncing)
-                    Note("Gas alarm, water and refill faults, and cooling alerts are included.")
+                    Note("Gas alarm, water, refill, cooling, and offline alerts are included.")
                 }
 
                 Panel {
                     Toggle("Low flavor", isOn: lowFlavorBinding)
                         .tint(Theme.accent)
                         .disabled(!pref.enabled || unit.isEmpty || push.syncing)
-                    Note("Get alerted when Flavor 1 or Flavor 2 is running low.")
+                    Note("Get alerted when \(ble.flavorDisplayName(channel: 0)) or \(ble.flavorDisplayName(channel: 1)) is running low.")
                 }
                 .opacity(pref.enabled ? 1 : 0.6)
 
@@ -82,15 +98,62 @@ struct NotificationsView: View {
                         }
                     }
                 }
+
+                if pref.enabled && hasCloudCredentials && push.deviceTokenHex != nil && push.authorizationStatus != .denied {
+                    VStack(alignment: .leading, spacing: 10) {
+                        ActionButton(title: "Send test notification", primary: false, working: sendingTest) {
+                            sendTest()
+                        }
+                        .disabled(sendingTest || push.syncing)
+                        .frame(maxWidth: 440)
+                        if let msg = testStatusMessage {
+                            Text(msg)
+                                .font(.subheadline)
+                                .foregroundStyle(testStatusIsError ? Theme.error : Theme.textSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
             }
         }
         .frame(maxWidth: 560).frame(maxWidth: .infinity, alignment: .leading)
         .task {
             await push.refreshAuthorizationStatus()
+            if ble.linked && !ble.demoMode { ble.queryDirectOtaStatus() }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 Task { await push.refreshAuthorizationStatus() }
+            }
+        }
+    }
+
+    private func sendTest() {
+        let targetUnit = unit
+        guard !targetUnit.isEmpty, !sendingTest else { return }
+        sendingTest = true
+        testStatusMessage = nil
+        testStatusIsError = false
+        Task {
+            defer { sendingTest = false }
+            let result = await push.sendTestNotification(unit: targetUnit)
+            switch result {
+            case .sent:
+                testStatusMessage = "Test notification sent."
+                testStatusIsError = false
+            case .rateLimited(let retryAfter):
+                if let retryAfter, retryAfter > 0 {
+                    testStatusMessage = "Please wait \(retryAfter)s before sending another test notification."
+                } else {
+                    testStatusMessage = "Please wait a moment before sending another test notification."
+                }
+                testStatusIsError = false
+            case .skipped(let reason):
+                testStatusMessage = reason
+                testStatusIsError = true
+            case .failed(let message):
+                testStatusMessage = message
+                testStatusIsError = true
             }
         }
     }
