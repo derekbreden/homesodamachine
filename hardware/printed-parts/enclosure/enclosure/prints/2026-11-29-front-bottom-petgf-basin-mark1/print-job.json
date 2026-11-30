@@ -1,0 +1,42 @@
+{
+  "purpose": "Print the monolithic PET-GF15 front-bay drainage basin enclosure-front-bottom (HSM-0078, 9008072f0) on Mark1 Textured PEI Plate with +0.04 mm Z trim (G29.1 Z0.02), thickened 8-layer / 1.92 mm top shell over 15% gyroid infill, and integral support-free leak-stick C-rails.",
+  "printer": "Mark1",
+  "connection_key": "H2C",
+  "printer_task_id": "1504595618",
+  "submitted_name": "2026-11-29-front-bottom-mark1-4a3565bc.gcode.3mf",
+  "accepted_at": "2026-11-30T05:10:59+00:00",
+  "verified_running_at": "2026-11-30T05:11:14+00:00",
+  "previous_job_id": "1496124068",
+  "firmware_state_at_launch": "RUNNING",
+  "firmware_layer_at_launch": 0,
+  "firmware_total_layers": 754,
+  "firmware_remaining_minutes_at_launch": 1445,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [],
+  "launch_receipt": ".cache/printer-control/H2C-1504595618-launch.json",
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.04,
+  "emitted_z_trim_commands_mm": [
+    0.0,
+    0.02
+  ],
+  "reported_left_external_spool": {
+    "colour": "000000FF",
+    "type": "PET-CF"
+  },
+  "source_stl": "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl",
+  "source_stl_sha256": "37ec5b336d3986dadac83b5d15c408dad855ebb986ac71e3f64f7db0907c357b",
+  "archive": "2026-11-29-front-bottom-mark1-4a3565bc/2026-11-29-front-bottom-mark1-4a3565bc.gcode.3mf",
+  "archive_sha256": "d5e8745ade65cf23a29c88baf951c1813a0bf0702e7d682fb165bedae0a096cd",
+  "gcode_sha256": "b7c76d073c73f929103c0c06c609b60fc90909a625a6e2f21e4a88f0139ab8f3",
+  "mark2_task_id": "1504516833",
+  "mark2_state_at_launch": "RUNNING (layer 2/224, started 2026-11-30T04:28:26Z, >42 min before Mark1 launch)"
+}
