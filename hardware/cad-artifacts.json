@@ -5493,9 +5493,8 @@
       "unproven": true
     },
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step": {
-      "commit": "6507c0f9a07ece1418297a66605e255382b4f9b7",
-      "inputs": "59a549e98b9d300dc8e49d5e37160431b20bfb026fbea0b133b86e4fe594a5f4",
-      "unproven": true
+      "commit": "da3c56b23625480f4c4f44170f1731abf2106554",
+      "inputs": "59a549e98b9d300dc8e49d5e37160431b20bfb026fbea0b133b86e4fe594a5f4"
     },
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": {
       "commit": "b06287668a0e1ea32ac42e8a8c653ab30d8fd2a6",
@@ -5507,18 +5506,16 @@
       "unproven": true
     },
     "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.step": {
-      "commit": "6507c0f9a07ece1418297a66605e255382b4f9b7",
-      "inputs": "fc4a65b442b75ab7892520649871e4c52bf4a6a9dfb899a0903961c88ceb70dc",
-      "unproven": true
+      "commit": "da3c56b23625480f4c4f44170f1731abf2106554",
+      "inputs": "fc4a65b442b75ab7892520649871e4c52bf4a6a9dfb899a0903961c88ceb70dc"
     },
     "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.step.mesh": {
       "commit": "b3012d3dc8f85d53c106a85fad49205fe9e47b2d",
       "unproven": true
     },
     "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.stl": {
-      "commit": "6507c0f9a07ece1418297a66605e255382b4f9b7",
-      "inputs": "fc4a65b442b75ab7892520649871e4c52bf4a6a9dfb899a0903961c88ceb70dc",
-      "unproven": true
+      "commit": "da3c56b23625480f4c4f44170f1731abf2106554",
+      "inputs": "fc4a65b442b75ab7892520649871e4c52bf4a6a9dfb899a0903961c88ceb70dc"
     },
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step": {
       "commit": "a3b1f6eeb26a4313745cb83aa7a33428c2b494bd",
