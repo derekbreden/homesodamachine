@@ -287,15 +287,19 @@ fn guide(
             if end.starts_with("leak-stick.") {
                 let n = if end == "leak-stick.SEL" { 0. } else { 1. };
                 let z_top = 283. + n * 2.;
-                let x_rise = -78.2 + n * PITCH;
-                let y_rise = 180.8;
-                let z_low = 152. + n * PITCH;
+                let x_rise = -87.5 + n * PITCH;
+                let y_rise = 183.5;
+                let y_cross = 175.0;
+                let x_aisle = 36.8;
+                let z_low = 65.7 + n * PITCH;
                 return Ok(vec![
                     [p[0], p[1], z_top],
                     [x_rise, p[1], z_top],
                     [x_rise, y_rise, z_top],
                     [x_rise, y_rise, z_low],
-                    [q[0], y_rise, z_low],
+                    [x_rise, y_cross, z_low],
+                    [x_aisle, y_cross, z_low],
+                    [x_aisle, 86.0, z_low],
                     [q[0], q[1], z_low],
                 ]);
             }
@@ -351,15 +355,19 @@ fn guide(
         "J8" => {
             let n = if end == "leak-stick.GND" { 0. } else { 1. };
             let z_top = 279. + n * 2.;
-            let x_rise = -80.4 + n * PITCH;
-            let y_rise = 179.0;
-            let z_low = 152. - (1. + n) * PITCH;
+            let x_rise = -89.35;
+            let y_rise = 185.35 - n * PITCH;
+            let y_cross = 175.0;
+            let x_aisle = 36.8;
+            let z_low = 62.0 + n * PITCH;
             Ok(vec![
                 [p[0], p[1], z_top],
                 [x_rise, p[1], z_top],
                 [x_rise, y_rise, z_top],
                 [x_rise, y_rise, z_low],
-                [q[0], y_rise, z_low],
+                [x_rise, y_cross, z_low],
+                [x_aisle, y_cross, z_low],
+                [x_aisle, 86.0, z_low],
                 [q[0], q[1], z_low],
             ])
         }
