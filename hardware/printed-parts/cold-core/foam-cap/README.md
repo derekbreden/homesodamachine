@@ -24,15 +24,17 @@ electronics and side lanes toward the front-bottom drainage basin:
   `R11.7` rear corners. Each eave slopes continuously inward from a `1.0 mm` outer crest
   land (`|X| = 96.8–97.8`) down into a 45°-chamfered trough with planar end miters meeting
   the intersecting cross-troughs and no thin freestanding vertical outer lip or sharp inner
-  90° step-up. Four `2.3 mm` solid dams with 45°-beveled fore/aft ramps isolate the side M5
-  screw counterbores from the troughs while preserving full `Ø9.0 mm` vertical driver access.
+  90° step-up. Four solid dams (`≥ 2.0 mm` top / `3.4 mm` base) with 45°-beveled fore/aft
+  ramps and sloped outer walls isolate the side M5 screw counterbores from the troughs
+  while preserving full `Ø9.0 mm` vertical driver access.
 - **PCB cofferdam & chamfered gravity channels:** A chamfered `1.6 mm` raised berm
   (`Z253.4 → 255.0`, `3.4 mm` base tapering to a `1.0 mm` crest) along `Y 282.6–286.0` and
   `X 18.4–21.8` shields the main PCB and front-west WAGO wells, backed by a narrow-apex
   chamfered transverse interceptor trough (`Y 286.0–294.4`, `1.5 mm` bottom at `Z249.05→248.85`),
-  chamfered pump-cradle drain slot (`X −18.5..−11.5`), rear bulkhead collector
-  (`Y 449.5–452.8`, leaving a `1.90 mm` solid wall ahead of rear M5 #4), and shallow
-  sloped wet-deck aprons leaving all six conduit bores on proud `Z253.4` dry islands.
+  chamfered pump-cradle drain slot (`X −18.5..−11.5`, flush with the pump cover recess floor
+  at `Z250.05`), rear bulkhead collector (`Y 449.5–452.8`, 45°-ramped west end, leaving a
+  `1.90 mm` solid wall ahead of rear M5 #4), and 45°-beveled shallow sloped wet-deck aprons
+  leaving all six conduit bores on 45°-chamfered `Z253.4` dry islands.
 - **Front drain scupper:** All chamfered troughs fall monotonically (`Z251.6 → 248.4 mm`,
   retaining `≥ 2.4 mm` solid floor throughout) through the chamfered front-east collector
   basin (`X 74–88, Y 201.4–229.0`) to a single `5.0 mm`-top front scupper
