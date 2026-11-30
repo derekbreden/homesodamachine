@@ -81,6 +81,12 @@ const BOM_PROVIDERS = [
 
 const SITE_PAGES = Object.freeze([
   {
+    href: "/why",
+    title: "Why an under-counter soda machine",
+    subtitle: "The problem, design pillars, and alternatives considered (countertop, Peltier, bar gun)",
+    keywords: "why rationale alternatives countertop peltier battery micro compressor bar gun sodastream fountain ninja thirsti bib syrup cans under counter",
+  },
+  {
     href: "/parts",
     title: "Parts catalog · Machine",
     subtitle: "3D models, print plates, made-to-order and off-the-shelf machine parts",

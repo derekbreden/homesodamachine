@@ -54,6 +54,7 @@ after(async () => {
 const routes = [
   // HTML pages
   { path: "/",         expect: 200, ct: "text/html" },
+  { path: "/why",      expect: 200, ct: "text/html" },
   { path: "/parts",    expect: 200, ct: "text/html" },
   { path: "/guides",   expect: 200, ct: "text/html" },
   { path: "/cost",     expect: 200, ct: "text/html" },
@@ -95,6 +96,7 @@ const routes = [
   // breaks at runtime with a console-only error, so a 404 here is a
   // real regression. Content-Type comes from express's mime db.
   { path: "/boot.js",             expect: 200, ct: "text/javascript" },
+  { path: "/css/why.css",         expect: 200, ct: "text/css" },
   { path: "/landing.js",          expect: 200, ct: "text/javascript" },
   { path: "/cost.js",             expect: 200, ct: "text/javascript" },
   { path: "/cost-recovery.js",    expect: 200, ct: "text/javascript" },

@@ -240,7 +240,7 @@ export function renderFooter({ siteFooter = false } = {}) {
   return `${siteFooter ? `<footer class="site-footer">
   <div class="site-inner site-footer-inner">
     <a href="/" class="site-footer-brand"><img src="/brand/mark-blue.svg" width="36" height="36" alt=""><span>Home Soda Machine<small>A kitchen appliance in development.</small></span></a>
-    <nav aria-label="Project"><a href="/latest">Follow the build</a><a href="/parts">Explore the design</a><a href="/cost">Parts &amp; costs</a></nav>
+    <nav aria-label="Project"><a href="/why">Why this machine</a><a href="/latest">Follow the build</a><a href="/parts">Explore the design</a><a href="/cost">Parts &amp; costs</a></nav>
   </div>
 </footer>` : ""}</body>
 </html>

@@ -53,6 +53,9 @@ body {
 .home-part-position span { display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border: 1px solid #b1c0da; border-radius: 50%; color: var(--brand-navy); font-size: 0.6875rem; }
 .home-main h3 { font-size: clamp(1.25rem, 2vw, 1.625rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1.2; }
 .home-main .home-part-copy > p:last-child { max-width: 34rem; margin-top: 0.75rem; color: #3f557e; font-size: 1rem; line-height: 1.7; text-wrap: pretty; }
+.home-details-foot { margin-top: 2.25rem; }
+.home-details-foot .home-support-text-link { min-height: 44px; color: var(--brand-navy); }
+.home-details-foot .home-support-text-link svg { color: var(--brand-blue); }
 @media (min-width: 1600px) {
   .home-masthead { padding-top: 1.75rem; }
   .home-hero { padding-bottom: 5rem; }

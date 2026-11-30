@@ -1,0 +1,339 @@
+/* Layout and disclosure styling for /why, using the shared Big Blue palette. */
+
+.why-main {
+  max-width: var(--site-width);
+}
+
+.why-toc,
+.why-section {
+  max-width: 62rem;
+}
+
+.why-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.why-toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 0.35rem;
+  color: var(--text-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.why-toc a:hover {
+  color: var(--brand-blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.why-section {
+  margin-bottom: 3.75rem;
+  scroll-margin-top: 5rem;
+}
+
+.why-section:last-child {
+  margin-bottom: 0;
+}
+
+.why-section > h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--brand-navy);
+}
+
+.why-section-intro {
+  max-width: 44rem;
+}
+
+.why-prose p {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+.why-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.why-prose strong {
+  color: var(--brand-navy);
+  font-weight: 600;
+}
+
+.why-prose code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  background: var(--surface-2);
+  color: var(--brand-navy);
+  font-size: 0.875em;
+}
+
+.why-prose a {
+  color: var(--brand-blue);
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+
+.why-prose a:hover {
+  color: var(--brand-navy);
+}
+
+.why-prose ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.875rem;
+}
+
+.why-prose li {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--text-2);
+  text-wrap: pretty;
+}
+
+/* 2x2 pillar cards */
+.why-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.why-pillar {
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  scroll-margin-top: 5rem;
+}
+
+.why-pillar-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0 0 0.875rem;
+  border: 1px solid #b1c0da;
+  border-radius: 50%;
+  color: var(--brand-navy);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.why-pillar h3 {
+  margin: 0 0 0.625rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--brand-navy);
+}
+
+.why-pillar .why-prose p {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+/* Alternatives cards with expandable disclosures */
+.why-alts {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.why-alt {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+  scroll-margin-top: 5rem;
+}
+
+.why-alt-main {
+  padding: 1.5rem 1.75rem;
+}
+
+.why-alt-main h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--brand-navy);
+}
+
+.why-alt-main .why-prose {
+  max-width: 68ch;
+}
+
+.why-deep {
+  border-top: 1px solid #e2eaf6;
+  background: #f8fafd;
+}
+
+.why-deep > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.75rem 1.75rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--brand-blue);
+  font-size: 0.875rem;
+  font-weight: 600;
+  user-select: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.why-deep > summary::-webkit-details-marker {
+  display: none;
+}
+
+.why-deep > summary:hover {
+  background: #edf3fc;
+  color: var(--brand-navy);
+}
+
+.why-chevron {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  color: var(--brand-orange);
+  transition: transform 0.16s ease;
+}
+
+.why-deep[open] > summary .why-chevron {
+  transform: rotate(90deg);
+}
+
+.why-deep[open] > summary {
+  border-bottom: 1px solid #e2eaf6;
+}
+
+.why-deep-body {
+  padding: 1.25rem 1.75rem 1.5rem;
+  max-width: 70ch;
+}
+
+/* Closing callout */
+.why-section--closing {
+  padding: 2rem;
+  background: var(--brand-blue);
+  border-radius: 5px;
+  color: #fff;
+}
+
+.why-section--closing > h2 {
+  color: #fff;
+  margin-bottom: 0.75rem;
+}
+
+.why-section--closing .why-prose p {
+  color: var(--brand-ice);
+}
+
+.why-section--closing .why-prose a {
+  color: #fff;
+}
+
+.why-next-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin-top: 1.5rem;
+}
+
+.why-next-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.why-next-link svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--brand-orange);
+  flex: none;
+}
+
+.why-next-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.why-section--closing a:focus-visible {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+@media (max-width: 760px) {
+  .why-pillars {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .why-toc {
+    gap: 0.25rem 1.125rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+  }
+
+  .why-section {
+    margin-bottom: 2.75rem;
+  }
+
+  .why-pillar {
+    padding: 1.25rem;
+  }
+
+  .why-alt-main {
+    padding: 1.25rem;
+  }
+
+  .why-deep > summary {
+    padding: 0.75rem 1.25rem;
+  }
+
+  .why-deep-body {
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  .why-section--closing {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-toc a,
+  .why-deep > summary,
+  .why-chevron {
+    transition: none;
+  }
+}

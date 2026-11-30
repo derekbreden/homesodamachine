@@ -8,6 +8,7 @@ import pg from "pg";
 import { mountShortHost } from "./lib/short-host.js";
 import { mountViewerRoutes } from "./lib/viewer-routes.js";
 import { mountLandingRoutes } from "./lib/landing.js";
+import { mountWhyRoutes } from "./lib/why.js";
 import { mountUnitRoutes } from "./lib/unit.js";
 import { mountViewerPages } from "./lib/viewer-pages.js";
 import { mountPartsPage } from "./lib/parts-page.js";
@@ -249,6 +250,7 @@ export async function start({
   mountRetiredPushWorker(app);
   mountSiteIcons(app);
   mountLandingRoutes(app);
+  mountWhyRoutes(app, { whyPath: path.join(REPO_ROOT, "marketing", "why.md") });
   mountUnitRoutes(app);
   mountViewerPages(app);
   mountPartsPage(app, { hardwareDir: HARDWARE_DIR, pointersPath });

@@ -70,7 +70,7 @@ test("buildSearchIndex covers every site entity type within size and time budget
   assert.ok(counts.bench >= 4, `expected >=4 bench cases, got ${counts.bench}`);
   assert.ok(counts.update >= 10, `expected >=10 updates, got ${counts.update}`);
   assert.ok(counts.change >= 100, `expected >=100 changes, got ${counts.change}`);
-  assert.equal(counts.page, 14);
+  assert.equal(counts.page, 15);
 
   const jsonBytes = Buffer.byteLength(JSON.stringify({ version: index.version, builtAt: index.builtAt, items: index.items }));
   const gzipBytes = zlib.gzipSync(JSON.stringify({ version: index.version, builtAt: index.builtAt, items: index.items })).length;

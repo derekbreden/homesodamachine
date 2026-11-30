@@ -112,6 +112,9 @@ const BODY = `<main class="home-main">
           </div>
         </article>
       </div>
+      <div class="home-details-foot">
+        <a class="home-support-text-link" href="/why">Why it’s built this way <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
     </div>
   </section>
 
