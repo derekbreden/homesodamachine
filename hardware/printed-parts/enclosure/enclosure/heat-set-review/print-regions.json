@@ -6,12 +6,12 @@
       ".stl": "64b09206f6137b027b2bde9317e1591dbb3c337beea16bead12d3365ed55bc8a"
     },
     "back-top": {
-      ".step.npz": "0071f3e1b133d8ad0af9ebc7b35d85e11a638cc7164a172647628a3cbad37b8c",
-      ".stl": "aa94e7c8eae8c41f83357e1d6b0870363c11b7c5771344338e62a8284e080e13"
+      ".step.npz": "d161f26be7d70f4aa613641fcd1f9fa7eecd2daae226fdc0aeeff4f16e2a9529",
+      ".stl": "a9efa795a8cc2d33a4975f8f3c6eca3cf6ad368c47e34e5b3406871c67186100"
     },
     "front-bottom": {
-      ".step.npz": "6562992d155960fdfdeda33efd858d470d5c8dbd621fe808695a8d3b19128f43",
-      ".stl": "b657479ace1501d5fbf61ca0f2c1ce73a16a662fce2e18d982cd6b6d0e667be3"
+      ".step.npz": "a6eb7a4b5051269cebb29e2db5cc0642ef4b8f2e1772b1d6b1dcec4be2f84692",
+      ".stl": "2dc4d286ba693b7292cfd6c5235733e487111c6fd1b7b4f215433ea783df0917"
     },
     "front-top": {
       ".step.npz": "ef8daa9f79c12984938224517cedf83746a648488bb1fc76e4cf040a88f643b3",
@@ -958,7 +958,7 @@
           460.24,
           473.3,
           180.29545454545456,
-          192.29545454545456
+          198.99545454545455
         ],
         "machine_bounds_mm": [
           -76.4,
@@ -966,7 +966,7 @@
           460.24,
           473.3,
           180.29545454545456,
-          192.29545454545456
+          198.99545454545455
         ],
         "name": "Nameplate insert land and rear wall root 1",
         "sparse_infill_density": "100%",
@@ -979,7 +979,7 @@
           460.24,
           473.3,
           180.29545454545456,
-          192.29545454545456
+          198.99545454545455
         ],
         "machine_bounds_mm": [
           -18.4,
@@ -987,7 +987,7 @@
           460.24,
           473.3,
           180.29545454545456,
-          192.29545454545456
+          198.99545454545455
         ],
         "name": "Nameplate insert land and rear wall root 2",
         "sparse_infill_density": "100%",
@@ -1000,7 +1000,7 @@
           460.24,
           473.3,
           249.20454545454544,
-          261.20454545454544
+          267.9045454545454
         ],
         "machine_bounds_mm": [
           -76.4,
@@ -1008,7 +1008,7 @@
           460.24,
           473.3,
           249.20454545454544,
-          261.20454545454544
+          267.9045454545454
         ],
         "name": "Nameplate insert land and rear wall root 3",
         "sparse_infill_density": "100%",
@@ -1021,7 +1021,7 @@
           460.24,
           473.3,
           249.20454545454544,
-          261.20454545454544
+          267.9045454545454
         ],
         "machine_bounds_mm": [
           -18.4,
@@ -1029,7 +1029,7 @@
           460.24,
           473.3,
           249.20454545454544,
-          261.20454545454544
+          267.9045454545454
         ],
         "name": "Nameplate insert land and rear wall root 4",
         "sparse_infill_density": "100%",
@@ -1802,13 +1802,13 @@
   "producer": "enclosure-print-regions",
   "scope": "Local 100% infill modifiers in existing native material; complete insert hosts, blind caps, pump clamps and their anchors, roots and seam load paths. No load capacity or lifetime qualification.",
   "source_sha256": {
-    "hardware/manifold-layout/above-core.json": "975f6403cfb6acdee900ffc5ff0927bbfdc9c8423af26f70264f6bc9555f0566",
+    "hardware/manifold-layout/above-core.json": "56df6deae675f1c10f6b7bf82515b3eb66ad6c7d1b1f7f0289315b98cd66470e",
     "hardware/manifold-layout/enclosure-box.json": "69497fd86c4d6bec410c7ad36bf021e61af30f6e8aded3e34d62b13cc9b9e2d0",
     "hardware/manifold-layout/machine-export-physical.numbers.json": "90f9a464b95d19a4de7a9a51a3fd7d6d6bd7b01abe99d64dc01eb0f24b39c0dd",
     "hardware/printed-parts/enclosure/display-cover/mount-dimensions.json": "b809250d2d8518ed084bf03bb7c449a9e3d2df04a6c88ef702f7ad31433a8986",
-    "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json": "c811c63152dd63ed41eee478a9121f84efcb1dbac72dda14b71cd2e1bc7891d1",
+    "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json": "fab6466c32c5bcb0219e0663e6be638b6e145814e82b29a504b57f160e6a5bc9",
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.print-features.json": "a0a20afcf63e6c82b83bd6ebaa481ba8224fbcd1ff27a7a7e22fdf1cfe348b74",
-    "hardware/printed-parts/enclosure/enclosure/heat-set-review/print_regions.rs": "f2ac76657994c13f40528b2a90ca345c2e0bf4a418f65ad8d1d54573ccb5655b",
+    "hardware/printed-parts/enclosure/enclosure/heat-set-review/print_regions.rs": "d56aab9312a239b9767a3fe7d505326abb7cea9727e25e248dfaf53ac5529747",
     "hardware/printed-parts/enclosure/nameplate/nameplate.numbers.json": "4a6ca57e22a457d1a1d1fa7c22afe7255d744f96b470d85d98a47052abe6ca64"
   },
   "use": "Manual print-preparation specification only. Modifier boxes intersect existing material and add no geometry. applied_source_bounds_mm clips each requested box to the model bounds. Bind a fresh native project and emitted paths to these hashes before production printing; this is not a build gate or a sliced-print result."

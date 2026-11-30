@@ -415,6 +415,9 @@ pub fn installed_instances(root: &Path) -> Result<Value> {
     for (index, name) in entry_names(&native)?.iter().enumerate() {
         rows.push(placed(&fittings, name, Some(index), None, None, false));
     }
+    let floor_liner = model(root, "printed-parts/enclosure/floor-liner/enclosure-floor-liner.step")?;
+    let tpu = design::material("M_TPU_BLACK")?;
+    rows.push(placed(&floor_liner, "enclosure-floor-liner", None, None, Some(tpu), false));
     let leak_stick = model(root, "printed-parts/enclosure/enclosure/leak-stick-board.step")?;
     rows.push(placed(&leak_stick, "leak-stick", None, None, None, false));
     Ok(json!({"instances": rows}))

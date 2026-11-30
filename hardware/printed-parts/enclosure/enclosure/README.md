@@ -457,18 +457,15 @@ Each fore-flange groove keeps its exact opening at the seated wall stop,
 then its roof rises toward the bay at 45° and leaves through the rail's aft face higher, a full rail wall under the crown.
 The groove keeps 0.25 mm on each face of the sheet at its datum. Its sloping roof prints without support.
 
-## Front-bay drainage basin
+## Front-bay floor liner pocket & drainage basin
 
-`enclosure-front-bottom` forms a compound-slope watershed basin across the front-bay cavity (`drainage_basin` in [`enclosure_front_bottom.rs`](enclosure_front_bottom.rs)) draining to a plain 14 × 22 mm (R4 corners) sump well at appliance `(X +35.5, Y 91.0)`, floor at Z−4.20 mm (1.80 mm solid PET-GF15 above the Z−6.00 outer base) and rim at Z−3.40 mm. The sump sits directly beneath the 7.6 mm open vertical aisle (`X 33.9..41.5`) between the compressor shell and the suspended condenser.
+`enclosure-front-bottom` cuts a single uniform flat recessed pocket across the front-bay cavity (`front_bottom_liner_pocket` in [`liner.rs`](quadrants/liner.rs)) down to `Z −4.20 mm` (keeping `1.80 mm` solid PET-GF15 above the `Z −6.00 mm` outer base) while preserving every perimeter wall, both front corner pillars, the aft core-front corner stops, the condenser aft M3 mount and front cradle slot, the MQ-6 west cradle plinths, and the four `Ø12 mm` compressor posts.
 
-- **Under-compressor recessed cone (`X −70.0..+27.5`, `Y 11.0..171.6`):** falls radially at 2.44% (1.40°) from Z−0.35 at the farthest compressor corners (`r = 131.7 mm`) to Z−3.40 inside the sump rim, keeping R8.0 mm flat Z−0.35 bearing collars round the four Ø12 mm compressor posts.
-- **East and aisle coaxial cone (`X +27.5..+98.45`, `Y 14.0..182.55`):** slopes continuously at 5.40% (3.09°) into the same sump rim, clearing the suspended condenser (Z+9.00) by ≥ 7.2 mm, meeting the Y182.6 cold-core edge at Z+1.16 (0.89 mm below the Z+2.05 core seat), and keeping the condenser aft M3 mount and front cradle slot intact.
-- **West flank ramp (`X −98.45..−70.0`, `Y 14.0..172.0`):** slopes east at 8.2% (4.7°) from Z+2.00 (1.00 mm below the MQ-6 card slot at Z+3.00) down to Z−0.35 onto the recessed cone, solid to Z−6.00 underneath.
-- **Aft core-front skirt (`X −78.0..+27.5`, `Y 171.6..182.55`):** drops forward at 19.1% from Z+1.75 (0.30 mm below the cold-core seat) to Z−0.35 onto the recessed cone.
+The drop-in 100%-solid Bambu TPU 90A [`enclosure-floor-liner`](../floor-liner/README.md) (`HSM-0590`) seats dead-flat on that `Z −4.20 mm` pocket floor with `0.30 mm` uniform perimeter drop-in clearance, providing:
 
-The sump fills to its Z−3.40 rim with 0.24 mL, reaches 2.0 mm depth (Z−2.20) with 2.86 mL, and the front bay holds 92.6 mL below Z+1.90 (29.6 mm below the Z+31.52 flank vent sills). The basin prints support-free on the flat Z−6.00 base.
-
-Integral PET-GF15 vertical C-rails (`leak_stick_rails` in [`enclosure_front_bottom.rs`](enclosure_front_bottom.rs)) stand on the sump floor (`Z −4.20..+26.00`) along both vertical edges of the [front-bay sump leak stick (`HSM-0589`)](../../../pcb/leak-stick/README.md) (`Y 80.40..96.40`, FR4 seated at `X 37.70..38.50`). Each rail provides a 0.15 mm slip fit on all faces, leaves a 13.80 mm open window across the interdigitated sensing combs, seats the board bottom on 0.30 mm end-stop ledges at `Z −3.90` so capillary film stays clear of the bottom cut edge, and opens at the top with 45° lead-in bevels. The C-rails are strictly vertical with 45° top chamfers and add no slicer supports.
+- **Four integral post-sealing collars (`R 8.15 mm` OD, `R 6.15 mm` / `Ø12.30 mm` bore):** rise to `Z −0.35 mm` (`0.35 mm` clear below the compressor baseplate at `Z 0.00`), standing proud above the sloped floor everywhere so liquid routes around every post without reaching a bore seam.
+- **Compound-slope watertight watershed:** a `1.62%` (`0.93°`) under-compressor recessed cone, a `5.40%` (`3.09°`) east/aisle coaxial cone capped at `Z +2.00 mm` (`≥ 7.0 mm` clear under the suspended condenser), an `8.2%` (`4.7°`) west flank ramp (`1.00 mm` clear under MQ-6), and a `19.1%` (`10.8°`) aft core-front skirt (`0.30 mm` below the `Z +2.05 mm` cold-core seat) draining into one `14 × 22 mm` (`R4`) central-aisle sump pocket at `(X +35.5, Y 91.0)` with a `1.02 mm` (five solid TPU layers) floor at `Z −3.18 mm` and `0.80 mm` rim at `Z −2.38 mm`.
+- **Monolithic TPU 90A leak-stick C-rails:** vertical support-free rails rising directly from the solid TPU sump floor (`Z −4.20..+26.00`) along both edges of the [front-bay sump leak stick (`HSM-0589`)](../../../pcb/leak-stick/README.md) (`Y 80.40..96.40`, FR4 seated at `X 37.70..38.50`), with `0.15 mm` slip fit, a `13.70 mm` open comb window, `0.30 mm` bottom end-stop ledges at `Z −2.88 mm`, `45°` top lead-in bevels, and zero penetrations through the sump floor.
 
 ## Closing and final access
 

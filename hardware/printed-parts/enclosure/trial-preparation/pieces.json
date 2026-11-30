@@ -996,6 +996,46 @@
       ],
       "pose_reason": "The flat seal lies on its full face as exported."
     },
+    "floor-liner": {
+      "printer": "Mark2",
+      "nozzle": {
+        "side": "right",
+        "diameter_mm": 0.6,
+        "flow": "Standard",
+        "hardened": false,
+        "reason": "Use the proven 100%-solid Bambu TPU 90A profile on Mark2's fixed right 0.6 mm nozzle for a watertight five-layer sump floor and integral C-rails."
+      },
+      "material": "Bambu TPU 90A, black",
+      "profile": "hardware/printed-parts/prototype-gaskets-2026-10-08/white90-faucet/2026-10-08-faucet-counter-gasket-white-tpu90a-right06-engineering-mark2.profile.json",
+      "z_trim_mm": {
+        "value": 0,
+        "reason": "The TPU 90A profile uses the glued Engineering Plate with no added user Z trim."
+      },
+      "filament_mapping": {
+        "value": {
+          "support_filament": "2",
+          "support_interface_filament": "2",
+          "flush_into_support": "0"
+        },
+        "reason": "Use the single black TPU 90A spool on the fixed right nozzle. The monolithic liner has zero overhangs and uses no support."
+      },
+      "filament_colour": {
+        "value": "#161616",
+        "reason": "Black TPU 90A matches the black PET-GF15 enclosure bay."
+      },
+      "settings": {
+        "brim_type": {
+          "value": "no_brim",
+          "reason": "Large ~300 cm^2 flat underside adheres cleanly to the glued Engineering Plate without perimeter brim flash that would interfere with the 0.30 mm drop-in pocket clearance or 12.30 mm post bores."
+        }
+      },
+      "parts": [
+        {
+          "stl": "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.stl"
+        }
+      ],
+      "pose_reason": "The flat Z = -4.20 mm underside sits dead-flat on the bed; all slopes, post collars, and leak-stick C-rails build upward with zero overhangs."
+    },
     "reservoir-grips": {
       "printer": "Mark2",
       "nozzle": {

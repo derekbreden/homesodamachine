@@ -57,6 +57,7 @@ Per-unit BOM lives in [`/hardware/ledger/bom.md`](/hardware/ledger/bom.md) §5 (
 | 3M Scotch-Brite Maroon hand pads | B07CGPCTHT | Abrasive prep on 1/4" ACR copper OD + fitting sockets before braze; ~2 of 20 pads per build |
 | Dry purge and test gas | Gas, regulator and fixture qualified for their use | Prove an open sweep path for each heated segment. Use a regulated dry-inert test with a circuit-side gauge. |
 | BOJACK SF76E SEFUSE thermal fuse + ACEIRMC MQ-6 LPG sensor module | B07Y61YTTK + B0978JSCZ8 | Hardware-only fire-safety backstops — SF76E in series with the AC primary feeding the compressor, MQ-6 module on edge along the floor of the refrigeration bay's −X strip (see Safety section above) |
+| CARGEN Pipe Insulation Foam Tube, 1/4" ID × 3/8" wall, closed-cell nitrile | B0D2XFK337 (`HSM-0109`) | 95 mm cut (`suction-line-insulation`) over the exposed external suction copper (`tube-refrig-3`) from the cold-core shell exit to the compressor suction stub, sealed along its axial slit and to the shell's front 3M 3340 foil face with 3M 3340/425 foil tape |
 
 Confirm the complete R-600a bench kit before starting. The refrigeration section of the [purchase ledger](/hardware/ledger/purchases.md) records which tools are on hand.
 
@@ -204,6 +205,10 @@ Restore the inert flow and heat protection,
 pressure-test, evacuate and weigh the next fill.
 [Bench guide](https://homesodamachine.com/read/refrigeration-guide/refrigeration-guide.pdf)
 
+### 10. Insulate the external suction return
+
+After leak testing and bare-return charge commissioning pass, dry the external 1/4" ACR suction line (`tube-refrig-3`, ~95 mm centerline from the cold-core shell exit to the compressor suction stub) completely. Cut a **95 mm** length of CARGEN 1/4" ID × 3/8" wall closed-cell nitrile foam (`B0D2XFK337`, `HSM-0109`), slit it cleanly along one axial line, and fit it snugly over the suction copper with the slit facing inboard away from the west enclosure wall. Butt the aft end squarely against the cold core's 3M 3340 exterior foil face and the fore end against the compressor suction shell. Seal the axial seam continuously and collar the aft foam-to-foil joint with 3M 3340/425 aluminum foil tape so humid cabinet air cannot reach bare cold copper or drip condensation down onto the aft basin skirt and false-trip the `HSM-0589` sump leak stick. Dress the west-wall `J11` sensor ribbon flat against the enclosure wall outside the slightly compressed west flank of the sleeve.
+
 ## Output condition
 
 A finished integrated refrigerant loop:
@@ -214,6 +219,7 @@ A finished integrated refrigerant loop:
 - Weighed first trial with the transfer uncertainty and setup recorded
 - No detectable leaks at any joint
 - Compressor runs and pulls the suction line cold on first run-up
+- External suction return (`tube-refrig-3`) sleeved in 95 mm closed-cell CARGEN nitrile foam (`suction-line-insulation`), axial slit taped and aft face vapor-sealed to the cold core's front 3M 3340 foil
 - Hot-gas bypass solenoid, line, and tee discarded with the factory finger-plate evaporator
 - Factory drier preserved and temporary service access closed between trials
 

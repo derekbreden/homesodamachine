@@ -13,6 +13,7 @@ pub mod display;
 pub mod floor;
 pub mod funnel;
 pub mod handholds;
+pub mod liner;
 pub mod piece;
 pub mod rails;
 pub mod routes;

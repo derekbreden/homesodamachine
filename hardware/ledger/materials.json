@@ -139,6 +139,14 @@
             ]
           },
           {
+            "material": "HSM-0590",
+            "quantity": 1,
+            "unit": "ea",
+            "bodies": [
+              "enclosure-floor-liner"
+            ]
+          },
+          {
             "material": "HSM-0285",
             "quantity": 1,
             "unit": "ea",
@@ -3191,12 +3199,17 @@
         "soda-rise-insulation",
         "B0D2XFK337",
         "soda-continuous-insulation",
+        "suction-line-insulation",
         "soda inlet insulation"
       ],
       "documents": [
         {
           "title": "Soda inlet insulation",
           "path": "assembly/internal-plumbing.md"
+        },
+        {
+          "title": "Suction line insulation",
+          "path": "assembly/refrigerant-loop.md"
         },
         {
           "title": "Umbilical insulation",
@@ -11750,6 +11763,28 @@
           "title": "JLCPCB parts inventory",
           "path": "pcb/leak-stick/jlcpcb-parts.md"
         }
+      ]
+    },
+    {
+      "id": "HSM-0590",
+      "description": "Front-bay TPU floor basin liner",
+      "shortName": "Front-bay floor liner",
+      "kind": "manufactured",
+      "models": [
+        {
+          "file": "printed-parts/enclosure/floor-liner/enclosure-floor-liner.step"
+        }
+      ],
+      "documents": [
+        {
+          "title": "Part details",
+          "path": "printed-parts/enclosure/floor-liner/README.md"
+        }
+      ],
+      "aliases": [
+        "enclosure-floor-liner",
+        "Front-bay floor basin liner",
+        "TPU floor liner"
       ]
     }
   ]

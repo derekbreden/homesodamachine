@@ -2,8 +2,9 @@
 
 A single-sided JLCPCB-assembled differential sealed-capacitive leak sensor
 ([`HSM-0589`](/hardware/ledger/materials.json)) that drops vertically into
-integral support-free PET-GF C-rails above the plain front-bottom sump
-(`enclosure-front-bottom`). One `34.5 × 56.0 × 0.8 mm` 2-layer L-shaped FR4
+monolithic support-free Bambu TPU 90A C-rails on the drop-in
+[`enclosure-floor-liner`](../../printed-parts/enclosure/floor-liner/README.md) (`HSM-0590`)
+inside `enclosure-front-bottom`. One `34.5 × 56.0 × 0.8 mm` 2-layer L-shaped FR4
 blade senses water, RO/DI water, and pH 3.2 soda syrup with **zero exposed
 metal in the sump**, cancels temperature and humidity drift via a matched upper
 dry reference comb, and detects unplugged or broken wires on every read cycle.
@@ -38,7 +39,7 @@ as:
 
 - `world X = 38.50 − bz` (`0.80 mm` FR4 spans `X 37.70..38.50 mm`; component face points `−X` west)
 - `world Y = 88.40 − bx` (lower blade `bx ∈ [−8.0, +8.0]` spans `Y 80.40..96.40 mm`; upper connector tab `bx ∈ [+8.0, +26.5]` spans `Y 61.90..80.40 mm`)
-- `world Z = 24.10 + by` (board spans `Z −3.90..+52.10 mm`, resting `0.30 mm` above the `Z −4.20 mm` sump floor)
+- `world Z = 25.12 + by` (board spans `Z −2.88..+53.12 mm`, resting `0.30 mm` above the `Z −3.18 mm` solid TPU sump floor)
 
 | Zone / Ref | Part | Board `(x, y)` (mm) | World `(Y, Z)` (mm) | Role |
 |---|---|---|---|---|

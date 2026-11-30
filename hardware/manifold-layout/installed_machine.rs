@@ -217,8 +217,14 @@ fn main() -> Result<()> {
     )?)
     .context("the retained equipment")?;
     let (mut copper, unsolved) = copper::runs(&root, &prepared)?;
-    let routes_request =
-        routes_plan::routes_request(&equipment_request, &equipment_model, &placed.groups, &copper)?;
+    let routes_request = routes_plan::routes_request(
+        &root,
+        &prepared,
+        &equipment_request,
+        &equipment_model,
+        &placed.groups,
+        &copper,
+    )?;
     let routes_dir = work.join("routes");
     std::fs::create_dir_all(&routes_dir)?;
     let routes: routes_program::Routed = serde_json::from_value(cache.run(

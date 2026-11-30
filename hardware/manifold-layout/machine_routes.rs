@@ -40,20 +40,38 @@ pub struct Insulation {
     pub color: Option<[f64; 3]>,
 }
 
-/// The bodies of a fine model that one placed component is.
+/// The external refrigerant suction line's closed-cell nitrile foam sleeve, compressed against the
+/// placed compressor, cold-core shell, front-bottom wall and west-wall sensor ribbon corridor.
+#[derive(Clone, Debug, Deserialize, Serialize)]
+pub struct SuctionInsulation {
+    pub segments: Vec<Segment>,
+    pub foam_od_mm: f64,
+    pub foam_id_mm: f64,
+    pub tube_od_mm: f64,
+    pub neighbors: Vec<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub keepouts: Vec<[f64; 6]>,
+    pub color: Option<[f64; 3]>,
+}
+
+/// The bodies of a fine model that one placed component is, optionally transformed into world coordinates.
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct Bodies {
     pub model: PathBuf,
     pub indices: Vec<usize>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub transform: Option<[[f64; 4]; 3]>,
 }
 
-/// What the routes are cut from: the tubes in the order they are swept, the soda foam where the
-/// machine has it, and the placed components the foam is cut around.
+/// What the routes are cut from: the tubes in the order they are swept, the foam sleeves where the
+/// machine has them, and the placed components the foam is cut around.
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct Request {
     pub name: String,
     pub tubes: Vec<Sweep>,
     pub insulation: Option<Insulation>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub suction_insulation: Option<SuctionInsulation>,
     pub components: BTreeMap<String, Bodies>,
 }
 
@@ -205,6 +223,27 @@ fn insulation(v: &Insulation, parts: &BTreeMap<String, Vec<Solid>>) -> Result<So
     Ok(Solid::compose(&foam.components().into_iter().filter(|s|s.volume()>1.).collect::<Vec<_>>()))
 }
 
+fn suction_insulation(v: &SuctionInsulation, parts: &BTreeMap<String, Vec<Solid>>) -> Result<Solid> {
+    let mut foam = sweep(&v.segments, v.foam_od_mm / 2., Some(v.foam_id_mm / 2.))?;
+    let tube = sweep(&v.segments, v.tube_od_mm / 2., None)?;
+    let mut tools: Vec<&Solid> = vec![&tube];
+    let boxes: Vec<Solid> = v
+        .keepouts
+        .iter()
+        .map(|b| Solid::cuboid(v3(b[0], b[2], b[4]), v3(b[1], b[3], b[5])))
+        .collect();
+    tools.extend(boxes.iter());
+    for name in &v.neighbors {
+        tools.extend(parts.get(name).with_context(|| format!("placed suction foam neighbor {name}"))?.iter());
+    }
+    for tool in tools {
+        for solid in tool.components() {
+            foam = foam.cut(&solid)?;
+        }
+    }
+    Ok(Solid::compose(&foam.components().into_iter().filter(|s| s.volume() > 1.).collect::<Vec<_>>()))
+}
+
 fn equipment(components: &BTreeMap<String, Bodies>) -> Result<BTreeMap<String, Vec<Solid>>> {
     let mut requested: BTreeMap<&PathBuf, BTreeMap<usize, Vec<(String, usize)>>> = BTreeMap::new();
     let mut parts: BTreeMap<String, Vec<Option<Solid>>> = BTreeMap::new();
@@ -220,9 +259,17 @@ fn equipment(components: &BTreeMap<String, Bodies>) -> Result<BTreeMap<String, V
         import::visit_model_indices(path, &indices, |index, body| {
             let (last, others) = bodies[&index].split_last().unwrap();
             for (name, slot) in others {
-                parts.get_mut(name).unwrap()[*slot] = Some(body.solid.clone());
+                let solid = match components[name].transform {
+                    Some(m) => body.solid.transformed(&Affine { m }),
+                    None => body.solid.clone(),
+                };
+                parts.get_mut(name).unwrap()[*slot] = Some(solid);
             }
-            parts.get_mut(&last.0).unwrap()[last.1] = Some(body.solid);
+            let solid = match components[&last.0].transform {
+                Some(m) => body.solid.transformed(&Affine { m }),
+                None => body.solid,
+            };
+            parts.get_mut(&last.0).unwrap()[last.1] = Some(solid);
             Ok(())
         })?;
     }
@@ -235,10 +282,18 @@ fn equipment(components: &BTreeMap<String, Bodies>) -> Result<BTreeMap<String, V
 /// that is not swept is left out of the model and listed beside it.
 pub fn run(request: &Request, output: &std::path::Path) -> Result<Routed> {
     let mut placed: Vec<(String, Option<[f64; 3]>, Solid)> = vec![];
+    let parts = if request.insulation.is_some() || request.suction_insulation.is_some() {
+        Some(equipment(&request.components)?)
+    } else {
+        None
+    };
     if let Some(sleeve) = &request.insulation {
-        let parts = equipment(&request.components)?;
-        let foam = insulation(sleeve, &parts).context("occupied soda insulation")?;
+        let foam = insulation(sleeve, parts.as_ref().unwrap()).context("occupied soda insulation")?;
         placed.push(("soda-continuous-insulation".to_owned(), sleeve.color, foam));
+    }
+    if let Some(sleeve) = &request.suction_insulation {
+        let foam = suction_insulation(sleeve, parts.as_ref().unwrap()).context("occupied suction insulation")?;
+        placed.push(("suction-line-insulation".to_owned(), sleeve.color, foam));
     }
     let mut lengths = BTreeMap::new();
     let mut unrouted = vec![];

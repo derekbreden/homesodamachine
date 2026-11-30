@@ -1,20 +1,67 @@
 //! The request the routes program sweeps from, and the run records the plan's metadata carries:
 //! the copper runs first, then every warm-side tube the equipment request routes.
-use crate::copper;
+use crate::{copper, design};
 use crate::equipment::Equipment;
-use crate::routes_program::{Bodies, Insulation, Pose, Request, Sweep};
+use crate::routes_program::{Bodies, Insulation, Pose, Request, SuctionInsulation, Sweep};
 use anyhow::{Context, Result};
 use hsm_layout_data::tube::{Segment, Tube, Unrouted};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 /// The program's name for its request and the files it writes.
 const NAME: &str = "machine-routes";
 
 /// The body the soda inlet's tube bends through, which its foam sleeve is cut around.
 const HOLDER: &str = "soda-bend-holder";
+
+/// Closed-cell CARGEN 1/4" ID × 3/8" wall nitrile foam nominal diameters (mm), matching HSM-0109.
+const CARGEN_FOAM_OD_MM: f64 = 25.4;
+const CARGEN_FOAM_ID_MM: f64 = 6.35;
+
+/// Placed bodies from the reference stage whose rigid surfaces bound the suction foam sleeve.
+const SUCTION_PACK_NEIGHBORS: &[&str] = &["compressor/1", "cold-core/foam-shell"];
+
+/// West-wall sensor-ribbon corridor (`wire-J11-*` flat ribbon at `X -98.2..-96.55`, `Y 113..126`)
+/// and inner west-flank plane (`X = -98.50`) where the compliant suction sleeve flattens inside the bay.
+const SUCTION_J11_KEEPOUT: [f64; 6] = [-110.0, -96.25, 100.0, 140.0, 15.0, 140.0];
+const SUCTION_WEST_WALL_KEEPOUT: [f64; 6] = [-110.0, -98.50, 75.0, 190.0, 15.0, 140.0];
+
+/// Reads a 3x4 affine transform row-major from a prepared instance record.
+fn parse_transform(value: &Value) -> Result<Option<[[f64; 4]; 3]>> {
+    let Some(rows) = value.as_array() else { return Ok(None) };
+    if rows.len() < 3 {
+        return Ok(None);
+    }
+    let mut m = [[0.; 4]; 3];
+    for i in 0..3 {
+        let row = rows[i].as_array().context("transform row")?;
+        for j in 0..4 {
+            m[i][j] = row[j].as_f64().context("transform entry")?;
+        }
+    }
+    Ok(Some(m))
+}
+
+/// Finds a named placed body inside the references stage's `prepared` output.
+fn prepared_body(prepared: &Value, name: &str) -> Result<Bodies> {
+    let row = prepared["instances"]
+        .as_array()
+        .context("prepared instances")?
+        .iter()
+        .find(|row| row["name"].as_str() == Some(name))
+        .with_context(|| format!("prepared pack holds no {name}"))?;
+    let model = PathBuf::from(row["model"].as_str().context("prepared body model")?);
+    let indices = row["indices"]
+        .as_array()
+        .context("prepared body indices")?
+        .iter()
+        .map(|i| Ok(i.as_u64().context("prepared body index")? as usize))
+        .collect::<Result<Vec<_>>>()?;
+    let transform = parse_transform(&row["transform"])?;
+    Ok(Bodies { model, indices, transform })
+}
 
 /// What the routes program reads of the equipment request's soda insulation.
 #[derive(Deserialize)]
@@ -42,6 +89,8 @@ struct SleevePlan {
 /// foam is cut around bodies of the model the equipment stage wrote (`equipment_model`), found
 /// by the `groups` it placed them in.
 pub fn routes_request(
+    root: &Path,
+    prepared: &Value,
     equipment_request: &Equipment,
     equipment_model: &Path,
     groups: &BTreeMap<String, Vec<usize>>,
@@ -71,7 +120,10 @@ pub fn routes_request(
         let sleeve = Sleeve::deserialize(&equipment_request.insulation).context("the soda insulation")?;
         for name in std::iter::once(HOLDER).chain(sleeve.neighbors.iter().map(String::as_str)) {
             let indices = groups.get(name).with_context(|| format!("the equipment model holds no {name}"))?;
-            components.insert(name.to_owned(), Bodies { model: equipment_model.to_owned(), indices: indices.clone() });
+            components.insert(
+                name.to_owned(),
+                Bodies { model: equipment_model.to_owned(), indices: indices.clone(), transform: None },
+            );
         }
         insulation = Some(Insulation {
             foam_segments: sleeve.plan.foam_segments,
@@ -85,7 +137,30 @@ pub fn routes_request(
             color: sleeve.color,
         });
     }
-    Ok(Request { name: NAME.to_owned(), tubes, insulation, components })
+    let mut suction_insulation = None;
+    if let Some(suction) = copper.iter().find(|run| run.id == "refrig-3") {
+        let mut neighbors = Vec::new();
+        for &name in SUCTION_PACK_NEIGHBORS {
+            components.insert(name.to_owned(), prepared_body(prepared, name)?);
+            neighbors.push(name.to_owned());
+        }
+        let front_bottom = root.join("hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.npz");
+        components.insert(
+            "enclosure-front-bottom".to_owned(),
+            Bodies { model: front_bottom, indices: vec![0], transform: None },
+        );
+        neighbors.push("enclosure-front-bottom".to_owned());
+        suction_insulation = Some(SuctionInsulation {
+            segments: suction.segments(),
+            foam_od_mm: CARGEN_FOAM_OD_MM,
+            foam_id_mm: CARGEN_FOAM_ID_MM,
+            tube_od_mm: suction.bore,
+            neighbors,
+            keepouts: vec![SUCTION_J11_KEEPOUT, SUCTION_WEST_WALL_KEEPOUT],
+            color: Some(design::material("M_NITRILE_BLACK")?),
+        });
+    }
+    Ok(Request { name: NAME.to_owned(), tubes, insulation, suction_insulation, components })
 }
 
 /// The two ends a tube's record names: its ports where it states them, else the bodies it joins.

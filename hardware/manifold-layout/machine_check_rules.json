@@ -233,6 +233,11 @@
       "sleeve"
     ],
     [
+      "suction-line-insulation",
+      "tube-refrig-3",
+      "sleeve"
+    ],
+    [
       "relay-1",
       "enclosure-back-top",
       "bosses"
@@ -296,6 +301,11 @@
       "mq6-sensor",
       "enclosure-front-bottom",
       "cradle"
+    ],
+    [
+      "enclosure-floor-liner",
+      "enclosure-front-bottom",
+      "pocket"
     ],
     [
       "thermal-fuse",
