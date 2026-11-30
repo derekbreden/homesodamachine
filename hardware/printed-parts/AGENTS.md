@@ -52,6 +52,36 @@ to find them before Derek does.
 Once the publish is live, record the change from that snapshot: the view that shows it, before
 and after, as [`changes/README.md`](../../changes/README.md) describes.
 
+## Feature junctions and fewer edges
+
+Fewer edges takes priority over thicker material. Prefer broad continuous faces
+and simple pocket boundaries ([Simple, geometrically](../../calibration/Glossary.md#simple-geometrically)). With equally simple boundaries, prefer thicker
+stock and greater printed volume. Add a curve, step or local recess only for
+a named fit, bearing, drainage or access requirement.
+
+A pocket near a wall extends flush to that wall. Do not leave a lip, strip or
+ledge between the pocket and the wall. When a larger pocket with a uniformly
+lower floor replaces a group of small pockets, choose the simpler floor and
+carry it clear to the wall, even when that removes more material. Preserving
+printed volume does not justify extra edges.
+
+One job is one solid object: a part that needs a second part to hold it together is
+redesigned, not covered or keyed. Fewer edges is better. Saving material is not a goal;
+no part is thinned, skeletonized or pocketed to use less of it.
+
+Features that meet — a standing boss on a face, two intersecting cuts, a sloped
+trough meeting a cross-channel, a dry island or apron meeting a wall — take their
+shared plane, bound or elevation from one named constant or helper, never from a
+second literal number. Intersecting sloped cuts terminate on a coplanar miter
+plane rather than a vertical end wall.
+
+After publishing a geometry edit, inspect close-up rendered views of every
+junction the edit created or touched alongside `geometry-lint`. `geometry-lint`
+flags micro-artifacts (`step`, `bump`, `sliver`, `thin`); close-up views catch
+clean-sided unnecessary edges (vertical stub cliffs, short aprons, misplaced
+bounds, warped quads) that whole-part views hide and numeric checks pass. Account
+for every visible edge at the junction by the functional job it performs.
+
 ## What each file shows
 
 The physical print is the part. The files answer different questions about it:
@@ -194,21 +224,6 @@ records the best observed underside and very easy snap-off in PET-GF at the
 retained −15° pose. Contact placement, release breaks and bed anchorage belong
 to the specific edge geometry; this result does not establish other features'
 finish or release. Keep each manual support's reason and scope beside its part.
-
-Fewer edges takes priority over thicker material. Prefer broad continuous faces
-and simple pocket boundaries. With equally simple boundaries, prefer thicker
-stock and greater printed volume. Add a curve, step or local recess only for
-a named fit, bearing, drainage or access requirement.
-
-A pocket near a wall extends flush to that wall. Do not leave a lip, strip or
-ledge between the pocket and the wall. When a larger pocket with a uniformly
-lower floor replaces a group of small pockets, choose the simpler floor and
-carry it clear to the wall, even when that removes more material. Preserving
-printed volume does not justify extra edges.
-
-One job is one solid object: a part that needs a second part to hold it together is
-redesigned, not covered or keyed. Fewer edges is better. Saving material is not a goal;
-no part is thinned, skeletonized or pocketed to use less of it.
 
 Every printable piece in the enclosure assembly follows **Support-removal strategy** in
 [`enclosure/enclosure/README.md`](enclosure/enclosure/README.md#support-removal-strategy).
