@@ -825,6 +825,8 @@ function showPanel(names = hiddenNames()) {
   const model = file ? modelName(file) : "";
   if (panel._model.textContent !== model) panel._model.textContent = model;
   panel._selected.hidden = !selection;
+  panel._model.hidden = !selection;
+  panel.classList.toggle("has-selection", Boolean(selection));
   if (selection) renderSelectedComponent(file);
   else panel._surfaceActions(null);
   updateHiddenRows(names);
@@ -889,7 +891,8 @@ function renderSelectedComponent(file) {
 
 function hidePanel() {
   if (!panel) return;
-  panel.classList.remove("show");
+  panel.classList.remove("show", "has-selection");
+  if (panel._model) panel._model.hidden = true;
   closeHiddenThumbnailLabel();
   panel._hiddenToggle.setAttribute("aria-expanded", "false");
   if (!state.currentGroup) updateHiddenRows([]);

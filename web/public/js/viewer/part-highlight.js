@@ -15,7 +15,8 @@ import * as sceneState from "./scene.js";
 import { markSolid } from "./feature-edges.js";
 import { state } from "./state.js";
 
-const HL = 0x35e0d0; // highlight cyan — distinct from pick-find magenta and edge select/hover
+const HL = 0x00bfff; // highlight cyan — distinct from pick-find magenta and edge select/hover
+const HL_EDGE = 0x00ecff;
 
 
 const overlay = new THREE.Group();
@@ -23,14 +24,21 @@ overlay.name = "part-highlight";
 overlay.renderOrder = 996;
 scene.add(overlay);
 
-const edgeMat = new THREE.LineBasicMaterial({ color: HL, transparent: true, opacity: 0.95, depthTest: false, depthWrite: false });
-const visibleEdgeMat = new THREE.LineBasicMaterial({ color: HL, depthWrite: false });
+const edgeMat = new THREE.LineBasicMaterial({ color: HL_EDGE, transparent: true, opacity: 0.95, depthTest: false, depthWrite: false });
+const visibleEdgeMat = new THREE.LineBasicMaterial({ color: HL_EDGE, transparent: true, opacity: 0.95, depthWrite: false });
 
 let subject = null;
 
 const fillMaterial = new THREE.MeshBasicMaterial({
-  color: HL, transparent: true, opacity: 0.16, side: THREE.DoubleSide,
+  color: HL, transparent: true, opacity: 0.2, side: THREE.DoubleSide,
   depthWrite: false, depthTest: false,
+});
+// Depth-tested front-face tint with polygon offset highlights visible solids cleanly
+// on both white plastic and dark PET-GF without bleeding through foreground parts.
+const visibleFillMaterial = new THREE.MeshBasicMaterial({
+  color: HL, transparent: true, opacity: 0.36, side: THREE.FrontSide,
+  depthWrite: false, depthTest: true, forceSinglePass: true,
+  polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
 });
 
 function clearOverlay() {
@@ -151,7 +159,7 @@ function draw() {
     for (const mesh of solids) {
       markSolid(overlay, mesh, {
         lineMaterial: subject.visibleOnly ? visibleEdgeMat : edgeMat,
-        fillMaterial: subject.visibleOnly ? null : fillMaterial,
+        fillMaterial: subject.visibleOnly ? visibleFillMaterial : fillMaterial,
         onChange: sceneState.requestCadRender,
       });
     }

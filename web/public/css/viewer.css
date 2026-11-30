@@ -769,7 +769,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.cad-workspace:where(:has(.component-panel.show .component-selection:not([hidden]))) .cad-context:where(:not(:has(.cad-crumb.show))) > .component-model-name {
+.cad-workspace:where(:has(.component-panel.show.has-selection)) .cad-context:where(:not(:has(.cad-crumb.show))) > .component-model-name {
   display: block;
 }
 .cad-wrapper > .component-panel {
