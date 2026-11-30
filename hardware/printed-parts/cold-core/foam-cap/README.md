@@ -17,14 +17,15 @@ Integral support-free watershed geometry routes all 29 above-core wet points awa
 electronics and side lanes toward the front-bottom drainage basin:
 
 - **Outboard eave ramps (`|X| = 90.2 → 97.8 mm`, flat on `Z246.0`):** Close the two
-  `8.3 mm` side lanes beneath V-A (west, `Y 286.0–461.0`, outer crest `Z250.0`) and V-K +
-  the DIGITEN soda meter (east, `Y 222.0–461.0`, outer crest `Z252.0`), maintaining
-  `0.7 mm` lateral clearance to `enclosure-back-top`'s `±98.5 mm` walls, with 45° front
-  tapers and aft tapers clearing the R12 rear corners. Each eave slopes continuously
-  inward from a `1.0 mm` outer crest land (`|X| = 96.8–97.8`) down into a 45°-chamfered
-  trough with no thin freestanding vertical outer lip or sharp inner 90° step-up. Four
-  `2.3 mm` solid dams isolate the side M5 screw counterbores from the troughs while
-  preserving full `Ø9.0 mm` vertical driver access.
+  `8.3 mm` side lanes beneath V-A (west, `Y 282.6–461.5`, outer crest `Z250.0`) and V-K +
+  the DIGITEN soda meter (east, `Y 219.0–461.5`, outer crest `Z252.0`), maintaining
+  `0.7 mm` lateral clearance to `enclosure-back-top`'s `±98.5 mm` walls, with obtuse front
+  bevels clearing `enclosure-front-top` and rear bevels fusing cleanly into the lid's
+  `R11.7` rear corners. Each eave slopes continuously inward from a `1.0 mm` outer crest
+  land (`|X| = 96.8–97.8`) down into a 45°-chamfered trough with planar end miters meeting
+  the intersecting cross-troughs and no thin freestanding vertical outer lip or sharp inner
+  90° step-up. Four `2.3 mm` solid dams isolate the side M5 screw counterbores from the
+  troughs while preserving full `Ø9.0 mm` vertical driver access.
 - **PCB cofferdam & chamfered gravity channels:** A chamfered `1.6 mm` raised berm
   (`Z253.4 → 255.0`, `3.4 mm` base tapering to a `1.0 mm` crest) along `Y 282.6–286.0` and
   `X 18.4–21.8` shields the main PCB and front-west WAGO wells, backed by a narrow-apex
