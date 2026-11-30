@@ -341,9 +341,6 @@
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step": "801b83049bee07937b20eb9f96be62e9c455ad20b6721d2be16a3f5383ba970a",
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": "554fa5d7046d7fbf5d97e7428d5d6b5f5872c133dab024dda0714c3905671afa",
     "hardware/printed-parts/enclosure/equipment-clamps/equipment-clamps-installed.step": "8bc611ff92d8e673c1538e62e2a0991a5230478cccdda3cb8aca0edaff66ba3f",
-    "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.step": "28327c220ca0e64f14eefcf0ac210d9f47a54220d2638c066ff753905ac2d68e",
-    "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.step.mesh": "9b37c01119f72e3a183696e768b478632703906f8b3cad34542cb8b41c168d6b",
-    "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.stl": "59c56e7e736f9b456fda0aca49e91b91ba421524761a691441c28e0e82180d8c",
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step": "71483ed7b5cdce12ef4834fb98ab541df4ca7c09568a862e282966da992a76bf",
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step.mesh": "5b5fb3c0fda43cce6b0c373734314ffc43a7d70eb031289705dcc8a0b911971a",
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.stl": "f3dd94fcc1c1082139286c1d8da2cf962a566394d4b3be8a548e269c82fb59c6",
@@ -3907,9 +3904,6 @@
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step": 1796001821.234322,
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": 1796010537.13209,
     "hardware/printed-parts/enclosure/equipment-clamps/equipment-clamps-installed.step": 1795290093.565653,
-    "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.step": 1796010549.397714,
-    "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.step.mesh": 1796010527.817681,
-    "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.stl": 1796010549.397714,
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step": 1794805059.108448,
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step.mesh": 1795996711.359714,
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.stl": 1794805059.108448,
@@ -5514,20 +5508,6 @@
     "hardware/printed-parts/enclosure/equipment-clamps/equipment-clamps-installed.step": {
       "commit": "a19086074cc33bb7114e57a6c7d374555da65691",
       "inputs": "c0548d9202e11c7c92d68580c5863165e1780e53f8be8033c9fee27a91410ff7",
-      "unproven": true
-    },
-    "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.step": {
-      "commit": "b9973d101194405b9ed16e0e901a66e0e48cc975",
-      "inputs": "d206a71176c5603c0c85ba54520e3cfcff33b26e30fe9a593e6b43b05215d50b",
-      "unproven": true
-    },
-    "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.step.mesh": {
-      "commit": "3a1094e4e8b7701504b31d9b31e5450407334ec6",
-      "unproven": true
-    },
-    "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.stl": {
-      "commit": "b9973d101194405b9ed16e0e901a66e0e48cc975",
-      "inputs": "d206a71176c5603c0c85ba54520e3cfcff33b26e30fe9a593e6b43b05215d50b",
       "unproven": true
     },
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step": {
