@@ -454,7 +454,6 @@ extension BLEManager {
     @discardableResult
     func readProtection() async -> Result<BridgeAnswer, BridgeError> {
         guard protectionSupportedOnLink != false else { return .failure(.needsUpdate) }
-        guard demoMode || trust == .trusted || trust == nil else { return .failure(.untrusted(.none)) }
         let generation = linkGeneration
         let answer = await request(MachineMessage.protectionRequest, [])
         guard generation == linkGeneration else { return .failure(.offline) }

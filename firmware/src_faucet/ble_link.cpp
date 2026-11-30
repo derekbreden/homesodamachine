@@ -888,7 +888,8 @@ static uint32_t lastTouchTxMs = 0;
 static bool bridgeReads(uint8_t type) {
   return type == MSG_STATUS_REQ || type == MSG_FLAVOR_QUERY || type == MSG_RATIO_QUERY ||
          type == MSG_FILL_QUERY || type == MSG_CLEAN_QUERY || type == MSG_SOUND_CFG_GET ||
-         type == MSG_PRIME_SESSION_QUERY || type == MSG_SETTING_GET;
+         type == MSG_PRIME_SESSION_QUERY || type == MSG_SETTING_GET ||
+         type == MSG_PROTECTION_REQ;
 }
 
 static bool changesMachine(uint8_t type, const uint8_t *payload, uint16_t plen) {
