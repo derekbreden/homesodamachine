@@ -1,0 +1,4 @@
+[2026-11-29 19:26:24.229554] [0x0000000202e15300] [trace]   Initializing StaticPrintConfigs
+[2026-11-29 19:26:27.685967] [0x0000000202e15300] [error]   Invalid T command (T1001).
+[2026-11-29 19:26:29.405757] [0x0000000202e15300] [error]   Invalid T command (T65535).
+[2026-11-29 19:26:29.406058] [0x0000000202e15300] [error]   Invalid T command (T65279).

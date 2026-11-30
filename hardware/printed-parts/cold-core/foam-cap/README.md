@@ -29,10 +29,10 @@ electronics and side lanes toward the front-bottom drainage basin:
   M5 #4), and shallow sloped wet-deck aprons leaving all six conduit bores on proud `Z253.4`
   dry islands.
 - **Front drain scupper:** All troughs fall monotonically (`Z251.2 → 247.2 mm`) through the
-  front-east collector basin (`X 74–88, Y 201.4–229.0`) to a single front scupper
-  (`X 51.25–54.25, Y 182.6, Z247.2`), centered between `wago-sensors` and front M5 #1 and
-  discharging down the front core face onto `enclosure-front-bottom`'s east coaxial cone
-  into the `HSM-0589` sump.
+  front-east collector basin (`X 74–88, Y 201.4–229.0`) to a single `5.0 mm`-wide front scupper
+  (`X 47.25–52.25, Y 182.6, Z247.2`), centered between `wago-sensors` and front M5 #1 (`≥ 3.2 mm`
+  solid wall on each side) and discharging down the foil-taped front core face onto
+  `enclosure-floor-liner`'s integral aft wiper lip and east coaxial cone into the `HSM-0589` sump.
 
 The PCB, pump bearing, V-B socket, junction wells and tube/cable retainers belong to
 the lid. The PCB uses integral posts with regular M3 inserts and the short screws

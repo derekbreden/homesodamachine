@@ -1,0 +1,15 @@
+{
+  "added_commanded_motion_seconds": 0.0,
+  "archive_sha256": "19282dd2f4a6c460ad16069674245f15bd1a8aff89fe7c5dfc6ec003e35c3503",
+  "changed": false,
+  "estimate_scope": "Native estimate plus the added constant-feed motion time; acceleration and fan spin-up are not simulated.",
+  "input_archive_sha256": "19282dd2f4a6c460ad16069674245f15bd1a8aff89fe7c5dfc6ec003e35c3503",
+  "members": [
+    {
+      "changed": false,
+      "input_gcode_sha256": "e8ec82b1bd821f10ed6934cca569aa2e7527128926d9be643be3be414ecd958f",
+      "member": "Metadata/plate_1.gcode",
+      "petgf_slots": []
+    }
+  ]
+}

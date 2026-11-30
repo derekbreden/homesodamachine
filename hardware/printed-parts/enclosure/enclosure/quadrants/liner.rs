@@ -46,11 +46,13 @@ pub const EAST_CONE_SLOPE: f64 = 0.054;
 pub const UNDER_COMP_CONE_R1: f64 = 131.7;
 
 /// Leak-stick PCBA (HSM-0589, `hardware/pcb/leak-stick/leak-stick.tsx`) world pose constants:
-/// board `(bx, by, bz)` maps to world `(X = 38.50 - bz, Y = 88.40 - bx, Z = STICK_ORIGIN_Z + by)`.
+/// board `(bx, by, bz)` maps to world `(X = 39.25 - bz, Y = 88.40 - bx, Z = STICK_ORIGIN_Z + by)`.
+/// Shifted +0.75 mm east toward the stationary condenser so the upper tab clears the vibrating
+/// compressor bell by ~2.00 mm while staying ~2.25 mm clear of the condenser.
 /// Bottom board edge sits on the `0.30 mm` TPU stand-offs at `Z = pocket_z + 1.02 + 0.30 = -2.88`.
-pub const STICK_BACK_X: f64 = 38.50;
+pub const STICK_BACK_X: f64 = 39.25;
 pub const STICK_THICK: f64 = 0.80;
-pub const STICK_FRONT_X: f64 = STICK_BACK_X - STICK_THICK; // 37.70
+pub const STICK_FRONT_X: f64 = STICK_BACK_X - STICK_THICK; // 38.45
 pub const STICK_ORIGIN_Y: f64 = 88.40;
 pub const STICK_ORIGIN_Z: f64 = 25.12; // -6.00 + 1.80 + 1.02 + 0.30 + 28.00
 pub const STICK_SLIP: f64 = 0.15;
@@ -263,35 +265,65 @@ pub fn floor_liner(g: &mut Graph, b: &Box) -> Shape {
         liner = g.cut(liner, &[bore_u]);
     }
 
-    // 7. Monolithic support-free TPU 90A leak-stick C-rails rising from the solid sump floor.
+    // 7. Integral 45-degree self-supporting flexible TPU aft wiper lip across the clear cold-core
+    //    front span (`X -65.5..+65.5`, clearing `core_stops` at `|X| = 66.5` by 1.0 mm). Above
+    //    `core_floor.top` (`Z +2.05`) it steps aft from `Y 182.30` to `Y 182.58` (`0.02 mm` nominal
+    //    CAD clearance to `foam-shell`, yielding ~0.09 mm soft compression against the 0.11 mm
+    //    3M 3340 foil tape) so cold-core front-face runoff from the lid scupper rides onto the
+    //    TPU basin rather than slipping into the 0.30 mm drop-in pocket clearance.
+    let core_top = b.pack.core_floor.top; // 2.05
+    let lip_y0 = core_y0 - LINER_CLEARANCE; // 182.30
+    let lip_y1 = core_y0 - 0.02;            // 182.58
+    let step_z0 = core_top + 0.10;          // 2.15
+    let step_z1 = step_z0 + (lip_y1 - lip_y0); // 2.43 (exact 45-degree self-supporting overhang)
+    let lip_top = 5.50;
+    let aft_wiper = g.yz_prism(
+        -65.5,
+        65.5,
+        vec![
+            [lip_y0 - 1.50, 0.80],
+            [lip_y0, 0.80],
+            [lip_y0, step_z0],
+            [lip_y1, step_z1],
+            [lip_y1, lip_top],
+            [lip_y1 - 0.60, lip_top],
+            [lip_y1 - 1.20, lip_top - 0.60],
+            [lip_y1 - 1.20, step_z0],
+        ],
+    );
+
+    // 8. Monolithic support-free TPU 90A leak-stick C-rails rising from the solid sump floor.
     let rails = leak_stick_rails(g, pz, sump_z);
-    g.union(liner, &[rails])
+    g.union(liner, &[aft_wiper, rails])
 }
 
-/// Monolithic support-free TPU 90A C-rails rising vertically from the liner base (`Z -4.20..+26.00`)
-/// to capture the leak-stick PCBA (`X 37.70..38.50, Y 80.40..96.40, Z -2.88..+53.12`) with a
+/// Monolithic support-free TPU 90A C-rails rising vertically from the liner base (`Z -4.20..+30.00`)
+/// to capture the leak-stick PCBA (`X 38.45..39.25, Y 80.40..96.40, Z -2.88..+53.12`) with a
 /// 0.15 mm slip fit, 13.70 mm open comb window, 0.30 mm bottom stand-off ledges at `Z -2.88`,
-/// and 45-degree top lead-in bevels. Zero sump-floor penetrations, zero overhangs, zero supports.
+/// fore/aft base buttresses, and 45-degree top lead-in bevels. Zero sump-floor penetrations,
+/// zero overhangs, zero supports.
 fn leak_stick_rails(g: &mut Graph, rail_z0: f64, sump_z: f64) -> Shape {
     let stop_z = sump_z + 0.30; // -2.88
-    let rail_z1 = 26.00;        // clears R1/R2 (Z 31.7) by 5.7 mm and tab step (Z 33.6) by 7.6 mm
+    let rail_z1 = 30.00;        // clears R1/R2 (Z 31.7) by 1.7 mm and tab step (Z 33.6) by 3.6 mm
 
     let blade_y0 = STICK_ORIGIN_Y - 8.0; // 80.40
     let blade_y1 = STICK_ORIGIN_Y + 8.0; // 96.40
 
-    let slot_x0 = STICK_FRONT_X - STICK_SLIP; // 37.55
-    let slot_x1 = STICK_BACK_X + STICK_SLIP;  // 38.65
+    let slot_x0 = STICK_FRONT_X - STICK_SLIP; // 38.30
+    let slot_x1 = STICK_BACK_X + STICK_SLIP;  // 39.40
     let slot_y0 = blade_y0 - STICK_SLIP;      // 80.25
     let slot_y1 = blade_y1 + STICK_SLIP;      // 96.55
 
-    let wall = 1.50; // 2-3 fused 0.6 mm nozzle walls
-    let lip = 1.30;  // 2 clean 0.6 mm nozzle walls; window Y 81.55..95.25 (13.70 mm, 1.65 mm clear of comb)
-    let outer_x0 = slot_x0 - wall; // 36.05 (clears compressor X 33.9 by 2.15 mm)
-    let outer_x1 = slot_x1 + wall; // 40.15 (clears condenser X 41.50 by 1.35 mm)
-    let outer_y0 = slot_y0 - wall; // 78.75
-    let outer_y1 = slot_y1 + wall; // 98.05
-    let win_y0 = slot_y0 + lip;    // 81.55
-    let win_y1 = slot_y1 - lip;    // 95.25
+    let west_wall = 1.80; // 3 fused 0.6 mm nozzle walls facing the compressor
+    let east_wall = 1.20; // 2 fused 0.6 mm nozzle walls facing the stationary condenser
+    let y_wall = 1.80;    // 3 fused 0.6 mm nozzle walls for fore/aft bending stiffness
+    let lip = 1.30;       // 2 clean 0.6 mm nozzle walls; window Y 81.55..95.25 (13.70 mm, 1.65 mm clear of comb)
+    let outer_x0 = slot_x0 - west_wall; // 36.50 (clears compressor X 33.9 by 2.60 mm)
+    let outer_x1 = slot_x1 + east_wall; // 40.60 (clears condenser X 41.50 by 0.90 mm)
+    let outer_y0 = slot_y0 - y_wall;    // 78.45
+    let outer_y1 = slot_y1 + y_wall;    // 98.35
+    let win_y0 = slot_y0 + lip;         // 81.55
+    let win_y1 = slot_y1 - lip;         // 95.25
 
     let fore_back = g.box_([outer_x0, outer_x1, outer_y0, slot_y0, rail_z0, rail_z1]);
     let fore_east = g.box_([slot_x1, outer_x1, slot_y0, win_y0, rail_z0, rail_z1]);
@@ -303,9 +335,37 @@ fn leak_stick_rails(g: &mut Graph, rail_z0: f64, sump_z: f64) -> Shape {
     let aft_west = g.box_([outer_x0, slot_x0, win_y1, slot_y1, rail_z0, rail_z1]);
     let aft_stop = g.box_([slot_x0, slot_x1, win_y1, slot_y1, rail_z0, stop_z]);
 
+    // Fore and aft base buttresses along the open Y aisle to stiffen Shore 90A rail roots.
+    let butt_len = 4.00;
+    let butt_z1 = 10.00;
+    let butt_toe_z = sump_z + 1.00;
+    let fore_butt = g.yz_prism(
+        outer_x0,
+        outer_x1,
+        vec![
+            [outer_y0 - butt_len, rail_z0],
+            [outer_y0, rail_z0],
+            [outer_y0, butt_z1],
+            [outer_y0 - butt_len, butt_toe_z],
+        ],
+    );
+    let aft_butt = g.yz_prism(
+        outer_x0,
+        outer_x1,
+        vec![
+            [outer_y1, rail_z0],
+            [outer_y1 + butt_len, rail_z0],
+            [outer_y1 + butt_len, butt_toe_z],
+            [outer_y1, butt_z1],
+        ],
+    );
+
     let rails_raw = g.union(
         fore_back,
-        &[fore_east, fore_west, fore_stop, aft_back, aft_east, aft_west, aft_stop],
+        &[
+            fore_east, fore_west, fore_stop, aft_back, aft_east, aft_west, aft_stop, fore_butt,
+            aft_butt,
+        ],
     );
 
     let bev_h = 1.20;

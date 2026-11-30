@@ -682,7 +682,7 @@ fn slope_x(y: [f64; 2], x0: f64, z0: f64, x1: f64, z1: f64, z_top: f64) -> Resul
 /// cap's native frame: outboard east/west gutter wings (`|X| = 90.2 -> 97.8`, flat on `Z246.0`),
 /// side M5 counterbore dams, a 2.5 mm PCB cofferdam curb, monotonically sloped recessed channels
 /// and wet-deck aprons leaving every conduit bore on a dry `Z253.4` island, discharging through
-/// one front scupper (`X51.25..54.25, Y182.6, Z247.2`) onto the front-bottom watershed basin.
+/// one front scupper (`X47.25..52.25, Y182.6, Z247.2`) onto the front-bottom watershed basin.
 fn apply_watershed(body: Solid, h: f64) -> Result<Solid> {
     let t = world_to_cap();
     let z_top = cap_face_z();
@@ -755,9 +755,9 @@ fn apply_watershed(body: Solid, h: f64) -> Result<Solid> {
 
     let east_turn = slope_x([223.4, 229.0], 74.0, 247.50, 92.0, 247.55, z_cut_top)?;
     let collector_basin = slope_y([74.0, 88.0], 201.4, 247.30, 229.0, 247.55, z_cut_top)?;
-    let front_cross = slope_x([201.4, 205.0], 51.25, 247.25, 75.0, 247.32, z_cut_top)?;
-    // Front scupper runs between wago-sensors (X44.05) and M5 #1 (X55.50).
-    let front_scupper = slope_y([51.25, 54.25], 182.0, 247.20, 205.0, 247.25, z_cut_top)?;
+    let front_cross = slope_x([201.4, 205.0], 47.25, 247.25, 75.0, 247.32, z_cut_top)?;
+    // Front scupper centered between wago-sensors (X44.05) and M5 #1 (X55.50), leaving >=3.2 mm solid wall on both sides.
+    let front_scupper = slope_y([47.25, 52.25], 182.0, 247.20, 205.0, 247.25, z_cut_top)?;
 
     // 4. Shallow sloped wet-deck aprons keeping all conduit bores and side M5 bosses on proud
     //    Z253.4 dry islands so water runs away from passages.

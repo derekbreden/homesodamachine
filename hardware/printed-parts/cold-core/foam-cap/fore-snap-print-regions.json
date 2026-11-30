@@ -5,12 +5,12 @@
   },
   "native_artifact_sha256": {
     "foam-cap-lid-top": {
-      ".step": "a88d4e280f48db57cf33655fdc0bdffdff14bd5cc94f9966652d9d2563bb5b7c",
-      ".stl": "135989100f89723a03f4b9f34d4d05510cec8af06cb2a27a020c0cd51f68cb0b"
+      ".step": "c3b392ec7bab026baff29c5bb80956bd2a03c70e8a366c5fb3fcb7c304e59597",
+      ".stl": "bdf6a438f45b2274b761759e31c2f72d3b567320ff4d798ee2df56736e503c06"
     },
     "foam-shell": {
-      ".step": "f5b952c44b9840623f3e3aa7a189c9097015403c0958fc0afe0032370d7ece7f",
-      ".stl": "d49ee83032818f3b166ab666f1e0f5fd661b4f8c60ed6ca100f4f718bcc4e4b1"
+      ".step": "4b33ee2e675461eb26be6c0f0a4d628eb37d970f2a805a44b77b63302fb0eb94",
+      ".stl": "d530089d0320dfb733857b63bc3a862565db904a0377bc8c5904f813a538f120"
     }
   },
   "part_process_overrides": {},
@@ -110,7 +110,7 @@
           -8.199993896484365,
           20.63200344067274,
           4.400000000000006,
-          26.705602753207927
+          28.955602753207927
         ],
         "machine_bounds_mm": [
           107.02707240066505,
@@ -118,7 +118,7 @@
           -8.199993896484365,
           20.63200344067274,
           4.400000000000006,
-          26.705602753207927
+          28.955602753207927
         ],
         "name": "V-A feed clip and lid root",
         "sparse_infill_density": "100%",
@@ -129,36 +129,36 @@
           201.69493820991121,
           216.77292759933496,
           250.4,
-          272.7056027532079
+          274.9556027532079
         ]
       },
       {
         "applied_source_bounds_mm": [
-          -85.49902293030306,
-          -78.45709053903425,
-          -87.41858621998516,
-          -75.91295204240522,
+          -85.7312928390142,
+          -78.69188004265249,
+          -87.43490040105254,
+          -75.930610106816,
           4.400000000000006,
-          25.63205307098633
+          25.167929813059118
         ],
         "machine_bounds_mm": [
-          -85.49902293030306,
-          -78.45709053903425,
-          -87.41858621998516,
-          -75.91295204240522,
+          -85.7312928390142,
+          -78.69188004265249,
+          -87.43490040105254,
+          -75.930610106816,
           4.400000000000006,
-          25.63205307098633
+          25.167929813059118
         ],
         "name": "Pump discharge clip and lid root",
         "sparse_infill_density": "100%",
         "sparse_infill_pattern": "zig-zag",
         "world_bounds_mm": [
-          -87.41858621998516,
-          -75.91295204240522,
-          402.25709053903427,
-          409.29902293030307,
+          -87.43490040105254,
+          -75.930610106816,
+          402.4918800426525,
+          409.5312928390142,
           250.4,
-          271.63205307098633
+          271.1679298130591
         ]
       },
       {
@@ -167,16 +167,16 @@
           -61.01805044206617,
           -49.942610544386504,
           -44.5406105443865,
-          2.189346931498932,
-          36.029346931498935
+          1.339346931498909,
+          35.17934693149891
         ],
         "machine_bounds_mm": [
           -122.01805044206617,
           -61.01805044206617,
           -49.942610544386504,
           -44.5406105443865,
-          2.189346931498932,
-          36.029346931498935
+          1.339346931498909,
+          35.17934693149891
         ],
         "name": "Pump west catch and lid root",
         "sparse_infill_density": "100%",
@@ -188,16 +188,16 @@
           -61.01805044206617,
           14.177750873597057,
           19.579750873597057,
-          2.189346931498932,
-          36.029346931498935
+          1.339346931498909,
+          35.17934693149891
         ],
         "machine_bounds_mm": [
           -122.01805044206617,
           -61.01805044206617,
           14.177750873597057,
           19.579750873597057,
-          2.189346931498932,
-          36.029346931498935
+          1.339346931498909,
+          35.17934693149891
         ],
         "name": "Pump east catch and lid root",
         "sparse_infill_density": "100%",
@@ -715,7 +715,7 @@
   "scope": "Solid infill through the pump catches, tube seats, casing screw hosts and bearings, and PCB insert posts. Keep supports outside the motor-cap pockets, V-B post sockets and open-top WAGO wells.",
   "source_sha256": {
     "hardware/cold-core-layout/layout/cap.rs": "d095bb82bd1bdc5163b87127323b8dcd1b8676cbc58abc91498d86a0919790a4",
-    "hardware/manifold-layout/above-core.json": "975f6403cfb6acdee900ffc5ff0927bbfdc9c8423af26f70264f6bc9555f0566",
+    "hardware/manifold-layout/above-core.json": "d83d7e1af9ad6d4fc1165297867ef0991fe4d068f385648ae856508bff7385e6",
     "hardware/printed-parts/cold-core/foam-cap/numbers/clips.rs": "aad4a6211b8cf82180a93169d9765251cb9a0f50162f2596c6dae15a63f76fdf",
     "hardware/printed-parts/cold-core/foam-cap/numbers/deck.rs": "db1643812b547b81a2be6f6c97b5033780d073860b966547cf0fc124e138c9d8",
     "hardware/printed-parts/cold-core/foam-cap/numbers/design.rs": "6f8aac00c5799dd6f20b87d1d0499f1c27baed901b22190e56eb552678b3f4f6",
@@ -723,7 +723,7 @@
     "hardware/printed-parts/cold-core/foam-cap/numbers/pump.rs": "854591136207c0761f2fc4dfc11f5ff3fa0fe8e7d37760cf29de708d2ae6c950",
     "hardware/printed-parts/cold-core/foam-cap/numbers/reservoir_a.rs": "0f34adc0acc449d45c526b24c53d6605aa403ac9332d39bb1611c68da4e0bb57",
     "hardware/printed-parts/cold-core/foam-cap/numbers/valve.rs": "83f50b467abb4fca2b19898760f29e47ace09b819a5beec7f38a46dfdb10539c",
-    "hardware/printed-parts/cold-core/foam-cap/numbers/wells.rs": "62b9957ee30118acaced270871269a6defe85e98937197bc2bfbdd62902492c3",
+    "hardware/printed-parts/cold-core/foam-cap/numbers/wells.rs": "7ea4a02de35cc5f6b5224f84bfeec852105d80c28580a15c8d8adb1ac55e8b28",
     "hardware/printed-parts/cold-core/foam-cap/print_regions.rs": "c4a0190078949e7662b96fc11f5adcde1f5a26e74b6f8b64478abcddb22448b2",
     "hardware/printed-parts/cold-core/interface/lib.rs": "bca1c72c4a4cf6d6ccc1c4c9cce5276acf036e47416b3b435de3b008d2639cf0",
     "hardware/printed-parts/enclosure/enclosure/numbers/equipment_snap.rs": "c98834c147f47899669d521844566721961f524ac445992d5b3474549ec1197c",
@@ -731,7 +731,7 @@
     "hardware/printed-parts/enclosure/enclosure/numbers/shell.rs": "225cc3b273dafd90374131982909398a8e48594f7c4505ed65ea210d4637e20f",
     "hardware/printed-parts/valve-seat/numbers.rs": "b9beaf21e5f4ca81fc087fd921e64ea87babc7d2ab634e8df4a33ddabd7937ca"
   },
-  "source_stl_sha256": "135989100f89723a03f4b9f34d4d05510cec8af06cb2a27a020c0cd51f68cb0b",
+  "source_stl_sha256": "bdf6a438f45b2274b761759e31c2f72d3b567320ff4d798ee2df56736e503c06",
   "support_free_regions": [
     {
       "bounds_source_mm": [
@@ -739,8 +739,8 @@
         -64.01805044206617,
         -56.7606105443865,
         -47.5406105443865,
-        5.189346931498932,
-        36.029346931498935
+        4.339346931498909,
+        35.17934693149891
       ],
       "name": "Pump west catch pocket",
       "reason": "The retaining shoulder grows at 45 degrees from continuous stock. The guide and release slot print clear."
@@ -751,8 +751,8 @@
         -64.01805044206617,
         17.177750873597056,
         26.397750873597055,
-        5.189346931498932,
-        36.029346931498935
+        4.339346931498909,
+        35.17934693149891
       ],
       "name": "Pump east catch pocket",
       "reason": "The retaining shoulder grows at 45 degrees from continuous stock. The guide and release slot print clear."
@@ -809,16 +809,16 @@
       "blocking_bounds_source_mm": [
         126.70000000000002,
         134.90000000000003,
-        28.15,
-        46.85,
+        22.15,
+        40.85,
         10.399999999999977,
         20.849999999999966
       ],
       "bounds_source_mm": [
         126.70000000000002,
         134.90000000000003,
-        28.15,
-        46.85,
+        22.15,
+        40.85,
         10.399999999999977,
         19.849999999999966
       ],
@@ -867,16 +867,16 @@
     },
     {
       "blocking_bounds_source_mm": [
-        48.69999999999999,
-        56.89999999999998,
+        45.69999999999999,
+        53.89999999999998,
         59.15,
         77.85,
         10.399999999999977,
         20.849999999999966
       ],
       "bounds_source_mm": [
-        48.69999999999999,
-        56.89999999999998,
+        45.69999999999999,
+        53.89999999999998,
         59.15,
         77.85,
         10.399999999999977,

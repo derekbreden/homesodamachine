@@ -1,27 +1,27 @@
 {
-  "archive": "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-488b9c76/2026-11-29-floor-liner-mark2-488b9c76.gcode.3mf",
-  "archive_sha256": "d11403e4dce9af13758c2b98a893aeebb787de68efe89185dc8a57ccdced4b0b",
+  "archive": "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-4fa61e9e/2026-11-29-floor-liner-mark2-4fa61e9e.gcode.3mf",
+  "archive_sha256": "19282dd2f4a6c460ad16069674245f15bd1a8aff89fe7c5dfc6ec003e35c3503",
   "bed_type": "Engineering Plate",
   "brim_allowance_mm": 0.0,
   "connection_key": "Mark2",
   "cooling_recovery": {
     "added_commanded_motion_seconds": 0.0,
-    "archive_sha256": "d11403e4dce9af13758c2b98a893aeebb787de68efe89185dc8a57ccdced4b0b",
+    "archive_sha256": "19282dd2f4a6c460ad16069674245f15bd1a8aff89fe7c5dfc6ec003e35c3503",
     "changed": false,
     "estimate_scope": "Native estimate plus the added constant-feed motion time; acceleration and fan spin-up are not simulated.",
-    "input_archive_sha256": "d11403e4dce9af13758c2b98a893aeebb787de68efe89185dc8a57ccdced4b0b",
+    "input_archive_sha256": "19282dd2f4a6c460ad16069674245f15bd1a8aff89fe7c5dfc6ec003e35c3503",
     "members": [
       {
         "changed": false,
-        "input_gcode_sha256": "2bd68078052b68a4278ae14008e786b4f9b7f702b069a93826a275bfca0ccd53",
+        "input_gcode_sha256": "e8ec82b1bd821f10ed6934cca569aa2e7527128926d9be643be3be414ecd958f",
         "member": "Metadata/plate_1.gcode",
         "petgf_slots": []
       }
     ]
   },
   "emitted_textured_trim_mm": 0.0,
-  "estimated_seconds": 42396.46875,
-  "gcode_sha256": "2bd68078052b68a4278ae14008e786b4f9b7f702b069a93826a275bfca0ccd53",
+  "estimated_seconds": 42754.62109375,
+  "gcode_sha256": "e8ec82b1bd821f10ed6934cca569aa2e7527128926d9be643be3be414ecd958f",
   "material": "Bambu TPU 90A, black",
   "nozzle": {
     "diameter_mm": 0.6,
@@ -55,11 +55,11 @@
         "bodies": 1,
         "boundary_edges": 0,
         "closed_oriented_single_body": true,
-        "edges": 13257,
+        "edges": 13269,
         "inconsistent_edges": 0,
         "nonmanifold_edges": 0
       },
-      "facets": 8838,
+      "facets": 8846,
       "features": [],
       "fins": [],
       "identify_id": 1901,
@@ -70,14 +70,14 @@
       "object_settings": {},
       "plate_bounds_mm": [
         [
-          91.99999856948853,
+          91.85999917984009,
           61.80000305175781,
           0.0
         ],
         [
-          263.0000014305115,
+          263.1400008201599,
           258.1999969482422,
-          30.199999809265137
+          34.19999980926514
         ]
       ],
       "pose": null,
@@ -103,17 +103,17 @@
       "seam_enforcer": null,
       "source_center_mm": [
         0.0,
-        96.80000162124634,
-        10.900000095367432
+        96.94000101089478,
+        12.900000095367432
       ],
-      "step_sha256": "46c2b3a9e808b99a81537858dc518b8d0838e7cbbc02a9425fa8ea08f32f8596",
+      "step_sha256": "df4b7063c963e0dc0dceed82d3a42ea8de4f3ee0305ffbb30856ac5f2cc02ebc",
       "stl": "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.stl",
-      "stl_sha256": "172eb510ceee0d26f42a09053f660dbe2cfa32d951c273ccb5a7ba905abbd5ed",
+      "stl_sha256": "e853f468b2e3e465bd11d4bc1f829b32276110c9ed03832946c336d3038587b6",
       "support_free_regions": [],
       "translation_mm": [
         177.5,
         160.0,
-        15.099999904632568
+        17.09999990463257
       ],
       "verify_spans": [],
       "yaw_degrees": 90.0
@@ -123,7 +123,7 @@
   "piece": "floor-liner",
   "plate_border_mm": 20.0,
   "plate_offset_mm": null,
-  "prepared_utc": "2026-11-30T00:26:23+00:00",
+  "prepared_utc": "2026-11-30T01:26:18+00:00",
   "printer": "Mark2",
   "profile": "hardware/printed-parts/prototype-gaskets-2026-10-08/white90-faucet/2026-10-08-faucet-counter-gasket-white-tpu90a-right06-engineering-mark2.profile.json",
   "profile_changes": {
@@ -147,8 +147,8 @@
     }
   },
   "profile_sha256": "d761cd99c5f2b838bc460cec8b6aa630d4224147493066f104c2dc301c59d714",
-  "project": "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-488b9c76/2026-11-29-floor-liner-mark2-488b9c76.3mf",
-  "project_sha256": "8dafa0882e5663a2dbde2128ff127037b2a2bc36f2d2cfbbfc04174882b7b587",
+  "project": "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-4fa61e9e/2026-11-29-floor-liner-mark2-4fa61e9e.3mf",
+  "project_sha256": "e6aee937e1e1830806843d5358d2506989f5a309530c26c2ec72d30d7bffe734",
   "requested_z_trim_mm": 0.0,
   "settings_changes": {
     "brim_type": {
@@ -187,7 +187,7 @@
     }
   },
   "settings_sha256": "7d41cc4c7d3123efc48335f257f9a38e4ba9b0517f40d3dc36dcc2130044ae97",
-  "show_faces": "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-488b9c76/show-faces.npz",
+  "show_faces": "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-4fa61e9e/show-faces.npz",
   "sliced": true,
   "slicer_warnings": [],
   "spec": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",

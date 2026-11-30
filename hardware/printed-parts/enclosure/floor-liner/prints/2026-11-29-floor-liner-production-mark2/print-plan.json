@@ -5,8 +5,8 @@
   "printer": "Mark2",
   "connection_key": "Mark2",
   "status": "prepared",
-  "prepared_utc": "2026-11-30T00:26:23+00:00",
-  "source_revision": "145d3c307c43309d2c1741cb8136ecb52c3ef4e3",
+  "prepared_utc": "2026-11-30T01:26:18+00:00",
+  "source_revision": "9ee29effdd0ed76cb19a380e7a397f587e2c6c8d",
   "material": "Bambu TPU 90A, black",
   "nozzle": {
     "diameter_mm": 0.6,
@@ -28,22 +28,22 @@
   "profile": "hardware/printed-parts/prototype-gaskets-2026-10-08/white90-faucet/2026-10-08-faucet-counter-gasket-white-tpu90a-right06-engineering-mark2.profile.json",
   "profile_sha256": "d761cd99c5f2b838bc460cec8b6aa630d4224147493066f104c2dc301c59d714",
   "source_stl": "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.stl",
-  "source_stl_sha256": "172eb510ceee0d26f42a09053f660dbe2cfa32d951c273ccb5a7ba905abbd5ed",
+  "source_stl_sha256": "e853f468b2e3e465bd11d4bc1f829b32276110c9ed03832946c336d3038587b6",
   "source_fine_archive": "hardware/printed-parts/enclosure/floor-liner/enclosure-floor-liner.step.npz",
-  "source_fine_archive_sha256": "f3556772ad6193dbbaf2e00f5a5cce217d04c0f2b9b3ec7f364ab307bfa3aabe",
-  "archive": "2026-11-29-floor-liner-mark2-488b9c76/2026-11-29-floor-liner-mark2-488b9c76.gcode.3mf",
-  "archive_sha256": "d11403e4dce9af13758c2b98a893aeebb787de68efe89185dc8a57ccdced4b0b",
-  "gcode_sha256": "2bd68078052b68a4278ae14008e786b4f9b7f702b069a93826a275bfca0ccd53",
-  "project": "2026-11-29-floor-liner-mark2-488b9c76/2026-11-29-floor-liner-mark2-488b9c76.3mf",
-  "project_sha256": "8dafa0882e5663a2dbde2128ff127037b2a2bc36f2d2cfbbfc04174882b7b587",
-  "preparation": "2026-11-29-floor-liner-mark2-488b9c76/preparation.json",
-  "native_review": "2026-11-29-floor-liner-mark2-488b9c76/review.json",
+  "source_fine_archive_sha256": "67777025a851343fa7d83b3f9fa866480e9c24a060a6193d7f350733d82efc89",
+  "archive": "2026-11-29-floor-liner-mark2-4fa61e9e/2026-11-29-floor-liner-mark2-4fa61e9e.gcode.3mf",
+  "archive_sha256": "19282dd2f4a6c460ad16069674245f15bd1a8aff89fe7c5dfc6ec003e35c3503",
+  "gcode_sha256": "e8ec82b1bd821f10ed6934cca569aa2e7527128926d9be643be3be414ecd958f",
+  "project": "2026-11-29-floor-liner-mark2-4fa61e9e/2026-11-29-floor-liner-mark2-4fa61e9e.3mf",
+  "project_sha256": "e6aee937e1e1830806843d5358d2506989f5a309530c26c2ec72d30d7bffe734",
+  "preparation": "2026-11-29-floor-liner-mark2-4fa61e9e/preparation.json",
+  "native_review": "2026-11-29-floor-liner-mark2-4fa61e9e/review.json",
   "support_audits": [
-    "2026-11-29-floor-liner-mark2-488b9c76/support-audit-1901.json"
+    "2026-11-29-floor-liner-mark2-4fa61e9e/support-audit-1901.json"
   ],
-  "layers": 167,
-  "estimated_seconds": 42396.46875,
-  "minimum_bead_bed_margin_mm": 61.507570999999984,
+  "layers": 189,
+  "estimated_seconds": 42754.62109375,
+  "minimum_bead_bed_margin_mm": 61.51999599999999,
   "native_slicer_warnings": [],
   "project_source_mesh_checks": [
     {
@@ -59,22 +59,23 @@
       },
       "placed_bounds_mm": [
         [
-          91.999998569,
+          91.85999918,
           61.800003051999994,
           0
         ],
         [
-          263.000001431,
+          263.14000082,
           258.19999694800003,
-          30.19999981
+          34.19999981
         ]
       ],
       "seam_painted_facets": 0,
       "source_comparison": "source triangles in order",
       "source_sha256_matches": true,
-      "vertices": 4413
+      "vertices": 4417
     }
   ],
-  "replay_sha256": "b29771b39ccc6d73e389c9f13abcc7b3e2ffec31feebfc0d420994c48cd0b16f",
-  "replay": "print-playbacks/b29771b39ccc6d73e389c9f13abcc7b3e2ffec31feebfc0d420994c48cd0b16f.json.gz"
+  "replay_sha256": "aecc18e51c0868bd1e5fc19a0acec21e1a5d16fd65e632e85943c55d9605e913",
+  "replay": "print-playbacks/aecc18e51c0868bd1e5fc19a0acec21e1a5d16fd65e632e85943c55d9605e913.json.gz",
+  "replaced_replay_sha256": "b29771b39ccc6d73e389c9f13abcc7b3e2ffec31feebfc0d420994c48cd0b16f"
 }

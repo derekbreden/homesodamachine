@@ -30,20 +30,20 @@
       },
       "placed_bounds_mm": [
         [
-          91.999998569,
+          91.85999918,
           61.800003051999994,
           0.0
         ],
         [
-          263.000001431,
+          263.14000082,
           258.19999694800003,
-          30.19999981
+          34.19999981
         ]
       ],
       "seam_painted_facets": 0,
       "source_comparison": "source triangles in order",
       "source_sha256_matches": true,
-      "vertices": 4413
+      "vertices": 4417
     }
   ],
   "pass": true,

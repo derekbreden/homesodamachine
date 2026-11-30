@@ -290,7 +290,7 @@ fn guide(
                 let x_rise = -87.5 + n * PITCH;
                 let y_rise = 183.5;
                 let y_cross = 175.0;
-                let x_aisle = 36.8;
+                let x_aisle = 37.55;
                 let z_low = 65.7 + n * PITCH;
                 return Ok(vec![
                     [p[0], p[1], z_top],
@@ -358,7 +358,7 @@ fn guide(
             let x_rise = -89.35;
             let y_rise = 185.35 - n * PITCH;
             let y_cross = 175.0;
-            let x_aisle = 36.8;
+            let x_aisle = 37.55;
             let z_low = 62.0 + n * PITCH;
             Ok(vec![
                 [p[0], p[1], z_top],

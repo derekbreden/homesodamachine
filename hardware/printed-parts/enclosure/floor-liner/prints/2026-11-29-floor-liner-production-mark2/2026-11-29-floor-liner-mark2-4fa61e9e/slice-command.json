@@ -1,0 +1,14 @@
+[
+  "/Applications/BambuStudio.app/Contents/MacOS/BambuStudio",
+  "--slice",
+  "0",
+  "--arrange",
+  "0",
+  "--orient",
+  "0",
+  "--outputdir",
+  "/Users/derekbredensteiner/Developer/homesodamachine/.cache/prints/trial/2026-11-29-floor-liner-mark2-4fa61e9e/native",
+  "--export-3mf",
+  "2026-11-29-floor-liner-mark2-4fa61e9e.gcode.3mf",
+  "/Users/derekbredensteiner/Developer/homesodamachine/.cache/prints/trial/2026-11-29-floor-liner-mark2-4fa61e9e/2026-11-29-floor-liner-mark2-4fa61e9e.3mf"
+]

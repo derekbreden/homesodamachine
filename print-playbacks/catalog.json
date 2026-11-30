@@ -30,19 +30,19 @@
   },
   "HSM-0020": {
     "title": "Cold-core equipment lid · Mark1 print plan",
-    "sha256": "457ee7652c6854e3d118a9550f0fe8746f6413e48a4635174bae4bb9e7c6634a",
-    "slice": "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-29-watershed-lid-mark1/2026-11-29-foam-cap-lid-top-mark1-8df4dae5-textured-pei/2026-11-29-foam-cap-lid-top-mark1-8df4dae5-textured-pei.gcode.3mf",
+    "sha256": "f827a3a0c45a3511ee3ddc3d14df9425ff15b515e1de567ab9a0fd7d523581b1",
+    "slice": "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-29-lid-clearance-mark1/2026-11-29-foam-cap-lid-top-mark1-ab3417de-textured-pei/2026-11-29-foam-cap-lid-top-mark1-ab3417de-textured-pei.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "foam-cap-lid-top",
-    "recipe_sha256": "9792e7b008073551de545c123bbfdfea074540ce947b457c072d107aac2a6b40",
-    "project_sha256": "72f5f1123f0d685b0ff6c7af930e388ac91e506b939cdc9515eddd04347a061f",
-    "archive_sha256": "1e28a3155bf2871fe79d6c0e714b2f4b5eee0391d193d63ed5f6cbf349d2b994",
-    "gcode_sha256": "f28c98803f9ce62635daed5b422da47f15e6ad3208f4d7f9c5a1bc0ecd2e95c3",
+    "recipe_sha256": "52a473eb2838176a8dc906245f1a6d53b9555bc6ea8214dae3c1b6a3270b1b40",
+    "project_sha256": "73860fa3966cd517aabb8424b4220948aa548d1e35f4cc0b88783188f1556cde",
+    "archive_sha256": "a976e1a6e3cb06120dca4ef63e500c01599add17ae7ab12291ab930794654191",
+    "gcode_sha256": "5876927a5b7cfa7a7abab59deea36e05d3612be72750f95690398d606cb8aead",
     "kind": "plan",
     "layers": 224,
-    "recipe_commit": "f424b6793965bead1b81ab0c1919328f6b75b2b5",
-    "model_sha256": "135989100f89723a03f4b9f34d4d05510cec8af06cb2a27a020c0cd51f68cb0b",
+    "recipe_commit": "9ee29effdd0ed76cb19a380e7a397f587e2c6c8d",
+    "model_sha256": "bdf6a438f45b2274b761759e31c2f72d3b567320ff4d798ee2df56736e503c06",
     "process": {
       "Material": "Polymaker Fiberon PET-GF15, black",
       "Printer": "Mark1",
@@ -60,7 +60,7 @@
       "Filament bridge speed": "15 mm/s",
       "Support contact": "Automatic trees under exterior overhangs. The two pump catches and the four blind V-B post sockets print clear.",
       "WAGO pockets": "Four upward-facing 8.20 × 18.70 mm wells, open from the printed floor to the rim.",
-      "Watershed drainage": "Integral east/west outboard gutter wings (|X| 97.8 mm), 2.5 mm PCB cofferdam, sloped channels and front scupper (X 51.25..54.25, Y 182.6).",
+      "Watershed drainage": "Integral east/west outboard gutter wings (|X| 97.8 mm), 2.5 mm PCB cofferdam, sloped channels and 5.0 mm front scupper (X 47.25..52.25, Y 182.6).",
       "Cooling": "70% part fan on external bridges and overhangs only; internal top-shell bridges over sparse infill print fan-off up to 50 mm/s (≤ 12 mm³/s).",
       "First layer Z trim": "+0.04 mm added on textured PEI. The native plate command is G29.1 Z0.02."
     }
@@ -2030,17 +2030,17 @@
   },
   "HSM-0590": {
     "title": "Front-bay TPU floor basin liner · Mark2 print plan",
-    "sha256": "b29771b39ccc6d73e389c9f13abcc7b3e2ffec31feebfc0d420994c48cd0b16f",
-    "slice": "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-488b9c76/2026-11-29-floor-liner-mark2-488b9c76.gcode.3mf",
+    "sha256": "aecc18e51c0868bd1e5fc19a0acec21e1a5d16fd65e632e85943c55d9605e913",
+    "slice": "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-4fa61e9e/2026-11-29-floor-liner-mark2-4fa61e9e.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "floor-liner",
     "recipe_sha256": "52a473eb2838176a8dc906245f1a6d53b9555bc6ea8214dae3c1b6a3270b1b40",
-    "project_sha256": "8dafa0882e5663a2dbde2128ff127037b2a2bc36f2d2cfbbfc04174882b7b587",
-    "archive_sha256": "d11403e4dce9af13758c2b98a893aeebb787de68efe89185dc8a57ccdced4b0b",
-    "gcode_sha256": "2bd68078052b68a4278ae14008e786b4f9b7f702b069a93826a275bfca0ccd53",
+    "project_sha256": "e6aee937e1e1830806843d5358d2506989f5a309530c26c2ec72d30d7bffe734",
+    "archive_sha256": "19282dd2f4a6c460ad16069674245f15bd1a8aff89fe7c5dfc6ec003e35c3503",
+    "gcode_sha256": "e8ec82b1bd821f10ed6934cca569aa2e7527128926d9be643be3be414ecd958f",
     "kind": "plan",
-    "layers": 167,
+    "layers": 189,
     "process": {
       "Printer": "Mark2",
       "Nozzle": "Right 0.6 mm Standard",
@@ -2053,7 +2053,7 @@
       "Brim": "None",
       "Supports": "None in emitted slice"
     },
-    "model_sha256": "172eb510ceee0d26f42a09053f660dbe2cfa32d951c273ccb5a7ba905abbd5ed",
-    "recipe_commit": "145d3c307c43309d2c1741cb8136ecb52c3ef4e3"
+    "model_sha256": "e853f468b2e3e465bd11d4bc1f829b32276110c9ed03832946c336d3038587b6",
+    "recipe_commit": "9ee29effdd0ed76cb19a380e7a397f587e2c6c8d"
   }
 }

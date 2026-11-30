@@ -53,8 +53,8 @@
     "scope": "machine",
     "material": "HSM-0590",
     "filament": "TPU",
-    "detail": "Mark2 · 100%-solid Bambu TPU 90A · five-layer sump, four post-sealing collars and monolithic leak-stick C-rails · zero supports",
-    "download": "/print-archive/fc0cae189b259226e5068188b9d7d2f91a0b3ce2/enclosure-floor-liner.3mf",
+    "detail": "Mark2 · 100%-solid Bambu TPU 90A · five-layer sump, aft cold-core wiper lip, four post-sealing collars and buttressed leak-stick C-rails · zero supports",
+    "download": "/print-archive/2c5d70bc50b750d14802b9c4d480750fba4e05ef/enclosure-floor-liner.3mf",
     "thumbnail": "/parts/plates/floor-liner.webp",
     "href": "/parts#material:HSM-0590?view=print",
     "parts": [
@@ -177,7 +177,7 @@
     "detail": "Mark1 or Mark2 \u00b7 PET-GF \u00b7 watershed gutter wings, PCB cofferdam, front drain scupper, four top-loading 221-413 wells and peaked V-B valve sockets",
     "thumbnail": "/parts/plates/foam-cap-lid-top.webp",
     "href": "/parts#material:HSM-0020?view=print",
-    "download": "/print-archive/6ff7f6240258b6c7c58f67ed84efa9982ee41369/cold-core-equipment-lid-mark1.3mf",
+    "download": "/print-archive/e746387dcaad930e3dc11b98d45110a7757bcd69/cold-core-equipment-lid-mark1.3mf",
     "parts": [
       {
         "label": "Cold-core equipment lid",
@@ -188,7 +188,7 @@
       {
         "label": "Equipment lid on Mark2 \u00b7 sliced 3MF",
         "material": "HSM-0020",
-        "href": "/print-archive/9614222bf108a7d1a47c4c1df30a691ccb0a0781/cold-core-equipment-lid-mark2.gcode.3mf"
+        "href": "/print-archive/512f5d8b9f1a9b1d85877f79ad90c70a58c11625/cold-core-equipment-lid-mark2.gcode.3mf"
       },
       {
         "label": "Reservoir caps \u00b7 translucent PETG",
