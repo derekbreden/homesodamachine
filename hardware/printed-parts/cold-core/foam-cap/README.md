@@ -17,7 +17,7 @@ Integral support-free watershed geometry routes all 29 above-core wet points awa
 electronics and side lanes toward the front-bottom drainage basin:
 
 - **Outboard eave ramps (`|X| = 90.2 → 97.8 mm`, flat on `Z246.0`):** Close the two
-  `8.3 mm` side lanes beneath V-A (west, `Y 285.5–461.0`, outer crest `Z250.0`) and V-K +
+  `8.3 mm` side lanes beneath V-A (west, `Y 286.0–461.0`, outer crest `Z250.0`) and V-K +
   the DIGITEN soda meter (east, `Y 222.0–461.0`, outer crest `Z252.0`), maintaining
   `0.7 mm` lateral clearance to `enclosure-back-top`'s `±98.5 mm` walls, with 45° front
   tapers and aft tapers clearing the R12 rear corners. Each eave slopes continuously
