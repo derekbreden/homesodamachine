@@ -1,0 +1,225 @@
+{
+  "views": [
+    {
+      "name": "basin-overview",
+      "caption": "Drop-in TPU floor liner (before) replaced by a monolithic PET-GF15 four-surface drainage basin molded directly onto enclosure-front-bottom (after)",
+      "before": "basin-overview-before.webp",
+      "after": "basin-overview-after.webp",
+      "width": 1200,
+      "height": 900,
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          40.86016957787378,
+          -36.74058410156525,
+          221.65089499433384
+        ],
+        "target": [
+          0,
+          104,
+          6
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 0.4099308359661739,
+        "far": 562.875018889034,
+        "aspect": 1.3333333333333333,
+        "section": {
+          "at": [
+            0,
+            104,
+            45
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "removes": "the side the normal points to"
+        }
+      },
+      "highlight": [],
+      "ghost": [],
+      "only": [
+        "enclosure-front-bottom",
+        "enclosure-floor-liner",
+        "leak-stick"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "207c3e8d60c33a42b8c54c4f5a9ef9f99f44e7dc1a2495507e07838bab15425b",
+          "commit": "de779ad8d56cae85c98a4e8f8429fef41904fd7c",
+          "taken": "2026-11-30T04:15:46.142Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "5cf6d36a4288d2c6fc184b1f634dabb6e1d1ac002f8e4b5d61dd0db91a1353f9",
+          "commit": "318d1722c612873c1021acecdb46569f100f4d0f",
+          "published": true
+        }
+      },
+      "changed": [
+        "enclosure-floor-liner",
+        "enclosure-front-bottom"
+      ],
+      "withinMeshing": []
+    },
+    {
+      "name": "counterbore-section",
+      "caption": "Aft X=0 cross-section: flat liner pocket with 1.30 mm web ahead of the M5 counterbore (before) replaced by a flush +2.05 mm aft skirt with 12.30 mm solid PET-GF stock (after)",
+      "before": "counterbore-section-before.webp",
+      "after": "counterbore-section-after.webp",
+      "width": 1200,
+      "height": 900,
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          -37.64139398494397,
+          170.95475392481794,
+          18.067869112773103
+        ],
+        "target": [
+          0,
+          183,
+          0
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 0.19539200722747416,
+        "far": 455.6056045196841,
+        "aspect": 1.3333333333333333,
+        "section": {
+          "at": [
+            0,
+            183,
+            0
+          ],
+          "normal": [
+            -1,
+            0,
+            0
+          ],
+          "removes": "the side the normal points to"
+        }
+      },
+      "highlight": [],
+      "ghost": [],
+      "only": [
+        "enclosure-front-bottom",
+        "enclosure-floor-liner"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "207c3e8d60c33a42b8c54c4f5a9ef9f99f44e7dc1a2495507e07838bab15425b",
+          "commit": "de779ad8d56cae85c98a4e8f8429fef41904fd7c",
+          "taken": "2026-11-30T04:15:46.142Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "5cf6d36a4288d2c6fc184b1f634dabb6e1d1ac002f8e4b5d61dd0db91a1353f9",
+          "commit": "318d1722c612873c1021acecdb46569f100f4d0f",
+          "published": true
+        }
+      },
+      "changed": [
+        "enclosure-floor-liner",
+        "enclosure-front-bottom"
+      ],
+      "withinMeshing": []
+    },
+    {
+      "name": "sump-rails",
+      "caption": "Central-aisle sump and leak-stick C-rails: separate buttressed TPU 90A rails (before) replaced by integral PET-GF15 C-rails with 0.60 mm flat-top lead-in chamfers (after)",
+      "before": "sump-rails-before.webp",
+      "after": "sump-rails-after.webp",
+      "width": 1200,
+      "height": 900,
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          -18.867198277878998,
+          53.396655563071505,
+          58.06552605941474
+        ],
+        "target": [
+          38,
+          87,
+          18
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 0.13026287074900977,
+        "far": 423.041036280452,
+        "aspect": 1.3333333333333333,
+        "section": {
+          "at": [
+            38,
+            87,
+            62
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "removes": "the side the normal points to"
+        }
+      },
+      "highlight": [],
+      "ghost": [],
+      "only": [
+        "enclosure-front-bottom",
+        "enclosure-floor-liner",
+        "leak-stick"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "207c3e8d60c33a42b8c54c4f5a9ef9f99f44e7dc1a2495507e07838bab15425b",
+          "commit": "de779ad8d56cae85c98a4e8f8429fef41904fd7c",
+          "taken": "2026-11-30T04:15:46.142Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "5cf6d36a4288d2c6fc184b1f634dabb6e1d1ac002f8e4b5d61dd0db91a1353f9",
+          "commit": "318d1722c612873c1021acecdb46569f100f4d0f",
+          "published": true
+        }
+      },
+      "changed": [
+        "enclosure-floor-liner",
+        "enclosure-front-bottom"
+      ],
+      "withinMeshing": []
+    }
+  ]
+}
