@@ -84,10 +84,11 @@ export function makeMaterialLocations({
   }
 
   function findInstanceIndex(group, targetInstance) {
-    if (!group || !targetInstance) return 0;
-    if (targetInstance === "all") return group.instances.length > 1 ? -1 : 0;
+    if (!group) return 0;
+    const defaultIndex = group.instances.length > 1 ? -1 : 0;
+    if (!targetInstance || targetInstance === "all") return defaultIndex;
     const idx = group.instances.findIndex(inst => matchesInstance(inst, targetInstance));
-    return idx >= 0 ? idx : 0;
+    return idx >= 0 ? idx : defaultIndex;
   }
 
   function renderList(group, scrollActive = false) {
@@ -228,7 +229,11 @@ export function makeMaterialLocations({
   previous.addEventListener("click", () => { at = at <= 0 ? current().instances.length - 1 : at - 1; requestPreview({ scrollActive: true }); });
   next.addEventListener("click", () => { at = (at + 1) % current().instances.length; requestPreview({ scrollActive: true }); });
   all.addEventListener("click", () => { at = at < 0 ? 0 : -1; requestPreview(); });
-  assembly.addEventListener("change", () => { groupIndex = Number(assembly.value); at = 0; requestPreview(); });
+  assembly.addEventListener("change", () => {
+    groupIndex = Number(assembly.value);
+    at = findInstanceIndex(current(), null);
+    requestPreview();
+  });
   solo.addEventListener("click", () => {
     const group = current();
     const picked = selection();

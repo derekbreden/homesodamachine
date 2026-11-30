@@ -453,7 +453,8 @@ test("every drawn catalog material resolves a published 3D model, accurate Locat
   }
   assert.equal(hasDrawnLocation(catalog, "HSM-0001", options), false, "Soda machine root has no parent location");
 
-  // /parts grid cards route context-only drawn parts directly to All locations, while standalone STEP parts keep part view.
+  // /parts grid cards route every off-the-shelf part with drawn locations directly to the Location tab,
+  // while made-to-order parts with standalone STEPs keep part view.
   const parts = readPartsCatalog(HARDWARE_DIR);
   const byId = new Map([
     ...parts.machine.madeToOrder,
@@ -462,13 +463,30 @@ test("every drawn catalog material resolves a published 3D model, accurate Locat
     ...parts.tools.offTheShelf,
   ].map((card) => [card.id, card]));
 
-  for (const id of ["HSM-0383", "HSM-0453", "HSM-0010", "HSM-0583", "HSM-0132", "HSM-0465"]) {
+  for (const scope of ["machine", "tools"]) {
+    for (const card of parts[scope].offTheShelf) {
+      const drawn = hasDrawnLocation(catalog, card.id, options);
+      if (drawn) {
+        assert.equal(
+          card.href,
+          `/parts#material:${card.id}?tab=location&panel=materials`,
+          `${card.id} (${scope} off-the-shelf) has drawn locations and should open to the Location tab`,
+        );
+      } else {
+        assert.ok(
+          !card.href.includes("tab=location"),
+          `${card.id} (${scope} off-the-shelf) has no drawn locations and should not open to the Location tab`,
+        );
+      }
+    }
+  }
+  for (const id of ["HSM-0042", "HSM-0331", "HSM-0383", "HSM-0453", "HSM-0010", "HSM-0583", "HSM-0132", "HSM-0465"]) {
     assert.equal(
       byId.get(id)?.href,
-      `/parts#material:${id}?tab=location&instance=all&panel=materials`,
-      `${id} card on /parts should open All locations`,
+      `/parts#material:${id}?tab=location&panel=materials`,
+      `${id} off-the-shelf card on /parts should open the Location tab`,
     );
   }
-  assert.equal(byId.get("HSM-0042")?.href, "/parts#material:HSM-0042?panel=materials");
+  assert.equal(byId.get("HSM-0009")?.href, "/parts#material:HSM-0009?panel=materials");
   assert.ok(byId.get("HSM-0583")?.image, "HSM-0583 should have a rendered thumbnail on /parts");
 });

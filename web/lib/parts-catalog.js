@@ -82,12 +82,12 @@ export function readPartsCatalog(hardwareDir) {
     return id && images.has(name) ? `/parts-thumbnails/${name}` : null;
   };
   const catalogOptions = { finish: FAUCET_FINISHES[0].id };
-  const cards = (parts) => parts.map(({ material, provider, section }) => {
+  const cards = (parts, { preferLocations = false } = {}) => parts.map(({ material, provider, section }) => {
     const useLocations = !material.pcb
-      && !ownStepModel(catalog, material.id)
+      && (preferLocations || !ownStepModel(catalog, material.id))
       && hasDrawnLocation(catalog, material.id, catalogOptions);
     const hash = useLocations
-      ? locationMaterialHash(material.id, { instance: "all" })
+      ? locationMaterialHash(material.id)
       : materialHash(material.id, material.pcb ? { view: "pcb" } : { panel: "materials" });
     return {
       id: material.id,
@@ -100,7 +100,7 @@ export function readPartsCatalog(hardwareDir) {
   });
   const result = Object.fromEntries(Object.entries(groups).map(([scope, entries]) => [scope, {
     madeToOrder: cards(entries.madeToOrder),
-    offTheShelf: cards(entries.offTheShelf).sort(byCost),
+    offTheShelf: cards(entries.offTheShelf, { preferLocations: true }).sort(byCost),
   }]));
   result.machine.assemblyImages = Object.fromEntries(groups.machine.assemblies
     .map(({ model, material }) => [model, thumbnail(material?.id)]));

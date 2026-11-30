@@ -702,6 +702,30 @@ test("context-only parts clicked from /parts grid open directly in All locations
       { timeout: 30_000 },
     );
 
+    // Close modal, then click HSM-0042 (Beduan solenoid valve, off-the-shelf WITH standalone STEP) ->
+    // opens directly into All 11 locations; Open part alone loads beduan-solenoid.step; clicking Location tab defaults back to All 11.
+    await page.click(".cv-close");
+    await page.waitForFunction(() => !document.querySelector("dialog[open]") && !location.hash, { timeout: 10_000 });
+    await page.click('a[href*="material:HSM-0042"]');
+    await waitMountedFile(page, machineFile, 60_000);
+    await page.waitForFunction(
+      () => document.querySelector(".location-all")?.getAttribute("aria-pressed") === "true"
+        && document.querySelector(".location-position")?.textContent === "All 11"
+        && document.querySelector(".cad-location-title")?.textContent?.trim() === "All 11 locations · Soda machine",
+      { timeout: 30_000 },
+    );
+    await settle(page, 700);
+    await page.screenshot({ path: path.join(locationReviewDir, "desktop-hsm0042-all-locations.png") });
+    await page.click(".location-solo");
+    await waitMountedFile(page, "reference/beduan-solenoid/beduan-solenoid.step", 30_000);
+    await page.click('.material-tabs [data-tab="location"]');
+    await waitMountedFile(page, machineFile, 30_000);
+    await page.waitForFunction(
+      () => document.querySelector(".location-all")?.getAttribute("aria-pressed") === "true"
+        && document.querySelector(".location-position")?.textContent === "All 11",
+      { timeout: 30_000 },
+    );
+
     // Root Soda machine (HSM-0001) should NOT show a dead Location tab.
     await page.evaluate(async () => (await import("/js/viewer/material-nav.js")).openMaterial("HSM-0001", true, { panel: "materials" }));
     await waitMountedFile(page, machineFile, 30_000);

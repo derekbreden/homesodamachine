@@ -213,20 +213,23 @@ test(recordsOnly ? "material record trees and combined sections retain their sta
           await page.click('.material-tabs [data-tab="location"]');
           assert.match(await page.evaluate(()=>location.hash), /material:HSM-0047\?tab=location/);
         } else await page.goto(`${origin}/3d#material:HSM-0047?tab=location&panel=materials`);
-        await page.waitForFunction(() => document.querySelector('.location-position')?.textContent === '1 / 2'
+        await page.waitForFunction(() => document.querySelector('.location-position')?.textContent === 'All 2'
+          && document.querySelector('.location-all')?.getAttribute('aria-pressed') === 'true'
           && !window.__hsm?.currentGroup?.userData.sceneLoading, { timeout: 45000 });
         await settle(page);
+        const all = await page.evaluate(() => ['relay-1', 'relay-2'].map(name =>
+          window.__hsm.currentGroup.children.some(mesh => mesh.name === name && mesh.visible && !mesh.material.transparent)));
+        assert.deepEqual(all, [true, true]);
+        await capture('relay-all');
+        assert.equal(await page.$eval('.location-go', node => node.hidden), true);
+        await page.click('.location-next'); await settle(page);
+        assert.equal(await page.$eval('.location-position', node => node.textContent), '1 / 2');
         assert.equal(await page.$eval('.material-locations', node => node.dataset.instance), 'relay-2');
         await page.click('.location-next'); await settle(page);
         assert.equal(await page.$eval('.material-locations', node => node.dataset.instance), 'relay-1');
         await capture('relay-second');
         await page.click('.location-all'); await settle(page);
         assert.equal(await page.$eval('.location-all', node => node.getAttribute('aria-pressed')), 'true');
-        const all = await page.evaluate(() => ['relay-1', 'relay-2'].map(name =>
-          window.__hsm.currentGroup.children.some(mesh => mesh.name === name && mesh.visible && !mesh.material.transparent)));
-        assert.deepEqual(all, [true, true]);
-        await capture('relay-all');
-        assert.equal(await page.$eval('.location-go', node => node.hidden), true);
         await page.click('.location-next');
         await page.click('.location-go');
         await page.waitForFunction(() => document.querySelector('.component-panel.show .edge-panel-file')?.title === 'relay-2');

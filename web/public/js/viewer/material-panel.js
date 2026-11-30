@@ -856,8 +856,7 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
             setOpen(true);
           },
           onLocationChange: ({ group, instance, count, multiAssembly }) => {
-            const hashInstance = instance?.name || (count > 1 ? "all" : null);
-            activeInstance = hashInstance;
+            activeInstance = instance?.name || null;
             activeAssembly = group.assembly;
             locationTitleText = instance
               ? `${instance.label} · ${group.label}`
@@ -865,7 +864,7 @@ export function mountMaterialPanel(workspace, { file = null, material = null } =
             if (locationTitle) locationTitle.textContent = locationTitleText;
             history.replaceState(history.state, "", "#" + locationMaterialHash(current.id, {
               assembly: group.assembly,
-              instance: hashInstance,
+              instance: instance?.name || null,
               multiAssembly,
             }));
           },
