@@ -1329,6 +1329,7 @@ static void wake() {
     if (kickStage) return;   // a wake is already on its way through the stages
     screenIdle = false;
     idleStage = 0;
+    protAskedMs = 0;
     noWaterOffered = false;
     welcomeOffered = welcomeKind;   // a welcome the dark left up is this wake's
     // Whatever the dark decided to keep or throw away is already on screen — waking shows
@@ -2140,6 +2141,8 @@ static void j9OnMessage(HdlcLink *link, const uint8_t *frame, uint16_t len) {
     memcpy(&req, payload, sizeof(req));
     const bool shown = uiShow(req);
     link->sendResponse(MSG_RESP_UI_SHOW, shown ? 1 : 0);
+    lastTxMs = millis();
+    awaitingAnswer = true;
     return;
   }
 
@@ -2200,6 +2203,8 @@ static void j9OnMessage(HdlcLink *link, const uint8_t *frame, uint16_t len) {
     memcpy(&req, payload, sizeof(req));
     if (uiReady) testScreenShow(req.seconds);
     link->sendResponse(MSG_RESP_TEST_SCREEN, uiReady && req.seconds ? 1 : 0);
+    lastTxMs = millis();
+    awaitingAnswer = true;
     return;
   }
 
@@ -5515,7 +5520,7 @@ static void buildLeakScreen(lv_obj_t *scr) {
   lv_obj_align(leakSilenceBtn, LV_ALIGN_BOTTOM_LEFT, 0, 0);
   lv_obj_set_style_border_width(leakSilenceBtn, 2, 0);
   lv_obj_set_style_border_color(leakSilenceBtn, lv_color_hex(COL_ALERT_BORDER), 0);
-  lv_obj_set_style_opa(leakSilenceBtn, LV_OPA_50, LV_STATE_DISABLED);
+  lv_obj_set_style_opa(leakSilenceBtn, LV_OPA_70, LV_STATE_DISABLED);
   lv_obj_set_style_color_filter_opa(leakSilenceBtn, LV_OPA_TRANSP, LV_STATE_DISABLED);
   lv_obj_clear_flag(leakSilenceBtn, LV_OBJ_FLAG_PRESS_LOCK);
   lv_obj_add_event_cb(leakSilenceBtn, leakSilenceCb, LV_EVENT_CLICKED, nullptr);
@@ -7416,6 +7421,8 @@ static bool uiShow(const UiShowPayload &req) {
         if (!leakUp) {
           if (testActive) return false;
           leakShow(ctrlStatus.notice);
+        } else {
+          leakDress(ctrlStatus.notice);
         }
         if (req.act == UI_ACT_COMMIT) leakResetCb(nullptr);
         else if (req.act == UI_ACT_DECLINE) leakSilenceCb(nullptr);

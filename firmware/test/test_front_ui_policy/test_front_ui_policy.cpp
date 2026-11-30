@@ -756,7 +756,7 @@ static void protection_alert_and_sensor_formatters_cover_all_states(void) {
     TEST_ASSERT_EQUAL_STRING("Alarm silenced", v.silenceLabel);
     TEST_ASSERT_TRUE(v.resetEnabled);
     TEST_ASSERT_TRUE(v.liveDry);
-    TEST_ASSERT_NOT_NULL(strstr(v.liveLine, "DRY"));
+    TEST_ASSERT_NOT_NULL(strstr(v.liveLine, "DRY (ratio 0.67)"));
 
     // Deep flood switches kicker/title.
     p.leakState = LEAK_ST_DEEP_FLOOD;
@@ -790,7 +790,7 @@ static void protection_alert_and_sensor_formatters_cover_all_states(void) {
     p.foamLastOffMin = 104;
 
     formatSumpStickValue(true, p, buf, sizeof(buf), tone);
-    TEST_ASSERT_EQUAL_STRING("Dry (0.66)", buf);
+    TEST_ASSERT_EQUAL_STRING("Dry (0.67)", buf);
     TEST_ASSERT_EQUAL(ProtectionTone::Good, tone);
 
     formatUnexplainedValue(true, p, buf, sizeof(buf), tone);

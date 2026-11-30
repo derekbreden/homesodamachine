@@ -37,6 +37,11 @@ inline bool isLeakNotice(uint8_t noticeKind) {
   return noticeKind == NOTICE_LEAK || noticeKind == NOTICE_REFILL_LEAK;
 }
 
+inline void formatRatio2(uint16_t ratioX1000, char *buf, size_t n) {
+  const unsigned r100 = (static_cast<unsigned>(ratioX1000) + 5u) / 10u;
+  snprintf(buf, n, "%u.%02u", r100 / 100u, r100 % 100u);
+}
+
 inline void formatLeakAlert(uint8_t noticeKind, bool protFresh,
                             const ProtectionPayload &p, LeakAlertView &out) {
   out = LeakAlertView{};
@@ -90,10 +95,10 @@ inline void formatLeakAlert(uint8_t noticeKind, bool protFresh,
     snprintf(out.liveLine, sizeof(out.liveLine),
              "Sump sensor: reading...");
   } else if (liveDry) {
+    char r[12];
+    formatRatio2(p.leakRatioX1000, r, sizeof(r));
     snprintf(out.liveLine, sizeof(out.liveLine),
-             "Sump sensor: DRY (ratio %u.%02u) - safe to Reset",
-             static_cast<unsigned>(p.leakRatioX1000 / 1000),
-             static_cast<unsigned>((p.leakRatioX1000 % 1000) / 10));
+             "Sump sensor: DRY (ratio %s) - safe to Reset", r);
   } else if (deep || (p.leakRefHz > 0 && p.leakRefHz < 120000)) {
     snprintf(out.liveLine, sizeof(out.liveLine),
              "Sump sensor: FLOODED (%lu kHz) - dry sump before Reset",
@@ -102,10 +107,10 @@ inline void formatLeakAlert(uint8_t noticeKind, bool protFresh,
     snprintf(out.liveLine, sizeof(out.liveLine),
              "Sump sensor: fault (0 kHz) - check connection");
   } else {
+    char r[12];
+    formatRatio2(p.leakRatioX1000, r, sizeof(r));
     snprintf(out.liveLine, sizeof(out.liveLine),
-             "Sump sensor: WET (ratio %u.%02u) - dry sump before Reset",
-             static_cast<unsigned>(p.leakRatioX1000 / 1000),
-             static_cast<unsigned>((p.leakRatioX1000 % 1000) / 10));
+             "Sump sensor: WET (ratio %s) - dry sump before Reset", r);
   }
 }
 
@@ -116,18 +121,17 @@ inline void formatSumpStickValue(bool fresh, const ProtectionPayload &p,
     snprintf(buf, n, "--");
     return;
   }
+  char r[12];
   switch (p.leakState) {
     case LEAK_ST_DRY:
       tone = ProtectionTone::Good;
-      snprintf(buf, n, "Dry (%u.%02u)",
-               static_cast<unsigned>(p.leakRatioX1000 / 1000),
-               static_cast<unsigned>((p.leakRatioX1000 % 1000) / 10));
+      formatRatio2(p.leakRatioX1000, r, sizeof(r));
+      snprintf(buf, n, "Dry (%s)", r);
       break;
     case LEAK_ST_LEAK:
       tone = ProtectionTone::Alert;
-      snprintf(buf, n, "LEAK (%u.%02u)",
-               static_cast<unsigned>(p.leakRatioX1000 / 1000),
-               static_cast<unsigned>((p.leakRatioX1000 % 1000) / 10));
+      formatRatio2(p.leakRatioX1000, r, sizeof(r));
+      snprintf(buf, n, "LEAK (%s)", r);
       break;
     case LEAK_ST_DEEP_FLOOD:
       tone = ProtectionTone::Alert;
