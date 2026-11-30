@@ -5,8 +5,8 @@
   },
   "native_artifact_sha256": {
     "foam-cap-lid-top": {
-      ".step": "c3b392ec7bab026baff29c5bb80956bd2a03c70e8a366c5fb3fcb7c304e59597",
-      ".stl": "bdf6a438f45b2274b761759e31c2f72d3b567320ff4d798ee2df56736e503c06"
+      ".step": "1d6cff893564fcd4ae821e2a1660d572d3554654470b0a18be0c28838cc0b6e9",
+      ".stl": "4ca370c1fe56243fdc5a8c9be960778db495011aeb97e17f3f22f8b2d7b1467d"
     },
     "foam-shell": {
       ".step": "4b33ee2e675461eb26be6c0f0a4d628eb37d970f2a805a44b77b63302fb0eb94",
@@ -731,7 +731,7 @@
     "hardware/printed-parts/enclosure/enclosure/numbers/shell.rs": "225cc3b273dafd90374131982909398a8e48594f7c4505ed65ea210d4637e20f",
     "hardware/printed-parts/valve-seat/numbers.rs": "b9beaf21e5f4ca81fc087fd921e64ea87babc7d2ab634e8df4a33ddabd7937ca"
   },
-  "source_stl_sha256": "bdf6a438f45b2274b761759e31c2f72d3b567320ff4d798ee2df56736e503c06",
+  "source_stl_sha256": "4ca370c1fe56243fdc5a8c9be960778db495011aeb97e17f3f22f8b2d7b1467d",
   "support_free_regions": [
     {
       "bounds_source_mm": [

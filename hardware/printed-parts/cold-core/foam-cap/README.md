@@ -16,23 +16,29 @@ inserts in the shell.
 Integral support-free watershed geometry routes all 29 above-core wet points away from the
 electronics and side lanes toward the front-bottom drainage basin:
 
-- **Outboard gutter wings (`|X| = 90.2 → 97.8 mm`, flat on `Z246.0`):** Close the two
-  `8.3 mm` side lanes beneath V-A (west, `Y 285.5–461.0`, outer height `Z250.0`) and V-K +
-  the DIGITEN soda meter (east, `Y 222.0–461.0`, outer height `Z252.0`), maintaining
-  `0.7 mm` lateral clearance to `enclosure-back-top`'s `±98.5 mm` walls and tapering aft of
-  `Y 456.8` for its R12 rear corners. Four `2.3 mm` solid dams isolate the side M5 screw
-  counterbores from the troughs while preserving full `Ø9.0 mm` vertical driver access.
-- **PCB cofferdam & gravity channels:** A `2.5 mm` raised curb (`Z253.4 → 255.9`) along
-  `Y 284–286` and `X 19.5–21.5` shields the main PCB and front-west WAGO wells, backed by a
-  transverse interceptor trench (`Y 286.5–293.5`), pump-cradle drain slot (`X −18..−12`),
-  rear bulkhead collector (`Y 449.5–452.8`, leaving a `1.90 mm` solid wall ahead of rear
-  M5 #4), and shallow sloped wet-deck aprons leaving all six conduit bores on proud `Z253.4`
-  dry islands.
-- **Front drain scupper:** All troughs fall monotonically (`Z251.2 → 247.2 mm`) through the
-  front-east collector basin (`X 74–88, Y 201.4–229.0`) to a single `5.0 mm`-wide front scupper
-  (`X 47.25–52.25, Y 182.6, Z247.2`), centered between `wago-sensors` and front M5 #1 (`≥ 3.2 mm`
-  solid wall on each side) and discharging down the foil-taped front core face onto
-  `enclosure-floor-liner`'s integral aft wiper lip and east coaxial cone into the `HSM-0589` sump.
+- **Outboard eave ramps (`|X| = 90.2 → 97.8 mm`, flat on `Z246.0`):** Close the two
+  `8.3 mm` side lanes beneath V-A (west, `Y 285.5–461.0`, outer crest `Z250.0`) and V-K +
+  the DIGITEN soda meter (east, `Y 222.0–461.0`, outer crest `Z252.0`), maintaining
+  `0.7 mm` lateral clearance to `enclosure-back-top`'s `±98.5 mm` walls, with 45° front
+  tapers and aft tapers clearing the R12 rear corners. Each eave slopes continuously
+  inward from a `1.0 mm` outer crest land (`|X| = 96.8–97.8`) down into a 45°-chamfered
+  trough with no thin freestanding vertical outer lip or sharp inner 90° step-up. Four
+  `2.3 mm` solid dams isolate the side M5 screw counterbores from the troughs while
+  preserving full `Ø9.0 mm` vertical driver access.
+- **PCB cofferdam & chamfered gravity channels:** A chamfered `1.6 mm` raised berm
+  (`Z253.4 → 255.0`, `3.4 mm` base tapering to a `1.0 mm` crest) along `Y 282.6–286.0` and
+  `X 18.4–21.8` shields the main PCB and front-west WAGO wells, backed by a narrow-apex
+  chamfered transverse interceptor trough (`Y 286.0–294.4`, `1.5 mm` bottom at `Z249.05→248.85`),
+  chamfered pump-cradle drain slot (`X −18.5..−11.5`), rear bulkhead collector
+  (`Y 449.5–452.8`, leaving a `1.90 mm` solid wall ahead of rear M5 #4), and shallow
+  sloped wet-deck aprons leaving all six conduit bores on proud `Z253.4` dry islands.
+- **Front drain scupper:** All chamfered troughs fall monotonically (`Z251.6 → 248.4 mm`,
+  retaining `≥ 2.4 mm` solid floor throughout) through the chamfered front-east collector
+  basin (`X 74–88, Y 201.4–229.0`) to a single `5.0 mm`-top front scupper
+  (`X 47.25–52.25, Y 182.6, Z248.4`), centered between `wago-sensors` and front M5 #1
+  (`≥ 3.2 mm` solid wall on each side) and discharging down the foil-taped front core face
+  onto `enclosure-floor-liner`'s integral aft wiper lip and east coaxial cone into the
+  `HSM-0589` sump.
 
 The PCB, pump bearing, V-B socket, junction wells and tube/cable retainers belong to
 the lid. The PCB uses integral posts with regular M3 inserts and the short screws
