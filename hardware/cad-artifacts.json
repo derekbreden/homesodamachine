@@ -31,7 +31,7 @@
     "hardware/assembly/scenes/glb/pump-cartridge.glb": "8329920973ebf1302d8a0d0e3053f8fbd41766bd3e5fe57909db932a2c1ecb2e",
     "hardware/assembly/scenes/glb/pump-mount.glb.mesh": "5e51fe3f976c6bed06e5af85a7c9a2bc38a91259837472477d318892ccb2ce41",
     "hardware/carbonator-filming-guide/carbonator-filming-guide.pdf": "2736c5bff75bbb02c5f316c0fecc21923465f8618fd265e81161cff288cff2aa",
-    "hardware/cold-core-layout/cold-core-assembly.step": "988d2028f23fdf0578dec552014c759b538bfaf588dfe558b2eb67c7bc0ee8e6",
+    "hardware/cold-core-layout/cold-core-assembly.step": "07ffee062b19b0e48f82275e2f1b8629c626cd44c6e7d111e37082b2281bece9",
     "hardware/cold-core-layout/cold-core-assembly.step.mesh": "088abf44b1b2b838d4632e00163dffe53719f6d4bf96ecb3557f75fa8128477b",
     "hardware/cold-core-layout/cold-core-pour.step": "8a6645caf2ffdc50a248df612eb434d9d68a8ec4c1f4c333f37bb01af3d04327",
     "hardware/cold-core-layout/cold-core-pour.step.mesh": "723a746a468e684a2468291e6cc500beded48444b67bf0f009d06b3c8722a2cd",
@@ -195,9 +195,9 @@
     "hardware/printed-parts/cold-core/foam-assembly/foam-assembly.step.mesh": "b4a6e3af8c9246c91761b53cfae926a8c6fbcdcb37ed5b5d9259ba35f910805b",
     "hardware/printed-parts/cold-core/foam-assembly/internal-routes.step": "44ed9b0b22570627a3744ad13046f85e4e08e8ac9393ef0921a6bbef3a3eae1c",
     "hardware/printed-parts/cold-core/foam-assembly/internal-routes.step.mesh": "571470b6270f814c60d11845bf5fc852aa6aca6ae63ee979858daf1644e34ab2",
-    "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step": "60a34aec47a32dd1afccbbf03b578fac5bbaca1d96621ca26efbf87eb507516d",
+    "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step": "234f9e440b0474b45de644a55aba35f3979ab6306ba1d50d91b5a951b9c254ed",
     "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.mesh": "f48e7e3dfb41f069f69878096f1072a894b12ca4f117ba3a6f26f47419fbfd97",
-    "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl": "dd80267188699f33f4967db78f46fba63945578dc384a0e91d1121eeaec2e563",
+    "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl": "2726ea267f881ec8c1076839067ce13556d9e4a43c291c457736206142943449",
     "hardware/printed-parts/cold-core/foam-cap/pump-snap-cap.step": "2cda7d5d579893ad428b0ff67a87b1e4dd7b1579bc68846f6d43cc301d425906",
     "hardware/printed-parts/cold-core/foam-cap/pump-snap-cap.step.mesh": "555072d86e0b11c7b54ab232f36908112bc5978baf4a68918adea9f8c6aa4deb",
     "hardware/printed-parts/cold-core/foam-cap/pump-snap-cap.stl": "7781ed4a6ccf50392b9e507b2319f0315b1ead0984c0782d2c1615d79caa9e57",
@@ -954,7 +954,7 @@
       "hardware/assembly/scenes/glb/pump-cartridge.glb": "8329920973ebf1302d8a0d0e3053f8fbd41766bd3e5fe57909db932a2c1ecb2e",
       "hardware/assembly/scenes/glb/pump-mount.glb.mesh": "5e51fe3f976c6bed06e5af85a7c9a2bc38a91259837472477d318892ccb2ce41",
       "hardware/carbonator-filming-guide/carbonator-filming-guide.pdf": "2736c5bff75bbb02c5f316c0fecc21923465f8618fd265e81161cff288cff2aa",
-      "hardware/cold-core-layout/cold-core-assembly.step": "988d2028f23fdf0578dec552014c759b538bfaf588dfe558b2eb67c7bc0ee8e6",
+      "hardware/cold-core-layout/cold-core-assembly.step": "07ffee062b19b0e48f82275e2f1b8629c626cd44c6e7d111e37082b2281bece9",
       "hardware/cold-core-layout/cold-core-assembly.step.mesh": "088abf44b1b2b838d4632e00163dffe53719f6d4bf96ecb3557f75fa8128477b",
       "hardware/cold-core-layout/cold-core-pour.step": "8a6645caf2ffdc50a248df612eb434d9d68a8ec4c1f4c333f37bb01af3d04327",
       "hardware/cold-core-layout/cold-core-pour.step.mesh": "723a746a468e684a2468291e6cc500beded48444b67bf0f009d06b3c8722a2cd",
@@ -1086,9 +1086,9 @@
       "hardware/printed-parts/cold-core/coil-mandrel/coil-mandrel.step": "e256dd652f0b91612a556c2c54ac70cb349e9ad6857df19da989c96e9a6676ec",
       "hardware/printed-parts/cold-core/coil-mandrel/coil-mandrel.step.mesh": "aaa7535949e94a34e92caff0b2bf2db8e8e822752411b436abf4e87bc6b09771",
       "hardware/printed-parts/cold-core/coil-mandrel/coil-mandrel.stl": "88ce9688c63c6614811545febac096fbed1c2096a9c699d1818af29e6f0c007f",
-      "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step": "60a34aec47a32dd1afccbbf03b578fac5bbaca1d96621ca26efbf87eb507516d",
+      "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step": "234f9e440b0474b45de644a55aba35f3979ab6306ba1d50d91b5a951b9c254ed",
       "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.mesh": "f48e7e3dfb41f069f69878096f1072a894b12ca4f117ba3a6f26f47419fbfd97",
-      "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl": "dd80267188699f33f4967db78f46fba63945578dc384a0e91d1121eeaec2e563",
+      "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl": "2726ea267f881ec8c1076839067ce13556d9e4a43c291c457736206142943449",
       "hardware/printed-parts/cold-core/foam-cap/pump-snap-cap.step": "2cda7d5d579893ad428b0ff67a87b1e4dd7b1579bc68846f6d43cc301d425906",
       "hardware/printed-parts/cold-core/foam-cap/pump-snap-cap.step.mesh": "555072d86e0b11c7b54ab232f36908112bc5978baf4a68918adea9f8c6aa4deb",
       "hardware/printed-parts/cold-core/foam-cap/pump-snap-cap.stl": "7781ed4a6ccf50392b9e507b2319f0315b1ead0984c0782d2c1615d79caa9e57",
@@ -3589,7 +3589,7 @@
     "hardware/assembly/scenes/glb/pump-cartridge.glb": 1792921613,
     "hardware/assembly/scenes/glb/pump-mount.glb.mesh": 1796006345.500837,
     "hardware/carbonator-filming-guide/carbonator-filming-guide.pdf": 1795765666.951245,
-    "hardware/cold-core-layout/cold-core-assembly.step": 1796006356.100835,
+    "hardware/cold-core-layout/cold-core-assembly.step": 1796007357.140099,
     "hardware/cold-core-layout/cold-core-assembly.step.mesh": 1796007343.496325,
     "hardware/cold-core-layout/cold-core-pour.step": 1795996649.053763,
     "hardware/cold-core-layout/cold-core-pour.step.mesh": 1795996638.435003,
@@ -3753,9 +3753,9 @@
     "hardware/printed-parts/cold-core/foam-assembly/foam-assembly.step.mesh": 1793949279,
     "hardware/printed-parts/cold-core/foam-assembly/internal-routes.step": 1793934190,
     "hardware/printed-parts/cold-core/foam-assembly/internal-routes.step.mesh": 1793555606,
-    "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step": 1796006356.100835,
+    "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step": 1796007357.140099,
     "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.mesh": 1796007337.111603,
-    "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl": 1796006356.100835,
+    "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl": 1796007357.140099,
     "hardware/printed-parts/cold-core/foam-cap/pump-snap-cap.step": 1795998339.528663,
     "hardware/printed-parts/cold-core/foam-cap/pump-snap-cap.step.mesh": 1795998330.544041,
     "hardware/printed-parts/cold-core/foam-cap/pump-snap-cap.stl": 1795998339.528663,
@@ -4548,8 +4548,8 @@
       "unproven": true
     },
     "hardware/cold-core-layout/cold-core-assembly.step": {
-      "commit": "6942ffcf162643dcad5e0541413e5eb295adba0e",
-      "inputs": "8b82bb2e75ca60addfd38dfc9a2d9a0f0155ef30713be0aa65372301c9fe8903",
+      "commit": "b013fe5e0746073fdb1354564d93fccec1c4e3a9",
+      "inputs": "846c320308677c12ea37a1bda7042d8606d1a77d635997291eaea14cf0268e19",
       "unproven": true
     },
     "hardware/cold-core-layout/cold-core-assembly.step.mesh": {
@@ -4854,8 +4854,9 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step": {
-      "commit": "2f838523682886f325b53882e7986c2b7332ed27",
-      "inputs": "335ce3bf71684ce0becc759a835b2ecad4005870c76e7bbed0a96d1c518c3764"
+      "commit": "b013fe5e0746073fdb1354564d93fccec1c4e3a9",
+      "inputs": "d7b93fd967f1c16166ba3b20e38d220b7c99a969c227a5c0c1cefe8c9adaeaf7",
+      "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.mesh": {
       "commit": "577ecb8622ac8aa74013ad89719d5d208f6f2b8b",
@@ -4863,8 +4864,9 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl": {
-      "commit": "2f838523682886f325b53882e7986c2b7332ed27",
-      "inputs": "335ce3bf71684ce0becc759a835b2ecad4005870c76e7bbed0a96d1c518c3764"
+      "commit": "b013fe5e0746073fdb1354564d93fccec1c4e3a9",
+      "inputs": "d7b93fd967f1c16166ba3b20e38d220b7c99a969c227a5c0c1cefe8c9adaeaf7",
+      "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-cap/pump-snap-cap.step": {
       "commit": "1160260bf46e571825d3b386d91bd7d2dc7cca68",
