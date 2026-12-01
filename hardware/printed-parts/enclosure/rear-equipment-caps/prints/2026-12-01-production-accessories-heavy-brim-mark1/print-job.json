@@ -1,0 +1,31 @@
+{
+  "purpose": "Print the 13-piece PET-GF accessories plate (small-petgf) on Mark1 bare Textured PEI Plate with compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brims (5.0 mm wide, 1.88 mm collar, -0.06 mm contact overlap on 1.8/5.5 mm teeth, +0.75 mm collar trench) on the seven high-risk solid parts after bed-adhesion failures on job 1510558399.",
+  "printer": "Mark1",
+  "connection_key": "H2C",
+  "printer_task_id": "1511908184",
+  "submitted_name": "2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf",
+  "accepted_at": "2026-12-01T22:36:29+00:00",
+  "previous_job_id": "1510558399",
+  "firmware_state_at_launch": "RUNNING",
+  "firmware_total_layers": 269,
+  "mc_remaining_time_min": 570,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [],
+  "launch_receipt": ".cache/printer-control/H2C-1511908184-launch.json",
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.0,
+  "emitted_z_trim_commands_mm": [
+    0.0,
+    -0.02
+  ],
+  "archive_sha256": "ebd2b6b84f879be74eaa2419345c734de2f733ef050d1e621c4f5ac51009cec2",
+  "gcode_sha256": "991766d1e36cbfbf969f2bcc9ced3c8dfc959a2a2e7eeea513fa9ff8257ec4a9"
+}

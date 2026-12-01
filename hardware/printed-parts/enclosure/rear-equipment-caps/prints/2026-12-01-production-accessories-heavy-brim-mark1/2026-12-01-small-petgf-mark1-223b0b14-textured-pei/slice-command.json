@@ -1,0 +1,14 @@
+[
+  "/Applications/BambuStudio.app/Contents/MacOS/BambuStudio",
+  "--slice",
+  "0",
+  "--arrange",
+  "0",
+  "--orient",
+  "0",
+  "--outputdir",
+  "/Users/derekbredensteiner/Developer/homesodamachine/hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-heavy-brim-mark1/2026-12-01-small-petgf-mark1-223b0b14-textured-pei/native",
+  "--export-3mf",
+  "2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf",
+  "/Users/derekbredensteiner/Developer/homesodamachine/hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-heavy-brim-mark1/2026-12-01-small-petgf-mark1-223b0b14-textured-pei/native/contact-band.cli.3mf"
+]
