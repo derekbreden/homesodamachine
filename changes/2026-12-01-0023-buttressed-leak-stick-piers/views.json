@@ -1,0 +1,125 @@
+{
+  "views": [
+    {
+      "name": "sump-piers",
+      "caption": "Sump piers on enclosure-front-bottom: old thin vertical C-rails vs new 100%-solid buttressed piers with sloped longitudinal fins, 45° lower wings, and mitered top hopper",
+      "before": "sump-piers-before.webp",
+      "after": "sump-piers-after.webp",
+      "width": 1200,
+      "height": 900,
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          -23.17373600406807,
+          43.53926026368342,
+          50.41379029615386
+        ],
+        "target": [
+          38,
+          88.4,
+          8
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 0.15615162599224874,
+        "far": 435.9854139020714,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [
+        "enclosure-front-bottom"
+      ],
+      "ghost": [],
+      "only": [
+        "enclosure-front-bottom"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "f0594805833358df142120d2323352885b8c8ea11cd41bfc695f7a8a8df2bb71",
+          "commit": "8891098e156e32f98640e33c47eb613e5789cf02",
+          "taken": "2026-12-01T05:35:18.264Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "7de6a4d995181135dbb993c5f8fcbd000cf2b651390cbafa9e9dcea7fbe976b6",
+          "commit": "23d36945c5ee35c43cbee3d86eb713ab26a29749",
+          "published": true
+        }
+      },
+      "changed": [
+        "enclosure-front-bottom"
+      ],
+      "withinMeshing": []
+    },
+    {
+      "name": "aisle-fit",
+      "caption": "HSM-0589 leak-stick seated in the buttressed piers: exact preserved 1.10 x 16.30 mm slot and 13.70 mm open comb window over the sump",
+      "before": "aisle-fit-before.webp",
+      "after": "aisle-fit-after.webp",
+      "width": 1200,
+      "height": 900,
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          -36.51129684742959,
+          47.509654169093515,
+          49.529625368321035
+        ],
+        "target": [
+          38,
+          88.4,
+          15
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 0.1605188259881194,
+        "far": 438.16901390000675,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [
+        "enclosure-front-bottom"
+      ],
+      "ghost": [],
+      "only": [
+        "enclosure-front-bottom",
+        "*leak-stick*"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "f0594805833358df142120d2323352885b8c8ea11cd41bfc695f7a8a8df2bb71",
+          "commit": "8891098e156e32f98640e33c47eb613e5789cf02",
+          "taken": "2026-12-01T05:35:18.264Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "7de6a4d995181135dbb993c5f8fcbd000cf2b651390cbafa9e9dcea7fbe976b6",
+          "commit": "23d36945c5ee35c43cbee3d86eb713ab26a29749",
+          "published": true
+        }
+      },
+      "changed": [
+        "enclosure-front-bottom"
+      ],
+      "withinMeshing": []
+    }
+  ]
+}
