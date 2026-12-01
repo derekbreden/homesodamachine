@@ -1,0 +1,34 @@
+{
+  "reported_date": "2026-12-01",
+  "reported_by": "Derek",
+  "outcome": "PASSED",
+  "original_quote": "All right, let's see how this brim breaks here. Looks like there's nice clean dotted lines for us. Oh, yeah. Look at how easy those come off of there. All right, so we got our first one that has a little bit of a rough edge right there. Oh, and it already came off. So what I was trying to show you is that even when we get rough edges, there's one. Again, there. They come off pretty easy. Yeah, get a nice clean edge there. All right, let's keep going. And we've got just along the edge here, a few rough edges, but all of them come off pretty easy, just a bit of — even those pieces that I just used — make a nice clean edge there now. Got a few rough edges there as well, and those. Beautiful. Maybe some on here. Beautiful. I mean, it's not perfect. You can see there's still an indication of something that's happened here. So this isn't going to be ideal for every polished finished surface situation, but it did work pretty well. The plate did not lift. We don't see any indications except like right there, a little bit of lifting for that particular one. But overall, very good. Turned out well.",
+  "observation": "Successful bare Textured PEI (no-glue) full-size cold-core equipment lid print using Coupon 8's separate-object 2-layer discrete snap-teeth heavy perimeter brim (1.8 mm teeth on 5.5 mm pitch, -0.06 mm overlap with 0.15 mm Layer 1 elephant-foot inset, +0.75 mm collar trench, 3.08 mm segmented collar) and the raised top-open B-fill U-groove. (1) Brim removal: every straight and corner collar segment snapped off cleanly by hand along the dotted perforation line with zero Layer 1 bottom-skin peeling and zero torn perimeter walls; small leftover tooth nubs scraped off easily using a snapped-off brim segment to leave a clean edge. (2) Edge finish caveat: a faint 2-layer witness mark remains along the bed-face perimeter, making this heavy snap-teeth brim suitable for hidden or foil-taped bed faces (like foam-cap-lid-top) rather than polished exterior show edges. (3) Bed flatness & lifting: the plate stayed flat with zero lifting at all four corners (including the formerly lifting front-west B-fill corner, rear edge M5 pockets, and rear-west wing flare); the only minor mark was a slight localized lift directly under the interior aft-east PCB insert post adjacent to the transverse interceptor trench / cofferdam corner. Overall lid geometry (raised B-fill U-groove, chamfered west pump-pocket drain, watershed ramps, WAGO wells, V-B sockets, and pump rails) printed cleanly.",
+  "printer": "Mark2",
+  "printer_task_id": "1508822033",
+  "launch_record": "../print-job.json",
+  "source_video": {
+    "camera_path": "/ccapi/ver140/contents/card1/XFVC/REEL_0001/A_0001C043A261201_114153UR_CANON.MP4",
+    "filename": "A_0001C043A261201_114153UR_CANON.MP4",
+    "bytes": 637068163,
+    "duration_seconds": 143,
+    "last_modified": "Tue, 01 Dec 2026 11:44:16",
+    "pull_method": "CCAPI HTTP Range sparse extraction of full audio track (4.53 MB) and 14 targeted 4K IDR keyframes; full clip retained on camera SD card for wireless archive offload."
+  },
+  "photos": [
+    "01-underside-brim-before-snap.jpg",
+    "02-hand-snap-removal.jpg",
+    "03-tooth-nubs-closeup.jpg",
+    "04-snapped-collar-segments.jpg",
+    "05-edge-scrape-cleanup.jpg",
+    "06-cleaned-edge-witness-line.jpg",
+    "07-minor-aft-east-pcb-post-lift.jpg",
+    "08-top-deck-complete.jpg"
+  ],
+  "bed_type": "Textured PEI Plate (bare, no glue)",
+  "requested_z_trim_mm": 0.04,
+  "stock_textured_pei_compensation_mm": -0.02,
+  "emitted_gcode_before_layer_one": "G29.1 Z0.02",
+  "nominal_first_layer_height_mm": 0.2,
+  "material": "Polymaker Fiberon PET-GF15, black"
+}

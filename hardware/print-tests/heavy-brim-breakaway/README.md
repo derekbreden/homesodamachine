@@ -15,6 +15,11 @@ On every coupon, the brim is emitted as a **separate 3MF `<object>`** with `elef
 | **7** | `3L / +0.05` | 3 (`0.68 mm`) | `+0.05 mm` | Continuous | 3-layer offset light-kiss seam |
 | **8** | `2L / TEETH` | 2 (`0.44 mm`) | `−0.06 mm` at teeth | `1.8 mm` teeth / `5.5 mm` pitch (33%) | Discrete 2-layer welded snap teeth (mouse-bite removal) |
 
+## Physical result
+
+- **Coupon trial ([Mark2 job `1508445023`](prints/2026-11-30-mark2/physical-result.json)):** Coupon **8** (`2L / TEETH`) broke cleanly with the least risk of bottom-layer peeling; Coupons 1–2 tore perimeter/floor material from the part, and Coupons 3–7 tore worse and required excessive force.
+- **Full-lid validation ([Mark2 job `1508822033`](../../printed-parts/cold-core/foam-cap/prints/2026-11-30-lid-coupon8-brim-mark2/physical-result/physical-result.json)):** Held `foam-cap-lid-top` (`282.4 × 195.6 mm`) flat on bare Textured PEI without glue (zero corner lift; one slight interior mark under the aft-east PCB post). Segmented collars snapped off easily by hand with zero floor peeling and leftover tooth nubs scraped clean with a snapped collar piece. A faint 2-layer witness mark remains along the bed-face edge, so use this brim on hidden, interior, or taped bed faces rather than polished exterior show edges.
+
 ## Regenerate and prepare
 
 ```sh

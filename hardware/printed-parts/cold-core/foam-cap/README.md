@@ -101,7 +101,7 @@ the estimated hook engagement is 1.27 mm on each side and the feet have 0.28 mm
 to the pocket floors. Center the cover between the end walls, press on its rigid
 crown and feel both sides engage. [Production motor and cover measurements](pump-snap-fit.json)
 
-Print the equipment lid on [Mark1](prints/2026-11-29-lid-clearance-mark1/print-plan.json) or [Mark2](prints/2026-11-30-west-pocket-drain-mark2/print-plan.json). Its motor cover prints on the [Mark2 accessory plate](../../enclosure/rear-equipment-caps/prints/2026-11-26-production-snaps-mark2/print-plan.json). The lid’s ten screw positions match the current HSM-0018 shell. The shell hand-fitted in October has a different pattern. [Hole and insert measurements](prints/2026-11-26-production-snaps-mark1/shell-bolt-pattern.json)
+Print the equipment lid on [Mark1](prints/2026-11-29-lid-clearance-mark1/print-plan.json) or [Mark2](prints/2026-11-30-lid-coupon8-brim-mark2/print-plan.json). Its motor cover prints on the [Mark2 accessory plate](../../enclosure/rear-equipment-caps/prints/2026-11-26-production-snaps-mark2/print-plan.json). The lid’s ten screw positions match the current HSM-0018 shell. The shell hand-fitted in October has a different pattern. [Hole and insert measurements](prints/2026-11-26-production-snaps-mark1/shell-bolt-pattern.json)
 
 The [pump installation](../../../reference/g-ganen-pump/installation/README.md)
 locates the bearing datums, axial stops and removable sliders.
@@ -116,7 +116,10 @@ and the reed common sits to the rear of the valve on the right. Lift each housin
 The PCB and plumbing poses belong to the [above-core arrangement](../../../manifold-layout/above-core.md).
 
 The [top-lid print recipe](../../enclosure/trial-preparation/pieces.json) prints support-free
-on bare Textured PEI with a plate-only three-tier segmented heavy snap-off perimeter brim.
+on bare Textured PEI (no glue) with a separate-object 2-layer discrete snap-teeth heavy
+perimeter brim (`1.8 mm` teeth on `5.5 mm` pitch, `-0.06 mm` overlap with `0.15 mm` Layer 1
+elephant-foot inset, `+0.75 mm` collar trench, `3.08 mm` segmented collar;
+[Mark2 physical result](prints/2026-11-30-lid-coupon8-brim-mark2/physical-result/physical-result.json)).
 The valve-post sockets and upward-facing WAGO wells print clear.
 
 The V-B return presses into a curved C2 seat that follows the tube from its
@@ -187,10 +190,13 @@ insert posts solid infill through their roots. Before preparing a print project,
 regenerate the regions from the cap dimensions and the exported pieces with
 [`foam-cap-print-regions`](print_regions.rs).
 
-Apply a glue layer to the Textured PEI Plate before printing `foam-cap-lid-top` (left 0.4 mm
-hardened Standard hotend, black PET-GF15, `+0.04 mm` / `G29.1 Z0.02` z-trim). Its 282 × 196 mm
-flat bed footprint interrupted by underside passages and drainage channels lifts on bare textured
-PEI; its bed face is subsequently lined with 3M 3340 foil tape.
+Print `foam-cap-lid-top` on bare Textured PEI Plate without glue (left 0.4 mm hardened Standard
+hotend, black PET-GF15, `+0.04 mm` / `G29.1 Z0.02` z-trim, `0%` fan through `Z <= 7.88 mm`,
+and the separate-object 2-layer discrete snap-teeth heavy perimeter brim). The segmented collars
+snap off by hand along the tooth perforation and any small tooth nubs scrape clean with a snapped
+collar piece, leaving a faint 2-layer edge witness mark suited to non-show/foil-taped bed faces
+rather than polished exterior show edges
+([Mark2 physical result](prints/2026-11-30-lid-coupon8-brim-mark2/physical-result/physical-result.json)).
 
 Assembly order and foam work: [cold-core assembly](../../../assembly/cold-core.md).
 

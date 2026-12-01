@@ -1,0 +1,14 @@
+{
+  "reported_date": "2026-11-30",
+  "reported_by": "Derek",
+  "outcome": "COUPON_8_SELECTED",
+  "original_quote": "8 is the least risk of peeling the bottom layer. 1 and 2 were at least snappable, but both had perimeter with floor torn from the brim on the print, and the others had that or worse, floor torn from the print on the brim - and required excessive forces to snap - were not snappable. So give me a new print of our cold core lid with 8 brim on mark 2",
+  "observation": "Across the 8 separate-object heavy snap-off brim coupons on bare Textured PEI without glue: Coupon 8 (2-layer 0.44 mm discrete 1.8 mm snap teeth on 5.5 mm pitch at -0.06 mm contact overlap) broke away cleanly with the least risk of peeling the bottom layer. Coupons 1 and 2 (1-layer continuous seams) were snappable but tore perimeter/floor material from the part onto the brim; Coupons 3-7 (2-layer and 3-layer continuous seams) tore floor material worse and required excessive force to snap. Validated on the full-size cold-core lid in Mark2 job 1508822033 (hardware/printed-parts/cold-core/foam-cap/prints/2026-11-30-lid-coupon8-brim-mark2/physical-result/physical-result.json).",
+  "printer": "Mark2",
+  "printer_task_id": "1508445023",
+  "launch_record": "print-job.json",
+  "bed_type": "Textured PEI Plate (bare, no glue)",
+  "requested_z_trim_mm": 0.04,
+  "emitted_gcode_before_layer_one": "G29.1 Z0.02",
+  "material": "Polymaker Fiberon PET-GF15, black"
+}
