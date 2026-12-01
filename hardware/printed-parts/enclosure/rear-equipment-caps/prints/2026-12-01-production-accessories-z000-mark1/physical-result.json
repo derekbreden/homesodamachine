@@ -1,0 +1,39 @@
+{
+  "job_id": "1510558399",
+  "printer": "Mark1",
+  "connection_key": "H2C",
+  "outcome": "FAILED",
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.0,
+  "emitted_z_trim_mm": -0.02,
+  "photos": [
+    "physical-result/01-front-overview.jpg",
+    "physical-result/02-meter-warp-pump-spaghetti.jpg",
+    "physical-result/03-display-cover-corner-regulator-detached.jpg",
+    "physical-result/04-elevated-overview.jpg"
+  ],
+  "failures": [
+    {
+      "part": "pump-snap-cap",
+      "mode": "complete bed detachment",
+      "detail": "Popped off bare Textured PEI mid-print and accumulated into a full spaghetti birds-nest across the front-middle zone."
+    },
+    {
+      "part": "meter-snap-cap",
+      "mode": "severe corner/leg warp",
+      "detail": "Front-right spring-wing leg curled ~3-4 mm up off the PEI bed near the right edge of the plate."
+    },
+    {
+      "part": "regulator-snap-cap",
+      "mode": "base detachment and shift",
+      "detail": "Detached off its bed footprint and tree supports mid-print near the left edge of the plate, finishing crooked over loose extruded strands."
+    },
+    {
+      "part": "display-cover",
+      "mode": "corner lift and nozzle-plowed top skin",
+      "detail": "Back-left corner lifted ~0.5-1 mm off the PEI bed, pushing the corner up into the nozzle path and rough-plowing the top skin around the M3 counterbore."
+    }
+  ],
+  "observation": "Four specific bed-adhesion failures on Mark1 bare Textured PEI at 0.00 mm user Z trim (G29.1 Z-0.02) with zero brim: pump-snap-cap detached completely into spaghetti, meter-snap-cap curled ~3-4 mm off the bed along its front-right leg, regulator-snap-cap detached/shifted off its base and supports, and display-cover lifted at its back-left corner with rough nozzle-plowed top skin around the M3 counterbore. The other nine parts (asse-snap-cap, pisco-snap-cap, elbow-cradle, umbilical-organizer, soda-bend-holder, both pump retainers, reservoir-b-fill-guide, collet-press) remained adhered.",
+  "follow_up": "../2026-12-01-production-accessories-heavy-brim-mark1/print-plan.json"
+}

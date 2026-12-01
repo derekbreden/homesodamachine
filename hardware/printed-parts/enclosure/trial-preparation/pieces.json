@@ -1959,7 +1959,43 @@
         {
           "name": "asse-snap-cap",
           "stl": "hardware/printed-parts/enclosure/rear-equipment-caps/asse-snap-cap.stl",
+          "features": [
+            {
+              "name": "Compact heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "exterior_only": true,
+              "width_mm": 5.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 1.88,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 35.0,
+              "corner_keep_mm": 12.0,
+              "exclude_boxes_print_mm": [
+                [
+                  -13.0,
+                  18.0,
+                  13.0,
+                  36.0
+                ]
+              ],
+              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth) around the exterior U-perimeter for bare Textured PEI adhesion, keeping the interior U-cavity and the rear bed-rooted tree support landing pad clear."
+            }
+          ],
           "object_settings": {
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
             "wall_generator": {
               "value": "classic",
               "reason": "Preserve the continuous fixed-width perimeters of the end-on spring wings."
@@ -1993,7 +2029,35 @@
         {
           "name": "pisco-snap-cap",
           "stl": "hardware/printed-parts/enclosure/rear-equipment-caps/pisco-snap-cap.stl",
+          "features": [
+            {
+              "name": "Compact heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "exterior_only": true,
+              "width_mm": 5.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 1.88,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 24.0,
+              "corner_keep_mm": 8.0,
+              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth) split into two independent left/right halves around the exterior U-perimeter for bare Textured PEI adhesion while keeping the narrow interior U-mouth unobstructed."
+            }
+          ],
           "object_settings": {
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
             "wall_generator": {
               "value": "classic",
               "reason": "Preserve the continuous fixed-width perimeters of the end-on spring wings."
@@ -2027,7 +2091,35 @@
         {
           "name": "regulator-snap-cap",
           "stl": "hardware/printed-parts/enclosure/rear-equipment-caps/regulator-snap-cap.stl",
+          "features": [
+            {
+              "name": "Compact heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "exterior_only": true,
+              "width_mm": 5.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 1.88,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 35.0,
+              "corner_keep_mm": 12.0,
+              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth) around the exterior C-perimeter after Mark1 jobs 1508998505 and 1510558399 detached, keeping the interior C-mouth tree supports unobstructed."
+            }
+          ],
           "object_settings": {
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
             "wall_generator": {
               "value": "classic",
               "reason": "Preserve the continuous fixed-width perimeters of the end-on spring wings."
@@ -2061,7 +2153,35 @@
         {
           "name": "meter-snap-cap",
           "stl": "hardware/printed-parts/enclosure/rear-equipment-caps/meter-snap-cap.stl",
+          "features": [
+            {
+              "name": "Compact heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "exterior_only": true,
+              "width_mm": 5.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 1.88,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 35.0,
+              "corner_keep_mm": 12.0,
+              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth) around the exterior C-perimeter after Mark1 job 1510558399 curled the outer spring leg ~3-4 mm off bare Textured PEI."
+            }
+          ],
           "object_settings": {
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
             "wall_generator": {
               "value": "classic",
               "reason": "Preserve the continuous fixed-width perimeters of the end-on spring wings."
@@ -2095,7 +2215,35 @@
         {
           "name": "pump-snap-cap",
           "stl": "hardware/printed-parts/cold-core/foam-cap/pump-snap-cap.stl",
+          "features": [
+            {
+              "name": "Compact heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "exterior_only": true,
+              "width_mm": 5.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 1.88,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 35.0,
+              "corner_keep_mm": 12.0,
+              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth) around the exterior U-perimeter after Mark1 job 1510558399 detached completely into spaghetti on bare Textured PEI."
+            }
+          ],
           "object_settings": {
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
             "wall_generator": {
               "value": "classic",
               "reason": "Preserve the continuous fixed-width perimeters of the end-on spring wings."
@@ -2129,7 +2277,34 @@
         {
           "name": "display-cover",
           "stl": "hardware/printed-parts/enclosure/display-cover/display-cover.stl",
+          "features": [
+            {
+              "name": "Compact heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "width_mm": 5.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 1.88,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 35.0,
+              "corner_keep_mm": 12.0,
+              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar cleanly below the 3.0 mm bezel top, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, <=35 mm segments with 12 mm corner anchors) after Mark1 job 1510558399 lifted a bezel corner and nozzle-plowed its counterbore top skin."
+            }
+          ],
           "object_settings": {
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
             "sparse_infill_density": {
               "value": "100%",
               "reason": "The display-cover recipe: solid screw-bearing stock throughout the thin bezel."
@@ -2245,7 +2420,35 @@
             ],
             "reason": "Flat fore face down places the continuous R1.5 mm wing-root fillets, 1.30 mm snap wings and withdrawal hooks in the XY build plane with the open elbow mouth up, keeping snap bending in-plane and eliminating hook support."
           },
+          "features": [
+            {
+              "name": "Compact heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "exterior_only": true,
+              "width_mm": 5.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 1.88,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 24.0,
+              "corner_keep_mm": 8.0,
+              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth) split into two independent left/right halves around the exterior U-perimeter and outward hook tips while keeping the interior elbow mouth clear."
+            }
+          ],
           "object_settings": {
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
             "wall_generator": {
               "value": "classic",
               "reason": "Preserve continuous fixed-width perimeters through the R1.5 mm wing roots, 1.30 mm wings and snap hooks."
@@ -2322,14 +2525,14 @@
         }
       ],
       "pose_reason": "The caps stand on an axial end, the display cover lies on its flat back with the counterbores up, the pump retainers stand on their Y-minus end, the fill guide and soda bend holder lie on their D backs, the elbow cradle lies on its flat fore face with the elbow mouth up, the umbilical organizer stands with its passages vertical and the collet press rests on its flat handle.",
-      "spacing_mm": 15,
+      "spacing_mm": 10,
       "plate_border_mm": 22.0,
       "plate_offset_mm": {
         "value": [
           0.0,
-          -28.0
+          -16.0
         ],
-        "reason": "Hold the parts toward the front so the back middle of the bed stays clear for the slicer's safe timelapse snapshot, every bead well inside the unseasoned outer plate."
+        "reason": "Hold the brimmed 4-row group toward the front (>= 22 mm front margin) so the back middle of the bed stays clear for smooth timelapse snapshots and every model and brim bead stays inside the 22 mm border."
       },
       "settings": {
         "overhang_2_4_speed": {
@@ -2384,13 +2587,13 @@
           "value": [
             "30"
           ],
-          "reason": "The tower stands behind the group at the left, clear of every part's beads and of the back middle, inside the bed border."
+          "reason": "The tower stands at the back left beside Row 4, clear of every part, brim and back-middle timelapse zone, inside the 22 mm bed border."
         },
         "wipe_tower_y": {
           "value": [
-            "226"
+            "245"
           ],
-          "reason": "The tower stands behind the group at the left, clear of every part's beads and of the back middle, inside the bed border."
+          "reason": "The tower stands at the back left beside Row 4, clear of every part, brim and back-middle timelapse zone, inside the 22 mm bed border."
         }
       }
     },

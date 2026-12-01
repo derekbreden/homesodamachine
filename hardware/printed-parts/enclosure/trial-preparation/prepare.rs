@@ -581,9 +581,26 @@ fn prepare(root: &Path, name: &str, printer: Option<&str>, bed_override: Option<
         }
     }
     let (usable_low, usable_high) = (profile.usable_low, profile.usable_high);
-    let footprints: Vec<[f64; 2]> = instances.iter().map(|inst| {
-        let p = &inst.mesh.print_vertices;
-        let (lo, hi) = bbox(p);
+    let mut prebuilt_brims: Vec<Vec<(String, Value, heavy_brim::BuiltBrim)>> = Vec::with_capacity(instances.len());
+    for inst in &instances {
+        let mut list = Vec::new();
+        for f in inst.features.iter().filter(|f| f.kind() == "heavy_perimeter_brim" && f.enabled()) {
+            let name = f.record["name"].as_str().unwrap_or("Heavy snap-off perimeter brim").to_string();
+            let built = heavy_brim::build(&inst.mesh.print_vertices, &inst.mesh.faces, &json!(f.record))?;
+            list.push((name, f.record["reason"].clone(), built));
+        }
+        prebuilt_brims.push(list);
+    }
+    let footprints: Vec<[f64; 2]> = instances.iter().zip(&prebuilt_brims).map(|(inst, brims)| {
+        let (mut lo, mut hi) = bbox(&inst.mesh.print_vertices);
+        for (_, _, built) in brims {
+            let bb = built.solid.bounds();
+            let (blo, bhi) = (bb.min.to_array(), bb.max.to_array());
+            for k in 0..2 {
+                lo[k] = lo[k].min(blo[k]);
+                hi[k] = hi[k].max(bhi[k]);
+            }
+        }
         [hi[0] - lo[0], hi[1] - lo[1]]
     }).collect();
     let spacing = piece.get("spacing_mm").and_then(Value::as_f64).unwrap_or(12.0);
@@ -603,13 +620,23 @@ fn prepare(root: &Path, name: &str, printer: Option<&str>, bed_override: Option<
 
     let mut records: Vec<Value> = Vec::new();
     let mut separate_brims: Vec<(String, Vec<[f64; 3]>, Vec<[usize; 3]>, [f64; 3], [[f64; 3]; 3], [f64; 3], Vec<(String, String)>)> = Vec::new();
-    for (inst, &(yaw, cx, cy)) in instances.iter().zip(&placements) {
+    for ((inst, &(yaw, cx, cy)), inst_brims) in instances.iter().zip(&placements).zip(prebuilt_brims) {
         let mesh = &inst.mesh;
         let part = &inst.part;
         let r_yaw = yaw_matrix(yaw);
         let p: Vec<[f64; 3]> = mesh.print_vertices.iter().map(|v| mat_vec(&r_yaw, *v)).collect();
         let (plo, phi) = bbox(&p);
-        let mid = [(plo[0] + phi[0]) / 2.0, (plo[1] + phi[1]) / 2.0];
+        let (mut comb_lo, mut comb_hi) = (plo, phi);
+        for (_, _, built) in &inst_brims {
+            let bb = built.solid.bounds();
+            let rot_corners: Vec<[f64; 3]> = corners(bb.min.to_array(), bb.max.to_array()).into_iter().map(|v| mat_vec(&r_yaw, v)).collect();
+            let (blo, bhi) = bbox(&rot_corners);
+            for k in 0..2 {
+                comb_lo[k] = comb_lo[k].min(blo[k]);
+                comb_hi[k] = comb_hi[k].max(bhi[k]);
+            }
+        }
+        let mid = [(comb_lo[0] + comb_hi[0]) / 2.0, (comb_lo[1] + comb_hi[1]) / 2.0];
         let translation = [cx - mid[0], cy - mid[1], mesh.lift];
         let (low, high) = ([plo[0] + translation[0], plo[1] + translation[1], plo[2]], [phi[0] + translation[0], phi[1] + translation[1], phi[2]]);
         let margin = (low[0] - usable_low[0]).min(low[1] - usable_low[1]).min(usable_high[0] - high[0]).min(usable_high[1] - high[1]);
@@ -799,9 +826,7 @@ fn prepare(root: &Path, name: &str, printer: Option<&str>, bed_override: Option<
             }
             record.as_object_mut().unwrap().entry("removable_support_stock").or_insert(json!([])).as_array_mut().unwrap().push(stock_record);
         }
-        for f in inst.features.iter().filter(|f| f.kind() == "heavy_perimeter_brim" && f.enabled()) {
-            let name = f.record["name"].as_str().unwrap_or("Heavy snap-off perimeter brim");
-            let built = heavy_brim::build(&mesh.print_vertices, &mesh.faces, &json!(f.record))?;
+        for (name, reason, built) in inst_brims {
             let vertices: Vec<[f64; 3]> = built.solid.verts().iter()
                 .map(|v| mesh.print_to_local(v.to_array()))
                 .collect();
@@ -817,13 +842,13 @@ fn prepare(root: &Path, name: &str, printer: Option<&str>, bed_override: Option<
                 let brim_name = format!("{} — {name}", inst.name);
                 separate_brims.push((brim_name, vertices, faces, mesh.center, build_rotation, translation, built.settings));
             } else {
-                plate.add_part(index, name, vertices, faces, "normal_part", built.settings, Some("8"));
+                plate.add_part(index, &name, vertices, faces, "normal_part", built.settings, Some("8"));
             }
             let mut brim_record = built.summary;
             brim_record["name"] = json!(name);
             brim_record["plate_bounds_mm"] = json!([a, b]);
             brim_record["brim_bed_margin_mm"] = json!(b_margin);
-            brim_record["reason"] = f.record["reason"].clone();
+            brim_record["reason"] = reason;
             record["heavy_perimeter_brim"] = brim_record;
         }
         let ranges = derive::layer_ranges(&inst.features);
