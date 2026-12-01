@@ -1,0 +1,27 @@
+{
+  "archive": {
+    "gcode_sha256": "cfccd36bc13d76255be79a485b6a289e90e9472a5b91e112774a12387bea722b",
+    "name": "2026-12-01-elbow-cradle-three-dot-mark2-1472afe5.gcode.3mf",
+    "objects": [
+      "elbow-cradle-three-dot",
+      "funnel-frame-receiver"
+    ],
+    "sha256": "24f32642e5de5e52a6dc016c8d305cd37c3ea5f6360803836a3b9daa2df3d77d",
+    "slots": {
+      "1": {
+        "colour": "161616",
+        "type": "PET-CF"
+      }
+    }
+  },
+  "gcode_state": "RUNNING",
+  "hms": [],
+  "layer_num": 0,
+  "mc_remaining_time": 79,
+  "observed_at": "2026-12-01T23:07:28+00:00",
+  "print_error": 0,
+  "printer": "Mark2",
+  "printer_task_id": "1512004271",
+  "subtask_name": "2026-12-01-elbow-cradle-three-dot-mark2-1472afe5.gcode.3mf",
+  "total_layer_num": 120
+}

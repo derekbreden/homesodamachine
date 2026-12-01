@@ -1,0 +1,84 @@
+{
+  "error_string": "Success.",
+  "export_time": 514,
+  "layer_height": 0.23999999463558197,
+  "plate_index": 0,
+  "prepare_time": 23,
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "feature_type_times": {
+        "Bottom surface": 127.21096801757812,
+        "Bridge": 530.1514282226562,
+        "Custom": 304.28973388671875,
+        "Flush": 15.0,
+        "Gap infill": 53.378360748291016,
+        "Inner wall": 561.6947021484375,
+        "Internal solid infill": 439.5838623046875,
+        "Outer wall": 506.9243469238281,
+        "Overhang wall": 2.92883038520813,
+        "Sparse infill": 1641.9390869140625,
+        "Top surface": 123.18152618408203,
+        "Travel": 457.638427734375,
+        "Undefined": 449.1104431152344
+      },
+      "filament_change_times": 0,
+      "filaments": [
+        {
+          "filament_id": "GFT01",
+          "id": 1,
+          "main_used_g": 39.31972122192383,
+          "total_used_g": 39.31972122192383
+        }
+      ],
+      "generate_support_material_time": 28,
+      "id": 1,
+      "infill_time": 107,
+      "layer_filament_change": 0,
+      "main_predication": 4429.4560546875,
+      "make_perimeters_time": 114,
+      "obj_cached_cnt": 0,
+      "objects": [
+        {
+          "bbox": {
+            "depth": 33.865509033203125,
+            "height": 28.799999237060547,
+            "width": 50.34882354736328,
+            "x": 180.82559204101562,
+            "y": 143.06724548339844,
+            "z": 4.697273681131264e-10
+          },
+          "id": 5,
+          "name": "elbow-cradle-three-dot",
+          "triangle_count": 3982
+        },
+        {
+          "bbox": {
+            "depth": 48.0,
+            "height": 17.5,
+            "width": 72.0,
+            "x": 93.8255844116211,
+            "y": 136.0,
+            "z": 0.0
+          },
+          "id": 9,
+          "name": "funnel-frame-receiver",
+          "triangle_count": 1616
+        }
+      ],
+      "sliced_time": 779,
+      "sliced_time_with_cache": 497,
+      "total_predication": 4946.158894493268,
+      "triangle_count": 5598,
+      "warning_message": ""
+    }
+  ],
+  "sparse_infill_density": 15.0,
+  "upward_compatible_machine": [
+    "Bambu Lab H2S 0.4 nozzle",
+    "Bambu Lab H2D 0.4 nozzle",
+    "Bambu Lab H2D Pro 0.4 nozzle",
+    "Bambu Lab A2L 0.4 nozzle"
+  ],
+  "wall_loops": 2
+}

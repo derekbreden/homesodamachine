@@ -7710,6 +7710,84 @@
           ]
         }
       ]
+    },
+    "elbow-cradle-three-dot": {
+      "printer": "Mark2",
+      "nozzle": {
+        "side": "left",
+        "diameter_mm": 0.4,
+        "flow": "Standard",
+        "hardened": true,
+        "reason": "Match Mark2's installed fixed left hardened 0.4 mm Standard nozzle loaded with black Polymaker Fiberon PET-GF15."
+      },
+      "material": "Polymaker Fiberon PET-GF15, black",
+      "spacing_mm": 15.0,
+      "plate_border_mm": 80.0,
+      "pose_reason": "Redesigned three-dot elbow-cradle stands aft-face down (X -90 deg) so continuous XY fibers wrap through the R2.0 root fillets, L-arm bend, 2.00 mm spring leaves and three-dot hooks with zero supports; the funnel-frame receiver stands upright on its production Z=0 underside beside it with solid catch backing and zero supports.",
+      "parts": [
+        {
+          "name": "elbow-cradle-three-dot",
+          "stl": "hardware/print-tests/elbow-cradle-three-dot/parts/elbow-cradle.stl",
+          "object_settings": {
+            "wall_generator": {
+              "value": "classic",
+              "reason": "Match the proven three-dot snap-cap recipe: continuous fixed-width perimeters through the R2.0 root fillets, R2.5/R4.5 corner, 2.00 mm leaves and hooks."
+            },
+            "wall_loops": {
+              "value": "3",
+              "reason": "Three Classic perimeter loops fill the 2.00 mm spring arms continuously with zero hollow seam."
+            },
+            "sparse_infill_density": {
+              "value": "100%",
+              "reason": "Solid stock throughout the cradle body, roots, L-arms and three-dot hooks."
+            },
+            "sparse_infill_pattern": {
+              "value": "zig-zag",
+              "reason": "Continuous solid fill matching the rear-equipment-caps and pump-snap-cap recipe."
+            },
+            "overhang_1_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Match the proven snap-cap shallow-overhang wall speed."
+            },
+            "overhang_2_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Match the proven snap-cap shallow-overhang wall speed."
+            },
+            "enable_support": {
+              "value": "0",
+              "reason": "All internal bore steps and front dome are <= 45 deg self-supporting in aft-down pose; wings grow vertically from the bed."
+            }
+          }
+        },
+        {
+          "name": "funnel-frame-receiver",
+          "stl": "hardware/print-tests/elbow-cradle-three-dot/parts/funnel-frame-receiver.stl",
+          "regions": "funnel-frame-receiver",
+          "regions_file": "hardware/print-tests/elbow-cradle-three-dot/parts/receiver-solid-regions.json",
+          "object_settings": {
+            "elefant_foot_compensation": {
+              "value": "0",
+              "reason": "Match production funnel-frame; 0.60 mm x 45 deg pocket mouth chamfers and 0.60 mm stem bore lead-in relieve first-layer spread directly."
+            },
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Match production funnel-frame."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Match production funnel-frame."
+            },
+            "enable_support": {
+              "value": "0",
+              "reason": "Both three-dot CHEEK profiles grow at <= 32.1 deg from the bed and close under a 5.82 mm four-side-landed bridge roof."
+            },
+            "bridge_angle": {
+              "value": "180",
+              "reason": "Force bridges at the pocket ceilings to span across the short 5.82 mm X width between the solid cheek and outer flank instead of running 20.9 mm lengthwise along Y."
+            }
+          }
+        }
+      ]
     }
   }
 }

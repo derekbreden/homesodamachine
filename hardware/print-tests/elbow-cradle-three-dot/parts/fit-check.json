@@ -1,0 +1,82 @@
+{
+  "checks": {
+    "cradle_rigid_body_vs_receiver_overlap_mm3": 0.0,
+    "cradle_spring_bias_vs_cheek_overlap_mm3": 281.0590736355667,
+    "cradle_vs_elbow_overlap_mm3": 0.0
+  },
+  "design": "Three-dot equipment_snap elbow-cradle and funnel-frame receiver coupon",
+  "parameters_mm": {
+    "corner_radii": [
+      2.5,
+      4.5
+    ],
+    "elbow_z": -9.610532889509273,
+    "outer_wing_x": 25.3,
+    "plug_floor_z": 6.15,
+    "pocket_ceiling_z": 13.35,
+    "pocket_outer_release_x": 29.3,
+    "pocket_y_span": [
+      -1.45,
+      18.05
+    ],
+    "r_bore": 8.09743,
+    "rigid_stop_shortfall": 0.23,
+    "root_fillet": 2.0,
+    "stem_passage_dia": 6.75,
+    "stem_slot_width": 7.05,
+    "wing_crest_z": 13.12,
+    "wing_wall": 2.0,
+    "wing_y_span": [
+      -1.2,
+      17.8
+    ]
+  },
+  "parts": {
+    "elbow_cradle": {
+      "print_bounds_mm": [
+        [
+          -25.174413235858083,
+          -16.932753417175263,
+          0.0
+        ],
+        [
+          25.174413235858083,
+          16.932753417175263,
+          28.799999999813735
+        ]
+      ],
+      "sha256": "10bf8964489a6635af322349ba79dcf8d01b192f2d9689341f969b57aba13624",
+      "size_mm": [
+        50.348826471716166,
+        33.865506834350526,
+        28.799999999813735
+      ],
+      "stl": "hardware/print-tests/elbow-cradle-three-dot/parts/elbow-cradle.stl",
+      "triangles": 3988,
+      "volume_mm3": 14426.071086743601
+    },
+    "funnel_frame_receiver": {
+      "print_bounds_mm": [
+        [
+          -36.0,
+          -24.0,
+          0.0
+        ],
+        [
+          36.0,
+          24.0,
+          17.5
+        ]
+      ],
+      "sha256": "0966903f9bc127c817a04652c3bedc0339e8c6dd950379ce75b123d4bc498c46",
+      "size_mm": [
+        72.0,
+        48.0,
+        17.5
+      ],
+      "stl": "hardware/print-tests/elbow-cradle-three-dot/parts/funnel-frame-receiver.stl",
+      "triangles": 1616,
+      "volume_mm3": 36445.81477722658
+    }
+  }
+}

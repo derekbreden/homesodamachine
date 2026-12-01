@@ -1,0 +1,57 @@
+{
+  "coordinate_frames": {
+    "funnel-frame-receiver": "Print STL coordinates (Z = 0 on flat underside bed)."
+  },
+  "native_artifact_sha256": {
+    "funnel-frame-receiver": {
+      ".stl": "0966903f9bc127c817a04652c3bedc0339e8c6dd950379ce75b123d4bc498c46"
+    }
+  },
+  "pieces": {
+    "funnel-frame-receiver": [
+      {
+        "applied_source_bounds_mm": [
+          -26.0,
+          -18.0,
+          -2.5,
+          19.0,
+          0.0,
+          15.6
+        ],
+        "machine_bounds_mm": [
+          -26.0,
+          -18.0,
+          -2.5,
+          19.0,
+          0.0,
+          15.6
+        ],
+        "name": "West three-dot cheek and socket backing wall",
+        "sparse_infill_density": "100%",
+        "sparse_infill_pattern": "zig-zag"
+      },
+      {
+        "applied_source_bounds_mm": [
+          18.0,
+          26.0,
+          -2.5,
+          19.0,
+          0.0,
+          15.6
+        ],
+        "machine_bounds_mm": [
+          18.0,
+          26.0,
+          -2.5,
+          19.0,
+          0.0,
+          15.6
+        ],
+        "name": "East three-dot cheek and socket backing wall",
+        "sparse_infill_density": "100%",
+        "sparse_infill_pattern": "zig-zag"
+      }
+    ]
+  },
+  "producer": "hardware/print-tests/elbow-cradle-three-dot/coupon.rs"
+}

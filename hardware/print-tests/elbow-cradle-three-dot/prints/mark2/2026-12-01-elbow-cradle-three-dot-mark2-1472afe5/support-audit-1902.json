@@ -1,0 +1,61 @@
+{
+  "coordinate_frame": {
+    "plate_to_cad_transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -129.825586319,
+      -160.0,
+      0.0
+    ],
+    "plate_to_cad_translation_mm": [
+      -129.825586,
+      -160.0,
+      0.0
+    ]
+  },
+  "first_layer_z_mm": 0.2,
+  "inputs": {
+    "gcode": "hardware/print-tests/elbow-cradle-three-dot/prints/mark2/2026-12-01-elbow-cradle-three-dot-mark2-1472afe5/2026-12-01-elbow-cradle-three-dot-mark2-1472afe5.gcode.3mf plate_1.gcode, object 1902",
+    "gcode_sha256": "cfccd36bc13d76255be79a485b6a289e90e9472a5b91e112774a12387bea722b",
+    "model": "hardware/print-tests/elbow-cradle-three-dot/parts/funnel-frame-receiver.stl",
+    "model_sha256": "0966903f9bc127c817a04652c3bedc0339e8c6dd950379ce75b123d4bc498c46",
+    "profile": "hardware/print-tests/elbow-cradle-three-dot/prints/mark2/2026-12-01-elbow-cradle-three-dot-mark2-1472afe5/2026-12-01-elbow-cradle-three-dot-mark2-1472afe5.3mf",
+    "profile_sha256": "aa21cdf3f1aee8bf6879034a7fdafc94a6b07f3a70e616f080a8f3404335621c"
+  },
+  "interface_feature_policy": "All support bodies are retained; unlabelled interfaces have unknown contact count and build-up.",
+  "interfaces": [],
+  "piece": "funnel-frame-receiver",
+  "schema": 1,
+  "slicer": "BambuStudio 02.08.02.61",
+  "slicer_settings": {
+    "layer_height": "0.24",
+    "support_bottom_z_distance": "0.3",
+    "support_interface_bottom_layers": "2",
+    "support_interface_spacing": "0",
+    "support_interface_top_layers": "3",
+    "support_object_xy_distance": "0.4",
+    "support_on_build_plate_only": "0",
+    "support_style": "default",
+    "support_threshold_angle": "35",
+    "support_top_z_distance": "0.24",
+    "support_type": "tree(auto)"
+  },
+  "summary": {
+    "bed_rooted_bodies": 0,
+    "bodies_without_interface_labels": 0,
+    "explicit_interface_islands": 0,
+    "interface_islands": 0,
+    "model_rooted_bodies": 0,
+    "shortest_build_up_mm": null,
+    "shortest_labelled_build_up_mm": null,
+    "support_bodies": 0
+  },
+  "trees": []
+}

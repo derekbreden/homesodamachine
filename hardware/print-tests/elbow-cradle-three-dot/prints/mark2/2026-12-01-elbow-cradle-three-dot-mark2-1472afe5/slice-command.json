@@ -1,0 +1,14 @@
+[
+  "/Applications/BambuStudio.app/Contents/MacOS/BambuStudio",
+  "--slice",
+  "0",
+  "--arrange",
+  "0",
+  "--orient",
+  "0",
+  "--outputdir",
+  "/Users/derekbredensteiner/Developer/homesodamachine/hardware/print-tests/elbow-cradle-three-dot/prints/mark2/2026-12-01-elbow-cradle-three-dot-mark2-1472afe5/native",
+  "--export-3mf",
+  "2026-12-01-elbow-cradle-three-dot-mark2-1472afe5.gcode.3mf",
+  "/Users/derekbredensteiner/Developer/homesodamachine/hardware/print-tests/elbow-cradle-three-dot/prints/mark2/2026-12-01-elbow-cradle-three-dot-mark2-1472afe5/native/2026-12-01-elbow-cradle-three-dot-mark2-1472afe5.cli.3mf"
+]
