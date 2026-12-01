@@ -1,0 +1,31 @@
+{
+  "purpose": "Retry the 13-piece PET-GF accessories plate (small-petgf) on Mark1 bare Textured PEI Plate with zero added user Z offset (0.00 mm requested, stock Bambu Textured PEI G29.1 Z-0.02) after bed adhesion detachment on job 1508998505 at +0.10 mm user trim.",
+  "printer": "Mark1",
+  "connection_key": "H2C",
+  "printer_task_id": "1510558399",
+  "submitted_name": "2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf",
+  "accepted_at": "2026-12-01T16:26:53+00:00",
+  "previous_job_id": "1508998505",
+  "firmware_state_at_launch": "RUNNING",
+  "firmware_total_layers": 269,
+  "mc_remaining_time_min": 541,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [],
+  "launch_receipt": ".cache/printer-control/H2C-1510558399-launch.json",
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.0,
+  "emitted_z_trim_commands_mm": [
+    0.0,
+    -0.02
+  ],
+  "archive_sha256": "e7ce403c56d6861582aedc91dbc67db8d3fd6284e99f892702050e7655b3b902",
+  "gcode_sha256": "d8cce53ceccbc884f9f43af7359cdc1c1de5d4f405f42f39f78d6f26b4ee0b23"
+}
