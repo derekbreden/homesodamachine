@@ -281,30 +281,35 @@ fn build_tooth_notches(outline: &[[f64; 2]], spec: &Spec, r_l1: f64, contact_h: 
     };
 
     let r_in = r_l1 - 0.8;
-    let r_out = spec.collar_gap_mm + 0.02;
-    let mut notches = Vec::with_capacity(count);
+    let r_out = spec.collar_gap_mm + 0.01;
+    let mut notches = Vec::with_capacity(count * 3);
     for k in 0..count {
         let s0 = k as f64 * pitch + spec.tooth_width_mm;
-        // Sample along the notch span so notches conform smoothly around R11.7 corners too!
-        let steps = ((gap_len / 0.8).ceil() as usize).max(2);
-        let mut inner_chain = Vec::with_capacity(steps + 1);
-        let mut outer_chain = Vec::with_capacity(steps + 1);
-        for j in 0..=steps {
-            let s = s0 + gap_len * (j as f64) / (steps as f64);
-            let (p, _, norm) = sample_at(s);
-            inner_chain.push(v2(p[0] + norm[0] * r_in, p[1] + norm[1] * r_in));
-            outer_chain.push(v2(p[0] + norm[0] * r_out, p[1] + norm[1] * r_out));
+        // Split each notch into small oriented rectangles along the outline so notches conform
+        // cleanly around both convex arcs (R11.7 corners) and sharp concave corners (rear wing
+        // flares) without ever producing self-crossing offset polygons.
+        let steps = ((gap_len / 0.7).ceil() as usize).max(2);
+        let ds = gap_len / steps as f64;
+        for j in 0..steps {
+            let s_mid = s0 + (j as f64 + 0.5) * ds;
+            let (p, tang, norm) = sample_at(s_mid);
+            let pad_lo = if j == 0 { 0.0 } else { 0.08 };
+            let pad_hi = if j + 1 == steps { 0.0 } else { 0.08 };
+            let a = -(ds * 0.5 + pad_lo);
+            let b = ds * 0.5 + pad_hi;
+            let quad = [
+                v2(p[0] + tang[0] * a + norm[0] * r_in,  p[1] + tang[1] * a + norm[1] * r_in),
+                v2(p[0] + tang[0] * b + norm[0] * r_in,  p[1] + tang[1] * b + norm[1] * r_in),
+                v2(p[0] + tang[0] * b + norm[0] * r_out, p[1] + tang[1] * b + norm[1] * r_out),
+                v2(p[0] + tang[0] * a + norm[0] * r_out, p[1] + tang[1] * a + norm[1] * r_out),
+            ];
+            let pts2 = quad.map(|v| [v.x, v.y]);
+            let poly = if signed_area(&pts2) >= 0.0 { quad } else { [quad[0], quad[3], quad[2], quad[1]] };
+            let solid = Plane::XY
+                .at(v3(0.0, 0.0, -0.5))
+                .extrude(&Profile::polygon(&poly), contact_h + 0.55)?;
+            notches.push(solid);
         }
-        let mut poly = inner_chain;
-        poly.extend(outer_chain.into_iter().rev());
-        let pts2: Vec<[f64; 2]> = poly.iter().map(|v| [v.x, v.y]).collect();
-        if signed_area(&pts2) < 0.0 {
-            poly.reverse();
-        }
-        let solid = Plane::XY
-            .at(v3(0.0, 0.0, -0.5))
-            .extrude(&Profile::polygon(&poly), contact_h + 0.55)?;
-        notches.push(solid);
     }
     Ok(notches)
 }

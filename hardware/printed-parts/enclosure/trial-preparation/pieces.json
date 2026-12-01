@@ -816,17 +816,19 @@
             {
               "name": "Heavy snap-off perimeter brim",
               "kind": "heavy_perimeter_brim",
+              "separate_object": true,
               "width_mm": 10.0,
-              "overlap_mm": 0.35,
-              "score_gap_mm": 0.25,
-              "collar_gap_mm": 0.85,
-              "tier1_height_mm": 0.22,
-              "tier2_height_mm": 0.46,
+              "collar_gap_mm": 0.75,
               "collar_height_mm": 3.08,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
               "slot_width_mm": 1.4,
-              "max_segment_mm": 54.0,
-              "corner_keep_mm": 24.0,
-              "reason": "Three-tier segmented snap-off perimeter anchor for bare Textured PEI: Layer 1 fused (-0.35..+10.0 mm), Layer 2 stepped back to +0.25 mm for a flush single-layer fracture score line, and Layers 3-13 (+0.85..+10.0 mm, 3.08 mm tall) broken by 1.4 mm radial thermal-relief slots into independent hand-snappable tabs with continuous L-shaped corner anchors."
+              "max_segment_mm": 40.0,
+              "corner_keep_mm": 20.0,
+              "reason": "Separate-object two-layer (0.44 mm) discrete snap-teeth heavy perimeter brim (Coupon 8 winner from Mark2 job 1508445023): 1.8 mm teeth on 5.5 mm pitch (33% duty, -0.06 mm outer-wall contact overlap with 0.15 mm Layer 1 elephant-foot inset) backed by a 3.08 mm segmented collar at +0.75 mm clearance (1.4 mm radial slots, <= 40 mm segments, 20 mm continuous corner anchors) for bare Textured PEI without floor-peel tearing."
             }
           ]
         }
