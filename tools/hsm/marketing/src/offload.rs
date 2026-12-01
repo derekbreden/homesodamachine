@@ -8,15 +8,19 @@ use std::{
     collections::BTreeSet,
     env,
     fs::{self, File, OpenOptions},
-    io::{Read, Write},
+    io::{Read, Seek, SeekFrom, Write},
+    net::{Ipv4Addr, SocketAddr, SocketAddrV4, TcpStream},
     path::{Path, PathBuf},
     process::{Command, Stdio},
+    sync::{Arc, Mutex},
     thread,
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 
 #[cfg(target_os = "macos")]
 use std::os::macos::fs::MetadataExt as MacMetadataExt;
+#[cfg(unix)]
+use std::os::unix::fs::PermissionsExt;
 #[cfg(target_os = "macos")]
 use std::os::unix::fs::OpenOptionsExt;
 
@@ -27,6 +31,13 @@ const DEFAULT_API_TIMEOUT_SECS: u64 = 12;
 const DEFAULT_STALL_TIMEOUT_SECS: u64 = 45;
 const DEFAULT_STALL_MIN_BPS: u64 = 1024;
 const EVICT_POLL_INTERVAL_SECS: u64 = 2;
+const SUBNET_SCAN_TIMEOUT_MS: u64 = 350;
+const SUBNET_SCAN_WORKERS: usize = 32;
+const CHUNK_MIN_BYTES: u64 = 1024 * 1024;
+const CHUNK_INITIAL_BYTES: u64 = 2 * 1024 * 1024;
+const CHUNK_MAX_BYTES: u64 = 8 * 1024 * 1024;
+const MAX_CONSECUTIVE_CHUNK_ERRORS: usize = 12;
+const RETRY_BACKOFF_SECS: &[u64] = &[2, 4, 6, 10, 15, 20, 30];
 
 #[cfg(target_os = "macos")]
 const MAC_O_EVTONLY: i32 = 0x8000;
@@ -105,12 +116,27 @@ struct Receipt {
     deleted_at: Option<String>,
 }
 
+#[derive(Clone, Debug, Default)]
+struct DownloadStats {
+    resumed_from_bytes: u64,
+    bytes_transferred: u64,
+    elapsed_secs: f64,
+    retries: usize,
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
+struct PartMeta {
+    source_path: String,
+    filesize: u64,
+    last_modified: String,
+}
+
 trait CameraApi {
     fn device_info(&self) -> Result<DeviceInfo>;
     fn camera_clock(&self) -> Result<Option<i64>>;
     fn list_items(&self) -> Result<Vec<RemoteItem>>;
     fn item_info(&self, path: &str) -> Result<RemoteItem>;
-    fn download(&self, path: &str, dest: &Path) -> Result<()>;
+    fn download(&self, item: &RemoteItem, dest: &Path, resume_from: u64) -> Result<DownloadStats>;
     fn delete(&self, path: &str) -> Result<()>;
 }
 
@@ -205,6 +231,56 @@ impl CcapiClient {
             archive_flag,
         })
     }
+
+    /// Fetch one byte range `[start, end]` into `chunk_path`, returning `(http_code, bytes_written, stderr)`.
+    fn fetch_range_chunk(
+        &self,
+        path: &str,
+        start: u64,
+        end: u64,
+        chunk_path: &Path,
+        header_path: &Path,
+    ) -> Result<(u16, u64, String)> {
+        let url = format!("{}{}", self.base_url, path);
+        let range = format!("{start}-{end}");
+        let mut cmd = Command::new("curl");
+        cmd.args([
+            "-sS",
+            "--http1.1",
+            "--tcp-nodelay",
+            "--connect-timeout",
+            "8",
+            "--speed-time",
+            &DEFAULT_STALL_TIMEOUT_SECS.to_string(),
+            "--speed-limit",
+            &DEFAULT_STALL_MIN_BPS.to_string(),
+            "-r",
+            &range,
+            "-D",
+        ]);
+        cmd.arg(header_path);
+        cmd.arg("-o").arg(chunk_path);
+        let auth = self.auth_config();
+        if auth.is_some() {
+            cmd.args(["--anyauth", "-K", "-"]);
+            cmd.stdin(Stdio::piped());
+        } else {
+            cmd.stdin(Stdio::null());
+        }
+        cmd.arg(&url).stdout(Stdio::null()).stderr(Stdio::piped());
+        let mut child = cmd.spawn().context("start curl range download")?;
+        if let Some(cfg) = auth {
+            if let Some(mut stdin) = child.stdin.take() {
+                stdin.write_all(cfg.as_bytes())?;
+            }
+        }
+        let out = child.wait_with_output().context("wait for curl range download")?;
+        let stderr = String::from_utf8_lossy(&out.stderr).trim().to_owned();
+        let headers = fs::read_to_string(header_path).unwrap_or_default();
+        let http_code = parse_last_http_status(&headers).unwrap_or(0);
+        let got = fs::metadata(chunk_path).map(|m| m.len()).unwrap_or(0);
+        Ok((http_code, got, stderr))
+    }
 }
 
 impl CameraApi for CcapiClient {
@@ -285,41 +361,147 @@ impl CameraApi for CcapiClient {
         Self::parse_item(path, &info)
     }
 
-    fn download(&self, path: &str, dest: &Path) -> Result<()> {
-        let url = format!("{}{}", self.base_url, path);
-        let mut cmd = Command::new("curl");
-        cmd.args([
-            "-sS",
-            "--fail-with-body",
-            "--connect-timeout",
-            "5",
-            "--speed-time",
-            &DEFAULT_STALL_TIMEOUT_SECS.to_string(),
-            "--speed-limit",
-            &DEFAULT_STALL_MIN_BPS.to_string(),
-            "-o",
-        ]);
-        cmd.arg(dest);
-        let auth = self.auth_config();
-        if auth.is_some() {
-            cmd.args(["--anyauth", "-K", "-"]);
-            cmd.stdin(Stdio::piped());
-        } else {
-            cmd.stdin(Stdio::null());
+    fn download(&self, item: &RemoteItem, dest: &Path, resume_from: u64) -> Result<DownloadStats> {
+        let total = item.filesize;
+        let mut offset = resume_from.min(total);
+        let mut chunk_size = CHUNK_INITIAL_BYTES;
+        let mut consecutive_errors = 0usize;
+        let mut retries = 0usize;
+        let mut transferred = 0u64;
+        let started = Instant::now();
+
+        let parent = dest.parent().context("part file has no parent")?;
+        let chunk_tmp = PartFile(parent.join(format!(".chunk.{}.tmp", std::process::id())));
+        let header_tmp = PartFile(parent.join(format!(".hdr.{}.tmp", std::process::id())));
+
+        let mut out_file = OpenOptions::new()
+            .create(true)
+            .write(true)
+            .open(dest)
+            .with_context(|| format!("open staging part {}", dest.display()))?;
+        out_file.set_len(offset)?;
+        out_file.seek(SeekFrom::End(0))?;
+
+        if offset > 0 {
+            eprintln!(
+                "[offload] resuming {} from {} / {} ({:.1}%)",
+                item.filename,
+                human_bytes(offset),
+                human_bytes(total),
+                100.0 * offset as f64 / total.max(1) as f64
+            );
         }
-        cmd.arg(&url).stdout(Stdio::null()).stderr(Stdio::piped());
-        let mut child = cmd.spawn().context("start curl download")?;
-        if let Some(cfg) = auth {
-            if let Some(mut stdin) = child.stdin.take() {
-                stdin.write_all(cfg.as_bytes())?;
+
+        while offset < total {
+            let want = chunk_size.min(total - offset);
+            let end = offset + want - 1;
+            let _ = fs::remove_file(&chunk_tmp.0);
+            let _ = fs::remove_file(&header_tmp.0);
+            let chunk_start = Instant::now();
+            let (http_code, got, stderr) =
+                self.fetch_range_chunk(&item.path, offset, end, &chunk_tmp.0, &header_tmp.0)?;
+            let dt = chunk_start.elapsed().as_secs_f64().max(0.001);
+
+            if http_code == 206 && got > 0 && got <= want {
+                let mut cf = File::open(&chunk_tmp.0)?;
+                let copied = std::io::copy(&mut cf, &mut out_file)?;
+                out_file.sync_data()?;
+                offset += copied;
+                transferred += copied;
+
+                let bps = copied as f64 / dt;
+                if copied == want {
+                    consecutive_errors = 0;
+                    if bps >= 500_000.0 {
+                        chunk_size = CHUNK_MAX_BYTES;
+                    } else if bps < 150_000.0 {
+                        chunk_size = CHUNK_MIN_BYTES;
+                    } else {
+                        chunk_size = CHUNK_INITIAL_BYTES;
+                    }
+                    let overall_bps = transferred as f64 / started.elapsed().as_secs_f64().max(0.001);
+                    eprintln!(
+                        "[offload] {} {}/{} ({:.1}%) @ {}/s (avg {}/s)",
+                        item.filename,
+                        human_bytes(offset),
+                        human_bytes(total),
+                        100.0 * offset as f64 / total.max(1) as f64,
+                        human_bytes(bps.round() as u64),
+                        human_bytes(overall_bps.round() as u64),
+                    );
+                    continue;
+                }
+                // Partial 206 chunk salvaged cleanly before mid-stream drop; treat as retryable hiccup.
+                retries += 1;
+                consecutive_errors += 1;
+                if consecutive_errors > MAX_CONSECUTIVE_CHUNK_ERRORS {
+                    bail!(
+                        "CCAPI download {} stalled at {}/{} after {} retries ({})",
+                        item.path,
+                        offset,
+                        total,
+                        retries,
+                        stderr
+                    );
+                }
+                let wait = RETRY_BACKOFF_SECS[(consecutive_errors - 1).min(RETRY_BACKOFF_SECS.len() - 1)];
+                eprintln!(
+                    "[offload] {} partial chunk salvaged (+{}, now {}/{}), retrying in {}s ({})",
+                    item.filename,
+                    human_bytes(copied),
+                    human_bytes(offset),
+                    human_bytes(total),
+                    wait,
+                    stderr
+                );
+                thread::sleep(Duration::from_secs(wait));
+                continue;
             }
+
+            if http_code == 200 && offset == 0 && got == total {
+                // Server ignored Range and returned the complete file cleanly.
+                let mut cf = File::open(&chunk_tmp.0)?;
+                let copied = std::io::copy(&mut cf, &mut out_file)?;
+                out_file.sync_data()?;
+                transferred += copied;
+                break;
+            }
+
+            retries += 1;
+            consecutive_errors += 1;
+            if consecutive_errors > MAX_CONSECUTIVE_CHUNK_ERRORS {
+                bail!(
+                    "CCAPI download {} failed at offset {}/{} after {} retries (HTTP {} {})",
+                    item.path,
+                    offset,
+                    total,
+                    retries,
+                    http_code,
+                    stderr
+                );
+            }
+            let wait = RETRY_BACKOFF_SECS[(consecutive_errors - 1).min(RETRY_BACKOFF_SECS.len() - 1)];
+            eprintln!(
+                "[offload] {} HTTP {} at {}/{} (retry {}/{} in {}s): {}",
+                item.filename,
+                http_code,
+                human_bytes(offset),
+                human_bytes(total),
+                consecutive_errors,
+                MAX_CONSECUTIVE_CHUNK_ERRORS,
+                wait,
+                stderr
+            );
+            thread::sleep(Duration::from_secs(wait));
         }
-        let out = child.wait_with_output().context("wait for curl download")?;
-        if !out.status.success() {
-            let err = String::from_utf8_lossy(&out.stderr);
-            bail!("CCAPI download {path} failed: {}", err.trim());
-        }
-        Ok(())
+
+        out_file.sync_all()?;
+        Ok(DownloadStats {
+            resumed_from_bytes: resume_from.min(total),
+            bytes_transferred: transferred,
+            elapsed_secs: started.elapsed().as_secs_f64(),
+            retries,
+        })
     }
 
     fn delete(&self, path: &str) -> Result<()> {
@@ -496,6 +678,181 @@ fn lookup_arp_ip(mac: &str) -> Option<String> {
         return None;
     }
     find_ip_in_arp(&String::from_utf8_lossy(&out.stdout), mac)
+}
+
+fn parse_last_http_status(headers: &str) -> Option<u16> {
+    headers
+        .lines()
+        .filter_map(|line| {
+            let trimmed = line.trim();
+            if trimmed.starts_with("HTTP/") {
+                trimmed.split_whitespace().nth(1)?.parse::<u16>().ok()
+            } else {
+                None
+            }
+        })
+        .last()
+}
+
+fn parse_sha256_sidecar(text: &str) -> Option<String> {
+    let digest = text.split_whitespace().next()?;
+    if digest.len() == 64 && digest.bytes().all(|b| b.is_ascii_hexdigit()) {
+        Some(digest.to_ascii_lowercase())
+    } else {
+        None
+    }
+}
+
+fn ipv4_slash24_prefix(ip: &str) -> Option<[u8; 3]> {
+    let addr: Ipv4Addr = ip.trim().parse().ok()?;
+    let [a, b, c, _] = addr.octets();
+    Some([a, b, c])
+}
+
+/// Probe every host in `prefix.1..=254` on `port` in parallel and return IPs accepting TCP.
+fn scan_subnet_port(prefix: [u8; 3], port: u16, skip_ip: Option<&str>) -> Vec<String> {
+    let skip = skip_ip.and_then(|s| s.parse::<Ipv4Addr>().ok());
+    let queue: Arc<Mutex<Vec<Ipv4Addr>>> = Arc::new(Mutex::new(
+        (1u8..=254)
+            .map(|d| Ipv4Addr::new(prefix[0], prefix[1], prefix[2], d))
+            .filter(|ip| Some(*ip) != skip)
+            .collect(),
+    ));
+    let hits: Arc<Mutex<Vec<String>>> = Arc::new(Mutex::new(Vec::new()));
+    let timeout = Duration::from_millis(SUBNET_SCAN_TIMEOUT_MS);
+    let mut handles = Vec::with_capacity(SUBNET_SCAN_WORKERS);
+    for _ in 0..SUBNET_SCAN_WORKERS {
+        let q = Arc::clone(&queue);
+        let h = Arc::clone(&hits);
+        handles.push(thread::spawn(move || loop {
+            let next = { q.lock().unwrap().pop() };
+            let Some(ip) = next else { break };
+            let addr = SocketAddr::V4(SocketAddrV4::new(ip, port));
+            if TcpStream::connect_timeout(&addr, timeout).is_ok() {
+                h.lock().unwrap().push(ip.to_string());
+            }
+        }));
+    }
+    for handle in handles {
+        let _ = handle.join();
+    }
+    let mut found = hits.lock().unwrap().clone();
+    found.sort();
+    found
+}
+
+fn ping_host(host: &str, packet_size: usize, count: usize) -> Value {
+    let out = Command::new("ping")
+        .args([
+            "-c",
+            &count.to_string(),
+            "-i",
+            "0.15",
+            "-s",
+            &packet_size.to_string(),
+            host,
+        ])
+        .output();
+    let Ok(out) = out else {
+        return json!({ "error": "failed to launch ping" });
+    };
+    let text = String::from_utf8_lossy(&out.stdout);
+    let mut loss_pct: Option<f64> = None;
+    let mut rtt_min_ms: Option<f64> = None;
+    let mut rtt_avg_ms: Option<f64> = None;
+    let mut rtt_max_ms: Option<f64> = None;
+    for line in text.lines() {
+        if let Some(idx) = line.find("% packet loss") {
+            let prefix = &line[..idx];
+            if let Some(tok) = prefix.split_whitespace().last() {
+                loss_pct = tok.parse::<f64>().ok();
+            }
+        }
+        if let Some((_, stats)) = line.split_once(" = ") {
+            let nums: Vec<f64> = stats
+                .split_whitespace()
+                .next()
+                .unwrap_or("")
+                .split('/')
+                .filter_map(|n| n.parse::<f64>().ok())
+                .collect();
+            if nums.len() >= 3 {
+                rtt_min_ms = Some(nums[0]);
+                rtt_avg_ms = Some(nums[1]);
+                rtt_max_ms = Some(nums[2]);
+            }
+        }
+    }
+    json!({
+        "packet_bytes": packet_size,
+        "count": count,
+        "packet_loss_pct": loss_pct,
+        "rtt_min_ms": rtt_min_ms,
+        "rtt_avg_ms": rtt_avg_ms,
+        "rtt_max_ms": rtt_max_ms,
+    })
+}
+
+fn diagnose_camera(client: &CcapiClient, cfg: &CameraConfig, device: &DeviceInfo) -> Result<Value> {
+    let ping_small = ping_host(&cfg.host, 56, 10);
+    let ping_mtu = ping_host(&cfg.host, 1400, 15);
+    let battery = client.curl_json("GET", "/ccapi/ver100/devicestatus/battery").ok();
+    let autopoweroff = client.curl_json("GET", "/ccapi/ver100/functions/autopoweroff").ok();
+    let displayoff = client.curl_json("GET", "/ccapi/ver100/functions/displayoff").ok();
+    let items = client.list_items()?;
+    let total_bytes: u64 = items.iter().map(|i| i.filesize).sum();
+
+    let mut sample_speed_kbps: Option<f64> = None;
+    let mut sample_bytes: Option<u64> = None;
+    if let Some(newest) = items.last() {
+        let len = newest.filesize.min(CHUNK_MIN_BYTES);
+        if len > 0 {
+            let tmp_dir = env::temp_dir();
+            let chunk = PartFile(tmp_dir.join(format!("canon-diag-{}.bin", std::process::id())));
+            let hdr = PartFile(tmp_dir.join(format!("canon-diag-{}.hdr", std::process::id())));
+            let t0 = Instant::now();
+            if let Ok((code, got, _)) =
+                client.fetch_range_chunk(&newest.path, 0, len - 1, &chunk.0, &hdr.0)
+            {
+                if (code == 206 || code == 200) && got > 0 {
+                    let dt = t0.elapsed().as_secs_f64().max(0.001);
+                    sample_bytes = Some(got);
+                    sample_speed_kbps = Some((got as f64 / 1024.0 / dt * 10.0).round() / 10.0);
+                }
+            }
+        }
+    }
+
+    let loss_mtu = ping_mtu["packet_loss_pct"].as_f64().unwrap_or(0.0);
+    let avg_mtu = ping_mtu["rtt_avg_ms"].as_f64().unwrap_or(0.0);
+    let degraded = loss_mtu > 1.0
+        || avg_mtu > 30.0
+        || sample_speed_kbps.is_some_and(|kbps| kbps < 500.0);
+    let guidance = if degraded {
+        "High Wi-Fi RTT/loss or sub-500 KB/s throughput detected. Pin the camera's MAC in your router/mesh app to the nearest 5 GHz node (disable mesh roaming for this client) and assign a static DHCP reservation."
+    } else {
+        "Wi-Fi link looks healthy."
+    };
+
+    Ok(json!({
+        "status": "ok",
+        "link_health": if degraded { "degraded" } else { "healthy" },
+        "camera": device.product_name,
+        "firmware": device.firmware_version,
+        "host": cfg.host,
+        "port": cfg.port,
+        "mac": device.mac_address,
+        "battery": battery,
+        "autopoweroff": autopoweroff.and_then(|v| v["value"].as_str().map(str::to_owned)),
+        "displayoff": displayoff.and_then(|v| v["value"].as_str().map(str::to_owned)),
+        "sd_card_files": items.len(),
+        "sd_card_total_bytes": total_bytes,
+        "ping_56b": ping_small,
+        "ping_1400b": ping_mtu,
+        "sample_download_bytes": sample_bytes,
+        "sample_download_kbps": sample_speed_kbps,
+        "guidance": guidance,
+    }))
 }
 
 fn sha256_file(path: &Path) -> Result<String> {
@@ -746,6 +1103,83 @@ fn is_too_recent(item: &RemoteItem, camera_clock: Option<i64>, min_age_secs: i64
     now - mtime < min_age_secs
 }
 
+fn staging_part_paths(staging_dir: &Path, item: &RemoteItem) -> (PathBuf, PathBuf) {
+    let folder_slug: String = item
+        .folder
+        .chars()
+        .map(|c| if c.is_ascii_alphanumeric() || c == '_' || c == '-' { c } else { '_' })
+        .collect();
+    let part = staging_dir.join(format!("{folder_slug}__{}.part", item.filename));
+    let meta = staging_dir.join(format!("{folder_slug}__{}.part.json", item.filename));
+    (part, meta)
+}
+
+/// Remove legacy per-PID partial files (`<filename>.<digits>.part`) left by older runs.
+fn cleanup_legacy_pid_parts(staging_dir: &Path) {
+    let Ok(entries) = fs::read_dir(staging_dir) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        let Some(name) = path.file_name().and_then(|n| n.to_str()) else {
+            continue;
+        };
+        let Some(stem) = name.strip_suffix(".part") else {
+            continue;
+        };
+        if let Some((_, pid_str)) = stem.rsplit_once('.') {
+            if !pid_str.is_empty() && pid_str.bytes().all(|b| b.is_ascii_digit()) {
+                let _ = fs::remove_file(&path);
+            }
+        }
+    }
+}
+
+/// If `dest` already exists locally without a receipt and carries a matching `.sha256` sidecar,
+/// verify size, digest, and container integrity so manually archived files adopt cleanly instead
+/// of halting automated offload.
+fn try_adopt_existing(
+    evictor: &dyn Evictor,
+    device: &DeviceInfo,
+    item: &RemoteItem,
+    date_folder: &str,
+    dest: &Path,
+    sidecar: &Path,
+) -> Result<Option<Receipt>> {
+    if is_dataless(dest) || !dest.is_file() || !sidecar.is_file() {
+        return Ok(None);
+    }
+    if dest.metadata()?.len() != item.filesize {
+        return Ok(None);
+    }
+    let Some(expected_sha) = parse_sha256_sidecar(&fs::read_to_string(sidecar)?) else {
+        return Ok(None);
+    };
+    let actual_sha = sha256_file(dest)?;
+    if !actual_sha.eq_ignore_ascii_case(&expected_sha) {
+        return Ok(None);
+    }
+    let media = evictor.verify_media(dest)?;
+    Ok(Some(Receipt {
+        purpose: "Verified Canon EOS R50 V archive receipt for idempotent offload.".into(),
+        camera: device.product_name.clone(),
+        archived_at: utc_now_iso(),
+        source_path: item.path.clone(),
+        folder: item.folder.clone(),
+        filename: item.filename.clone(),
+        date_folder: date_folder.to_owned(),
+        filesize: item.filesize,
+        last_modified: item.last_modified.clone(),
+        playtime: item.playtime,
+        sha256: actual_sha,
+        media,
+        icloud_evicted: false,
+        evicted_at: None,
+        deleted_from_camera: false,
+        deleted_at: None,
+    }))
+}
+
 struct SyncOptions {
     archive_dir: PathBuf,
     state_dir: PathBuf,
@@ -757,6 +1191,8 @@ struct SyncOptions {
     delete: bool,
     allow_local_delete: bool,
     include_protected: bool,
+    newest_first: bool,
+    file_filter: Option<String>,
 }
 
 trait Evictor {
@@ -786,9 +1222,21 @@ fn sync_camera(
 ) -> Result<Value> {
     fs::create_dir_all(&opts.archive_dir)?;
     fs::create_dir_all(opts.state_dir.join("receipts"))?;
+    let staging_dir = opts.state_dir.join("staging");
+    fs::create_dir_all(&staging_dir)?;
+    cleanup_legacy_pid_parts(&staging_dir);
+
     let camera_clock = api.camera_clock()?;
-    let items = api.list_items()?;
+    let mut items = api.list_items()?;
+    if opts.newest_first {
+        items.reverse();
+    }
+    if let Some(pattern) = opts.file_filter.as_deref() {
+        let needle = pattern.to_ascii_lowercase();
+        items.retain(|i| i.filename.to_ascii_lowercase().contains(&needle));
+    }
     let mut archived = Vec::new();
+    let mut adopted = Vec::new();
     let mut deleted = Vec::new();
     let mut already_archived = 0usize;
     let mut protected_or_recent = 0usize;
@@ -829,6 +1277,29 @@ fn sync_camera(
                 }
             }
             rec
+        } else if let Some(mut rec) =
+            try_adopt_existing(evictor, device, &item, &date_folder, &dest, &sidecar)?
+        {
+            write_json(&rpath, &rec)?;
+            if opts.in_icloud && !opts.no_evict {
+                if evictor.evict(&dest, opts.evict_timeout)? {
+                    evictor.evict_sidecar(&sidecar);
+                    rec.icloud_evicted = true;
+                    rec.evicted_at = Some(utc_now_iso());
+                    write_json(&rpath, &rec)?;
+                } else {
+                    pending_eviction += 1;
+                }
+            }
+            adopted.push(json!({
+                "filename": item.filename,
+                "date_folder": date_folder,
+                "path": dest,
+                "bytes": item.filesize,
+                "sha256": rec.sha256,
+                "icloud_evicted": rec.icloud_evicted,
+            }));
+            rec
         } else {
             if opts.limit > 0 && processed >= opts.limit {
                 break;
@@ -844,15 +1315,36 @@ fn sync_camera(
                 protected_or_recent += 1;
                 continue;
             }
-            let staging_dir = opts.state_dir.join("staging");
-            fs::create_dir_all(&staging_dir)?;
-            let part = PartFile(staging_dir.join(format!(
-                "{}.{}.part",
-                item.filename,
-                std::process::id()
-            )));
-            api.download(&item.path, &part.0)?;
-            let downloaded_bytes = part.0.metadata()?.len();
+            let (part_path, meta_path) = staging_part_paths(&staging_dir, &item);
+            let existing_meta: Option<PartMeta> = if meta_path.is_file() {
+                serde_json::from_slice(&fs::read(&meta_path)?).ok()
+            } else {
+                None
+            };
+            let resume_from = if part_path.is_file()
+                && existing_meta.as_ref().is_some_and(|m| {
+                    m.source_path == item.path
+                        && m.filesize == item.filesize
+                        && m.last_modified == item.last_modified
+                }) {
+                let len = part_path.metadata()?.len();
+                if len <= item.filesize { len } else { 0 }
+            } else {
+                0
+            };
+            if resume_from == 0 {
+                let _ = fs::remove_file(&part_path);
+                write_json(
+                    &meta_path,
+                    &PartMeta {
+                        source_path: item.path.clone(),
+                        filesize: item.filesize,
+                        last_modified: item.last_modified.clone(),
+                    },
+                )?;
+            }
+            let dl_stats = api.download(&item, &part_path, resume_from)?;
+            let downloaded_bytes = part_path.metadata()?.len();
             if downloaded_bytes != item.filesize {
                 bail!(
                     "incomplete download for {}: got {} bytes, expected {}",
@@ -861,11 +1353,13 @@ fn sync_camera(
                     item.filesize
                 );
             }
-            File::open(&part.0)?.sync_all()?;
-            let media = evictor.verify_media(&part.0)?;
-            let sha = sha256_file(&part.0)?;
+            File::open(&part_path)?.sync_all()?;
+            let media = evictor.verify_media(&part_path)?;
+            let sha = sha256_file(&part_path)?;
             let after = api.item_info(&item.path)?;
             if after.filesize != item.filesize || after.last_modified != item.last_modified {
+                let _ = fs::remove_file(&part_path);
+                let _ = fs::remove_file(&meta_path);
                 bail!("camera item changed during download: {}", item.filename);
             }
             write_staged_bytes(
@@ -873,7 +1367,8 @@ fn sync_camera(
                 &sidecar,
                 format!("{sha}  {}\n", item.filename).as_bytes(),
             )?;
-            stage_into(&part.0, &dest)?;
+            stage_into(&part_path, &dest)?;
+            let _ = fs::remove_file(&meta_path);
 
             let mut rec = Receipt {
                 purpose: "Verified Canon EOS R50 V archive receipt for idempotent offload.".into(),
@@ -906,11 +1401,19 @@ fn sync_camera(
                 }
             }
             processed += 1;
+            let avg_kbps = if dl_stats.elapsed_secs > 0.0 && dl_stats.bytes_transferred > 0 {
+                Some(((dl_stats.bytes_transferred as f64 / 1024.0 / dl_stats.elapsed_secs) * 10.0).round() / 10.0)
+            } else {
+                None
+            };
             archived.push(json!({
                 "filename": item.filename,
                 "date_folder": date_folder,
                 "path": dest,
                 "bytes": item.filesize,
+                "resumed_from_bytes": dl_stats.resumed_from_bytes,
+                "avg_kbps": avg_kbps,
+                "retries": dl_stats.retries,
                 "sha256": sha,
                 "icloud_evicted": rec.icloud_evicted,
             }));
@@ -952,6 +1455,7 @@ fn sync_camera(
         "archive_dir": opts.archive_dir,
         "in_icloud": opts.in_icloud,
         "archived": archived,
+        "adopted": adopted,
         "deleted_from_camera": deleted,
         "already_archived": already_archived,
         "protected_or_recent": protected_or_recent,
@@ -998,6 +1502,35 @@ fn load_or_build_config(
     ))
 }
 
+fn persist_config(config_path: &Path, cfg: &CameraConfig) {
+    if write_json(config_path, cfg).is_ok() {
+        #[cfg(unix)]
+        let _ = fs::set_permissions(config_path, fs::Permissions::from_mode(0o600));
+    }
+}
+
+fn try_candidate_host(
+    cfg: &CameraConfig,
+    candidate_ip: &str,
+    api_timeout: u64,
+) -> Option<(CcapiClient, DeviceInfo)> {
+    let mut retry_cfg = cfg.clone();
+    retry_cfg.host = candidate_ip.to_owned();
+    let retry_client = CcapiClient::new(&retry_cfg, api_timeout);
+    let info = retry_client.device_info().ok()?;
+    if verify_guid(&retry_cfg, &info).is_err() {
+        return None;
+    }
+    if let Some(expected_mac) = cfg.mac.as_deref().and_then(normalize_mac) {
+        if let Some(actual_mac) = normalize_mac(&info.mac_address) {
+            if actual_mac != expected_mac {
+                return None;
+            }
+        }
+    }
+    Some((retry_client, info))
+}
+
 fn connect_camera(
     cfg: &mut CameraConfig,
     config_path: &Path,
@@ -1012,14 +1545,32 @@ fn connect_camera(
     if let Some(mac) = cfg.mac.clone() {
         if let Some(found_ip) = lookup_arp_ip(&mac) {
             if found_ip != cfg.host {
-                let mut retry_cfg = cfg.clone();
-                retry_cfg.host = found_ip.clone();
-                let retry_client = CcapiClient::new(&retry_cfg, api_timeout);
-                if let Ok(info) = retry_client.device_info() {
-                    verify_guid(&retry_cfg, &info)?;
+                if let Some((retry_client, info)) = try_candidate_host(cfg, &found_ip, api_timeout) {
                     cfg.host = found_ip;
                     if has_config_file {
-                        let _ = write_json(config_path, cfg);
+                        persist_config(config_path, cfg);
+                    }
+                    return Ok((retry_client, info));
+                }
+            }
+        }
+    }
+    // Active /24 subnet scan when DHCP moved the camera to an IP absent from the ARP cache.
+    if cfg.guid.as_deref().is_some_and(|g| !g.is_empty())
+        || cfg.mac.as_deref().is_some_and(|m| !m.is_empty())
+    {
+        if let Some(prefix) = ipv4_slash24_prefix(&cfg.host) {
+            for candidate_ip in scan_subnet_port(prefix, cfg.port, Some(&cfg.host)) {
+                if let Some((retry_client, info)) =
+                    try_candidate_host(cfg, &candidate_ip, api_timeout)
+                {
+                    eprintln!(
+                        "[offload] discovered {} at {} (moved from {})",
+                        info.product_name, candidate_ip, cfg.host
+                    );
+                    cfg.host = candidate_ip;
+                    if has_config_file {
+                        persist_config(config_path, cfg);
                     }
                     return Ok((retry_client, info));
                 }
@@ -1074,6 +1625,9 @@ pub fn run(mut args: Args) -> Result<()> {
         }
     };
     let list_only = args.flag("--list");
+    let diagnose = args.flag("--diagnose");
+    let newest_first = args.flag("--newest-first");
+    let file_filter = args.take(&["--file"]);
     let limit = args.number(&["--limit"], 0.0)? as usize;
     let min_age_minutes = args.number(&["--min-age-minutes"], DEFAULT_MIN_AGE_MINUTES)?;
     let evict_timeout = args.number(&["--evict-timeout"], DEFAULT_EVICT_TIMEOUT_SECS as f64)? as u64;
@@ -1117,8 +1671,21 @@ pub fn run(mut args: Args) -> Result<()> {
         Err(err) => return Err(err),
     };
 
+    if diagnose {
+        let report = diagnose_camera(&client, &cfg, &device)?;
+        println!("{}", serde_json::to_string_pretty(&report)?);
+        return Ok(());
+    }
+
     if list_only {
-        let items = client.list_items()?;
+        let mut items = client.list_items()?;
+        if newest_first {
+            items.reverse();
+        }
+        if let Some(pattern) = file_filter.as_deref() {
+            let needle = pattern.to_ascii_lowercase();
+            items.retain(|i| i.filename.to_ascii_lowercase().contains(&needle));
+        }
         let total: u64 = items.iter().map(|i| i.filesize).sum();
         println!(
             "{} ({} fw {}) at {}:{}: {} file(s), {} total",
@@ -1172,6 +1739,8 @@ pub fn run(mut args: Args) -> Result<()> {
             delete,
             allow_local_delete,
             include_protected,
+            newest_first,
+            file_filter,
         },
     )?;
     println!("{}", serde_json::to_string_pretty(&report)?);
@@ -1187,8 +1756,24 @@ mod tests {
         items: RefCell<Vec<(RemoteItem, Vec<u8>)>>,
         clock: Option<i64>,
         truncate_download: bool,
+        partial_once: RefCell<bool>,
         mutate_after_download: bool,
+        resumed_offsets: RefCell<Vec<u64>>,
         deleted: RefCell<Vec<String>>,
+    }
+
+    impl MockCamera {
+        fn new(items: Vec<(RemoteItem, Vec<u8>)>, clock: Option<i64>) -> Self {
+            Self {
+                items: RefCell::new(items),
+                clock,
+                truncate_download: false,
+                partial_once: RefCell::new(false),
+                mutate_after_download: false,
+                resumed_offsets: RefCell::new(Vec::new()),
+                deleted: RefCell::new(Vec::new()),
+            }
+        }
     }
 
     impl CameraApi for MockCamera {
@@ -1215,21 +1800,40 @@ mod tests {
                 .map(|(i, _)| i.clone())
                 .context("missing mock item")
         }
-        fn download(&self, path: &str, dest: &Path) -> Result<()> {
+        fn download(&self, item: &RemoteItem, dest: &Path, resume_from: u64) -> Result<DownloadStats> {
+            self.resumed_offsets.borrow_mut().push(resume_from);
             let data = {
                 let items = self.items.borrow();
-                let (_, bytes) = items.iter().find(|(i, _)| i.path == path).context("missing")?;
+                let (_, bytes) = items
+                    .iter()
+                    .find(|(i, _)| i.path == item.path)
+                    .context("missing")?;
                 bytes.clone()
             };
+            if *self.partial_once.borrow() {
+                *self.partial_once.borrow_mut() = false;
+                let cut = (data.len() / 2).max(1);
+                fs::write(dest, &data[..cut])?;
+                bail!("simulated mid-stream drop");
+            }
             let len = data.len().saturating_sub(usize::from(self.truncate_download));
-            fs::write(dest, &data[..len])?;
+            let start = (resume_from as usize).min(len);
+            let mut f = OpenOptions::new().create(true).write(true).open(dest)?;
+            f.set_len(start as u64)?;
+            f.seek(SeekFrom::End(0))?;
+            f.write_all(&data[start..len])?;
             if self.mutate_after_download {
                 let mut items = self.items.borrow_mut();
-                if let Some((item, _)) = items.iter_mut().find(|(i, _)| i.path == path) {
-                    item.last_modified = "Wed, 25 Nov 2026 21:19:59".into();
+                if let Some((it, _)) = items.iter_mut().find(|(i, _)| i.path == item.path) {
+                    it.last_modified = "Wed, 25 Nov 2026 21:19:59".into();
                 }
             }
-            Ok(())
+            Ok(DownloadStats {
+                resumed_from_bytes: resume_from,
+                bytes_transferred: (len - start) as u64,
+                elapsed_secs: 0.01,
+                retries: 0,
+            })
         }
         fn delete(&self, path: &str) -> Result<()> {
             self.deleted.borrow_mut().push(path.to_owned());
@@ -1300,6 +1904,15 @@ mod tests {
             Some("192.168.0.195")
         );
         assert_eq!(find_ip_in_arp(arp, "00:11:22:33:44:55"), None);
+        assert_eq!(ipv4_slash24_prefix("192.168.0.199"), Some([192, 168, 0]));
+        assert_eq!(ipv4_slash24_prefix("not-an-ip"), None);
+        assert_eq!(
+            parse_last_http_status("HTTP/1.1 401 Unauthorized\r\n\r\nHTTP/1.1 206 Partial Content\r\n"),
+            Some(206)
+        );
+        let hex = "a".repeat(64);
+        assert_eq!(parse_sha256_sidecar(&format!("{hex}  CLIP.MP4\n")), Some(hex));
+        assert_eq!(parse_sha256_sidecar("short  CLIP.MP4"), None);
     }
 
     #[test]
@@ -1308,17 +1921,14 @@ mod tests {
         let archive_dir = root.join("archive");
         let state_dir = root.join("state");
         let clock = parse_rfc2822_local_seconds("Sat, 28 Nov 2026 18:00:00").unwrap();
-        let cam = MockCamera {
-            items: RefCell::new(vec![
+        let cam = MockCamera::new(
+            vec![
                 sample_item("CLIP_OK.MP4", "Wed, 25 Nov 2026 21:12:32", b"video-bytes-1", "disable"),
                 sample_item("CLIP_PROT.MP4", "Wed, 25 Nov 2026 21:13:00", b"video-bytes-2", "enable"),
                 sample_item("CLIP_FRESH.MP4", "Sat, 28 Nov 2026 17:59:30", b"video-bytes-3", "disable"),
-            ]),
-            clock: Some(clock),
-            truncate_download: false,
-            mutate_after_download: false,
-            deleted: RefCell::new(Vec::new()),
-        };
+            ],
+            Some(clock),
+        );
         let device = cam.device_info().unwrap();
 
         // Eviction fails -> archived locally, MUST NOT delete from camera.
@@ -1337,6 +1947,8 @@ mod tests {
                 delete: true,
                 allow_local_delete: false,
                 include_protected: false,
+                newest_first: false,
+                file_filter: None,
             },
         )
         .unwrap();
@@ -1363,6 +1975,8 @@ mod tests {
                 delete: true,
                 allow_local_delete: false,
                 include_protected: false,
+                newest_first: false,
+                file_filter: None,
             },
         )
         .unwrap();
@@ -1378,23 +1992,81 @@ mod tests {
     }
 
     #[test]
+    fn resumes_partial_download_and_adopts_verified_sidecar() {
+        let root = temp_root("resume-and-adopt");
+        let archive_dir = root.join("archive");
+        let state_dir = root.join("state");
+        let clock = parse_rfc2822_local_seconds("Sat, 28 Nov 2026 18:00:00").unwrap();
+        let evictor = MockEvictor { succeed: true };
+
+        // Pre-populate an already-archived file with matching .sha256 sidecar but no receipt.
+        let pre_dir = archive_dir.join("2026-11-25");
+        fs::create_dir_all(&pre_dir).unwrap();
+        let pre_bytes = b"already-archived-video-bytes";
+        fs::write(pre_dir.join("C040.MP4"), pre_bytes).unwrap();
+        let pre_sha = sha256_file(&pre_dir.join("C040.MP4")).unwrap();
+        fs::write(pre_dir.join("C040.MP4.sha256"), format!("{pre_sha}  C040.MP4\n")).unwrap();
+
+        let cam = MockCamera::new(
+            vec![
+                sample_item("C040.MP4", "Wed, 25 Nov 2026 21:12:32", pre_bytes, "disable"),
+                sample_item("C043.MP4", "Wed, 25 Nov 2026 21:15:00", b"0123456789abcdef", "disable"),
+            ],
+            Some(clock),
+        );
+        *cam.partial_once.borrow_mut() = true;
+        let device = cam.device_info().unwrap();
+
+        let opts = || SyncOptions {
+            archive_dir: archive_dir.clone(),
+            state_dir: state_dir.clone(),
+            in_icloud: true,
+            limit: 0,
+            min_age_secs: 120,
+            evict_timeout: 1,
+            no_evict: false,
+            delete: true,
+            allow_local_delete: false,
+            include_protected: false,
+            newest_first: true,
+            file_filter: None,
+        };
+
+        // First run tries newest (C043) first, drops mid-stream, and leaves persistent .part on disk.
+        let err = sync_camera(&cam, &evictor, &device, &opts());
+        assert!(err.is_err());
+        assert!(state_dir.join("staging/REEL_0001__C043.MP4.part").is_file());
+
+        // Second run resumes C043 from byte 8, adopts C040 without re-downloading, and deletes both.
+        let r2 = sync_camera(&cam, &evictor, &device, &opts()).unwrap();
+        assert_eq!(cam.resumed_offsets.borrow().as_slice(), &[0, 8]);
+        assert_eq!(r2["archived"].as_array().unwrap().len(), 1);
+        assert_eq!(r2["archived"][0]["filename"], "C043.MP4");
+        assert_eq!(r2["archived"][0]["resumed_from_bytes"], 8);
+        assert_eq!(r2["adopted"].as_array().unwrap().len(), 1);
+        assert_eq!(r2["adopted"][0]["filename"], "C040.MP4");
+        assert_eq!(r2["deleted_from_camera"].as_array().unwrap().len(), 2);
+        assert_eq!(fs::read(pre_dir.join("C043.MP4")).unwrap(), b"0123456789abcdef");
+
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
     fn refuses_truncated_or_mutated_download_and_filename_collision() {
         let root = temp_root("guards");
         let clock = parse_rfc2822_local_seconds("Sat, 28 Nov 2026 18:00:00").unwrap();
         let evictor = MockEvictor { succeed: true };
 
-        let cam_trunc = MockCamera {
-            items: RefCell::new(vec![sample_item(
+        let mut cam_trunc = MockCamera::new(
+            vec![sample_item(
                 "A.MP4",
                 "Wed, 25 Nov 2026 21:12:32",
                 b"123456",
                 "disable",
-            )]),
-            clock: Some(clock),
-            truncate_download: true,
-            mutate_after_download: false,
-            deleted: RefCell::new(Vec::new()),
-        };
+            )],
+            Some(clock),
+        );
+        cam_trunc.truncate_download = true;
         let err = sync_camera(
             &cam_trunc,
             &evictor,
@@ -1410,23 +2082,23 @@ mod tests {
                 delete: true,
                 allow_local_delete: false,
                 include_protected: false,
+                newest_first: false,
+                file_filter: None,
             },
         );
         assert!(err.is_err());
         assert!(cam_trunc.deleted.borrow().is_empty());
 
-        let cam_mut = MockCamera {
-            items: RefCell::new(vec![sample_item(
+        let mut cam_mut = MockCamera::new(
+            vec![sample_item(
                 "B.MP4",
                 "Wed, 25 Nov 2026 21:12:32",
                 b"123456",
                 "disable",
-            )]),
-            clock: Some(clock),
-            truncate_download: false,
-            mutate_after_download: true,
-            deleted: RefCell::new(Vec::new()),
-        };
+            )],
+            Some(clock),
+        );
+        cam_mut.mutate_after_download = true;
         let err = sync_camera(
             &cam_mut,
             &evictor,
@@ -1442,6 +2114,8 @@ mod tests {
                 delete: true,
                 allow_local_delete: false,
                 include_protected: false,
+                newest_first: false,
+                file_filter: None,
             },
         );
         assert!(err.is_err());
@@ -1450,18 +2124,15 @@ mod tests {
         let col_dir = root.join("col/2026-11-25");
         fs::create_dir_all(&col_dir).unwrap();
         fs::write(col_dir.join("C.MP4"), b"existing").unwrap();
-        let cam_col = MockCamera {
-            items: RefCell::new(vec![sample_item(
+        let cam_col = MockCamera::new(
+            vec![sample_item(
                 "C.MP4",
                 "Wed, 25 Nov 2026 21:12:32",
                 b"different",
                 "disable",
-            )]),
-            clock: Some(clock),
-            truncate_download: false,
-            mutate_after_download: false,
-            deleted: RefCell::new(Vec::new()),
-        };
+            )],
+            Some(clock),
+        );
         let err = sync_camera(
             &cam_col,
             &evictor,
@@ -1477,6 +2148,8 @@ mod tests {
                 delete: true,
                 allow_local_delete: false,
                 include_protected: false,
+                newest_first: false,
+                file_filter: None,
             },
         );
         assert!(err.is_err());

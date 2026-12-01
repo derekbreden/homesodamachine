@@ -130,7 +130,7 @@ fn main() -> Result<()> {
                 "[--film studio|explainer] [--config JSON] [--key-file PATH] [--output-dir DIR] [--output WAV] [--voice NAME] [--align-only] [--no-align] [--whisper-model NAME]"
             }
             "offload" => {
-                "[--config JSON] [--host IP] [--port PORT] [--archive-dir DIR] [--state-dir DIR] [--list] [--limit COUNT] [--min-age-minutes MINUTES] [--evict-timeout SECONDS] [--timeout SECONDS] [--no-evict] [--delete] [--allow-local-delete] [--include-protected] [--ignore-offline]"
+                "[--config JSON] [--host IP] [--port PORT] [--archive-dir DIR] [--state-dir DIR] [--list] [--diagnose] [--newest-first] [--file PATTERN] [--limit COUNT] [--min-age-minutes MINUTES] [--evict-timeout SECONDS] [--timeout SECONDS] [--no-evict] [--delete] [--allow-local-delete] [--include-protected] [--ignore-offline]"
             }
             _ => "[arguments]",
         };

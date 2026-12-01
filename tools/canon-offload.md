@@ -11,8 +11,9 @@ Configure CCAPI once on the camera with USB disconnected:
 
 1. Open **Network function → Advanced connection → Camera Control API**.
 2. Set **HTTPS** to **Disable** (default HTTP port `8080`) and configure **User authentic.** if desired.
-3. Choose **Connect → Add with wizard**, join the home Wi-Fi network (prefer 5 GHz), and select **Auto setting** for IP address.
+3. Choose **Connect → Add with wizard**, join the home Wi-Fi network on **5 GHz**, and select **Auto setting** for IP address.
 4. After the initial connection succeeds, tap **Disconnect**, set **Auto connect** to **Enable**, and reconnect. The camera will then rejoin home Wi-Fi automatically whenever powered on.
+5. In your Wi-Fi router / mesh app (for the camera's MAC address), pin the camera's connection preference to the **nearest 5 GHz node** (disabling mesh roaming/band steering for that client) and assign a **static DHCP address reservation**. On dual-band mesh networks, roaming onto 2.4 GHz or a distant mesh node raises 1400-byte MTU packet loss above 5% and drops CCAPI throughput from ~2–3 MB/s down to ~50–80 KB/s. Disable Bluetooth on the camera when not needed to avoid co-located 2.4 GHz radio contention.
 
 While a Wi-Fi connection is active, the camera disables auto power off and wired
 USB communication. Leave the camera on USB-C/AC power (or a wall PD charger)
@@ -28,10 +29,11 @@ alongside a `<filename>.sha256` sidecar.
 For each eligible file, `hsm-marketing offload`:
 
 1. Skips empty files and files newer than `--min-age-minutes` against the camera clock.
-2. Downloads to a local staging file under `~/.config/canon-offload/staging/` (outside iCloud Drive, so FileProvider never marks in-flight files hidden), checks exact byte size, verifies video containers with `ffprobe`, computes SHA-256, and confirms remote metadata did not change during transfer.
-3. Atomically moves the file and its `.sha256` sidecar into place, flushes directory metadata with `O_EVTONLY | O_DIRECTORY` so offloaded siblings stay offloaded, and writes a local receipt under `~/.config/canon-offload/receipts/`.
-4. Waits for iCloud upload to complete and runs `brctl evict` until the file is dataless (`0` local disk blocks), bounding local SSD usage to one clip at a time.
-5. With `--delete`, verifies the file is unprotected (unless `--include-protected` is passed), confirms iCloud eviction (or `--allow-local-delete` for a non-iCloud `--archive-dir`), re-checks remote metadata, and issues HTTP `DELETE` to CCAPI.
+2. Adopts any locally resident archive file that already matches the camera's size, container check, and `.sha256` sidecar digest into a verified receipt without re-downloading.
+3. Downloads into a persistent staging file under `~/.config/canon-offload/staging/<folder>__<filename>.part` (outside iCloud Drive, so FileProvider never marks in-flight files hidden) using adaptive `1–8 MiB` HTTP `206` byte-range chunks with `TCP_NODELAY`, partial-chunk salvage, and exponential backoff on `HTTP 503` or wireless drops, resuming cleanly across interrupted runs. Once complete, it checks exact byte size, verifies video containers with `ffprobe`, computes SHA-256, and confirms remote metadata did not change during transfer.
+4. Atomically moves the file and its `.sha256` sidecar into place, flushes directory metadata with `O_EVTONLY | O_DIRECTORY` so offloaded siblings stay offloaded, and writes a local receipt under `~/.config/canon-offload/receipts/`.
+5. Waits for iCloud upload to complete and runs `brctl evict` until the file is dataless (`0` local disk blocks), bounding local SSD usage to one clip at a time.
+6. With `--delete`, verifies the file is unprotected (unless `--include-protected` is passed), confirms iCloud eviction (or `--allow-local-delete` for a non-iCloud `--archive-dir`), re-checks remote metadata, and issues HTTP `DELETE` to CCAPI.
 
 Timeout, age, and retry defaults live in
 [`offload.rs`](hsm/marketing/src/offload.rs). Local receipts let repeat runs
@@ -55,21 +57,25 @@ Camera address, MAC, GUID, and optional credentials live outside Git in
 ```
 
 If DHCP moves the camera to a new address, `hsm-marketing offload` resolves the
-configured `mac` through `arp -a`, verifies `guid` against
-`/ccapi/ver100/deviceinformation`, and updates `config.json`.
+configured `mac` through `arp -a` and falls back to a parallel `/24` TCP port
+scan, verifies `guid` (and `mac`) against `/ccapi/ver100/deviceinformation`, and
+updates `config.json` (mode `600`).
 
 ```sh
-# Inventory only:
-hsm-marketing offload --list
+# Inventory only (newest clips first):
+hsm-marketing offload --list --newest-first
 
-# Archive and evict local copies (keeps files on SD card):
-hsm-marketing offload
+# Link health, ICMP 56B/1400B RTT+loss, camera power state, and 1 MiB CCAPI throughput check:
+hsm-marketing offload --diagnose
 
-# Archive, evict, and remove verified unprotected files from the SD card:
-hsm-marketing offload --delete
+# Pull a specific clip immediately (resumable):
+hsm-marketing offload --file C043
+
+# Archive newest clips first, evict local copies, and delete verified unprotected files from SD:
+hsm-marketing offload --newest-first --delete
 
 # Archive a single clip (e.g. smoke test):
-hsm-marketing offload --limit 1
+hsm-marketing offload --newest-first --limit 1
 ```
 
 When editing clips on the Mac, copy only the needed clips out of `~/Canon-R50V`
@@ -80,10 +86,11 @@ archive copy afterward if it was materialized locally.
 ## Installed schedule
 
 The private runner `~/.config/canon-offload/run.sh` (mode `700`) invokes the
-installed `hsm-marketing offload --ignore-offline --delete --limit 4` so an
-offline camera is quietly skipped between shoots and each unprotected file is
-removed from the SD card only after checksum/`ffprobe` verification and
-confirmed iCloud eviction. Its macOS LaunchAgent is
+installed `hsm-marketing offload --ignore-offline --newest-first --delete --limit 4` so an
+offline camera is quietly skipped between shoots, newly filmed clips land in
+iCloud first, interrupted transfers resume without losing bytes, and each
+unprotected file is removed from the SD card only after checksum/`ffprobe`
+verification and confirmed iCloud eviction. Its macOS LaunchAgent is
 `~/Library/LaunchAgents/com.homesodamachine.canon-offload.plist` (log at
 `~/.config/canon-offload/offload.log`).
 
