@@ -1,0 +1,124 @@
+{
+  "views": [
+    {
+      "name": "wing-root-fillet",
+      "caption": "R1.5 mm concave inboard fillets at both snap-wing roots (elbow-cradle isolated)",
+      "before": "wing-root-fillet-before.webp",
+      "after": "wing-root-fillet-after.webp",
+      "width": 1200,
+      "height": 900,
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          29.279404357396,
+          148.39706757762292,
+          319.6823459379017
+        ],
+        "target": [
+          0,
+          183,
+          292
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 18.883190838965646,
+        "far": 106.89413675304249,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [
+        "elbow-cradle"
+      ],
+      "ghost": [],
+      "only": [
+        "elbow-cradle"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "9e849e918ac8335fe871e1a8767a9c74482bc31e70cae691fa166d4a97e6bb93",
+          "commit": "43d09bae914102737a00399b415f63ca04e35393",
+          "taken": "2026-12-01T07:07:39.685Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "e2f6749f8617541884f33eb8d4797f504b304394a0c39857ac8d8f0cceb9dd36",
+          "commit": "19520f7b44aaf8ac0f7a73634b084d3aa5a72730",
+          "published": true
+        }
+      },
+      "changed": [],
+      "withinMeshing": [
+        "elbow-cradle"
+      ]
+    },
+    {
+      "name": "root-closeup",
+      "caption": "Macro close-up of the east wing root R1.5 mm fillet junction",
+      "before": "root-closeup-before.webp",
+      "after": "root-closeup-after.webp",
+      "width": 1200,
+      "height": 900,
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          8.164071367692785,
+          157.9775312142786,
+          298.93748581169154
+        ],
+        "target": [
+          13,
+          175,
+          291.2
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 0.05399636757179506,
+        "far": 81.15876588686788,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [
+        "elbow-cradle"
+      ],
+      "ghost": [],
+      "only": [
+        "elbow-cradle"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "9e849e918ac8335fe871e1a8767a9c74482bc31e70cae691fa166d4a97e6bb93",
+          "commit": "43d09bae914102737a00399b415f63ca04e35393",
+          "taken": "2026-12-01T07:07:39.685Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "e2f6749f8617541884f33eb8d4797f504b304394a0c39857ac8d8f0cceb9dd36",
+          "commit": "19520f7b44aaf8ac0f7a73634b084d3aa5a72730",
+          "published": true
+        }
+      },
+      "changed": [],
+      "withinMeshing": [
+        "elbow-cradle"
+      ]
+    }
+  ]
+}

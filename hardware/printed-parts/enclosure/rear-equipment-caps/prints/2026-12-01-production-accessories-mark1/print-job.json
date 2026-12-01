@@ -1,0 +1,31 @@
+{
+  "purpose": "Print the refreshed 13-piece PET-GF accessories plate (small-petgf: five equipment snap caps, display cover, two pump retainers, raised-U-groove reservoir B fill guide, soda bend holder, R1.5-filleted fore-face-down elbow cradle, umbilical organizer, and collet press) on Mark1 bare Textured PEI Plate with +0.10 mm requested Z trim (G29.1 Z0.08).",
+  "printer": "Mark1",
+  "connection_key": "H2C",
+  "printer_task_id": "1508998505",
+  "submitted_name": "2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf",
+  "accepted_at": "2026-12-01T07:19:35+00:00",
+  "previous_job_id": "0",
+  "firmware_state_at_launch": "RUNNING",
+  "firmware_total_layers": 269,
+  "mc_remaining_time_min": 541,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [],
+  "launch_receipt": ".cache/printer-control/H2C-1508998505-launch.json",
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.1,
+  "emitted_z_trim_commands_mm": [
+    0.0,
+    0.08
+  ],
+  "archive_sha256": "2b17e78f664d33b9e893f088b66f06585278737e0e68d2efe9f69c3d2079b0bc",
+  "gcode_sha256": "7338c274fef2d498bc75002a4886aae4a4ff1178050f05e4f419a18f95ce05e5"
+}
