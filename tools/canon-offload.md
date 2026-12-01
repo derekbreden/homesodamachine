@@ -32,7 +32,7 @@ For each eligible file, `hsm-marketing offload`:
 2. Adopts any locally resident archive file that already matches the camera's size, container check, and `.sha256` sidecar digest into a verified receipt without re-downloading.
 3. Downloads into a persistent staging file under `~/.config/canon-offload/staging/<folder>__<filename>.part` (outside iCloud Drive, so FileProvider never marks in-flight files hidden) using adaptive `1–8 MiB` HTTP `206` byte-range chunks with `TCP_NODELAY`, partial-chunk salvage, and exponential backoff on `HTTP 503` or wireless drops, resuming cleanly across interrupted runs. Once complete, it checks exact byte size, verifies video containers with `ffprobe`, computes SHA-256, and confirms remote metadata did not change during transfer.
 4. Atomically moves the file and its `.sha256` sidecar into place, flushes directory metadata with `O_EVTONLY | O_DIRECTORY` so offloaded siblings stay offloaded, and writes a local receipt under `~/.config/canon-offload/receipts/`.
-5. Waits for iCloud upload to complete and runs `brctl evict` until the file is dataless (`0` local disk blocks), bounding local SSD usage to one clip at a time.
+5. Waits for iCloud upload to complete and runs `brctl evict` until the file carries macOS's `SF_DATALESS` flag (`ls -lO` shows `dataless`), bounding local SSD usage to one clip at a time.
 6. With `--delete`, verifies the file is unprotected (unless `--include-protected` is passed), confirms iCloud eviction (or `--allow-local-delete` for a non-iCloud `--archive-dir`), re-checks remote metadata, and issues HTTP `DELETE` to CCAPI.
 
 Timeout, age, and retry defaults live in
@@ -85,16 +85,28 @@ archive copy afterward if it was materialized locally.
 
 ## Installed schedule
 
-The private runner `~/.config/canon-offload/run.sh` (mode `700`) invokes the
-installed `hsm-marketing offload --ignore-offline --newest-first --delete --limit 4` so an
-offline camera is quietly skipped between shoots, newly filmed clips land in
-iCloud first, interrupted transfers resume without losing bytes, and each
-unprotected file is removed from the SD card only after checksum/`ffprobe`
-verification and confirmed iCloud eviction. Its macOS LaunchAgent is
-`~/Library/LaunchAgents/com.homesodamachine.canon-offload.plist` (log at
-`~/.config/canon-offload/offload.log`).
+To keep macOS iCloud Drive privacy (TCC) approval permanent across runs and
+rebuilds, `~/.config/canon-offload/install-app.sh` wraps the installed
+`hsm-marketing` binary into `~/Applications/CanonOffload.app`
+(`CFBundleIdentifier = com.homesodamachine.canon-offload`,
+`LSBackgroundOnly = true`) and signs it with the local `Apple Development`
+certificate. Re-run `~/.config/canon-offload/install-app.sh` after any
+`hsm-run --install-tools` update of `hsm-marketing`.
+
+The macOS LaunchAgent
+`~/Library/LaunchAgents/com.homesodamachine.canon-offload.plist` invokes
+`~/Applications/CanonOffload.app/Contents/MacOS/hsm-marketing offload --ignore-offline --newest-first --delete --limit 4`
+directly with `AssociatedBundleIdentifiers` set to
+`com.homesodamachine.canon-offload` (log at
+`~/.config/canon-offload/offload.log`), and `~/.config/canon-offload/run.sh`
+(mode `700`) runs the same signed binary for manual runs: an offline camera is
+quietly skipped between shoots, newly filmed clips land in iCloud first,
+interrupted transfers resume without losing bytes, and each unprotected file is
+removed from the SD card only after checksum/`ffprobe` verification and
+confirmed `SF_DATALESS` iCloud eviction.
 
 ```sh
+~/.config/canon-offload/install-app.sh
 sh ~/.config/canon-offload/run.sh
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.homesodamachine.canon-offload.plist
 launchctl bootout gui/$(id -u)/com.homesodamachine.canon-offload

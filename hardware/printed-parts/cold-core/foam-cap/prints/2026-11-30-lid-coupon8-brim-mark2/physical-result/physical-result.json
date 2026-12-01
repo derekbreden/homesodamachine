@@ -9,11 +9,13 @@
   "launch_record": "../print-job.json",
   "source_video": {
     "camera_path": "/ccapi/ver140/contents/card1/XFVC/REEL_0001/A_0001C043A261201_114153UR_CANON.MP4",
+    "archive_path": "~/Canon-R50V/2026-12-01/A_0001C043A261201_114153UR_CANON.MP4",
     "filename": "A_0001C043A261201_114153UR_CANON.MP4",
     "bytes": 637068163,
+    "sha256": "f5d718173ef44d35763aa80a7b3c696961bcb2b19666154591d5d4efbae65f43",
     "duration_seconds": 143,
     "last_modified": "Tue, 01 Dec 2026 11:44:16",
-    "pull_method": "CCAPI HTTP Range sparse extraction of full audio track (4.53 MB) and 14 targeted 4K IDR keyframes; full clip retained on camera SD card for wireless archive offload."
+    "pull_method": "Archived in full to iCloud Drive via hsm-marketing offload (resumable HTTP 206 Range chunks, verified SHA-256 and iCloud eviction); 8 review stills extracted from camera IDR keyframes."
   },
   "photos": [
     "01-underside-brim-before-snap.jpg",

@@ -987,7 +987,7 @@ fn is_dataless(path: &Path) -> bool {
     #[cfg(target_os = "macos")]
     {
         if let Ok(meta) = fs::symlink_metadata(path) {
-            if (meta.st_flags() & MAC_SF_DATALESS) != 0 && meta.st_blocks() == 0 {
+            if (meta.st_flags() & MAC_SF_DATALESS) != 0 {
                 return true;
             }
         }
