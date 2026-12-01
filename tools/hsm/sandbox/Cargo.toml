@@ -103,6 +103,10 @@ path = "../../../hardware/print-tests/open-snap-section/coupon.rs"
 name = "wago-pocket-pry"
 path = "../../../hardware/print-tests/wago-pocket-support/coupon.rs"
 
+[[example]]
+name = "heavy-brim-breakaway"
+path = "../../../hardware/print-tests/heavy-brim-breakaway/coupon.rs"
+
 [dependencies]
 anyhow.workspace = true
 serde_json.workspace = true

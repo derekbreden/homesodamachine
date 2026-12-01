@@ -1,16 +1,17 @@
 //! Plate-only segmented heavy snap-off perimeter brim derived from a posed part's Z=0 outer outline.
 //!
-//! Three radial/vertical tiers give both full Layer-1 tensile hold-down on bare Textured PEI and
-//! clean hand snap-off flush to the part's Layer-2 outer wall:
-//!   - Tier 1 (Z = 0 .. tier1_height_mm, Layer 1): overlaps `overlap_mm` into the part for a
-//!     solidly fused zero-gap tensile web out to `width_mm`.
-//!   - Tier 2 (Z = 0 .. tier2_height_mm, Layers 1–2): steps back to `+score_gap_mm` outside the
-//!     part wall, creating a sharp single-layer fracture groove right at the part's finished face.
-//!   - Tier 3 (Z = 0 .. collar_height_mm, Layers 1–13): steps back to `+collar_gap_mm` outside the
-//!     part wall so the tall rigid anchor block clears the vertical wall cleanly and acts as a
-//!     thumb lever for removal.
-//! Full-depth radial relief slots break long straight runs into independent ~40–52 mm tabs while
-//! keeping continuous L-shaped anchors around every corner and bevel.
+//! Two attachment modes:
+//! 1. `separate_object: true` (clean breakaway): emits the brim as a separate 3MF `<object>` with
+//!    `elefant_foot_compensation = 0`, so the part ALWAYS prints its own complete, closed Layer 1
+//!    and Layer 2 outer perimeter walls (making 45-degree bottom-skin peeling physically impossible).
+//!    Tier 1 (`Z = 0..0.22 mm`) shifts inward by `part_elephant_foot_mm` (default `0.15 mm`) so the
+//!    actual Layer 1 extruded beads achieve the exact requested `contact_gap_mm` against the part's
+//!    elephant-foot-compensated Layer 1 bead. Upper contact layers (`contact_layers` = 1, 2, or 3)
+//!    sit at exact `contact_gap_mm`, and the heavy box-beam collar sits at `collar_gap_mm..width_mm`
+//!    up to `collar_height_mm`. Optional `tooth_width_mm`/`tooth_pitch_mm` cut discrete snap teeth
+//!    along the contact layers.
+//! 2. `separate_object: false` (legacy fused Tier 1): emits a sibling `normal_part` inside the
+//!    parent object with `overlap_mm` fused on Layer 1.
 
 use anyhow::{Context, Result, bail, ensure};
 use hsm_kernel::{Plane, Profile, Solid, v2, v3};
@@ -20,6 +21,8 @@ use std::collections::HashMap;
 
 #[derive(Deserialize)]
 struct Spec {
+    #[serde(default)]
+    separate_object: bool,
     #[serde(default = "d_width")]
     width_mm: f64,
     #[serde(default = "d_overlap")]
@@ -40,6 +43,17 @@ struct Spec {
     max_segment_mm: f64,
     #[serde(default = "d_corner_keep")]
     corner_keep_mm: f64,
+    // Separate-object breakaway controls:
+    #[serde(default = "d_contact_layers")]
+    contact_layers: usize,
+    #[serde(default = "d_contact_gap")]
+    contact_gap_mm: f64,
+    #[serde(default = "d_part_efoot")]
+    part_elephant_foot_mm: f64,
+    #[serde(default)]
+    tooth_width_mm: f64,
+    #[serde(default)]
+    tooth_pitch_mm: f64,
 }
 
 fn d_width() -> f64 { 10.0 }
@@ -52,49 +66,100 @@ fn d_collar_h() -> f64 { 3.08 }
 fn d_slot_w() -> f64 { 1.4 }
 fn d_max_seg() -> f64 { 54.0 }
 fn d_corner_keep() -> f64 { 24.0 }
+fn d_contact_layers() -> usize { 2 }
+fn d_contact_gap() -> f64 { 0.0 }
+fn d_part_efoot() -> f64 { 0.15 }
 
 pub struct BuiltBrim {
     pub solid: Solid,
+    pub separate_object: bool,
     pub settings: Vec<(String, String)>,
     pub summary: Value,
 }
 
-/// Build the segmented three-tier heavy snap-off perimeter brim in print coordinates (bed Z=0).
+/// Build the segmented heavy snap-off perimeter brim in print coordinates (bed Z=0).
 pub fn build(print_vertices: &[[f64; 3]], faces: &[[usize; 3]], spec_val: &Value) -> Result<BuiltBrim> {
     let spec: Spec = serde_json::from_value(spec_val.clone()).context("heavy_perimeter_brim spec")?;
     ensure!(spec.width_mm > spec.collar_gap_mm + 2.0, "heavy brim width must exceed collar gap by >2 mm");
-    ensure!(spec.collar_gap_mm > spec.score_gap_mm && spec.score_gap_mm > 0.0, "require 0 < score_gap < collar_gap");
-    ensure!(spec.collar_height_mm > spec.tier2_height_mm && spec.tier2_height_mm > spec.tier1_height_mm,
-        "require tier1 < tier2 < collar height");
 
     let outline = extract_bed_outer_loop(print_vertices, faces)?;
     ensure!(outline.len() >= 4, "Z=0 outer loop has fewer than 4 vertices");
-
-    let outer_pts = offset_ccw_polygon(&outline, spec.width_mm)?;
-    let collar_pts = offset_ccw_polygon(&outline, spec.collar_gap_mm)?;
-    let score_pts = offset_ccw_polygon(&outline, spec.score_gap_mm)?;
-    let inner_pts = offset_ccw_polygon(&outline, -spec.overlap_mm)?;
 
     let to_profile = |pts: &[[f64; 2]]| -> Profile {
         let v: Vec<_> = pts.iter().map(|&[x, y]| v2(x, y)).collect();
         Profile::polygon(&v)
     };
 
+    let outer_pts = offset_ccw_polygon(&outline, spec.width_mm)?;
+    let collar_pts = offset_ccw_polygon(&outline, spec.collar_gap_mm)?;
+
     let mut body = Plane::XY.extrude(&to_profile(&outer_pts), spec.collar_height_mm)?;
-    let core_cut = Plane::XY
-        .at(v3(0.0, 0.0, -1.0))
-        .extrude(&to_profile(&inner_pts), spec.collar_height_mm + 2.0)?;
-    body = body.cut(&core_cut)?;
 
-    let score_cut = Plane::XY
-        .at(v3(0.0, 0.0, spec.tier1_height_mm))
-        .extrude(&to_profile(&score_pts), spec.collar_height_mm - spec.tier1_height_mm + 1.0)?;
-    body = body.cut(&score_cut)?;
+    let (contact_h, r_l1_inner, r_upper_inner) = if spec.separate_object {
+        ensure!(spec.contact_layers >= 1 && spec.contact_layers <= 4, "contact_layers must be 1..4");
+        let contact_h = if spec.contact_layers == 1 {
+            spec.tier1_height_mm
+        } else {
+            0.20 + (spec.contact_layers as f64 - 1.0) * 0.24 + 0.02
+        };
+        ensure!(spec.collar_height_mm > contact_h + 0.4, "collar_height_mm must exceed contact height");
+        let r_l1 = spec.contact_gap_mm - spec.part_elephant_foot_mm;
+        let r_up = spec.contact_gap_mm;
 
-    let collar_cut = Plane::XY
-        .at(v3(0.0, 0.0, spec.tier2_height_mm))
-        .extrude(&to_profile(&collar_pts), spec.collar_height_mm - spec.tier2_height_mm + 1.0)?;
-    body = body.cut(&collar_cut)?;
+        let l1_pts = offset_ccw_polygon(&outline, r_l1)?;
+        let core_cut = Plane::XY
+            .at(v3(0.0, 0.0, -1.0))
+            .extrude(&to_profile(&l1_pts), spec.collar_height_mm + 2.0)?;
+        body = body.cut(&core_cut)?;
+
+        if spec.contact_layers >= 2 {
+            // Above Layer 1 (Z >= tier1_height_mm), step inner wall back to exact r_up (no elephant foot).
+            if (r_up - r_l1).abs() > 1e-4 {
+                let up_pts = offset_ccw_polygon(&outline, r_up)?;
+                let up_cut = Plane::XY
+                    .at(v3(0.0, 0.0, spec.tier1_height_mm))
+                    .extrude(&to_profile(&up_pts), spec.collar_height_mm - spec.tier1_height_mm + 1.0)?;
+                body = body.cut(&up_cut)?;
+            }
+        }
+        // Above contact_h, step back to collar_gap_mm (open vertical clearance trench).
+        let collar_cut = Plane::XY
+            .at(v3(0.0, 0.0, contact_h))
+            .extrude(&to_profile(&collar_pts), spec.collar_height_mm - contact_h + 1.0)?;
+        body = body.cut(&collar_cut)?;
+
+        // Optional discrete snap teeth along the contact zone (cut notches between teeth from r_l1..collar_gap).
+        if spec.tooth_width_mm > 0.0 && spec.tooth_pitch_mm > spec.tooth_width_mm + 0.5 {
+            let notch_solids = build_tooth_notches(&outline, &spec, r_l1, contact_h)?;
+            if !notch_solids.is_empty() {
+                let all_notches = Solid::union_all(&notch_solids)?;
+                body = body.cut(&all_notches)?;
+            }
+        }
+        (contact_h, r_l1, r_up)
+    } else {
+        ensure!(spec.collar_gap_mm > spec.score_gap_mm && spec.score_gap_mm > 0.0, "require 0 < score_gap < collar_gap");
+        ensure!(spec.collar_height_mm > spec.tier2_height_mm && spec.tier2_height_mm > spec.tier1_height_mm,
+            "require tier1 < tier2 < collar height");
+        let score_pts = offset_ccw_polygon(&outline, spec.score_gap_mm)?;
+        let inner_pts = offset_ccw_polygon(&outline, -spec.overlap_mm)?;
+
+        let core_cut = Plane::XY
+            .at(v3(0.0, 0.0, -1.0))
+            .extrude(&to_profile(&inner_pts), spec.collar_height_mm + 2.0)?;
+        body = body.cut(&core_cut)?;
+
+        let score_cut = Plane::XY
+            .at(v3(0.0, 0.0, spec.tier1_height_mm))
+            .extrude(&to_profile(&score_pts), spec.collar_height_mm - spec.tier1_height_mm + 1.0)?;
+        body = body.cut(&score_cut)?;
+
+        let collar_cut = Plane::XY
+            .at(v3(0.0, 0.0, spec.tier2_height_mm))
+            .extrude(&to_profile(&collar_pts), spec.collar_height_mm - spec.tier2_height_mm + 1.0)?;
+        body = body.cut(&collar_cut)?;
+        (spec.tier1_height_mm, -spec.overlap_mm, spec.score_gap_mm)
+    };
 
     // Place full-depth radial relief slots along long straight runs, staying corner_keep_mm clear
     // of every corner and bevel so each corner retains an unbroken L-shaped anchor.
@@ -102,7 +167,7 @@ pub fn build(print_vertices: &[[f64; 3]], faces: &[[usize; 3]], spec_val: &Value
     let mut slot_centers = Vec::new();
     let n = outline.len();
     let half_w = spec.slot_width_mm / 2.0;
-    let r_in = -(spec.overlap_mm + 1.0);
+    let r_in = r_l1_inner.min(-spec.overlap_mm) - 1.0;
     let r_out = spec.width_mm + 2.0;
     for i in 0..n {
         let p0 = outline[i];
@@ -110,7 +175,7 @@ pub fn build(print_vertices: &[[f64; 3]], faces: &[[usize; 3]], spec_val: &Value
         let dx = p1[0] - p0[0];
         let dy = p1[1] - p0[1];
         let len = dx.hypot(dy);
-        if len < 2.0 * spec.corner_keep_mm + 8.0 || len <= spec.max_segment_mm {
+        if len < 2.0 * spec.corner_keep_mm + 6.0 || len <= spec.max_segment_mm {
             continue;
         }
         let segs = (len / spec.max_segment_mm).ceil() as usize;
@@ -119,7 +184,6 @@ pub fn build(print_vertices: &[[f64; 3]], faces: &[[usize; 3]], spec_val: &Value
         }
         let tx = dx / len;
         let ty = dy / len;
-        // Outward normal for CCW loop
         let nx = ty;
         let ny = -tx;
         for k in 1..segs {
@@ -135,7 +199,6 @@ pub fn build(print_vertices: &[[f64; 3]], faces: &[[usize; 3]], spec_val: &Value
                 v2(cx + tx * half_w + nx * r_out, cy + ty * half_w + ny * r_out),
                 v2(cx - tx * half_w + nx * r_out, cy - ty * half_w + ny * r_out),
             ];
-            // Ensure CCW winding for Plane::XY extrusion
             let area = signed_area(&quad.map(|p| [p.x, p.y]));
             let poly = if area >= 0.0 { quad } else { [quad[0], quad[3], quad[2], quad[1]] };
             let slot = Plane::XY
@@ -151,28 +214,99 @@ pub fn build(print_vertices: &[[f64; 3]], faces: &[[usize; 3]], spec_val: &Value
     }
 
     let bounds = body.bounds();
-    let settings = vec![
+    let mut settings = vec![
         ("wall_loops".into(), "3".into()),
         ("sparse_infill_density".into(), "15%".into()),
         ("sparse_infill_pattern".into(), "gyroid".into()),
         ("top_shell_layers".into(), "3".into()),
         ("bottom_shell_layers".into(), "3".into()),
     ];
+    if spec.separate_object {
+        settings.push(("elefant_foot_compensation".into(), "0".into()));
+        settings.push(("brim_type".into(), "no_brim".into()));
+        settings.push(("brim_width".into(), "0".into()));
+    }
     let summary = json!({
+        "separate_object": spec.separate_object,
         "width_mm": spec.width_mm,
-        "overlap_mm": spec.overlap_mm,
-        "score_gap_mm": spec.score_gap_mm,
+        "contact_layers": spec.contact_layers,
+        "contact_height_mm": contact_h,
+        "contact_gap_mm": spec.contact_gap_mm,
+        "part_elephant_foot_mm": spec.part_elephant_foot_mm,
+        "tier1_inner_offset_mm": r_l1_inner,
+        "upper_inner_offset_mm": r_upper_inner,
         "collar_gap_mm": spec.collar_gap_mm,
-        "tier1_height_mm": spec.tier1_height_mm,
-        "tier2_height_mm": spec.tier2_height_mm,
         "collar_height_mm": spec.collar_height_mm,
+        "tooth_width_mm": spec.tooth_width_mm,
+        "tooth_pitch_mm": spec.tooth_pitch_mm,
         "slot_width_mm": spec.slot_width_mm,
         "relief_slots": slot_centers.len(),
         "segments": slot_centers.len().max(1),
         "outline_vertices": outline.len(),
         "bounds_print_mm": [bounds.min.to_array(), bounds.max.to_array()],
     });
-    Ok(BuiltBrim { solid: body, settings, summary })
+    Ok(BuiltBrim { solid: body, separate_object: spec.separate_object, settings, summary })
+}
+
+/// Cut periodic air gaps between discrete snap teeth along every edge & curve of `outline`.
+fn build_tooth_notches(outline: &[[f64; 2]], spec: &Spec, r_l1: f64, contact_h: f64) -> Result<Vec<Solid>> {
+    let n = outline.len();
+    let mut cum = Vec::with_capacity(n + 1);
+    cum.push(0.0f64);
+    for i in 0..n {
+        let a = outline[i];
+        let b = outline[(i + 1) % n];
+        cum.push(cum[i] + (b[0] - a[0]).hypot(b[1] - a[1]));
+    }
+    let total = *cum.last().unwrap();
+    let count = (total / spec.tooth_pitch_mm).round().max(4.0) as usize;
+    let pitch = total / count as f64;
+    let gap_len = pitch - spec.tooth_width_mm;
+    ensure!(gap_len > 0.5, "tooth gap too narrow");
+
+    let sample_at = |s_in: f64| -> ([f64; 2], [f64; 2], [f64; 2]) {
+        let s = s_in.rem_euclid(total);
+        let idx = match cum.binary_search_by(|v| v.total_cmp(&s)) {
+            Ok(i) => i.min(n - 1),
+            Err(i) => i.saturating_sub(1).min(n - 1),
+        };
+        let a = outline[idx];
+        let b = outline[(idx + 1) % n];
+        let l = (cum[idx + 1] - cum[idx]).max(1e-9);
+        let t = (s - cum[idx]) / l;
+        let p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+        let tx = (b[0] - a[0]) / l;
+        let ty = (b[1] - a[1]) / l;
+        (p, [tx, ty], [ty, -tx])
+    };
+
+    let r_in = r_l1 - 0.8;
+    let r_out = spec.collar_gap_mm + 0.02;
+    let mut notches = Vec::with_capacity(count);
+    for k in 0..count {
+        let s0 = k as f64 * pitch + spec.tooth_width_mm;
+        // Sample along the notch span so notches conform smoothly around R11.7 corners too!
+        let steps = ((gap_len / 0.8).ceil() as usize).max(2);
+        let mut inner_chain = Vec::with_capacity(steps + 1);
+        let mut outer_chain = Vec::with_capacity(steps + 1);
+        for j in 0..=steps {
+            let s = s0 + gap_len * (j as f64) / (steps as f64);
+            let (p, _, norm) = sample_at(s);
+            inner_chain.push(v2(p[0] + norm[0] * r_in, p[1] + norm[1] * r_in));
+            outer_chain.push(v2(p[0] + norm[0] * r_out, p[1] + norm[1] * r_out));
+        }
+        let mut poly = inner_chain;
+        poly.extend(outer_chain.into_iter().rev());
+        let pts2: Vec<[f64; 2]> = poly.iter().map(|v| [v.x, v.y]).collect();
+        if signed_area(&pts2) < 0.0 {
+            poly.reverse();
+        }
+        let solid = Plane::XY
+            .at(v3(0.0, 0.0, -0.5))
+            .extrude(&Profile::polygon(&poly), contact_h + 0.55)?;
+        notches.push(solid);
+    }
+    Ok(notches)
 }
 
 fn signed_area(pts: &[[f64; 2]]) -> f64 {
@@ -249,7 +383,6 @@ fn extract_bed_outer_loop(verts: &[[f64; 3]], faces: &[[usize; 3]]) -> Result<Ve
     if signed_area(&best_loop) < 0.0 {
         best_loop.reverse();
     }
-    // Drop collinear redundant vertices while keeping all arc segments and corners exact.
     let mut clean = Vec::with_capacity(best_loop.len());
     let m = best_loop.len();
     for i in 0..m {
@@ -274,6 +407,9 @@ fn extract_bed_outer_loop(verts: &[[f64; 3]], faces: &[[usize; 3]]) -> Result<Ve
 /// Uses exact circular arcs on convex corners and trims local concave self-intersections
 /// (including straight-to-arc concave junctions like the rear eave wing flares).
 fn offset_ccw_polygon(pts: &[[f64; 2]], d: f64) -> Result<Vec<[f64; 2]>> {
+    if d.abs() < 1e-6 {
+        return Ok(pts.to_vec());
+    }
     let n = pts.len();
     let mut tangents = Vec::with_capacity(n);
     let mut normals = Vec::with_capacity(n);
@@ -313,9 +449,6 @@ fn offset_ccw_polygon(pts: &[[f64; 2]], d: f64) -> Result<Vec<[f64; 2]>> {
             let my = (n0[1] + n1[1]) / denom;
             push_dedup(&mut raw, [p[0] + d * mx, p[1] + d * my]);
         } else {
-            // Concave join: emit offset endpoints of incoming and outgoing edges; exact
-            // segment-segment intersection trimming below resolves both straight-straight
-            // and straight-arc concave junctions cleanly without dents or kinks.
             push_dedup(&mut raw, [p[0] + d * n0[0], p[1] + d * n0[1]]);
             push_dedup(&mut raw, [p[0] + d * n1[0], p[1] + d * n1[1]]);
         }
@@ -347,7 +480,6 @@ fn seg_intersect(a: [f64; 2], b: [f64; 2], c: [f64; 2], d: [f64; 2]) -> Option<[
     }
 }
 
-/// Remove small pinched self-intersecting loops created by offsetting past concave corners.
 fn trim_local_self_intersections(mut poly: Vec<[f64; 2]>) -> Vec<[f64; 2]> {
     let max_window = 40usize;
     loop {
@@ -358,7 +490,6 @@ fn trim_local_self_intersections(mut poly: Vec<[f64; 2]>) -> Vec<[f64; 2]> {
             let a = poly[i];
             let b = poly[(i + 1) % n];
             let w = max_window.min(n.saturating_sub(3));
-            // Prefer the widest local crossing so the entire concave bowtie collapses in one step.
             for off in (2..=w).rev() {
                 let j = (i + off) % n;
                 let c = poly[j];
@@ -370,7 +501,6 @@ fn trim_local_self_intersections(mut poly: Vec<[f64; 2]>) -> Vec<[f64; 2]> {
             }
         }
         let Some((i, j, ip)) = cut else { break };
-        // Build new loop keeping the long outer chain from (j+1)..=i and replacing (i+1)..=j with ip.
         let mut next = Vec::with_capacity(n);
         let mut k = (j + 1) % n;
         loop {

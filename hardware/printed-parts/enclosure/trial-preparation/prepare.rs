@@ -602,6 +602,7 @@ fn prepare(root: &Path, name: &str, printer: Option<&str>, bed_override: Option<
     } else { 0.0 };
 
     let mut records: Vec<Value> = Vec::new();
+    let mut separate_brims: Vec<(String, Vec<[f64; 3]>, Vec<[usize; 3]>, [f64; 3], [[f64; 3]; 3], [f64; 3], Vec<(String, String)>)> = Vec::new();
     for (inst, &(yaw, cx, cy)) in instances.iter().zip(&placements) {
         let mesh = &inst.mesh;
         let part = &inst.part;
@@ -808,7 +809,12 @@ fn prepare(root: &Path, name: &str, printer: Option<&str>, bed_override: Option<
             if b_margin < border {
                 bail!("{}: heavy perimeter brim leaves {b_margin:.2} mm to the usable plate (inside {border} mm bed border)", inst.name);
             }
-            plate.add_part(index, name, vertices, faces, "normal_part", built.settings, Some("8"));
+            if built.separate_object {
+                let brim_name = format!("{} — {name}", inst.name);
+                separate_brims.push((brim_name, vertices, faces, mesh.center, build_rotation, translation, built.settings));
+            } else {
+                plate.add_part(index, name, vertices, faces, "normal_part", built.settings, Some("8"));
+            }
             let mut brim_record = built.summary;
             brim_record["name"] = json!(name);
             brim_record["plate_bounds_mm"] = json!([a, b]);
@@ -823,6 +829,10 @@ fn prepare(root: &Path, name: &str, printer: Option<&str>, bed_override: Option<
         }).collect();
         record["ranges"] = json!(ranges);
         records.push(record);
+    }
+    for (brim_name, vertices, faces, center, build_rotation, translation, settings) in separate_brims {
+        let paint = vec![vec![("paint_supports".to_string(), "8".to_string())]; faces.len()];
+        plate.add_object(&brim_name, vertices, faces, "heavy-perimeter-brim.stl", center, build_rotation, translation, Some(paint), settings);
     }
     let sources: BTreeSet<String> = records.iter().filter_map(|r| r["stl_sha256"].as_str().map(String::from)).collect();
     let stamp = String::from_utf8(std::process::Command::new("date").arg("+%Y-%m-%d").output()?.stdout)?.trim().to_string();

@@ -1,0 +1,265 @@
+{
+  "error_string": "Success.",
+  "export_time": 1545,
+  "layer_height": 0.23999999463558197,
+  "plate_index": 0,
+  "prepare_time": 71,
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "feature_type_times": {
+        "Bottom surface": 1099.408203125,
+        "Bridge": 2883.8359375,
+        "Custom": 305.4951477050781,
+        "Flush": 15.0,
+        "Gap infill": 17.795883178710938,
+        "Inner wall": 1054.197265625,
+        "Internal solid infill": 2232.6826171875,
+        "Outer wall": 604.3547973632812,
+        "Sparse infill": 1112.3780517578125,
+        "Top surface": 540.0014038085938,
+        "Travel": 705.0513305664062,
+        "Undefined": 695.359375
+      },
+      "filament_change_times": 0,
+      "filaments": [
+        {
+          "filament_id": "GFT01",
+          "id": 1,
+          "main_used_g": 83.42877960205078,
+          "total_used_g": 83.42877960205078
+        }
+      ],
+      "generate_support_material_time": 43,
+      "id": 1,
+      "infill_time": 635,
+      "layer_filament_change": 0,
+      "main_predication": 10232.8466796875,
+      "make_perimeters_time": 236,
+      "obj_cached_cnt": 0,
+      "objects": [
+        {
+          "bbox": {
+            "depth": 24.0,
+            "height": 5.480000019073486,
+            "width": 58.0,
+            "x": 45.5,
+            "y": 94.0,
+            "z": 4.63256988325611e-10
+          },
+          "id": 5,
+          "name": "coupon-1-1L-0.00",
+          "triangle_count": 1596
+        },
+        {
+          "bbox": {
+            "depth": 24.0,
+            "height": 5.480000019073486,
+            "width": 58.0,
+            "x": 133.5,
+            "y": 94.0,
+            "z": 4.63256988325611e-10
+          },
+          "id": 9,
+          "name": "coupon-2-1L-m0.08",
+          "triangle_count": 1644
+        },
+        {
+          "bbox": {
+            "depth": 24.0,
+            "height": 5.480000019073486,
+            "width": 58.0,
+            "x": 221.5,
+            "y": 94.0,
+            "z": 4.63256988325611e-10
+          },
+          "id": 13,
+          "name": "coupon-3-2L-p0.08",
+          "triangle_count": 1640
+        },
+        {
+          "bbox": {
+            "depth": 24.0,
+            "height": 5.480000019073486,
+            "width": 58.0,
+            "x": 45.5,
+            "y": 148.0,
+            "z": 4.63256988325611e-10
+          },
+          "id": 17,
+          "name": "coupon-4-2L-p0.04",
+          "triangle_count": 1620
+        },
+        {
+          "bbox": {
+            "depth": 24.0,
+            "height": 5.480000019073486,
+            "width": 58.0,
+            "x": 133.5,
+            "y": 148.0,
+            "z": 4.63256988325611e-10
+          },
+          "id": 21,
+          "name": "coupon-5-2L-0.00",
+          "triangle_count": 1636
+        },
+        {
+          "bbox": {
+            "depth": 24.0,
+            "height": 5.480000019073486,
+            "width": 58.0,
+            "x": 221.5,
+            "y": 148.0,
+            "z": 4.63256988325611e-10
+          },
+          "id": 25,
+          "name": "coupon-6-2L-m0.06",
+          "triangle_count": 1640
+        },
+        {
+          "bbox": {
+            "depth": 24.0,
+            "height": 5.480000019073486,
+            "width": 58.0,
+            "x": 89.5,
+            "y": 202.0,
+            "z": 4.63256988325611e-10
+          },
+          "id": 29,
+          "name": "coupon-7-3L-p0.05",
+          "triangle_count": 1612
+        },
+        {
+          "bbox": {
+            "depth": 24.0,
+            "height": 5.480000019073486,
+            "width": 58.0,
+            "x": 177.5,
+            "y": 202.0,
+            "z": 4.63256988325611e-10
+          },
+          "id": 33,
+          "name": "coupon-8-2L-teeth",
+          "triangle_count": 1660
+        },
+        {
+          "bbox": {
+            "depth": 44.0,
+            "height": 3.080000162124634,
+            "width": 78.0,
+            "x": 35.5,
+            "y": 84.0,
+            "z": 4.516673968169016e-8
+          },
+          "id": 37,
+          "name": "coupon-1-1L-0.00 — Heavy brim 1L gap 0.00",
+          "triangle_count": 1624
+        },
+        {
+          "bbox": {
+            "depth": 44.0,
+            "height": 3.080000162124634,
+            "width": 78.0,
+            "x": 123.5,
+            "y": 84.0,
+            "z": 4.516673968169016e-8
+          },
+          "id": 41,
+          "name": "coupon-2-1L-m0.08 — Heavy brim 1L overlap -0.08",
+          "triangle_count": 1624
+        },
+        {
+          "bbox": {
+            "depth": 44.0,
+            "height": 3.080000162124634,
+            "width": 78.0,
+            "x": 211.5,
+            "y": 84.0,
+            "z": 4.516673968169016e-8
+          },
+          "id": 45,
+          "name": "coupon-3-2L-p0.08 — Heavy brim 2L gap +0.08",
+          "triangle_count": 2168
+        },
+        {
+          "bbox": {
+            "depth": 44.0,
+            "height": 3.080000162124634,
+            "width": 78.0,
+            "x": 35.5,
+            "y": 138.0,
+            "z": 4.516673968169016e-8
+          },
+          "id": 49,
+          "name": "coupon-4-2L-p0.04 — Heavy brim 2L gap +0.04",
+          "triangle_count": 2168
+        },
+        {
+          "bbox": {
+            "depth": 44.0,
+            "height": 3.080000162124634,
+            "width": 78.0,
+            "x": 123.5,
+            "y": 138.0,
+            "z": 4.516673968169016e-8
+          },
+          "id": 53,
+          "name": "coupon-5-2L-0.00 — Heavy brim 2L gap 0.00",
+          "triangle_count": 2168
+        },
+        {
+          "bbox": {
+            "depth": 44.0,
+            "height": 3.080000162124634,
+            "width": 78.0,
+            "x": 211.5,
+            "y": 138.0,
+            "z": 4.516673968169016e-8
+          },
+          "id": 57,
+          "name": "coupon-6-2L-m0.06 — Heavy brim 2L overlap -0.06",
+          "triangle_count": 2168
+        },
+        {
+          "bbox": {
+            "depth": 44.0,
+            "height": 3.080000162124634,
+            "width": 78.0,
+            "x": 79.5,
+            "y": 192.0,
+            "z": 4.516673968169016e-8
+          },
+          "id": 61,
+          "name": "coupon-7-3L-p0.05 — Heavy brim 3L gap +0.05",
+          "triangle_count": 2168
+        },
+        {
+          "bbox": {
+            "depth": 44.0,
+            "height": 3.080000162124634,
+            "width": 78.0,
+            "x": 167.5,
+            "y": 192.0,
+            "z": 4.516673968169016e-8
+          },
+          "id": 65,
+          "name": "coupon-8-2L-teeth — Heavy brim 2L snap teeth",
+          "triangle_count": 2876
+        }
+      ],
+      "sliced_time": 2180,
+      "sliced_time_with_cache": 1191,
+      "total_predication": 10558.6494140625,
+      "triangle_count": 30012,
+      "warning_message": ""
+    }
+  ],
+  "sparse_infill_density": 15.0,
+  "upward_compatible_machine": [
+    "Bambu Lab H2S 0.4 nozzle",
+    "Bambu Lab H2D 0.4 nozzle",
+    "Bambu Lab H2D Pro 0.4 nozzle",
+    "Bambu Lab A2L 0.4 nozzle"
+  ],
+  "wall_loops": 3
+}
