@@ -540,10 +540,37 @@
       "material": "Polymaker Fiberon PET-GF15, black",
       "parts": [
         {
-          "stl": "hardware/printed-parts/zone-c/funnel/elbow-cradle.stl"
+          "stl": "hardware/printed-parts/zone-c/funnel/elbow-cradle.stl",
+          "pose": {
+            "turns": [
+              [
+                "x",
+                90
+              ]
+            ],
+            "reason": "Flat fore face down places the continuous R1.5 mm wing-root fillets, 1.30 mm snap wings and withdrawal hooks in the XY build plane with the open elbow mouth up, keeping snap bending in-plane and eliminating hook support."
+          },
+          "object_settings": {
+            "wall_generator": {
+              "value": "classic",
+              "reason": "Preserve continuous fixed-width perimeters through the R1.5 mm wing roots, 1.30 mm wings and snap hooks."
+            },
+            "wall_loops": {
+              "value": "3",
+              "reason": "Match the snap-cap recipe: three Classic loops and solid infill fill the 1.30 mm wings continuously."
+            },
+            "sparse_infill_density": {
+              "value": "100%",
+              "reason": "Match the snap-cap recipe: solid stock through the cradle deck, root fillets, wings and hooks."
+            },
+            "sparse_infill_pattern": {
+              "value": "zig-zag",
+              "reason": "Match the snap-cap recipe: continuous solid deposition."
+            }
+          }
         }
       ],
-      "pose_reason": "As exported: the cradle prints on its bottom, and the hooks' flat undersides take accessible supports (zone-c/funnel/README.md)."
+      "pose_reason": "Flat fore face down (X +90 deg): the continuous R1.5 mm root fillets, 1.30 mm snap wings and hooks lie in the XY plane with the elbow socket mouth facing up (zone-c/funnel/README.md)."
     },
     "soda-bend-holder": {
       "printer": "Mark1",
@@ -1915,13 +1942,13 @@
     },
     "small-petgf": {
       "nonplanar_contacts": "hardware/printed-parts/enclosure/rear-equipment-caps/contact.json",
-      "printer": "Mark2",
+      "printer": "Mark1",
       "nozzle": {
         "side": "left",
         "diameter_mm": 0.4,
         "flow": "Standard",
         "hardened": true,
-        "reason": "Every abrasive stock runs on the left hotend (hardware/ledger/tools.md, Which hotends fit an H2C); Mark2's fixed left hardened Standard-flow hotend carries black PET-GF, as for the rear caps and the pump cap."
+        "reason": "Every abrasive stock runs on the left hotend (hardware/ledger/tools.md, Which hotends fit an H2C); Mark1's fixed left hardened Standard-flow hotend carries black PET-GF."
       },
       "material": "Polymaker Fiberon PET-GF15, black",
       "parts": [
@@ -2205,7 +2232,32 @@
         {
           "name": "elbow-cradle",
           "stl": "hardware/printed-parts/zone-c/funnel/elbow-cradle.stl",
+          "pose": {
+            "turns": [
+              [
+                "x",
+                90
+              ]
+            ],
+            "reason": "Flat fore face down places the continuous R1.5 mm wing-root fillets, 1.30 mm snap wings and withdrawal hooks in the XY build plane with the open elbow mouth up, keeping snap bending in-plane and eliminating hook support."
+          },
           "object_settings": {
+            "wall_generator": {
+              "value": "classic",
+              "reason": "Preserve continuous fixed-width perimeters through the R1.5 mm wing roots, 1.30 mm wings and snap hooks."
+            },
+            "wall_loops": {
+              "value": "3",
+              "reason": "Match the snap-cap recipe: three Classic loops and solid infill fill the 1.30 mm wings continuously."
+            },
+            "sparse_infill_density": {
+              "value": "100%",
+              "reason": "Match the snap-cap recipe: solid stock through the cradle deck, root fillets, wings and hooks."
+            },
+            "sparse_infill_pattern": {
+              "value": "zig-zag",
+              "reason": "Match the snap-cap recipe: continuous solid deposition."
+            },
             "overhang_1_4_speed": {
               "value": "0,0,0,0,0",
               "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
@@ -2265,7 +2317,7 @@
           }
         }
       ],
-      "pose_reason": "The caps stand on an axial end, the display cover lies on its flat back with the counterbores up, the pump retainers stand on their Y-minus end, the fill guide and soda bend holder lie on their D backs, the elbow cradle stands on its bottom, the umbilical organizer stands with its passages vertical and the collet press rests on its flat handle.",
+      "pose_reason": "The caps stand on an axial end, the display cover lies on its flat back with the counterbores up, the pump retainers stand on their Y-minus end, the fill guide and soda bend holder lie on their D backs, the elbow cradle lies on its flat fore face with the elbow mouth up, the umbilical organizer stands with its passages vertical and the collet press rests on its flat handle.",
       "spacing_mm": 15,
       "plate_border_mm": 22.0,
       "plate_offset_mm": {

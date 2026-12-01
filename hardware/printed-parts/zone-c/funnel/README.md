@@ -166,7 +166,10 @@ beyond their aft ends.
 
 The lower body begins at Z279.242 and ends at Z290.410. Its two plain lower
 side faces have 0.65 mm relief per side; a 45° return preserves the complete
-3 mm wing-root band. The flat aft face has 1 mm air to the attached elbow's
+3 mm wing-root band. Both inboard wing roots carry continuous concave fillets
+(`WING_ROOT_FILLET` in [`../numbers/cradle.rs`](../numbers/cradle.rs)) along
+their full Y length, staying clear of the elbow pocket and well below the
+frame's catch web. The flat aft face has 1 mm air to the attached elbow's
 collar. The flexure roots are at Z290.410;
 the wing slots, hooks and silicone bearing planes share the frame's fixed
 interface datums.
@@ -180,9 +183,11 @@ wing's inward travel as its hook passes the outer edge.
 The [cradle trial](https://github.com/derekbreden/homesodamachine/blob/a5e21ae84af9e907ee83d64db26d29ae19bc407f/hardware/printed-parts/zone-c/funnel/cradle-trial/README.md) records accepted insertion for its
 identified meshes; it does not establish this joint's loaded retention or lifetime.
 
-The cradle prints on its bottom. The hooks' flat undersides take accessible
-supports. Its accepted trial retains its artifact-bound scope; the complete installed joint and its release access
-retain their stated qualification limits.
+The cradle prints on its flat fore face (X rotated +90°, elbow mouth facing
+upward) with three Classic perimeters and solid infill so continuous XY paths
+run through the wing-root fillets, wings and hooks with zero supports. Its
+accepted trial retains its artifact-bound scope; the complete installed joint
+and its release access retain their stated qualification limits.
 
 ## Regenerate
 

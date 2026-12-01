@@ -23,8 +23,10 @@ pub const SLOT_FORE: f64 = -11.24;
 pub const SLOT_AFT: f64 = 20.56239;
 /// The socket's half width across X.
 pub const SOCKET_HALF: f64 = 18.3;
-/// A wing's leaf, its side air in the slot, and how far its hook reaches over the web.
+/// A wing's leaf, its side air in the slot, its inside root fillet, and how far its hook reaches
+/// over the web.
 pub const LEAF_T: f64 = 1.3;
+pub const WING_ROOT_FILLET: f64 = 1.5;
 pub const SIDE: f64 = 0.5;
 pub const OVERLAP: f64 = 2.6;
 /// The hook's thickness, and how far its top stands above the catch.
