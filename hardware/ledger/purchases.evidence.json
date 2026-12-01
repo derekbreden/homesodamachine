@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-11-29",
+  "as_of": "2026-11-30",
   "reporting_period": {
     "start": "2026-01-01",
     "end": "2026-12-31"
@@ -10450,6 +10450,19 @@
       "source_ids": [
         "src-b9e1354dc6984607a233c080e7f07e76"
       ]
+    },
+    "pur-3dd77ca3921441c886af827d206f505c": {
+      "vendor": "Amazon",
+      "purpose": "consumables_materials",
+      "amount_evidence": "estimate",
+      "order_ids": [
+        "amazon:112-5794313-7232232"
+      ],
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-27f58013b20649ca90c7b2a4363a1911",
+        "src-0c6dc97af2cb486c8f449edffd9e92ca"
+      ]
     }
   },
   "orders": {
@@ -17004,6 +17017,19 @@
       "source_ids": [
         "src-b9e1354dc6984607a233c080e7f07e76"
       ]
+    },
+    "amazon:112-5794313-7232232": {
+      "vendor": "Amazon",
+      "reference": "112-5794313-7232232",
+      "order_date": {
+        "precision": "day",
+        "value": "2026-11-30"
+      },
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-27f58013b20649ca90c7b2a4363a1911",
+        "src-0c6dc97af2cb486c8f449edffd9e92ca"
+      ]
     }
   },
   "events": [
@@ -21744,6 +21770,24 @@
       "order_ids": [
         "amazon:112-5903113-6652247"
       ]
+    },
+    {
+      "event_id": "evt-4d9d7f74034846c2920b6108430da533",
+      "vendor": "Amazon",
+      "event_type": "charge",
+      "confirmation": "expected",
+      "event_date": null,
+      "amount_minor": 3153,
+      "currency": "USD",
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-27f58013b20649ca90c7b2a4363a1911",
+        "src-0c6dc97af2cb486c8f449edffd9e92ca"
+      ],
+      "verified_at": "2026-11-30",
+      "order_ids": [
+        "amazon:112-5794313-7232232"
+      ]
     }
   ],
   "allocations": [
@@ -23705,6 +23749,14 @@
       "purchase_id": "pur-b9bafafdb5144a699d5736dc3fa62751",
       "order_id": "amazon:112-5903113-6652247",
       "amount_minor": 1106,
+      "currency": "USD"
+    },
+    {
+      "allocation_id": "alloc-12ba9efcf43945eea5e181bc9ef44ffb",
+      "event_id": "evt-4d9d7f74034846c2920b6108430da533",
+      "purchase_id": "pur-3dd77ca3921441c886af827d206f505c",
+      "order_id": "amazon:112-5794313-7232232",
+      "amount_minor": 3153,
       "currency": "USD"
     }
   ],
@@ -36669,6 +36721,34 @@
       ],
       "verified_at": "2026-11-29",
       "note": "Signed-in Mac Chrome Amazon Order Details identify quantity 1 (100 mL brush bottle) of 1DFAUL clear silicone conformal coating (B0FH22F8SB), sold by YIXING US, ordered 2026-11-29 for USD 10.31 subtotal plus USD 0.00 shipping and USD 0.75 estimated tax (Grand Total USD 11.06). Status Ordered, arriving Wednesday (2026-12-02). Order-scoped Your Payments transactions page reports no transactions yet; shipment, delivery, final tax and completed payment are pending."
+    },
+    "src-27f58013b20649ca90c7b2a4363a1911": {
+      "vendor": "Amazon",
+      "document_type": "merchant_order_page",
+      "reference": "112-5794313-7232232",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-11-30"
+      },
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "verified_at": "2026-11-30",
+      "note": "Signed-in Mac Chrome Amazon Order Details and printable Order Summary identify quantity 1 (1 kg spool) of 3D-Fuel Pro PCTG filament 1.75 mm Transparent Smoke Black (B0HK7PPFML), sold by 3D-Fuel, ordered 2026-11-30 for USD 29.40 subtotal plus USD 0.00 shipping and USD 2.13 estimated tax (Grand Total USD 31.53). Status Ordered, arriving Sunday (2026-12-06). Order-scoped Your Payments transactions page reports no transactions yet; shipment, delivery, final tax and completed payment are pending."
+    },
+    "src-0c6dc97af2cb486c8f449edffd9e92ca": {
+      "vendor": "Amazon",
+      "document_type": "order_confirmation",
+      "reference": "112-5794313-7232232",
+      "document_date": null,
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-11-30"
+      },
+      "proves": [],
+      "verified_at": "2026-11-30",
+      "note": "Amazon order confirmation email received 2026-11-30 corroborates order 112-5794313-7232232 (1 item: 3D Printing Supplies), Grand Total USD 31.53, arriving Sunday (2026-12-06). No completed payment or shipment proved."
     }
   },
   "coverage": [
@@ -39331,6 +39411,27 @@
         "amazon:112-5903113-6652247"
       ],
       "note": "Scoped to named Amazon order 112-5903113-6652247 verified in signed-in Mac Chrome Order Details and order-scoped Your Payments transactions; no account-completeness claim."
+    },
+    {
+      "coverage_id": "coverage-307700ff6b0148c09b07a24ee33c547b",
+      "vendor": "Amazon",
+      "stream": "named flavor-reservoir PCTG evaluation filament order",
+      "evidence_type": "merchant_order_page",
+      "checked_at": "2026-11-30",
+      "examined_period": {
+        "start": "2026-11-30",
+        "end": "2026-11-30"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-27f58013b20649ca90c7b2a4363a1911",
+        "src-0c6dc97af2cb486c8f449edffd9e92ca"
+      ],
+      "order_ids": [
+        "amazon:112-5794313-7232232"
+      ],
+      "note": "Scoped to named Amazon order 112-5794313-7232232 verified in signed-in Mac Chrome Order Details, printable summary, order-scoped Your Payments transactions, and Amazon order confirmation email; no account-completeness claim."
     }
   ],
   "gaps": [
@@ -39994,6 +40095,28 @@
       "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-11-29 with no merchant transactions posted yet.",
       "sources_checked": [
         "Signed-in Amazon Order Details and order-scoped Your Payments transactions checked 2026-11-29"
+      ]
+    },
+    {
+      "gap_id": "gap-e7936b1913404341a4044aa1120b8af4",
+      "vendor": "Amazon",
+      "purchase_ids": [
+        "pur-3dd77ca3921441c886af827d206f505c"
+      ],
+      "order_ids": [
+        "amazon:112-5794313-7232232"
+      ],
+      "event_ids": [
+        "evt-4d9d7f74034846c2920b6108430da533"
+      ],
+      "source_ids": [
+        "src-27f58013b20649ca90c7b2a4363a1911",
+        "src-0c6dc97af2cb486c8f449edffd9e92ca"
+      ],
+      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-11-30 with no merchant transactions posted yet.",
+      "sources_checked": [
+        "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-11-30",
+        "Amazon order confirmation email received 2026-11-30"
       ]
     }
   ],

@@ -121,6 +121,14 @@
       "purchase_id": "pur-09249f83dc0f451fb2359589a0172e9c"
     },
     {
+      "allocation_id": "alloc-12ba9efcf43945eea5e181bc9ef44ffb",
+      "amount_minor": 3153,
+      "currency": "USD",
+      "event_id": "evt-4d9d7f74034846c2920b6108430da533",
+      "order_id": "amazon:112-5794313-7232232",
+      "purchase_id": "pur-3dd77ca3921441c886af827d206f505c"
+    },
+    {
       "allocation_id": "alloc-135a87b4135946fea6556b5f1b9a6919",
       "amount_minor": 9998,
       "currency": "USD",
@@ -1961,7 +1969,7 @@
       "purchase_id": "pur-e09e5d28db894792aef087da03caea51"
     }
   ],
-  "as_of": "2026-11-29",
+  "as_of": "2026-11-30",
   "coverage": [
     {
       "checked_at": "2026-10-04",
@@ -2262,6 +2270,27 @@
       "source_ids": [],
       "stream": "project merchant charges and refunds",
       "vendor": "McMaster-Carr"
+    },
+    {
+      "checked_at": "2026-11-30",
+      "complete_period": null,
+      "coverage": "partial",
+      "coverage_id": "coverage-307700ff6b0148c09b07a24ee33c547b",
+      "evidence_type": "merchant_order_page",
+      "examined_period": {
+        "end": "2026-11-30",
+        "start": "2026-11-30"
+      },
+      "note": "Scoped to named Amazon order 112-5794313-7232232 verified in signed-in Mac Chrome Order Details, printable summary, order-scoped Your Payments transactions, and Amazon order confirmation email; no account-completeness claim.",
+      "order_ids": [
+        "amazon:112-5794313-7232232"
+      ],
+      "source_ids": [
+        "src-0c6dc97af2cb486c8f449edffd9e92ca",
+        "src-27f58013b20649ca90c7b2a4363a1911"
+      ],
+      "stream": "named flavor-reservoir PCTG evaluation filament order",
+      "vendor": "Amazon"
     },
     {
       "checked_at": "2026-11-14",
@@ -6167,6 +6196,31 @@
       "unallocated_to_purchase_minor": 0,
       "vendor": "Anthropic",
       "verified_at": "2026-10-04"
+    },
+    {
+      "allocation_ids": [
+        "alloc-12ba9efcf43945eea5e181bc9ef44ffb"
+      ],
+      "allocation_status": "all_project",
+      "amount_minor": 3153,
+      "confirmation": "expected",
+      "currency": "USD",
+      "event_date": null,
+      "event_id": "evt-4d9d7f74034846c2920b6108430da533",
+      "event_type": "charge",
+      "order_ids": [
+        "amazon:112-5794313-7232232"
+      ],
+      "purchase_ids": [
+        "pur-3dd77ca3921441c886af827d206f505c"
+      ],
+      "source_ids": [
+        "src-0c6dc97af2cb486c8f449edffd9e92ca",
+        "src-27f58013b20649ca90c7b2a4363a1911"
+      ],
+      "unallocated_to_purchase_minor": 0,
+      "vendor": "Amazon",
+      "verified_at": "2026-11-30"
     },
     {
       "allocation_ids": [
@@ -11350,6 +11404,27 @@
       ]
     },
     {
+      "event_ids": [
+        "evt-4d9d7f74034846c2920b6108430da533"
+      ],
+      "gap_id": "gap-e7936b1913404341a4044aa1120b8af4",
+      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-11-30 with no merchant transactions posted yet.",
+      "order_ids": [
+        "amazon:112-5794313-7232232"
+      ],
+      "purchase_ids": [
+        "pur-3dd77ca3921441c886af827d206f505c"
+      ],
+      "source_ids": [
+        "src-0c6dc97af2cb486c8f449edffd9e92ca",
+        "src-27f58013b20649ca90c7b2a4363a1911"
+      ],
+      "sources_checked": [
+        "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-11-30",
+        "Amazon order confirmation email received 2026-11-30"
+      ]
+    },
+    {
       "gap_id": "gap-ea9234a1f7fe467ba032c78c31fe270e",
       "missing_fact": "Preserved line allocations total USD 423.94; saved project invoice amount is USD 423.95. The one-cent allocation residual is unresolved; line values are preserved and no balancing payment is invented.",
       "order_ids": [
@@ -11482,7 +11557,7 @@
       ]
     }
   ],
-  "input_fingerprint": "sha256:bd2843fb5c0712e167fcfef0322065561e62a6ca8f0bacd21e31bef9a87dbe48",
+  "input_fingerprint": "sha256:a9be449f499840d60eb47971cb7719a2b67695acedda1db33b36042571b8e2a0",
   "orders": [
     {
       "allocation_status": "all_project",
@@ -14437,6 +14512,26 @@
       "reference": "112-5788053-3609032",
       "source_ids": [
         "saved-amazon:112-5788053-3609032"
+      ],
+      "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
+      "event_ids": [
+        "evt-4d9d7f74034846c2920b6108430da533"
+      ],
+      "order_date": {
+        "precision": "day",
+        "value": "2026-11-30"
+      },
+      "order_id": "amazon:112-5794313-7232232",
+      "purchase_ids": [
+        "pur-3dd77ca3921441c886af827d206f505c"
+      ],
+      "reference": "112-5794313-7232232",
+      "source_ids": [
+        "src-0c6dc97af2cb486c8f449edffd9e92ca",
+        "src-27f58013b20649ca90c7b2a4363a1911"
       ],
       "vendor": "Amazon"
     },
@@ -29629,6 +29724,53 @@
         "src-565070b5659d47b9a8f5875df8b6d727",
         "src-cdd9f10875964144a6513c9750edf066",
         "src-f1858fd8ad6e4488986599b5ba971c31"
+      ],
+      "split_charge": false,
+      "stream": "purchase",
+      "unit_amount_minor": null,
+      "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
+      "amount_evidence": "estimate",
+      "amount_minor": 3153,
+      "contributes": true,
+      "currency": "USD",
+      "delivery_date": null,
+      "description": "3D-Fuel Pro PCTG, 1.75 mm × 1 kg, Transparent Smoke Black — flavor-reservoir candidate filament evaluation; sold by 3D-Fuel; $29.40 item + $2.13 estimated tax, free shipping; estimated delivery Sunday, 2026-12-06",
+      "event_ids": [
+        "evt-4d9d7f74034846c2920b6108430da533"
+      ],
+      "fulfillment": "ON-ORDER",
+      "invoice_date": null,
+      "ledger_purchase_id": "pur-3dd77ca3921441c886af827d206f505c",
+      "merchant_charge_allocated_minor": 0,
+      "merchant_refund_allocated_minor": 0,
+      "order_date": {
+        "precision": "day",
+        "value": "2026-11-30"
+      },
+      "order_ids": [
+        "amazon:112-5794313-7232232"
+      ],
+      "payment_evidence": "unknown",
+      "price_basis": "row_total",
+      "purchase_id": "pur-3dd77ca3921441c886af827d206f505c",
+      "purpose": "consumables_materials",
+      "quantity": 1,
+      "quantity_text": "1 spool (1 kg)",
+      "receipt_date": null,
+      "record_role": "purchase",
+      "row_date": {
+        "precision": "day",
+        "value": "2026-11-30"
+      },
+      "row_date_basis": "order_date",
+      "section": "13. Printing consumables",
+      "service_period": null,
+      "source_ids": [
+        "src-0c6dc97af2cb486c8f449edffd9e92ca",
+        "src-27f58013b20649ca90c7b2a4363a1911"
       ],
       "split_charge": false,
       "stream": "purchase",
@@ -64959,6 +65101,20 @@
     },
     {
       "document_date": null,
+      "document_type": "order_confirmation",
+      "note": "Amazon order confirmation email received 2026-11-30 corroborates order 112-5794313-7232232 (1 item: 3D Printing Supplies), Grand Total USD 31.53, arriving Sunday (2026-12-06). No completed payment or shipment proved.",
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-11-30"
+      },
+      "proves": [],
+      "reference": "112-5794313-7232232",
+      "source_id": "src-0c6dc97af2cb486c8f449edffd9e92ca",
+      "vendor": "Amazon",
+      "verified_at": "2026-11-30"
+    },
+    {
+      "document_date": null,
       "document_type": "completed_merchant_transaction",
       "merchant_event_date": {
         "precision": "day",
@@ -65629,6 +65785,22 @@
       "source_id": "src-25efb07a466642cda375aa9fe665d977",
       "vendor": "Fresh Water Systems",
       "verified_at": "2026-10-28"
+    },
+    {
+      "document_date": {
+        "precision": "day",
+        "value": "2026-11-30"
+      },
+      "document_type": "merchant_order_page",
+      "note": "Signed-in Mac Chrome Amazon Order Details and printable Order Summary identify quantity 1 (1 kg spool) of 3D-Fuel Pro PCTG filament 1.75 mm Transparent Smoke Black (B0HK7PPFML), sold by 3D-Fuel, ordered 2026-11-30 for USD 29.40 subtotal plus USD 0.00 shipping and USD 2.13 estimated tax (Grand Total USD 31.53). Status Ordered, arriving Sunday (2026-12-06). Order-scoped Your Payments transactions page reports no transactions yet; shipment, delivery, final tax and completed payment are pending.",
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "reference": "112-5794313-7232232",
+      "source_id": "src-27f58013b20649ca90c7b2a4363a1911",
+      "vendor": "Amazon",
+      "verified_at": "2026-11-30"
     },
     {
       "document_date": {
@@ -73135,12 +73307,13 @@
           "unknown_amount_ids": []
         },
         {
-          "amount_minor": 37702,
+          "amount_minor": 40855,
           "currency": "USD",
           "fulfillment": "ON-ORDER",
           "purchase_ids": [
             "pur-102a420aa468471e96598b29a19cf4e6",
             "pur-301d68520c0d4f8bacf53735dcc47bd3",
+            "pur-3dd77ca3921441c886af827d206f505c",
             "pur-4eaf76e6557740d7b0e85e0be8664f71",
             "pur-5caf48bbb5b44f2bbac11f37b1608ead",
             "pur-b9bafafdb5144a699d5736dc3fa62751",
@@ -73165,6 +73338,7 @@
       "outstanding_purchase_ids": [
         "pur-102a420aa468471e96598b29a19cf4e6",
         "pur-301d68520c0d4f8bacf53735dcc47bd3",
+        "pur-3dd77ca3921441c886af827d206f505c",
         "pur-4eaf76e6557740d7b0e85e0be8664f71",
         "pur-5caf48bbb5b44f2bbac11f37b1608ead",
         "pur-b6c01a5b012340fc888139c1070dc054",
@@ -73183,6 +73357,7 @@
         "evt-1399a1a835ce4be3a489628c06225b33",
         "evt-1f1a99360a1d4944896f294cbeb2062e",
         "evt-3a8544ddbe8a4823b7685b21f54c008c",
+        "evt-4d9d7f74034846c2920b6108430da533",
         "evt-4fd5e400299c4ee6ac80dde60ce9e9fa",
         "evt-5855ab6b917c4163aa3ef12f1b1d8d75",
         "evt-5fddb80e882c4533bf9042d5a74088cc",
@@ -73561,6 +73736,7 @@
             "evt-1bead24454464c688dab3d4b9f2bc2bc",
             "evt-1f1a99360a1d4944896f294cbeb2062e",
             "evt-3a8544ddbe8a4823b7685b21f54c008c",
+            "evt-4d9d7f74034846c2920b6108430da533",
             "evt-4f3044872f6347a3b95f8efefe1bae8d",
             "evt-4fd5e400299c4ee6ac80dde60ce9e9fa",
             "evt-5855ab6b917c4163aa3ef12f1b1d8d75",
@@ -74311,7 +74487,7 @@
         },
         {
           "currency": "USD",
-          "estimate_minor": 65556,
+          "estimate_minor": 68709,
           "evidence_scope": "retrieved_records_only",
           "final_vendor_amount_minor": 97151,
           "legacy_unverified_minor": 0,
@@ -74330,6 +74506,7 @@
             "pur-36841266e8fb437a8d42247cbf7ee53d",
             "pur-3a63430840ba477eb03e79c3cc433bda",
             "pur-3bd4a5d8e22947b88ec7bcc9f7a8df8a",
+            "pur-3dd77ca3921441c886af827d206f505c",
             "pur-3e68e1bb95ea4eee80c22dc466261cb4",
             "pur-3fca793e96a64c20b79ac0831efc3b50",
             "pur-4cac3e81d16a4257b9c6b725ba967b74",
@@ -74359,7 +74536,7 @@
             "pur-fcd44116a7094087b680a7ae1ffd83af",
             "pur-fd0447880897405fb697a1c430b6bba0"
           ],
-          "total_minor": 162707,
+          "total_minor": 165860,
           "unknown_amount_ids": []
         },
         {
@@ -74381,7 +74558,7 @@
           "purpose": "components"
         },
         {
-          "amount_minor": 666522,
+          "amount_minor": 669675,
           "currency": "USD",
           "purpose": "consumables_materials"
         },
@@ -74414,10 +74591,10 @@
       "totals": [
         {
           "currency": "USD",
-          "estimate_minor": 283729,
+          "estimate_minor": 286882,
           "final_vendor_amount_minor": 2973765,
           "legacy_unverified_minor": 1898308,
-          "total_minor": 5155802
+          "total_minor": 5158955
         }
       ],
       "undated_unallocated": [
@@ -74584,6 +74761,7 @@
         "gap-d38f9a772d7a49e1ad42ab7e1d5f13f9",
         "gap-d7417370fcd74c91a67a61308fd257a0",
         "gap-db00dcee3cd44f43be7acdc9cf7ce3d8",
+        "gap-e7936b1913404341a4044aa1120b8af4",
         "gap-ea9234a1f7fe467ba032c78c31fe270e",
         "gap-ebca5652bd8a4445ad91bc4a22589838",
         "gap-f68df098e9074bbbbe65127bdb70a3a2",
@@ -74595,11 +74773,11 @@
       "by_currency": [
         {
           "currency": "USD",
-          "estimated_purchase_minor": 283729,
+          "estimated_purchase_minor": 286882,
           "legacy_unverified_purchase_minor": 1898308,
           "order_only_charge_allocation_minor": 6561,
           "partial_charge_purchase_minor": 0,
-          "purchases_without_merchant_charge_minor": 2497156,
+          "purchases_without_merchant_charge_minor": 2500309,
           "undated_charge_minor": 563952,
           "undated_refund_minor": 0,
           "undated_unallocated_purchase_minor": 1015275,
@@ -74619,6 +74797,7 @@
         "pur-349e89ac22704ecaa32c57926e7c0d7e",
         "pur-3a63430840ba477eb03e79c3cc433bda",
         "pur-3ce173932d6c45f184bcd60237a2c790",
+        "pur-3dd77ca3921441c886af827d206f505c",
         "pur-3e2e38c4658c47eba0f7b8efe6bb4734",
         "pur-3e68e1bb95ea4eee80c22dc466261cb4",
         "pur-406788001c4d41f39213bbd4ec7a35ad",
@@ -74669,6 +74848,7 @@
         "coverage-289b30c85ed54017820f5c3461d2a7b8",
         "coverage-295e75abc74e4148bd60c74ec0137b63",
         "coverage-2d51b79d574e41f6b0434890709865bc",
+        "coverage-307700ff6b0148c09b07a24ee33c547b",
         "coverage-30e83ca3a089411d845602c78b7c2aac",
         "coverage-30f6d1d81006498f86e43d091cc241ec",
         "coverage-31e4eb8840d84e2d869ea23e58c2cfcd",
@@ -75376,6 +75556,7 @@
         "pur-3ce496aeefa54ba3ac576dd7b9d3ec91",
         "pur-3d23a62e17584a1fb6247b9bbf1c9575",
         "pur-3d76f4776f4b4092b93462762f916385",
+        "pur-3dd77ca3921441c886af827d206f505c",
         "pur-3e422dd818e94af4b336e62fbe83e26f",
         "pur-3e68e1bb95ea4eee80c22dc466261cb4",
         "pur-3f24d066bf684d46943a5469ba0b74fc",
@@ -75797,6 +75978,7 @@
         "evt-1bead24454464c688dab3d4b9f2bc2bc",
         "evt-1f1a99360a1d4944896f294cbeb2062e",
         "evt-3a8544ddbe8a4823b7685b21f54c008c",
+        "evt-4d9d7f74034846c2920b6108430da533",
         "evt-4f3044872f6347a3b95f8efefe1bae8d",
         "evt-4fd5e400299c4ee6ac80dde60ce9e9fa",
         "evt-5855ab6b917c4163aa3ef12f1b1d8d75",
@@ -75959,7 +76141,7 @@
   "validation": {
     "errors": [],
     "warnings": [
-      "29 authored evidence gap(s) remain",
+      "30 authored evidence gap(s) remain",
       "coverage-008d521abab24498bf9db4a8c5993e38: evidence coverage is unknown",
       "coverage-013f6586dbf840c8836ae7289d9827b3: evidence coverage is partial",
       "coverage-07575d26f1b2453ba683076fe7b7fa9c: evidence coverage is partial",
@@ -75975,6 +76157,7 @@
       "coverage-289b30c85ed54017820f5c3461d2a7b8: evidence coverage is partial",
       "coverage-295e75abc74e4148bd60c74ec0137b63: evidence coverage is partial",
       "coverage-2d51b79d574e41f6b0434890709865bc: evidence coverage is unknown",
+      "coverage-307700ff6b0148c09b07a24ee33c547b: evidence coverage is partial",
       "coverage-30e83ca3a089411d845602c78b7c2aac: evidence coverage is partial",
       "coverage-30f6d1d81006498f86e43d091cc241ec: evidence coverage is partial",
       "coverage-31e4eb8840d84e2d869ea23e58c2cfcd: evidence coverage is partial",
@@ -76085,7 +76268,7 @@
       "coverage-fee7edc5545c4ce58fba854587790eb4: evidence coverage is partial",
       "Legacy order 112-0019658-3684217: row valuation USD 139.80, preserved project invoice USD 139.81; historical allocation residual USD +0.01. Original prices retained; no balancing payment invented.",
       "Legacy order 112-0066205-0960237: row valuation USD 423.94, preserved project invoice USD 423.95; historical allocation residual USD +0.01. Original prices retained; no balancing payment invented.",
-      "36 legacy named order(s) lack an exact invoice allocation check",
+      "37 legacy named order(s) lack an exact invoice allocation check",
       "1 ON-ORDER purchase(s) older than 45 days require fulfillment evidence",
       "1 preserved potentially project order(s) have no named Markdown row"
     ]

@@ -639,6 +639,7 @@ General shop equipment supporting fabrication, assembly, and teardown. Not proje
 | <!--purchase:pur-3be1b856906740fcbb8abccf195fcf8c--> Polymaker order #190118 — Fiberon PET-GF15, 1.75 mm × 3 kg, Black, direct from polymaker.com: $74.99 ea × 2, free Economy shipping, no tax, = **$25.00/kg** | polymaker.com | 2 | $149.98 | — | 2026-09-04 | 2026-09-09 | ACQUIRED |
 | <!--purchase:pur-2b1b4051619a4c01885f6d2ca0f72b84--> Polymaker order #192064 — Fiberon PET-GF15, 1.75 mm × 3 kg, Black, direct from polymaker.com: $74.99 ea × 4, free Economy shipping, no tax, = **$25.00/kg** | polymaker.com | 4 | $299.96 | — | 2026-09-12 | 2026-09-18 | ACQUIRED |
 | <!--purchase:pur-9552793df9394dc9873ba1f096cffcd5--> SunTop food-contact-compliant PETG, 1.75 mm × 1 kg, Clear/Transparent | [B0FP34MJ94](https://www.amazon.com/dp/B0FP34MJ94) | 2 | $49.32 | 112-1471049-5385066 | 2026-05-17 | 2026-05-18 | ACQUIRED |
+| <!--purchase:pur-3dd77ca3921441c886af827d206f505c--> 3D-Fuel Pro PCTG, 1.75 mm × 1 kg, Transparent Smoke Black — flavor-reservoir candidate filament evaluation; sold by 3D-Fuel; $29.40 item + $2.13 estimated tax, free shipping; estimated delivery Sunday, 2026-12-06 | [B0HK7PPFML](https://www.amazon.com/dp/B0HK7PPFML) | 1 spool (1 kg) | $31.53 | 112-5794313-7232232 | 2026-11-30 | — | ON-ORDER |
 | <!--purchase:pur-1793c2ba70bf431eae6e2855baaf3447--> Elmer's disappearing purple school glue sticks, washable, 6 g × 12 — print-bed adhesion/release layer | [B003ULCZ7M](https://www.amazon.com/dp/B003ULCZ7M) | 1 pk (12) | $7.38 | 114-9764609-4555460 | 2026-03-22 | 2026-03-24 | ACQUIRED |
 | <!--purchase:pur-3a63430840ba477eb03e79c3cc433bda--> PATIKIL round foam pouncers, 2" diameter, 40-pack — Engineering Plate glue-stippling trial; $20.49 item + $1.49 estimated tax, free shipping; delivered; exact delivery date unverified | [B0CGKTJYZT](https://www.amazon.com/dp/B0CGKTJYZT) | 1 pk (40) | $21.98 | 112-3250291-4198614 | 2026-11-18 | — | ACQUIRED |
 | <!--purchase:pur-8a85e9d576814316aeb8ba10a5f0992b--> Koala resin-coated 4×6 glossy photo paper, 72lb, 100 sheets — 4×6 photo stock for borderless printing on the ET-8550 (`4x6.Fullbleed`) | [B073WWB1HS](https://www.amazon.com/dp/B073WWB1HS) | 1 pk (100) | $13.92 | 112-4209023-0725839 | 2026-07-24 | 2026-07-25 | ACQUIRED |
@@ -881,17 +882,17 @@ Printed copies of the [install guide](/hardware/install-guide/README.md). Lulu o
 | Acquired hardware valuation — includes replaced/returned originals | [$44,006.99](LEDGER_ACQUIRED_HW) |
 | Engineering services (§18) | [$7,120.94](LEDGER_LABOR) |
 | Acquired procurement valuation (combined) | [$51,127.93](LEDGER_ACQUIRED_COMBINED) |
-| ON-ORDER | [$377.02](LEDGER_ON_ORDER) |
+| ON-ORDER | [$408.55](LEDGER_ON_ORDER) |
 | MISSING — not in hand | [$53.07](LEDGER_MISSING) |
 | LIKELY-TO-BUY | $0.00 |
-| **Recorded procurement valuation — includes commitments** | [$51,558.02](LEDGER_GRAND_TOTAL) |
+| **Recorded procurement valuation — includes commitments** | [$51,589.55](LEDGER_GRAND_TOTAL) |
 
 Price evidence within the procurement valuation:
 
 | Amount basis | USD |
 |---|---|
 | Final vendor amounts | [$29,737.65](LEDGER_FINAL_VENDOR) |
-| Estimated amounts | [$2,837.29](LEDGER_ESTIMATES) |
+| Estimated amounts | [$2,868.82](LEDGER_ESTIMATES) |
 | Legacy / unverified amounts | [$18,983.08](LEDGER_LEGACY_UNVERIFIED) |
 
 Merchant-evidenced payments (project shares; includes the undated bucket):

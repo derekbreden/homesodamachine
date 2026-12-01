@@ -116,6 +116,7 @@ Bought specifically for a test or investigation, not for production use.
 | **FERRODAY 0.5 µm sintered 304 SS diffusion stones, two-set kit** | [B091C5Y6L9](https://www.amazon.com/dp/B091C5Y6L9), [purchases.md §4](/hardware/ledger/purchases.md) | Acquired comparison stock for the [conditional carbonation Plan B](/future/carbonation-plan-b.md); no stone ships in the water-jet design. No integrated-carbonator carbonation result is recorded. |
 | **LTWFITTING 316 SS 1/4-inch hose barb × 1/4-inch MNPT, five-pack** | [B017N4TTMA](https://www.amazon.com/dp/B017N4TTMA), [purchases.md §4](/hardware/ledger/purchases.md) | Acquired bench fittings; no internal barb in the carbonator. |
 | **Metaland 1/4-inch-ID silicone tubing** | [B08L1ST6ST](https://www.amazon.com/dp/B08L1ST6ST), [purchases.md §4](/hardware/ledger/purchases.md) | Bench tubing; no internal silicone stub in the carbonator. |
+| **3D-Fuel Pro PCTG, 1.75 mm × 1 kg, Transparent Smoke Black** | [B0HK7PPFML](https://www.amazon.com/dp/B0HK7PPFML), Amazon 112-5794313-7232232, [purchases.md §13](/hardware/ledger/purchases.md#13-printing-consumables) | 1 spool on order (estimated delivery 2026-12-06). Flavor-reservoir candidate filament evaluation; current reservoirs print in Bambu PETG Translucent Clear ([bom.md §7](/hardware/ledger/bom.md)) pending print/sealing and [wetted-surface-test.md](/hardware/printed-parts/cold-core/reservoir/wetted-surface-test.md) evaluation. |
 
 ## Donor
 
