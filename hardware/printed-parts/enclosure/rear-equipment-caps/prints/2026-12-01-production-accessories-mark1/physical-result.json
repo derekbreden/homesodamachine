@@ -1,0 +1,11 @@
+{
+  "job_id": "1508998505",
+  "printer": "Mark1",
+  "connection_key": "H2C",
+  "outcome": "FAILED",
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.1,
+  "emitted_z_trim_mm": 0.08,
+  "observation": "Derek reported bed adhesion failure on Mark1 with +0.10 mm requested user Z trim (G29.1 Z0.08) and zero auto-brim. Chamber photograph shows regulator-snap-cap (front-left) and front-right equipment caps (pump-snap-cap / meter-snap-cap) detached into spaghetti while asse-snap-cap, pisco-snap-cap, elbow-cradle, umbilical-organizer, soda-bend-holder, display-cover, both pump retainers, reservoir-b-fill-guide, and collet-press remained adhered.",
+  "follow_up": "../2026-12-01-production-accessories-z000-mark1/print-plan.json"
+}
