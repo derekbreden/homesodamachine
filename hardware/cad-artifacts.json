@@ -736,9 +736,9 @@
     "hardware/printed-parts/zone-c/funnel-mold/rod.step.mesh": "a1e098f3968db7ddc6bfa2d8507e99c2b7326e23a4b26331e804f2e390955501",
     "hardware/printed-parts/zone-c/funnel-mold/section.step": "35ddac7b012d7fb89b5da2efb651c54943edb4935340e9321ae9ec878e970492",
     "hardware/printed-parts/zone-c/funnel-mold/section.step.mesh": "a91f7c05006479bf33c78cffd0da9f7a97918cef99d8161b4c1b1a066bad764f",
-    "hardware/printed-parts/zone-c/funnel/elbow-cradle.step": "4d1eac2b83e2cab19e34ab1e52bbecffcfddd2b684ed94dd17ccba614ebb63bb",
+    "hardware/printed-parts/zone-c/funnel/elbow-cradle.step": "b0b4a0c38229ff39f0ebc9c335657844e71f7186bf0cf9f05f5374905422f7f4",
     "hardware/printed-parts/zone-c/funnel/elbow-cradle.step.mesh": "752548cee78df3e9e32a6a5c2ffdb2d4a19c424c450c9c0ac895668d4dd4473f",
-    "hardware/printed-parts/zone-c/funnel/elbow-cradle.stl": "59ac96f327ffa74e41fbff08a954fcd51d29a8aa5684978047146be15a42f52b",
+    "hardware/printed-parts/zone-c/funnel/elbow-cradle.stl": "665815a81a0999a665a50a27e2b249f14e22e22170f25b23802a41b7cc02f5fc",
     "hardware/printed-parts/zone-c/funnel/funnel-frame.step": "7635221849f0355633cdee121a90bd278db8909b0b403742a5b0d7e7395c82fd",
     "hardware/printed-parts/zone-c/funnel/funnel-frame.step.mesh": "b48e85040831f95f176376d0b78e899fd7bb4c903b70ae939972f4fef9c0b5dc",
     "hardware/printed-parts/zone-c/funnel/funnel-frame.stl": "19c4d6f97eadcfde5a7461928884396423f7d83c6251f6cbc1b84c162253b5d2",
@@ -1487,9 +1487,9 @@
       "hardware/printed-parts/zone-c/funnel-mold/core.stl": "078f9385bc7d0d28b789a19f510dba548ff79dc152e7869497137fb8f7cf0182",
       "hardware/printed-parts/zone-c/funnel-mold/rod.step": "6d03f09648448baf833c60ad301638a1506d9268a44045fc8442bd7c3299040e",
       "hardware/printed-parts/zone-c/funnel-mold/rod.step.mesh": "a1e098f3968db7ddc6bfa2d8507e99c2b7326e23a4b26331e804f2e390955501",
-      "hardware/printed-parts/zone-c/funnel/elbow-cradle.step": "4d1eac2b83e2cab19e34ab1e52bbecffcfddd2b684ed94dd17ccba614ebb63bb",
+      "hardware/printed-parts/zone-c/funnel/elbow-cradle.step": "b0b4a0c38229ff39f0ebc9c335657844e71f7186bf0cf9f05f5374905422f7f4",
       "hardware/printed-parts/zone-c/funnel/elbow-cradle.step.mesh": "752548cee78df3e9e32a6a5c2ffdb2d4a19c424c450c9c0ac895668d4dd4473f",
-      "hardware/printed-parts/zone-c/funnel/elbow-cradle.stl": "59ac96f327ffa74e41fbff08a954fcd51d29a8aa5684978047146be15a42f52b",
+      "hardware/printed-parts/zone-c/funnel/elbow-cradle.stl": "665815a81a0999a665a50a27e2b249f14e22e22170f25b23802a41b7cc02f5fc",
       "hardware/printed-parts/zone-c/funnel/funnel-frame.step": "7635221849f0355633cdee121a90bd278db8909b0b403742a5b0d7e7395c82fd",
       "hardware/printed-parts/zone-c/funnel/funnel-frame.step.mesh": "b48e85040831f95f176376d0b78e899fd7bb4c903b70ae939972f4fef9c0b5dc",
       "hardware/printed-parts/zone-c/funnel/funnel-frame.stl": "19c4d6f97eadcfde5a7461928884396423f7d83c6251f6cbc1b84c162253b5d2",
@@ -4315,9 +4315,9 @@
     "hardware/printed-parts/zone-c/funnel-mold/rod.step.mesh": 1794037810,
     "hardware/printed-parts/zone-c/funnel-mold/section.step": 1793712586,
     "hardware/printed-parts/zone-c/funnel-mold/section.step.mesh": 1793934190,
-    "hardware/printed-parts/zone-c/funnel/elbow-cradle.step": 1793626644,
+    "hardware/printed-parts/zone-c/funnel/elbow-cradle.step": 1796108871.100157,
     "hardware/printed-parts/zone-c/funnel/elbow-cradle.step.mesh": 1796108865.010883,
-    "hardware/printed-parts/zone-c/funnel/elbow-cradle.stl": 1793626644,
+    "hardware/printed-parts/zone-c/funnel/elbow-cradle.stl": 1796108871.100157,
     "hardware/printed-parts/zone-c/funnel/funnel-frame.step": 1795837887.146854,
     "hardware/printed-parts/zone-c/funnel/funnel-frame.step.mesh": 1795837880.833898,
     "hardware/printed-parts/zone-c/funnel/funnel-frame.stl": 1795837887.146854,
@@ -6561,8 +6561,8 @@
       "unproven": true
     },
     "hardware/printed-parts/zone-c/funnel/elbow-cradle.step": {
-      "commit": "e6ac95a40b5a9eec325494505d6b08167f012ae6",
-      "inputs": "9bc2436d7becb1625dd9bc5c56e19b34bc359c10482f603db940c654a0820b6a",
+      "commit": "5670733d9e2bbe5fda8165d4d6834fae3f0d5e54",
+      "inputs": "4b0bde23a821f1ba6d612b4154ad556db81e28997fd788a9520e681adca97ca0",
       "unproven": true
     },
     "hardware/printed-parts/zone-c/funnel/elbow-cradle.step.mesh": {
@@ -6571,8 +6571,8 @@
       "unproven": true
     },
     "hardware/printed-parts/zone-c/funnel/elbow-cradle.stl": {
-      "commit": "e6ac95a40b5a9eec325494505d6b08167f012ae6",
-      "inputs": "9bc2436d7becb1625dd9bc5c56e19b34bc359c10482f603db940c654a0820b6a",
+      "commit": "5670733d9e2bbe5fda8165d4d6834fae3f0d5e54",
+      "inputs": "4b0bde23a821f1ba6d612b4154ad556db81e28997fd788a9520e681adca97ca0",
       "unproven": true
     },
     "hardware/printed-parts/zone-c/funnel/funnel-frame.step": {
