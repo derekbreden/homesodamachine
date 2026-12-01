@@ -151,6 +151,7 @@ export async function start({
   offlineAlertDelayMs,
   restartGraceMs,
   criticalGasAlarm,
+  provisionPubKeyHex,
   installSignalHandlers = isMain,
 } = {}) {
   // hardwareDir lets callers (e.g. the historical-render tools in
@@ -184,7 +185,13 @@ export async function start({
 
   const events = mountEvents(server, { commit });
   const { broadcast, setRecent } = events;
-  const cloudPush = mountCloudPush(app, { pool, apns, now, criticalGasAlarm });
+  const cloudPush = mountCloudPush(app, {
+    pool,
+    apns,
+    now,
+    criticalGasAlarm,
+    provisionPubKeyHex,
+  });
   const cloudRelay = mountCloudRelay(app, {
     server,
     cloudPush,

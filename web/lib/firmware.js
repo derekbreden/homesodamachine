@@ -128,6 +128,7 @@ export function mountFirmwareRoutes(app, { commit } = {}) {
         // about the partition it holds. `crc32` above is over the file.
         artCrc32: e.art_crc32 ?? null,
         sha256: e.sha256,
+        signature: typeof e.signature === "string" && e.signature.length === 128 ? e.signature : null,
         url: `${origin}/firmware/${e.file}`,
         available,
         estimatedSeconds,
@@ -140,6 +141,7 @@ export function mountFirmwareRoutes(app, { commit } = {}) {
       // The commit this container is serving, which moves independently of the pointer file's: a web
       // push deploys without republishing images.
       deployed: commit ?? null,
+      signingKeyId: pointers.signing?.key_id ?? null,
       unproven: pointers.unproven?.paths ?? [],
       summary: notes.summary,
       releaseNotes: notes.releaseNotes,

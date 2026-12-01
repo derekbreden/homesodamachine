@@ -18,6 +18,7 @@
 #include "rtc.h"
 #include "sound.h"
 #include "settings.h"
+#include "cloud_auth_policy.h"
 #include "wifi_policy.h"
 #include "wifi_store.h"
 #include "proto_msg.h"   // the channel numbers and the prime ceiling the glass uses
@@ -379,7 +380,7 @@ void loop() {
         if (c == '\r' || c == '\n') {
             if (line.length()) { console(line); Serial.print("\n> "); }
             line = "";
-        } else if (line.length() < 128) {
+        } else if (line.length() < 200) {
             line += c;
         }
     }
@@ -906,7 +907,36 @@ static void cmdWifiConnect(const String &args) {
     Serial.printf("\n[wifi] joining '%s'%s...\n", req.ssid, passLen ? "" : " (open)");
 }
 
-static void cmdCloud() {
+static void cmdCloud(const String &line) {
+    String rest = line.substring(5);
+    rest.trim();
+
+    if (rest == "id") {
+        if (!faucetLinkSendCloudIdQuery()) {
+            Serial.println("\n[cloud] id err faucet link offline");
+        }
+        return;
+    }
+
+    if (rest == "cert" || rest.startsWith("cert ")) {
+        String hex = rest.length() > 4 ? rest.substring(4) : String("");
+        hex.trim();
+        uint8_t cert[cloud_auth_policy::kEd25519SigLen] = {};
+        if (!cloud_auth_policy::parseHexBytes(hex.c_str(), cert, sizeof(cert))) {
+            Serial.println("\n[cloud] cert err expected 128-hex Ed25519 signature");
+            return;
+        }
+        if (!faucetLinkSendCloudCertSet(cert)) {
+            Serial.println("\n[cloud] cert err faucet link offline");
+        }
+        return;
+    }
+
+    if (rest.length() > 0) {
+        Serial.println("\nusage: cloud [id | cert <128-hex>]");
+        return;
+    }
+
     if (!faucetLinkConnected()) {
         Serial.println("\ncloud: faucet link offline");
         char when[48];
@@ -926,7 +956,8 @@ static void cmdCloud() {
                   !haveCloud ? "no report from faucet yet"
                              : (cs.flags & CLOUD_ST_F_CONNECTED) ? "connected" : "disconnected");
     if (haveCloud) {
-        Serial.printf(" — active phones %u%s",
+        Serial.printf(" — %s, active phones %u%s",
+                      (cs.flags & CLOUD_ST_F_PROVISIONED) ? "provisioned" : "unprovisioned",
                       (unsigned)cs.activePhones,
                       (cs.flags & CLOUD_ST_F_UPDATE_AVAIL) ? ", update available" : "");
     }
@@ -1700,7 +1731,7 @@ static void console(const String &line) {
     if (line.startsWith("quiet"))  { cmdQuiet(line);  return; }
     if (line.startsWith("rtc"))    { cmdRtc(line);    return; }
     if (line.startsWith("ota"))    { otaConsole(line); return; }
-    if (line == "cloud")           { cmdCloud();       return; }
+    if (line == "cloud" || line.startsWith("cloud ")) { cmdCloud(line); return; }
     if (line.startsWith("identity")) { identityConsole(line); return; }
     if (line == "ble")             { faucetLinkBleReport(); return; }
     if (line == "trust")           { faucetLinkRelay(MSG_TRUST_REPORT, nullptr, 0); return; }

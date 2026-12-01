@@ -8,6 +8,7 @@
 #include <freertos/FreeRTOS.h>
 #include <freertos/idf_additions.h>
 #include <freertos/task.h>
+#include <sodium.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -17,10 +18,12 @@
 #include "ble_image.h"
 #include "ble_link.h"
 #include "ble_ota.h"
+#include "cloud_auth_policy.h"
 #include "cloud_link.h"
 #include "direct_ota_policy.h"
 #include "fw_version.h"
 #include "ota_receiver.h"
+#include "ota_verify.h"
 #include "wifi_sta.h"
 
 namespace {
@@ -59,6 +62,7 @@ enum TargetSlot : uint8_t {
 struct ManifestImage {
   bool     present;
   bool     available;
+  bool     sigValid;
   uint8_t  otaTarget;
   uint8_t  otaKind;
   uint8_t  maskBit;
@@ -68,6 +72,8 @@ struct ManifestImage {
   uint32_t artCrc32;
   uint32_t buildEpoch;
   uint8_t  sha256[32];
+  uint8_t  signature[ota_verify::kSignatureLen];
+  char     targetName[16];
   char     version[FW_VERSION_MAX + 1];
   char     url[192];
 };
@@ -451,8 +457,28 @@ bool objReadBool(const char *obj, const char *objEnd, const char *key, bool &out
   return false;
 }
 
-bool parseManifestJson(const char *json, size_t len, ManifestImage out[SLOT_COUNT],
-                       ManifestMeta &outMeta) {
+bool verifyImageSignature(const char *targetName,
+                          uint8_t otaKind,
+                          const char *version,
+                          uint32_t buildEpoch,
+                          uint32_t bytes,
+                          uint32_t crc32,
+                          uint32_t artCrc32,
+                          const uint8_t sha256[32],
+                          const uint8_t signature[ota_verify::kSignatureLen]) {
+  const char *kindStr = (otaKind == OTA_KIND_ART) ? "art" : "app";
+  char msg[ota_verify::kMaxMsgCap] = {};
+  const size_t msgLen = ota_verify::formatImageSigningMessage(
+      "appliance", targetName, kindStr, version,
+      buildEpoch, bytes, crc32, artCrc32, sha256, msg);
+  if (msgLen == 0) return false;
+  return crypto_sign_ed25519_verify_detached(
+             signature, reinterpret_cast<const uint8_t *>(msg), msgLen,
+             ota_verify::kOtaSigningPubKey) == 0;
+}
+
+uint8_t parseManifestJson(const char *json, size_t len, ManifestImage out[SLOT_COUNT],
+                          ManifestMeta &outMeta) {
   memset(out, 0, sizeof(ManifestImage) * SLOT_COUNT);
   memset(&outMeta, 0, sizeof(outMeta));
   const char *end = json + len;
@@ -465,10 +491,12 @@ bool parseManifestJson(const char *json, size_t len, ManifestImage out[SLOT_COUN
   }
 
   const char *arr = findObjField(json, end, "images");
-  if (!arr || arr >= end || *arr != '[') return false;
+  if (!arr || arr >= end || *arr != '[') return DIRECT_OTA_ERR_HTTP;
 
   const char *p = arr + 1;
   uint8_t foundAny = 0;
+  uint8_t claimedAvail = 0;
+  uint8_t verifiedAvail = 0;
   while (p < end) {
     while (p < end && (isspace(static_cast<unsigned char>(*p)) || *p == ',')) ++p;
     if (p >= end || *p == ']') break;
@@ -524,6 +552,7 @@ bool parseManifestJson(const char *json, size_t len, ManifestImage out[SLOT_COUN
     img.otaTarget = otaTarget;
     img.otaKind = otaKind;
     img.maskBit = maskBit;
+    strncpy(img.targetName, targetName, sizeof(img.targetName) - 1);
 
     bool avail = false;
     objReadBool(objStart, objEnd, "available", avail);
@@ -542,6 +571,15 @@ bool parseManifestJson(const char *json, size_t len, ManifestImage out[SLOT_COUN
     const bool shaOk = objReadString(objStart, objEnd, "sha256", shaHex, sizeof(shaHex)) &&
                        parseHex32(shaHex, img.sha256);
 
+    char sigHex[ota_verify::kSignatureLen * 2 + 4] = {};
+    const bool sigHexOk =
+        objReadString(objStart, objEnd, "signature", sigHex, sizeof(sigHex)) &&
+        cloud_auth_policy::parseHexBytes(sigHex, img.signature, sizeof(img.signature));
+    img.sigValid = shaOk && sigHexOk &&
+                   verifyImageSignature(img.targetName, img.otaKind, img.version,
+                                        img.buildEpoch, img.bytes, img.crc32,
+                                        img.artCrc32, img.sha256, img.signature);
+
     char rawUrl[192] = {};
     bool urlOk = false;
     if (objReadString(objStart, objEnd, "url", rawUrl, sizeof(rawUrl))) {
@@ -555,12 +593,16 @@ bool parseManifestJson(const char *json, size_t len, ManifestImage out[SLOT_COUN
     }
 
     img.present = true;
-    img.available = avail && shaOk && urlOk &&
+    if (avail) ++claimedAvail;
+    img.available = avail && shaOk && img.sigValid && urlOk &&
                     img.bytes > 0 && img.bytes <= kMaxImageBytes;
+    if (img.available) ++verifiedAvail;
     out[slot] = img;
     ++foundAny;
   }
-  return foundAny > 0;
+  if (foundAny == 0) return DIRECT_OTA_ERR_HTTP;
+  if (claimedAvail > 0 && verifiedAvail == 0) return DIRECT_OTA_ERR_VERIFY;
+  return DIRECT_OTA_ERR_NONE;
 }
 
 // ── Version comparison (matches iOS UpdateAssessment) ────────────────────
@@ -748,10 +790,7 @@ uint8_t runFetchManifestJob() {
   esp_http_client_cleanup(client);
 
   if (readErr || got == 0) return DIRECT_OTA_ERR_HTTP;
-  if (!parseManifestJson(work->manifestBuf, got, work->parsedManifest, work->parsedMeta)) {
-    return DIRECT_OTA_ERR_HTTP;
-  }
-  return DIRECT_OTA_ERR_NONE;
+  return parseManifestJson(work->manifestBuf, got, work->parsedManifest, work->parsedMeta);
 }
 
 uint8_t runDownloadTargetJob(const ManifestImage &target, uint8_t *&outBuf) {
@@ -849,9 +888,27 @@ uint8_t runDownloadTargetJob(const ManifestImage &target, uint8_t *&outBuf) {
   uint8_t digest[32];
   sha.finish(digest);
 
+  uint32_t computedArtCrc32 = 0;
+  if (target.otaKind == OTA_KIND_ART) {
+    if (got < 20) {
+      free(buf);
+      return DIRECT_OTA_ERR_VERIFY;
+    }
+    computedArtCrc32 =
+        static_cast<uint32_t>(buf[16]) |
+        (static_cast<uint32_t>(buf[17]) << 8) |
+        (static_cast<uint32_t>(buf[18]) << 16) |
+        (static_cast<uint32_t>(buf[19]) << 24);
+  }
+
   if (got != target.bytes ||
       crc != target.crc32 ||
-      !lan_policy::ctEqual(digest, target.sha256, sizeof(digest))) {
+      computedArtCrc32 != target.artCrc32 ||
+      !lan_policy::ctEqual(digest, target.sha256, sizeof(digest)) ||
+      !target.sigValid ||
+      !verifyImageSignature(target.targetName, target.otaKind, target.version,
+                            target.buildEpoch, got, crc, computedArtCrc32,
+                            digest, target.signature)) {
     free(buf);
     return DIRECT_OTA_ERR_VERIFY;
   }

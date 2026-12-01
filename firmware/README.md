@@ -329,7 +329,7 @@ percentage.
 [`hsm-publish-firmware`](/tools/hsm/publication/README.md) builds requested images, packs one
 content-addressed release asset and points main at it in
 [`firmware/firmware-images.json`](firmware-images.json) — each image by target, `FW_VERSION`, size,
-the crc32 `MSG_OTA_BEGIN` promises, and a sha256. `web/scripts/fetch-firmware.mjs` puts the bytes
+the crc32 `MSG_OTA_BEGIN` promises, a sha256, and an offline Ed25519 signature (`~/.config/homesodamachine/ota-signing-key.pem`) verified on the faucet against `ota_verify::kOtaSigningPubKey` both at manifest parse time and over the downloaded binary before flashing. `web/scripts/fetch-firmware.mjs` puts the bytes
 on the deploy's disk and `/api/firmware` serves the manifest; `render.yaml` names the pointer file in its
 build filter; committing the firmware pointer deploys the site.
 
@@ -379,6 +379,8 @@ kept only once the machine is idle again, which with no water to end the refill 
 than the tool waits: on a bench board with a refill owed, `refill forget` comes first.
 
 `hsm-peripheral boards` names each S3 on sight — every one reports its MAC as its USB serial number.
+
+`hsm-peripheral cloud-provision` reads the faucet's persistent Ed25519 public key (`cloud id` over the main board's console), signs its `hsm-device-v1:<devPub>` factory certificate with the offline provisioning CA key (`~/.config/homesodamachine/cloud-provision-key.pem`), and stores it in the faucet's factory-reset-safe `cloud_id` NVS namespace (`cloud cert <128-hex>`). The cloud relay requires that CA-signed device certificate plus a fresh challenge signature before registering or routing a machine slot.
 
 ## The bench, from the shell
 

@@ -3,6 +3,7 @@
 #include "base_link.h"
 #include "logos_sink.h"
 #include "ble_link.h"
+#include "cloud_identity.h"
 #include "cloud_link.h"
 #include "cloud_ota.h"
 #include "phone_bridge.h"
@@ -478,6 +479,21 @@ void onMessage(ProtoLink *link, const uint8_t *frame, uint16_t len) {
     DirectOtaCmdPayload cmd;
     memcpy(&cmd, payload, sizeof(cmd));
     cloudOtaOnCmd(cmd.action, cmd.targetMask);
+    return;
+  }
+  if (type == MSG_CLOUD_ID_QUERY) {
+    CloudIdRespPayload resp{};
+    cloudIdentityFillResp(resp);
+    if (base.trySend(MSG_RESP_CLOUD_ID, &resp, sizeof(resp)) >= 0) ++framesTx;
+    return;
+  }
+  if (type == MSG_CLOUD_CERT_SET && plen >= sizeof(CloudCertSetPayload)) {
+    CloudCertSetPayload req{};
+    memcpy(&req, payload, sizeof(req));
+    const bool ok = cloudIdentitySetCert(req.cert);
+    CloudIdRespPayload resp{};
+    cloudIdentityFillResp(resp, !ok);
+    if (base.trySend(MSG_RESP_CLOUD_ID, &resp, sizeof(resp)) >= 0) ++framesTx;
     return;
   }
 

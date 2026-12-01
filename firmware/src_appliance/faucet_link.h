@@ -46,6 +46,8 @@ bool faucetLinkSendWifiForget(uint8_t mode);
 
 // Cloud relay telemetry, direct-to-machine OTA bridging, and RTC sync status.
 bool faucetLinkSendCloudTelemetry(const CloudTelemetryPayload &telemetry);
+bool faucetLinkSendCloudIdQuery();
+bool faucetLinkSendCloudCertSet(const uint8_t cert[64]);
 bool faucetLinkSendDirectOtaCmd(uint8_t action, uint8_t targetMask = DIRECT_OTA_MASK_ALL);
 bool faucetLinkReadDirectOtaState(DirectOtaStatePayload &out);
 bool faucetLinkReadDirectOtaInfo(DirectOtaInfoPayload &out);

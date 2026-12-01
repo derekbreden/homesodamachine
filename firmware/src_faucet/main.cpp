@@ -9,6 +9,7 @@
 #include "image_store.h"
 #include "ble_image.h"
 #include "ble_link.h"
+#include "cloud_identity.h"
 #include "cloud_link.h"
 #include "cloud_ota.h"
 #include "lan_link.h"
@@ -1762,6 +1763,7 @@ void setup() {
     baseLinkSayOnConnect(line);
   }
 
+  cloudIdentityBegin();
   bleLinkBegin();
   cloudOtaBegin();
 

@@ -9,6 +9,7 @@
 #include "idle.h"
 #include "flavor_link_policy.h"
 #include "j9_query_policy.h"
+#include "lan_protocol.h"
 #include "machine.h"
 #include "machine_log.h"
 #include "pins.h"
@@ -614,6 +615,26 @@ void onMessage(ProtoLink *link, const uint8_t *frame, uint16_t len) {
         return;
     }
 
+    if (type == MSG_RESP_CLOUD_ID) {
+        if (plen < sizeof(CloudIdRespPayload)) { ++invalidRequests; return; }
+        CloudIdRespPayload resp{};
+        memcpy(&resp, payload, sizeof(resp));
+        if (resp.flags & CLOUD_ID_F_CERT_REJECTED) {
+            Serial.println("\n[cloud] cert err invalid signature");
+            return;
+        }
+        if ((resp.flags & CLOUD_ID_F_KEY_READY) == 0) {
+            Serial.println("\n[cloud] id err key not ready");
+            return;
+        }
+        char pubHex[65];
+        lan_policy::formatHexLower(resp.devPub, sizeof(resp.devPub), pubHex);
+        Serial.printf("\n[cloud] id dev_pub=%s provisioned=%s\n",
+                      pubHex,
+                      (resp.flags & CLOUD_ID_F_CERT_VALID) ? "yes" : "no");
+        return;
+    }
+
     // A trust ask showing or closing on the faucet, what forgetting found, and
     // paged trusted-phone list replies: each goes on to the enclosure.
     if (type == MSG_TRUST_SHOW || type == MSG_TRUST_CLOSE || type == MSG_RESP_TRUST_FORGET) {
@@ -1179,6 +1200,22 @@ bool faucetLinkSendCloudTelemetry(const CloudTelemetryPayload &telemetry) {
     cloudTelemetrySent = telemetry;
     cloudTelemetrySentMs = millis();
     cloudTelemetrySentOnce = true;
+    return true;
+}
+
+bool faucetLinkSendCloudIdQuery() {
+    if (!faucet.isConnected()) return false;
+    if (faucet.trySend(MSG_CLOUD_ID_QUERY, nullptr, 0) < 0) return false;
+    ++framesTx;
+    return true;
+}
+
+bool faucetLinkSendCloudCertSet(const uint8_t cert[64]) {
+    if (!cert || !faucet.isConnected()) return false;
+    CloudCertSetPayload req{};
+    memcpy(req.cert, cert, sizeof(req.cert));
+    if (faucet.trySend(MSG_CLOUD_CERT_SET, &req, sizeof(req)) < 0) return false;
+    ++framesTx;
     return true;
 }
 

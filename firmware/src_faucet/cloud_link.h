@@ -25,6 +25,7 @@ void cloudLinkStopSync(uint32_t timeoutMs = 1500);
 void cloudLinkPauseSync(bool pause, uint32_t timeoutMs = 1500);
 void cloudLinkFlushTxSync(uint32_t timeoutMs = 250);
 void cloudLinkUpdateIdentity(const uint8_t unit[3], uint8_t model, const char *displayName);
+void cloudLinkNotifyProvisioned();
 bool cloudLinkSend(uint16_t handle, uint32_t gen, const uint8_t *frame, uint16_t frameLen);
 
 // Revocation, token rotation & factory reset controls (safe from Core 1).

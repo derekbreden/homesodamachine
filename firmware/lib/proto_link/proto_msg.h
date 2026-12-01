@@ -1301,6 +1301,7 @@ constexpr uint8_t DIRECT_OTA_F_WIFI_UP      = 1 << 2;
 constexpr uint8_t CLOUD_ST_F_CONNECTED    = 1 << 0;
 constexpr uint8_t CLOUD_ST_F_UPDATE_AVAIL = 1 << 1;
 constexpr uint8_t CLOUD_ST_F_RTC_SYNCED   = 1 << 2;
+constexpr uint8_t CLOUD_ST_F_PROVISIONED  = 1 << 3;
 
 constexpr uint8_t CLOUD_TEL_F_RTC_VALID     = 1 << 0;
 constexpr uint8_t CLOUD_TEL_F_QUIET_NOW     = 1 << 1;
@@ -1426,6 +1427,13 @@ constexpr uint8_t MSG_TRUST_REVOKE_ONE  = 0x90;  // TrustRevokeOnePayload: enclo
 constexpr uint8_t MSG_FACTORY_RESET     = 0x91;  // FactoryResetPayload: enclosure/faucet ↔ main board
 constexpr uint8_t MSG_FACTORY_RESET_ACK = 0x92;  // FactoryResetAckPayload: faucet → main board
 constexpr uint8_t MSG_DIRECT_OTA_INFO   = 0x93;  // DirectOtaInfoPayload: faucet → main → enclosure
+constexpr uint8_t MSG_CLOUD_ID_QUERY    = 0x94;  // no payload: main → faucet
+constexpr uint8_t MSG_CLOUD_CERT_SET    = 0x95;  // CloudCertSetPayload: main → faucet
+constexpr uint8_t MSG_RESP_CLOUD_ID     = 0x96;  // CloudIdRespPayload: faucet → main
+
+constexpr uint8_t CLOUD_ID_F_KEY_READY     = 1 << 0;
+constexpr uint8_t CLOUD_ID_F_CERT_VALID    = 1 << 1;
+constexpr uint8_t CLOUD_ID_F_CERT_REJECTED = 1 << 2;
 
 constexpr uint32_t FACTORY_RESET_MAGIC  = 0x54535246u;  // "FRST" LE
 constexpr uint8_t  TRUST_NAME_MAX       = 20;
@@ -1471,6 +1479,15 @@ struct __attribute__((packed)) DirectOtaInfoPayload {
   char     summary[72];          // NUL-terminated short plain-English release note summary
 };
 
+struct __attribute__((packed)) CloudCertSetPayload {
+  uint8_t cert[64];              // Ed25519 CA signature over "hsm-device-v1:<64-lower-hex-devPub>"
+};
+
+struct __attribute__((packed)) CloudIdRespPayload {
+  uint8_t flags;                 // CLOUD_ID_F_*
+  uint8_t devPub[32];            // persistent per-unit Ed25519 public key
+};
+
 static_assert(sizeof(TrustListReqPayload) == 1, "trust list req wire layout drift");
 static_assert(sizeof(TrustListEntry) == 30, "trust list entry wire layout drift");
 static_assert(sizeof(TrustListRespPayload) == 93, "trust list resp wire layout drift");
@@ -1478,6 +1495,8 @@ static_assert(sizeof(TrustRevokeOnePayload) == 9, "trust revoke one wire layout 
 static_assert(sizeof(FactoryResetPayload) == 4, "factory reset wire layout drift");
 static_assert(sizeof(FactoryResetAckPayload) == 2, "factory reset ack wire layout drift");
 static_assert(sizeof(DirectOtaInfoPayload) == 76, "direct ota info wire layout drift");
+static_assert(sizeof(CloudCertSetPayload) == 64, "cloud cert set wire layout drift");
+static_assert(sizeof(CloudIdRespPayload) == 33, "cloud id resp wire layout drift");
 
 // ── The radio bench ──────────────────────────────────────────────────────
 // The enclosure display raises the access point and sinks the bytes; the

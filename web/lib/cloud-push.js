@@ -1,4 +1,5 @@
-// Cloud machine credentials, timezone sync state, push subscriptions, and APNs alert dispatch.
+// Cloud machine credentials, Ed25519 provisioned-device auth, timezone sync state,
+// push subscriptions, and APNs alert dispatch.
 
 import crypto from "node:crypto";
 
@@ -8,6 +9,18 @@ const UNIT_RE = /^[0-9A-F]{6}$/;
 const TOKEN_HEX_RE = /^[0-9a-f]{64}$/i;
 const KEY_ID_RE = /^[0-9a-f]{16}$/i;
 const DEVICE_TOKEN_RE = /^[0-9a-f]{32,256}$/i;
+const ED25519_PUB_RE = /^[0-9a-f]{64}$/;
+const ED25519_SIG_RE = /^[0-9a-f]{128}$/;
+const CHALLENGE_NONCE_RE = /^[0-9a-f]{32}$/;
+
+// ASN.1 SubjectPublicKeyInfo prefix for a raw 32-byte Ed25519 public key.
+const ED25519_SPKI_PREFIX = Buffer.from("302a300506032b6570032100", "hex");
+
+// Offline Device Provisioning CA Ed25519 public key (keyId a95dc6a81b6ddbc9).
+// Private key lives outside the repository at
+// ~/.config/homesodamachine/cloud-provision-key.pem.
+export const DEFAULT_PROVISION_PUBKEY_HEX =
+  "8f25db9d44caca9ab7ce6a6c248e0b3bc22737d85a89e8135fd6eed96b1f2bb2";
 
 export const SAFETY_ACTIVE_COOLDOWN_MS = 15 * 60_000;
 export const SAFETY_RETRIGGER_DEBOUNCE_MS = 60_000;
@@ -101,6 +114,93 @@ export function isValidTzMin(tzMin) {
   return typeof tzMin === "number" && Number.isInteger(tzMin) && tzMin >= -720 && tzMin <= 840;
 }
 
+export function isValidEd25519PubHex(hex) {
+  return typeof hex === "string" && ED25519_PUB_RE.test(hex.toLowerCase());
+}
+
+export function isValidEd25519SigHex(hex) {
+  return typeof hex === "string" && ED25519_SIG_RE.test(hex.toLowerCase());
+}
+
+export function isValidNonceHex(hex) {
+  return typeof hex === "string" && CHALLENGE_NONCE_RE.test(hex);
+}
+
+export function isValidSlotId(slotId) {
+  return typeof slotId === "string" && (ED25519_PUB_RE.test(slotId) || /^legacy:[0-9A-F]{6}$/.test(slotId));
+}
+
+export function ed25519PublicKeyFromHex(pubHex) {
+  if (!isValidEd25519PubHex(pubHex)) return null;
+  try {
+    const der = Buffer.concat([ED25519_SPKI_PREFIX, Buffer.from(pubHex.toLowerCase(), "hex")]);
+    return crypto.createPublicKey({ key: der, format: "der", type: "spki" });
+  } catch {
+    return null;
+  }
+}
+
+export function formatDeviceCertMessage(devPubHex) {
+  return `hsm-device-v1:${devPubHex.toLowerCase()}`;
+}
+
+export function formatMachineAuthMessage({ nonceHex, unit, tokenHex, prevTokenHex = "" }) {
+  const prev = prevTokenHex ? prevTokenHex.toLowerCase() : "";
+  return `hsm-auth-v1:${nonceHex}:${unit}:${tokenHex.toLowerCase()}:${prev}`;
+}
+
+export function verifyDeviceCert(devPubHex, certHex, caPubKeyOrHex) {
+  if (!isValidEd25519PubHex(devPubHex) || !isValidEd25519SigHex(certHex)) return false;
+  const caKey =
+    typeof caPubKeyOrHex === "string"
+      ? ed25519PublicKeyFromHex(caPubKeyOrHex)
+      : caPubKeyOrHex;
+  if (!caKey) return false;
+  try {
+    return crypto.verify(
+      null,
+      Buffer.from(formatDeviceCertMessage(devPubHex), "utf8"),
+      caKey,
+      Buffer.from(certHex.toLowerCase(), "hex"),
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function verifyMachineChallengeSig({
+  devPubHex,
+  nonceHex,
+  unit,
+  tokenHex,
+  prevTokenHex = "",
+  sigHex,
+}) {
+  if (
+    !isValidEd25519PubHex(devPubHex) ||
+    !isValidNonceHex(nonceHex) ||
+    !isValidUnit(unit) ||
+    !isValidTokenHex(tokenHex) ||
+    !isValidEd25519SigHex(sigHex)
+  ) {
+    return false;
+  }
+  if (prevTokenHex && !isValidTokenHex(prevTokenHex)) return false;
+  const devKey = ed25519PublicKeyFromHex(devPubHex);
+  if (!devKey) return false;
+  try {
+    const msg = formatMachineAuthMessage({ nonceHex, unit, tokenHex, prevTokenHex });
+    return crypto.verify(
+      null,
+      Buffer.from(msg, "utf8"),
+      devKey,
+      Buffer.from(sigHex.toLowerCase(), "hex"),
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function hashTokenHex(tokenHex) {
   return crypto.createHash("sha256").update(Buffer.from(tokenHex, "hex")).digest("hex");
 }
@@ -144,7 +244,8 @@ function resolveSubtitle(rawName) {
 
 const SCHEMA_SQL = `
   CREATE TABLE IF NOT EXISTS cloud_machines (
-    unit TEXT PRIMARY KEY,
+    slot_id TEXT PRIMARY KEY,
+    unit TEXT NOT NULL,
     token_hash TEXT NOT NULL,
     name TEXT NOT NULL DEFAULT '',
     fw TEXT NOT NULL DEFAULT '',
@@ -154,9 +255,31 @@ const SCHEMA_SQL = `
     last_seen TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
   );
+  ALTER TABLE cloud_machines ADD COLUMN IF NOT EXISTS slot_id TEXT;
   ALTER TABLE cloud_machines ADD COLUMN IF NOT EXISTS flavor1_name TEXT NOT NULL DEFAULT '';
   ALTER TABLE cloud_machines ADD COLUMN IF NOT EXISTS flavor2_name TEXT NOT NULL DEFAULT '';
+  UPDATE cloud_machines SET slot_id = 'legacy:' || unit WHERE slot_id IS NULL;
+  ALTER TABLE cloud_machines ALTER COLUMN slot_id SET NOT NULL;
+  DO $$
+  DECLARE pk_name TEXT; pk_cols TEXT;
+  BEGIN
+    SELECT c.conname, string_agg(a.attname, ',' ORDER BY u.ord)
+      INTO pk_name, pk_cols
+    FROM pg_constraint c
+    CROSS JOIN LATERAL unnest(c.conkey) WITH ORDINALITY AS u(attnum, ord)
+    JOIN pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = u.attnum
+    WHERE c.conrelid = 'cloud_machines'::regclass AND c.contype = 'p'
+    GROUP BY c.conname;
+    IF pk_name IS NOT NULL AND pk_cols <> 'slot_id' THEN
+      EXECUTE format('ALTER TABLE cloud_machines DROP CONSTRAINT %I', pk_name);
+      ALTER TABLE cloud_machines ADD PRIMARY KEY (slot_id);
+    END IF;
+  END $$;
+  CREATE UNIQUE INDEX IF NOT EXISTS cloud_machines_unit_token_uidx
+    ON cloud_machines (unit, token_hash);
+
   CREATE TABLE IF NOT EXISTS cloud_push_subscriptions (
+    slot_id TEXT NOT NULL,
     unit TEXT NOT NULL,
     key_id TEXT NOT NULL,
     device_token TEXT NOT NULL,
@@ -165,31 +288,85 @@ const SCHEMA_SQL = `
     sandbox BOOLEAN NOT NULL DEFAULT FALSE,
     tz_offset_min INTEGER,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    PRIMARY KEY (unit, key_id, device_token)
+    PRIMARY KEY (slot_id, key_id, device_token)
   );
-  CREATE INDEX IF NOT EXISTS cloud_push_subscriptions_unit_idx
-    ON cloud_push_subscriptions (unit);
+  ALTER TABLE cloud_push_subscriptions ADD COLUMN IF NOT EXISTS slot_id TEXT;
+  UPDATE cloud_push_subscriptions SET slot_id = 'legacy:' || unit WHERE slot_id IS NULL;
+  ALTER TABLE cloud_push_subscriptions ALTER COLUMN slot_id SET NOT NULL;
+  DO $$
+  DECLARE pk_name TEXT; pk_cols TEXT;
+  BEGIN
+    SELECT c.conname, string_agg(a.attname, ',' ORDER BY u.ord)
+      INTO pk_name, pk_cols
+    FROM pg_constraint c
+    CROSS JOIN LATERAL unnest(c.conkey) WITH ORDINALITY AS u(attnum, ord)
+    JOIN pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = u.attnum
+    WHERE c.conrelid = 'cloud_push_subscriptions'::regclass AND c.contype = 'p'
+    GROUP BY c.conname;
+    IF pk_name IS NOT NULL AND pk_cols <> 'slot_id,key_id,device_token' THEN
+      EXECUTE format('ALTER TABLE cloud_push_subscriptions DROP CONSTRAINT %I', pk_name);
+      ALTER TABLE cloud_push_subscriptions ADD PRIMARY KEY (slot_id, key_id, device_token);
+    END IF;
+  END $$;
+  CREATE INDEX IF NOT EXISTS cloud_push_subscriptions_slot_idx
+    ON cloud_push_subscriptions (slot_id);
+
   CREATE TABLE IF NOT EXISTS cloud_revoked_keys (
+    slot_id TEXT NOT NULL,
     unit TEXT NOT NULL,
     key_id TEXT NOT NULL,
     revoked_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    PRIMARY KEY (unit, key_id)
+    PRIMARY KEY (slot_id, key_id)
   );
+  ALTER TABLE cloud_revoked_keys ADD COLUMN IF NOT EXISTS slot_id TEXT;
+  UPDATE cloud_revoked_keys SET slot_id = 'legacy:' || unit WHERE slot_id IS NULL;
+  ALTER TABLE cloud_revoked_keys ALTER COLUMN slot_id SET NOT NULL;
+  DO $$
+  DECLARE pk_name TEXT; pk_cols TEXT;
+  BEGIN
+    SELECT c.conname, string_agg(a.attname, ',' ORDER BY u.ord)
+      INTO pk_name, pk_cols
+    FROM pg_constraint c
+    CROSS JOIN LATERAL unnest(c.conkey) WITH ORDINALITY AS u(attnum, ord)
+    JOIN pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = u.attnum
+    WHERE c.conrelid = 'cloud_revoked_keys'::regclass AND c.contype = 'p'
+    GROUP BY c.conname;
+    IF pk_name IS NOT NULL AND pk_cols <> 'slot_id,key_id' THEN
+      EXECUTE format('ALTER TABLE cloud_revoked_keys DROP CONSTRAINT %I', pk_name);
+      ALTER TABLE cloud_revoked_keys ADD PRIMARY KEY (slot_id, key_id);
+    END IF;
+  END $$;
 `;
 
 export function mountCloudPush(
   app,
-  { pool = null, apns = null, now = () => Date.now(), criticalGasAlarm } = {},
+  {
+    pool = null,
+    apns = null,
+    now = () => Date.now(),
+    criticalGasAlarm,
+    provisionPubKeyHex,
+  } = {},
 ) {
   const apnsClient = apns || createApnsClient({ now });
-  const machines = new Map(); // unit -> { unit, tokenHash, name, fw, tzMin, flavor1Name, flavor2Name, lastSeen }
-  const subscriptions = new Map(); // unit -> Map<`${keyId}:${deviceToken}`, sub>
-  const revokedKeys = new Map(); // unit -> Set<keyId>
-  const loadedRevokedUnits = new Set();
-  const alertStates = new Map(); // `${unit}:${code}` -> { active, lastSentAt }
-  const testPushLastSent = new Map(); // `${unit}:${keyId}` -> timestampMs
+  const rawCaHex = (
+    provisionPubKeyHex ||
+    process.env.CLOUD_PROVISION_PUBKEY ||
+    DEFAULT_PROVISION_PUBKEY_HEX
+  ).trim().toLowerCase();
+  const provisionCaKey = ed25519PublicKeyFromHex(rawCaHex);
+  if (!provisionCaKey) {
+    throw new Error("invalid CLOUD_PROVISION_PUBKEY (expected 64-hex raw Ed25519 public key)");
+  }
 
-  let pushTimeToUnit = null;
+  const machines = new Map(); // slotId -> { slotId, unit, tokenHash, name, fw, tzMin, flavor1Name, flavor2Name, lastSeen }
+  const subscriptions = new Map(); // slotId -> Map<`${keyId}:${deviceToken}`, sub>
+  const revokedKeys = new Map(); // slotId -> Set<keyId>
+  const loadedRevokedSlots = new Set();
+  const alertStates = new Map(); // `${slotId}:${code}` -> { active, lastSentAt }
+  const testPushLastSent = new Map(); // `${slotId}:${keyId}` -> timestampMs
+
+  let pushTimeToSlot = null;
   let schemaReady = !pool;
   let schemaInitPromise = null;
 
@@ -198,22 +375,22 @@ export function mountCloudPush(
     return parseEnvBool(process.env.APNS_CRITICAL_GAS_ALARM);
   }
 
-  function clearUnitAlertStates(unit) {
-    const prefix = `${unit}:`;
+  function clearSlotAlertStates(slotId) {
+    const prefix = `${slotId}:`;
     for (const key of alertStates.keys()) {
       if (key.startsWith(prefix)) alertStates.delete(key);
     }
   }
 
-  function clearUnitTestPushLimits(unit) {
-    const prefix = `${unit}:`;
+  function clearSlotTestPushLimits(slotId) {
+    const prefix = `${slotId}:`;
     for (const key of testPushLastSent.keys()) {
       if (key.startsWith(prefix)) testPushLastSent.delete(key);
     }
   }
 
   function setTimePusher(fn) {
-    pushTimeToUnit = typeof fn === "function" ? fn : null;
+    pushTimeToSlot = typeof fn === "function" ? fn : null;
   }
 
   function isApnsConfigured() {
@@ -255,6 +432,7 @@ export function mountCloudPush(
 
   function mapMachineRow(row) {
     return {
+      slotId: row.slot_id,
       unit: row.unit,
       tokenHash: row.token_hash,
       name: row.name || "",
@@ -266,42 +444,79 @@ export function mountCloudPush(
     };
   }
 
-  async function fetchMachine(unit) {
+  async function fetchMachineBySlot(slotId) {
     if (pool) {
       await ensureSchema();
       const { rows } = await pool.query(
-        "SELECT unit, token_hash, name, fw, tz_offset_min, flavor1_name, flavor2_name, last_seen FROM cloud_machines WHERE unit = $1",
-        [unit],
+        "SELECT slot_id, unit, token_hash, name, fw, tz_offset_min, flavor1_name, flavor2_name, last_seen FROM cloud_machines WHERE slot_id = $1",
+        [slotId],
       );
       if (rows.length === 0) {
-        machines.delete(unit);
+        machines.delete(slotId);
         return null;
       }
       const mapped = mapMachineRow(rows[0]);
-      machines.set(unit, mapped);
+      machines.set(slotId, mapped);
       return mapped;
     }
-    return machines.get(unit) ?? null;
+    return machines.get(slotId) ?? null;
   }
 
-  async function insertMachineRecord({ unit, tokenHash, name, fw, tzMin, flavor1Name, flavor2Name }) {
+  async function fetchMachineByUnitAndToken(unit, tokenHash) {
+    if (pool) {
+      await ensureSchema();
+      const { rows } = await pool.query(
+        "SELECT slot_id, unit, token_hash, name, fw, tz_offset_min, flavor1_name, flavor2_name, last_seen FROM cloud_machines WHERE unit = $1 AND token_hash = $2",
+        [unit, tokenHash],
+      );
+      if (rows.length === 0) return null;
+      const mapped = mapMachineRow(rows[0]);
+      machines.set(mapped.slotId, mapped);
+      return mapped;
+    }
+    for (const rec of machines.values()) {
+      if (rec.unit === unit && hashesEqual(tokenHash, rec.tokenHash)) {
+        return rec;
+      }
+    }
+    return null;
+  }
+
+  async function hasAnyMachineForUnit(unit) {
+    if (pool) {
+      await ensureSchema();
+      const { rows } = await pool.query(
+        "SELECT 1 FROM cloud_machines WHERE unit = $1 LIMIT 1",
+        [unit],
+      );
+      return rows.length > 0;
+    }
+    for (const rec of machines.values()) {
+      if (rec.unit === unit) return true;
+    }
+    return false;
+  }
+
+  async function insertMachineRecord({ slotId, unit, tokenHash, name, fw, tzMin, flavor1Name, flavor2Name }) {
     if (pool) {
       await ensureSchema();
       const inserted = await pool.query(
-        `INSERT INTO cloud_machines (unit, token_hash, name, fw, tz_offset_min, flavor1_name, flavor2_name, last_seen)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, NOW())
-         ON CONFLICT (unit) DO NOTHING
-         RETURNING unit, token_hash, name, fw, tz_offset_min, flavor1_name, flavor2_name, last_seen`,
-        [unit, tokenHash, name, fw, tzMin, flavor1Name, flavor2Name],
+        `INSERT INTO cloud_machines (slot_id, unit, token_hash, name, fw, tz_offset_min, flavor1_name, flavor2_name, last_seen)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW())
+         ON CONFLICT (slot_id) DO NOTHING
+         RETURNING slot_id, unit, token_hash, name, fw, tz_offset_min, flavor1_name, flavor2_name, last_seen`,
+        [slotId, unit, tokenHash, name, fw, tzMin, flavor1Name, flavor2Name],
       );
       if (inserted.rows.length === 1) {
         const record = mapMachineRow(inserted.rows[0]);
-        machines.set(unit, record);
+        machines.set(slotId, record);
         return record;
       }
       return null;
     }
+    if (machines.has(slotId)) return null;
     const record = {
+      slotId,
       unit,
       tokenHash,
       name,
@@ -311,23 +526,106 @@ export function mountCloudPush(
       flavor2Name,
       lastSeen: new Date(now()),
     };
-    machines.set(unit, record);
+    machines.set(slotId, record);
     return record;
   }
 
-  async function verifyOrRegisterMachine(unit, tokenHex, meta = {}) {
-    if (!isValidUnit(unit) || !isValidTokenHex(tokenHex)) {
+  // Seamlessly upgrades a pre-provisioning legacy row ('legacy:<unit>') to a verified
+  // Ed25519 slot_id when the physical machine presents the exact matching cloudToken.
+  async function upgradeLegacySlot(oldSlotId, newSlotId) {
+    if (pool) {
+      await ensureSchema();
+      await pool.query("UPDATE cloud_machines SET slot_id = $2 WHERE slot_id = $1", [oldSlotId, newSlotId]);
+      await pool.query("UPDATE cloud_push_subscriptions SET slot_id = $2 WHERE slot_id = $1", [oldSlotId, newSlotId]);
+      await pool.query("UPDATE cloud_revoked_keys SET slot_id = $2 WHERE slot_id = $1", [oldSlotId, newSlotId]);
+    }
+    const oldRec = machines.get(oldSlotId);
+    if (oldRec) {
+      machines.delete(oldSlotId);
+      machines.set(newSlotId, { ...oldRec, slotId: newSlotId });
+    }
+    const oldSubs = subscriptions.get(oldSlotId);
+    if (oldSubs) {
+      subscriptions.delete(oldSlotId);
+      const migrated = new Map();
+      for (const [k, sub] of oldSubs) {
+        migrated.set(k, { ...sub, slotId: newSlotId });
+      }
+      subscriptions.set(newSlotId, migrated);
+    }
+    const oldRevoked = revokedKeys.get(oldSlotId);
+    if (oldRevoked) {
+      revokedKeys.delete(oldSlotId);
+      revokedKeys.set(newSlotId, oldRevoked);
+    }
+    if (loadedRevokedSlots.delete(oldSlotId)) {
+      loadedRevokedSlots.add(newSlotId);
+    }
+  }
+
+  async function authenticateProvisionedMachine({
+    devPub,
+    cert,
+    nonce,
+    sig,
+    unit,
+    token,
+    prevToken = "",
+    meta = {},
+  } = {}) {
+    if (!isValidUnit(unit) || !isValidTokenHex(token) || !isValidNonceHex(nonce)) {
       return { ok: false, reason: "invalid" };
     }
-    const tokenHash = hashTokenHex(tokenHex);
+    const normPrev = prevToken ? String(prevToken).toLowerCase() : "";
+    if (normPrev && !isValidTokenHex(normPrev)) {
+      return { ok: false, reason: "invalid" };
+    }
+    if (!isValidEd25519PubHex(devPub) || !isValidEd25519SigHex(cert) || !isValidEd25519SigHex(sig)) {
+      return { ok: false, reason: "invalid" };
+    }
+    const slotId = devPub.toLowerCase();
+    const normToken = token.toLowerCase();
+
+    if (!verifyDeviceCert(slotId, cert, provisionCaKey)) {
+      return { ok: false, reason: "invalid_cert" };
+    }
+    if (
+      !verifyMachineChallengeSig({
+        devPubHex: slotId,
+        nonceHex: nonce,
+        unit,
+        tokenHex: normToken,
+        prevTokenHex: normPrev,
+        sigHex: sig,
+      })
+    ) {
+      return { ok: false, reason: "invalid_sig" };
+    }
+
+    const tokenHash = hashTokenHex(normToken);
+    const prevHash = normPrev ? hashTokenHex(normPrev) : null;
     const metaName = sanitizeShortText(meta.name);
     const metaFw = sanitizeShortText(meta.fw);
     const metaTzMin = isValidTzMin(meta.tzMin) ? meta.tzMin : null;
     const parsedFlavors = extractFlavorNames(meta.flavorNames);
 
-    let existing = await fetchMachine(unit);
+    let existing = await fetchMachineBySlot(slotId);
+    if (!existing) {
+      const legacySlotId = `legacy:${unit}`;
+      const legacy = await fetchMachineBySlot(legacySlotId);
+      if (
+        legacy &&
+        (hashesEqual(tokenHash, legacy.tokenHash) ||
+          (prevHash && hashesEqual(prevHash, legacy.tokenHash)))
+      ) {
+        await upgradeLegacySlot(legacySlotId, slotId);
+        existing = await fetchMachineBySlot(slotId);
+      }
+    }
+
     if (!existing) {
       const created = await insertMachineRecord({
+        slotId,
         unit,
         tokenHash,
         name: metaName,
@@ -339,17 +637,40 @@ export function mountCloudPush(
       if (created) {
         return {
           ok: true,
+          slotId,
+          unit: created.unit,
+          rekeyed: Boolean(prevHash),
           tzMin: created.tzMin,
           name: created.name,
           fw: created.fw,
           flavorNames: [created.flavor1Name, created.flavor2Name],
         };
       }
-      existing = await fetchMachine(unit);
+      existing = await fetchMachineBySlot(slotId);
     }
 
-    if (!existing || !hashesEqual(tokenHash, existing.tokenHash)) {
+    if (!existing) {
       return { ok: false, reason: "auth_failed" };
+    }
+
+    // Authenticated holder of devPriv rotating its own cloudToken (or recovering after offline reset).
+    if (!hashesEqual(tokenHash, existing.tokenHash)) {
+      const rekeyed = await commitRekey(slotId, existing, tokenHash, {
+        unit,
+        name: metaName,
+        fw: metaFw,
+        flavorNames: meta.flavorNames,
+      });
+      return {
+        ...rekeyed,
+        slotId,
+        unit,
+        rekeyed: true,
+        flavorNames: [
+          machines.get(slotId)?.flavor1Name ?? "",
+          machines.get(slotId)?.flavor2Name ?? "",
+        ],
+      };
     }
 
     const nextName = metaName || existing.name;
@@ -362,6 +683,7 @@ export function mountCloudPush(
       : existing.flavor2Name;
     const updated = {
       ...existing,
+      unit,
       name: nextName,
       fw: nextFw,
       flavor1Name: nextFlavor1,
@@ -370,13 +692,16 @@ export function mountCloudPush(
     };
     if (pool) {
       await pool.query(
-        "UPDATE cloud_machines SET name = $2, fw = $3, flavor1_name = $4, flavor2_name = $5, last_seen = NOW() WHERE unit = $1",
-        [unit, nextName, nextFw, nextFlavor1, nextFlavor2],
+        "UPDATE cloud_machines SET unit = $2, name = $3, fw = $4, flavor1_name = $5, flavor2_name = $6, last_seen = NOW() WHERE slot_id = $1",
+        [slotId, unit, nextName, nextFw, nextFlavor1, nextFlavor2],
       );
     }
-    machines.set(unit, updated);
+    machines.set(slotId, updated);
     return {
       ok: true,
+      slotId,
+      unit: updated.unit,
+      rekeyed: Boolean(prevHash),
       tzMin: updated.tzMin,
       name: updated.name,
       fw: updated.fw,
@@ -388,28 +713,30 @@ export function mountCloudPush(
     if (!isValidUnit(unit) || !isValidTokenHex(tokenHex)) {
       return { status: "invalid" };
     }
-    const existing = await fetchMachine(unit);
-    if (!existing) {
-      return { status: "not_found" };
-    }
     const tokenHash = hashTokenHex(tokenHex);
-    if (!hashesEqual(tokenHash, existing.tokenHash)) {
+    const matched = await fetchMachineByUnitAndToken(unit, tokenHash);
+    if (matched) {
+      return {
+        status: "matched",
+        slotId: matched.slotId,
+        unit: matched.unit,
+        tzMin: matched.tzMin,
+        name: matched.name,
+        fw: matched.fw,
+        flavorNames: [matched.flavor1Name, matched.flavor2Name],
+      };
+    }
+    if (await hasAnyMachineForUnit(unit)) {
       return { status: "mismatch" };
     }
-    return {
-      status: "matched",
-      tzMin: existing.tzMin,
-      name: existing.name,
-      fw: existing.fw,
-      flavorNames: [existing.flavor1Name, existing.flavor2Name],
-    };
+    return { status: "not_found" };
   }
 
-  async function updateMachineMeta(unit, meta = {}) {
-    if (!isValidUnit(unit)) {
+  async function updateMachineMeta(slotId, meta = {}) {
+    if (!isValidSlotId(slotId)) {
       return { ok: false, reason: "invalid" };
     }
-    const existing = await fetchMachine(unit);
+    const existing = await fetchMachineBySlot(slotId);
     if (!existing) {
       return { ok: false, reason: "not_found" };
     }
@@ -432,11 +759,11 @@ export function mountCloudPush(
     };
     if (pool) {
       await pool.query(
-        "UPDATE cloud_machines SET name = $2, fw = $3, flavor1_name = $4, flavor2_name = $5, last_seen = NOW() WHERE unit = $1",
-        [unit, nextName, nextFw, nextFlavor1, nextFlavor2],
+        "UPDATE cloud_machines SET name = $2, fw = $3, flavor1_name = $4, flavor2_name = $5, last_seen = NOW() WHERE slot_id = $1",
+        [slotId, nextName, nextFw, nextFlavor1, nextFlavor2],
       );
     }
-    machines.set(unit, updated);
+    machines.set(slotId, updated);
     return {
       ok: true,
       name: updated.name,
@@ -445,8 +772,9 @@ export function mountCloudPush(
     };
   }
 
-  async function commitRekey(unit, existing, newHash, { clearMeta = false, name, fw, flavorNames } = {}) {
+  async function commitRekey(slotId, existing, newHash, { clearMeta = false, unit, name, fw, flavorNames } = {}) {
     const parsedFlavors = clearMeta ? null : extractFlavorNames(flavorNames);
+    const nextUnit = isValidUnit(unit) ? unit : existing.unit;
     const nextName = clearMeta ? "" : (sanitizeShortText(name) || existing.name);
     const nextFw = sanitizeShortText(fw) || existing.fw;
     const nextTzMin = clearMeta ? null : existing.tzMin;
@@ -459,6 +787,7 @@ export function mountCloudPush(
 
     const updated = {
       ...existing,
+      unit: nextUnit,
       tokenHash: newHash,
       name: nextName,
       fw: nextFw,
@@ -471,108 +800,53 @@ export function mountCloudPush(
       await ensureSchema();
       await pool.query(
         `UPDATE cloud_machines
-         SET token_hash = $2, name = $3, fw = $4, tz_offset_min = $5,
-             flavor1_name = $6, flavor2_name = $7, last_seen = NOW()
-         WHERE unit = $1`,
-        [unit, newHash, nextName, nextFw, nextTzMin, nextFlavor1, nextFlavor2],
+         SET unit = $2, token_hash = $3, name = $4, fw = $5, tz_offset_min = $6,
+             flavor1_name = $7, flavor2_name = $8, last_seen = NOW()
+         WHERE slot_id = $1`,
+        [slotId, nextUnit, newHash, nextName, nextFw, nextTzMin, nextFlavor1, nextFlavor2],
       );
     }
-    machines.set(unit, updated);
-    await deleteSubscriptionsForUnit(unit);
-    await clearRevokedKeysForUnit(unit);
-    clearUnitAlertStates(unit);
-    clearUnitTestPushLimits(unit);
+    machines.set(slotId, updated);
+    await deleteSubscriptionsForSlot(slotId);
+    await clearRevokedKeysForSlot(slotId);
+    clearSlotAlertStates(slotId);
+    clearSlotTestPushLimits(slotId);
     return { ok: true, tzMin: updated.tzMin, name: updated.name, fw: updated.fw };
   }
 
-  async function rekeyMachine(unit, oldTokenHex, newTokenHex, { clearMeta = false, name, fw, flavorNames } = {}) {
-    if (!isValidUnit(unit) || !isValidTokenHex(oldTokenHex) || !isValidTokenHex(newTokenHex)) {
-      return { ok: false, reason: "invalid" };
-    }
-    const oldHash = hashTokenHex(oldTokenHex);
-    const newHash = hashTokenHex(newTokenHex);
-
-    let existing = await fetchMachine(unit);
-    if (!existing) {
-      const parsedFlavors = clearMeta ? null : extractFlavorNames(flavorNames);
-      const created = await insertMachineRecord({
-        unit,
-        tokenHash: newHash,
-        name: clearMeta ? "" : sanitizeShortText(name),
-        fw: sanitizeShortText(fw),
-        tzMin: null,
-        flavor1Name: parsedFlavors?.[0] ?? "",
-        flavor2Name: parsedFlavors?.[1] ?? "",
-      });
-      if (created) {
-        await deleteSubscriptionsForUnit(unit);
-        await clearRevokedKeysForUnit(unit);
-        clearUnitAlertStates(unit);
-        clearUnitTestPushLimits(unit);
-        return { ok: true, tzMin: created.tzMin, name: created.name, fw: created.fw };
-      }
-      existing = await fetchMachine(unit);
-    }
-
-    if (!existing || !hashesEqual(oldHash, existing.tokenHash)) {
-      return { ok: false, reason: "auth_failed" };
-    }
-
-    return commitRekey(unit, existing, newHash, { clearMeta, name, fw, flavorNames });
-  }
-
-  async function rekeyAuthenticatedMachine(unit, newTokenHex, { clearMeta = false } = {}) {
-    if (!isValidUnit(unit) || !isValidTokenHex(newTokenHex)) {
+  async function rekeyAuthenticatedMachine(slotId, newTokenHex, { clearMeta = false } = {}) {
+    if (!isValidSlotId(slotId) || !isValidTokenHex(newTokenHex)) {
       return { ok: false, reason: "invalid" };
     }
     const newHash = hashTokenHex(newTokenHex);
-    let existing = await fetchMachine(unit);
-    if (!existing) {
-      const created = await insertMachineRecord({
-        unit,
-        tokenHash: newHash,
-        name: "",
-        fw: "",
-        tzMin: null,
-        flavor1Name: "",
-        flavor2Name: "",
-      });
-      if (created) {
-        await deleteSubscriptionsForUnit(unit);
-        await clearRevokedKeysForUnit(unit);
-        clearUnitAlertStates(unit);
-        clearUnitTestPushLimits(unit);
-        return { ok: true, tzMin: created.tzMin, name: created.name, fw: created.fw };
-      }
-      existing = await fetchMachine(unit);
-    }
+    const existing = await fetchMachineBySlot(slotId);
     if (!existing) {
       return { ok: false, reason: "not_found" };
     }
-    return commitRekey(unit, existing, newHash, { clearMeta });
+    return commitRekey(slotId, existing, newHash, { clearMeta });
   }
 
-  async function deleteMachine(unit) {
-    if (!isValidUnit(unit)) {
+  async function deleteMachine(slotId) {
+    if (!isValidSlotId(slotId)) {
       return { ok: false, reason: "invalid" };
     }
-    await deleteSubscriptionsForUnit(unit);
-    await clearRevokedKeysForUnit(unit);
+    await deleteSubscriptionsForSlot(slotId);
+    await clearRevokedKeysForSlot(slotId);
     if (pool) {
       await ensureSchema();
-      await pool.query("DELETE FROM cloud_machines WHERE unit = $1", [unit]);
+      await pool.query("DELETE FROM cloud_machines WHERE slot_id = $1", [slotId]);
     }
-    machines.delete(unit);
-    clearUnitAlertStates(unit);
-    clearUnitTestPushLimits(unit);
+    machines.delete(slotId);
+    clearSlotAlertStates(slotId);
+    clearSlotTestPushLimits(slotId);
     return { ok: true };
   }
 
-  async function updateMachineTimezone(unit, tzMin) {
-    if (!isValidUnit(unit) || !isValidTzMin(tzMin)) {
+  async function updateMachineTimezone(slotId, tzMin) {
+    if (!isValidSlotId(slotId) || !isValidTzMin(tzMin)) {
       return { changed: false, tzMin: null };
     }
-    const existing = await fetchMachine(unit);
+    const existing = await fetchMachineBySlot(slotId);
     if (!existing) {
       return { changed: false, tzMin: null };
     }
@@ -582,87 +856,89 @@ export function mountCloudPush(
     const updated = { ...existing, tzMin, lastSeen: new Date(now()) };
     if (pool) {
       await pool.query(
-        "UPDATE cloud_machines SET tz_offset_min = $2, last_seen = NOW() WHERE unit = $1",
-        [unit, tzMin],
+        "UPDATE cloud_machines SET tz_offset_min = $2, last_seen = NOW() WHERE slot_id = $1",
+        [slotId, tzMin],
       );
     }
-    machines.set(unit, updated);
+    machines.set(slotId, updated);
     return { changed: true, tzMin };
   }
 
-  function getMachineTzMin(unit) {
-    return machines.get(unit)?.tzMin ?? null;
+  function getMachineTzMin(slotId) {
+    return machines.get(slotId)?.tzMin ?? null;
   }
 
-  function unitRevokedSet(unit) {
-    let set = revokedKeys.get(unit);
+  function slotRevokedSet(slotId) {
+    let set = revokedKeys.get(slotId);
     if (!set) {
       set = new Set();
-      revokedKeys.set(unit, set);
+      revokedKeys.set(slotId, set);
     }
     return set;
   }
 
-  async function ensureRevokedLoaded(unit) {
-    if (!pool || loadedRevokedUnits.has(unit)) return;
+  async function ensureRevokedLoaded(slotId) {
+    if (!pool || loadedRevokedSlots.has(slotId)) return;
     await ensureSchema();
     const { rows } = await pool.query(
-      "SELECT key_id FROM cloud_revoked_keys WHERE unit = $1",
-      [unit],
+      "SELECT key_id FROM cloud_revoked_keys WHERE slot_id = $1",
+      [slotId],
     );
-    const set = unitRevokedSet(unit);
+    const set = slotRevokedSet(slotId);
     for (const row of rows) {
       if (typeof row.key_id === "string" && row.key_id) {
         set.add(row.key_id.toLowerCase());
       }
     }
-    loadedRevokedUnits.add(unit);
+    loadedRevokedSlots.add(slotId);
   }
 
-  async function isKeyRevoked(unit, keyId) {
-    if (!isValidUnit(unit) || !isValidKeyId(keyId)) return false;
-    await ensureRevokedLoaded(unit);
-    return revokedKeys.get(unit)?.has(keyId.toLowerCase()) === true;
+  async function isKeyRevoked(slotId, keyId) {
+    if (!isValidSlotId(slotId) || !isValidKeyId(keyId)) return false;
+    await ensureRevokedLoaded(slotId);
+    return revokedKeys.get(slotId)?.has(keyId.toLowerCase()) === true;
   }
 
-  async function revokePhoneKey(unit, keyId) {
-    if (!isValidUnit(unit) || !isValidKeyId(keyId)) return;
+  async function revokePhoneKey(slotId, keyId) {
+    if (!isValidSlotId(slotId) || !isValidKeyId(keyId)) return;
     const normKeyId = keyId.toLowerCase();
+    const unit = machines.get(slotId)?.unit || (await fetchMachineBySlot(slotId))?.unit || "";
     if (pool) {
       await ensureSchema();
       await pool.query(
-        `INSERT INTO cloud_revoked_keys (unit, key_id, revoked_at)
-         VALUES ($1, $2, NOW())
-         ON CONFLICT (unit, key_id) DO UPDATE SET revoked_at = NOW()`,
-        [unit, normKeyId],
+        `INSERT INTO cloud_revoked_keys (slot_id, unit, key_id, revoked_at)
+         VALUES ($1, $2, $3, NOW())
+         ON CONFLICT (slot_id, key_id) DO UPDATE SET revoked_at = NOW()`,
+        [slotId, unit, normKeyId],
       );
     }
-    unitRevokedSet(unit).add(normKeyId);
-    await deleteSubscriptions({ unit, keyId: normKeyId });
+    slotRevokedSet(slotId).add(normKeyId);
+    await deleteSubscriptions({ slotId, keyId: normKeyId });
   }
 
-  async function clearRevokedKeysForUnit(unit) {
+  async function clearRevokedKeysForSlot(slotId) {
     if (pool) {
       await ensureSchema();
-      await pool.query("DELETE FROM cloud_revoked_keys WHERE unit = $1", [unit]);
+      await pool.query("DELETE FROM cloud_revoked_keys WHERE slot_id = $1", [slotId]);
     }
-    revokedKeys.delete(unit);
-    loadedRevokedUnits.delete(unit);
+    revokedKeys.delete(slotId);
+    loadedRevokedSlots.delete(slotId);
   }
 
-  function unitSubMap(unit) {
-    let map = subscriptions.get(unit);
+  function slotSubMap(slotId) {
+    let map = subscriptions.get(slotId);
     if (!map) {
       map = new Map();
-      subscriptions.set(unit, map);
+      subscriptions.set(slotId, map);
     }
     return map;
   }
 
-  async function upsertSubscription({ unit, keyId, deviceToken, enabled, lowFlavor, sandbox, tzMin }) {
+  async function upsertSubscription({ slotId, unit, keyId, deviceToken, enabled, lowFlavor, sandbox, tzMin }) {
     const normKeyId = keyId.toLowerCase();
     const normDeviceToken = deviceToken.toLowerCase();
     const record = {
+      slotId,
       unit,
       keyId: normKeyId,
       deviceToken: normDeviceToken,
@@ -677,23 +953,24 @@ export function mountCloudPush(
       await ensureSchema();
       await pool.query(
         `INSERT INTO cloud_push_subscriptions
-           (unit, key_id, device_token, enabled, low_flavor, sandbox, tz_offset_min, updated_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, NOW())
-         ON CONFLICT (unit, key_id, device_token)
+           (slot_id, unit, key_id, device_token, enabled, low_flavor, sandbox, tz_offset_min, updated_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW())
+         ON CONFLICT (slot_id, key_id, device_token)
          DO UPDATE SET
+           unit = EXCLUDED.unit,
            enabled = EXCLUDED.enabled,
            low_flavor = EXCLUDED.low_flavor,
            sandbox = EXCLUDED.sandbox,
            tz_offset_min = COALESCE(EXCLUDED.tz_offset_min, cloud_push_subscriptions.tz_offset_min),
            updated_at = NOW()`,
-        [unit, normKeyId, normDeviceToken, record.enabled, record.lowFlavor, record.sandbox, record.tzMin],
+        [slotId, unit, normKeyId, normDeviceToken, record.enabled, record.lowFlavor, record.sandbox, record.tzMin],
       );
     }
-    unitSubMap(unit).set(`${normKeyId}:${normDeviceToken}`, record);
+    slotSubMap(slotId).set(`${normKeyId}:${normDeviceToken}`, record);
     return record;
   }
 
-  async function deleteSubscriptions({ unit, keyId, deviceToken }) {
+  async function deleteSubscriptions({ slotId, keyId, deviceToken }) {
     const normKeyId = keyId ? keyId.toLowerCase() : null;
     const normDeviceToken = deviceToken ? deviceToken.toLowerCase() : null;
 
@@ -701,57 +978,58 @@ export function mountCloudPush(
       await ensureSchema();
       if (normKeyId && normDeviceToken) {
         await pool.query(
-          "DELETE FROM cloud_push_subscriptions WHERE unit = $1 AND key_id = $2 AND device_token = $3",
-          [unit, normKeyId, normDeviceToken],
+          "DELETE FROM cloud_push_subscriptions WHERE slot_id = $1 AND key_id = $2 AND device_token = $3",
+          [slotId, normKeyId, normDeviceToken],
         );
       } else if (normKeyId) {
         await pool.query(
-          "DELETE FROM cloud_push_subscriptions WHERE unit = $1 AND key_id = $2",
-          [unit, normKeyId],
+          "DELETE FROM cloud_push_subscriptions WHERE slot_id = $1 AND key_id = $2",
+          [slotId, normKeyId],
         );
       } else if (normDeviceToken) {
         await pool.query(
-          "DELETE FROM cloud_push_subscriptions WHERE unit = $1 AND device_token = $2",
-          [unit, normDeviceToken],
+          "DELETE FROM cloud_push_subscriptions WHERE slot_id = $1 AND device_token = $2",
+          [slotId, normDeviceToken],
         );
       }
     }
 
-    const map = subscriptions.get(unit);
+    const map = subscriptions.get(slotId);
     if (map) {
       for (const [k, sub] of map) {
         if (normKeyId && sub.keyId !== normKeyId) continue;
         if (normDeviceToken && sub.deviceToken !== normDeviceToken) continue;
         map.delete(k);
       }
-      if (map.size === 0) subscriptions.delete(unit);
+      if (map.size === 0) subscriptions.delete(slotId);
     }
   }
 
-  async function deleteSubscriptionsForUnit(unit) {
-    if (!isValidUnit(unit)) return;
+  async function deleteSubscriptionsForSlot(slotId) {
+    if (!isValidSlotId(slotId)) return;
     if (pool) {
       await ensureSchema();
       await pool.query(
-        "DELETE FROM cloud_push_subscriptions WHERE unit = $1",
-        [unit],
+        "DELETE FROM cloud_push_subscriptions WHERE slot_id = $1",
+        [slotId],
       );
     }
-    subscriptions.delete(unit);
+    subscriptions.delete(slotId);
   }
 
-  async function getSubscriptions(unit) {
+  async function getSubscriptions(slotId) {
     if (pool) {
       await ensureSchema();
       const { rows } = await pool.query(
-        `SELECT unit, key_id, device_token, enabled, low_flavor, sandbox, tz_offset_min, updated_at
+        `SELECT slot_id, unit, key_id, device_token, enabled, low_flavor, sandbox, tz_offset_min, updated_at
          FROM cloud_push_subscriptions
-         WHERE unit = $1`,
-        [unit],
+         WHERE slot_id = $1`,
+        [slotId],
       );
       const map = new Map();
       for (const row of rows) {
         const sub = {
+          slotId: row.slot_id,
           unit: row.unit,
           keyId: row.key_id,
           deviceToken: row.device_token,
@@ -763,30 +1041,30 @@ export function mountCloudPush(
         };
         map.set(`${sub.keyId}:${sub.deviceToken}`, sub);
       }
-      if (map.size > 0) subscriptions.set(unit, map);
-      else subscriptions.delete(unit);
+      if (map.size > 0) subscriptions.set(slotId, map);
+      else subscriptions.delete(slotId);
       return [...map.values()];
     }
-    const map = subscriptions.get(unit);
+    const map = subscriptions.get(slotId);
     return map ? [...map.values()] : [];
   }
 
-  async function pruneDeadToken(unit, deviceToken) {
-    await deleteSubscriptions({ unit, deviceToken });
+  async function pruneDeadToken(slotId, deviceToken) {
+    await deleteSubscriptions({ slotId, deviceToken });
   }
 
-  async function handleMachineAlert(unit, msg = {}) {
-    if (!isValidUnit(unit)) return { sent: 0, skipped: "invalid_unit" };
+  async function handleMachineAlert(slotId, msg = {}) {
+    if (!isValidSlotId(slotId)) return { sent: 0, skipped: "invalid_slot" };
     const code = typeof msg.code === "string" ? msg.code.trim() : "";
     const spec = ALERT_CATALOG[code];
     if (!spec) return { sent: 0, skipped: "unknown_code" };
 
     if (msg.flavorNames !== undefined) {
-      await updateMachineMeta(unit, { flavorNames: msg.flavorNames });
+      await updateMachineMeta(slotId, { flavorNames: msg.flavorNames });
     }
 
     const active = Boolean(msg.active);
-    const stateKey = `${unit}:${code}`;
+    const stateKey = `${slotId}:${code}`;
     const prev = alertStates.get(stateKey) || { active: false, lastSentAt: 0 };
 
     if (!active) {
@@ -809,7 +1087,7 @@ export function mountCloudPush(
       }
     }
 
-    const subs = await getSubscriptions(unit);
+    const subs = await getSubscriptions(slotId);
     const byDeviceToken = new Map();
     for (const sub of subs) {
       if (!sub.enabled) continue;
@@ -828,9 +1106,9 @@ export function mountCloudPush(
 
     alertStates.set(stateKey, { active: true, lastSentAt: nowMs });
 
-    let machine = machines.get(unit) || null;
+    let machine = machines.get(slotId) || null;
     if (!machine && pool) {
-      machine = await fetchMachine(unit);
+      machine = await fetchMachineBySlot(slotId);
     }
 
     let title = spec.title;
@@ -844,6 +1122,7 @@ export function mountCloudPush(
     }
 
     const subtitle = resolveSubtitle(msg.name || machine?.name || "");
+    const unitForPayload = machine?.unit || (isValidUnit(msg.unit) ? msg.unit : "");
     const critical = code === "gas_alarm" && isCriticalGasAlarm();
     const results = await Promise.all(
       targets.map(async (sub) => {
@@ -858,13 +1137,13 @@ export function mountCloudPush(
           priority: 10,
           sandbox: sub.sandbox,
           data: {
-            unit,
+            unit: unitForPayload || sub.unit,
             code,
             urgent: spec.urgent,
           },
         });
         if (res.deadToken) {
-          await pruneDeadToken(unit, sub.deviceToken);
+          await pruneDeadToken(slotId, sub.deviceToken);
         }
         return res;
       }),
@@ -914,18 +1193,25 @@ export function mountCloudPush(
       }
 
       try {
-        const auth = await verifyOrRegisterMachine(unit, token, { flavorNames });
-        if (!auth.ok) {
-          return res.status(403).json({ error: "auth_failed" });
+        const auth = await verifyRegisteredMachine(unit, token);
+        if (auth.status !== "matched") {
+          return res.status(403).json({
+            error: auth.status === "not_found" ? "machine_not_registered" : "auth_failed",
+          });
         }
-        if (await isKeyRevoked(unit, keyId)) {
+        const { slotId } = auth;
+        if (await isKeyRevoked(slotId, keyId)) {
           return res.status(403).json({ error: "revoked" });
+        }
+        if (flavorNames !== undefined && flavorNames !== null) {
+          await updateMachineMeta(slotId, { flavorNames });
         }
 
         if (isClearingEmptyToken) {
-          await deleteSubscriptions({ unit, keyId });
+          await deleteSubscriptions({ slotId, keyId });
         } else {
           await upsertSubscription({
+            slotId,
             unit,
             keyId,
             deviceToken,
@@ -937,9 +1223,9 @@ export function mountCloudPush(
         }
 
         if (isValidTzMin(tzMin)) {
-          const tzUpdate = await updateMachineTimezone(unit, tzMin);
-          if (tzUpdate.changed && pushTimeToUnit) {
-            pushTimeToUnit(unit, tzMin);
+          const tzUpdate = await updateMachineTimezone(slotId, tzMin);
+          if (tzUpdate.changed && pushTimeToSlot) {
+            pushTimeToSlot(slotId, tzMin);
           }
         }
 
@@ -980,7 +1266,7 @@ export function mountCloudPush(
         }
         if (auth.status === "matched") {
           await deleteSubscriptions({
-            unit,
+            slotId: auth.slotId,
             keyId: hasKeyId ? keyId : null,
             deviceToken: hasDeviceToken ? deviceToken : null,
           });
@@ -1008,16 +1294,19 @@ export function mountCloudPush(
       }
 
       try {
-        const auth = await verifyOrRegisterMachine(unit, token);
-        if (!auth.ok) {
-          return res.status(403).json({ error: "auth_failed" });
+        const auth = await verifyRegisteredMachine(unit, token);
+        if (auth.status !== "matched") {
+          return res.status(403).json({
+            error: auth.status === "not_found" ? "machine_not_registered" : "auth_failed",
+          });
         }
-        if (isValidKeyId(body.keyId) && (await isKeyRevoked(unit, body.keyId))) {
+        const { slotId } = auth;
+        if (isValidKeyId(body.keyId) && (await isKeyRevoked(slotId, body.keyId))) {
           return res.status(403).json({ error: "revoked" });
         }
-        const tzUpdate = await updateMachineTimezone(unit, tzMin);
-        if (tzUpdate.changed && pushTimeToUnit) {
-          pushTimeToUnit(unit, tzMin);
+        const tzUpdate = await updateMachineTimezone(slotId, tzMin);
+        if (tzUpdate.changed && pushTimeToSlot) {
+          pushTimeToSlot(slotId, tzMin);
         }
         return res.json({ ok: true, changed: tzUpdate.changed, tzMin: tzUpdate.tzMin });
       } catch (err) {
@@ -1048,16 +1337,19 @@ export function mountCloudPush(
       }
 
       try {
-        const auth = await verifyOrRegisterMachine(unit, token);
-        if (!auth.ok) {
-          return res.status(403).json({ error: "auth_failed" });
+        const auth = await verifyRegisteredMachine(unit, token);
+        if (auth.status !== "matched") {
+          return res.status(403).json({
+            error: auth.status === "not_found" ? "machine_not_registered" : "auth_failed",
+          });
         }
-        if (await isKeyRevoked(unit, keyId)) {
+        const { slotId } = auth;
+        if (await isKeyRevoked(slotId, keyId)) {
           return res.status(403).json({ error: "revoked" });
         }
 
         const normKeyId = keyId.toLowerCase();
-        const rateKey = `${unit}:${normKeyId}`;
+        const rateKey = `${slotId}:${normKeyId}`;
         const nowMs = now();
         const lastAt = testPushLastSent.get(rateKey);
         if (lastAt !== undefined && nowMs - lastAt < TEST_PUSH_RATE_LIMIT_MS) {
@@ -1072,7 +1364,7 @@ export function mountCloudPush(
         }
         testPushLastSent.set(rateKey, nowMs);
 
-        const subtitle = resolveSubtitle(auth.name || machines.get(unit)?.name || "");
+        const subtitle = resolveSubtitle(auth.name || machines.get(slotId)?.name || "");
         const apnsRes = await apnsClient.send({
           deviceToken: deviceToken.toLowerCase(),
           title: "Test notification",
@@ -1089,7 +1381,7 @@ export function mountCloudPush(
           },
         });
         if (apnsRes.deadToken) {
-          await pruneDeadToken(unit, deviceToken);
+          await pruneDeadToken(slotId, deviceToken);
         }
         return res.json({
           ok: apnsRes.ok,
@@ -1105,13 +1397,12 @@ export function mountCloudPush(
   }
 
   return {
-    verifyOrRegisterMachine,
+    authenticateProvisionedMachine,
     verifyRegisteredMachine,
-    rekeyMachine,
     rekeyAuthenticatedMachine,
     deleteMachine,
     deleteSubscriptions,
-    deleteSubscriptionsForUnit,
+    deleteSubscriptionsForSlot,
     revokePhoneKey,
     isKeyRevoked,
     updateMachineTimezone,

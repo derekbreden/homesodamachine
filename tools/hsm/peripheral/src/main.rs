@@ -1,5 +1,6 @@
 //! Optional host commands prepare display assets, firmware releases and native app reviews.
 mod bench;
+mod cloud;
 mod firmware;
 mod ios;
 mod live;
@@ -62,6 +63,7 @@ fn run() -> Result<()> {
         "bench" => bench::run(&root, &args),
         "bench-watch" => bench::watch(&args),
         "console-session" => bench::session(&args),
+        "cloud-provision" => cloud::provision(&args),
         "x1-console" => x1::console(&args),
         "x1-capture" => x1::capture(&args),
         "reed-sweep" => reed::sweep(&root, &args),
@@ -77,7 +79,7 @@ fn run() -> Result<()> {
 }
 
 fn usage() -> &'static str {
-    "hsm-peripheral [--root CHECKOUT] COMMAND [OPTIONS]\nCommands: ios-checks, ios-capture, positioner-geometry, positioner-verify, uf2, pico-pad-checksum, firmware-pre-build, boards, display-usb, panelcam-console, panelcam-wake, ota, bench, bench-watch, console-session, x1-console, x1-capture, reed-sweep, firmware-live-check, firmware-faucet-check, panelcam-rectify"
+    "hsm-peripheral [--root CHECKOUT] COMMAND [OPTIONS]\nCommands: ios-checks, ios-capture, positioner-geometry, positioner-verify, uf2, pico-pad-checksum, firmware-pre-build, boards, display-usb, panelcam-console, panelcam-wake, ota, bench, bench-watch, console-session, cloud-provision, x1-console, x1-capture, reed-sweep, firmware-live-check, firmware-faucet-check, panelcam-rectify"
 }
 
 fn root() -> Result<PathBuf> {

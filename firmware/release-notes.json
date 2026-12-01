@@ -1,9 +1,9 @@
 {
-  "summary": "Remote leak silence/reset, phone management, flavor names & factory reset",
+  "summary": "Signed cloud updates, device auth, phone management & factory reset",
   "notes": [
+    "Cryptographic Ed25519 signature verification on cloud firmware updates",
+    "Per-unit Ed25519 device identity and challenge-response cloud authentication",
     "Silence and reset sump-leak and refill-lockout alerts from the iPhone app anywhere",
-    "Manage and remove individual trusted phones, with full cloud revocation",
-    "Optional custom flavor names on the display, app, and low-flavor alerts",
-    "Automatic overnight updates, offline power alerts, and factory reset"
+    "Manage and remove individual trusted phones, custom flavor names, and factory reset"
   ]
 }

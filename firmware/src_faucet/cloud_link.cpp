@@ -25,6 +25,8 @@
 
 #include "base_link.h"
 #include "ble_link.h"
+#include "cloud_auth_policy.h"
+#include "cloud_identity.h"
 #include "cloud_ota.h"
 #include "fw_version.h"
 #include "lan_protocol.h"
@@ -48,7 +50,7 @@ constexpr uint32_t    kRekeyAckTimeoutMs  = 5000;
 constexpr uint16_t    kMaxWireRecord      = 2 + LAN_MAX_FRAME + LAN_TAG_LEN;
 constexpr size_t      kWsRxRawCap         = 2048;
 constexpr size_t      kWsMsgCap           = 2048;
-constexpr size_t      kWsTxCap            = 1024;
+constexpr size_t      kWsTxCap            = 1536;
 constexpr size_t      kDisplayNameCap     = 64;
 constexpr uint8_t     kAlertQueueSlots    = 32;
 
@@ -135,6 +137,7 @@ struct CloudWorkspace {
   bool    wsFragActive;
 
   uint8_t wsTxBuf[kWsTxCap];
+  char    authJson[1024];
   uint8_t gcmPlain[LAN_MAX_FRAME];
   uint8_t gcmCipher[LAN_MAX_FRAME];
   uint8_t hsmlOut[1 + kMaxWireRecord];
@@ -219,6 +222,8 @@ CloudStatusPayload lastCloudStatus{};
 esp_tls_t *tlsConn            = nullptr;
 int        tlsSockFd          = -1;
 bool       wsAuthed           = false;
+bool       wsAwaitingChallenge = false;
+bool       wsAuthFailed       = false;
 uint32_t   wsAuthedAtMs       = 0;
 uint32_t   lastWsRxMs         = 0;
 uint32_t   lastWsTxMs         = 0;
@@ -1140,7 +1145,122 @@ void handleWsText(const char *msg, size_t len) {
   char type[24] = {};
   if (!jsonExtractString(msg, len, "t", type, sizeof(type))) return;
 
+  if (strcmp(type, "challenge") == 0) {
+    if (wsAuthed || !wsAwaitingChallenge || !ws) return;
+    wsAwaitingChallenge = false;
+
+    char nonceHex[40] = {};
+    if (!jsonExtractString(msg, len, "nonce", nonceHex, sizeof(nonceHex)) ||
+        !cloud_auth_policy::isLowerHexStr(nonceHex, cloud_auth_policy::kChallengeNonceHex)) {
+      wsAuthFailed = true;
+      return;
+    }
+
+    uint8_t unit[3] = {0, 0, 0};
+    bool readyId = false;
+    portENTER_CRITICAL(&idMux);
+    readyId = idHave && lan_policy::unitIsSet(idUnit);
+    if (readyId) memcpy(unit, idUnit, 3);
+    portEXIT_CRITICAL(&idMux);
+    if (!readyId) {
+      wsAuthFailed = true;
+      return;
+    }
+
+    // Clear any queued live rekey/meta before snapshotting: this auth frame
+    // carries the newest token, optional prevToken, display name, and flavor names.
+    portENTER_CRITICAL(&ctrlMux);
+    rekeyPending = false;
+    metaPending = false;
+    portEXIT_CRITICAL(&ctrlMux);
+
+    uint8_t token[CLOUD_TOKEN_LEN] = {};
+    uint8_t prevToken[CLOUD_TOKEN_LEN] = {};
+    bool hasPrevToken = false;
+    uint32_t tokenSeq = 0;
+    if (!phoneTrustCloudTokens(token, prevToken, hasPrevToken, tokenSeq)) {
+      secureZero(token, sizeof(token));
+      secureZero(prevToken, sizeof(prevToken));
+      wsAuthFailed = true;
+      return;
+    }
+
+    char unitHex[7];
+    lan_policy::formatUnitHexUpper(unit, unitHex);
+    char tokHex[CLOUD_TOKEN_LEN * 2 + 1];
+    lan_policy::formatHexLower(token, CLOUD_TOKEN_LEN, tokHex);
+    secureZero(token, sizeof(token));
+
+    char prevTokHex[CLOUD_TOKEN_LEN * 2 + 1];
+    if (hasPrevToken) {
+      lan_policy::formatHexLower(prevToken, CLOUD_TOKEN_LEN, prevTokHex);
+    } else {
+      prevTokHex[0] = '\0';
+    }
+    secureZero(prevToken, sizeof(prevToken));
+
+    uint8_t devPub[cloud_auth_policy::kEd25519PubLen] = {};
+    uint8_t cert[cloud_auth_policy::kEd25519SigLen] = {};
+    uint8_t sig[cloud_auth_policy::kEd25519SigLen] = {};
+    const bool signedOk = cloudIdentitySignMachineAuth(
+        nonceHex, unitHex, tokHex, hasPrevToken ? prevTokHex : "",
+        devPub, cert, sig);
+    if (!signedOk) {
+      secureZero(tokHex, sizeof(tokHex));
+      secureZero(prevTokHex, sizeof(prevTokHex));
+      wsAuthFailed = true;
+      return;
+    }
+
+    char devPubHex[cloud_auth_policy::kEd25519PubLen * 2 + 1];
+    char certHex[cloud_auth_policy::kEd25519SigLen * 2 + 1];
+    char sigHex[cloud_auth_policy::kEd25519SigLen * 2 + 1];
+    lan_policy::formatHexLower(devPub, sizeof(devPub), devPubHex);
+    lan_policy::formatHexLower(cert, sizeof(cert), certHex);
+    lan_policy::formatHexLower(sig, sizeof(sig), sigHex);
+
+    char cleanName[96];
+    copyDisplayNameEscaped(cleanName, sizeof(cleanName));
+    char cleanFlavor0[FLAVOR_NAME_MAX * 2 + 1];
+    char cleanFlavor1[FLAVOR_NAME_MAX * 2 + 1];
+    copyFlavorNameEscaped(0, cleanFlavor0, sizeof(cleanFlavor0));
+    copyFlavorNameEscaped(1, cleanFlavor1, sizeof(cleanFlavor1));
+
+    int n = 0;
+    if (hasPrevToken) {
+      n = snprintf(ws->authJson, sizeof(ws->authJson),
+                   "{\"t\":\"auth\",\"role\":\"machine\",\"unit\":\"%s\",\"token\":\"%s\","
+                   "\"prevToken\":\"%s\",\"devPub\":\"%s\",\"cert\":\"%s\",\"sig\":\"%s\","
+                   "\"fw\":\"%s\",\"name\":\"%s\",\"flavorNames\":[\"%s\",\"%s\"]}",
+                   unitHex, tokHex, prevTokHex, devPubHex, certHex, sigHex,
+                   FW_VERSION, cleanName, cleanFlavor0, cleanFlavor1);
+    } else {
+      n = snprintf(ws->authJson, sizeof(ws->authJson),
+                   "{\"t\":\"auth\",\"role\":\"machine\",\"unit\":\"%s\",\"token\":\"%s\","
+                   "\"devPub\":\"%s\",\"cert\":\"%s\",\"sig\":\"%s\","
+                   "\"fw\":\"%s\",\"name\":\"%s\",\"flavorNames\":[\"%s\",\"%s\"]}",
+                   unitHex, tokHex, devPubHex, certHex, sigHex,
+                   FW_VERSION, cleanName, cleanFlavor0, cleanFlavor1);
+    }
+    secureZero(tokHex, sizeof(tokHex));
+    secureZero(prevTokHex, sizeof(prevTokHex));
+
+    const bool sentAuth =
+        (n > 0 && static_cast<size_t>(n) < sizeof(ws->authJson)) &&
+        wsSendText(ws->authJson);
+    secureZero(ws->authJson, sizeof(ws->authJson));
+    if (!sentAuth) {
+      wsAuthFailed = true;
+      return;
+    }
+
+    authTokenSeq = tokenSeq;
+    authSentPrevToken = hasPrevToken;
+    return;
+  }
+
   if (strcmp(type, "ok") == 0) {
+    if (wsAwaitingChallenge) return;
     const bool freshAuth = !wsAuthed;
     wsAuthed = true;
     wsAuthedAtMs = millis();
@@ -1406,6 +1526,8 @@ bool readFromTlsOnce() {
 void closeWsConnection() {
   closeAllSlots(false);
   wsAuthed = false;
+  wsAwaitingChallenge = false;
+  wsAuthFailed = false;
   wsAuthedAtMs = 0;
   tlsSockFd = -1;
   authTokenSeq = 0;
@@ -1478,31 +1600,14 @@ bool headerLineHasAccept(const char *headers, size_t len, const char *expected) 
 
 bool openWsConnection() {
   if (!ws) return false;
+  if (!cloudIdentityIsProvisioned()) return false;
 
-  uint8_t unit[3] = {0, 0, 0};
   bool readyId = false;
   portENTER_CRITICAL(&idMux);
   readyId = idHave && lan_policy::unitIsSet(idUnit);
-  if (readyId) memcpy(unit, idUnit, 3);
   portEXIT_CRITICAL(&idMux);
   if (!readyId) return false;
 
-  // Clear any queued live rekey before snapshotting tokens: this auth message
-  // already carries the newest token and optional prevToken.
-  portENTER_CRITICAL(&ctrlMux);
-  rekeyPending = false;
-  metaPending = false;
-  portEXIT_CRITICAL(&ctrlMux);
-
-  uint8_t token[CLOUD_TOKEN_LEN] = {};
-  uint8_t prevToken[CLOUD_TOKEN_LEN] = {};
-  bool hasPrevToken = false;
-  uint32_t tokenSeq = 0;
-  if (!phoneTrustCloudTokens(token, prevToken, hasPrevToken, tokenSeq)) {
-    secureZero(token, sizeof(token));
-    secureZero(prevToken, sizeof(prevToken));
-    return false;
-  }
   lastWsCloseCode = 0;
 
   // Mark TLS active BEFORE esp_tls_init() so cloudLinkPauseSync() waits until
@@ -1510,8 +1615,6 @@ bool openWsConnection() {
   portENTER_CRITICAL(&ctrlMux);
   if (stopRequested || pauseRequested || !wantRun) {
     portEXIT_CRITICAL(&ctrlMux);
-    secureZero(token, sizeof(token));
-    secureZero(prevToken, sizeof(prevToken));
     return false;
   }
   tlsActive = true;
@@ -1519,8 +1622,6 @@ bool openWsConnection() {
 
   esp_tls_t *tls = esp_tls_init();
   if (!tls) {
-    secureZero(token, sizeof(token));
-    secureZero(prevToken, sizeof(prevToken));
     closeWsConnection();
     return false;
   }
@@ -1542,8 +1643,6 @@ bool openWsConnection() {
   int connRc = 0;
   while (connRc == 0) {
     if (shouldYieldTls() || millis() - tConnect >= kConnectTimeoutMs) {
-      secureZero(token, sizeof(token));
-      secureZero(prevToken, sizeof(prevToken));
       closeWsConnection();
       return false;
     }
@@ -1554,8 +1653,6 @@ bool openWsConnection() {
     }
   }
   if (connRc != 1) {
-    secureZero(token, sizeof(token));
-    secureZero(prevToken, sizeof(prevToken));
     closeWsConnection();
     return false;
   }
@@ -1600,8 +1697,6 @@ bool openWsConnection() {
         "\r\n",
         kCloudPath, kCloudHost, reinterpret_cast<const char *>(keyB64));
     if (reqLen <= 0 || !tlsWriteAll(reinterpret_cast<const uint8_t *>(req), static_cast<size_t>(reqLen))) {
-      secureZero(token, sizeof(token));
-      secureZero(prevToken, sizeof(prevToken));
       closeWsConnection();
       return false;
     }
@@ -1613,8 +1708,6 @@ bool openWsConnection() {
   size_t hdrEnd = 0;
   while (hdrEnd == 0) {
     if (shouldYieldTls() || millis() - tUpgrade >= kUpgradeTimeoutMs) {
-      secureZero(token, sizeof(token));
-      secureZero(prevToken, sizeof(prevToken));
       closeWsConnection();
       return false;
     }
@@ -1633,14 +1726,10 @@ bool openWsConnection() {
         continue;
       }
       if (n == 0 || (n < 0 && n != ESP_TLS_ERR_SSL_WANT_READ && n != ESP_TLS_ERR_SSL_WANT_WRITE)) {
-        secureZero(token, sizeof(token));
-        secureZero(prevToken, sizeof(prevToken));
         closeWsConnection();
         return false;
       }
     } else {
-      secureZero(token, sizeof(token));
-      secureZero(prevToken, sizeof(prevToken));
       closeWsConnection();
       return false;
     }
@@ -1655,8 +1744,6 @@ bool openWsConnection() {
                         headerLineHasAccept(hdrStr, hdrEnd,
                                             reinterpret_cast<const char *>(expectedAccept));
   if (!acceptOk) {
-    secureZero(token, sizeof(token));
-    secureZero(prevToken, sizeof(prevToken));
     closeWsConnection();
     return false;
   }
@@ -1667,58 +1754,19 @@ bool openWsConnection() {
   ws->wsMsgLen = 0;
   ws->wsFragActive = false;
 
-  // Send machine authentication JSON.
-  bool sentAuth = false;
-  {
-    char unitHex[7];
-    lan_policy::formatUnitHexUpper(unit, unitHex);
-    char tokHex[CLOUD_TOKEN_LEN * 2 + 1];
-    lan_policy::formatHexLower(token, CLOUD_TOKEN_LEN, tokHex);
-    secureZero(token, sizeof(token));
-
-    char cleanName[96];
-    copyDisplayNameEscaped(cleanName, sizeof(cleanName));
-    char cleanFlavor0[FLAVOR_NAME_MAX * 2 + 1];
-    char cleanFlavor1[FLAVOR_NAME_MAX * 2 + 1];
-    copyFlavorNameEscaped(0, cleanFlavor0, sizeof(cleanFlavor0));
-    copyFlavorNameEscaped(1, cleanFlavor1, sizeof(cleanFlavor1));
-
-    char authJson[512];
-    if (hasPrevToken) {
-      char prevTokHex[CLOUD_TOKEN_LEN * 2 + 1];
-      lan_policy::formatHexLower(prevToken, CLOUD_TOKEN_LEN, prevTokHex);
-      secureZero(prevToken, sizeof(prevToken));
-      snprintf(authJson, sizeof(authJson),
-               "{\"t\":\"auth\",\"role\":\"machine\",\"unit\":\"%s\",\"token\":\"%s\","
-               "\"prevToken\":\"%s\",\"fw\":\"%s\",\"name\":\"%s\","
-               "\"flavorNames\":[\"%s\",\"%s\"]}",
-               unitHex, tokHex, prevTokHex, FW_VERSION, cleanName,
-               cleanFlavor0, cleanFlavor1);
-      secureZero(prevTokHex, sizeof(prevTokHex));
-    } else {
-      secureZero(prevToken, sizeof(prevToken));
-      snprintf(authJson, sizeof(authJson),
-               "{\"t\":\"auth\",\"role\":\"machine\",\"unit\":\"%s\",\"token\":\"%s\","
-               "\"fw\":\"%s\",\"name\":\"%s\","
-               "\"flavorNames\":[\"%s\",\"%s\"]}",
-               unitHex, tokHex, FW_VERSION, cleanName,
-               cleanFlavor0, cleanFlavor1);
-    }
-    secureZero(tokHex, sizeof(tokHex));
-
-    sentAuth = wsSendText(authJson);
-    secureZero(authJson, sizeof(authJson));
-  }
-  if (!sentAuth) {
+  // Step 1 of Ed25519 challenge-response machine auth: request a fresh nonce.
+  if (!wsSendText("{\"t\":\"hello\",\"role\":\"machine\"}")) {
     closeWsConnection();
     return false;
   }
 
   const uint32_t now = millis();
   wsAuthed = false;
+  wsAwaitingChallenge = true;
+  wsAuthFailed = false;
   wsAuthedAtMs = now;
-  authTokenSeq = tokenSeq;
-  authSentPrevToken = hasPrevToken;
+  authTokenSeq = 0;
+  authSentPrevToken = false;
   lastWsRxMs = now;
   lastWsTxMs = now;
   lastPingMs = now;
@@ -1779,6 +1827,9 @@ bool serviceWsOnce() {
 
   const uint32_t now = millis();
 
+  if (wsAuthFailed) {
+    return false;
+  }
   if (!wsAuthed && now - wsAuthedAtMs >= kAuthTimeoutMs) {
     return false;
   }
@@ -1860,12 +1911,13 @@ void cloudTaskFn(void *) {
         continue;
       }
 
-      // Wait until identity is known before burning a TLS handshake.
+      // Wait until unit identity and factory Ed25519 certificate are present
+      // before burning a TLS handshake.
       bool haveId = false;
       portENTER_CRITICAL(&idMux);
       haveId = idHave && lan_policy::unitIsSet(idUnit);
       portEXIT_CRITICAL(&idMux);
-      if (!haveId) {
+      if (!haveId || !cloudIdentityIsProvisioned()) {
         ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(250));
         continue;
       }
@@ -2187,6 +2239,13 @@ void cloudLinkUpdateIdentity(const uint8_t unit[3], uint8_t model, const char *d
   }
 }
 
+void cloudLinkNotifyProvisioned() {
+  portENTER_CRITICAL(&ctrlMux);
+  reconnectNow = true;
+  portEXIT_CRITICAL(&ctrlMux);
+  wakeTask();
+}
+
 bool cloudLinkSend(uint16_t handle, uint32_t gen, const uint8_t *frame, uint16_t frameLen) {
   if (!lan_policy::isCloudHandle(handle) || !frame ||
       frameLen < 3 || frameLen > LAN_MAX_FRAME) {
@@ -2334,9 +2393,10 @@ void cloudLinkService() {
   //    RTC sync state, or active cloud phone count moves (or on J3 reconnect).
   if (link.connected) {
     CloudStatusPayload st{};
-    if (cloudLinkConnected())      st.flags |= CLOUD_ST_F_CONNECTED;
-    if (cloudOtaUpdateAvailable()) st.flags |= CLOUD_ST_F_UPDATE_AVAIL;
-    if (cloudLinkRtcSynced())      st.flags |= CLOUD_ST_F_RTC_SYNCED;
+    if (cloudLinkConnected())         st.flags |= CLOUD_ST_F_CONNECTED;
+    if (cloudOtaUpdateAvailable())    st.flags |= CLOUD_ST_F_UPDATE_AVAIL;
+    if (cloudLinkRtcSynced())         st.flags |= CLOUD_ST_F_RTC_SYNCED;
+    if (cloudIdentityIsProvisioned()) st.flags |= CLOUD_ST_F_PROVISIONED;
     st.activePhones = cloudLinkActiveCount();
 
     if (!sentCloudStatus || memcmp(&st, &lastCloudStatus, sizeof(st)) != 0) {

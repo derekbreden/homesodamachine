@@ -2,7 +2,9 @@
 #include <string.h>
 
 #include "alert_policy.h"
+#include "cloud_auth_policy.h"
 #include "lan_protocol.h"
+#include "ota_verify.h"
 #include "wifi_policy.h"
 #include "../../src_faucet/direct_ota_policy.h"
 
@@ -876,6 +878,82 @@ static void direct_ota_busy_guard_and_overnight_window(void) {
       true, true, true, true, quietAsleep, true, 23, false));
 }
 
+static void cloud_auth_and_ota_canonical_signing_messages() {
+  uint8_t pub[cloud_auth_policy::kEd25519PubLen];
+  for (size_t i = 0; i < sizeof(pub); ++i) pub[i] = static_cast<uint8_t>(i);
+  char certMsg[80] = {};
+  const size_t certLen = cloud_auth_policy::formatDeviceCertMessage(pub, certMsg);
+  TEST_ASSERT_EQUAL_UINT32(78u, static_cast<uint32_t>(certLen));
+  TEST_ASSERT_EQUAL_STRING(
+      "hsm-device-v1:000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      certMsg);
+
+  const char *nonce = "0123456789abcdef0123456789abcdef";
+  const char *tok = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+  const char *prev = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
+  char authMsg[256] = {};
+  const size_t authLen = cloud_auth_policy::formatMachineAuthMessage(
+      nonce, "7AFC20", tok, "", authMsg);
+  TEST_ASSERT_GREATER_THAN_UINT32(0u, static_cast<uint32_t>(authLen));
+  TEST_ASSERT_EQUAL_STRING(
+      "hsm-auth-v1:0123456789abcdef0123456789abcdef:7AFC20:"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:",
+      authMsg);
+
+  char authRekey[256] = {};
+  TEST_ASSERT_GREATER_THAN_UINT32(
+      0u,
+      static_cast<uint32_t>(cloud_auth_policy::formatMachineAuthMessage(
+          nonce, "7AFC20", tok, prev, authRekey)));
+  TEST_ASSERT_EQUAL_STRING(
+      "hsm-auth-v1:0123456789abcdef0123456789abcdef:7AFC20:"
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:"
+      "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      authRekey);
+
+  // Reject malformed nonces, zero unit, and non-hex tokens.
+  TEST_ASSERT_EQUAL_UINT32(
+      0u, static_cast<uint32_t>(cloud_auth_policy::formatMachineAuthMessage(
+              "short", "7AFC20", tok, "", authMsg)));
+  TEST_ASSERT_EQUAL_UINT32(
+      0u, static_cast<uint32_t>(cloud_auth_policy::formatMachineAuthMessage(
+              nonce, "000000", tok, "", authMsg)));
+  TEST_ASSERT_EQUAL_UINT32(
+      0u, static_cast<uint32_t>(cloud_auth_policy::formatMachineAuthMessage(
+              nonce, "7afc20", tok, "", authMsg)));
+  TEST_ASSERT_EQUAL_UINT32(
+      0u, static_cast<uint32_t>(cloud_auth_policy::formatMachineAuthMessage(
+              nonce, "7AFC20", tok, "bad", authMsg)));
+
+  uint8_t sha[32];
+  for (size_t i = 0; i < 32; ++i) sha[i] = static_cast<uint8_t>(0xA0u + i);
+  char otaMsg[ota_verify::kMaxMsgCap] = {};
+  const size_t otaLen = ota_verify::formatImageSigningMessage(
+      "appliance", "faucet", "app", "2026.11.30 18de84110",
+      1796027782u, 1877248u, 3229995006u, 0u, sha, otaMsg);
+  TEST_ASSERT_GREATER_THAN_UINT32(0u, static_cast<uint32_t>(otaLen));
+  TEST_ASSERT_EQUAL_STRING(
+      "hsm-ota-v1\n"
+      "machine=appliance\n"
+      "target=faucet\n"
+      "kind=app\n"
+      "version=2026.11.30 18de84110\n"
+      "build_epoch=1796027782\n"
+      "bytes=1877248\n"
+      "crc32=3229995006\n"
+      "art_crc32=0\n"
+      "sha256=a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf\n",
+      otaMsg);
+
+  // Reject newline injection and zero byte length.
+  TEST_ASSERT_EQUAL_UINT32(
+      0u, static_cast<uint32_t>(ota_verify::formatImageSigningMessage(
+              "appliance", "faucet\nkind=art", "app", "1.0", 1u, 100u, 1u, 0u, sha, otaMsg)));
+  TEST_ASSERT_EQUAL_UINT32(
+      0u, static_cast<uint32_t>(ota_verify::formatImageSigningMessage(
+              "appliance", "faucet", "app", "1.0", 1u, 0u, 1u, 0u, sha, otaMsg)));
+}
+
 int main(void) {
   UNITY_BEGIN();
   RUN_TEST(validates_ssid_and_password_bounds);
@@ -895,5 +973,6 @@ int main(void) {
   RUN_TEST(trust_wire_sizes_and_proximity_boundary);
   RUN_TEST(alert_water_leak_and_low_flavor_interaction);
   RUN_TEST(direct_ota_busy_guard_and_overnight_window);
+  RUN_TEST(cloud_auth_and_ota_canonical_signing_messages);
   return UNITY_END();
 }
