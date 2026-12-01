@@ -6561,9 +6561,8 @@
       "unproven": true
     },
     "hardware/printed-parts/zone-c/funnel/elbow-cradle.step": {
-      "commit": "5670733d9e2bbe5fda8165d4d6834fae3f0d5e54",
-      "inputs": "4b0bde23a821f1ba6d612b4154ad556db81e28997fd788a9520e681adca97ca0",
-      "unproven": true
+      "commit": "e2f4465b50a9340ad8efc0f0b81e442a121c4e6a",
+      "inputs": "4b0bde23a821f1ba6d612b4154ad556db81e28997fd788a9520e681adca97ca0"
     },
     "hardware/printed-parts/zone-c/funnel/elbow-cradle.step.mesh": {
       "commit": "43d09bae914102737a00399b415f63ca04e35393",
@@ -6571,9 +6570,8 @@
       "unproven": true
     },
     "hardware/printed-parts/zone-c/funnel/elbow-cradle.stl": {
-      "commit": "5670733d9e2bbe5fda8165d4d6834fae3f0d5e54",
-      "inputs": "4b0bde23a821f1ba6d612b4154ad556db81e28997fd788a9520e681adca97ca0",
-      "unproven": true
+      "commit": "e2f4465b50a9340ad8efc0f0b81e442a121c4e6a",
+      "inputs": "4b0bde23a821f1ba6d612b4154ad556db81e28997fd788a9520e681adca97ca0"
     },
     "hardware/printed-parts/zone-c/funnel/funnel-frame.step": {
       "commit": "47b9310a1b41a799e15c859b60130874cba65637",
