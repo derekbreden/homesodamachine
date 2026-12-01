@@ -27,7 +27,7 @@
     "hardware/assembly/scenes/glb/en04-compressor-bay.glb.mesh": "02357158db31546fec206692e854d0f154006f3550ff98127ffce1f1d6ec43fa",
     "hardware/assembly/scenes/glb/en07-electronics-bay.glb.mesh": "edf83fc2db46b32ddedace64fa62b9ac6189fd16f712c64052d933887fa02215",
     "hardware/assembly/scenes/glb/front-top.glb.mesh": "4e1e8bca3c302772e1d84d533f7fc92ca1e7c7bf884213bfc279f1d073800e6b",
-    "hardware/assembly/scenes/glb/funnel-drain.glb.mesh": "b6d73829150dcdc1334b0a14a04fbf3e5ca6785c57ec9fa8267f6ac45736ae60",
+    "hardware/assembly/scenes/glb/funnel-drain.glb.mesh": "d09dd03dd9598781a772d1b9c0fe989e90ccc311df19335c721e7aacda9d7a3c",
     "hardware/assembly/scenes/glb/pump-cartridge.glb": "8329920973ebf1302d8a0d0e3053f8fbd41766bd3e5fe57909db932a2c1ecb2e",
     "hardware/assembly/scenes/glb/pump-mount.glb.mesh": "f2cd10856905ecf737499224b997dccf26b428c660e88360eb8a0ed899bb599b",
     "hardware/carbonator-filming-guide/carbonator-filming-guide.pdf": "2736c5bff75bbb02c5f316c0fecc21923465f8618fd265e81161cff288cff2aa",
@@ -118,7 +118,7 @@
     "hardware/magnetic-float-guide/magnetic-float-guide.pdf": "a859dec2d803a66ba4801399af7366562be0f24813922d9e410b2b6895968341",
     "hardware/manifold-layout/enclosure-assembly.facts.json": "62f67fffcb7fb014967b4fc5eeeaef467d3f732a0be47422311cf17b9d6750e9",
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": "96be0d51a69a4bfce5f3984d9f08a82c5a97fa6c220bf7d72d389c15af217370",
-    "hardware/manifold-layout/enclosure-assembly.step.mesh": "9e849e918ac8335fe871e1a8767a9c74482bc31e70cae691fa166d4a97e6bb93",
+    "hardware/manifold-layout/enclosure-assembly.step.mesh": "5fe33c10415ffe415771705ad61bf74f0179cd621a8c35d7b2de0b12af912858",
     "hardware/manifold-layout/manifold-layout.step": "3fd31ca1b78af2be4868175bb325370c9cfdebf1bb465778901b55c1912ec7eb",
     "hardware/manifold-layout/manifold-layout.step.mesh": "bab8b49406c2fc510d46d51e99acfcc8bd70c6e1608564d3e03e6dbd0f4dafbe",
     "hardware/manifold-layout/studies/east-feed/parts/east-feed-ceiling.step": "e95046f067ee746da9528bfea02b503cede9a75098f6b1b513dab1bbaa2f058c",
@@ -737,7 +737,7 @@
     "hardware/printed-parts/zone-c/funnel-mold/section.step": "35ddac7b012d7fb89b5da2efb651c54943edb4935340e9321ae9ec878e970492",
     "hardware/printed-parts/zone-c/funnel-mold/section.step.mesh": "a91f7c05006479bf33c78cffd0da9f7a97918cef99d8161b4c1b1a066bad764f",
     "hardware/printed-parts/zone-c/funnel/elbow-cradle.step": "4d1eac2b83e2cab19e34ab1e52bbecffcfddd2b684ed94dd17ccba614ebb63bb",
-    "hardware/printed-parts/zone-c/funnel/elbow-cradle.step.mesh": "bfa80274f4c56711d9f8f4303dc68db0a0d36ac73453feed2dc3b52970bcf126",
+    "hardware/printed-parts/zone-c/funnel/elbow-cradle.step.mesh": "752548cee78df3e9e32a6a5c2ffdb2d4a19c424c450c9c0ac895668d4dd4473f",
     "hardware/printed-parts/zone-c/funnel/elbow-cradle.stl": "59ac96f327ffa74e41fbff08a954fcd51d29a8aa5684978047146be15a42f52b",
     "hardware/printed-parts/zone-c/funnel/funnel-frame.step": "7635221849f0355633cdee121a90bd278db8909b0b403742a5b0d7e7395c82fd",
     "hardware/printed-parts/zone-c/funnel/funnel-frame.step.mesh": "b48e85040831f95f176376d0b78e899fd7bb4c903b70ae939972f4fef9c0b5dc",
@@ -947,7 +947,7 @@
       "hardware/assembly/scenes/glb/en04-compressor-bay.glb.mesh": "02357158db31546fec206692e854d0f154006f3550ff98127ffce1f1d6ec43fa",
       "hardware/assembly/scenes/glb/en07-electronics-bay.glb.mesh": "edf83fc2db46b32ddedace64fa62b9ac6189fd16f712c64052d933887fa02215",
       "hardware/assembly/scenes/glb/front-top.glb.mesh": "4e1e8bca3c302772e1d84d533f7fc92ca1e7c7bf884213bfc279f1d073800e6b",
-      "hardware/assembly/scenes/glb/funnel-drain.glb.mesh": "b6d73829150dcdc1334b0a14a04fbf3e5ca6785c57ec9fa8267f6ac45736ae60",
+      "hardware/assembly/scenes/glb/funnel-drain.glb.mesh": "d09dd03dd9598781a772d1b9c0fe989e90ccc311df19335c721e7aacda9d7a3c",
       "hardware/assembly/scenes/glb/pump-cartridge.glb": "8329920973ebf1302d8a0d0e3053f8fbd41766bd3e5fe57909db932a2c1ecb2e",
       "hardware/assembly/scenes/glb/pump-mount.glb.mesh": "f2cd10856905ecf737499224b997dccf26b428c660e88360eb8a0ed899bb599b",
       "hardware/carbonator-filming-guide/carbonator-filming-guide.pdf": "2736c5bff75bbb02c5f316c0fecc21923465f8618fd265e81161cff288cff2aa",
@@ -1024,7 +1024,7 @@
       "hardware/install-guide/install-guide.pdf": "7468f01e45d723fe47e353c512fa512460bbf46e783849343446faad377de607",
       "hardware/magnetic-float-guide/magnetic-float-guide.pdf": "a859dec2d803a66ba4801399af7366562be0f24813922d9e410b2b6895968341",
       "hardware/manifold-layout/enclosure-assembly.facts.json": "62f67fffcb7fb014967b4fc5eeeaef467d3f732a0be47422311cf17b9d6750e9",
-      "hardware/manifold-layout/enclosure-assembly.step.mesh": "9e849e918ac8335fe871e1a8767a9c74482bc31e70cae691fa166d4a97e6bb93",
+      "hardware/manifold-layout/enclosure-assembly.step.mesh": "5fe33c10415ffe415771705ad61bf74f0179cd621a8c35d7b2de0b12af912858",
       "hardware/mold-guide/mold-guide.pdf": "7e9621d8a3fd121ee2c27a2676cc4f2f3713f0229e2dd73f439889ed4ccb7622",
       "hardware/pcb/leak-stick/out/leak-stick.bom.csv": "79c2d23908cc753ab592501aca5013219dab8e7b165ba0f32b13d71032c49efd",
       "hardware/pcb/leak-stick/out/leak-stick.bottom.png": "8b7e03545eacfbb2142f1d5fd800ccd51c5d278c04de1570b8f0e0a7aca695d7",
@@ -1488,7 +1488,7 @@
       "hardware/printed-parts/zone-c/funnel-mold/rod.step": "6d03f09648448baf833c60ad301638a1506d9268a44045fc8442bd7c3299040e",
       "hardware/printed-parts/zone-c/funnel-mold/rod.step.mesh": "a1e098f3968db7ddc6bfa2d8507e99c2b7326e23a4b26331e804f2e390955501",
       "hardware/printed-parts/zone-c/funnel/elbow-cradle.step": "4d1eac2b83e2cab19e34ab1e52bbecffcfddd2b684ed94dd17ccba614ebb63bb",
-      "hardware/printed-parts/zone-c/funnel/elbow-cradle.step.mesh": "bfa80274f4c56711d9f8f4303dc68db0a0d36ac73453feed2dc3b52970bcf126",
+      "hardware/printed-parts/zone-c/funnel/elbow-cradle.step.mesh": "752548cee78df3e9e32a6a5c2ffdb2d4a19c424c450c9c0ac895668d4dd4473f",
       "hardware/printed-parts/zone-c/funnel/elbow-cradle.stl": "59ac96f327ffa74e41fbff08a954fcd51d29a8aa5684978047146be15a42f52b",
       "hardware/printed-parts/zone-c/funnel/funnel-frame.step": "7635221849f0355633cdee121a90bd278db8909b0b403742a5b0d7e7395c82fd",
       "hardware/printed-parts/zone-c/funnel/funnel-frame.step.mesh": "b48e85040831f95f176376d0b78e899fd7bb4c903b70ae939972f4fef9c0b5dc",
@@ -2182,6 +2182,7 @@
     "49d4348b0ab1b4b89037ae0d31fc2b7a463b46ff0799a59788f14e6c33e735e7",
     "49ebc90b34ee9bb09cc9a0fcfed881f0133d326d56b3d36ade8b2d2eb6474b51",
     "49f856fa65611cfd3d2279709491ce782e99357c8602f8604d1c4353c76ee6c6",
+    "4a2ebfae15104d6461d282a98483cd72705547002a4630f1263a06c743e9d0f1",
     "4a355ab8c7abe86b6f43db17d0b782401b605ab0936845f147d14f50c0f220b6",
     "4a5dcfd5e69c6e687b8f5a178535b559851538ffece73228df93f96510a1bc79",
     "4a6de06b42df0fb0b0bc2e953afd4c0eb1e148eccf74a36b59b802aee4c75479",
@@ -3605,7 +3606,7 @@
     "hardware/assembly/scenes/glb/en04-compressor-bay.glb.mesh": 1796104314.52974,
     "hardware/assembly/scenes/glb/en07-electronics-bay.glb.mesh": 1796104314.52974,
     "hardware/assembly/scenes/glb/front-top.glb.mesh": 1796104314.52974,
-    "hardware/assembly/scenes/glb/funnel-drain.glb.mesh": 1796104314.52974,
+    "hardware/assembly/scenes/glb/funnel-drain.glb.mesh": 1796108865.010883,
     "hardware/assembly/scenes/glb/pump-cartridge.glb": 1792921613,
     "hardware/assembly/scenes/glb/pump-mount.glb.mesh": 1796104314.52974,
     "hardware/carbonator-filming-guide/carbonator-filming-guide.pdf": 1795765666.951245,
@@ -3696,7 +3697,7 @@
     "hardware/magnetic-float-guide/magnetic-float-guide.pdf": 1795765666.951245,
     "hardware/manifold-layout/enclosure-assembly.facts.json": 1796060457.189097,
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": 1793858653,
-    "hardware/manifold-layout/enclosure-assembly.step.mesh": 1796106659.739813,
+    "hardware/manifold-layout/enclosure-assembly.step.mesh": 1796108865.010883,
     "hardware/manifold-layout/manifold-layout.step": 1794269272.362814,
     "hardware/manifold-layout/manifold-layout.step.mesh": 1794445929.08732,
     "hardware/manifold-layout/studies/east-feed/parts/east-feed-ceiling.step": 1792828088,
@@ -4315,7 +4316,7 @@
     "hardware/printed-parts/zone-c/funnel-mold/section.step": 1793712586,
     "hardware/printed-parts/zone-c/funnel-mold/section.step.mesh": 1793934190,
     "hardware/printed-parts/zone-c/funnel/elbow-cradle.step": 1793626644,
-    "hardware/printed-parts/zone-c/funnel/elbow-cradle.step.mesh": 1794035339,
+    "hardware/printed-parts/zone-c/funnel/elbow-cradle.step.mesh": 1796108865.010883,
     "hardware/printed-parts/zone-c/funnel/elbow-cradle.stl": 1793626644,
     "hardware/printed-parts/zone-c/funnel/funnel-frame.step": 1795837887.146854,
     "hardware/printed-parts/zone-c/funnel/funnel-frame.step.mesh": 1795837880.833898,
@@ -4556,7 +4557,7 @@
       "unproven": true
     },
     "hardware/assembly/scenes/glb/funnel-drain.glb.mesh": {
-      "commit": "1f57a6bf3de0983aecaa130a040de622520ff56d",
+      "commit": "43d09bae914102737a00399b415f63ca04e35393",
       "inputs": "28c63a0577528f514fb04e534605997066cd7569f6d0c5f9e05c499efc425efb",
       "unproven": true
     },
@@ -4796,7 +4797,7 @@
       "unproven": true
     },
     "hardware/manifold-layout/enclosure-assembly.step.mesh": {
-      "commit": "44149045c6539f6d4e6b6db9c577d18b6f3fc6dd",
+      "commit": "43d09bae914102737a00399b415f63ca04e35393",
       "unproven": true
     },
     "hardware/manifold-layout/manifold-layout.step": {
@@ -6565,7 +6566,7 @@
       "unproven": true
     },
     "hardware/printed-parts/zone-c/funnel/elbow-cradle.step.mesh": {
-      "commit": "e805d242c625ab929655573d45463f69d08f3325",
+      "commit": "43d09bae914102737a00399b415f63ca04e35393",
       "inputs": "7e551abc294a29635e7ba69a9126648b75aae4b73462f1284481c3fc67685f46",
       "unproven": true
     },
