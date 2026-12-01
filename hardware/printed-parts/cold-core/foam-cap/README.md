@@ -101,7 +101,7 @@ the estimated hook engagement is 1.27 mm on each side and the feet have 0.28 mm
 to the pocket floors. Center the cover between the end walls, press on its rigid
 crown and feel both sides engage. [Production motor and cover measurements](pump-snap-fit.json)
 
-Print the equipment lid on [Mark1](prints/2026-11-29-lid-clearance-mark1/print-plan.json) or [Mark2](prints/2026-11-29-chamfered-watershed-lid-mark2/print-plan.json). Its motor cover prints on the [Mark2 accessory plate](../../enclosure/rear-equipment-caps/prints/2026-11-26-production-snaps-mark2/print-plan.json). The lid’s ten screw positions match the current HSM-0018 shell. The shell hand-fitted in October has a different pattern. [Hole and insert measurements](prints/2026-11-26-production-snaps-mark1/shell-bolt-pattern.json)
+Print the equipment lid on [Mark1](prints/2026-11-29-lid-clearance-mark1/print-plan.json) or [Mark2](prints/2026-11-30-west-pocket-drain-mark2/print-plan.json). Its motor cover prints on the [Mark2 accessory plate](../../enclosure/rear-equipment-caps/prints/2026-11-26-production-snaps-mark2/print-plan.json). The lid’s ten screw positions match the current HSM-0018 shell. The shell hand-fitted in October has a different pattern. [Hole and insert measurements](prints/2026-11-26-production-snaps-mark1/shell-bolt-pattern.json)
 
 The [pump installation](../../../reference/g-ganen-pump/installation/README.md)
 locates the bearing datums, axial stops and removable sliders.
@@ -115,8 +115,8 @@ and the reed common sits to the rear of the valve on the right. Lift each housin
 [Installed access measurements](wago-access.json)
 The PCB and plumbing poses belong to the [above-core arrangement](../../../manifold-layout/above-core.md).
 
-The [top-lid print recipe](../../enclosure/trial-preparation/pieces.json) uses the PET-GF
-tree support process for exterior overhangs and the underside inlet groove.
+The [top-lid print recipe](../../enclosure/trial-preparation/pieces.json) prints support-free
+on bare Textured PEI with a plate-only three-tier segmented heavy snap-off perimeter brim.
 The valve-post sockets and upward-facing WAGO wells print clear.
 
 The V-B return presses into a curved C2 seat that follows the tube from its

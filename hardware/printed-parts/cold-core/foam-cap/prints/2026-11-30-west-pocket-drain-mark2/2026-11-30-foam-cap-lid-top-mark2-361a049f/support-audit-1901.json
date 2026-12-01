@@ -1,0 +1,61 @@
+{
+  "coordinate_frame": {
+    "plate_to_cad_transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -162.5,
+      -160.0,
+      0.0
+    ],
+    "plate_to_cad_translation_mm": [
+      -162.5,
+      -160.0,
+      0.0
+    ]
+  },
+  "first_layer_z_mm": 0.2,
+  "inputs": {
+    "gcode": "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-30-west-pocket-drain-mark2/2026-11-30-foam-cap-lid-top-mark2-361a049f/2026-11-30-foam-cap-lid-top-mark2-361a049f.gcode.3mf plate_1.gcode, object 1901",
+    "gcode_sha256": "a78289b84396f0ba1e5d67b73435e8888a31751bb2f6a853a423457673b271e5",
+    "model": "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl",
+    "model_sha256": "024d4e9be3fe5a51ed00fc7da60c6d5e6516b50cf668f738fe838905a7fcbbc3",
+    "profile": "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-30-west-pocket-drain-mark2/2026-11-30-foam-cap-lid-top-mark2-361a049f/2026-11-30-foam-cap-lid-top-mark2-361a049f.3mf",
+    "profile_sha256": "9aeaa5a905158565820e6cb7da6c86f90e09b26d8d615a0f8a205faec918220e"
+  },
+  "interface_feature_policy": "All support bodies are retained; unlabelled interfaces have unknown contact count and build-up.",
+  "interfaces": [],
+  "piece": "foam-cap-lid-top",
+  "schema": 1,
+  "slicer": "BambuStudio 02.08.02.61",
+  "slicer_settings": {
+    "layer_height": "0.24",
+    "support_bottom_z_distance": "0.3",
+    "support_interface_bottom_layers": "2",
+    "support_interface_spacing": "0",
+    "support_interface_top_layers": "3",
+    "support_object_xy_distance": "0.4",
+    "support_on_build_plate_only": "0",
+    "support_style": "default",
+    "support_threshold_angle": "35",
+    "support_top_z_distance": "0.24",
+    "support_type": "tree(auto)"
+  },
+  "summary": {
+    "bed_rooted_bodies": 0,
+    "bodies_without_interface_labels": 0,
+    "explicit_interface_islands": 0,
+    "interface_islands": 0,
+    "model_rooted_bodies": 0,
+    "shortest_build_up_mm": null,
+    "shortest_labelled_build_up_mm": null,
+    "support_bodies": 0
+  },
+  "trees": []
+}

@@ -1,0 +1,147 @@
+{
+  "views": [
+    {
+      "name": "drain-channel",
+      "caption": "Chamfered lateral drain from the pump west snap-cap pocket into the west perimeter trough.",
+      "before": "drain-channel-before.webp",
+      "after": "drain-channel-after.webp",
+      "width": 1200,
+      "height": 900,
+      "marks": [
+        {
+          "x": 600,
+          "y": 453.8,
+          "r": 96,
+          "label": "West pocket drain",
+          "at": [
+            -73.5,
+            392.3,
+            251
+          ]
+        }
+      ],
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          -106.0398360756204,
+          368.43745354454506,
+          305.633060126034
+        ],
+        "target": [
+          -73.5,
+          392.3,
+          251.4
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 0.2392765582410317,
+        "far": 467.3269915998291,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [],
+      "ghost": [],
+      "only": [
+        "cold-core/foam-cap-lid-top"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "6c4c2ff1a9f2b2976a970d0543601f051988a7819936618b6ed14398391173d8",
+          "commit": "ba4eb1376c77e1e7f79082a4f201d6bb98f0da59",
+          "taken": "2026-12-01T01:05:20.359Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "f0594805833358df142120d2323352885b8c8ea11cd41bfc695f7a8a8df2bb71",
+          "commit": "4725c8176b594e7fa37da9a87c082f7bcd46a296",
+          "published": true
+        }
+      },
+      "changed": [
+        "cold-core/foam-cap-lid-top"
+      ],
+      "withinMeshing": []
+    },
+    {
+      "name": "pocket-junction",
+      "caption": "Pump snap-cap seated beside the flush west-pocket drain mouth (4.5 mm clear of the spring wing).",
+      "before": "pocket-junction-before.webp",
+      "after": "pocket-junction-after.webp",
+      "width": 1200,
+      "height": 900,
+      "marks": [
+        {
+          "x": 785.2,
+          "y": 538.9,
+          "r": 85,
+          "label": "Flush pocket mouth",
+          "at": [
+            -56.8,
+            392.3,
+            250.3
+          ]
+        }
+      ],
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          -79.96420245459807,
+          366.29779481807077,
+          297.34500681832793
+        ],
+        "target": [
+          -64,
+          400,
+          253
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 0.18515853767701373,
+        "far": 442.0493340472781,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [],
+      "ghost": [],
+      "only": [
+        "cold-core/foam-cap-lid-top",
+        "cold-core/pump-snap-cap"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "6c4c2ff1a9f2b2976a970d0543601f051988a7819936618b6ed14398391173d8",
+          "commit": "ba4eb1376c77e1e7f79082a4f201d6bb98f0da59",
+          "taken": "2026-12-01T01:05:20.359Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "f0594805833358df142120d2323352885b8c8ea11cd41bfc695f7a8a8df2bb71",
+          "commit": "4725c8176b594e7fa37da9a87c082f7bcd46a296",
+          "published": true
+        }
+      },
+      "changed": [
+        "cold-core/foam-cap-lid-top"
+      ],
+      "withinMeshing": []
+    }
+  ]
+}

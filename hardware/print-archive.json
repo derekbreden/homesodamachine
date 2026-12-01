@@ -5100,6 +5100,12 @@
       "offset": 1366682,
       "sha256": "04308af145416e26040908b4458b8a6501cf2873fa616a512c489caa2f8e7075"
     },
+    "914a5161d1dabf293704be1b1ce849b68c87ecea": {
+      "archive": "foam-cap-lid-top-mark2-97fb792872813a2b.zip",
+      "bytes": 1061432,
+      "offset": 74,
+      "sha256": "9aeaa5a905158565820e6cb7da6c86f90e09b26d8d615a0f8a205faec918220e"
+    },
     "9156b481b78894c03a37f6d3e3214f201851989a": {
       "archive": "legacy-print-3-28ea610c134c407f.zip",
       "offset": 827396290,
@@ -6155,6 +6161,12 @@
       "offset": 334629611,
       "bytes": 1343637,
       "sha256": "86e973c794ec5b3ae1551af9e23d1f692ec8a436fed173d2a3a8c382409a2057"
+    },
+    "b04c0767b0fa4f07302f7af69d873940b568be7c": {
+      "archive": "foam-cap-lid-top-mark2-97fb792872813a2b.zip",
+      "bytes": 9066218,
+      "offset": 1061580,
+      "sha256": "6223f106b474c0c8afc7ccb38d08b1c5aa6a5619a1f70e42f9b7f4c5ae114d25"
     },
     "b05832cf8fcf06ff8d33e302d5d57fc60b86c8d5": {
       "archive": "legacy-print-4-5a0bc4e99ad5423d.zip",
@@ -9248,6 +9260,8 @@
     "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-29-watershed-lid-mark2/2026-11-29-foam-cap-lid-top-mark2-8df4dae5-textured-pei/2026-11-29-foam-cap-lid-top-mark2-8df4dae5-textured-pei.gcode.3mf": "9614222bf108a7d1a47c4c1df30a691ccb0a0781",
     "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-30-raised-bfill-heavy-brim-mark2/2026-11-30-foam-cap-lid-top-mark2-bb8fd308-textured-pei/2026-11-30-foam-cap-lid-top-mark2-bb8fd308-textured-pei.3mf": "8cab49300cd7bcf334bc8930b6dff4509f3e514c",
     "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-30-raised-bfill-heavy-brim-mark2/2026-11-30-foam-cap-lid-top-mark2-bb8fd308-textured-pei/2026-11-30-foam-cap-lid-top-mark2-bb8fd308-textured-pei.gcode.3mf": "f05c17179e94f7debb9de7c2a08368a8d54edc13",
+    "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-30-west-pocket-drain-mark2/2026-11-30-foam-cap-lid-top-mark2-361a049f/2026-11-30-foam-cap-lid-top-mark2-361a049f.3mf": "914a5161d1dabf293704be1b1ce849b68c87ecea",
+    "hardware/printed-parts/cold-core/foam-cap/prints/2026-11-30-west-pocket-drain-mark2/2026-11-30-foam-cap-lid-top-mark2-361a049f/2026-11-30-foam-cap-lid-top-mark2-361a049f.gcode.3mf": "b04c0767b0fa4f07302f7af69d873940b568be7c",
     "hardware/printed-parts/cold-core/foam-cap/wago-wall-review/print/2026-10-27-foam-cap-lid-top-mark2-3f287a66/2026-10-27-foam-cap-lid-top-mark2-3f287a66.3mf": "54cf5372f44b61ccc44117ab4f80ea8d97c5970f",
     "hardware/printed-parts/cold-core/foam-shell/foam-shell-8mm-high-flow.3mf": "30fb45aee3c2b5b36ad57b0e99765f4809638484",
     "hardware/printed-parts/cold-core/foam-shell/prints/2026-10-26-mark2-round-ports-a2/cold-core-shell-mark2.3mf": "234b89311cc07b06c7c1dbbb74ab1697a02611a3",

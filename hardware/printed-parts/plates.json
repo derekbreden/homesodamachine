@@ -150,10 +150,10 @@
     "scope": "machine",
     "material": "HSM-0020",
     "filament": "PET-GF",
-    "detail": "Mark1 or Mark2 · PET-GF · raised top-open B-fill U-groove with 7-layer unbroken bed floor, 3-tier segmented heavy snap-off perimeter brim (bare Textured PEI), sloped watershed eave ramps, chamfered PCB cofferdam, front scupper, four top-loading 221-413 wells and support-free V-B sockets",
+    "detail": "Mark1 or Mark2 · PET-GF · raised top-open B-fill U-groove with 7-layer unbroken bed floor, 3-tier segmented heavy snap-off perimeter brim (bare Textured PEI), sloped watershed eave ramps, drained pump west snap-cap pocket, chamfered PCB cofferdam, front scupper, four top-loading 221-413 wells and support-free V-B sockets",
     "thumbnail": "/parts/plates/foam-cap-lid-top.webp",
     "href": "/parts#material:HSM-0020?view=print",
-    "download": "/print-archive/8cab49300cd7bcf334bc8930b6dff4509f3e514c/cold-core-equipment-lid-mark2.3mf",
+    "download": "/print-archive/914a5161d1dabf293704be1b1ce849b68c87ecea/cold-core-equipment-lid-mark2.3mf",
     "parts": [
       {
         "label": "Cold-core equipment lid",
@@ -164,7 +164,7 @@
       {
         "label": "Equipment lid on Mark2 · sliced 3MF",
         "material": "HSM-0020",
-        "href": "/print-archive/f05c17179e94f7debb9de7c2a08368a8d54edc13/cold-core-equipment-lid-mark2.gcode.3mf"
+        "href": "/print-archive/b04c0767b0fa4f07302f7af69d873940b568be7c/cold-core-equipment-lid-mark2.gcode.3mf"
       },
       {
         "label": "Reservoir caps \u00b7 translucent PETG",
