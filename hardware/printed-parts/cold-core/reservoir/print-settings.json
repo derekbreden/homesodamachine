@@ -19,9 +19,9 @@
       "parts": [
         "reservoir-right"
       ],
-      "settings": "prints/2026-10-25-mark1-right-engineering-flow105-overlap30-temp260-left08-z000/settings.json",
-      "evidence": "prints/2026-10-25-mark1-right-engineering-flow105-overlap30-temp260-left08-z000/physical-result/physical-result.json",
-      "reason": "Use the Engineering Plate process with the documented water hold on the right body."
+      "settings": "prints/2026-10-26-mark1-left-engineering-flow105-overlap50-temp260-left08-z000/settings.json",
+      "evidence": "prints/2026-10-26-mark1-left-engineering-flow105-overlap50-temp260-left08-z000/physical-result/physical-result.json",
+      "reason": "Use the same 50% infill/wall overlap Engineering Plate process as the left body so both reservoirs share identical print settings."
     },
     {
       "name": "Open-port reservoir caps",

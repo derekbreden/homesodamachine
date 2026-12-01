@@ -122,19 +122,17 @@
     },
     {
       "enable_support": "0",
-      "evidence": "prints/2026-10-25-mark1-right-engineering-flow105-overlap30-temp260-left08-z000/physical-result/physical-result.json",
-      "infill_wall_overlap": "30%",
-      "object_settings": {
-        "infill_wall_overlap": "30%"
-      },
+      "evidence": "prints/2026-10-26-mark1-left-engineering-flow105-overlap50-temp260-left08-z000/physical-result/physical-result.json",
+      "infill_wall_overlap": "50%",
+      "object_settings": {},
       "plate": 2,
       "project_origin_mm": [
         396.0,
         -0.0,
         0.0
       ],
-      "settings": "hardware/printed-parts/cold-core/reservoir/prints/2026-10-25-mark1-right-engineering-flow105-overlap30-temp260-left08-z000/settings.json",
-      "settings_sha256": "8c97d8528fb4c1d85fa44c1176fde2b860957925e3764f029d9d44994ad5d8d7"
+      "settings": "hardware/printed-parts/cold-core/reservoir/prints/2026-10-26-mark1-left-engineering-flow105-overlap50-temp260-left08-z000/settings.json",
+      "settings_sha256": "f3eb5aa95b28b5a436161cd8cbf36a653b661daeba417a9a0a427e93aab58889"
     },
     {
       "enable_support": "0",
@@ -152,7 +150,7 @@
     }
   ],
   "project": "reservoir.3mf",
-  "project_sha256": "76a9188a8faddbf309a97cea2494764726a6300c4ee245f9bc5ee1484ad55ecd",
+  "project_sha256": "cad1fd530e4eeaf668feae19a1dac79a6bb1e80072e45aaabbd323a4d002c49f",
   "recipe": "print-settings.json",
   "scope": "Current CAD and selected native recipes. Historical water holds belong to the identified articles."
 }

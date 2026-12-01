@@ -1,6 +1,6 @@
 {
   "archive": ".cache/prints/reservoir-slice-review/reservoir-review.3mf",
-  "archive_sha256": "efa05e7aaaae0e69b41564cb4c368df9c69100926a350f3596b313cc7f0946ed",
+  "archive_sha256": "c29a3b27d67d343a9d678c8af3ef42f578593036f62d2d85dc4c7292c33099a4",
   "physical_settings_match_saved_project": true,
   "plates": [
     {
@@ -12,9 +12,9 @@
       },
       "enable_support": "0",
       "estimated_mass_g": 386.76,
-      "estimated_seconds": 17927.578,
+      "estimated_seconds": 17927.756,
       "first_layer_height_mm": 0.3,
-      "gcode_sha256": "0686e97c03c7554694b9624c61d7df78050aec47699217c4358c078851fb6614",
+      "gcode_sha256": "9909cfdcd22327ced3791e6aaafa581965e52f19d87437bbd8363e2341abc655",
       "infill_wall_overlap": "50%",
       "ironing_enable_commands": 0,
       "ironing_estimated_seconds": 0,
@@ -104,11 +104,11 @@
         "nozzle_diameter": "0.8,0.8"
       },
       "enable_support": "0",
-      "estimated_mass_g": 386.082,
-      "estimated_seconds": 17903.051,
+      "estimated_mass_g": 386.32,
+      "estimated_seconds": 17912.969,
       "first_layer_height_mm": 0.3,
-      "gcode_sha256": "a34dc243b86357a1be7be8933540654c682cedabcd1c5ebf071c95b93d462f7f",
-      "infill_wall_overlap": "30%",
+      "gcode_sha256": "6b53682b4431cff842fab08e11e29df653f215464ea57761f3fd32aa3cbc5f88",
+      "infill_wall_overlap": "50%",
       "ironing_enable_commands": 0,
       "ironing_estimated_seconds": 0,
       "ironing_feature_paths": 0,
@@ -127,7 +127,7 @@
         "reservoir-right"
       ],
       "placement": {
-        "deposited_move_count": 883434,
+        "deposited_move_count": 883408,
         "edge_margins_left_front_right_back_mm": [
           122.671003,
           89.750003,
@@ -161,8 +161,8 @@
       },
       "plate": 2,
       "requested_wall_loops": 5,
-      "settings_source": "hardware/printed-parts/cold-core/reservoir/prints/2026-10-25-mark1-right-engineering-flow105-overlap30-temp260-left08-z000/settings.json",
-      "settings_source_sha256": "8c97d8528fb4c1d85fa44c1176fde2b860957925e3764f029d9d44994ad5d8d7",
+      "settings_source": "hardware/printed-parts/cold-core/reservoir/prints/2026-10-26-mark1-left-engineering-flow105-overlap50-temp260-left08-z000/settings.json",
+      "settings_source_sha256": "f3eb5aa95b28b5a436161cd8cbf36a653b661daeba417a9a0a427e93aab58889",
       "support_scope": "All detected support bodies start at the bed. Bodies without explicit interface labels have no inferred contact build-up.",
       "support_summary": {
         "bed_rooted_bodies": 0,
@@ -280,7 +280,7 @@
     }
   ],
   "project": "reservoir.3mf",
-  "project_sha256": "76a9188a8faddbf309a97cea2494764726a6300c4ee245f9bc5ee1484ad55ecd",
+  "project_sha256": "cad1fd530e4eeaf668feae19a1dac79a6bb1e80072e45aaabbd323a4d002c49f",
   "recipe": "print-settings.json",
   "return_code": 0,
   "scope": "Native slice of current body/cap geometry with ironing off. Coupon finish selection and the historical water-hold acceptance apply to their tested articles; this slice supplies no new physical sealing result.",
