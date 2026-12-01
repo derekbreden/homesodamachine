@@ -113,6 +113,23 @@ pub const CO2_LANE_INBOARD: f64 = 2.5;
 pub const CO2_INLET_LANE_XYZ: [f64; 3] =
     [core::CO2_LANE_X, core::PORT_LANE_MID_Y + CO2_LANE_INBOARD, FRONT_FACE_PORT_Z];
 
+// --- Carbonator pour hold-down legs ------------------------------------------------------------
+
+/// Four tapered legs extending from `pour-rail-left` (`y > 0`) and `pour-rail-right` (`y < 0`)
+/// down onto the carbonator's recessed top plate (`TOP_PLATE_Z[1]`) to restrain the empty vessel
+/// against foam uplift while clearing the elbows, PRV shroud, earth bond, fluid lines, and sensor
+/// loom.
+pub const CARBONATOR_HOLD_DOWN_STATIONS: [[f64; 2]; 4] = [
+    [31.0, 30.0],
+    [-25.0, 38.0],
+    [-30.0, -36.0],
+    [12.0, -45.0],
+];
+/// Post radius where the tapered leg joins the full-depth rail arm at the shell rim (`wall`).
+pub const CARBONATOR_HOLD_DOWN_TOP_RADIUS: f64 = 5.5;
+/// Post radius at the carbonator top-plate contact face (`2.7°` draft for upward pull-out).
+pub const CARBONATOR_HOLD_DOWN_TIP_RADIUS: f64 = 3.25;
+
 /// The shell prints in black glass-filled PETG.
 pub fn colour() -> catalog::Colour {
     catalog::petgf_black()

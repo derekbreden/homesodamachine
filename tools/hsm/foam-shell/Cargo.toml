@@ -8,6 +8,7 @@ publish = false
 
 [dependencies]
 anyhow.workspace = true
+hsm-carbonator-numbers = { path = "../carbonator-numbers" }
 hsm-cold-core-catalog = { path = "../cold-core-catalog" }
 hsm-cold-core-interface = { path = "../cold-core-interface" }
 hsm-cold-core-layout = { path = "../cold-core-layout" }

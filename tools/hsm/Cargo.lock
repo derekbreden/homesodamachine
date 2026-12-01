@@ -1752,6 +1752,7 @@ name = "hsm-foam-shell"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "hsm-carbonator-numbers",
  "hsm-cold-core-catalog",
  "hsm-cold-core-interface",
  "hsm-cold-core-layout",

@@ -6,6 +6,7 @@
 //!
 //!     foam-shell [<output directory>]
 use anyhow::{Context, Result, anyhow, bail, ensure};
+use hsm_carbonator_numbers as carbonator;
 use hsm_cold_core_catalog as catalog;
 use hsm_cold_core_interface as core;
 use hsm_cold_core_layout::{b_fill, cap, routes};
@@ -156,6 +157,15 @@ fn pour_rail(side: f64, fits: &core::Fits) -> Result<Solid> {
         // The offset rear M5 boss passes beside this stem below the rim.
         stock.push(Solid::cone(v3(x, y, cap), V3::Z, 2.45, 3.0, wall - cap)?);
         stock.push(Solid::cone(v3(x, y, wall), V3::Z, 3.0, 4.1, arm - wall)?);
+    }
+    let endcap_top = carbonator::TOP_PLATE_Z[1];
+    let arm_r = numbers::CARBONATOR_HOLD_DOWN_TOP_RADIUS;
+    let tip_r = numbers::CARBONATOR_HOLD_DOWN_TIP_RADIUS;
+    for [x, y] in numbers::CARBONATOR_HOLD_DOWN_STATIONS {
+        if y * side <= 0. { continue; }
+        stock.push(box3((x - arm_r, x + arm_r), (y, side * spine), (wall, top)));
+        stock.push(Plane::XY.at(v3(x, y, wall)).cylinder(arm_r, top - wall)?);
+        stock.push(Solid::cone(v3(x, y, endcap_top), V3::Z, tip_r, arm_r, wall - endcap_top)?);
     }
     if side > 0. {
         // Carry material around the water inlet where it passes the left rail.
