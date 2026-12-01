@@ -1,0 +1,81 @@
+{
+  "archive": "hardware/printed-parts/cold-core/foam-shell/prints/2026-12-01-pour-rails-mark2/2026-12-01-cold-core-pour-rails-mark2-c73ddf80/2026-12-01-cold-core-pour-rails-mark2-c73ddf80.gcode.3mf",
+  "archive_sha256": "9acc74321deaeadbf754636a6c4b5233391ad82b25981a277ba5ffa6c4c91424",
+  "bead_envelope_plate_mm": [
+    [
+      21.192188,
+      86.542188
+    ],
+    [
+      303.807812,
+      233.457812
+    ]
+  ],
+  "bed_border_mm": 20.0,
+  "bed_margins_mm": {
+    "back": 86.54218800000001,
+    "front": 86.542188,
+    "left": 21.192188,
+    "right": 21.192187999999987
+  },
+  "checks": {
+    "archive": true,
+    "bed_border": true,
+    "fine_and_transition_bands": true,
+    "show_faces_support_free": true,
+    "solid_hosts_sampled": true,
+    "z_trim": true
+  },
+  "emitted_z_trim_mm": [
+    0.0,
+    0.08
+  ],
+  "expected_emitted_textured_trim_mm": 0.08,
+  "fine_and_transition_bands": [],
+  "fine_band_unbacked_roads": [],
+  "fine_band_unbacked_statistics_requested": false,
+  "first_second_layer_stack": {
+    "1901": {
+      "fraction_over_first_layer": 0.9657735594660685,
+      "second_layer_centerline_outside_first_mm": 44.49115186377774,
+      "second_layer_model_bead_area_mm2": 5414.292308556194
+    },
+    "1902": {
+      "fraction_over_first_layer": 0.9654725836920186,
+      "second_layer_centerline_outside_first_mm": 40.80586167499489,
+      "second_layer_model_bead_area_mm2": 5168.304339555557
+    }
+  },
+  "gcode_md5_matches": true,
+  "layers": 259,
+  "minimum_bed_margin_mm": 21.192187999999987,
+  "pass": true,
+  "project_check": true,
+  "scope": "Commanded paths and bead envelopes from this archive. Support removal, surface finish, fit and strength are physical observations.",
+  "show_face_contacts": [],
+  "show_face_minimum_bead_clearance_mm": null,
+  "solid_host_deposition": [],
+  "support_roads": 0,
+  "support_topology": {
+    "1901": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    },
+    "1902": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    }
+  }
+}

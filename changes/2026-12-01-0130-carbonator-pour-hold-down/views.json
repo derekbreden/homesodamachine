@@ -1,0 +1,137 @@
+{
+  "views": [
+    {
+      "name": "pour-overview",
+      "caption": "Four tapered carbonator hold-down legs integrated onto pour-rail-left and pour-rail-right",
+      "before": "pour-overview-before.webp",
+      "after": "pour-overview-after.webp",
+      "width": 1200,
+      "height": 900,
+      "model": "cold-core-layout/cold-core-pour.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          69.23576632496385,
+          -152.3186859149205,
+          426.5544522398843
+        ],
+        "target": [
+          0,
+          0,
+          205
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 85.6916273212629,
+        "far": 788.1777908691847,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [
+        "pour-rail-left",
+        "pour-rail-right"
+      ],
+      "ghost": [],
+      "only": [],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "cold-core-layout/cold-core-pour.step.mesh",
+          "from": "snapshot",
+          "sha256": "8feefd2581d7f7a454dd99975a9e28e279b8e168dfd362fab2871da5e71b06da",
+          "commit": "2b61731be764b260065055b0d2129dd360006331",
+          "taken": "2026-12-01T07:29:30.287Z",
+          "published": true
+        },
+        "after": {
+          "payload": "cold-core-layout/cold-core-pour.step.mesh",
+          "from": "tree",
+          "sha256": "7471dfcedfed9bcfdeb969feca27213a51455e7dbfd70a7aa71c29d865e22986",
+          "commit": "89eb9068e288871f30e0bdab0feb0758fbd8b092",
+          "published": true
+        }
+      },
+      "changed": [
+        "pour-rail-right",
+        "pour-rail-left"
+      ],
+      "withinMeshing": []
+    },
+    {
+      "name": "endcap-contacts",
+      "caption": "Close-up of all four tapered legs seating on the carbonator top plate clear of elbows, shroud, earth bond, and tubes",
+      "before": "endcap-contacts-before.webp",
+      "after": "endcap-contacts-after.webp",
+      "width": 1200,
+      "height": 900,
+      "model": "cold-core-layout/cold-core-pour.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          -63.47156329903221,
+          -126.94312659806442,
+          317.43534070114276
+        ],
+        "target": [
+          0,
+          0,
+          205
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 0.47436055857663095,
+        "far": 644.662942843517,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [
+        "pour-rail-left",
+        "pour-rail-right"
+      ],
+      "ghost": [],
+      "only": [
+        "pour-rail-left",
+        "pour-rail-right",
+        "endcap-top",
+        "carbonator-tube",
+        "carbonator-elbow-water-in",
+        "collet-water-in",
+        "carbonator-elbow-prv",
+        "prv-shroud",
+        "carbonator-earth-screw",
+        "line-water-in",
+        "line-carb-water-out",
+        "line-co2-in"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "cold-core-layout/cold-core-pour.step.mesh",
+          "from": "snapshot",
+          "sha256": "8feefd2581d7f7a454dd99975a9e28e279b8e168dfd362fab2871da5e71b06da",
+          "commit": "2b61731be764b260065055b0d2129dd360006331",
+          "taken": "2026-12-01T07:29:30.287Z",
+          "published": true
+        },
+        "after": {
+          "payload": "cold-core-layout/cold-core-pour.step.mesh",
+          "from": "tree",
+          "sha256": "7471dfcedfed9bcfdeb969feca27213a51455e7dbfd70a7aa71c29d865e22986",
+          "commit": "89eb9068e288871f30e0bdab0feb0758fbd8b092",
+          "published": true
+        }
+      },
+      "changed": [
+        "pour-rail-right",
+        "pour-rail-left"
+      ],
+      "withinMeshing": []
+    }
+  ]
+}

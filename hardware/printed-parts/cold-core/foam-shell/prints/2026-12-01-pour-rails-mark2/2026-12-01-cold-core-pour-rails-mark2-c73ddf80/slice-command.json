@@ -1,0 +1,14 @@
+[
+  "/Applications/BambuStudio.app/Contents/MacOS/BambuStudio",
+  "--slice",
+  "0",
+  "--arrange",
+  "0",
+  "--orient",
+  "0",
+  "--outputdir",
+  "/Users/derekbredensteiner/Developer/homesodamachine/hardware/printed-parts/cold-core/foam-shell/prints/2026-12-01-pour-rails-mark2/2026-12-01-cold-core-pour-rails-mark2-c73ddf80/native",
+  "--export-3mf",
+  "2026-12-01-cold-core-pour-rails-mark2-c73ddf80.gcode.3mf",
+  "/Users/derekbredensteiner/Developer/homesodamachine/hardware/printed-parts/cold-core/foam-shell/prints/2026-12-01-pour-rails-mark2/2026-12-01-cold-core-pour-rails-mark2-c73ddf80/native/2026-12-01-cold-core-pour-rails-mark2-c73ddf80.cli.3mf"
+]

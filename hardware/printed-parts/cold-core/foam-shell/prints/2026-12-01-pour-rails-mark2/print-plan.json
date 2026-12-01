@@ -1,0 +1,128 @@
+{
+  "purpose": "Bind the current cold-core-pour-rails mesh to its production project, native slice and published replay.",
+  "piece": "cold-core-pour-rails",
+  "material_id": "HSM-0586",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "status": "prepared",
+  "prepared_utc": "2026-12-01T07:31:21+00:00",
+  "source_revision": "ed01b0b1a5340f17d4a9efbf09d917fd5fe7c5a3",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true,
+    "reason": "The two removable hold-down rails print together in PET-GF.",
+    "side": "left",
+    "sliced_diameter_mm": 0.4,
+    "sliced_volume_type": "Standard"
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.1,
+  "emitted_z_trim_commands_mm": [
+    0,
+    0.08
+  ],
+  "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+  "recipe_sha256": "da955811e9f09267fd0b5f14267420185c8d31a8ced1e2a89775fa20b47feecf",
+  "profile": "hardware/printed-parts/petgf.profile.json",
+  "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
+  "source_stl": "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.stl",
+  "source_stl_sha256": "53458602dbbf875aa81e0bdeb6ed6df8a0994ecbe6a79d5a24bae4fd57ab5f7f",
+  "plate_parts": [
+    {
+      "material_id": "HSM-0586",
+      "stl": "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.stl",
+      "model_sha256": "53458602dbbf875aa81e0bdeb6ed6df8a0994ecbe6a79d5a24bae4fd57ab5f7f",
+      "objects": [
+        "pour-rail-left"
+      ]
+    },
+    {
+      "material_id": "HSM-0587",
+      "stl": "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.stl",
+      "model_sha256": "c863a6936e37e95af142e44a3912d52ae8eb784736755922f21eeca11e9e1c15",
+      "objects": [
+        "pour-rail-right"
+      ]
+    }
+  ],
+  "source_fine_archive": "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step.npz",
+  "source_fine_archive_sha256": "50ceb61d475d1dbba4df0a67316666cb5a6fc3ec1a2419489466e7ee2bb73ea8",
+  "archive": "2026-12-01-cold-core-pour-rails-mark2-c73ddf80/2026-12-01-cold-core-pour-rails-mark2-c73ddf80.gcode.3mf",
+  "archive_sha256": "9acc74321deaeadbf754636a6c4b5233391ad82b25981a277ba5ffa6c4c91424",
+  "gcode_sha256": "b1125e3cddd8266f3e45f0fb54d4d20de454a0418cb6fcff301121f32a1cd43d",
+  "project": "2026-12-01-cold-core-pour-rails-mark2-c73ddf80/2026-12-01-cold-core-pour-rails-mark2-c73ddf80.3mf",
+  "project_sha256": "c840a7f70c0426ffc494ca7c3eb4636079ddb157ab2b109c383bdc21e4d90f2e",
+  "preparation": "2026-12-01-cold-core-pour-rails-mark2-c73ddf80/preparation.json",
+  "native_review": "2026-12-01-cold-core-pour-rails-mark2-c73ddf80/review.json",
+  "support_audits": [
+    "2026-12-01-cold-core-pour-rails-mark2-c73ddf80/support-audit-1901.json",
+    "2026-12-01-cold-core-pour-rails-mark2-c73ddf80/support-audit-1902.json"
+  ],
+  "layers": 259,
+  "estimated_seconds": 12061.375,
+  "minimum_bead_bed_margin_mm": 21.192187999999987,
+  "native_slicer_warnings": [],
+  "project_source_mesh_checks": [
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 9.580034543432703e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "pour-rail-left",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          21.300003051999994,
+          86.65000152600001,
+          0
+        ],
+        [
+          303.69999694800003,
+          160.25,
+          62.200000762
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 4455
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 9.394653943672893e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "pour-rail-right",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          21.300003051999994,
+          170.25,
+          0
+        ],
+        [
+          303.69999694800003,
+          233.34999847400002,
+          62.200000762
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 4320
+    }
+  ],
+  "replay_sha256": "86ef9805f874b3d18f730b5a8ae6ceed12584d6ebabdd4e62ce0131f47c8a560",
+  "replay": "print-playbacks/86ef9805f874b3d18f730b5a8ae6ceed12584d6ebabdd4e62ce0131f47c8a560.json.gz",
+  "replaced_replay_sha256": "5dce6026ea254fbd58155b69355a0aedcecf1013a6bbcdebb50a7e177df27c43"
+}

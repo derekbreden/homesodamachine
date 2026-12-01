@@ -410,10 +410,10 @@
     "scope": "tools",
     "material": "HSM-0586",
     "filament": "PET-GF",
-    "detail": "Two removable cap-rim hold-downs \u00b7 Mark2",
+    "detail": "Two removable cap-rim and carbonator hold-downs \u00b7 Mark2",
     "thumbnail": "/parts/plates/cold-core-pour-rails.webp",
     "href": "/parts#material:HSM-0586?view=print",
-    "download": "/print-archive/6de88e6916537d2f22634c7e1417a79a670db25e/reservoir-pour-rails.3mf",
+    "download": "/print-archive/9b79200616a511633e68890e46b669d9a062d9c9/reservoir-pour-rails.3mf",
     "parts": [
       {
         "label": "Left pour rail",
