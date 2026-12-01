@@ -1119,12 +1119,18 @@ fn apply_watershed(body: Solid, h: f64) -> Result<Solid> {
     // Z253.4 at X=-87.8..−87.9 (outboard of pump_discharge_clip at X=-87.43 and water-in at X=-87.24).
     let fore_stop_west = plane_stop_y([-99.0, -80.0], 280.0, 289.45, 249.05, 286.0, z_top, z_bot - 1.0, z_cut_top + 1.0)?;
     let rear_stop_west = plane_stop_y([-99.0, -80.0], 462.0, 452.0, 249.30, 456.1, z_top, z_bot - 1.0, z_cut_top + 1.0)?;
+    let west_trough_stations = [
+        (285.0, 249.0432), // linear extension: exact Z=249.0500 at Y=289.45
+        (458.0, 249.3092), // linear extension: exact Z=249.3000 at Y=452.00
+    ];
+    let west_trough_x_bot = [-92.6, -90.2];
+    let west_trough_floor_z = |y: f64| -> f64 {
+        let [(y0, z0), (y1, z1)] = west_trough_stations;
+        z0 + (z1 - z0) * (y - y0) / (y1 - y0)
+    };
     let west_trough = wing_trough_stations(
-        &[
-            (285.0, 249.0432), // linear extension: exact Z=249.0500 at Y=289.45
-            (458.0, 249.3092), // linear extension: exact Z=249.3000 at Y=452.00
-        ],
-        [-92.6, -90.2],
+        &west_trough_stations,
+        west_trough_x_bot,
         -96.8,
         250.0,
         false,
@@ -1152,7 +1158,8 @@ fn apply_watershed(body: Solid, h: f64) -> Result<Solid> {
 
     // Coplanar at X=-15 with transverse's floor (248.966) and flush at Y=348.5 with the pump cover
     // recess floor (z_top - cover_channel_recess_mm = 250.05) so zero step dams the pump bay.
-    let pump_recess_z = z_top - pump::cradle().selected.cover_channel_recess_mm;
+    let pump_c = pump::cradle();
+    let pump_recess_z = z_top - pump_c.selected.cover_channel_recess_mm;
     let pump_drain = trough_y(
         290.2,
         248.966,
@@ -1160,6 +1167,31 @@ fn apply_watershed(body: Solid, h: f64) -> Result<Solid> {
         pump_recess_z,
         [-16.0, -14.0],
         [-18.5, -11.5],
+        z_top,
+        z_cut_top,
+    )?;
+
+    // Chamfered lateral drain from the pump west snap-cap wing pocket into west_trough.
+    // Its south deck edge sits flush with the pocket's fore wall so no lip forms at the corner,
+    // staying clear of west_m5_fore's dam and pump_discharge_clip's root while falling ~3.4%
+    // from the pocket floor onto west_trough's flat bottom without undercutting it.
+    let pump_s = &pump_c.station;
+    let y_pocket_fore = pump_s.y0 - cap::fits().running;
+    let x_pocket_west = pump_s.axis_x - (pump_s.outer + pump::wing::TIP_RELEASE_ROOM);
+    let z_pocket_floor = pump_c.centre[2] - pump_s.ceiling;
+    let pump_west_drain_y_deck = [y_pocket_fore, y_pocket_fore + 9.0];
+    let pump_west_drain_y_bot = [y_pocket_fore + 3.5, y_pocket_fore + 5.5];
+    let x_west_mid = 0.5 * (west_trough_x_bot[0] + west_trough_x_bot[1]);
+    let z_west_join = west_trough_floor_z(pump_west_drain_y_bot[1]);
+    let pump_west_drain = trough_x_stations(
+        &[
+            (x_west_mid, z_west_join),
+            (west_trough_x_bot[1], z_west_join),
+            (x_pocket_west, z_pocket_floor),
+            (x_pocket_west + 0.5, z_pocket_floor),
+        ],
+        pump_west_drain_y_bot,
+        pump_west_drain_y_deck,
         z_top,
         z_cut_top,
     )?;
@@ -1248,6 +1280,7 @@ fn apply_watershed(body: Solid, h: f64) -> Result<Solid> {
         west_trough,
         transverse,
         pump_drain,
+        pump_west_drain,
         rear_trench,
         east_turn,
         collector_basin,

@@ -123,6 +123,8 @@ fn collapsed_triangles_never_produce_nan_findings() {
     for class in CLASSES {
         let found = if class == "thin" {
             thin::find(&d)
+        } else if class == "ponding" {
+            ponding::find(&d, 1.)
         } else {
             planes::find(&d, class, 1., 0.)
         }
@@ -206,4 +208,50 @@ fn answer_points_exclude_normals_and_keep_both_edge_ends() {
             v3(11., 12., 13.)
         ]
     );
+}
+
+#[test]
+fn ponding_catches_closed_pocket_and_clears_when_drained() {
+    // 20 × 20 × 10 mm plate with a 10 × 10 × 4 mm closed central pocket (0.40 mL).
+    let closed = combine(
+        block([0., 0., 0.], [20., 20., 6.]),
+        combine(
+            combine(
+                block([0., 0., 6.], [20., 5., 10.]),
+                block([0., 15., 6.], [20., 20., 10.]),
+            ),
+            combine(
+                block([0., 5., 6.], [5., 15., 10.]),
+                block([15., 5., 6.], [20., 15., 10.]),
+            ),
+        ),
+    );
+    let found = ponding::find(&data(closed), 1.).unwrap();
+    assert_eq!(found.len(), 1, "{:?}", found.iter().map(|f| &f.line).collect::<Vec<_>>());
+    assert!(
+        (found[0].score - 0.40).abs() < 0.05,
+        "expected ~0.40 mL, got {}",
+        found[0].line
+    );
+    assert!(found[0].line.contains("4.00 mm deep"), "{}", found[0].line);
+
+    // Cutting a flush 2 mm-wide drain slot through the west wall (Y=9..11) empties the pocket.
+    let drained = combine(
+        block([0., 0., 0.], [20., 20., 6.]),
+        combine(
+            combine(
+                block([0., 0., 6.], [20., 5., 10.]),
+                block([0., 15., 6.], [20., 20., 10.]),
+            ),
+            combine(
+                combine(
+                    block([0., 5., 6.], [5., 9., 10.]),
+                    block([0., 11., 6.], [5., 15., 10.]),
+                ),
+                block([15., 5., 6.], [20., 15., 10.]),
+            ),
+        ),
+    );
+    let found = ponding::find(&data(drained), 1.).unwrap();
+    assert!(found.is_empty(), "{:?}", found.iter().map(|f| &f.line).collect::<Vec<_>>());
 }

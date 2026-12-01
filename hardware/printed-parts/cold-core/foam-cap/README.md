@@ -32,7 +32,9 @@ electronics and side lanes toward the front-bottom drainage basin:
   `X 18.4–21.8` shields the main PCB and front-west WAGO wells, backed by a narrow-apex
   chamfered transverse interceptor trough (`Y 286.0–294.4`, `1.5 mm` bottom at `Z249.05→248.85`),
   chamfered pump-cradle drain slot (`X −18.5..−11.5`, flush with the pump cover recess floor
-  at `Z250.05`), rear bulkhead collector (`Y 449.5–452.8`, 45°-ramped west end, leaving a
+  at `Z250.05`), chamfered pump west snap-cap pocket drain (flush with the pocket's fore wall
+  and floor, falling monotonically into the west perimeter trough),
+  rear bulkhead collector (`Y 449.5–452.8`, 45°-ramped west end, leaving a
   `1.90 mm` solid wall ahead of rear M5 #4), and 45°-beveled shallow sloped wet-deck aprons
   leaving all six conduit bores on 45°-chamfered `Z253.4` dry islands.
 - **Front drain scupper:** All chamfered troughs fall monotonically (`Z251.6 → 248.4 mm`,
@@ -90,6 +92,7 @@ shoulder for ASSE clearance. Each 2.0 mm spring grows from a 1.5 mm root blend.
 The two broad feet start over the beveled receiver mouths. The inward-curved
 springs follow the fixed guides, then catch on the backed 45° shoulders.
 The east release pocket opens into Reservoir A's air passage at the aft corner.
+The west release pocket drains through a chamfered lateral channel flush with its fore wall into the west perimeter trough.
 
 With the motor resting on its rail floors, the cover reaches the motor can
 after 0.358 mm of downward travel in CAD. The two final print files place the

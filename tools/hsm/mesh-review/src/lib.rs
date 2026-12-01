@@ -1,5 +1,6 @@
 //! Manual printed-mesh inspection ranks local geometry anomalies and preserves their source bindings.
 mod planes;
+mod ponding;
 mod sources;
 #[path = "../../print-prep/src/mesh.rs"]
 #[allow(dead_code)]
@@ -20,8 +21,11 @@ use std::{
 };
 use stl::Mesh;
 
-pub const CLASSES: [&str; 7] = [
+pub const DEFAULT_CLASSES: [&str; 7] = [
     "step", "bump", "sliver", "ceiling", "slope", "thin", "ledge",
+];
+pub const CLASSES: [&str; 8] = [
+    "step", "bump", "sliver", "ceiling", "slope", "thin", "ledge", "ponding",
 ];
 pub(crate) const OFFSET: f64 = 0.02;
 pub(crate) const CEILING_AREA: f64 = 20.;
@@ -392,7 +396,7 @@ pub struct Options {
 impl Default for Options {
     fn default() -> Self {
         Self {
-            classes: CLASSES.iter().map(|s| (*s).into()).collect(),
+            classes: DEFAULT_CLASSES.iter().map(|s| (*s).into()).collect(),
             up: None,
             tilt_x: None,
             sources: None,
@@ -431,6 +435,8 @@ pub fn review(stl: &Path, options: &Options) -> Result<Report> {
         );
         let mut rows = if class == "thin" {
             thin::find(&d)
+        } else if class == "ponding" {
+            ponding::find(&d, up)
         } else {
             planes::find(&d, class, up, tilt)
         }?;
