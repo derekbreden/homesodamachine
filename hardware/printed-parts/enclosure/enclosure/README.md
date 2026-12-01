@@ -457,12 +457,12 @@ Each fore-flange groove keeps its exact opening at the seated wall stop,
 then its roof rises toward the bay at 45° and leaves through the rail's aft face higher, a full rail wall under the crown.
 The groove keeps 0.25 mm on each face of the sheet at its datum. Its sloping roof prints without support.
 
-## Front-bay drainage basin & leak-stick rails
+## Front-bay drainage basin & leak-stick piers
 
 `enclosure-front-bottom` (`HSM-0078`) molds a monolithic PET-GF15 compound-slope watershed basin (`front_bottom_drainage_basin` in [`basin.rs`](quadrants/basin.rs)) directly into the front-bay floor, printed with thickened top shell layers (`8` layers / `1.92 mm` solid PET-GF15 skin over `15%` gyroid infill) rather than full-thickness solid infill:
 
 - **Zero-step four-surface watershed:** a `1.60%` (`0.92°`) under-compressor recessed cone centered on the sump at `(X +35.5, Y 91.0)`, an `8.55%` (`4.89°`) west flank ramp from `Z +2.00 mm` (`1.00 mm` clear under the MQ-6 card), a `7.91%` (`4.52°`) east condenser-bay ramp from `Z +2.05 mm` (`6.95 mm` clear under the suspended condenser), and a `21.8%` (`12.3°`) aft core-front skirt meeting `core_floor.top` (`Z +2.05 mm`) flush at `Y 182.60` with full solid floor stock ahead of all three aft M5 counterbores. All four surfaces meet along continuous miter valleys with no vertical cliffs, draining into one `14 × 22 mm` (`R4`) central-aisle sump pocket (`Z −3.18 mm`, retaining `2.82 mm` solid PET-GF15 floor above `Z −6.00 mm`, `0.80 mm` rim at `Z −2.38 mm`). Every perimeter wall, front corner pillar, core stop, condenser mount/cradle, and `Ø12 mm` compressor post remains seamlessly rooted into the floor slab.
-- **Integral PET-GF15 leak-stick C-rails:** vertical support-free rails rising straight from the sump floor (`Z −3.18..+30.00`) along both edges of the [front-bay sump leak stick (`HSM-0589`)](../../../pcb/leak-stick/README.md) (`Y 80.40..96.40`, FR4 seated at `X 38.45..39.25`), with `0.15 mm` slip fit, a `13.70 mm` open comb window, `0.30 mm` bottom end-stop ledges at `Z −2.88 mm`, `45°` top lead-in bevels, and zero penetrations through the sump floor.
+- **Monolithic buttressed PET-GF15 leak-stick piers:** two mirror-symmetric, 100%-solid-infill piers rising directly from the sump and basin floor (`Z −3.18..+24.00`) along both vertical edges of the [front-bay sump leak stick (`HSM-0589`)](../../../pcb/leak-stick/README.md) (`Y 80.40..96.40`, FR4 seated at `X 38.45..39.25`). Each pier combines a `6.00 mm` full-height solid backing, a `15.00 mm` sloped longitudinal fin ramping down onto the basin floor (`Y 59.25` fore / `117.55` aft), and `45°` lower lateral buttress wings widening to `X 31.40..44.60` (`13.20 mm` footprint below the compressor drum and condenser clearance envelope, pulled back `0.75 mm` clear of the sump `R4` corners). The vertical channel keeps a `1.10 × 16.30 mm` (`0.15 mm` slip) slot, a `13.70 mm` open comb drainage window (`Y 81.55..95.25`), `0.30 mm` bottom end-stop ledges at `Z −2.88 mm`, a `45°` mitered top lead-in hopper, and zero penetrations through the sump floor.
 
 ## Closing and final access
 
@@ -753,15 +753,14 @@ raked ends and counterbore roofs above the bed chamfer.
 
 The nameplate receiver's rounded crown and lower mouth edge grow from the
 rear wall on corbels. The lower rear edge of the nameplate follows the mouth
-slope. Each split rail cap covers the bearing from its stop to its rear end,
-splitting at the vent's open passage, and starts on narrow roots in its own cavity. Sever the
-necks and pull the cap inward through the open sliding lane. The
-native slice review confirms the cap air gaps, bed border and clear fitted
+slope. One continuous floating hollow rail strand covers each bearing span from its stop to its rear end,
+breaking only at the vent's open passage, floating `0.30 mm` above the cavity floor clear of the alignment groove and `0.24 mm` below the bearing roof so the whole span pulls out inward through the open sliding lane in one piece. The
+native slice review confirms the strand air gaps, bed border and clear fitted
 interiors. The rear funnel screw passages and insert bores stay open. The
 power inlet's blind pilots bridge inside its supported flange pocket and cord passage.
 Each of the six WAGO pockets carries its roof on a single removable tree. The
 tree starts on that pocket’s floor and can be reached through its connector mouth.
-The [production print plan](prints/2026-11-27-back-top-square-seats-mark1/print-plan.json)
+The [production print plan](prints/2026-11-30-back-top-single-strand-rails-mark1/print-plan.json)
 binds those results to the exact enclosure mesh and toolpaths. Physical cleanup
 and fit of this prepared plate await its first print.
 
@@ -824,7 +823,7 @@ meshes to their prepared native projects and measured roots. The front-bottom re
 keeps its rail trees inside their cavities; front-top's gabled rail roofs print without
 support contacts.
 
-Back-bottom's automatic trees root on their rail cavity floors. Its local handhold
+Back-bottom uses the same `Tree (auto)` / `default` rail cavity recipe (`tree_support_branch_angle: 15`) so all three rail spans (east, west fore, and west aft) root on their own cavity floors with cleanly separated pegs under one continuous single-strand interface ribbon, keeping the PRV vent passage clear. Its local handhold
 requests produce dense support under the flat seam lips and tree tips under the
 rounded mouths. The handhold interiors use their integral corbels.
 

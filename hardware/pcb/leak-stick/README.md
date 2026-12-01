@@ -2,7 +2,7 @@
 
 A single-sided JLCPCB-assembled differential sealed-capacitive leak sensor
 ([`HSM-0589`](/hardware/ledger/materials.json)) that drops vertically into
-integral support-free PET-GF15 C-rails molded directly onto the front-bay sump of
+monolithic buttressed PET-GF15 piers molded directly onto the front-bay sump of
 [`enclosure-front-bottom`](../../printed-parts/enclosure/enclosure/README.md) (`HSM-0078`). One `34.5 × 56.0 × 0.8 mm` 2-layer L-shaped FR4
 blade senses water, RO/DI water, and pH 3.2 soda syrup with **zero exposed
 metal in the sump**, cancels temperature and humidity drift via a matched upper

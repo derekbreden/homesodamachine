@@ -1,0 +1,97 @@
+{
+  "purpose": "Bind the current back-top mesh to its production project, native slice and published replay.",
+  "piece": "back-top",
+  "material_id": "HSM-0081",
+  "printer": "Mark1",
+  "connection_key": "H2C",
+  "status": "prepared",
+  "prepared_utc": "2026-12-01T06:21:03+00:00",
+  "source_revision": "23d36945c5ee35c43cbee3d86eb713ab26a29749",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true,
+    "reason": "Every abrasive stock runs on the left hotend (hardware/ledger/tools.md, Which hotends fit an H2C). Mark1 ran this back-top in black PET-GF on its left hardened 0.4 mm Standard-flow hotend (enclosure/enclosure/prints/2026-11-14-back-top-engineering-stock-z-mark1/print-job.json, task 1445040105).",
+    "side": "left",
+    "sliced_diameter_mm": 0.4,
+    "sliced_volume_type": "Standard"
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.04,
+  "emitted_z_trim_commands_mm": [
+    0,
+    0.02
+  ],
+  "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+  "recipe_sha256": "e21de0696d237f08befd12c459a6b465cfb65c37847bf6d1383368c30641ccfb",
+  "profile": "hardware/printed-parts/petgf.profile.json",
+  "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
+  "source_stl": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.stl",
+  "source_stl_sha256": "a9efa795a8cc2d33a4975f8f3c6eca3cf6ad368c47e34e5b3406871c67186100",
+  "source_fine_archive": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.step.npz",
+  "source_fine_archive_sha256": "fe68143f4066475161a37119f56b9c7bfe47155bb46acb5d9132536d1e662a0c",
+  "print_regions": "hardware/printed-parts/enclosure/enclosure/heat-set-review/print-regions.json",
+  "print_regions_sha256": "2bf8953b5ac8963289d922feaadf4c37cbdcc1733a70d91613b2a9d03e3e3538",
+  "archive": "2026-12-01-back-top-mark1-19070f5f/2026-12-01-back-top-mark1-19070f5f.gcode.3mf",
+  "archive_sha256": "d834b56f21db9327c3113a8daa12df3c5192b4332a10c6093f47744f5bd9b7d5",
+  "gcode_sha256": "79568cf2a3ebd0a6c6d3c15c0bd6669aa7a9bbcf3eabec15051b80c5020f24a1",
+  "project": "2026-12-01-back-top-mark1-19070f5f/2026-12-01-back-top-mark1-19070f5f.3mf",
+  "project_sha256": "af80dda9d9a347fa64396ba6181863234540abd717c3c0a8a48b4bc2f2443f1c",
+  "preparation": "2026-12-01-back-top-mark1-19070f5f/preparation.json",
+  "native_review": "2026-12-01-back-top-mark1-19070f5f/review.json",
+  "support_audits": [
+    "2026-12-01-back-top-mark1-19070f5f/support-audit-1901.json"
+  ],
+  "layers": 1010,
+  "estimated_seconds": 125407.08262105538,
+  "minimum_bead_bed_margin_mm": 20.243000000000002,
+  "native_slicer_warnings": [],
+  "project_source_mesh_checks": [
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 13401,
+      "embedded_vertex_error_mm": 5.000018177270249e-10,
+      "layer_ranges": [
+        [
+          0,
+          6.1,
+          {
+            "layer_height": "0.24",
+            "wall_loops": "6"
+          }
+        ]
+      ],
+      "modifiers_expected": 44,
+      "name": "enclosure-back-top",
+      "partially_painted_facets": 0,
+      "parts": {
+        "modifier_part": 44,
+        "normal_part": 11,
+        "support_blocker": 37,
+        "support_enforcer": 24
+      },
+      "placed_bounds_mm": [
+        [
+          22.025003051999988,
+          49.5,
+          0
+        ],
+        [
+          296.174996948,
+          270.5,
+          194.75
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 316289
+    }
+  ],
+  "print_features": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
+  "print_features_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+  "replay_sha256": "c8479eb4674f58b6a8b09b1d065e85d168437cc077def324c76d8042804ced61",
+  "replay": "print-playbacks/c8479eb4674f58b6a8b09b1d065e85d168437cc077def324c76d8042804ced61.json.gz",
+  "replaced_replay_sha256": "e2165c1405bcd5343a6363f92efefa9c7199df2202a349506b96f92c177f4530"
+}

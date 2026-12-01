@@ -444,6 +444,12 @@
       "offset": 4997861,
       "sha256": "60fd9037f749ca75a232b673a27ddbb152680a79cbafc0b49cb4f7c23c533bea"
     },
+    "0c41881f5c5f8d67332f8a483a1a1a7347280e54": {
+      "archive": "enclosure-front-bottom-c964b48b8b0dbf42.zip",
+      "bytes": 2645436,
+      "offset": 74,
+      "sha256": "7244e0929740419dfc76a962db98baf977debac7a4701d343a6775e3e5a406af"
+    },
     "0c8fce0be9c8b158919d56a087586d60efd93b08": {
       "archive": "legacy-print-1-96fff246bf8249b5.zip",
       "offset": 295389734,
@@ -2411,6 +2417,12 @@
       "offset": 146752802,
       "bytes": 40952,
       "sha256": "d275506d9284a8ce240ed3efea74c244c05a441bdc6234cc69875ff45f5df703"
+    },
+    "426ce79e1b0ff1db2e1b8237fd1455b5127b2196": {
+      "archive": "enclosure-front-bottom-c964b48b8b0dbf42.zip",
+      "bytes": 38144299,
+      "offset": 2645584,
+      "sha256": "64cc91f22bdb7928ad077338b0275bf163abf7d02d831efd750a5d0f3b206750"
     },
     "42b599a7f9aad5358645d810cc9edea4ef4fb37e": {
       "archive": "legacy-print-2-85eb212155f93ace.zip",
@@ -5130,6 +5142,12 @@
       "bytes": 47729972,
       "sha256": "ee2bcacb12f6018ccaf90463c2d12d16c62a806377285e5863641202922ed0cb"
     },
+    "91d10c091a254c6f11d32dd849fc65bea2d564f5": {
+      "archive": "enclosure-back-top-mark1-b1a52094f9ab7bae.zip",
+      "bytes": 5845494,
+      "offset": 74,
+      "sha256": "af80dda9d9a347fa64396ba6181863234540abd717c3c0a8a48b4bc2f2443f1c"
+    },
     "91e5d263bcc2212c05c26caf6395e16b766bb4f6": {
       "archive": "legacy-print-3-28ea610c134c407f.zip",
       "offset": 877524836,
@@ -5261,6 +5279,12 @@
       "offset": 907547052,
       "bytes": 1106094,
       "sha256": "9cfa3a0127df7ae9e8123286ec1cc0ad12a010f4a261575ae73b2fadf3acdb76"
+    },
+    "96747707db2da164ad47bd6a94664f561afc9518": {
+      "archive": "enclosure-back-top-mark1-b1a52094f9ab7bae.zip",
+      "bytes": 45146200,
+      "offset": 5845642,
+      "sha256": "d834b56f21db9327c3113a8daa12df3c5192b4332a10c6093f47744f5bd9b7d5"
     },
     "968d0d3c230772584b45d3f7c3cb5882acae1f5b": {
       "archive": "legacy-print-3-28ea610c134c407f.zip",
@@ -5483,6 +5507,12 @@
       "bytes": 969393,
       "offset": 206965555,
       "sha256": "196b152bdfa48cba0231358a0cb96d85d0f0f12f3969f258df1a609ff162d8be"
+    },
+    "9d84224ef48b76109584810143aa1e0b75abf47f": {
+      "archive": "enclosure-back-bottom-25641b01c2c37348.zip",
+      "bytes": 5083026,
+      "offset": 74,
+      "sha256": "398da915fb03aeae50f29790fa4625a4e35ee6267df8c0531370c6d353261479"
     },
     "9da11323f57ccca75ab840da67ffa7afd04cdea2": {
       "archive": "legacy-print-3-28ea610c134c407f.zip",
@@ -6317,6 +6347,12 @@
       "offset": 462218894,
       "bytes": 6197334,
       "sha256": "04b0047c8466095a0bd562338c872f9140bb86ed3a0792c387b7d4121456415c"
+    },
+    "b2ed5421688f0fca41a73a94aa633f29ab9f8282": {
+      "archive": "enclosure-back-bottom-25641b01c2c37348.zip",
+      "bytes": 47438575,
+      "offset": 5083174,
+      "sha256": "dec32e63e37c2a925c2ddaf56eee94d3b280ca9460811af4cc84ee1d5ef79872"
     },
     "b3120fe705aaf773a387872501bc769803827570": {
       "archive": "legacy-print-4-5a0bc4e99ad5423d.zip",
@@ -9406,6 +9442,12 @@
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-petgf-basin-mark1/2026-11-29-front-bottom-mark1-4a3565bc/2026-11-29-front-bottom-mark1-4a3565bc.gcode.3mf": "f73e19b64857c6f7af2e5725573b265fb6c69139",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-petgf-basin-mark1/2026-11-29-front-bottom-mark1-abb487b0/2026-11-29-front-bottom-mark1-abb487b0.3mf": "a6cc5ce66976e8f1eb8908be87796515f4f8ec78",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-29-front-bottom-petgf-basin-mark1/2026-11-29-front-bottom-mark1-abb487b0/2026-11-29-front-bottom-mark1-abb487b0.gcode.3mf": "cb851e3c80d55a7a778f027f5313685f0a85886d",
+    "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-bottom-single-strand-rails-mark2/2026-12-01-back-bottom-mark2-da346fa7-textured-pei/2026-12-01-back-bottom-mark2-da346fa7-textured-pei.3mf": "9d84224ef48b76109584810143aa1e0b75abf47f",
+    "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-bottom-single-strand-rails-mark2/2026-12-01-back-bottom-mark2-da346fa7-textured-pei/2026-12-01-back-bottom-mark2-da346fa7-textured-pei.gcode.3mf": "b2ed5421688f0fca41a73a94aa633f29ab9f8282",
+    "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-top-single-strand-rails-mark1/2026-12-01-back-top-mark1-19070f5f/2026-12-01-back-top-mark1-19070f5f.3mf": "91d10c091a254c6f11d32dd849fc65bea2d564f5",
+    "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-top-single-strand-rails-mark1/2026-12-01-back-top-mark1-19070f5f/2026-12-01-back-top-mark1-19070f5f.gcode.3mf": "96747707db2da164ad47bd6a94664f561afc9518",
+    "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-front-bottom-buttressed-piers-mark1/2026-11-30-front-bottom-mark1-fa091ecd-textured-pei/2026-11-30-front-bottom-mark1-fa091ecd-textured-pei.3mf": "0c41881f5c5f8d67332f8a483a1a1a7347280e54",
+    "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-front-bottom-buttressed-piers-mark1/2026-11-30-front-bottom-mark1-fa091ecd-textured-pei/2026-11-30-front-bottom-mark1-fa091ecd-textured-pei.gcode.3mf": "426ce79e1b0ff1db2e1b8237fd1455b5127b2196",
     "hardware/printed-parts/enclosure/enclosure/support-bottom-gap/front-top-h2c-v18/2026-10-04-enclosure-front-top-flush-frame-h2c-v18-input.3mf": "7fdee04e0a1bcf37186cb0e630e3486c79d9707b",
     "hardware/printed-parts/enclosure/enclosure/support-bottom-gap/mark2-v2/2026-10-04-rc62-valve-frame-fit-mark2-v2-input.3mf": "61d9703060857159ef65d14852111ccefc55a1f2",
     "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-488b9c76/2026-11-29-floor-liner-mark2-488b9c76.3mf": "fc0cae189b259226e5068188b9d7d2f91a0b3ce2",

@@ -11,8 +11,9 @@
 //! - an aft core-front skirt (`21.8%`) meeting `core_floor.top` (`Z = +2.05`) flush at
 //!   `Y = 182.60` with full floor stock ahead of the three aft M5 counterbores.
 //!
-//! Two vertical support-free C-rails rise straight from the sump floor to hold the leak-stick
-//! PCBA (`HSM-0589`) on `0.30 mm` stand-off ledges at `Z = -2.88`.
+//! Two substantial, monolithically buttressed PET-GF15 piers rise from the sump floor and
+//! surrounding basin ramps to capture the leak-stick PCBA (`HSM-0589`) on `0.30 mm` stand-off
+//! ledges at `Z = -2.88` while leaving the central `13.70 mm` sensing-comb window open to drainage.
 use crate::catalog::running;
 use crate::handholds::{band_x, handhold_backing_end, handhold_y};
 use crate::plan::{Graph, Op, P2, Shape};
@@ -352,14 +353,21 @@ pub fn front_bottom_drainage_basin(g: &mut Graph, mut piece: Shape, b: &Box) -> 
     g.union(piece, &[rails])
 }
 
-/// Monolithic support-free PET-GF15 C-rails rising vertically from the sump floor (`Z -3.18..+30.00`)
-/// to capture the leak-stick PCBA (`X 38.45..39.25, Y 80.40..96.40, Z -2.88..+53.12`) with a
-/// `0.15 mm` slip fit, `13.70 mm` open comb window, `0.30 mm` bottom stand-off ledges at `Z -2.88`,
-/// and `45`-degree top lead-in bevels. Zero sump-floor penetrations, zero overhangs, zero supports.
+/// Monolithic, support-free buttressed PET-GF15 piers rising from the sump floor and basin ramps
+/// (`Z -3.18..+24.00`) to capture the leak-stick PCBA (`X 38.45..39.25, Y 80.40..96.40,
+/// Z -2.88..+53.12`) with a `0.15 mm` slip fit, `13.70 mm` open comb window, `0.30 mm` bottom
+/// stand-off ledges at `Z -2.88`, and `45`-degree top lead-in bevels.
+///
+/// Each pier backs its C-slot with `6.00 mm` of full-height solid stock (`X 35.90..40.60`,
+/// clearing `compressor/1` by `2.00 mm` and `condenser+fan` by `0.90 mm`), tapers cleanly down
+/// along the aisle to the basin floor (`Y 59.25` fore, `Y 117.55` aft), and flares at `45` degrees
+/// into a streamlined `13.20 mm`-wide lower plinth (`X 31.40..44.60`) below the compressor drum
+/// (`Z 12.50 < 15.00`) and condenser underside (`Z 7.00 < 9.00`). Zero sump-floor penetrations,
+/// zero overhangs, zero supports, and streamlined plan taper directs runoff straight into the sump.
 fn leak_stick_rails(g: &mut Graph, sump_z: f64) -> Shape {
     let rail_z0 = sump_z - 0.50; // embedded 0.50 mm into the 2.82 mm sump floor for clean union
     let stop_z = sump_z + 0.30;  // -2.88
-    let rail_z1 = 30.00;         // clears R1/R2 (Z 31.7) by 1.7 mm and tab step (Z 33.6) by 3.6 mm
+    let rail_z1 = 24.00;         // clears R1/R2 (Z 31.3) by 7.3 mm and tab bevel (Z 33.6) by 9.6 mm
 
     let blade_y0 = STICK_ORIGIN_Y - 8.0; // 80.40
     let blade_y1 = STICK_ORIGIN_Y + 8.0; // 96.40
@@ -369,55 +377,163 @@ fn leak_stick_rails(g: &mut Graph, sump_z: f64) -> Shape {
     let slot_y0 = blade_y0 - STICK_SLIP;      // 80.25
     let slot_y1 = blade_y1 + STICK_SLIP;      // 96.55
 
-    let west_wall = 1.80; // 4 perimeters (0.4 mm nozzle) facing the compressor
-    let east_wall = 1.20; // 3 perimeters facing the stationary condenser
-    let y_wall = 1.80;    // 4 perimeters for fore/aft stiffness
-    let lip = 1.30;       // open comb window Y 81.55..95.25 (13.70 mm, 1.65 mm clear of comb)
-    let outer_x0 = slot_x0 - west_wall; // 36.50 (clears compressor X 33.9 by 2.60 mm)
-    let outer_x1 = slot_x1 + east_wall; // 40.60 (clears condenser X 41.50 by 0.90 mm)
-    let outer_y0 = slot_y0 - y_wall;    // 78.45
-    let outer_y1 = slot_y1 + y_wall;    // 98.35
+    let west_wall = 2.40; // 5-6 perimeters facing the compressor (X 35.90, 2.00 mm clear of compressor)
+    let east_wall = 1.20; // 3 perimeters facing the stationary condenser (X 40.60, 0.90 mm clear)
+    let head_back = 6.00; // full-height solid backing directly behind each C-slot
+    let fin_run = 15.00;  // smooth longitudinal buttress ramp down to the basin floor
+    let lip = 1.30;       // open comb window Y 81.55..95.25 (13.70 mm, 1.65 mm clear of combs)
+
+    let upper_x0 = slot_x0 - west_wall; // 35.90
+    let upper_x1 = slot_x1 + east_wall; // 40.60
     let win_y0 = slot_y0 + lip;         // 81.55
     let win_y1 = slot_y1 - lip;         // 95.25
 
-    let fore_back = g.box_([outer_x0, outer_x1, outer_y0, slot_y0, rail_z0, rail_z1]);
-    let fore_east = g.box_([slot_x1, outer_x1, slot_y0, win_y0, rail_z0, rail_z1]);
-    let fore_west = g.box_([outer_x0, slot_x0, slot_y0, win_y0, rail_z0, rail_z1]);
-    let fore_stop = g.box_([slot_x0, slot_x1, slot_y0, win_y0, rail_z0, stop_z]);
+    let fore_head_y = slot_y0 - head_back;    // 74.25
+    let fore_foot_y = fore_head_y - fin_run;  // 59.25
+    let aft_head_y = slot_y1 + head_back;     // 102.55
+    let aft_foot_y = aft_head_y + fin_run;    // 117.55
 
-    let aft_back = g.box_([outer_x0, outer_x1, slot_y1, outer_y1, rail_z0, rail_z1]);
-    let aft_east = g.box_([slot_x1, outer_x1, win_y1, slot_y1, rail_z0, rail_z1]);
-    let aft_west = g.box_([outer_x0, slot_x0, win_y1, slot_y1, rail_z0, rail_z1]);
-    let aft_stop = g.box_([slot_x0, slot_x1, win_y1, slot_y1, rail_z0, stop_z]);
+    // Streamlined 45-degree lower plinth wings below the compressor drum (Z 15.0) and condenser
+    // underside (Z 9.0): widen from X 35.90..40.60 to X 31.40..44.60 (4.50 mm clear of compressor
+    // base X 26.90; 2.50 mm below compressor drum; 2.00 mm below condenser). Each wing stops
+    // 0.75 mm back from the slot face (fore Y 79.50, clear of the Y 80.0 sump corner; aft Y 97.30)
+    // and finishes its plan taper flush into the spine wall cleanly behind the sloped nose face
+    // so there are no nose notches, sump-rim cracks, or east-ramp water dams.
+    let plinth_x0 = 31.40;
+    let plinth_x1 = 44.60;
+    let west_flare_top_z = 12.50; // emerges at X 35.90, Z 12.50 -> 45° to X 31.40, Z 8.00
+    let east_flare_top_z = 7.00;  // emerges at X 40.60, Z 7.00  -> 45° to X 44.60, Z 3.00
+    let west_flare_bot_z = west_flare_top_z - (upper_x0 - plinth_x0); // 8.00
+    let east_flare_bot_z = east_flare_top_z - (plinth_x1 - upper_x1); // 3.00
+    let embed_x = 0.50; // terminate 45° slopes 0.50 mm inside upper spine to avoid coplanar overlap
+    let plinth_setback = 0.75; // clears fore sump R4 rim (Y 80.0) cleanly
+    let fore_plinth_y = slot_y0 - plinth_setback; // 79.50
+    let aft_plinth_y = slot_y1 + plinth_setback;  // 97.30
+    let west_in_x = upper_x0 + 1.10; // 37.00 (inside spine, clear of slot_x0 38.30)
+    let east_in_x = upper_x1 - 1.00; // 39.60 (inside spine, clear of slot_x1 39.40)
 
-    let rails_raw = g.union(
-        fore_back,
-        &[fore_east, fore_west, fore_stop, aft_back, aft_east, aft_west, aft_stop],
+    let fore_nose_y = |z: f64| fore_head_y - (rail_z1 - z) * fin_run / (rail_z1 - rail_z0);
+    let aft_nose_y = |z: f64| aft_head_y + (rail_z1 - z) * fin_run / (rail_z1 - rail_z0);
+
+    let fore_spine = g.yz_prism(
+        upper_x0,
+        upper_x1,
+        vec![
+            [fore_foot_y, rail_z0],
+            [win_y0, rail_z0],
+            [win_y0, rail_z1],
+            [fore_head_y, rail_z1],
+        ],
+    );
+    let aft_spine = g.yz_prism(
+        upper_x0,
+        upper_x1,
+        vec![
+            [win_y1, rail_z0],
+            [aft_foot_y, rail_z0],
+            [aft_head_y, rail_z1],
+            [win_y1, rail_z1],
+        ],
     );
 
-    // 0.60 mm x 45-degree lead-in chamfers widen the 1.10 x 16.30 mm slot mouth to 2.30 x 17.50 mm
-    // while leaving a flat >= 0.60 mm top land on the 1.20 mm east wall (no knife-edge tip).
+    let west_xz = vec![
+        [plinth_x0, rail_z0],
+        [west_in_x, rail_z0],
+        [west_in_x, west_flare_top_z + embed_x],
+        [upper_x0 + embed_x, west_flare_top_z + embed_x],
+        [plinth_x0, west_flare_bot_z],
+    ];
+    let east_xz = vec![
+        [east_in_x, rail_z0],
+        [plinth_x1, rail_z0],
+        [plinth_x1, east_flare_bot_z],
+        [upper_x1 - embed_x, east_flare_top_z + embed_x],
+        [east_in_x, east_flare_top_z + embed_x],
+    ];
+
+    // Terminate each plan taper slightly behind the nose Y at the wing's embedded top Z so the
+    // embedded top edge stays strictly inside the spine with zero bump on the planar nose face.
+    let fore_west_tip_y = fore_nose_y(west_flare_top_z + embed_x + 0.5);
+    let fore_east_tip_y = fore_nose_y(east_flare_top_z + embed_x + 0.5);
+    let aft_west_tip_y = aft_nose_y(west_flare_top_z + embed_x + 0.5);
+    let aft_east_tip_y = aft_nose_y(east_flare_top_z + embed_x + 0.5);
+
+    let fw_raw = g.xz_prism(fore_west_tip_y - 0.5, fore_plinth_y, west_xz.clone());
+    let fw_plan = g.xy_prism(
+        rail_z0 - 0.5,
+        west_flare_top_z + 1.0,
+        vec![
+            [plinth_x0, fore_plinth_y],
+            [west_in_x, fore_plinth_y],
+            [west_in_x, fore_west_tip_y],
+            [upper_x0, fore_west_tip_y],
+        ],
+    );
+    let fore_west_wing = g.intersect(fw_raw, &[fw_plan]);
+    let fe_raw = g.xz_prism(fore_east_tip_y - 0.5, fore_plinth_y, east_xz.clone());
+    let fe_plan = g.xy_prism(
+        rail_z0 - 0.5,
+        east_flare_top_z + 1.0,
+        vec![
+            [east_in_x, fore_plinth_y],
+            [plinth_x1, fore_plinth_y],
+            [upper_x1, fore_east_tip_y],
+            [east_in_x, fore_east_tip_y],
+        ],
+    );
+    let fore_east_wing = g.intersect(fe_raw, &[fe_plan]);
+    let aw_raw = g.xz_prism(aft_plinth_y, aft_west_tip_y + 0.5, west_xz);
+    let aw_plan = g.xy_prism(
+        rail_z0 - 0.5,
+        west_flare_top_z + 1.0,
+        vec![
+            [plinth_x0, aft_plinth_y],
+            [upper_x0, aft_west_tip_y],
+            [west_in_x, aft_west_tip_y],
+            [west_in_x, aft_plinth_y],
+        ],
+    );
+    let aft_west_wing = g.intersect(aw_raw, &[aw_plan]);
+    let ae_raw = g.xz_prism(aft_plinth_y, aft_east_tip_y + 0.5, east_xz);
+    let ae_plan = g.xy_prism(
+        rail_z0 - 0.5,
+        east_flare_top_z + 1.0,
+        vec![
+            [east_in_x, aft_plinth_y],
+            [east_in_x, aft_east_tip_y],
+            [upper_x1, aft_east_tip_y],
+            [plinth_x1, aft_plinth_y],
+        ],
+    );
+    let aft_east_wing = g.intersect(ae_raw, &[ae_plan]);
+
+    let piers_solid = g.union(
+        fore_spine,
+        &[fore_west_wing, fore_east_wing, aft_spine, aft_west_wing, aft_east_wing],
+    );
+
+    // Cut the 1.10 x 16.30 mm vertical slip slot above the integral 0.30 mm stand-off floor ledges
+    // at stop_z (-2.88), plus a single 45-degree mitered lead-in hopper around the slot mouth
+    // (0.60 mm chamfer at rail_z1, leaving a >= 0.60 mm flat land on the 1.20 mm east lip).
+    let blade_slot = g.box_([slot_x0, slot_x1, slot_y0, slot_y1, stop_z, rail_z1 + 1.0]);
     let bev_h = 0.60;
+    let bev_over = 0.20;
     let bev_z0 = rail_z1 - bev_h;
-    let x_lead = g.xz_prism(
-        outer_y0 - 0.1,
-        outer_y1 + 0.1,
+    let bev_z1 = rail_z1 + bev_over;
+    let bev_out = bev_h + bev_over;
+    let lead_hopper = g.ruled_stack(vec![
         vec![
-            [slot_x0, bev_z0],
-            [slot_x1, bev_z0],
-            [slot_x1 + bev_h, rail_z1 + 0.2],
-            [slot_x0 - bev_h, rail_z1 + 0.2],
+            [slot_x0, slot_y0, bev_z0],
+            [slot_x1, slot_y0, bev_z0],
+            [slot_x1, slot_y1, bev_z0],
+            [slot_x0, slot_y1, bev_z0],
         ],
-    );
-    let y_lead = g.yz_prism(
-        outer_x0 - 0.1,
-        outer_x1 + 0.1,
         vec![
-            [slot_y0, bev_z0],
-            [slot_y1, bev_z0],
-            [slot_y1 + bev_h, rail_z1 + 0.2],
-            [slot_y0 - bev_h, rail_z1 + 0.2],
+            [slot_x0 - bev_out, slot_y0 - bev_out, bev_z1],
+            [slot_x1 + bev_out, slot_y0 - bev_out, bev_z1],
+            [slot_x1 + bev_out, slot_y1 + bev_out, bev_z1],
+            [slot_x0 - bev_out, slot_y1 + bev_out, bev_z1],
         ],
-    );
-    g.cut(rails_raw, &[x_lead, y_lead])
+    ]);
+    g.cut(piers_solid, &[blade_slot, lead_hopper])
 }

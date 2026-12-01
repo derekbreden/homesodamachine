@@ -218,7 +218,7 @@
         },
         "support_on_build_plate_only": {
           "value": "0",
-          "reason": "Allow roots at accessible model landings. Separate breakaway rail supports start on their own cavity floors."
+          "reason": "Allow roots at accessible model landings. Separate continuous floating rail strands start 0.30 mm above their own cavity floors."
         },
         "support_object_xy_distance": {
           "value": "0.5",
@@ -388,13 +388,17 @@
         }
       ],
       "settings": {
+        "support_type": {
+          "value": "tree(auto)",
+          "reason": "Rail cavities use the same continuous single-strand cavity-rooted trees as front-bottom."
+        },
         "tree_support_branch_angle": {
-          "value": "5",
-          "reason": "Keep the bed-rooted branches near their accessible contacts and the rail trees over the cavity floors."
+          "value": "15",
+          "reason": "Separate rail cavity trees into clean individual snap-off pegs under one continuous interface strand (like front-bottom) while keeping the west aft rail tree rooted on its cavity floor clear of the PRV vent passage."
         },
         "support_style": {
           "value": "default",
-          "reason": "Retain the accepted tree treatment rooted on the rail cavity floors while local enforcers cover the accessible handhold mouths and seam lips."
+          "reason": "Match front-bottom's saved Bambu default tree style for single-strand rail cavity removal while local enforcers cover the accessible handhold mouths and seam lips."
         },
         "support_on_build_plate_only": {
           "value": "0",

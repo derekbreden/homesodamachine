@@ -1,0 +1,834 @@
+{
+  "archive": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-bottom-single-strand-rails-mark2/2026-12-01-back-bottom-mark2-da346fa7-textured-pei/2026-12-01-back-bottom-mark2-da346fa7-textured-pei.gcode.3mf",
+  "archive_sha256": "dec32e63e37c2a925c2ddaf56eee94d3b280ca9460811af4cc84ee1d5ef79872",
+  "bead_envelope_plate_mm": [
+    [
+      20.493778000000002,
+      61.335995
+    ],
+    [
+      299.379005,
+      292.202005
+    ]
+  ],
+  "bed_border_mm": 20.0,
+  "bed_margins_mm": {
+    "back": 27.797995000000014,
+    "front": 61.335995,
+    "left": 20.493778000000002,
+    "right": 25.620994999999994
+  },
+  "checks": {
+    "archive": true,
+    "bed_border": true,
+    "fine_and_transition_bands": true,
+    "show_faces_support_free": true,
+    "solid_hosts_sampled": true,
+    "z_trim": true
+  },
+  "emitted_z_trim_mm": [
+    0.0,
+    0.02
+  ],
+  "expected_emitted_textured_trim_mm": 0.02,
+  "fine_and_transition_bands": [],
+  "fine_band_unbacked_roads": [],
+  "fine_band_unbacked_statistics_requested": false,
+  "first_second_layer_stack": {
+    "1901": {
+      "fraction_over_first_layer": 0.9965054662138765,
+      "second_layer_centerline_outside_first_mm": 43.277881022596596,
+      "second_layer_model_bead_area_mm2": 53727.781908708384
+    }
+  },
+  "gcode_md5_matches": true,
+  "layers": 765,
+  "minimum_bed_margin_mm": 20.493778000000002,
+  "pass": true,
+  "project_check": true,
+  "scope": "Commanded paths and bead envelopes from this archive. Support removal, surface finish, fit and strength are physical observations.",
+  "show_face_contacts": [],
+  "show_face_minimum_bead_clearance_mm": null,
+  "solid_host_deposition": [
+    {
+      "minimum_coverage": 0.9959615114482371,
+      "minimum_outline_coverage": 0.9871282527881041,
+      "name": "Cold core M5 head bearing 4",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          28.224990844726562,
+          230.0,
+          0.0010000000000047748
+        ],
+        [
+          43.22499084472656,
+          245.0,
+          8.049999999999997
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9968218850962214,
+          "infill_core_mm2": 142.38000000000002,
+          "outline_coverage": 0.9971964064436183,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 161.40000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9959615114482371,
+          "infill_core_mm2": 142.38000000000002,
+          "outline_coverage": 0.9871282527881041,
+          "print_z_mm": 4.04,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 161.40000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9977823538729605,
+          "infill_core_mm2": 173.60750000000004,
+          "outline_coverage": 0.9979797463175123,
+          "print_z_mm": 7.88,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 195.52000000000004
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          52.5,
+          451.7,
+          -5.999
+        ],
+        [
+          67.5,
+          466.7,
+          2.05
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9959615114482371,
+      "minimum_outline_coverage": 0.9870198265179678,
+      "name": "Cold core M5 head bearing 5",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          28.224990844726562,
+          170.0,
+          0.0010000000000047748
+        ],
+        [
+          43.22499084472656,
+          185.0,
+          8.049999999999997
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9980685489535047,
+          "infill_core_mm2": 142.38000000000002,
+          "outline_coverage": 0.9982961586121437,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 161.40000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9959615114482371,
+          "infill_core_mm2": 142.38000000000002,
+          "outline_coverage": 0.9870198265179678,
+          "print_z_mm": 4.04,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 161.40000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9984447676511672,
+          "infill_core_mm2": 173.60750000000004,
+          "outline_coverage": 0.9984400572831423,
+          "print_z_mm": 7.88,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 195.52000000000004
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -7.5,
+          451.7,
+          -5.999
+        ],
+        [
+          7.5,
+          466.7,
+          2.05
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9959615114482371,
+      "minimum_outline_coverage": 0.9869423791821561,
+      "name": "Cold core M5 head bearing 6",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          28.224990844726562,
+          114.0,
+          0.0010000000000047748
+        ],
+        [
+          43.22499084472656,
+          129.0,
+          8.049999999999997
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.998086107599382,
+          "infill_core_mm2": 142.38000000000002,
+          "outline_coverage": 0.9983116480793061,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 161.40000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9959615114482371,
+          "infill_core_mm2": 142.38000000000002,
+          "outline_coverage": 0.9869423791821561,
+          "print_z_mm": 4.04,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 161.40000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9976671514767507,
+          "infill_core_mm2": 173.60750000000004,
+          "outline_coverage": 0.9978646685761048,
+          "print_z_mm": 7.88,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 195.52000000000004
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -63.5,
+          451.7,
+          -5.999
+        ],
+        [
+          -48.5,
+          466.7,
+          2.05
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9959730353024658,
+      "minimum_outline_coverage": 0.9873915737298637,
+      "name": "Cold core M5 head bearing 7",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          118.62499084472654,
+          254.4,
+          0.0010000000000047748
+        ],
+        [
+          133.62499084472654,
+          269.4,
+          8.049999999999997
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9972680503814085,
+          "infill_core_mm2": 140.92500000000004,
+          "outline_coverage": 0.9976146220570012,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 161.40000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9959730353024658,
+          "infill_core_mm2": 140.92500000000004,
+          "outline_coverage": 0.9873915737298637,
+          "print_z_mm": 4.04,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 161.40000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9977994731132807,
+          "infill_core_mm2": 161.32500000000005,
+          "outline_coverage": 0.9979385202221349,
+          "print_z_mm": 7.88,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 178.27000000000004
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          76.9,
+          361.3,
+          -5.999
+        ],
+        [
+          91.9,
+          376.3,
+          2.05
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9959730353024658,
+      "minimum_outline_coverage": 0.9883983890954151,
+      "name": "Cold core M5 head bearing 8",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          118.62499084472654,
+          85.6,
+          0.0010000000000047748
+        ],
+        [
+          133.62499084472654,
+          100.6,
+          8.049999999999997
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9978712080894092,
+          "infill_core_mm2": 140.92500000000004,
+          "outline_coverage": 0.9981412639405205,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 161.40000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9959730353024658,
+          "infill_core_mm2": 140.92500000000004,
+          "outline_coverage": 0.9883983890954151,
+          "print_z_mm": 4.04,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 161.40000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9974275530760887,
+          "infill_core_mm2": 161.32500000000005,
+          "outline_coverage": 0.9976720704549279,
+          "print_z_mm": 7.88,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 178.27000000000004
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -91.9,
+          361.3,
+          -5.999
+        ],
+        [
+          -76.9,
+          376.3,
+          2.05
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9959584193713489,
+      "minimum_outline_coverage": 0.9869268897149938,
+      "name": "Cold core M5 head bearing 9",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          53.62499084472654,
+          254.4,
+          0.0010000000000047748
+        ],
+        [
+          68.62499084472654,
+          269.4,
+          8.049999999999997
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.998411605866469,
+          "infill_core_mm2": 141.65250000000003,
+          "outline_coverage": 0.9986059479553904,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 161.40000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9959584193713489,
+          "infill_core_mm2": 141.65250000000003,
+          "outline_coverage": 0.9869268897149938,
+          "print_z_mm": 4.04,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 161.40000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.997900813434794,
+          "infill_core_mm2": 161.96750000000003,
+          "outline_coverage": 0.9980927806136759,
+          "print_z_mm": 7.88,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 178.27000000000004
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          76.9,
+          426.3,
+          -5.999
+        ],
+        [
+          91.9,
+          441.3,
+          2.05
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9959760681950548,
+      "minimum_outline_coverage": 0.9871437422552665,
+      "name": "Cold core M5 head bearing 10",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          53.62499084472654,
+          85.6,
+          0.0010000000000047748
+        ],
+        [
+          68.62499084472654,
+          100.6,
+          8.049999999999997
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9987292846931752,
+          "infill_core_mm2": 141.65250000000003,
+          "outline_coverage": 0.9988847583643122,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 161.40000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9959760681950548,
+          "infill_core_mm2": 141.65250000000003,
+          "outline_coverage": 0.9871437422552665,
+          "print_z_mm": 4.04,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 161.40000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9972371000355009,
+          "infill_core_mm2": 161.96750000000003,
+          "outline_coverage": 0.9974897627194704,
+          "print_z_mm": 7.88,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 178.27000000000004
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -91.9,
+          426.3,
+          -5.999
+        ],
+        [
+          -76.9,
+          441.3,
+          2.05
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9914343354168733,
+      "minimum_outline_coverage": 0.9887335526315789,
+      "name": "Y seam knuckle and its wall root +1/29.25",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          275.11499084472655,
+          70.0,
+          34.25
+        ],
+        [
+          294.77399694824214,
+          86.75,
+          81.9
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.275201,
+          "coverage": 0.9914343354168733,
+          "infill_core_mm2": 75.59250000000002,
+          "outline_coverage": 0.9887335526315789,
+          "print_z_mm": 34.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 91.20000000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9932878507649155,
+          "infill_core_mm2": 204.10750000000004,
+          "outline_coverage": 0.9929878551409573,
+          "print_z_mm": 58.28,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 227.46250000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.258632,
+          "coverage": 0.9957783794800128,
+          "infill_core_mm2": 85.86750000000002,
+          "outline_coverage": 0.9959078182209778,
+          "print_z_mm": 81.56,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 104.46750000000002
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -107.5,
+          200.15099389648438,
+          28.25
+        ],
+        [
+          -90.75,
+          219.81,
+          75.9
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.98774272910992,
+      "minimum_outline_coverage": 0.9871462766829524,
+      "name": "Y seam knuckle and its wall root +1/126.304",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          271.37499084472654,
+          70.0,
+          130.30355339059327
+        ],
+        [
+          294.77399694824214,
+          86.75,
+          166.0
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.282517,
+          "coverage": 0.98774272910992,
+          "infill_core_mm2": 56.90500000000001,
+          "outline_coverage": 0.9871462766829524,
+          "print_z_mm": 130.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 76.24250000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9956278541477038,
+          "infill_core_mm2": 321.3525000000001,
+          "outline_coverage": 0.9951466215822306,
+          "print_z_mm": 148.28,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 343.06000000000006
+        },
+        {
+          "bead_radius_inset_mm": 0.275777,
+          "coverage": 0.9956282611761388,
+          "infill_core_mm2": 319.0950000000001,
+          "outline_coverage": 0.9959178695440066,
+          "print_z_mm": 165.8,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 348.4700000000001
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -107.5,
+          200.15099389648438,
+          124.30355339059328
+        ],
+        [
+          -90.75,
+          223.55,
+          160.0
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9924923931737002,
+      "minimum_outline_coverage": 0.9901041666666667,
+      "name": "Y seam knuckle and its wall root -1/29.25",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          275.11499084472655,
+          268.25,
+          34.25
+        ],
+        [
+          294.77399694824214,
+          285.0,
+          81.9
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.2758905,
+          "coverage": 0.9924923931737002,
+          "infill_core_mm2": 75.59000000000002,
+          "outline_coverage": 0.9901041666666667,
+          "print_z_mm": 34.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 91.20000000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9945982361587458,
+          "infill_core_mm2": 204.10000000000005,
+          "outline_coverage": 0.994130771682622,
+          "print_z_mm": 58.28,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 227.45750000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.258632,
+          "coverage": 0.995749264855737,
+          "infill_core_mm2": 85.86750000000002,
+          "outline_coverage": 0.9958838873333812,
+          "print_z_mm": 81.56,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 104.46750000000002
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          90.75,
+          200.15099389648438,
+          28.25
+        ],
+        [
+          107.5,
+          219.81,
+          75.9
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.990159036991477,
+      "minimum_outline_coverage": 0.9890153129816047,
+      "name": "Y seam knuckle and its wall root -1/126.304",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          271.37499084472654,
+          268.25,
+          130.30355339059327
+        ],
+        [
+          294.77399694824214,
+          285.0,
+          166.0
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.282517,
+          "coverage": 0.990159036991477,
+          "infill_core_mm2": 56.90500000000001,
+          "outline_coverage": 0.9890153129816047,
+          "print_z_mm": 130.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 76.24250000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.995495565582698,
+          "infill_core_mm2": 321.3500000000001,
+          "outline_coverage": 0.9952122077770652,
+          "print_z_mm": 148.28,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 343.06000000000006
+        },
+        {
+          "bead_radius_inset_mm": 0.275767,
+          "coverage": 0.9962080258230308,
+          "infill_core_mm2": 319.0950000000001,
+          "outline_coverage": 0.9963196257927511,
+          "print_z_mm": 165.8,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 348.4700000000001
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          90.75,
+          200.15099389648438,
+          124.30355339059328
+        ],
+        [
+          107.5,
+          223.55,
+          160.0
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9940762753838533,
+      "minimum_outline_coverage": 0.9947000138561729,
+      "name": "Z rail, end stop and wall root -1",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          23.62499084472654,
+          70.0,
+          163.0
+        ],
+        [
+          294.77399694824214,
+          87.5,
+          183.7990030517578
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.275782,
+          "coverage": 0.9989411665356658,
+          "infill_core_mm2": 2921.904401261546,
+          "outline_coverage": 0.9966988412258997,
+          "print_z_mm": 163.4,
+          "sampling_step_mm": 0.13776948293162058,
+          "stock_mm2": 3099.0487584390335
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9940762753838533,
+          "infill_core_mm2": 958.0372258152466,
+          "outline_coverage": 0.9947000138561729,
+          "print_z_mm": 173.48,
+          "sampling_step_mm": 0.13776948293162058,
+          "stock_mm2": 1095.8541311474805
+        },
+        {
+          "bead_radius_inset_mm": 0.21,
+          "coverage": 1.0,
+          "infill_core_mm2": 24.75048127712891,
+          "outline_coverage": 0.9982188295165394,
+          "print_z_mm": 183.56,
+          "sampling_step_mm": 0.13776948293162058,
+          "stock_mm2": 74.59309157907715
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -107.5,
+          200.15099389648438,
+          157.0
+        ],
+        [
+          -90.0,
+          471.3,
+          177.7990030517578
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9941885748171575,
+      "minimum_outline_coverage": 0.9948202685145084,
+      "name": "Z rail, end stop and wall root +1",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          23.62499084472654,
+          267.5,
+          163.0
+        ],
+        [
+          294.77399694824214,
+          285.0,
+          183.7990030517578
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.275782,
+          "coverage": 0.9987508560123773,
+          "infill_core_mm2": 2993.3657218201274,
+          "outline_coverage": 0.9966180295667113,
+          "print_z_mm": 163.4,
+          "sampling_step_mm": 0.13776948293162058,
+          "stock_mm2": 3159.691233654085
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9941885748171575,
+          "infill_core_mm2": 960.21997531438,
+          "outline_coverage": 0.9948202685145084,
+          "print_z_mm": 173.48,
+          "sampling_step_mm": 0.13776948293162058,
+          "stock_mm2": 1095.6453464127808
+        },
+        {
+          "bead_radius_inset_mm": 0.21,
+          "coverage": 1.0,
+          "infill_core_mm2": 24.75048127712891,
+          "outline_coverage": 0.9982188295165394,
+          "print_z_mm": 183.56,
+          "sampling_step_mm": 0.13776948293162058,
+          "stock_mm2": 74.59309157907715
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          90.0,
+          200.15099389648438,
+          157.0
+        ],
+        [
+          107.5,
+          471.3,
+          177.7990030517578
+        ]
+      ]
+    }
+  ],
+  "support_roads": 299806,
+  "support_topology": {
+    "1901": {
+      "bed_rooted_bodies": 11,
+      "bodies_without_interface_labels": 2,
+      "explicit_interface_islands": 16,
+      "interface_islands": null,
+      "model_rooted_bodies": 3,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": 4.08,
+      "support_bodies": 14
+    }
+  }
+}

@@ -6,12 +6,12 @@
       ".stl": "64b09206f6137b027b2bde9317e1591dbb3c337beea16bead12d3365ed55bc8a"
     },
     "back-top": {
-      ".step.npz": "d161f26be7d70f4aa613641fcd1f9fa7eecd2daae226fdc0aeeff4f16e2a9529",
+      ".step.npz": "6430f5d395e3b9e0c9d7bcf4470cc9e82b22f32f292fd97bac9d347fe2a184bc",
       ".stl": "a9efa795a8cc2d33a4975f8f3c6eca3cf6ad368c47e34e5b3406871c67186100"
     },
     "front-bottom": {
-      ".step.npz": "1fe6876dfc5aed83540f2e7851f0ccf6810006fef60f2fa55a82b270d1dbcd67",
-      ".stl": "37ec5b336d3986dadac83b5d15c408dad855ebb986ac71e3f64f7db0907c357b"
+      ".step.npz": "2e6bf85f3ed61b30d19b2e64649f52ae121a20191a5ae063be39006b9d844db4",
+      ".stl": "482fe7905e91923c8ecbf5bb826e33d49fbc1a4c459db80d91754cf906df1871"
     },
     "front-top": {
       ".step.npz": "ef8daa9f79c12984938224517cedf83746a648488bb1fc76e4cf040a88f643b3",
@@ -1330,6 +1330,27 @@
         "name": "Condenser host and supporting finger 70.5/153",
         "sparse_infill_density": "100%",
         "sparse_infill_pattern": "zig-zag"
+      },
+      {
+        "applied_source_bounds_mm": [
+          31.0,
+          45.0,
+          59.0,
+          118.0,
+          -6.0,
+          24.5
+        ],
+        "machine_bounds_mm": [
+          31.0,
+          45.0,
+          59.0,
+          118.0,
+          -6.0,
+          24.5
+        ],
+        "name": "Leak-stick sump piers and floor root",
+        "sparse_infill_density": "100%",
+        "sparse_infill_pattern": "zig-zag"
       }
     ],
     "front-top": [
@@ -1802,13 +1823,13 @@
   "producer": "enclosure-print-regions",
   "scope": "Local 100% infill modifiers in existing native material; complete insert hosts, blind caps, pump clamps and their anchors, roots and seam load paths. No load capacity or lifetime qualification.",
   "source_sha256": {
-    "hardware/manifold-layout/above-core.json": "d83d7e1af9ad6d4fc1165297867ef0991fe4d068f385648ae856508bff7385e6",
+    "hardware/manifold-layout/above-core.json": "4d73e30d0e5830506ff7acfe3f5f4802c98981e547f5344965869d5247569f05",
     "hardware/manifold-layout/enclosure-box.json": "69497fd86c4d6bec410c7ad36bf021e61af30f6e8aded3e34d62b13cc9b9e2d0",
     "hardware/manifold-layout/machine-export-physical.numbers.json": "90f9a464b95d19a4de7a9a51a3fd7d6d6bd7b01abe99d64dc01eb0f24b39c0dd",
     "hardware/printed-parts/enclosure/display-cover/mount-dimensions.json": "b809250d2d8518ed084bf03bb7c449a9e3d2df04a6c88ef702f7ad31433a8986",
-    "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json": "fab6466c32c5bcb0219e0663e6be638b6e145814e82b29a504b57f160e6a5bc9",
+    "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json": "99f101b84015ac5873d196ea73383d9bb3722c61f1c7333d8d704e5a2b4b4fe2",
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.print-features.json": "a0a20afcf63e6c82b83bd6ebaa481ba8224fbcd1ff27a7a7e22fdf1cfe348b74",
-    "hardware/printed-parts/enclosure/enclosure/heat-set-review/print_regions.rs": "d56aab9312a239b9767a3fe7d505326abb7cea9727e25e248dfaf53ac5529747",
+    "hardware/printed-parts/enclosure/enclosure/heat-set-review/print_regions.rs": "6bc4e60b1d2da4d0c7883b300d996d6f166d15a7d7d69188bd8cdc90cb5a208a",
     "hardware/printed-parts/enclosure/nameplate/nameplate.numbers.json": "4a6ca57e22a457d1a1d1fa7c22afe7255d744f96b470d85d98a47052abe6ca64"
   },
   "use": "Manual print-preparation specification only. Modifier boxes intersect existing material and add no geometry. applied_source_bounds_mm clips each requested box to the model bounds. Bind a fresh native project and emitted paths to these hashes before production printing; this is not a build gate or a sliced-print result."

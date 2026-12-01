@@ -1,0 +1,757 @@
+{
+  "archive": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-front-bottom-buttressed-piers-mark1/2026-11-30-front-bottom-mark1-fa091ecd-textured-pei/2026-11-30-front-bottom-mark1-fa091ecd-textured-pei.gcode.3mf",
+  "archive_sha256": "64cc91f22bdb7928ad077338b0275bf163abf7d02d831efd750a5d0f3b206750",
+  "bed_type": "Textured PEI Plate",
+  "brim_allowance_mm": 0.0,
+  "connection_key": "H2C",
+  "cooling_recovery": {
+    "added_commanded_motion_seconds": 4948.669463243371,
+    "archive_sha256": "64cc91f22bdb7928ad077338b0275bf163abf7d02d831efd750a5d0f3b206750",
+    "changed": true,
+    "estimate_scope": "Native estimate plus the added constant-feed motion time; acceleration and fan spin-up are not simulated.",
+    "input_archive_sha256": "c2b42ad170ecb612c7c269462e0b743b6804ea53af2ab6ee1d262e21f55e8924",
+    "members": [
+      {
+        "added_commanded_motion_seconds": 4948.669463243371,
+        "changed": true,
+        "input_gcode_sha256": "b2a84735e6ee4bc328a953d9cf3e3bb132b4b16e3b7a6ce0bbd85edd85ee7aaa",
+        "internal_bridges_suppressed": [
+          24824,
+          105071.37343655976,
+          4903.33076037275
+        ],
+        "member": "Metadata/plate_1.gcode",
+        "native_cooled_seed_moves": 8339,
+        "ordinary_model_moves": 4190019,
+        "output_gcode_sha256": "b6f4e716b289d4415cbbbe2bea77be3995509a76343c0d54e0466c4e7a846934",
+        "petgf_slots": [
+          0
+        ],
+        "policy": {
+          "grid_mm": 0.2,
+          "height_mm": 0.8
+        },
+        "recovery_by_feature": {
+          "Bridge": [
+            3914.0,
+            3362.4748333461803,
+            0.0
+          ],
+          "Floating vertical shell": [
+            1341.0,
+            8073.521706395227,
+            490.2422402171412
+          ],
+          "Gap infill": [
+            4.0,
+            25.579999999999963,
+            1.5635400612238874
+          ],
+          "Inner wall": [
+            7943.0,
+            23877.781512310878,
+            1443.4547449821894
+          ],
+          "Internal solid infill": [
+            4883.0,
+            23767.4217097389,
+            1456.3409499737063
+          ],
+          "Outer wall": [
+            18496.0,
+            34577.32048167891,
+            1305.8107549040603
+          ],
+          "Sparse infill": [
+            5793.0,
+            4095.24593553476,
+            251.25723310506532
+          ]
+        },
+        "recovery_fan_percent": [
+          "70"
+        ],
+        "recovery_moves": 42374,
+        "recovery_speed_limit_mm_s": [
+          "15",
+          "15",
+          "15"
+        ],
+        "scope": "The complete centerline lies in a recent native-cooled external bridge or overhang footprint; internal bridges over sparse infill inside the previous layer's outer contour keep part cooling off. Motion coordinates and extrusion words are retained; only local part cooling and bridge/recovery feed rates change.",
+        "speed_limited_moves": 38112
+      }
+    ]
+  },
+  "emitted_textured_trim_mm": 0.02,
+  "estimated_seconds": 92285.86477574336,
+  "gcode_sha256": "b6f4e716b289d4415cbbbe2bea77be3995509a76343c0d54e0466c4e7a846934",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true,
+    "reason": "Every abrasive stock runs on the left hotend (hardware/ledger/tools.md, Which hotends fit an H2C); Mark1's fixed left hardened 0.4 mm carries black PET-GF (tools/bambu-printers.md, Purge and wipe).",
+    "side": "left",
+    "sliced_diameter_mm": 0.4,
+    "sliced_volume_type": "Standard"
+  },
+  "objects": [
+    {
+      "build_rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "closed": {
+        "bodies": 1,
+        "boundary_edges": 0,
+        "closed_oriented_single_body": true,
+        "edges": 381300,
+        "inconsistent_edges": 0,
+        "nonmanifold_edges": 0
+      },
+      "facets": 254200,
+      "features": [],
+      "fins": [],
+      "identify_id": 1901,
+      "model_bed_margin_mm": 52.0,
+      "modifiers": [
+        {
+          "name": "Cold core M5 head bearing 1",
+          "plate_bounds_mm": [
+            [
+              215.0,
+              230.9999984741211,
+              0.0010000000000047748
+            ],
+            [
+              230.0,
+              245.9999984741211,
+              8.049999999999997
+            ]
+          ],
+          "source_bounds_mm": [
+            [
+              52.5,
+              180.9,
+              -5.999
+            ],
+            [
+              67.5,
+              195.9,
+              2.05
+            ]
+          ],
+          "sparse_infill_density": "100%"
+        },
+        {
+          "name": "Cold core M5 head bearing 2",
+          "plate_bounds_mm": [
+            [
+              155.0,
+              230.9999984741211,
+              0.0010000000000047748
+            ],
+            [
+              170.0,
+              245.9999984741211,
+              8.049999999999997
+            ]
+          ],
+          "source_bounds_mm": [
+            [
+              -7.5,
+              180.9,
+              -5.999
+            ],
+            [
+              7.5,
+              195.9,
+              2.05
+            ]
+          ],
+          "sparse_infill_density": "100%"
+        },
+        {
+          "name": "Cold core M5 head bearing 3",
+          "plate_bounds_mm": [
+            [
+              95.0,
+              230.9999984741211,
+              0.0010000000000047748
+            ],
+            [
+              110.0,
+              245.9999984741211,
+              8.049999999999997
+            ]
+          ],
+          "source_bounds_mm": [
+            [
+              -67.5,
+              180.9,
+              -5.999
+            ],
+            [
+              -52.5,
+              195.9,
+              2.05
+            ]
+          ],
+          "sparse_infill_density": "100%"
+        },
+        {
+          "name": "Y seam knuckle and its wall root +1/61.4536",
+          "plate_bounds_mm": [
+            [
+              55.0,
+              247.0999984741211,
+              46.24
+            ],
+            [
+              71.75,
+              267.89900152587893,
+              142.7
+            ]
+          ],
+          "source_bounds_mm": [
+            [
+              -107.5,
+              197.0,
+              40.24
+            ],
+            [
+              -90.75,
+              217.7990030517578,
+              136.7
+            ]
+          ],
+          "sparse_infill_density": "100%"
+        },
+        {
+          "name": "Y seam knuckle and its wall root -1/61.4536",
+          "plate_bounds_mm": [
+            [
+              253.25,
+              247.0999984741211,
+              46.24
+            ],
+            [
+              270.0,
+              267.89900152587893,
+              142.7
+            ]
+          ],
+          "source_bounds_mm": [
+            [
+              90.75,
+              197.0,
+              40.24
+            ],
+            [
+              107.5,
+              217.7990030517578,
+              136.7
+            ]
+          ],
+          "sparse_infill_density": "100%"
+        },
+        {
+          "name": "Z rail, end stop and wall root -1",
+          "plate_bounds_mm": [
+            [
+              55.0,
+              55.099998474121094,
+              163.0
+            ],
+            [
+              72.5,
+              250.0999984741211,
+              180.7990030517578
+            ]
+          ],
+          "source_bounds_mm": [
+            [
+              -107.5,
+              5.0,
+              157.0
+            ],
+            [
+              -90.0,
+              200.0,
+              174.7990030517578
+            ]
+          ],
+          "sparse_infill_density": "100%"
+        },
+        {
+          "name": "Z rail, end stop and wall root +1",
+          "plate_bounds_mm": [
+            [
+              252.5,
+              55.099998474121094,
+              163.0
+            ],
+            [
+              270.0,
+              250.0999984741211,
+              180.7990030517578
+            ]
+          ],
+          "source_bounds_mm": [
+            [
+              90.0,
+              5.0,
+              157.0
+            ],
+            [
+              107.5,
+              200.0,
+              174.7990030517578
+            ]
+          ],
+          "sparse_infill_density": "100%"
+        },
+        {
+          "name": "Compressor post and floor -54.6003/25.5",
+          "plate_bounds_mm": [
+            [
+              102.09969154037536,
+              69.7999984741211,
+              0.0010000000000047748
+            ],
+            [
+              113.69969154037535,
+              81.39999847412109,
+              20.599999999999994
+            ]
+          ],
+          "source_bounds_mm": [
+            [
+              -60.40030845962464,
+              19.7,
+              -5.999
+            ],
+            [
+              -48.800308459624645,
+              31.3,
+              14.6
+            ]
+          ],
+          "sparse_infill_density": "100%"
+        },
+        {
+          "name": "Compressor post and floor -54.6003/156.5",
+          "plate_bounds_mm": [
+            [
+              102.09969154037536,
+              200.79999847412108,
+              0.0010000000000047748
+            ],
+            [
+              113.69969154037535,
+              212.3999984741211,
+              20.599999999999994
+            ]
+          ],
+          "source_bounds_mm": [
+            [
+              -60.40030845962464,
+              150.7,
+              -5.999
+            ],
+            [
+              -48.800308459624645,
+              162.3,
+              14.6
+            ]
+          ],
+          "sparse_infill_density": "100%"
+        },
+        {
+          "name": "Compressor post and floor 12.3997/25.5",
+          "plate_bounds_mm": [
+            [
+              169.09969154037535,
+              69.7999984741211,
+              0.0010000000000047748
+            ],
+            [
+              180.69969154037537,
+              81.39999847412109,
+              20.599999999999994
+            ]
+          ],
+          "source_bounds_mm": [
+            [
+              6.599691540375357,
+              19.7,
+              -5.999
+            ],
+            [
+              18.19969154037536,
+              31.3,
+              14.6
+            ]
+          ],
+          "sparse_infill_density": "100%"
+        },
+        {
+          "name": "Compressor post and floor 12.3997/156.5",
+          "plate_bounds_mm": [
+            [
+              169.09969154037535,
+              200.79999847412108,
+              0.0010000000000047748
+            ],
+            [
+              180.69969154037537,
+              212.3999984741211,
+              20.599999999999994
+            ]
+          ],
+          "source_bounds_mm": [
+            [
+              6.599691540375357,
+              150.7,
+              -5.999
+            ],
+            [
+              18.19969154037536,
+              162.3,
+              14.6
+            ]
+          ],
+          "sparse_infill_density": "100%"
+        },
+        {
+          "name": "Condenser host and supporting finger 70.5/153",
+          "plate_bounds_mm": [
+            [
+              228.0,
+              198.0999984741211,
+              0.0010000000000047748
+            ],
+            [
+              238.0,
+              208.0999984741211,
+              15.0
+            ]
+          ],
+          "source_bounds_mm": [
+            [
+              65.5,
+              148.0,
+              -5.999
+            ],
+            [
+              75.5,
+              158.0,
+              9.0
+            ]
+          ],
+          "sparse_infill_density": "100%"
+        },
+        {
+          "name": "Condenser host and supporting finger 70.5/153",
+          "plate_bounds_mm": [
+            [
+              228.0,
+              198.0999984741211,
+              0.0010000000000047748
+            ],
+            [
+              238.0,
+              208.0999984741211,
+              151.6
+            ]
+          ],
+          "source_bounds_mm": [
+            [
+              65.5,
+              148.0,
+              -5.999
+            ],
+            [
+              75.5,
+              158.0,
+              145.6
+            ]
+          ],
+          "sparse_infill_density": "100%"
+        },
+        {
+          "name": "Leak-stick sump piers and floor root",
+          "plate_bounds_mm": [
+            [
+              193.5,
+              109.0999984741211,
+              0.0010000000000047748
+            ],
+            [
+              207.5,
+              168.0999984741211,
+              30.5
+            ]
+          ],
+          "source_bounds_mm": [
+            [
+              31.0,
+              59.0,
+              -5.999
+            ],
+            [
+              45.0,
+              118.0,
+              24.5
+            ]
+          ],
+          "sparse_infill_density": "100%"
+        }
+      ],
+      "name": "enclosure-front-bottom",
+      "object_id": 2,
+      "object_settings": {},
+      "plate_bounds_mm": [
+        [
+          52.0,
+          52.099998474121094,
+          0.0
+        ],
+        [
+          273.0,
+          267.9000015258789,
+          180.8000030517578
+        ]
+      ],
+      "pose": null,
+      "pose_rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "ranges": [],
+      "regions": {
+        "part_process_overrides": null,
+        "record": "hardware/printed-parts/enclosure/enclosure/heat-set-review/print-regions.json",
+        "record_sha256": "2bf8953b5ac8963289d922feaadf4c37cbdcc1733a70d91613b2a9d03e3e3538"
+      },
+      "ribbons": [],
+      "seam_enforcer": null,
+      "source_center_mm": [
+        0.0,
+        109.9000015258789,
+        84.4000015258789
+      ],
+      "step_sha256": null,
+      "stl": "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl",
+      "stl_sha256": "482fe7905e91923c8ecbf5bb826e33d49fbc1a4c459db80d91754cf906df1871",
+      "support_free_regions": [],
+      "translation_mm": [
+        162.5,
+        160.0,
+        90.4000015258789
+      ],
+      "verify_spans": [],
+      "yaw_degrees": 0.0
+    }
+  ],
+  "pause": null,
+  "piece": "front-bottom",
+  "plate_border_mm": 20.0,
+  "plate_offset_mm": null,
+  "prepared_utc": "2026-12-01T05:53:37+00:00",
+  "printer": "Mark1",
+  "profile": "hardware/printed-parts/petgf.profile.json",
+  "profile_changes": {
+    "machine_start_gcode": {
+      "from_sha256": "3cc9e41520dbf5622d6f9a96bce734db9d11b0b48b49f2abec047a6e01dc6a92",
+      "requested_z_trim_mm": 0.04,
+      "to_sha256": "b09bc598f2ed7c29dceb227188593905dfc663f0391b98ff708ef00e7ce01bee"
+    },
+    "petgf_support_recipe": {
+      "members": {},
+      "profile": "hardware/printed-parts/petgf.profile.json",
+      "sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51"
+    },
+    "print_compatible_printers": {
+      "from": [
+        "Bambu Lab H2C 0.4 nozzle"
+      ],
+      "to": [
+        "Bambu Lab H2C 0.4 nozzle",
+        "Bambu Lab H2C 0.4 Standard +0.04 Z trim"
+      ]
+    },
+    "printer_settings_id": {
+      "from": "Bambu Lab H2C 0.4 nozzle 04 first layer by agent",
+      "to": "Bambu Lab H2C 0.4 Standard +0.04 Z trim"
+    }
+  },
+  "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
+  "project": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-front-bottom-buttressed-piers-mark1/2026-11-30-front-bottom-mark1-fa091ecd-textured-pei/2026-11-30-front-bottom-mark1-fa091ecd-textured-pei.3mf",
+  "project_sha256": "7244e0929740419dfc76a962db98baf977debac7a4701d343a6775e3e5a406af",
+  "requested_z_trim_mm": 0.04,
+  "settings_changes": {
+    "curr_bed_type": {
+      "from": "Textured PEI Plate",
+      "reason": "Plate selected on the command line.",
+      "to": "Textured PEI Plate"
+    },
+    "extruder_ams_count": {
+      "from": [
+        "1#0|4#1",
+        "1#0|4#0"
+      ],
+      "reason": "Single external black PET-GF spool on the fixed left nozzle for model, support and interface.",
+      "to": [
+        "1#0|4#0",
+        "1#0|4#0"
+      ]
+    },
+    "filament_colour": {
+      "from": [
+        "#000000"
+      ],
+      "reason": "Mark1's loaded black PET-GF colour reading.",
+      "to": [
+        "#000000"
+      ]
+    },
+    "flush_into_support": {
+      "from": "1",
+      "reason": "Single external black PET-GF spool on the fixed left nozzle for model, support and interface.",
+      "to": "0"
+    },
+    "requested_z_trim_mm": {
+      "from": 0.1,
+      "reason": "A large contact area on the print bed calls for the lower PET-GF trim on textured PEI.",
+      "to": 0.04
+    },
+    "support_filament": {
+      "from": "0",
+      "reason": "Single external black PET-GF spool on the fixed left nozzle for model, support and interface.",
+      "to": "1"
+    },
+    "support_interface_filament": {
+      "from": "0",
+      "reason": "Single external black PET-GF spool on the fixed left nozzle for model, support and interface.",
+      "to": "1"
+    },
+    "support_on_build_plate_only": {
+      "from": "0",
+      "reason": "Rail trees start on their own cavity floor.",
+      "to": "0"
+    },
+    "support_style": {
+      "from": "default",
+      "reason": "Use the saved Bambu tree style for the rail cavities.",
+      "to": "default"
+    },
+    "support_type": {
+      "from": "tree(auto)",
+      "reason": "Rail cavities retain the locally rooted trees Derek reports are easy to remove.",
+      "to": "tree(auto)"
+    },
+    "top_shell_layers": {
+      "from": "4",
+      "reason": "Thicken the PET-GF15 top skin over the 15% gyroid floor by +0.96 mm (8 x 0.24 mm = 1.92 mm vs the 4-layer / 1.0 mm baseline) to seal the monolithic front-bay drainage basin and sump without switching to full-thickness solid infill.",
+      "to": "8"
+    },
+    "top_shell_thickness": {
+      "from": "1",
+      "reason": "Pair with 8 top shell layers (~1.92 mm solid skin over 15% gyroid infill) across the sloped drainage basin and sump floor.",
+      "to": "1.9"
+    },
+    "tree_support_branch_angle": {
+      "from": "45",
+      "reason": "Keep the rail branches above the cavity floor instead of routing down outside the flank.",
+      "to": "20"
+    }
+  },
+  "settings_sha256": "16e039be34f1f41a68602f2ec8f53d03ed0c9701edf599ee25fcb382a655a417",
+  "show_faces": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-front-bottom-buttressed-piers-mark1/2026-11-30-front-bottom-mark1-fa091ecd-textured-pei/show-faces.npz",
+  "sliced": true,
+  "slicer_warnings": [],
+  "spec": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+  "spec_sha256": "cc90b487af15606899395e04dcbb7bc7aa81f2c2234e4c213656277077efcb52",
+  "submitted": false,
+  "tool_sha256": {
+    "hardware/printed-parts/enclosure/trial-preparation/prepare.rs": "eefa49bc387e01a10585c5ee4c561722975d441ce7f8c96af8bec64a7bd7020c",
+    "tools/hsm/print-prep/src/approaches.rs": "5bf7b4ba8fdbf626534a9f95d048f34cd06b15e9b8eb078d498cec468fccbe29",
+    "tools/hsm/print-prep/src/audit.rs": "fd3baaabf50277261cdb4e4e472dbd242e7ce8199beb40b9b2a8f4dd8091220d",
+    "tools/hsm/print-prep/src/base_foundation.rs": "dc54df99d1bbd512b50a7261db9f85d4b43fb6513432ab872146ac4a4acf8edf",
+    "tools/hsm/print-prep/src/cooling.rs": "e56accc63143f90c84cbb2f566664500884cd71201238552b104ee18cfaf6a33",
+    "tools/hsm/print-prep/src/course_field.rs": "bc81cf55189faea828141e3ad56bc43fd5112511ff67dbe8da5e070893990b57",
+    "tools/hsm/print-prep/src/derive.rs": "32feb840389e4e7010e4b52075a95f9a53bd5d7d69e7604e6b4763032c0338df",
+    "tools/hsm/print-prep/src/faucet.rs": "39fc4ae61ebccda26039e9a5c3d09c8e91b7c028f1a886eecd51446bdff74f75",
+    "tools/hsm/print-prep/src/faucet_contact.rs": "4d9723455214bc90329f3c61f858758259a305cca925003ba96314f1c3f7844f",
+    "tools/hsm/print-prep/src/faucet_plate.rs": "5c2255971377893cbb937966d92528d7ed85cf79499e0bca9eaba089c3cd50a8",
+    "tools/hsm/print-prep/src/faucet_recesses.rs": "67436872fcf6315d00d01dea42322d3c59448c82884e5b5dc010e4c08a51dd9c",
+    "tools/hsm/print-prep/src/feed_cap.rs": "e2b3652363fea2dc8436cc373fe125b6d583aaeb8378974e8986cbac88561f18",
+    "tools/hsm/print-prep/src/filled_base.rs": "5e4012e59975694f8d51dabdf9704d160ca44d8c55d34c211d07a8929e6c9cf8",
+    "tools/hsm/print-prep/src/foundation_sequence.rs": "97541500add2abceef652ef7a4e1d9683234a794dc6a44093cce53a1a3374731",
+    "tools/hsm/print-prep/src/gcode.rs": "9a5a30091e2c5f5017124013a6a577531e0e17c92c3c4dd4c03f5a6baa29ef90",
+    "tools/hsm/print-prep/src/head_map.rs": "f05abcd30e5f7ecd3035e69a0cd2fadd504f0632e4453cb494734ed6f6155853",
+    "tools/hsm/print-prep/src/head_replay.rs": "55c91c184e3e4d73d9b8b15a01baa9cb99a7dd357e31c9336d1ac2a5a40cb0c0",
+    "tools/hsm/print-prep/src/ids.rs": "ecd56bf93b5c1f08b1b8d6f36d983d5a18e1b123c138f5a9884b7fe2f786fbec",
+    "tools/hsm/print-prep/src/lib.rs": "3b7352c81877ee7998807230975c9354fd903f5a8b818baf2a8560b6017d07a1",
+    "tools/hsm/print-prep/src/mesh.rs": "47a9d52e10d0c8cae37eebe42f224480dba51fbe8f743e0ddb8f3d993ccdba65",
+    "tools/hsm/print-prep/src/motion.rs": "27fde46e9a2956e24be849c723dd2b81a922f15dd960362607e959e4b4b47bde",
+    "tools/hsm/print-prep/src/npz.rs": "23c7d5acbe636050d8e095f83943186709027f75b7e01623652c8d235baead21",
+    "tools/hsm/print-prep/src/plate_picture.rs": "a00385d94945c24e54605584f5de54dbd488a776de0bb24858426283c47c0345",
+    "tools/hsm/print-prep/src/plate_rings.rs": "097d6b48ead23ae4c40f59c880cf14bd3d617e9244aac3a4dcc05f9a2b50cca2",
+    "tools/hsm/print-prep/src/plate_sequence.rs": "054606df22b5ceb4d7fb922742019854a390f960e1b72671b2615b31cc4eb1a4",
+    "tools/hsm/print-prep/src/preset.rs": "8897253423900e99f4df09890a747ce633abc4a1c2b3ab73a6119183d3444770",
+    "tools/hsm/print-prep/src/profile.rs": "205384a98e03cfc79498fd1011d300a8b170452593cdf78f4d1a4cc9a91bf7f9",
+    "tools/hsm/print-prep/src/project.rs": "4fcd588d4704c42a82eda45074181419ea47a2b6918131729a3ad952991f54f9",
+    "tools/hsm/print-prep/src/refresh.rs": "2981218c8a9b5e5ff6ad3500644b7d34ee8705e2cb648e1229d39dccbdb8946c",
+    "tools/hsm/print-prep/src/review.rs": "0e985ef76e2bdbcf44f463c9a3bb4aa52441cb04c5c96f440abb3bf643c4ae55",
+    "tools/hsm/print-prep/src/seam.rs": "930c755a49513182a66e1acedac5df2ef7ef319fb47e84325dccf5012253685f",
+    "tools/hsm/print-prep/src/slice.rs": "6edbd05ee86cc7d5ab70b28a2f353ee482ee129eb3f70d7a470b72de8eab0c6a",
+    "tools/hsm/print-prep/src/sloped_courses.rs": "4d0bc66757be4465463b837bb151a0cc2524890173637017a1cbbafad217e0f6",
+    "tools/hsm/print-prep/src/stretch_cooling.rs": "2e68af6908e25fa12b29df744991546e86ed7102a6b61b317577fde59ac0c26b",
+    "tools/hsm/print-prep/src/support_stock.rs": "b7204641427a48146fb13bfc10919f31bc5006952e4e27785b8e588bfffb88a8",
+    "tools/hsm/print-prep/src/tip_audit.rs": "2957f4a44e8d73f4497b2f6aaf874c2354a017e5ffd5142ff6ffcf20ad0c2d09",
+    "tools/hsm/print-prep/src/tip_courses.rs": "98f53ebfa27d80347db52c22a261585b29abc14b9a9f21b8754b7a0bceae173c",
+    "tools/hsm/print-prep/src/tip_foundation.rs": "4d9b5630a162877506c0df5b6d4cabcbffa8734a32c20db95e89148973e84f4f",
+    "tools/hsm/print-prep/src/tip_supports.rs": "d9c7bd831f4d23324b76131bcba1c3af3c9f392696b5bb1721bcfdfcaf6a6216",
+    "tools/hsm/print-prep/src/tip_warp.rs": "675aae67e5d36ddfdf6c52a572e09f523ba6eca5956a9903ad5c03396f912a23",
+    "tools/hsm/print-prep/src/trial_archive.rs": "0cc8dd5c1a459619ea652a46d216e94a2b8a24caf668e5c2d914b0070ac5271e",
+    "tools/hsm/print-prep/src/xml.rs": "6223880bf228c5c0092df6b2f3728fd792bff174ac3ef243e7d81d659f223407"
+  },
+  "usable_plate_mm": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      325.0,
+      320.0
+    ]
+  ]
+}

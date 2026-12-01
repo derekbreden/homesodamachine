@@ -29,8 +29,8 @@
     "scope": "machine",
     "material": "HSM-0078",
     "filament": "PET-GF",
-    "detail": "Mark1 \u00b7 PET-GF \u00b7 monolithic front-bay drainage basin with thickened 1.92 mm top shell and integral leak-stick C-rails",
-    "download": "/print-archive/ba00b38437618df656b30c582a5c7f2fb3e44298/enclosure-front-bottom.3mf",
+    "detail": "Mark1 \u00b7 PET-GF \u00b7 monolithic front-bay drainage basin with thickened 1.92 mm top shell and 100%-solid buttressed leak-stick piers",
+    "download": "/print-archive/0c41881f5c5f8d67332f8a483a1a1a7347280e54/enclosure-front-bottom.3mf",
     "thumbnail": "/parts/plates/front-bottom.webp",
     "href": "/parts#material:HSM-0078?view=print",
     "parts": [
@@ -47,9 +47,9 @@
     "material": "HSM-0081",
     "filament": "PET-GF",
     "thumbnail": "/parts/plates/back-top.webp",
-    "detail": "Mark1 \u00b7 PET-GF \u00b7 four equipment receivers, six floor-rooted WAGO trees, sloped funnel seats and chamfered label channels",
+    "detail": "Mark1 \u00b7 PET-GF \u00b7 four equipment receivers, six floor-rooted WAGO trees, single-strand floating rail supports, sloped funnel seats and chamfered label channels",
     "href": "/parts#material:HSM-0081?view=print",
-    "download": "/print-archive/23fcf2f7ff746e4a08871f3b63689cd78a6d6208/enclosure-back-top-mark1.3mf",
+    "download": "/print-archive/91d10c091a254c6f11d32dd849fc65bea2d564f5/enclosure-back-top-mark1.3mf",
     "parts": [
       {
         "label": "Enclosure back top",
@@ -70,8 +70,8 @@
     "scope": "machine",
     "material": "HSM-0080",
     "filament": "PET-GF",
-    "detail": "Seven printed cold-core counterbores \u00b7 Mark2",
-    "download": "/print-archive/7f6012497b2e84147a040f54ae4990731c43d481/enclosure-back-bottom.3mf",
+    "detail": "Seven printed cold-core counterbores and single-strand rail cavity supports \u00b7 Mark2",
+    "download": "/print-archive/9d84224ef48b76109584810143aa1e0b75abf47f/enclosure-back-bottom.3mf",
     "thumbnail": "/parts/plates/back-bottom.webp",
     "href": "/parts#material:HSM-0080?view=print",
     "parts": [

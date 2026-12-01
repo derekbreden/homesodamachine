@@ -792,6 +792,10 @@ fn prepare(root: &Path, name: &str, printer: Option<&str>, bed_override: Option<
                 stock_record["interface_top_depth_mm"] = json!(back_top_print_supports::POCKET_INTERFACE_THICKNESS);
                 stock_record["contact_gap_mm"] = json!(back_top_print_supports::POCKET_RELEASE_GAP);
                 stock_record["floor_gap_mm"] = json!(back_top_print_supports::POCKET_RELEASE_GAP);
+            } else if f.record["shape"] == "rail_strips" {
+                stock_record["shape"] = f.record["shape"].clone();
+                stock_record["interface_top_depth_mm"] = json!(back_top_print_supports::RAIL_INTERFACE_THICKNESS);
+                stock_record["floor_gap_mm"] = json!(back_top_print_supports::RAIL_FLOOR_GAP);
             }
             record.as_object_mut().unwrap().entry("removable_support_stock").or_insert(json!([])).as_array_mut().unwrap().push(stock_record);
         }

@@ -195,6 +195,8 @@ fn main() -> Result<()> {
         regions.add("front-bottom", &format!("Condenser host and supporting finger {}/{}", g(x), g(y)),
                     [x - CONDENSER_HALF, x + CONDENSER_HALF, y - CONDENSER_HALF, y + CONDENSER_HALF, b.outer[4], tip]);
     }
+    regions.add("front-bottom", "Leak-stick sump piers and floor root",
+                [31.0, 45.0, 59.0, 118.0, b.outer[4], 24.5]);
 
     // The flange retainers and local insert posts carry their clamp loads in reinforced stock.
     let mut meshes = Map::new();

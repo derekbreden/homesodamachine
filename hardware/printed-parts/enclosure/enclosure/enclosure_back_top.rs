@@ -167,7 +167,8 @@ fn print_features(dir: &Path, b: &spec::Box) -> Result<()> {
     }
     let rail_contact = b.splits[1] + shell::HOOK_FOOT;
     let rail_floor = b.splits[1] + shell::Z_RISE + shell::slide_slip();
-    // Follow the complete bearing, breaking only at the vent's actual open passage.
+    // Follow the complete bearing with one continuous floating strand per span, breaking only at
+    // the vent's actual open passage.
     for run in hsm_enclosure_quadrants::rails::z_rail_runs(&b.inner, b.y_joint, quadrant::Y::Back) {
         let mut spans = vec![[run.y1 + shell::RAIL_STOP_LEN, run.y0]];
         if run.sx > 0.0 {
@@ -192,7 +193,7 @@ fn print_features(dir: &Path, b: &spec::Box) -> Result<()> {
                 "shape":"rail_strips","center_x_mm":alignment.support_root_x(run.sx),
                 "cap_span_x_mm":[wall_edge.min(foot),wall_edge.max(foot)],
                 "span_y_mm":span,"contact_source_z_mm":rail_contact,"root_source_z_mm":rail_floor,
-                "reason":"Split removable caps cover the complete bearing between its stop and rear end, leaving the vent passage open. They root on their own cavity floor and pull inward through the sliding lane after the necks are severed."}));
+                "reason":"One continuous floating hollow strand covers the complete bearing between its stop and rear end, leaving the vent passage and alignment groove open. It floats 0.30 mm above the cavity floor and 0.24 mm below the rail bearing so the whole span pulls out in one piece."}));
         }
     }
     let wall = &layout::layout().rear_wall;
