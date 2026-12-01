@@ -1,0 +1,31 @@
+{
+  "purpose": "Print the updated cold-core-pour-rails pair (HSM-0586 left, HSM-0587 right) with four full-depth tapered carbonator hold-down legs on Mark2.",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "printer_task_id": "1510860448",
+  "submitted_name": "2026-12-01-cold-core-pour-rails-mark2-c73ddf80.gcode.3mf",
+  "accepted_at": "2026-12-01T17:45:13+00:00",
+  "previous_job_id": "1508822033",
+  "firmware_state_at_launch": "RUNNING",
+  "firmware_total_layers": 259,
+  "mc_remaining_time_min": 201,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [],
+  "launch_receipt": ".cache/printer-control/Mark2-1510860448-launch.json",
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.1,
+  "emitted_z_trim_commands_mm": [
+    0.0,
+    0.08
+  ],
+  "archive_sha256": "9acc74321deaeadbf754636a6c4b5233391ad82b25981a277ba5ffa6c4c91424",
+  "gcode_sha256": "b1125e3cddd8266f3e45f0fb54d4d20de454a0418cb6fcff301121f32a1cd43d"
+}
