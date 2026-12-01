@@ -53,6 +53,18 @@ to find them before Derek does.
 Once the publish is live, record the change from that snapshot: the view that shows it, before
 and after, as [`changes/README.md`](../../changes/README.md) describes.
 
+## Before and after a print starts
+
+Before a print starts, aim for a final draft ready to ship to customers, not a
+rough trial: finish known fixes and audit the slice first. Sessions whose work
+meets in one part do not hold or freeze for an unstarted slice — keep landing
+work in whatever order it finishes so the next slice picks it up.
+
+Once a print has started or finished, its job is to teach us something. Never
+treat a running or recent print as sunk cost, never freeze `main` to stay
+matched to what is on the bed, and never recommend a compromised workaround to
+save filament or avoid reprinting.
+
 ## Feature junctions and fewer edges
 
 Fewer edges takes priority over thicker material. Prefer broad continuous faces
