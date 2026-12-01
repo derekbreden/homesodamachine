@@ -4865,9 +4865,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step": {
-      "commit": "7e99b842d62a3d85245f3fa57d95cc4cac3e982f",
-      "inputs": "d276bdd5205f05671d9e4e09520f02dc4038a9be4f0bc15f0f833ba35c99fde3",
-      "unproven": true
+      "commit": "8b00e954eddc70513a8d5ddad957fc6f465bc5c6",
+      "inputs": "d276bdd5205f05671d9e4e09520f02dc4038a9be4f0bc15f0f833ba35c99fde3"
     },
     "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.mesh": {
       "commit": "ba4eb1376c77e1e7f79082a4f201d6bb98f0da59",
@@ -4875,9 +4874,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl": {
-      "commit": "7e99b842d62a3d85245f3fa57d95cc4cac3e982f",
-      "inputs": "d276bdd5205f05671d9e4e09520f02dc4038a9be4f0bc15f0f833ba35c99fde3",
-      "unproven": true
+      "commit": "8b00e954eddc70513a8d5ddad957fc6f465bc5c6",
+      "inputs": "d276bdd5205f05671d9e4e09520f02dc4038a9be4f0bc15f0f833ba35c99fde3"
     },
     "hardware/printed-parts/cold-core/foam-cap/pump-snap-cap.step": {
       "commit": "1160260bf46e571825d3b386d91bd7d2dc7cca68",
@@ -4895,7 +4893,8 @@
     },
     "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.step": {
       "commit": "8f3bbabc89f455b86b6a9e8b65388d99a187c9ea",
-      "inputs": "d04b93222fde43a46a7806aa3dcec3b462a8d07921de94193b6eae7d92fd920b"
+      "inputs": "d04b93222fde43a46a7806aa3dcec3b462a8d07921de94193b6eae7d92fd920b",
+      "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.step.mesh": {
       "commit": "8fd8de5c25a20821e17c44c427d25e3696dd35ab",
@@ -4904,7 +4903,8 @@
     },
     "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.stl": {
       "commit": "8f3bbabc89f455b86b6a9e8b65388d99a187c9ea",
-      "inputs": "d04b93222fde43a46a7806aa3dcec3b462a8d07921de94193b6eae7d92fd920b"
+      "inputs": "d04b93222fde43a46a7806aa3dcec3b462a8d07921de94193b6eae7d92fd920b",
+      "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step": {
       "commit": "3ecc97b05bc557a2ae6d0e4cfa53ebda5974d980",
