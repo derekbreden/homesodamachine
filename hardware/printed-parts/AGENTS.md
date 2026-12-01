@@ -42,8 +42,7 @@ piece you changed and fix what it flags while Derek is already looking:
     tools/run -- tools/hsm/target/release/geometry-lint <piece>.stl
 
 The [native review command](../../tools/hsm/mesh-review/README.md) reads the saved print mesh
-and optional exact-facet source binding; it starts no geometry build. Read every line of
-`geometry-lint` output (never truncated) before reporting a piece clean.
+and optional exact-facet source binding; it starts no geometry build.
 
 Findings print as pick text: paste one into the model viewer's Find box, or feed it to `hsm-pick read`.
 Answers live in `lint-answers/`, at each piece's own path; its AGENTS.md says when a finding is

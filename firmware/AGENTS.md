@@ -7,10 +7,8 @@ The [firmware map](README.md) documents the main board, 4.3" enclosure display,
 
 - Check connected bench hardware via `/dev/cu.usbserial-*` or `hsm-peripheral boards`.
 - Flash changed boards over the [bench path](README.md#the-bench-path) (`hsm-peripheral ota self`,
-  `faucet`, `enclosure`) and exercise each changed flow live over
-  [`hsm-peripheral console-session`](README.md#the-bench-from-the-shell) — checking board
-  versions or one screen does not verify other flows; list any changed flow not exercised on
-  hardware.
+  `faucet`, `enclosure`) and exercise the changed behavior live over
+  [`hsm-peripheral console-session`](README.md#the-bench-from-the-shell).
 - For changes visible on the 4.3" enclosure display (`src_front/` or notices), photograph
   affected screens with [`tools/panelcam.sh shot front`](../tools/panelcam.sh), inspect
   `.panelcam/front.panel.png`, clear any test simulations, and return the panel to `ui choose`.
@@ -24,6 +22,3 @@ The [firmware map](README.md) documents the main board, 4.3" enclosure display,
   and push to `main`, then flash the published `.pio/build` images onto the bench boards
   without rebuilding after the pointer commit. Confirm `versions` matches the published SHA
   on every board and `cloud` reports `update=none`.
-- When shipping auth, device-claim, push-notification, or OTA code, explicitly list any
-  prototype shortcuts left open for customer release (revocation, claim ownership, artifact
-  signing) rather than leaving them silent.

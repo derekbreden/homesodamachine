@@ -25,7 +25,7 @@ An output, check, report or costly site detail that serves none of these can go.
 
 Minimize the time from Derek's request to the first relevant source-authored change
 visible on the site. Publish completed parts while other parts and focused review
-continue. Tell Derek what he can see, what you looked at or ran, and what is ready to print.
+continue. Tell Derek what he can see and what is ready to print.
 
 ## What Runs Every Time
 
@@ -54,9 +54,3 @@ Use [`tools/run`](tools/hsm/run-slots/README.md) for Cargo, slicing and renderin
 
 Look in the repo before asking Derek for information. Use only this Mac when
 you need his Chrome.
-
-State what you actually checked, and what you did not. Never call work
-"verified", "clean", or "passing" from a partial run, compile/unit test, or
-truncated tool output — read full check output before calling it clean. Name
-the specific behaviors exercised on hardware, in the browser, or in close-up
-renders, and list any changed behaviors that were not exercised live.
