@@ -4960,9 +4960,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step": {
-      "commit": "5b5c30b249e2bc91038c976b10ec014ada098564",
-      "inputs": "b15d08ddcb63708b15ea246df872191f858c5cdcb34081af7dfead613bf88bdf",
-      "unproven": true
+      "commit": "f63c60c1f1c2cca806ca3d95d28f250e79918b49",
+      "inputs": "b15d08ddcb63708b15ea246df872191f858c5cdcb34081af7dfead613bf88bdf"
     },
     "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.mesh": {
       "commit": "6407e565e67c44aebd8133d00f11713c9fdfd0db",
@@ -4970,9 +4969,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl": {
-      "commit": "5b5c30b249e2bc91038c976b10ec014ada098564",
-      "inputs": "b15d08ddcb63708b15ea246df872191f858c5cdcb34081af7dfead613bf88bdf",
-      "unproven": true
+      "commit": "f63c60c1f1c2cca806ca3d95d28f250e79918b49",
+      "inputs": "b15d08ddcb63708b15ea246df872191f858c5cdcb34081af7dfead613bf88bdf"
     },
     "hardware/printed-parts/cold-core/foam-cap/pump-snap-cap.step": {
       "commit": "1160260bf46e571825d3b386d91bd7d2dc7cca68",
