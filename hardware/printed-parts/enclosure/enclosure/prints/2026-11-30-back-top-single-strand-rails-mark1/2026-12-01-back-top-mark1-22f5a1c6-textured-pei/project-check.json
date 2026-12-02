@@ -31,11 +31,11 @@
           }
         ]
       ],
-      "modifiers_expected": 44,
+      "modifiers_expected": 48,
       "name": "enclosure-back-top",
       "partially_painted_facets": 0,
       "parts": {
-        "modifier_part": 44,
+        "modifier_part": 48,
         "normal_part": 11,
         "support_blocker": 37,
         "support_enforcer": 24
@@ -55,7 +55,7 @@
       "seam_painted_facets": 0,
       "source_comparison": "source triangles in order",
       "source_sha256_matches": true,
-      "vertices": 316289
+      "vertices": 316667
     }
   ],
   "pass": true,

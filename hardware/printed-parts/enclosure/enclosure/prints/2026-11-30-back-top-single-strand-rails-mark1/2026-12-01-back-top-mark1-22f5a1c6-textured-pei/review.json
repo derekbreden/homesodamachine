@@ -1,6 +1,6 @@
 {
-  "archive": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-top-single-strand-rails-mark1/2026-12-01-back-top-mark1-19070f5f/2026-12-01-back-top-mark1-19070f5f.gcode.3mf",
-  "archive_sha256": "d834b56f21db9327c3113a8daa12df3c5192b4332a10c6093f47744f5bd9b7d5",
+  "archive": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-top-single-strand-rails-mark1/2026-12-01-back-top-mark1-22f5a1c6-textured-pei/2026-12-01-back-top-mark1-22f5a1c6-textured-pei.gcode.3mf",
+  "archive_sha256": "42dcd2955647eec37d6f64fe995f77add1557c1ed0d2e206aa83ea02bf6eb262",
   "bead_envelope_plate_mm": [
     [
       20.243000000000002,
@@ -160,7 +160,7 @@
     },
     {
       "minimum_coverage": 0.9910784778146218,
-      "minimum_outline_coverage": 0.9932286174168841,
+      "minimum_outline_coverage": 0.9932841205528112,
       "name": "Y seam knuckle and its wall root -1/265.25",
       "object": 1901,
       "plate_bounds_mm": [
@@ -198,7 +198,7 @@
           "bead_radius_inset_mm": 0.282517,
           "coverage": 0.9910784778146218,
           "infill_core_mm2": 31.665000000000006,
-          "outline_coverage": 0.9932286174168841,
+          "outline_coverage": 0.9932841205528112,
           "print_z_mm": 90.44,
           "sampling_step_mm": 0.05,
           "stock_mm2": 45.04250000000001
@@ -1044,6 +1044,242 @@
       ]
     },
     {
+      "minimum_coverage": 0.9931413957453404,
+      "minimum_outline_coverage": 0.9914404643254968,
+      "name": "Cable hook dc1-west-pair and flank wall root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          133.87500915527343,
+          52.5,
+          83.14999999999998
+        ],
+        [
+          150.87500915527343,
+          69.5,
+          104.89999999999998
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9961591702247957,
+          "infill_core_mm2": 128.22750000000002,
+          "outline_coverage": 0.9934640522875817,
+          "print_z_mm": 83.72,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 139.61250000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9931413957453404,
+          "infill_core_mm2": 193.55250000000004,
+          "outline_coverage": 0.9914404643254968,
+          "print_z_mm": 94.04,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 213.21250000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9952038369304557,
+          "infill_core_mm2": 128.22750000000002,
+          "outline_coverage": 0.9924612767481422,
+          "print_z_mm": 104.6,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 139.61250000000004
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -107.5,
+          312.0,
+          250.10000000000002
+        ],
+        [
+          -90.5,
+          329.0,
+          271.85
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9940625,
+      "minimum_outline_coverage": 0.9922935736640234,
+      "name": "Cable hook j5-west-ribbon and flank wall root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          80.37500915527343,
+          52.5,
+          64.42500000000001
+        ],
+        [
+          97.37500915527343,
+          68.7,
+          85.125
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.995853436416129,
+          "infill_core_mm2": 129.02250000000004,
+          "outline_coverage": 0.9924903014556714,
+          "print_z_mm": 65.0,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 140.485
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9940625,
+          "infill_core_mm2": 192.00000000000003,
+          "outline_coverage": 0.9922935736640234,
+          "print_z_mm": 74.84,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 212.48500000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9953690247824992,
+          "infill_core_mm2": 129.02250000000004,
+          "outline_coverage": 0.9923123465138627,
+          "print_z_mm": 84.92,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 140.485
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -107.5,
+          258.5,
+          269.875
+        ],
+        [
+          -91.3,
+          275.5,
+          290.575
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9937265514484286,
+      "minimum_outline_coverage": 0.9927046775214314,
+      "name": "Cable hook vk-positive-east and flank wall root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          88.37500915527343,
+          251.3,
+          25.19999999999999
+        ],
+        [
+          103.37500915527343,
+          267.5,
+          40.19999999999999
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9957344295628343,
+          "infill_core_mm2": 113.11500000000002,
+          "outline_coverage": 0.9929330768451959,
+          "print_z_mm": 25.64,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 123.46250000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9937265514484286,
+          "infill_core_mm2": 203.23750000000004,
+          "outline_coverage": 0.9927046775214314,
+          "print_z_mm": 32.84,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 217.26250000000005
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9957344295628343,
+          "infill_core_mm2": 113.11500000000002,
+          "outline_coverage": 0.9932165637339273,
+          "print_z_mm": 40.04,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 123.46250000000002
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          91.3,
+          266.5,
+          314.8
+        ],
+        [
+          107.5,
+          281.5,
+          329.8
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9966803476581362,
+      "minimum_outline_coverage": 0.9910705191321767,
+      "name": "Fill tube C-snap, corbel and east wall root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          82.37500915527343,
+          248.285,
+          83.47500000000002
+        ],
+        [
+          91.37500915527343,
+          267.5,
+          102.67500000000001
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9967124125539967,
+          "infill_core_mm2": 65.39750000000001,
+          "outline_coverage": 0.9910705191321767,
+          "print_z_mm": 83.96,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 73.63250000000001
+        },
+        {
+          "bead_radius_inset_mm": 0.228882,
+          "coverage": 0.9966803476581362,
+          "infill_core_mm2": 124.26000000000002,
+          "outline_coverage": 0.9930918219632419,
+          "print_z_mm": 93.08,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 136.43250000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9967888680759968,
+          "infill_core_mm2": 65.39750000000001,
+          "outline_coverage": 0.9911384239296507,
+          "print_z_mm": 102.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 73.63250000000001
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          88.285,
+          260.5,
+          252.325
+        ],
+        [
+          107.5,
+          269.5,
+          271.525
+        ]
+      ]
+    },
+    {
       "minimum_coverage": 0.9971948120524076,
       "minimum_outline_coverage": 0.985704483074108,
       "name": "psu bearing pad, insert host and ceiling root and blind floor 1",
@@ -1221,8 +1457,8 @@
       ]
     },
     {
-      "minimum_coverage": 0.9186596466178832,
-      "minimum_outline_coverage": 0.9231701772995908,
+      "minimum_coverage": 0.9187935034802784,
+      "minimum_outline_coverage": 0.9232838308834672,
       "name": "psu bearing pad, insert host and ceiling root and blind floor 4",
       "object": 1901,
       "plate_bounds_mm": [
@@ -1249,9 +1485,9 @@
         },
         {
           "bead_radius_inset_mm": 0.225,
-          "coverage": 0.9186596466178832,
+          "coverage": 0.9187935034802784,
           "infill_core_mm2": 56.03000000000001,
-          "outline_coverage": 0.9231701772995908,
+          "outline_coverage": 0.9232838308834672,
           "print_z_mm": 5.24,
           "sampling_step_mm": 0.05,
           "stock_mm2": 65.99000000000001
@@ -1260,7 +1496,7 @@
           "bead_radius_inset_mm": 0.225,
           "coverage": 1.0,
           "infill_core_mm2": 56.03000000000001,
-          "outline_coverage": 0.992195787240491,
+          "outline_coverage": 0.9921579027125322,
           "print_z_mm": 10.04,
           "sampling_step_mm": 0.05,
           "stock_mm2": 65.99000000000001
@@ -1310,7 +1546,7 @@
           "bead_radius_inset_mm": 0.225,
           "coverage": 0.9930171739775148,
           "infill_core_mm2": 92.72750000000002,
-          "outline_coverage": 0.9898686500274142,
+          "outline_coverage": 0.9900116808505566,
           "print_z_mm": 76.76,
           "sampling_step_mm": 0.05,
           "stock_mm2": 104.87250000000002
@@ -1753,7 +1989,7 @@
     },
     {
       "minimum_coverage": 0.9931942044397182,
-      "minimum_outline_coverage": 0.9895057070087727,
+      "minimum_outline_coverage": 0.9895528723705311,
       "name": "Relay end bar and wall root 1",
       "object": 1901,
       "plate_bounds_mm": [
@@ -1791,7 +2027,7 @@
           "bead_radius_inset_mm": 0.225,
           "coverage": 0.9931942044397182,
           "infill_core_mm2": 94.03750000000002,
-          "outline_coverage": 0.9895057070087727,
+          "outline_coverage": 0.9895528723705311,
           "print_z_mm": 76.28,
           "sampling_step_mm": 0.05,
           "stock_mm2": 106.01000000000002
@@ -2066,9 +2302,9 @@
       "samples": [
         {
           "bead_radius_inset_mm": 0.225,
-          "coverage": 0.9975174904084857,
+          "coverage": 0.9974969738002913,
           "infill_core_mm2": 121.85250000000002,
-          "outline_coverage": 0.993465909090909,
+          "outline_coverage": 0.9934469696969697,
           "print_z_mm": 87.56,
           "sampling_step_mm": 0.05,
           "stock_mm2": 132.00000000000003
@@ -2125,9 +2361,9 @@
       "samples": [
         {
           "bead_radius_inset_mm": 0.225,
-          "coverage": 0.9981329886543157,
+          "coverage": 0.997230257893765,
           "infill_core_mm2": 121.85250000000002,
-          "outline_coverage": 0.9939393939393939,
+          "outline_coverage": 0.9924621212121212,
           "print_z_mm": 87.56,
           "sampling_step_mm": 0.05,
           "stock_mm2": 132.00000000000003
@@ -3695,18 +3931,18 @@
       }
     }
   ],
-  "support_roads": 195813,
+  "support_roads": 196936,
   "support_topology": {
     "1901": {
       "bed_rooted_bodies": 3,
-      "bodies_without_interface_labels": 450,
+      "bodies_without_interface_labels": 459,
       "explicit_interface_islands": 47,
       "interface_islands": null,
-      "model_rooted_bodies": 486,
-      "removable_stock_moves": 19937,
+      "model_rooted_bodies": 495,
+      "removable_stock_moves": 20074,
       "shortest_build_up_mm": null,
       "shortest_labelled_build_up_mm": -0.0,
-      "support_bodies": 489
+      "support_bodies": 498
     }
   }
 }

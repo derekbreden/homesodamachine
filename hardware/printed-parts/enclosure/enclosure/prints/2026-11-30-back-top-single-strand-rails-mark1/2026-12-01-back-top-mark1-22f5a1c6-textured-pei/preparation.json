@@ -1,29 +1,29 @@
 {
-  "archive": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-top-single-strand-rails-mark1/2026-12-01-back-top-mark1-19070f5f/2026-12-01-back-top-mark1-19070f5f.gcode.3mf",
-  "archive_sha256": "d834b56f21db9327c3113a8daa12df3c5192b4332a10c6093f47744f5bd9b7d5",
+  "archive": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-top-single-strand-rails-mark1/2026-12-01-back-top-mark1-22f5a1c6-textured-pei/2026-12-01-back-top-mark1-22f5a1c6-textured-pei.gcode.3mf",
+  "archive_sha256": "42dcd2955647eec37d6f64fe995f77add1557c1ed0d2e206aa83ea02bf6eb262",
   "bed_type": "Textured PEI Plate",
   "brim_allowance_mm": 0.0,
   "connection_key": "H2C",
   "cooling_recovery": {
-    "added_commanded_motion_seconds": 16898.277933555382,
-    "archive_sha256": "d834b56f21db9327c3113a8daa12df3c5192b4332a10c6093f47744f5bd9b7d5",
+    "added_commanded_motion_seconds": 16964.058342526954,
+    "archive_sha256": "42dcd2955647eec37d6f64fe995f77add1557c1ed0d2e206aa83ea02bf6eb262",
     "changed": true,
     "estimate_scope": "Native estimate plus the added constant-feed motion time; acceleration and fan spin-up are not simulated.",
-    "input_archive_sha256": "cae429a847f5450a2263ace73607e2ce5a33e9b7b7266664b6d87e734e400d84",
+    "input_archive_sha256": "44ba43e9d391269302d71614a07cf21edd71df7a1f080000b99e839177cb3ef5",
     "members": [
       {
-        "added_commanded_motion_seconds": 16898.277933555382,
+        "added_commanded_motion_seconds": 16964.058342526954,
         "changed": true,
-        "input_gcode_sha256": "76355f0a2a86fb1a3b45e7ed5912b1ac69cb58bf61fedff346f61143d4ead268",
+        "input_gcode_sha256": "6c6a72fab19a6d76b9bbb16d33ae76752841351782cb5891ccb279fbe9c3d258",
         "internal_bridges_suppressed": [
-          6636,
-          23182.076325910857,
-          1081.830228542499
+          6441,
+          22499.584350391233,
+          1049.9806030182378
         ],
         "member": "Metadata/plate_1.gcode",
-        "native_cooled_seed_moves": 14017,
-        "ordinary_model_moves": 4611106,
-        "output_gcode_sha256": "79568cf2a3ebd0a6c6d3c15c0bd6669aa7a9bbcf3eabec15051b80c5020f24a1",
+        "native_cooled_seed_moves": 14034,
+        "ordinary_model_moves": 4622796,
+        "output_gcode_sha256": "319494c2a7d3088a4b8540415d3bb758ac0efd3681e7081a4bf087ce6243bc47",
         "petgf_slots": [
           0
         ],
@@ -33,14 +33,14 @@
         },
         "recovery_by_feature": {
           "Bridge": [
-            1640.0,
-            1269.7773024220323,
+            1636.0,
+            1267.094302422032,
             0.0
           ],
           "Floating vertical shell": [
-            4999.0,
-            15962.762050496673,
-            978.9502589766887
+            4984.0,
+            15950.234765509947,
+            978.1925324623768
           ],
           "Gap infill": [
             82.0,
@@ -48,19 +48,19 @@
             84.63958027437286
           ],
           "Inner wall": [
-            2454.0,
-            17084.99190557708,
-            1040.0237595687001
+            2467.0,
+            17513.28525000295,
+            1066.3381315119475
           ],
           "Internal solid infill": [
-            17409.0,
-            215117.84958912674,
-            13273.430415661313
+            17429.0,
+            215473.26712671397,
+            13294.780050486042
           ],
           "Outer wall": [
-            7886.0,
-            24930.558169066513,
-            1053.488663951801
+            7980.0,
+            25350.894019342657,
+            1069.7564267995383
           ],
           "Overhang wall": [
             1.0,
@@ -68,9 +68,9 @@
             0.0
           ],
           "Sparse infill": [
-            8428.0,
-            7271.001716871489,
-            446.1006254670181
+            8503.0,
+            7313.482918724834,
+            448.7069913372672
           ],
           "Top surface": [
             169.0,
@@ -81,20 +81,20 @@
         "recovery_fan_percent": [
           "70"
         ],
-        "recovery_moves": 43068,
+        "recovery_moves": 43251,
         "recovery_speed_limit_mm_s": [
           "15",
           "15",
           "15"
         ],
         "scope": "The complete centerline lies in a recent native-cooled external bridge or overhang footprint; internal bridges over sparse infill inside the previous layer's outer contour keep part cooling off. Motion coordinates and extrusion words are retained; only local part cooling and bridge/recovery feed rates change.",
-        "speed_limited_moves": 40712
+        "speed_limited_moves": 40903
       }
     ]
   },
   "emitted_textured_trim_mm": 0.02,
-  "estimated_seconds": 125407.08262105538,
-  "gcode_sha256": "79568cf2a3ebd0a6c6d3c15c0bd6669aa7a9bbcf3eabec15051b80c5020f24a1",
+  "estimated_seconds": 126367.17553002696,
+  "gcode_sha256": "319494c2a7d3088a4b8540415d3bb758ac0efd3681e7081a4bf087ce6243bc47",
   "material": "Polymaker Fiberon PET-GF15, black",
   "nozzle": {
     "diameter_mm": 0.4,
@@ -128,11 +128,11 @@
         "bodies": 1,
         "boundary_edges": 0,
         "closed_oriented_single_body": true,
-        "edges": 948927,
+        "edges": 950061,
         "inconsistent_edges": 0,
         "nonmanifold_edges": 0
       },
-      "facets": 632618,
+      "facets": 633374,
       "features": [
         {
           "chamfer_area_mm2": 1890.7070656243889,
@@ -197,7 +197,7 @@
           "painted_faces": 2,
           "reason": "The chamfered catch prints without support.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -233,7 +233,7 @@
           "painted_faces": 2,
           "reason": "No tool reaches under this catch to remove support, and the chamfered catch prints without it.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -269,7 +269,7 @@
           "painted_faces": 4,
           "reason": "No tool reaches under this catch to remove support, and the chamfered catch prints without it.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -305,7 +305,7 @@
           "painted_faces": 4,
           "reason": "No tool reaches under this catch to remove support, and the chamfered catch prints without it.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -341,7 +341,7 @@
           "painted_faces": 0,
           "reason": "The long lower wing bears on a print-up face. Its accessible back takes support through the wire chamber.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -377,7 +377,7 @@
           "painted_faces": 2,
           "reason": "The chamfered catch prints without support.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -413,7 +413,7 @@
           "painted_faces": 2,
           "reason": "The chamfered catch prints without support.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -449,7 +449,7 @@
           "painted_faces": 4,
           "reason": "The permanent slope supports the boss crown. Trees pass beside its exposed face to reach the fore shoulder, lip and channels.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "review_interior": false
         },
         {
@@ -478,7 +478,7 @@
           "painted_faces": 313,
           "reason": "The wall and the outer rail carry the lower chamfers. Keep the sliding opening and both seating flats clear.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "support_print_up_source": [
             0,
             0,
@@ -511,7 +511,7 @@
           "painted_faces": 266,
           "reason": "The wall and the outer rail carry the lower chamfers. Keep the sliding opening and both seating flats clear.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "support_print_up_source": [
             0,
             0,
@@ -544,7 +544,7 @@
           "painted_faces": 395,
           "reason": "The seat falls inward at 45 degrees from the pocket's flank and grows without support. Its insert pilot runs square into the seat; keep it clear.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -572,7 +572,7 @@
           "painted_faces": 392,
           "reason": "The seat falls inward at 45 degrees from the pocket's flank and grows without support. Its insert pilot runs square into the seat; keep it clear.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -608,7 +608,7 @@
           "painted_faces": 2,
           "reason": "Reserve the pocket for its own floor-rooted tree and keep exterior tree branches out of its mouth.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "review_interior": false
         },
         {
@@ -645,7 +645,7 @@
           "painted_faces": 2,
           "reason": "Reserve the pocket for its own floor-rooted tree and keep exterior tree branches out of its mouth.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "review_interior": false
         },
         {
@@ -682,7 +682,7 @@
           "painted_faces": 2,
           "reason": "Reserve the pocket for its own floor-rooted tree and keep exterior tree branches out of its mouth.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "review_interior": false
         },
         {
@@ -719,7 +719,7 @@
           "painted_faces": 2,
           "reason": "Reserve the pocket for its own floor-rooted tree and keep exterior tree branches out of its mouth.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "review_interior": false
         },
         {
@@ -756,7 +756,7 @@
           "painted_faces": 2,
           "reason": "Reserve the pocket for its own floor-rooted tree and keep exterior tree branches out of its mouth.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "review_interior": false
         },
         {
@@ -793,7 +793,7 @@
           "painted_faces": 2,
           "reason": "Reserve the pocket for its own floor-rooted tree and keep exterior tree branches out of its mouth.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "review_interior": false
         },
         {
@@ -830,7 +830,7 @@
           "painted_faces": 0,
           "reason": "The groove opens upward in the ceiling-down print. Its walls grow from the rail and the corbelled shoulder, leaving a clear path for the rib.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "support_print_up_source": [
             0,
             0,
@@ -871,7 +871,7 @@
           "painted_faces": 0,
           "reason": "The groove opens upward in the ceiling-down print. Its walls grow from the rail and the corbelled shoulder, leaving a clear path for the rib.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "support_print_up_source": [
             0,
             0,
@@ -904,7 +904,7 @@
           "painted_faces": 246,
           "reason": "Bridge the blind insert pilot across its own walls while the pocket around its mouth receives removable support.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "void_source": {
             "end_mm": [
               -88.5,
@@ -946,7 +946,7 @@
           "painted_faces": 246,
           "reason": "Bridge the blind insert pilot across its own walls while the pocket around its mouth receives removable support.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "void_source": {
             "end_mm": [
               -48.5,
@@ -988,7 +988,7 @@
           "painted_faces": 80,
           "reason": "The covered bore retains its circular hardware clearance inside the pointed roof.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "void_source": {
             "centre_xz_mm": [
               29.025858982281964,
@@ -1029,7 +1029,7 @@
           "painted_faces": 80,
           "reason": "The covered bore retains its circular hardware clearance inside the pointed roof.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "void_source": {
             "centre_xz_mm": [
               76.5,
@@ -1070,7 +1070,7 @@
           "painted_faces": 80,
           "reason": "The covered bore retains its circular hardware clearance inside the pointed roof.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "void_source": {
             "centre_xz_mm": [
               76.5,
@@ -1111,7 +1111,7 @@
           "painted_faces": 80,
           "reason": "The covered bore retains its circular hardware clearance inside the pointed roof.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "void_source": {
             "centre_xz_mm": [
               76.5,
@@ -1152,7 +1152,7 @@
           "painted_faces": 80,
           "reason": "The covered bore retains its circular hardware clearance inside the pointed roof.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "void_source": {
             "centre_xz_mm": [
               28.7999988712316,
@@ -1193,7 +1193,7 @@
           "painted_faces": 80,
           "reason": "The covered bore retains its circular hardware clearance inside the pointed roof.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "void_source": {
             "centre_xz_mm": [
               28.7999988712316,
@@ -1234,7 +1234,7 @@
           "painted_faces": 128,
           "reason": "Open build-axis socket or horizontal teardrop socket; keep supports out of the post fit.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "void_source": {
             "end_mm": [
               -68.92422725213349,
@@ -1276,7 +1276,7 @@
           "painted_faces": 128,
           "reason": "Open build-axis socket or horizontal teardrop socket; keep supports out of the post fit.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "void_source": {
             "end_mm": [
               -69.03197827702463,
@@ -1318,7 +1318,7 @@
           "painted_faces": 128,
           "reason": "Open build-axis socket or horizontal teardrop socket; keep supports out of the post fit.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "void_source": {
             "end_mm": [
               -93.32399783277214,
@@ -1360,7 +1360,7 @@
           "painted_faces": 128,
           "reason": "Open build-axis socket or horizontal teardrop socket; keep supports out of the post fit.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "void_source": {
             "end_mm": [
               -93.43174885766328,
@@ -1402,7 +1402,7 @@
           "painted_faces": 80,
           "reason": "Open build-axis socket or horizontal teardrop socket; keep supports out of the post fit.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "void_source": {
             "centre_xz_mm": [
               65.55799977207788,
@@ -1443,7 +1443,7 @@
           "painted_faces": 80,
           "reason": "Open build-axis socket or horizontal teardrop socket; keep supports out of the post fit.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "void_source": {
             "centre_xz_mm": [
               65.55799977207788,
@@ -1484,7 +1484,7 @@
           "painted_faces": 80,
           "reason": "Open build-axis socket or horizontal teardrop socket; keep supports out of the post fit.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "void_source": {
             "centre_xz_mm": [
               89.95799977207788,
@@ -1525,7 +1525,7 @@
           "painted_faces": 80,
           "reason": "Open build-axis socket or horizontal teardrop socket; keep supports out of the post fit.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "void_source": {
             "centre_xz_mm": [
               89.95799977207788,
@@ -1574,7 +1574,7 @@
           "painted_faces": 2293,
           "reason": "The cap root and end-wall backing keep supports out of the clear passage.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "void_source": {
             "kind": "prism_y",
             "profile_xz_mm": [
@@ -1640,7 +1640,7 @@
           "painted_faces": 0,
           "reason": "Lay the first roof roads across the short span above the tree crown, including the mouth.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -1673,7 +1673,7 @@
           "painted_faces": 0,
           "reason": "Lay the first roof roads across the short span above the tree crown, including the mouth.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -1706,7 +1706,7 @@
           "painted_faces": 0,
           "reason": "Lay the first roof roads across the short span above the tree crown, including the mouth.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -1739,7 +1739,7 @@
           "painted_faces": 0,
           "reason": "Lay the first roof roads across the short span above the tree crown, including the mouth.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -1772,7 +1772,7 @@
           "painted_faces": 0,
           "reason": "Lay the first roof roads across the short span above the tree crown, including the mouth.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -1805,7 +1805,7 @@
           "painted_faces": 0,
           "reason": "Lay the first roof roads across the short span above the tree crown, including the mouth.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -1844,7 +1844,7 @@
           "painted_faces": 0,
           "reason": "The fitted sliding bearings retain local solid deposition.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -1883,7 +1883,7 @@
           "painted_faces": 0,
           "reason": "The fitted sliding bearings retain local solid deposition.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -1911,7 +1911,7 @@
           "painted_faces": 0,
           "reason": "Support the exposed end shoulder through the open west side, clear of the fitted cap pocket.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -1939,7 +1939,7 @@
           "painted_faces": 0,
           "reason": "Support this exposed face at its fitted height. The interface and trees lift away through the open west side before the meter is installed.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -1967,7 +1967,7 @@
           "painted_faces": 0,
           "reason": "Support this exposed face at its fitted height. The interface and trees lift away through the open west side before the meter is installed.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -1995,7 +1995,7 @@
           "painted_faces": 0,
           "reason": "Support this exposed face at its fitted height. The interface and trees lift away through the open west side before the meter is installed.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -2023,7 +2023,7 @@
           "painted_faces": 0,
           "reason": "Support this exposed face at its fitted height. The interface and trees lift away through the open west side before the meter is installed.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -2051,7 +2051,7 @@
           "painted_faces": 0,
           "reason": "Support this exposed face at its fitted height. The interface and trees lift away through the open west side before the meter is installed.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -2079,7 +2079,7 @@
           "painted_faces": 0,
           "reason": "Support this exposed face at its fitted height. The interface and trees lift away through the open west side before the meter is installed.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -2107,7 +2107,7 @@
           "painted_faces": 0,
           "reason": "Support this exposed face at its fitted height. The interface and trees lift away through the open west side before the meter is installed.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -2135,7 +2135,7 @@
           "painted_faces": 0,
           "reason": "Support this exposed face at its fitted height. The interface and trees lift away through the open west side before the meter is installed.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -2163,7 +2163,7 @@
           "painted_faces": 0,
           "reason": "Support this exposed face at its fitted height. The interface and trees lift away through the open west side before the meter is installed.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -2191,7 +2191,7 @@
           "painted_faces": 0,
           "reason": "Support this exposed face at its fitted height. The interface and trees lift away through the open west side before the meter is installed.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -2219,7 +2219,7 @@
           "painted_faces": 0,
           "reason": "Support the exposed sloping joint end and counterbore roof through the open front removal path; the bed-edge chamfer lies outside this contact band.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -2247,7 +2247,7 @@
           "painted_faces": 0,
           "reason": "Support the exposed sloping joint end and counterbore roof through the open front removal path; the bed-edge chamfer lies outside this contact band.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -2275,7 +2275,7 @@
           "painted_faces": 0,
           "reason": "Support the cantilevered seat from its first underside course, below the protected valve sockets.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -2303,7 +2303,7 @@
           "painted_faces": 0,
           "reason": "Support the inlet's roof through its open flange pocket and cord passage.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -2331,7 +2331,7 @@
           "painted_faces": 0,
           "reason": "Support the inlet's roof through its open flange pocket and cord passage.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -2359,7 +2359,7 @@
           "painted_faces": 0,
           "reason": "Support the initial outer radius of the wall-mounted boss while keeping the pilot bore outside the contact target.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -2387,7 +2387,7 @@
           "painted_faces": 0,
           "reason": "Support the initial outer radius of the wall-mounted boss while keeping the pilot bore outside the contact target.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -2415,7 +2415,7 @@
           "painted_faces": 0,
           "reason": "Support the initial outer radius of the wall-mounted boss while keeping the pilot bore outside the contact target.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -2443,7 +2443,7 @@
           "painted_faces": 0,
           "reason": "Support the initial outer radius of the wall-mounted boss while keeping the pilot bore outside the contact target.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -2471,7 +2471,7 @@
           "painted_faces": 0,
           "reason": "Support the initial outer radius of the wall-mounted boss while keeping the pilot bore outside the contact target.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -2499,7 +2499,7 @@
           "painted_faces": 0,
           "reason": "Support the initial outer radius of the wall-mounted boss while keeping the pilot bore outside the contact target.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -2527,7 +2527,7 @@
           "painted_faces": 0,
           "reason": "Support the initial outer radius of the wall-mounted boss while keeping the pilot bore outside the contact target.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -2555,7 +2555,7 @@
           "painted_faces": 0,
           "reason": "Support the initial outer radius of the wall-mounted boss while keeping the pilot bore outside the contact target.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "bore_radius_mm": 3.175,
@@ -2568,7 +2568,7 @@
           "name": "Fill tube snap removable upper-wing support",
           "reason": "Separate contoured caps carry the upper wing from narrow breakaway feet on the lower wing. The open mouth admits a screwdriver under each cap.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "shape": "tube_wing_strips",
           "span_y_mm": [
             261.0,
@@ -2601,7 +2601,7 @@
           ],
           "reason": "One removable tree stands on this well's floor. Its crown supports the roof and pulls inward through the mouth.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "shape": "pocket_floor_tree"
         },
         {
@@ -2627,7 +2627,7 @@
           ],
           "reason": "One removable tree stands on this well's floor. Its crown supports the roof and pulls inward through the mouth.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "shape": "pocket_floor_tree"
         },
         {
@@ -2653,7 +2653,7 @@
           ],
           "reason": "One removable tree stands on this well's floor. Its crown supports the roof and pulls inward through the mouth.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "shape": "pocket_floor_tree"
         },
         {
@@ -2679,7 +2679,7 @@
           ],
           "reason": "One removable tree stands on this well's floor. Its crown supports the roof and pulls inward through the mouth.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "shape": "pocket_floor_tree"
         },
         {
@@ -2705,7 +2705,7 @@
           ],
           "reason": "One removable tree stands on this well's floor. Its crown supports the roof and pulls inward through the mouth.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "shape": "pocket_floor_tree"
         },
         {
@@ -2731,7 +2731,7 @@
           ],
           "reason": "One removable tree stands on this well's floor. Its crown supports the roof and pulls inward through the mouth.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "shape": "pocket_floor_tree"
         },
         {
@@ -2745,7 +2745,7 @@
           "name": "Removable west rail support 1",
           "reason": "One continuous floating hollow strand covers the complete bearing between its stop and rear end, leaving the vent passage and alignment groove open. It floats 0.30 mm above the cavity floor and 0.24 mm below the rail bearing so the whole span pulls out in one piece.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "root_source_z_mm": 175.05,
           "shape": "rail_strips",
           "span_y_mm": [
@@ -2764,7 +2764,7 @@
           "name": "Removable west rail support 2",
           "reason": "One continuous floating hollow strand covers the complete bearing between its stop and rear end, leaving the vent passage and alignment groove open. It floats 0.30 mm above the cavity floor and 0.24 mm below the rail bearing so the whole span pulls out in one piece.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "root_source_z_mm": 175.05,
           "shape": "rail_strips",
           "span_y_mm": [
@@ -2783,7 +2783,7 @@
           "name": "Removable east rail support 1",
           "reason": "One continuous floating hollow strand covers the complete bearing between its stop and rear end, leaving the vent passage and alignment groove open. It floats 0.30 mm above the cavity floor and 0.24 mm below the rail bearing so the whole span pulls out in one piece.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
           "root_source_z_mm": 175.05,
           "shape": "rail_strips",
           "span_y_mm": [
@@ -3240,6 +3240,118 @@
               -92.05,
               299.09999999999997,
               314.225
+            ]
+          ],
+          "sparse_infill_density": "100%"
+        },
+        {
+          "name": "Cable hook dc1-west-pair and flank wall root",
+          "plate_bounds_mm": [
+            [
+              133.87500915527343,
+              52.5,
+              83.14999999999998
+            ],
+            [
+              150.87500915527343,
+              69.5,
+              104.89999999999998
+            ]
+          ],
+          "source_bounds_mm": [
+            [
+              -107.5,
+              312.0,
+              250.10000000000002
+            ],
+            [
+              -90.5,
+              329.0,
+              271.85
+            ]
+          ],
+          "sparse_infill_density": "100%"
+        },
+        {
+          "name": "Cable hook j5-west-ribbon and flank wall root",
+          "plate_bounds_mm": [
+            [
+              80.37500915527343,
+              52.5,
+              64.42500000000001
+            ],
+            [
+              97.37500915527343,
+              68.7,
+              85.125
+            ]
+          ],
+          "source_bounds_mm": [
+            [
+              -107.5,
+              258.5,
+              269.875
+            ],
+            [
+              -91.3,
+              275.5,
+              290.575
+            ]
+          ],
+          "sparse_infill_density": "100%"
+        },
+        {
+          "name": "Cable hook vk-positive-east and flank wall root",
+          "plate_bounds_mm": [
+            [
+              88.37500915527343,
+              251.3,
+              25.19999999999999
+            ],
+            [
+              103.37500915527343,
+              267.5,
+              40.19999999999999
+            ]
+          ],
+          "source_bounds_mm": [
+            [
+              91.3,
+              266.5,
+              314.8
+            ],
+            [
+              107.5,
+              281.5,
+              329.8
+            ]
+          ],
+          "sparse_infill_density": "100%"
+        },
+        {
+          "name": "Fill tube C-snap, corbel and east wall root",
+          "plate_bounds_mm": [
+            [
+              82.37500915527343,
+              248.285,
+              83.47500000000002
+            ],
+            [
+              91.37500915527343,
+              267.5,
+              102.67500000000001
+            ]
+          ],
+          "source_bounds_mm": [
+            [
+              88.285,
+              260.5,
+              252.325
+            ],
+            [
+              107.5,
+              269.5,
+              271.525
             ]
           ],
           "sparse_infill_density": "100%"
@@ -4091,7 +4203,7 @@
       "regions": {
         "part_process_overrides": null,
         "record": "hardware/printed-parts/enclosure/enclosure/heat-set-review/print-regions.json",
-        "record_sha256": "2bf8953b5ac8963289d922feaadf4c37cbdcc1733a70d91613b2a9d03e3e3538"
+        "record_sha256": "2a3467544584da57047cf2e7f5865a4f09fa93a0408ebead3cd3b51413806f35"
       },
       "removable_support_stock": [
         {
@@ -4123,7 +4235,7 @@
           ],
           "reason": "Separate contoured caps carry the upper wing from narrow breakaway feet on the lower wing. The open mouth admits a screwdriver under each cap.",
           "source": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "source_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "source_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "bounds_source_mm": [
@@ -4157,7 +4269,7 @@
           "reason": "One removable tree stands on this well's floor. Its crown supports the roof and pulls inward through the mouth.",
           "shape": "pocket_floor_tree",
           "source": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "source_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "source_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "bounds_source_mm": [
@@ -4191,7 +4303,7 @@
           "reason": "One removable tree stands on this well's floor. Its crown supports the roof and pulls inward through the mouth.",
           "shape": "pocket_floor_tree",
           "source": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "source_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "source_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "bounds_source_mm": [
@@ -4225,7 +4337,7 @@
           "reason": "One removable tree stands on this well's floor. Its crown supports the roof and pulls inward through the mouth.",
           "shape": "pocket_floor_tree",
           "source": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "source_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "source_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "bounds_source_mm": [
@@ -4259,7 +4371,7 @@
           "reason": "One removable tree stands on this well's floor. Its crown supports the roof and pulls inward through the mouth.",
           "shape": "pocket_floor_tree",
           "source": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "source_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "source_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "bounds_source_mm": [
@@ -4293,7 +4405,7 @@
           "reason": "One removable tree stands on this well's floor. Its crown supports the roof and pulls inward through the mouth.",
           "shape": "pocket_floor_tree",
           "source": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "source_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "source_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "bounds_source_mm": [
@@ -4327,7 +4439,7 @@
           "reason": "One removable tree stands on this well's floor. Its crown supports the roof and pulls inward through the mouth.",
           "shape": "pocket_floor_tree",
           "source": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "source_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "source_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "bounds_source_mm": [
@@ -4361,7 +4473,7 @@
           "reason": "One continuous floating hollow strand covers the complete bearing between its stop and rear end, leaving the vent passage and alignment groove open. It floats 0.30 mm above the cavity floor and 0.24 mm below the rail bearing so the whole span pulls out in one piece.",
           "shape": "rail_strips",
           "source": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "source_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "source_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "bounds_source_mm": [
@@ -4395,7 +4507,7 @@
           "reason": "One continuous floating hollow strand covers the complete bearing between its stop and rear end, leaving the vent passage and alignment groove open. It floats 0.30 mm above the cavity floor and 0.24 mm below the rail bearing so the whole span pulls out in one piece.",
           "shape": "rail_strips",
           "source": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "source_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "source_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "bounds_source_mm": [
@@ -4429,7 +4541,7 @@
           "reason": "One continuous floating hollow strand covers the complete bearing between its stop and rear end, leaving the vent passage and alignment groove open. It floats 0.30 mm above the cavity floor and 0.24 mm below the rail bearing so the whole span pulls out in one piece.",
           "shape": "rail_strips",
           "source": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "source_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "source_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         }
       ],
       "ribbons": [],
@@ -4441,7 +4553,7 @@
       ],
       "step_sha256": null,
       "stl": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.stl",
-      "stl_sha256": "a9efa795a8cc2d33a4975f8f3c6eca3cf6ad368c47e34e5b3406871c67186100",
+      "stl_sha256": "c131070974bec201d6af7a1e5602b671f13f7c686dba3e79653aa612b34e1f68",
       "support_free_regions": [
         {
           "bounds_source_mm": [
@@ -5438,7 +5550,7 @@
           "painted_faces": 0,
           "reason": "Support the exposed end shoulder through the open west side, clear of the fitted cap pocket.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -5466,7 +5578,7 @@
           "painted_faces": 0,
           "reason": "Support this exposed face at its fitted height. The interface and trees lift away through the open west side before the meter is installed.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -5494,7 +5606,7 @@
           "painted_faces": 0,
           "reason": "Support this exposed face at its fitted height. The interface and trees lift away through the open west side before the meter is installed.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -5522,7 +5634,7 @@
           "painted_faces": 0,
           "reason": "Support this exposed face at its fitted height. The interface and trees lift away through the open west side before the meter is installed.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -5550,7 +5662,7 @@
           "painted_faces": 0,
           "reason": "Support this exposed face at its fitted height. The interface and trees lift away through the open west side before the meter is installed.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -5578,7 +5690,7 @@
           "painted_faces": 0,
           "reason": "Support this exposed face at its fitted height. The interface and trees lift away through the open west side before the meter is installed.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -5606,7 +5718,7 @@
           "painted_faces": 0,
           "reason": "Support this exposed face at its fitted height. The interface and trees lift away through the open west side before the meter is installed.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -5634,7 +5746,7 @@
           "painted_faces": 0,
           "reason": "Support this exposed face at its fitted height. The interface and trees lift away through the open west side before the meter is installed.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -5662,7 +5774,7 @@
           "painted_faces": 0,
           "reason": "Support this exposed face at its fitted height. The interface and trees lift away through the open west side before the meter is installed.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -5690,7 +5802,7 @@
           "painted_faces": 0,
           "reason": "Support this exposed face at its fitted height. The interface and trees lift away through the open west side before the meter is installed.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -5718,7 +5830,7 @@
           "painted_faces": 0,
           "reason": "Support this exposed face at its fitted height. The interface and trees lift away through the open west side before the meter is installed.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -5746,7 +5858,7 @@
           "painted_faces": 0,
           "reason": "Support the exposed sloping joint end and counterbore roof through the open front removal path; the bed-edge chamfer lies outside this contact band.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -5774,7 +5886,7 @@
           "painted_faces": 0,
           "reason": "Support the exposed sloping joint end and counterbore roof through the open front removal path; the bed-edge chamfer lies outside this contact band.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -5802,7 +5914,7 @@
           "painted_faces": 0,
           "reason": "Support the cantilevered seat from its first underside course, below the protected valve sockets.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -5830,7 +5942,7 @@
           "painted_faces": 0,
           "reason": "Support the inlet's roof through its open flange pocket and cord passage.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -5858,7 +5970,7 @@
           "painted_faces": 0,
           "reason": "Support the inlet's roof through its open flange pocket and cord passage.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -5886,7 +5998,7 @@
           "painted_faces": 0,
           "reason": "Support the initial outer radius of the wall-mounted boss while keeping the pilot bore outside the contact target.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -5914,7 +6026,7 @@
           "painted_faces": 0,
           "reason": "Support the initial outer radius of the wall-mounted boss while keeping the pilot bore outside the contact target.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -5942,7 +6054,7 @@
           "painted_faces": 0,
           "reason": "Support the initial outer radius of the wall-mounted boss while keeping the pilot bore outside the contact target.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -5970,7 +6082,7 @@
           "painted_faces": 0,
           "reason": "Support the initial outer radius of the wall-mounted boss while keeping the pilot bore outside the contact target.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -5998,7 +6110,7 @@
           "painted_faces": 0,
           "reason": "Support the initial outer radius of the wall-mounted boss while keeping the pilot bore outside the contact target.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -6026,7 +6138,7 @@
           "painted_faces": 0,
           "reason": "Support the initial outer radius of the wall-mounted boss while keeping the pilot bore outside the contact target.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -6054,7 +6166,7 @@
           "painted_faces": 0,
           "reason": "Support the initial outer radius of the wall-mounted boss while keeping the pilot bore outside the contact target.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         },
         {
           "blocker_source_mm": [
@@ -6082,7 +6194,7 @@
           "painted_faces": 0,
           "reason": "Support the initial outer radius of the wall-mounted boss while keeping the pilot bore outside the contact target.",
           "record": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-          "record_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887"
+          "record_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5"
         }
       ],
       "translation_mm": [
@@ -6104,7 +6216,7 @@
       0.0
     ]
   },
-  "prepared_utc": "2026-12-01T06:21:03+00:00",
+  "prepared_utc": "2026-12-02T05:55:19+00:00",
   "printer": "Mark1",
   "profile": "hardware/printed-parts/petgf.profile.json",
   "profile_changes": {
@@ -6133,13 +6245,13 @@
     }
   },
   "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
-  "project": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-top-single-strand-rails-mark1/2026-12-01-back-top-mark1-19070f5f/2026-12-01-back-top-mark1-19070f5f.3mf",
-  "project_sha256": "af80dda9d9a347fa64396ba6181863234540abd717c3c0a8a48b4bc2f2443f1c",
+  "project": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-top-single-strand-rails-mark1/2026-12-01-back-top-mark1-22f5a1c6-textured-pei/2026-12-01-back-top-mark1-22f5a1c6-textured-pei.3mf",
+  "project_sha256": "b263f7fe8e306387b1cb245768cc5890795acf26ca34015a45de96e04f2a0bef",
   "requested_z_trim_mm": 0.04,
   "settings_changes": {
     "curr_bed_type": {
       "from": "Textured PEI Plate",
-      "reason": "Mark1 prints the back-top on textured PEI for the specified roof finish.",
+      "reason": "Plate selected on the command line.",
       "to": "Textured PEI Plate"
     },
     "elefant_foot_compensation": {
@@ -6251,15 +6363,15 @@
     }
   },
   "settings_sha256": "4173125d0c283275b4503dbfa8982cbc3bef711a5c7309b44323a88fcfc2f320",
-  "show_faces": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-top-single-strand-rails-mark1/2026-12-01-back-top-mark1-19070f5f/show-faces.npz",
+  "show_faces": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-top-single-strand-rails-mark1/2026-12-01-back-top-mark1-22f5a1c6-textured-pei/show-faces.npz",
   "sliced": true,
   "slicer_warnings": [],
   "spec": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
-  "spec_sha256": "e21de0696d237f08befd12c459a6b465cfb65c37847bf6d1383368c30641ccfb",
+  "spec_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
   "submitted": false,
   "tool_sha256": {
     "hardware/printed-parts/enclosure/enclosure/back-top/print_supports.rs": "11482bca014abf1185d136a381af105069cf5bca6180919e92da46eaf06fdd56",
-    "hardware/printed-parts/enclosure/trial-preparation/prepare.rs": "130b43259d9daf89f4b979a08b9766d25bcca0164cf51f929c0d6d1e65d2d2f3",
+    "hardware/printed-parts/enclosure/trial-preparation/prepare.rs": "7b6ccb328a4137a1d3919c5fe8e9d5de600ea72d4bddf28c8e778bbf701d6795",
     "tools/hsm/print-prep/src/approaches.rs": "5bf7b4ba8fdbf626534a9f95d048f34cd06b15e9b8eb078d498cec468fccbe29",
     "tools/hsm/print-prep/src/audit.rs": "fd3baaabf50277261cdb4e4e472dbd242e7ce8199beb40b9b2a8f4dd8091220d",
     "tools/hsm/print-prep/src/base_foundation.rs": "dc54df99d1bbd512b50a7261db9f85d4b43fb6513432ab872146ac4a4acf8edf",

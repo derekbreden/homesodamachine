@@ -784,18 +784,18 @@
   },
   "HSM-0081": {
     "title": "Enclosure back top · Mark1 print plan",
-    "sha256": "c8479eb4674f58b6a8b09b1d065e85d168437cc077def324c76d8042804ced61",
-    "slice": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-top-single-strand-rails-mark1/2026-12-01-back-top-mark1-19070f5f/2026-12-01-back-top-mark1-19070f5f.gcode.3mf",
+    "sha256": "ac32fbf8451af3edb9effaf3e0d3df73bcb50d318ef6da2a18579c8d1aef8a2c",
+    "slice": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-top-single-strand-rails-mark1/2026-12-01-back-top-mark1-22f5a1c6-textured-pei/2026-12-01-back-top-mark1-22f5a1c6-textured-pei.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "back-top",
-    "recipe_sha256": "e21de0696d237f08befd12c459a6b465cfb65c37847bf6d1383368c30641ccfb",
-    "project_sha256": "af80dda9d9a347fa64396ba6181863234540abd717c3c0a8a48b4bc2f2443f1c",
-    "archive_sha256": "d834b56f21db9327c3113a8daa12df3c5192b4332a10c6093f47744f5bd9b7d5",
-    "gcode_sha256": "79568cf2a3ebd0a6c6d3c15c0bd6669aa7a9bbcf3eabec15051b80c5020f24a1",
+    "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
+    "project_sha256": "b263f7fe8e306387b1cb245768cc5890795acf26ca34015a45de96e04f2a0bef",
+    "archive_sha256": "42dcd2955647eec37d6f64fe995f77add1557c1ed0d2e206aa83ea02bf6eb262",
+    "gcode_sha256": "319494c2a7d3088a4b8540415d3bb758ac0efd3681e7081a4bf087ce6243bc47",
     "kind": "plan",
     "layers": 1010,
-    "model_sha256": "a9efa795a8cc2d33a4975f8f3c6eca3cf6ad368c47e34e5b3406871c67186100",
+    "model_sha256": "c131070974bec201d6af7a1e5602b671f13f7c686dba3e79653aa612b34e1f68",
     "process": {
       "Material": "Polymaker Fiberon PET-GF15, black",
       "Printer": "Mark1",
@@ -825,7 +825,7 @@
       "Nameplate hosts": "All four blind M3 insert hosts grow off the inner rear wall on 45° ceiling-down corbels with 3.0 mm backing behind the 6.7 mm pilots and 100% solid host roots.",
       "WAGO pockets": "Each of the six 8.20 × 18.70 mm wells has a separate floor tree. Withdraw its crown through the connector mouth."
     },
-    "recipe_commit": "23d36945c5ee35c43cbee3d86eb713ab26a29749"
+    "recipe_commit": "e969a5eaabcb53fd955bea9855e34917737e8fbb"
   },
   "HSM-0082": {
     "title": "PET-GF accessory plate · Mark1 print plan",

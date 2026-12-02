@@ -594,6 +594,12 @@
       "bytes": 1212470,
       "sha256": "1cc426e99a771a24249f97bf0e7659d2c5b5f656a0f2f3abb4814925ec1ff6b7"
     },
+    "1045b7d884be2ed4a2015ffab8974f91e60c8899": {
+      "archive": "back-top-mark1-3340b6d68cbee399.zip",
+      "bytes": 45317774,
+      "offset": 5856104,
+      "sha256": "42dcd2955647eec37d6f64fe995f77add1557c1ed0d2e206aa83ea02bf6eb262"
+    },
     "10614f4b2b573af9f10bb109bfdd1a9d32de7227": {
       "archive": "legacy-print-1-96fff246bf8249b5.zip",
       "offset": 358921762,
@@ -7434,6 +7440,12 @@
       "bytes": 669369,
       "sha256": "a1f26974efe28f40f5c659e08575cef360c4dc17f9573bb65cb79f11d40b3789"
     },
+    "cf70d482093d4eef9962a301c6057eb1beadb625": {
+      "archive": "back-top-mark1-3340b6d68cbee399.zip",
+      "bytes": 5855956,
+      "offset": 74,
+      "sha256": "b263f7fe8e306387b1cb245768cc5890795acf26ca34015a45de96e04f2a0bef"
+    },
     "cf8510d8742c044282cfa88f28db5ea030fa04bd": {
       "archive": "2026-11-25-snap-fit-refinements-mark1-6790a8c6c5b834f4.zip",
       "bytes": 953526,
@@ -9584,6 +9596,8 @@
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-bottom-single-strand-rails-mark2/2026-12-01-back-bottom-mark2-da346fa7-textured-pei/2026-12-01-back-bottom-mark2-da346fa7-textured-pei.gcode.3mf": "b2ed5421688f0fca41a73a94aa633f29ab9f8282",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-top-single-strand-rails-mark1/2026-12-01-back-top-mark1-19070f5f/2026-12-01-back-top-mark1-19070f5f.3mf": "91d10c091a254c6f11d32dd849fc65bea2d564f5",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-top-single-strand-rails-mark1/2026-12-01-back-top-mark1-19070f5f/2026-12-01-back-top-mark1-19070f5f.gcode.3mf": "96747707db2da164ad47bd6a94664f561afc9518",
+    "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-top-single-strand-rails-mark1/2026-12-01-back-top-mark1-22f5a1c6-textured-pei/2026-12-01-back-top-mark1-22f5a1c6-textured-pei.3mf": "cf70d482093d4eef9962a301c6057eb1beadb625",
+    "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-top-single-strand-rails-mark1/2026-12-01-back-top-mark1-22f5a1c6-textured-pei/2026-12-01-back-top-mark1-22f5a1c6-textured-pei.gcode.3mf": "1045b7d884be2ed4a2015ffab8974f91e60c8899",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-front-bottom-buttressed-piers-mark1/2026-11-30-front-bottom-mark1-fa091ecd-textured-pei/2026-11-30-front-bottom-mark1-fa091ecd-textured-pei.3mf": "0c41881f5c5f8d67332f8a483a1a1a7347280e54",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-front-bottom-buttressed-piers-mark1/2026-11-30-front-bottom-mark1-fa091ecd-textured-pei/2026-11-30-front-bottom-mark1-fa091ecd-textured-pei.gcode.3mf": "426ce79e1b0ff1db2e1b8237fd1455b5127b2196",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-front-bottom-buttressed-piers-mark1/2026-12-01-front-bottom-mark1-8b325e0e-textured-pei/2026-12-01-front-bottom-mark1-8b325e0e-textured-pei.3mf": "ef475872b9e2a3c2aef9734343e46de52792996c",

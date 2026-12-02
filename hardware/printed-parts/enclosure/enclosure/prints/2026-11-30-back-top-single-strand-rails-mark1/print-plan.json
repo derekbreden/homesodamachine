@@ -5,8 +5,8 @@
   "printer": "Mark1",
   "connection_key": "H2C",
   "status": "prepared",
-  "prepared_utc": "2026-12-01T06:21:03+00:00",
-  "source_revision": "23d36945c5ee35c43cbee3d86eb713ab26a29749",
+  "prepared_utc": "2026-12-02T05:55:19+00:00",
+  "source_revision": "e969a5eaabcb53fd955bea9855e34917737e8fbb",
   "material": "Polymaker Fiberon PET-GF15, black",
   "nozzle": {
     "diameter_mm": 0.4,
@@ -24,27 +24,27 @@
     0.02
   ],
   "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
-  "recipe_sha256": "e21de0696d237f08befd12c459a6b465cfb65c37847bf6d1383368c30641ccfb",
+  "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
   "profile": "hardware/printed-parts/petgf.profile.json",
   "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
   "source_stl": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.stl",
-  "source_stl_sha256": "a9efa795a8cc2d33a4975f8f3c6eca3cf6ad368c47e34e5b3406871c67186100",
+  "source_stl_sha256": "c131070974bec201d6af7a1e5602b671f13f7c686dba3e79653aa612b34e1f68",
   "source_fine_archive": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.step.npz",
-  "source_fine_archive_sha256": "fe68143f4066475161a37119f56b9c7bfe47155bb46acb5d9132536d1e662a0c",
+  "source_fine_archive_sha256": "5f07a4c20265d1b70e7d75002ee5aae237635f3bf7a37403e2c7d4ae3b852c1c",
   "print_regions": "hardware/printed-parts/enclosure/enclosure/heat-set-review/print-regions.json",
-  "print_regions_sha256": "2bf8953b5ac8963289d922feaadf4c37cbdcc1733a70d91613b2a9d03e3e3538",
-  "archive": "2026-12-01-back-top-mark1-19070f5f/2026-12-01-back-top-mark1-19070f5f.gcode.3mf",
-  "archive_sha256": "d834b56f21db9327c3113a8daa12df3c5192b4332a10c6093f47744f5bd9b7d5",
-  "gcode_sha256": "79568cf2a3ebd0a6c6d3c15c0bd6669aa7a9bbcf3eabec15051b80c5020f24a1",
-  "project": "2026-12-01-back-top-mark1-19070f5f/2026-12-01-back-top-mark1-19070f5f.3mf",
-  "project_sha256": "af80dda9d9a347fa64396ba6181863234540abd717c3c0a8a48b4bc2f2443f1c",
-  "preparation": "2026-12-01-back-top-mark1-19070f5f/preparation.json",
-  "native_review": "2026-12-01-back-top-mark1-19070f5f/review.json",
+  "print_regions_sha256": "2a3467544584da57047cf2e7f5865a4f09fa93a0408ebead3cd3b51413806f35",
+  "archive": "2026-12-01-back-top-mark1-22f5a1c6-textured-pei/2026-12-01-back-top-mark1-22f5a1c6-textured-pei.gcode.3mf",
+  "archive_sha256": "42dcd2955647eec37d6f64fe995f77add1557c1ed0d2e206aa83ea02bf6eb262",
+  "gcode_sha256": "319494c2a7d3088a4b8540415d3bb758ac0efd3681e7081a4bf087ce6243bc47",
+  "project": "2026-12-01-back-top-mark1-22f5a1c6-textured-pei/2026-12-01-back-top-mark1-22f5a1c6-textured-pei.3mf",
+  "project_sha256": "b263f7fe8e306387b1cb245768cc5890795acf26ca34015a45de96e04f2a0bef",
+  "preparation": "2026-12-01-back-top-mark1-22f5a1c6-textured-pei/preparation.json",
+  "native_review": "2026-12-01-back-top-mark1-22f5a1c6-textured-pei/review.json",
   "support_audits": [
-    "2026-12-01-back-top-mark1-19070f5f/support-audit-1901.json"
+    "2026-12-01-back-top-mark1-22f5a1c6-textured-pei/support-audit-1901.json"
   ],
   "layers": 1010,
-  "estimated_seconds": 125407.08262105538,
+  "estimated_seconds": 126367.17553002696,
   "minimum_bead_bed_margin_mm": 20.243000000000002,
   "native_slicer_warnings": [],
   "project_source_mesh_checks": [
@@ -62,11 +62,11 @@
           }
         ]
       ],
-      "modifiers_expected": 44,
+      "modifiers_expected": 48,
       "name": "enclosure-back-top",
       "partially_painted_facets": 0,
       "parts": {
-        "modifier_part": 44,
+        "modifier_part": 48,
         "normal_part": 11,
         "support_blocker": 37,
         "support_enforcer": 24
@@ -86,12 +86,12 @@
       "seam_painted_facets": 0,
       "source_comparison": "source triangles in order",
       "source_sha256_matches": true,
-      "vertices": 316289
+      "vertices": 316667
     }
   ],
   "print_features": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
-  "print_features_sha256": "bc4be72e8cd6a42bbea563c287f2d757b51816bc0e361a66b14ec8a6102ec887",
-  "replay_sha256": "c8479eb4674f58b6a8b09b1d065e85d168437cc077def324c76d8042804ced61",
-  "replay": "print-playbacks/c8479eb4674f58b6a8b09b1d065e85d168437cc077def324c76d8042804ced61.json.gz",
-  "replaced_replay_sha256": "e2165c1405bcd5343a6363f92efefa9c7199df2202a349506b96f92c177f4530"
+  "print_features_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
+  "replay_sha256": "ac32fbf8451af3edb9effaf3e0d3df73bcb50d318ef6da2a18579c8d1aef8a2c",
+  "replay": "print-playbacks/ac32fbf8451af3edb9effaf3e0d3df73bcb50d318ef6da2a18579c8d1aef8a2c.json.gz",
+  "replaced_replay_sha256": "c8479eb4674f58b6a8b09b1d065e85d168437cc077def324c76d8042804ced61"
 }
