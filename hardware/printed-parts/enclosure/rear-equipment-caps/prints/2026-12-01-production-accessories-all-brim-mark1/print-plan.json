@@ -1,0 +1,530 @@
+{
+  "purpose": "Bind the current small-petgf mesh to its production project, native slice and published replay.",
+  "piece": "small-petgf",
+  "material_id": "HSM-0451",
+  "printer": "Mark1",
+  "connection_key": "H2C",
+  "status": "prepared",
+  "prepared_utc": "2026-12-02T00:38:31+00:00",
+  "source_revision": "796bbd6f34e19b868cb89057762eebbca4d1fc02",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true,
+    "reason": "Every abrasive stock runs on the left hotend (hardware/ledger/tools.md, Which hotends fit an H2C); Mark1's fixed left hardened Standard-flow hotend carries black PET-GF.",
+    "side": "left",
+    "sliced_diameter_mm": 0.4,
+    "sliced_volume_type": "Standard"
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0,
+  "emitted_z_trim_commands_mm": [
+    0,
+    -0.02
+  ],
+  "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+  "recipe_sha256": "6e7a4fc460ffd9c13234899dcb8724e2092460c623e2eda5e09d5415a2cf75af",
+  "profile": "hardware/printed-parts/petgf.profile.json",
+  "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
+  "source_stl": "hardware/printed-parts/enclosure/rear-equipment-caps/regulator-snap-cap.stl",
+  "source_stl_sha256": "17796d35573e1d2e9f47a067c6214bba0b7991a2e86368b7d539d20229e1e4fd",
+  "plate_parts": [
+    {
+      "material_id": "HSM-0448",
+      "stl": "hardware/printed-parts/enclosure/rear-equipment-caps/asse-snap-cap.stl",
+      "model_sha256": "46f498e91975665fd805e2220accf38a62a43735993f6c2e2d3281b085a6d181",
+      "objects": [
+        "asse-snap-cap"
+      ]
+    },
+    {
+      "material_id": "HSM-0449",
+      "stl": "hardware/printed-parts/enclosure/rear-equipment-caps/pisco-snap-cap.stl",
+      "model_sha256": "42122f3a2a22ac7d7c6fcea0151f040a4710a1766eebf5a8cec07294739201dc",
+      "objects": [
+        "pisco-snap-cap"
+      ]
+    },
+    {
+      "material_id": "HSM-0451",
+      "stl": "hardware/printed-parts/enclosure/rear-equipment-caps/regulator-snap-cap.stl",
+      "model_sha256": "17796d35573e1d2e9f47a067c6214bba0b7991a2e86368b7d539d20229e1e4fd",
+      "objects": [
+        "regulator-snap-cap"
+      ]
+    },
+    {
+      "material_id": "HSM-0450",
+      "stl": "hardware/printed-parts/enclosure/rear-equipment-caps/meter-snap-cap.stl",
+      "model_sha256": "1acb6611485eb87c9e602cd7e74e8f8d1e823b859d0b9d133623e764e914687d",
+      "objects": [
+        "meter-snap-cap"
+      ]
+    },
+    {
+      "material_id": "HSM-0455",
+      "stl": "hardware/printed-parts/cold-core/foam-cap/pump-snap-cap.stl",
+      "model_sha256": "7781ed4a6ccf50392b9e507b2319f0315b1ead0984c0782d2c1615d79caa9e57",
+      "objects": [
+        "pump-snap-cap"
+      ]
+    },
+    {
+      "material_id": "HSM-0076",
+      "stl": "hardware/printed-parts/enclosure/display-cover/display-cover.stl",
+      "model_sha256": "3594ee4fb113b440326981b1e5cef4bba11f439d2fa586544a5fae44e4dc5f34",
+      "objects": [
+        "display-cover"
+      ]
+    },
+    {
+      "material_id": "HSM-0082",
+      "stl": "hardware/printed-parts/enclosure/enclosure/enclosure-pump-retainer.stl",
+      "model_sha256": "9f2369510b934419be5f28e8fe18e6410962b840770b4f5d7dddf133fdf70582",
+      "objects": [
+        "enclosure-pump-retainer-1",
+        "enclosure-pump-retainer-2"
+      ]
+    },
+    {
+      "material_id": "HSM-0454",
+      "stl": "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.stl",
+      "model_sha256": "b31fafc3973fe98d5b9cb92605014da1a89d28e8fd5525986ca90a3cf95c78f0",
+      "objects": [
+        "reservoir-b-fill-guide"
+      ]
+    },
+    {
+      "material_id": "HSM-0358",
+      "stl": "hardware/printed-parts/soda-bend-holder/soda-bend-holder.stl",
+      "model_sha256": "37c31f1c8b8efcc812134ac9765e9cfdbe898791565156b37ea2c358b3484766",
+      "objects": [
+        "soda-bend-holder"
+      ]
+    },
+    {
+      "material_id": "HSM-0073",
+      "stl": "hardware/printed-parts/zone-c/funnel/elbow-cradle.stl",
+      "model_sha256": "665815a81a0999a665a50a27e2b249f14e22e22170f25b23802a41b7cc02f5fc",
+      "objects": [
+        "elbow-cradle"
+      ]
+    },
+    {
+      "material_id": "HSM-0098",
+      "stl": "hardware/printed-parts/faucet/umbilical-organizer/umbilical-organizer.stl",
+      "model_sha256": "87641a741b3d2cb750984c325a9175adc10e82833c6fdffcc45ab55302001fc6",
+      "objects": [
+        "umbilical-organizer"
+      ]
+    },
+    {
+      "material_id": "HSM-0372",
+      "stl": "hardware/printed-parts/collet-press/collet-press.stl",
+      "model_sha256": "c7844502e96123f02d6653b0a793f2dcd74964f7022f125d3b3929ebbd0c9141",
+      "objects": [
+        "collet-press"
+      ]
+    }
+  ],
+  "source_fine_archive": "hardware/printed-parts/enclosure/rear-equipment-caps/regulator-snap-cap.step.npz",
+  "source_fine_archive_sha256": "3e108568a8b654989a74232359db183c8db9b885cbf6cf5a9d9dda1ec07d4ad0",
+  "archive": "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf",
+  "archive_sha256": "7f56aa885fd3fb3f6d8047ec73d301986d49020585703d3cc51a7375a07c32ae",
+  "gcode_sha256": "68bad8b188280b35175c27ca305560e376a45173e368cc19e5430dc72bedfb8e",
+  "project": "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.3mf",
+  "project_sha256": "dbd60aa8ff39f279804459d8a96df5ca6137c7c65eadefca1c9784d1000f2b66",
+  "preparation": "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/preparation.json",
+  "native_review": "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/review.json",
+  "support_audits": [
+    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1901.json",
+    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1902.json",
+    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1903.json",
+    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1904.json",
+    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1905.json",
+    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1906.json",
+    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1907.json",
+    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1908.json",
+    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1909.json",
+    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1910.json",
+    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1911.json",
+    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1912.json",
+    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1913.json"
+  ],
+  "layers": 269,
+  "estimated_seconds": 36365.76646663889,
+  "minimum_bead_bed_margin_mm": 22.249311000000034,
+  "native_slicer_warnings": [],
+  "project_source_mesh_checks": [
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 5.466347374749603e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "asse-snap-cap",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          141.698936462,
+          134.782449722,
+          0
+        ],
+        [
+          191.99521636999998,
+          176.84688377400002,
+          64.625
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 1371
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 8.589893241151003e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "pisco-snap-cap",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          209.995110511,
+          138.54194831900003,
+          0
+        ],
+        [
+          238.80634212500001,
+          173.054853439,
+          41.704284668
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 2540
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 8.590177458245307e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "regulator-snap-cap",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          91.37614059399999,
+          134.74678421000002,
+          0
+        ],
+        [
+          123.702655792,
+          176.853191376,
+          36
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 2491
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 6.982361355767353e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "meter-snap-cap",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          31.893690108999998,
+          128.64998817400001,
+          0
+        ],
+        [
+          73.379198075,
+          182.949987412,
+          38
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 1313
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 9.43671807362989e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "pump-snap-cap",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          202.67081832899999,
+          39.504074097,
+          0
+        ],
+        [
+          275.829181671,
+          98.799087525,
+          54.5
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 702
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 6.796909701733966e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "display-cover",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          49.170776367,
+          27.649963379,
+          0
+        ],
+        [
+          184.670776367,
+          110.649963379,
+          3
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 2576
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 9.648442045318006e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 1,
+      "name": "enclosure-pump-retainer-1",
+      "partially_painted_facets": 0,
+      "parts": {
+        "modifier_part": 1,
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          157.200012207,
+          201.650024414,
+          0
+        ],
+        [
+          248.200012207,
+          222.650024414,
+          13.799999238
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 1040
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 9.648442045318006e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 1,
+      "name": "enclosure-pump-retainer-2",
+      "partially_painted_facets": 0,
+      "parts": {
+        "modifier_part": 1,
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          39.542650819,
+          241.350036621,
+          0
+        ],
+        [
+          130.54265081900002,
+          262.35003662099996,
+          13.799999238
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 1040
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 6.379394790201331e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "reservoir-b-fill-guide",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          263.167330027,
+          242.150036812,
+          0
+        ],
+        [
+          285.45732927299997,
+          261.55003643,
+          12.20832634
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 10085
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 6.379394790201331e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "soda-bend-holder",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          76.800000191,
+          200.950024605,
+          0
+        ],
+        [
+          99.199999809,
+          223.350024223,
+          12.20832634
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 24575
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 9.374989673460732e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "elbow-cradle",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          256.80632972700005,
+          142.39600658400002,
+          0
+        ],
+        [
+          293.106328965,
+          169.203969002,
+          29.950159072
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 3393
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 5.624940513371257e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "umbilical-organizer",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          112.20001220699999,
+          196.150024414,
+          0
+        ],
+        [
+          144.200012207,
+          228.150024414,
+          10
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 3080
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 9.761151886777952e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "collet-press",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          148.541160464,
+          241.850036621,
+          0
+        ],
+        [
+          250.16731011800002,
+          261.85003662099996,
+          17.868787766
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 532
+    }
+  ],
+  "replay_sha256": "2a53c9392b22e2db030451578275be33adec0999fcc394410504b907f171824f",
+  "replay": "print-playbacks/2a53c9392b22e2db030451578275be33adec0999fcc394410504b907f171824f.json.gz",
+  "replaced_replay_sha256": "d894df7834f4a8627fda02ec109fb217e2702eb9cdc00eb1d5609bbcc86d6394"
+}
