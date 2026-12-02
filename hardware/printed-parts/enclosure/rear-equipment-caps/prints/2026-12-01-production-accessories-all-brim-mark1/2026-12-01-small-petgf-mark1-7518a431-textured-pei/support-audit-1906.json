@@ -1,0 +1,61 @@
+{
+  "coordinate_frame": {
+    "plate_to_cad_transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -116.920776367,
+      -69.149963379,
+      -3.0
+    ],
+    "plate_to_cad_translation_mm": [
+      -116.920776,
+      -69.149963,
+      -3.0
+    ]
+  },
+  "first_layer_z_mm": 0.2,
+  "inputs": {
+    "gcode": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-7518a431-textured-pei/2026-12-01-small-petgf-mark1-7518a431-textured-pei.gcode.3mf plate_1.gcode, object 1906",
+    "gcode_sha256": "02869a400bec65ce0e0479d8ff9d989b02ce664a48216cd4725d73ae2846f8d9",
+    "model": "hardware/printed-parts/enclosure/display-cover/display-cover.stl",
+    "model_sha256": "3594ee4fb113b440326981b1e5cef4bba11f439d2fa586544a5fae44e4dc5f34",
+    "profile": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-7518a431-textured-pei/2026-12-01-small-petgf-mark1-7518a431-textured-pei.3mf",
+    "profile_sha256": "a0a0fee254943b22e557aec89cfd5383a7d86b4be9edc65d13127e145462c2b2"
+  },
+  "interface_feature_policy": "All support bodies are retained; unlabelled interfaces have unknown contact count and build-up.",
+  "interfaces": [],
+  "piece": "display-cover",
+  "schema": 1,
+  "slicer": "BambuStudio 02.08.02.61",
+  "slicer_settings": {
+    "layer_height": "0.24",
+    "support_bottom_z_distance": "0.3",
+    "support_interface_bottom_layers": "2",
+    "support_interface_spacing": "0",
+    "support_interface_top_layers": "3",
+    "support_object_xy_distance": "0.4",
+    "support_on_build_plate_only": "0",
+    "support_style": "default",
+    "support_threshold_angle": "35",
+    "support_top_z_distance": "0.24",
+    "support_type": "tree(auto)"
+  },
+  "summary": {
+    "bed_rooted_bodies": 0,
+    "bodies_without_interface_labels": 0,
+    "explicit_interface_islands": 0,
+    "interface_islands": 0,
+    "model_rooted_bodies": 0,
+    "shortest_build_up_mm": null,
+    "shortest_labelled_build_up_mm": null,
+    "support_bodies": 0
+  },
+  "trees": []
+}

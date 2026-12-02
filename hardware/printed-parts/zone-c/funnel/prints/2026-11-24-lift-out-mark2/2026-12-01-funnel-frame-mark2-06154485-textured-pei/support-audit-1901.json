@@ -1,0 +1,298 @@
+{
+  "coordinate_frame": {
+    "plate_to_cad_transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -162.5,
+      -154.849998474,
+      0.0
+    ],
+    "plate_to_cad_translation_mm": [
+      -162.5,
+      -154.849998,
+      0.0
+    ]
+  },
+  "first_layer_z_mm": 0.2,
+  "inputs": {
+    "gcode": "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-01-funnel-frame-mark2-06154485-textured-pei/2026-12-01-funnel-frame-mark2-06154485-textured-pei.gcode.3mf plate_1.gcode, object 1901",
+    "gcode_sha256": "9fcae108ff2471e8b5a92ce927f0d044864b2b4d05f7e6991e91dd34f29239df",
+    "model": "hardware/printed-parts/zone-c/funnel/funnel-frame.stl",
+    "model_sha256": "d31cc33f11339cade5d90377819d8cdc29ed1bdb739ebbb200aa5c30efba32c9",
+    "profile": "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-01-funnel-frame-mark2-06154485-textured-pei/2026-12-01-funnel-frame-mark2-06154485-textured-pei.3mf",
+    "profile_sha256": "54abbaaa26ec97673a9b6665e37935a0d4f54653a422e3748595736a27e0e1bc"
+  },
+  "interface_feature_policy": "All support bodies are retained; unlabelled interfaces have unknown contact count and build-up.",
+  "interfaces": [
+    {
+      "bbox_cad_xyz_mm": [
+        -28.5,
+        -0.85,
+        12.44,
+        -24.1,
+        17.55,
+        13.16
+      ],
+      "bbox_xy_mm": [
+        134.0,
+        154.0,
+        138.4,
+        172.4
+      ],
+      "build_up_mm": 12.24,
+      "first_z_mm": 12.44,
+      "id": "interface-1",
+      "last_z_mm": 13.16,
+      "tree": "tree-3"
+    },
+    {
+      "bbox_cad_xyz_mm": [
+        23.9,
+        -0.85,
+        12.44,
+        28.7,
+        17.55,
+        13.16
+      ],
+      "bbox_xy_mm": [
+        186.4,
+        154.0,
+        191.2,
+        172.4
+      ],
+      "build_up_mm": 12.24,
+      "first_z_mm": 12.44,
+      "id": "interface-2",
+      "last_z_mm": 13.16,
+      "tree": "tree-4"
+    },
+    {
+      "bbox_cad_xyz_mm": [
+        -98.1,
+        -86.05,
+        45.8,
+        -88.5,
+        73.55,
+        46.28
+      ],
+      "bbox_xy_mm": [
+        64.4,
+        68.8,
+        74.0,
+        228.4
+      ],
+      "build_up_mm": 45.6,
+      "first_z_mm": 45.8,
+      "id": "interface-3",
+      "last_z_mm": 46.28,
+      "tree": "tree-1"
+    },
+    {
+      "bbox_cad_xyz_mm": [
+        -90.1,
+        93.55,
+        45.8,
+        89.9,
+        96.35,
+        46.28
+      ],
+      "bbox_xy_mm": [
+        72.4,
+        248.4,
+        252.4,
+        251.2
+      ],
+      "build_up_mm": 45.6,
+      "first_z_mm": 45.8,
+      "id": "interface-4",
+      "last_z_mm": 46.28,
+      "tree": "tree-2"
+    },
+    {
+      "bbox_cad_xyz_mm": [
+        88.3,
+        -86.05,
+        45.8,
+        98.3,
+        73.55,
+        46.28
+      ],
+      "bbox_xy_mm": [
+        250.8,
+        68.8,
+        260.8,
+        228.4
+      ],
+      "build_up_mm": 45.6,
+      "first_z_mm": 45.8,
+      "id": "interface-5",
+      "last_z_mm": 46.28,
+      "tree": "tree-5"
+    }
+  ],
+  "piece": "funnel-frame",
+  "schema": 1,
+  "slicer": "BambuStudio 02.08.02.61",
+  "slicer_settings": {
+    "layer_height": "0.24",
+    "support_bottom_z_distance": "0.3",
+    "support_interface_bottom_layers": "2",
+    "support_interface_spacing": "0",
+    "support_interface_top_layers": "3",
+    "support_object_xy_distance": "0.5",
+    "support_on_build_plate_only": "0",
+    "support_style": "default",
+    "support_threshold_angle": "35",
+    "support_top_z_distance": "0.24",
+    "support_type": "tree(auto)"
+  },
+  "summary": {
+    "bed_rooted_bodies": 5,
+    "bodies_without_interface_labels": 0,
+    "explicit_interface_islands": 5,
+    "interface_islands": 5,
+    "model_rooted_bodies": 0,
+    "shortest_build_up_mm": 12.24,
+    "shortest_labelled_build_up_mm": 12.24,
+    "support_bodies": 5
+  },
+  "trees": [
+    {
+      "base_z_mm": 0.2,
+      "bbox_cad_xyz_mm": [
+        -100.5,
+        -86.45,
+        0.2,
+        -87.3,
+        73.55,
+        46.28
+      ],
+      "bbox_xy_mm": [
+        62.0,
+        68.4,
+        75.2,
+        228.4
+      ],
+      "first_interface_z_mm": 45.8,
+      "id": "tree-1",
+      "interface_reading": "explicit_feature",
+      "interfaces": [
+        "interface-3"
+      ],
+      "root": "bed",
+      "shortest_build_up_mm": 45.6,
+      "top_z_mm": 46.28
+    },
+    {
+      "base_z_mm": 0.2,
+      "bbox_cad_xyz_mm": [
+        -90.1,
+        86.35,
+        0.2,
+        89.9,
+        101.15,
+        46.28
+      ],
+      "bbox_xy_mm": [
+        72.4,
+        241.2,
+        252.4,
+        256.0
+      ],
+      "first_interface_z_mm": 45.8,
+      "id": "tree-2",
+      "interface_reading": "explicit_feature",
+      "interfaces": [
+        "interface-4"
+      ],
+      "root": "bed",
+      "shortest_build_up_mm": 45.6,
+      "top_z_mm": 46.28
+    },
+    {
+      "base_z_mm": 0.2,
+      "bbox_cad_xyz_mm": [
+        -29.3,
+        -0.85,
+        0.2,
+        -22.1,
+        17.55,
+        13.16
+      ],
+      "bbox_xy_mm": [
+        133.2,
+        154.0,
+        140.4,
+        172.4
+      ],
+      "first_interface_z_mm": 12.44,
+      "id": "tree-3",
+      "interface_reading": "explicit_feature",
+      "interfaces": [
+        "interface-1"
+      ],
+      "root": "bed",
+      "shortest_build_up_mm": 12.24,
+      "top_z_mm": 13.16
+    },
+    {
+      "base_z_mm": 0.2,
+      "bbox_cad_xyz_mm": [
+        22.3,
+        -1.25,
+        0.2,
+        29.5,
+        17.55,
+        13.16
+      ],
+      "bbox_xy_mm": [
+        184.8,
+        153.6,
+        192.0,
+        172.4
+      ],
+      "first_interface_z_mm": 12.44,
+      "id": "tree-4",
+      "interface_reading": "explicit_feature",
+      "interfaces": [
+        "interface-2"
+      ],
+      "root": "bed",
+      "shortest_build_up_mm": 12.24,
+      "top_z_mm": 13.16
+    },
+    {
+      "base_z_mm": 0.2,
+      "bbox_cad_xyz_mm": [
+        87.1,
+        -86.45,
+        0.2,
+        100.7,
+        73.55,
+        46.28
+      ],
+      "bbox_xy_mm": [
+        249.6,
+        68.4,
+        263.2,
+        228.4
+      ],
+      "first_interface_z_mm": 45.8,
+      "id": "tree-5",
+      "interface_reading": "explicit_feature",
+      "interfaces": [
+        "interface-5"
+      ],
+      "root": "bed",
+      "shortest_build_up_mm": 45.6,
+      "top_z_mm": 46.28
+    }
+  ]
+}

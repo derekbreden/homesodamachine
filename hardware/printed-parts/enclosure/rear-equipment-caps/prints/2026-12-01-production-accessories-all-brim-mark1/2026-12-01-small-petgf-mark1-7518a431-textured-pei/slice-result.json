@@ -1,0 +1,386 @@
+{
+  "error_string": "Success.",
+  "export_time": 2663,
+  "layer_height": 0.23999999463558197,
+  "plate_index": 0,
+  "prepare_time": 274,
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "feature_type_times": {
+        "Bottom surface": 943.8343505859375,
+        "Bridge": 337.59515380859375,
+        "Custom": 304.2102966308594,
+        "Flush": 15.0,
+        "Gap infill": 482.9533996582031,
+        "Inner wall": 5099.35009765625,
+        "Internal solid infill": 2786.24658203125,
+        "Outer wall": 3245.478759765625,
+        "Overhang wall": 81.55827331542969,
+        "Prime tower": 7227.4326171875,
+        "Sparse infill": 10441.4130859375,
+        "Support": 724.97119140625,
+        "Support interface": 56.18961715698242,
+        "Top surface": 604.868896484375,
+        "Travel": 3726.490478515625,
+        "Undefined": 3719.750732421875
+      },
+      "filament_change_times": 0,
+      "filaments": [
+        {
+          "filament_id": "GFT01",
+          "id": 1,
+          "main_used_g": 299.16265869140625,
+          "total_used_g": 309.1107482910156
+        }
+      ],
+      "generate_support_material_time": 553,
+      "id": 1,
+      "infill_time": 619,
+      "layer_filament_change": 0,
+      "main_predication": 28579.31640625,
+      "make_perimeters_time": 647,
+      "obj_cached_cnt": 0,
+      "objects": [
+        {
+          "bbox": {
+            "depth": 42.06442642211914,
+            "height": 64.625,
+            "width": 50.29627227783203,
+            "x": 194.78018188476562,
+            "y": 134.78245544433594,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "asse-snap-cap",
+          "triangle_count": 2750
+        },
+        {
+          "bbox": {
+            "depth": 34.512908935546875,
+            "height": 41.70428466796875,
+            "width": 28.81122398376465,
+            "x": 263.07635498046875,
+            "y": 138.5419464111328,
+            "z": 1.5624834759364603e-11
+          },
+          "id": 9,
+          "name": "pisco-snap-cap",
+          "triangle_count": 5076
+        },
+        {
+          "bbox": {
+            "depth": 42.10641098022461,
+            "height": 36.0,
+            "width": 32.32651138305664,
+            "x": 144.45738220214844,
+            "y": 134.7467803955078,
+            "z": 0.0
+          },
+          "id": 13,
+          "name": "regulator-snap-cap",
+          "triangle_count": 145336
+        },
+        {
+          "bbox": {
+            "depth": 54.29999542236328,
+            "height": 38.0,
+            "width": 41.48550796508789,
+            "x": 33.11250305175781,
+            "y": 128.64999389648438,
+            "z": 0.0
+          },
+          "id": 17,
+          "name": "meter-snap-cap",
+          "triangle_count": 2622
+        },
+        {
+          "bbox": {
+            "depth": 59.295013427734375,
+            "height": 54.5,
+            "width": 73.15835571289062,
+            "x": 202.6708221435547,
+            "y": 39.50407409667969,
+            "z": 0.0
+          },
+          "id": 21,
+          "name": "pump-snap-cap",
+          "triangle_count": 1400
+        },
+        {
+          "bbox": {
+            "depth": 83.0,
+            "height": 3.0,
+            "width": 135.5,
+            "x": 49.1707763671875,
+            "y": 27.64996337890625,
+            "z": 0.0
+          },
+          "id": 25,
+          "name": "display-cover",
+          "triangle_count": 5168
+        },
+        {
+          "bbox": {
+            "depth": 21.0,
+            "height": 13.799999237060547,
+            "width": 91.0,
+            "x": 157.20001220703125,
+            "y": 201.6500244140625,
+            "z": 4.697264799347067e-10
+          },
+          "id": 29,
+          "name": "enclosure-pump-retainer-1",
+          "triangle_count": 2084
+        },
+        {
+          "bbox": {
+            "depth": 21.0,
+            "height": 13.799999237060547,
+            "width": 91.0,
+            "x": 39.54265213012695,
+            "y": 241.35003662109375,
+            "z": 4.697264799347067e-10
+          },
+          "id": 33,
+          "name": "enclosure-pump-retainer-2",
+          "triangle_count": 2084
+        },
+        {
+          "bbox": {
+            "depth": 19.399995803833008,
+            "height": 12.20832633972168,
+            "width": 22.290000915527344,
+            "x": 263.1673278808594,
+            "y": 242.15003967285156,
+            "z": 1.3915979479861562e-10
+          },
+          "id": 37,
+          "name": "reservoir-b-fill-guide",
+          "triangle_count": 20170
+        },
+        {
+          "bbox": {
+            "depth": 22.399995803833008,
+            "height": 12.20832633972168,
+            "width": 22.39999771118164,
+            "x": 76.80000305175781,
+            "y": 200.9500274658203,
+            "z": 1.3915979479861562e-10
+          },
+          "id": 41,
+          "name": "soda-bend-holder",
+          "triangle_count": 49150
+        },
+        {
+          "bbox": {
+            "depth": 50.34882354736328,
+            "height": 28.799999237060547,
+            "width": 33.86550521850586,
+            "x": 92.59175109863281,
+            "y": 130.62466430664062,
+            "z": 4.697273681131264e-10
+          },
+          "id": 45,
+          "name": "elbow-cradle",
+          "triangle_count": 3964
+        },
+        {
+          "bbox": {
+            "depth": 32.0,
+            "height": 10.0,
+            "width": 32.0,
+            "x": 112.20001220703125,
+            "y": 196.1500244140625,
+            "z": 0.0
+          },
+          "id": 49,
+          "name": "umbilical-organizer",
+          "triangle_count": 6176
+        },
+        {
+          "bbox": {
+            "depth": 20.0,
+            "height": 17.86878776550293,
+            "width": 101.62615966796875,
+            "x": 148.54115295410156,
+            "y": 241.85003662109375,
+            "z": 2.4853541447100724e-10
+          },
+          "id": 53,
+          "name": "collet-press",
+          "triangle_count": 1060
+        },
+        {
+          "bbox": {
+            "depth": 52.02862548828125,
+            "height": 1.8799991607666016,
+            "width": 60.295654296875,
+            "x": 189.78073120117188,
+            "y": 129.78567504882812,
+            "z": 9.5367431640625e-7
+          },
+          "id": 57,
+          "name": "asse-snap-cap — Compact heavy snap-off perimeter brim",
+          "triangle_count": 1694
+        },
+        {
+          "bbox": {
+            "depth": 44.509765625,
+            "height": 1.8799991607666016,
+            "width": 38.8111572265625,
+            "x": 258.0763854980469,
+            "y": 133.54510498046875,
+            "z": 9.536898915030179e-7
+          },
+          "id": 61,
+          "name": "pisco-snap-cap — Compact heavy snap-off perimeter brim",
+          "triangle_count": 1632
+        },
+        {
+          "bbox": {
+            "depth": 52.1064453125,
+            "height": 1.8799991607666016,
+            "width": 42.32342529296875,
+            "x": 139.45730590820312,
+            "y": 129.74676513671875,
+            "z": 9.5367431640625e-7
+          },
+          "id": 65,
+          "name": "regulator-snap-cap — Compact heavy snap-off perimeter brim",
+          "triangle_count": 1806
+        },
+        {
+          "bbox": {
+            "depth": 64.300048828125,
+            "height": 1.8799991607666016,
+            "width": 51.482421875,
+            "x": 28.112457275390625,
+            "y": 123.64996337890625,
+            "z": 9.5367431640625e-7
+          },
+          "id": 69,
+          "name": "meter-snap-cap — Compact heavy snap-off perimeter brim",
+          "triangle_count": 2066
+        },
+        {
+          "bbox": {
+            "depth": 69.29180908203125,
+            "height": 1.8799991607666016,
+            "width": 83.158447265625,
+            "x": 197.6707763671875,
+            "y": 34.504058837890625,
+            "z": 9.5367431640625e-7
+          },
+          "id": 73,
+          "name": "pump-snap-cap — Compact heavy snap-off perimeter brim",
+          "triangle_count": 2342
+        },
+        {
+          "bbox": {
+            "depth": 93.0,
+            "height": 1.8799999952316284,
+            "width": 145.5,
+            "x": 44.1707763671875,
+            "y": 22.64996337890625,
+            "z": 0.0
+          },
+          "id": 77,
+          "name": "display-cover — Compact heavy snap-off perimeter brim",
+          "triangle_count": 6420
+        },
+        {
+          "bbox": {
+            "depth": 31.0,
+            "height": 1.880000114440918,
+            "width": 101.0,
+            "x": 152.20001220703125,
+            "y": 196.6500244140625,
+            "z": 4.697264799347067e-10
+          },
+          "id": 81,
+          "name": "enclosure-pump-retainer-1 — Compact heavy snap-off perimeter brim",
+          "triangle_count": 2276
+        },
+        {
+          "bbox": {
+            "depth": 31.0,
+            "height": 1.880000114440918,
+            "width": 101.0,
+            "x": 34.54265213012695,
+            "y": 236.35003662109375,
+            "z": 4.697264799347067e-10
+          },
+          "id": 85,
+          "name": "enclosure-pump-retainer-2 — Compact heavy snap-off perimeter brim",
+          "triangle_count": 2288
+        },
+        {
+          "bbox": {
+            "depth": 29.4000244140625,
+            "height": 1.880000114440918,
+            "width": 32.2900505065918,
+            "x": 258.16729736328125,
+            "y": 237.1500244140625,
+            "z": 1.3915979479861562e-10
+          },
+          "id": 89,
+          "name": "reservoir-b-fill-guide — Compact heavy snap-off perimeter brim",
+          "triangle_count": 1482
+        },
+        {
+          "bbox": {
+            "depth": 32.4000244140625,
+            "height": 1.880000114440918,
+            "width": 32.4000244140625,
+            "x": 71.79998779296875,
+            "y": 195.95001220703125,
+            "z": 1.3915979479861562e-10
+          },
+          "id": 93,
+          "name": "soda-bend-holder — Compact heavy snap-off perimeter brim",
+          "triangle_count": 2104
+        },
+        {
+          "bbox": {
+            "depth": 60.343994140625,
+            "height": 1.880000114440918,
+            "width": 43.8624267578125,
+            "x": 87.59487915039062,
+            "y": 125.62799072265625,
+            "z": -4.763674326113687e-7
+          },
+          "id": 97,
+          "name": "elbow-cradle — Compact heavy snap-off perimeter brim",
+          "triangle_count": 3266
+        },
+        {
+          "bbox": {
+            "depth": 30.0,
+            "height": 1.880000114440918,
+            "width": 92.611572265625,
+            "x": 143.5426483154297,
+            "y": 236.85003662109375,
+            "z": 2.4853541447100724e-10
+          },
+          "id": 101,
+          "name": "collet-press — Compact heavy snap-off perimeter brim",
+          "triangle_count": 2672
+        }
+      ],
+      "sliced_time": 5991,
+      "sliced_time_with_cache": 3959,
+      "total_predication": 36903.274954726636,
+      "triangle_count": 277088,
+      "warning_message": ""
+    }
+  ],
+  "sparse_infill_density": 15.0,
+  "upward_compatible_machine": [
+    "Bambu Lab H2S 0.4 nozzle",
+    "Bambu Lab H2D 0.4 nozzle",
+    "Bambu Lab H2D Pro 0.4 nozzle",
+    "Bambu Lab A2L 0.4 nozzle"
+  ],
+  "wall_loops": 2
+}

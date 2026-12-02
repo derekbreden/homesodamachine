@@ -565,12 +565,12 @@
     "title": "Flavor-fill funnel frame · Mark2 print plan",
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "funnel-frame",
-    "project_sha256": "0bbbf93126656b1ece3bc0a8a1e36a4dc52f96d8ea0211c1e6657ccb2fddb6dc",
-    "archive_sha256": "1b57ab4660ec7f7361a2027974faa5136191f5c489eaf64a05c944ac1685bd93",
-    "gcode_sha256": "93f6ee9649d19afe62ee196edfe559805b72d40e8aca2f8bf40fab5df3509a58",
+    "project_sha256": "54abbaaa26ec97673a9b6665e37935a0d4f54653a422e3748595736a27e0e1bc",
+    "archive_sha256": "72d11ed4394b9fae6eaf00b311b14e632f35d8fdb0ce45cfb90bdb3e47eaba80",
+    "gcode_sha256": "9fcae108ff2471e8b5a92ce927f0d044864b2b4d05f7e6991e91dd34f29239df",
     "kind": "plan",
-    "sha256": "f0d9f1afbd69782292c03f5f3eb9f63fed101eece0c341b89cfd438e226f77e3",
-    "slice": "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-11-24-funnel-frame-mark2-9e91e15f-textured-pei/2026-11-24-funnel-frame-mark2-9e91e15f-textured-pei.gcode.3mf",
+    "sha256": "f43c23722d927f250c1a434f7fc3d14fff692b9128ecb5613a3af52052a10a1d",
+    "slice": "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-01-funnel-frame-mark2-06154485-textured-pei/2026-12-01-funnel-frame-mark2-06154485-textured-pei.gcode.3mf",
     "plate": 1,
     "layers": 230,
     "process": {
@@ -589,24 +589,24 @@
       "Filament bridge speed": "15 mm/s",
       "First-layer trim": "+0.04 mm over the plate preset"
     },
-    "model_sha256": "426b058deb2d06b9a0df5b35d5ee2a2b7ae7ca291014c8841a2dfaf6220e3c1e",
-    "recipe_sha256": "d9f7ffcb6052238c48cf4728efdee807319be76af577d3aef6bf1fb475434e4e",
-    "recipe_commit": "df6a39a529357846d47d38a7eacd82154236ef25"
+    "model_sha256": "d31cc33f11339cade5d90377819d8cdc29ed1bdb739ebbb200aa5c30efba32c9",
+    "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
+    "recipe_commit": "2530e78ad2995f782bf1485ddb20a2253ca99e4f"
   },
   "HSM-0073": {
     "title": "PET-GF accessory plate · Mark1 print plan",
-    "sha256": "2a53c9392b22e2db030451578275be33adec0999fcc394410504b907f171824f",
-    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf",
+    "sha256": "791ef19e0787ce7b1e1833dda80b8bdda3a18a1e00702c08f595162fea091e29",
+    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-7518a431-textured-pei/2026-12-01-small-petgf-mark1-7518a431-textured-pei.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "small-petgf",
-    "recipe_sha256": "6e7a4fc460ffd9c13234899dcb8724e2092460c623e2eda5e09d5415a2cf75af",
-    "project_sha256": "dbd60aa8ff39f279804459d8a96df5ca6137c7c65eadefca1c9784d1000f2b66",
-    "archive_sha256": "7f56aa885fd3fb3f6d8047ec73d301986d49020585703d3cc51a7375a07c32ae",
-    "gcode_sha256": "68bad8b188280b35175c27ca305560e376a45173e368cc19e5430dc72bedfb8e",
+    "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
+    "project_sha256": "a0a0fee254943b22e557aec89cfd5383a7d86b4be9edc65d13127e145462c2b2",
+    "archive_sha256": "d4a29b3780e119997809ae4986f6fe21f7e5cc1ea974c883d0ab79c70f19df82",
+    "gcode_sha256": "02869a400bec65ce0e0479d8ff9d989b02ce664a48216cd4725d73ae2846f8d9",
     "kind": "plan",
     "layers": 269,
-    "model_sha256": "665815a81a0999a665a50a27e2b249f14e22e22170f25b23802a41b7cc02f5fc",
+    "model_sha256": "b1858c73ba96fa9183272d9cce46fd3641d55835a072bcc5dd196e8ed9767b8e",
     "process": {
       "Material": "Polymaker Fiberon PET-GF15, black",
       "Printer": "Mark1",
@@ -620,19 +620,19 @@
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s"
     },
-    "recipe_commit": "796bbd6f34e19b868cb89057762eebbca4d1fc02"
+    "recipe_commit": "2530e78ad2995f782bf1485ddb20a2253ca99e4f"
   },
   "HSM-0076": {
     "title": "PET-GF accessory plate · Mark1 print plan",
-    "sha256": "2a53c9392b22e2db030451578275be33adec0999fcc394410504b907f171824f",
-    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf",
+    "sha256": "791ef19e0787ce7b1e1833dda80b8bdda3a18a1e00702c08f595162fea091e29",
+    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-7518a431-textured-pei/2026-12-01-small-petgf-mark1-7518a431-textured-pei.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "small-petgf",
-    "recipe_sha256": "6e7a4fc460ffd9c13234899dcb8724e2092460c623e2eda5e09d5415a2cf75af",
-    "project_sha256": "dbd60aa8ff39f279804459d8a96df5ca6137c7c65eadefca1c9784d1000f2b66",
-    "archive_sha256": "7f56aa885fd3fb3f6d8047ec73d301986d49020585703d3cc51a7375a07c32ae",
-    "gcode_sha256": "68bad8b188280b35175c27ca305560e376a45173e368cc19e5430dc72bedfb8e",
+    "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
+    "project_sha256": "a0a0fee254943b22e557aec89cfd5383a7d86b4be9edc65d13127e145462c2b2",
+    "archive_sha256": "d4a29b3780e119997809ae4986f6fe21f7e5cc1ea974c883d0ab79c70f19df82",
+    "gcode_sha256": "02869a400bec65ce0e0479d8ff9d989b02ce664a48216cd4725d73ae2846f8d9",
     "kind": "plan",
     "layers": 269,
     "model_sha256": "3594ee4fb113b440326981b1e5cef4bba11f439d2fa586544a5fae44e4dc5f34",
@@ -649,7 +649,7 @@
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s"
     },
-    "recipe_commit": "796bbd6f34e19b868cb89057762eebbca4d1fc02"
+    "recipe_commit": "2530e78ad2995f782bf1485ddb20a2253ca99e4f"
   },
   "HSM-0077": {
     "title": "Display gasket · Mark2 print plan",
@@ -829,15 +829,15 @@
   },
   "HSM-0082": {
     "title": "PET-GF accessory plate · Mark1 print plan",
-    "sha256": "2a53c9392b22e2db030451578275be33adec0999fcc394410504b907f171824f",
-    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf",
+    "sha256": "791ef19e0787ce7b1e1833dda80b8bdda3a18a1e00702c08f595162fea091e29",
+    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-7518a431-textured-pei/2026-12-01-small-petgf-mark1-7518a431-textured-pei.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "small-petgf",
-    "recipe_sha256": "6e7a4fc460ffd9c13234899dcb8724e2092460c623e2eda5e09d5415a2cf75af",
-    "project_sha256": "dbd60aa8ff39f279804459d8a96df5ca6137c7c65eadefca1c9784d1000f2b66",
-    "archive_sha256": "7f56aa885fd3fb3f6d8047ec73d301986d49020585703d3cc51a7375a07c32ae",
-    "gcode_sha256": "68bad8b188280b35175c27ca305560e376a45173e368cc19e5430dc72bedfb8e",
+    "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
+    "project_sha256": "a0a0fee254943b22e557aec89cfd5383a7d86b4be9edc65d13127e145462c2b2",
+    "archive_sha256": "d4a29b3780e119997809ae4986f6fe21f7e5cc1ea974c883d0ab79c70f19df82",
+    "gcode_sha256": "02869a400bec65ce0e0479d8ff9d989b02ce664a48216cd4725d73ae2846f8d9",
     "kind": "plan",
     "layers": 269,
     "model_sha256": "9f2369510b934419be5f28e8fe18e6410962b840770b4f5d7dddf133fdf70582",
@@ -854,7 +854,7 @@
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s"
     },
-    "recipe_commit": "796bbd6f34e19b868cb89057762eebbca4d1fc02"
+    "recipe_commit": "2530e78ad2995f782bf1485ddb20a2253ca99e4f"
   },
   "HSM-0088": {
     "title": "ASSE vent elbow · Mark1 print plan",
@@ -1082,15 +1082,15 @@
   },
   "HSM-0098": {
     "title": "PET-GF accessory plate · Mark1 print plan",
-    "sha256": "2a53c9392b22e2db030451578275be33adec0999fcc394410504b907f171824f",
-    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf",
+    "sha256": "791ef19e0787ce7b1e1833dda80b8bdda3a18a1e00702c08f595162fea091e29",
+    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-7518a431-textured-pei/2026-12-01-small-petgf-mark1-7518a431-textured-pei.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "small-petgf",
-    "recipe_sha256": "6e7a4fc460ffd9c13234899dcb8724e2092460c623e2eda5e09d5415a2cf75af",
-    "project_sha256": "dbd60aa8ff39f279804459d8a96df5ca6137c7c65eadefca1c9784d1000f2b66",
-    "archive_sha256": "7f56aa885fd3fb3f6d8047ec73d301986d49020585703d3cc51a7375a07c32ae",
-    "gcode_sha256": "68bad8b188280b35175c27ca305560e376a45173e368cc19e5430dc72bedfb8e",
+    "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
+    "project_sha256": "a0a0fee254943b22e557aec89cfd5383a7d86b4be9edc65d13127e145462c2b2",
+    "archive_sha256": "d4a29b3780e119997809ae4986f6fe21f7e5cc1ea974c883d0ab79c70f19df82",
+    "gcode_sha256": "02869a400bec65ce0e0479d8ff9d989b02ce664a48216cd4725d73ae2846f8d9",
     "kind": "plan",
     "layers": 269,
     "model_sha256": "87641a741b3d2cb750984c325a9175adc10e82833c6fdffcc45ab55302001fc6",
@@ -1107,7 +1107,7 @@
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s"
     },
-    "recipe_commit": "796bbd6f34e19b868cb89057762eebbca4d1fc02"
+    "recipe_commit": "2530e78ad2995f782bf1485ddb20a2253ca99e4f"
   },
   "HSM-0099": {
     "title": "Blue tube collars · Mark2 print plan",
@@ -1479,15 +1479,15 @@
   },
   "HSM-0358": {
     "title": "PET-GF accessory plate · Mark1 print plan",
-    "sha256": "2a53c9392b22e2db030451578275be33adec0999fcc394410504b907f171824f",
-    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf",
+    "sha256": "791ef19e0787ce7b1e1833dda80b8bdda3a18a1e00702c08f595162fea091e29",
+    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-7518a431-textured-pei/2026-12-01-small-petgf-mark1-7518a431-textured-pei.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "small-petgf",
-    "recipe_sha256": "6e7a4fc460ffd9c13234899dcb8724e2092460c623e2eda5e09d5415a2cf75af",
-    "project_sha256": "dbd60aa8ff39f279804459d8a96df5ca6137c7c65eadefca1c9784d1000f2b66",
-    "archive_sha256": "7f56aa885fd3fb3f6d8047ec73d301986d49020585703d3cc51a7375a07c32ae",
-    "gcode_sha256": "68bad8b188280b35175c27ca305560e376a45173e368cc19e5430dc72bedfb8e",
+    "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
+    "project_sha256": "a0a0fee254943b22e557aec89cfd5383a7d86b4be9edc65d13127e145462c2b2",
+    "archive_sha256": "d4a29b3780e119997809ae4986f6fe21f7e5cc1ea974c883d0ab79c70f19df82",
+    "gcode_sha256": "02869a400bec65ce0e0479d8ff9d989b02ce664a48216cd4725d73ae2846f8d9",
     "kind": "plan",
     "layers": 269,
     "model_sha256": "37c31f1c8b8efcc812134ac9765e9cfdbe898791565156b37ea2c358b3484766",
@@ -1504,19 +1504,19 @@
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s"
     },
-    "recipe_commit": "796bbd6f34e19b868cb89057762eebbca4d1fc02"
+    "recipe_commit": "2530e78ad2995f782bf1485ddb20a2253ca99e4f"
   },
   "HSM-0372": {
     "title": "PET-GF accessory plate · Mark1 print plan",
-    "sha256": "2a53c9392b22e2db030451578275be33adec0999fcc394410504b907f171824f",
-    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf",
+    "sha256": "791ef19e0787ce7b1e1833dda80b8bdda3a18a1e00702c08f595162fea091e29",
+    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-7518a431-textured-pei/2026-12-01-small-petgf-mark1-7518a431-textured-pei.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "small-petgf",
-    "recipe_sha256": "6e7a4fc460ffd9c13234899dcb8724e2092460c623e2eda5e09d5415a2cf75af",
-    "project_sha256": "dbd60aa8ff39f279804459d8a96df5ca6137c7c65eadefca1c9784d1000f2b66",
-    "archive_sha256": "7f56aa885fd3fb3f6d8047ec73d301986d49020585703d3cc51a7375a07c32ae",
-    "gcode_sha256": "68bad8b188280b35175c27ca305560e376a45173e368cc19e5430dc72bedfb8e",
+    "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
+    "project_sha256": "a0a0fee254943b22e557aec89cfd5383a7d86b4be9edc65d13127e145462c2b2",
+    "archive_sha256": "d4a29b3780e119997809ae4986f6fe21f7e5cc1ea974c883d0ab79c70f19df82",
+    "gcode_sha256": "02869a400bec65ce0e0479d8ff9d989b02ce664a48216cd4725d73ae2846f8d9",
     "kind": "plan",
     "layers": 269,
     "model_sha256": "c7844502e96123f02d6653b0a793f2dcd74964f7022f125d3b3929ebbd0c9141",
@@ -1534,7 +1534,7 @@
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s"
     },
-    "recipe_commit": "796bbd6f34e19b868cb89057762eebbca4d1fc02"
+    "recipe_commit": "2530e78ad2995f782bf1485ddb20a2253ca99e4f"
   },
   "HSM-0390": {
     "title": "Funnel mold cavity · Mark1 print plan",
@@ -1685,15 +1685,15 @@
   },
   "HSM-0448": {
     "title": "PET-GF accessory plate · Mark1 print plan",
-    "sha256": "2a53c9392b22e2db030451578275be33adec0999fcc394410504b907f171824f",
-    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf",
+    "sha256": "791ef19e0787ce7b1e1833dda80b8bdda3a18a1e00702c08f595162fea091e29",
+    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-7518a431-textured-pei/2026-12-01-small-petgf-mark1-7518a431-textured-pei.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "small-petgf",
-    "recipe_sha256": "6e7a4fc460ffd9c13234899dcb8724e2092460c623e2eda5e09d5415a2cf75af",
-    "project_sha256": "dbd60aa8ff39f279804459d8a96df5ca6137c7c65eadefca1c9784d1000f2b66",
-    "archive_sha256": "7f56aa885fd3fb3f6d8047ec73d301986d49020585703d3cc51a7375a07c32ae",
-    "gcode_sha256": "68bad8b188280b35175c27ca305560e376a45173e368cc19e5430dc72bedfb8e",
+    "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
+    "project_sha256": "a0a0fee254943b22e557aec89cfd5383a7d86b4be9edc65d13127e145462c2b2",
+    "archive_sha256": "d4a29b3780e119997809ae4986f6fe21f7e5cc1ea974c883d0ab79c70f19df82",
+    "gcode_sha256": "02869a400bec65ce0e0479d8ff9d989b02ce664a48216cd4725d73ae2846f8d9",
     "kind": "plan",
     "layers": 269,
     "model_sha256": "46f498e91975665fd805e2220accf38a62a43735993f6c2e2d3281b085a6d181",
@@ -1712,19 +1712,19 @@
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s"
     },
-    "recipe_commit": "796bbd6f34e19b868cb89057762eebbca4d1fc02"
+    "recipe_commit": "2530e78ad2995f782bf1485ddb20a2253ca99e4f"
   },
   "HSM-0449": {
     "title": "PET-GF accessory plate · Mark1 print plan",
-    "sha256": "2a53c9392b22e2db030451578275be33adec0999fcc394410504b907f171824f",
-    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf",
+    "sha256": "791ef19e0787ce7b1e1833dda80b8bdda3a18a1e00702c08f595162fea091e29",
+    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-7518a431-textured-pei/2026-12-01-small-petgf-mark1-7518a431-textured-pei.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "small-petgf",
-    "recipe_sha256": "6e7a4fc460ffd9c13234899dcb8724e2092460c623e2eda5e09d5415a2cf75af",
-    "project_sha256": "dbd60aa8ff39f279804459d8a96df5ca6137c7c65eadefca1c9784d1000f2b66",
-    "archive_sha256": "7f56aa885fd3fb3f6d8047ec73d301986d49020585703d3cc51a7375a07c32ae",
-    "gcode_sha256": "68bad8b188280b35175c27ca305560e376a45173e368cc19e5430dc72bedfb8e",
+    "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
+    "project_sha256": "a0a0fee254943b22e557aec89cfd5383a7d86b4be9edc65d13127e145462c2b2",
+    "archive_sha256": "d4a29b3780e119997809ae4986f6fe21f7e5cc1ea974c883d0ab79c70f19df82",
+    "gcode_sha256": "02869a400bec65ce0e0479d8ff9d989b02ce664a48216cd4725d73ae2846f8d9",
     "kind": "plan",
     "layers": 269,
     "model_sha256": "42122f3a2a22ac7d7c6fcea0151f040a4710a1766eebf5a8cec07294739201dc",
@@ -1741,19 +1741,19 @@
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s"
     },
-    "recipe_commit": "796bbd6f34e19b868cb89057762eebbca4d1fc02"
+    "recipe_commit": "2530e78ad2995f782bf1485ddb20a2253ca99e4f"
   },
   "HSM-0450": {
     "title": "PET-GF accessory plate · Mark1 print plan",
-    "sha256": "2a53c9392b22e2db030451578275be33adec0999fcc394410504b907f171824f",
-    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf",
+    "sha256": "791ef19e0787ce7b1e1833dda80b8bdda3a18a1e00702c08f595162fea091e29",
+    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-7518a431-textured-pei/2026-12-01-small-petgf-mark1-7518a431-textured-pei.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "small-petgf",
-    "recipe_sha256": "6e7a4fc460ffd9c13234899dcb8724e2092460c623e2eda5e09d5415a2cf75af",
-    "project_sha256": "dbd60aa8ff39f279804459d8a96df5ca6137c7c65eadefca1c9784d1000f2b66",
-    "archive_sha256": "7f56aa885fd3fb3f6d8047ec73d301986d49020585703d3cc51a7375a07c32ae",
-    "gcode_sha256": "68bad8b188280b35175c27ca305560e376a45173e368cc19e5430dc72bedfb8e",
+    "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
+    "project_sha256": "a0a0fee254943b22e557aec89cfd5383a7d86b4be9edc65d13127e145462c2b2",
+    "archive_sha256": "d4a29b3780e119997809ae4986f6fe21f7e5cc1ea974c883d0ab79c70f19df82",
+    "gcode_sha256": "02869a400bec65ce0e0479d8ff9d989b02ce664a48216cd4725d73ae2846f8d9",
     "kind": "plan",
     "layers": 269,
     "model_sha256": "1acb6611485eb87c9e602cd7e74e8f8d1e823b859d0b9d133623e764e914687d",
@@ -1770,19 +1770,19 @@
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s"
     },
-    "recipe_commit": "796bbd6f34e19b868cb89057762eebbca4d1fc02"
+    "recipe_commit": "2530e78ad2995f782bf1485ddb20a2253ca99e4f"
   },
   "HSM-0451": {
     "title": "PET-GF accessory plate · Mark1 print plan",
-    "sha256": "2a53c9392b22e2db030451578275be33adec0999fcc394410504b907f171824f",
-    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf",
+    "sha256": "791ef19e0787ce7b1e1833dda80b8bdda3a18a1e00702c08f595162fea091e29",
+    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-7518a431-textured-pei/2026-12-01-small-petgf-mark1-7518a431-textured-pei.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "small-petgf",
-    "recipe_sha256": "6e7a4fc460ffd9c13234899dcb8724e2092460c623e2eda5e09d5415a2cf75af",
-    "project_sha256": "dbd60aa8ff39f279804459d8a96df5ca6137c7c65eadefca1c9784d1000f2b66",
-    "archive_sha256": "7f56aa885fd3fb3f6d8047ec73d301986d49020585703d3cc51a7375a07c32ae",
-    "gcode_sha256": "68bad8b188280b35175c27ca305560e376a45173e368cc19e5430dc72bedfb8e",
+    "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
+    "project_sha256": "a0a0fee254943b22e557aec89cfd5383a7d86b4be9edc65d13127e145462c2b2",
+    "archive_sha256": "d4a29b3780e119997809ae4986f6fe21f7e5cc1ea974c883d0ab79c70f19df82",
+    "gcode_sha256": "02869a400bec65ce0e0479d8ff9d989b02ce664a48216cd4725d73ae2846f8d9",
     "kind": "plan",
     "layers": 269,
     "model_sha256": "17796d35573e1d2e9f47a067c6214bba0b7991a2e86368b7d539d20229e1e4fd",
@@ -1802,19 +1802,19 @@
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s"
     },
-    "recipe_commit": "796bbd6f34e19b868cb89057762eebbca4d1fc02"
+    "recipe_commit": "2530e78ad2995f782bf1485ddb20a2253ca99e4f"
   },
   "HSM-0454": {
     "title": "PET-GF accessory plate · Mark1 print plan",
-    "sha256": "2a53c9392b22e2db030451578275be33adec0999fcc394410504b907f171824f",
-    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf",
+    "sha256": "791ef19e0787ce7b1e1833dda80b8bdda3a18a1e00702c08f595162fea091e29",
+    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-7518a431-textured-pei/2026-12-01-small-petgf-mark1-7518a431-textured-pei.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "small-petgf",
-    "recipe_sha256": "6e7a4fc460ffd9c13234899dcb8724e2092460c623e2eda5e09d5415a2cf75af",
-    "project_sha256": "dbd60aa8ff39f279804459d8a96df5ca6137c7c65eadefca1c9784d1000f2b66",
-    "archive_sha256": "7f56aa885fd3fb3f6d8047ec73d301986d49020585703d3cc51a7375a07c32ae",
-    "gcode_sha256": "68bad8b188280b35175c27ca305560e376a45173e368cc19e5430dc72bedfb8e",
+    "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
+    "project_sha256": "a0a0fee254943b22e557aec89cfd5383a7d86b4be9edc65d13127e145462c2b2",
+    "archive_sha256": "d4a29b3780e119997809ae4986f6fe21f7e5cc1ea974c883d0ab79c70f19df82",
+    "gcode_sha256": "02869a400bec65ce0e0479d8ff9d989b02ce664a48216cd4725d73ae2846f8d9",
     "kind": "plan",
     "layers": 269,
     "model_sha256": "b31fafc3973fe98d5b9cb92605014da1a89d28e8fd5525986ca90a3cf95c78f0",
@@ -1831,19 +1831,19 @@
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s"
     },
-    "recipe_commit": "796bbd6f34e19b868cb89057762eebbca4d1fc02"
+    "recipe_commit": "2530e78ad2995f782bf1485ddb20a2253ca99e4f"
   },
   "HSM-0455": {
     "title": "PET-GF accessory plate · Mark1 print plan",
-    "sha256": "2a53c9392b22e2db030451578275be33adec0999fcc394410504b907f171824f",
-    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf",
+    "sha256": "791ef19e0787ce7b1e1833dda80b8bdda3a18a1e00702c08f595162fea091e29",
+    "slice": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-7518a431-textured-pei/2026-12-01-small-petgf-mark1-7518a431-textured-pei.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "small-petgf",
-    "recipe_sha256": "6e7a4fc460ffd9c13234899dcb8724e2092460c623e2eda5e09d5415a2cf75af",
-    "project_sha256": "dbd60aa8ff39f279804459d8a96df5ca6137c7c65eadefca1c9784d1000f2b66",
-    "archive_sha256": "7f56aa885fd3fb3f6d8047ec73d301986d49020585703d3cc51a7375a07c32ae",
-    "gcode_sha256": "68bad8b188280b35175c27ca305560e376a45173e368cc19e5430dc72bedfb8e",
+    "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
+    "project_sha256": "a0a0fee254943b22e557aec89cfd5383a7d86b4be9edc65d13127e145462c2b2",
+    "archive_sha256": "d4a29b3780e119997809ae4986f6fe21f7e5cc1ea974c883d0ab79c70f19df82",
+    "gcode_sha256": "02869a400bec65ce0e0479d8ff9d989b02ce664a48216cd4725d73ae2846f8d9",
     "kind": "plan",
     "layers": 269,
     "model_sha256": "7781ed4a6ccf50392b9e507b2319f0315b1ead0984c0782d2c1615d79caa9e57",
@@ -1860,7 +1860,7 @@
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s"
     },
-    "recipe_commit": "796bbd6f34e19b868cb89057762eebbca4d1fc02"
+    "recipe_commit": "2530e78ad2995f782bf1485ddb20a2253ca99e4f"
   },
   "HSM-0456": {
     "title": "Flavor reservoir gaskets · Mark2 print plan",

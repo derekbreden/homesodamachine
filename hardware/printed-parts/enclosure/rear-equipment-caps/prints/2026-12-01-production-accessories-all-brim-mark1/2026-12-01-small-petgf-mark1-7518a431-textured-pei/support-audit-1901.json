@@ -1,0 +1,220 @@
+{
+  "coordinate_frame": {
+    "plate_to_cad_transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -219.928314209,
+      -155.814666748,
+      0.0
+    ],
+    "plate_to_cad_translation_mm": [
+      -219.928314,
+      -155.814667,
+      0.0
+    ]
+  },
+  "first_layer_z_mm": 0.2,
+  "inputs": {
+    "gcode": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-7518a431-textured-pei/2026-12-01-small-petgf-mark1-7518a431-textured-pei.gcode.3mf plate_1.gcode, object 1901",
+    "gcode_sha256": "02869a400bec65ce0e0479d8ff9d989b02ce664a48216cd4725d73ae2846f8d9",
+    "model": "hardware/printed-parts/enclosure/rear-equipment-caps/asse-snap-cap.stl",
+    "model_sha256": "46f498e91975665fd805e2220accf38a62a43735993f6c2e2d3281b085a6d181",
+    "profile": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-7518a431-textured-pei/2026-12-01-small-petgf-mark1-7518a431-textured-pei.3mf",
+    "profile_sha256": "a0a0fee254943b22e557aec89cfd5383a7d86b4be9edc65d13127e145462c2b2"
+  },
+  "interface_feature_policy": "All support bodies are retained; unlabelled interfaces have unknown contact count and build-up.",
+  "interfaces": [
+    {
+      "bbox_cad_xyz_mm": [
+        -5.928,
+        14.185,
+        29.96,
+        6.072,
+        18.185,
+        30.68
+      ],
+      "bbox_xy_mm": [
+        214.0,
+        170.0,
+        226.0,
+        174.0
+      ],
+      "build_up_mm": 29.76,
+      "first_z_mm": 29.96,
+      "id": "interface-1",
+      "last_z_mm": 30.68,
+      "tree": "tree-1"
+    },
+    {
+      "bbox_cad_xyz_mm": [
+        -22.328,
+        -0.615,
+        37.64,
+        -11.928,
+        8.985,
+        38.36
+      ],
+      "bbox_xy_mm": [
+        197.6,
+        155.2,
+        208.0,
+        164.8
+      ],
+      "build_up_mm": 37.44,
+      "first_z_mm": 37.64,
+      "id": "interface-2",
+      "last_z_mm": 38.36,
+      "tree": "tree-1"
+    },
+    {
+      "bbox_cad_xyz_mm": [
+        11.672,
+        -0.615,
+        37.64,
+        22.472,
+        8.585,
+        38.36
+      ],
+      "bbox_xy_mm": [
+        231.6,
+        155.2,
+        242.4,
+        164.4
+      ],
+      "build_up_mm": 37.44,
+      "first_z_mm": 37.64,
+      "id": "interface-3",
+      "last_z_mm": 38.36,
+      "tree": "tree-1"
+    },
+    {
+      "bbox_cad_xyz_mm": [
+        -15.928,
+        -1.015,
+        41.24,
+        15.672,
+        13.385,
+        41.96
+      ],
+      "bbox_xy_mm": [
+        204.0,
+        154.8,
+        235.6,
+        169.2
+      ],
+      "build_up_mm": 41.04,
+      "first_z_mm": 41.24,
+      "id": "interface-4",
+      "last_z_mm": 41.96,
+      "tree": "tree-1"
+    },
+    {
+      "bbox_cad_xyz_mm": [
+        -6.728,
+        18.585,
+        49.4,
+        6.872,
+        20.985,
+        50.12
+      ],
+      "bbox_xy_mm": [
+        213.2,
+        174.4,
+        226.8,
+        176.8
+      ],
+      "build_up_mm": 49.2,
+      "first_z_mm": 49.4,
+      "id": "interface-5",
+      "last_z_mm": 50.12,
+      "tree": "tree-1"
+    },
+    {
+      "bbox_cad_xyz_mm": [
+        -11.928,
+        -1.015,
+        59.48,
+        11.672,
+        10.185,
+        60.2
+      ],
+      "bbox_xy_mm": [
+        208.0,
+        154.8,
+        231.6,
+        166.0
+      ],
+      "build_up_mm": 59.28,
+      "first_z_mm": 59.48,
+      "id": "interface-6",
+      "last_z_mm": 60.2,
+      "tree": "tree-1"
+    }
+  ],
+  "piece": "asse-snap-cap",
+  "schema": 1,
+  "slicer": "BambuStudio 02.08.02.61",
+  "slicer_settings": {
+    "layer_height": "0.24",
+    "support_bottom_z_distance": "0.3",
+    "support_interface_bottom_layers": "2",
+    "support_interface_spacing": "0",
+    "support_interface_top_layers": "3",
+    "support_object_xy_distance": "0.4",
+    "support_on_build_plate_only": "0",
+    "support_style": "default",
+    "support_threshold_angle": "35",
+    "support_top_z_distance": "0.24",
+    "support_type": "tree(auto)"
+  },
+  "summary": {
+    "bed_rooted_bodies": 1,
+    "bodies_without_interface_labels": 0,
+    "explicit_interface_islands": 6,
+    "interface_islands": 6,
+    "model_rooted_bodies": 0,
+    "shortest_build_up_mm": 29.76,
+    "shortest_labelled_build_up_mm": 29.76,
+    "support_bodies": 1
+  },
+  "trees": [
+    {
+      "base_z_mm": 0.2,
+      "bbox_cad_xyz_mm": [
+        -22.328,
+        -3.415,
+        0.2,
+        22.472,
+        33.785,
+        60.44
+      ],
+      "bbox_xy_mm": [
+        197.6,
+        152.4,
+        242.4,
+        189.6
+      ],
+      "first_interface_z_mm": 29.96,
+      "id": "tree-1",
+      "interface_reading": "explicit_feature",
+      "interfaces": [
+        "interface-1",
+        "interface-2",
+        "interface-3",
+        "interface-4",
+        "interface-5",
+        "interface-6"
+      ],
+      "root": "bed",
+      "shortest_build_up_mm": 29.76,
+      "top_z_mm": 60.44
+    }
+  ]
+}

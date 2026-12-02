@@ -5,8 +5,8 @@
   "printer": "Mark1",
   "connection_key": "H2C",
   "status": "prepared",
-  "prepared_utc": "2026-12-02T00:38:31+00:00",
-  "source_revision": "796bbd6f34e19b868cb89057762eebbca4d1fc02",
+  "prepared_utc": "2026-12-02T05:45:46+00:00",
+  "source_revision": "2530e78ad2995f782bf1485ddb20a2253ca99e4f",
   "material": "Polymaker Fiberon PET-GF15, black",
   "nozzle": {
     "diameter_mm": 0.4,
@@ -24,7 +24,7 @@
     -0.02
   ],
   "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
-  "recipe_sha256": "6e7a4fc460ffd9c13234899dcb8724e2092460c623e2eda5e09d5415a2cf75af",
+  "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
   "profile": "hardware/printed-parts/petgf.profile.json",
   "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
   "source_stl": "hardware/printed-parts/enclosure/rear-equipment-caps/regulator-snap-cap.stl",
@@ -106,7 +106,7 @@
     {
       "material_id": "HSM-0073",
       "stl": "hardware/printed-parts/zone-c/funnel/elbow-cradle.stl",
-      "model_sha256": "665815a81a0999a665a50a27e2b249f14e22e22170f25b23802a41b7cc02f5fc",
+      "model_sha256": "b1858c73ba96fa9183272d9cce46fd3641d55835a072bcc5dd196e8ed9767b8e",
       "objects": [
         "elbow-cradle"
       ]
@@ -130,31 +130,31 @@
   ],
   "source_fine_archive": "hardware/printed-parts/enclosure/rear-equipment-caps/regulator-snap-cap.step.npz",
   "source_fine_archive_sha256": "3e108568a8b654989a74232359db183c8db9b885cbf6cf5a9d9dda1ec07d4ad0",
-  "archive": "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf",
-  "archive_sha256": "7f56aa885fd3fb3f6d8047ec73d301986d49020585703d3cc51a7375a07c32ae",
-  "gcode_sha256": "68bad8b188280b35175c27ca305560e376a45173e368cc19e5430dc72bedfb8e",
-  "project": "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.3mf",
-  "project_sha256": "dbd60aa8ff39f279804459d8a96df5ca6137c7c65eadefca1c9784d1000f2b66",
-  "preparation": "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/preparation.json",
-  "native_review": "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/review.json",
+  "archive": "2026-12-01-small-petgf-mark1-7518a431-textured-pei/2026-12-01-small-petgf-mark1-7518a431-textured-pei.gcode.3mf",
+  "archive_sha256": "d4a29b3780e119997809ae4986f6fe21f7e5cc1ea974c883d0ab79c70f19df82",
+  "gcode_sha256": "02869a400bec65ce0e0479d8ff9d989b02ce664a48216cd4725d73ae2846f8d9",
+  "project": "2026-12-01-small-petgf-mark1-7518a431-textured-pei/2026-12-01-small-petgf-mark1-7518a431-textured-pei.3mf",
+  "project_sha256": "a0a0fee254943b22e557aec89cfd5383a7d86b4be9edc65d13127e145462c2b2",
+  "preparation": "2026-12-01-small-petgf-mark1-7518a431-textured-pei/preparation.json",
+  "native_review": "2026-12-01-small-petgf-mark1-7518a431-textured-pei/review.json",
   "support_audits": [
-    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1901.json",
-    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1902.json",
-    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1903.json",
-    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1904.json",
-    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1905.json",
-    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1906.json",
-    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1907.json",
-    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1908.json",
-    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1909.json",
-    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1910.json",
-    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1911.json",
-    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1912.json",
-    "2026-12-01-small-petgf-mark1-223b0b14-textured-pei/support-audit-1913.json"
+    "2026-12-01-small-petgf-mark1-7518a431-textured-pei/support-audit-1901.json",
+    "2026-12-01-small-petgf-mark1-7518a431-textured-pei/support-audit-1902.json",
+    "2026-12-01-small-petgf-mark1-7518a431-textured-pei/support-audit-1903.json",
+    "2026-12-01-small-petgf-mark1-7518a431-textured-pei/support-audit-1904.json",
+    "2026-12-01-small-petgf-mark1-7518a431-textured-pei/support-audit-1905.json",
+    "2026-12-01-small-petgf-mark1-7518a431-textured-pei/support-audit-1906.json",
+    "2026-12-01-small-petgf-mark1-7518a431-textured-pei/support-audit-1907.json",
+    "2026-12-01-small-petgf-mark1-7518a431-textured-pei/support-audit-1908.json",
+    "2026-12-01-small-petgf-mark1-7518a431-textured-pei/support-audit-1909.json",
+    "2026-12-01-small-petgf-mark1-7518a431-textured-pei/support-audit-1910.json",
+    "2026-12-01-small-petgf-mark1-7518a431-textured-pei/support-audit-1911.json",
+    "2026-12-01-small-petgf-mark1-7518a431-textured-pei/support-audit-1912.json",
+    "2026-12-01-small-petgf-mark1-7518a431-textured-pei/support-audit-1913.json"
   ],
   "layers": 269,
-  "estimated_seconds": 36365.76646663889,
-  "minimum_bead_bed_margin_mm": 22.249311000000034,
+  "estimated_seconds": 37007.91935343845,
+  "minimum_bead_bed_margin_mm": 22.24918550000001,
   "native_slicer_warnings": [],
   "project_source_mesh_checks": [
     {
@@ -170,12 +170,12 @@
       },
       "placed_bounds_mm": [
         [
-          141.698936462,
+          194.78017425500002,
           134.782449722,
           0
         ],
         [
-          191.99521636999998,
+          245.076454163,
           176.84688377400002,
           64.625
         ]
@@ -188,7 +188,7 @@
     {
       "bed_contact_z_mm": 0,
       "blocked_facets": 0,
-      "embedded_vertex_error_mm": 8.589893241151003e-10,
+      "embedded_vertex_error_mm": 8.277538654510863e-10,
       "layer_ranges": [],
       "modifiers_expected": 0,
       "name": "pisco-snap-cap",
@@ -198,12 +198,12 @@
       },
       "placed_bounds_mm": [
         [
-          209.995110511,
+          263.076348304,
           138.54194831900003,
           0
         ],
         [
-          238.80634212500001,
+          291.88757991800003,
           173.054853439,
           41.704284668
         ]
@@ -216,7 +216,7 @@
     {
       "bed_contact_z_mm": 0,
       "blocked_facets": 0,
-      "embedded_vertex_error_mm": 8.590177458245307e-10,
+      "embedded_vertex_error_mm": 8.277538654510863e-10,
       "layer_ranges": [],
       "modifiers_expected": 0,
       "name": "regulator-snap-cap",
@@ -226,12 +226,12 @@
       },
       "placed_bounds_mm": [
         [
-          91.37614059399999,
+          144.457378387,
           134.74678421000002,
           0
         ],
         [
-          123.702655792,
+          176.783893585,
           176.853191376,
           36
         ]
@@ -244,7 +244,7 @@
     {
       "bed_contact_z_mm": 0,
       "blocked_facets": 0,
-      "embedded_vertex_error_mm": 6.982361355767353e-10,
+      "embedded_vertex_error_mm": 5.419877879830892e-10,
       "layer_ranges": [],
       "modifiers_expected": 0,
       "name": "meter-snap-cap",
@@ -254,12 +254,12 @@
       },
       "placed_bounds_mm": [
         [
-          31.893690108999998,
+          33.112501144,
           128.64998817400001,
           0
         ],
         [
-          73.379198075,
+          74.59800910999999,
           182.949987412,
           38
         ]
@@ -442,7 +442,7 @@
     {
       "bed_contact_z_mm": 0,
       "blocked_facets": 0,
-      "embedded_vertex_error_mm": 9.374989673460732e-10,
+      "embedded_vertex_error_mm": 9.616698548597924e-10,
       "layer_ranges": [],
       "modifiers_expected": 0,
       "name": "elbow-cradle",
@@ -452,20 +452,20 @@
       },
       "placed_bounds_mm": [
         [
-          256.80632972700005,
-          142.39600658400002,
+          92.59175300599999,
+          130.624658585,
           0
         ],
         [
-          293.106328965,
-          169.203969002,
-          29.950159072
+          126.457258224,
+          180.973485947,
+          28.799999238
         ]
       ],
       "seam_painted_facets": 0,
       "source_comparison": "source triangles in order",
       "source_sha256_matches": true,
-      "vertices": 3393
+      "vertices": 1984
     },
     {
       "bed_contact_z_mm": 0,
@@ -524,7 +524,7 @@
       "vertices": 532
     }
   ],
-  "replay_sha256": "2a53c9392b22e2db030451578275be33adec0999fcc394410504b907f171824f",
-  "replay": "print-playbacks/2a53c9392b22e2db030451578275be33adec0999fcc394410504b907f171824f.json.gz",
-  "replaced_replay_sha256": "d894df7834f4a8627fda02ec109fb217e2702eb9cdc00eb1d5609bbcc86d6394"
+  "replay_sha256": "791ef19e0787ce7b1e1833dda80b8bdda3a18a1e00702c08f595162fea091e29",
+  "replay": "print-playbacks/791ef19e0787ce7b1e1833dda80b8bdda3a18a1e00702c08f595162fea091e29.json.gz",
+  "replaced_replay_sha256": "2a53c9392b22e2db030451578275be33adec0999fcc394410504b907f171824f"
 }

@@ -1,0 +1,185 @@
+{
+  "archive": "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-01-funnel-frame-mark2-06154485-textured-pei/2026-12-01-funnel-frame-mark2-06154485-textured-pei.gcode.3mf",
+  "archive_sha256": "72d11ed4394b9fae6eaf00b311b14e632f35d8fdb0ce45cfb90bdb3e47eaba80",
+  "bead_envelope_plate_mm": [
+    [
+      61.819555,
+      68.040718
+    ],
+    [
+      263.262445,
+      256.335445
+    ]
+  ],
+  "bed_border_mm": 20.0,
+  "bed_margins_mm": {
+    "back": 63.66455500000001,
+    "front": 68.040718,
+    "left": 61.819555,
+    "right": 61.737554999999986
+  },
+  "checks": {
+    "archive": true,
+    "bed_border": true,
+    "fine_and_transition_bands": true,
+    "show_faces_support_free": true,
+    "solid_hosts_sampled": true,
+    "z_trim": true
+  },
+  "emitted_z_trim_mm": [
+    0.0,
+    0.02
+  ],
+  "expected_emitted_textured_trim_mm": 0.02,
+  "fine_and_transition_bands": [],
+  "fine_band_unbacked_roads": [],
+  "fine_band_unbacked_statistics_requested": false,
+  "first_second_layer_stack": {
+    "1901": {
+      "fraction_over_first_layer": 0.9965240685190769,
+      "second_layer_centerline_outside_first_mm": 126.05918003814293,
+      "second_layer_model_bead_area_mm2": 22807.825733666607
+    }
+  },
+  "gcode_md5_matches": true,
+  "layers": 230,
+  "minimum_bed_margin_mm": 61.737554999999986,
+  "pass": true,
+  "project_check": true,
+  "scope": "Commanded paths and bead envelopes from this archive. Support removal, surface finish, fit and strength are physical observations.",
+  "show_face_contacts": [],
+  "show_face_minimum_bead_clearance_mm": null,
+  "solid_host_deposition": [
+    {
+      "minimum_coverage": 0.9882776934749621,
+      "minimum_outline_coverage": 0.9656426332288401,
+      "name": "West three-dot cheek and socket backing wall",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          136.5,
+          152.3499984741211,
+          0.0010000000000012221
+        ],
+        [
+          144.5,
+          173.8499984741211,
+          15.6
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9969589457678661,
+          "infill_core_mm2": 73.98750000000001,
+          "outline_coverage": 0.9972123104371097,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 89.68000000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9882776934749621,
+          "infill_core_mm2": 65.90000000000002,
+          "outline_coverage": 0.9656426332288401,
+          "print_z_mm": 7.88,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 79.75000000000001
+        },
+        {
+          "bead_radius_inset_mm": 0.316017,
+          "coverage": 0.9998476306567119,
+          "infill_core_mm2": 16.407500000000002,
+          "outline_coverage": 0.9921187987390078,
+          "print_z_mm": 15.32,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 30.135000000000005
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -26.0,
+          -2.5,
+          0.001
+        ],
+        [
+          -18.0,
+          19.0,
+          15.6
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9881539980256664,
+      "minimum_outline_coverage": 0.9646394984326019,
+      "name": "East three-dot cheek and socket backing wall",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          180.5,
+          152.3499984741211,
+          0.0010000000000012221
+        ],
+        [
+          188.5,
+          173.8499984741211,
+          15.6
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9971004832527912,
+          "infill_core_mm2": 75.01250000000002,
+          "outline_coverage": 0.9972401873327387,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 89.68000000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9881539980256664,
+          "infill_core_mm2": 65.84500000000001,
+          "outline_coverage": 0.9646394984326019,
+          "print_z_mm": 7.88,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 79.75000000000001
+        },
+        {
+          "bead_radius_inset_mm": 0.309295,
+          "coverage": 0.9989416389476867,
+          "infill_core_mm2": 16.535000000000004,
+          "outline_coverage": 0.9903814262023217,
+          "print_z_mm": 15.32,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 30.150000000000006
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          18.0,
+          -2.5,
+          0.001
+        ],
+        [
+          26.0,
+          19.0,
+          15.6
+        ]
+      ]
+    }
+  ],
+  "support_roads": 403503,
+  "support_topology": {
+    "1901": {
+      "bed_rooted_bodies": 5,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 5,
+      "interface_islands": 5,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": 12.24,
+      "shortest_labelled_build_up_mm": 12.24,
+      "support_bodies": 5
+    }
+  }
+}

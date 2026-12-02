@@ -22,10 +22,11 @@
       "blocked_facets": 0,
       "embedded_vertex_error_mm": 5.60547164241143e-10,
       "layer_ranges": [],
-      "modifiers_expected": 0,
+      "modifiers_expected": 2,
       "name": "funnel-frame",
       "partially_painted_facets": 0,
       "parts": {
+        "modifier_part": 2,
         "normal_part": 1
       },
       "placed_bounds_mm": [
@@ -43,7 +44,7 @@
       "seam_painted_facets": 0,
       "source_comparison": "source triangles in order",
       "source_sha256_matches": true,
-      "vertices": 28625
+      "vertices": 28288
     }
   ],
   "pass": true,

@@ -5,8 +5,8 @@
   "printer": "Mark2",
   "connection_key": "Mark2",
   "status": "prepared",
-  "prepared_utc": "2026-11-25T01:26:45+00:00",
-  "source_revision": "df6a39a529357846d47d38a7eacd82154236ef25",
+  "prepared_utc": "2026-12-02T05:46:02+00:00",
+  "source_revision": "2530e78ad2995f782bf1485ddb20a2253ca99e4f",
   "material": "Polymaker Fiberon PET-GF15, black",
   "nozzle": {
     "diameter_mm": 0.4,
@@ -24,26 +24,28 @@
     0.02
   ],
   "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
-  "recipe_sha256": "d9f7ffcb6052238c48cf4728efdee807319be76af577d3aef6bf1fb475434e4e",
+  "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
   "profile": "hardware/printed-parts/petgf.profile.json",
   "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
   "source_stl": "hardware/printed-parts/zone-c/funnel/funnel-frame.stl",
-  "source_stl_sha256": "426b058deb2d06b9a0df5b35d5ee2a2b7ae7ca291014c8841a2dfaf6220e3c1e",
+  "source_stl_sha256": "d31cc33f11339cade5d90377819d8cdc29ed1bdb739ebbb200aa5c30efba32c9",
   "source_fine_archive": "hardware/printed-parts/zone-c/funnel/funnel-frame.step.npz",
-  "source_fine_archive_sha256": "ee5550da7f28992ad2456eb3b31cbce94fd9e14d5e41b054b7c081d945db2e0f",
-  "archive": "2026-11-24-funnel-frame-mark2-9e91e15f-textured-pei/2026-11-24-funnel-frame-mark2-9e91e15f-textured-pei.gcode.3mf",
-  "archive_sha256": "1b57ab4660ec7f7361a2027974faa5136191f5c489eaf64a05c944ac1685bd93",
-  "gcode_sha256": "93f6ee9649d19afe62ee196edfe559805b72d40e8aca2f8bf40fab5df3509a58",
-  "project": "2026-11-24-funnel-frame-mark2-9e91e15f-textured-pei/2026-11-24-funnel-frame-mark2-9e91e15f-textured-pei.3mf",
-  "project_sha256": "0bbbf93126656b1ece3bc0a8a1e36a4dc52f96d8ea0211c1e6657ccb2fddb6dc",
-  "preparation": "2026-11-24-funnel-frame-mark2-9e91e15f-textured-pei/preparation.json",
-  "native_review": "2026-11-24-funnel-frame-mark2-9e91e15f-textured-pei/review.json",
+  "source_fine_archive_sha256": "124b39b7ad92b5d6f390a0ba3e0db1ab75db994a74c0410b8653f308f6ca38a2",
+  "print_regions": "hardware/printed-parts/zone-c/funnel/funnel-frame-solid-regions.json",
+  "print_regions_sha256": "0c68e5c1927d3058daeef644761a30daebcf5e9fc289572d2da02bbd7d480a50",
+  "archive": "2026-12-01-funnel-frame-mark2-06154485-textured-pei/2026-12-01-funnel-frame-mark2-06154485-textured-pei.gcode.3mf",
+  "archive_sha256": "72d11ed4394b9fae6eaf00b311b14e632f35d8fdb0ce45cfb90bdb3e47eaba80",
+  "gcode_sha256": "9fcae108ff2471e8b5a92ce927f0d044864b2b4d05f7e6991e91dd34f29239df",
+  "project": "2026-12-01-funnel-frame-mark2-06154485-textured-pei/2026-12-01-funnel-frame-mark2-06154485-textured-pei.3mf",
+  "project_sha256": "54abbaaa26ec97673a9b6665e37935a0d4f54653a422e3748595736a27e0e1bc",
+  "preparation": "2026-12-01-funnel-frame-mark2-06154485-textured-pei/preparation.json",
+  "native_review": "2026-12-01-funnel-frame-mark2-06154485-textured-pei/review.json",
   "support_audits": [
-    "2026-11-24-funnel-frame-mark2-9e91e15f-textured-pei/support-audit-1901.json"
+    "2026-12-01-funnel-frame-mark2-06154485-textured-pei/support-audit-1901.json"
   ],
   "layers": 230,
-  "estimated_seconds": 56870.17462331244,
-  "minimum_bead_bed_margin_mm": 61.73656,
+  "estimated_seconds": 40063.41605576115,
+  "minimum_bead_bed_margin_mm": 61.737554999999986,
   "native_slicer_warnings": [],
   "project_source_mesh_checks": [
     {
@@ -51,10 +53,11 @@
       "blocked_facets": 0,
       "embedded_vertex_error_mm": 5.60547164241143e-10,
       "layer_ranges": [],
-      "modifiers_expected": 0,
+      "modifiers_expected": 2,
       "name": "funnel-frame",
       "partially_painted_facets": 0,
       "parts": {
+        "modifier_part": 2,
         "normal_part": 1
       },
       "placed_bounds_mm": [
@@ -72,10 +75,10 @@
       "seam_painted_facets": 0,
       "source_comparison": "source triangles in order",
       "source_sha256_matches": true,
-      "vertices": 28625
+      "vertices": 28288
     }
   ],
-  "replay_sha256": "f0d9f1afbd69782292c03f5f3eb9f63fed101eece0c341b89cfd438e226f77e3",
-  "replay": "print-playbacks/f0d9f1afbd69782292c03f5f3eb9f63fed101eece0c341b89cfd438e226f77e3.json.gz",
-  "replaced_replay_sha256": "072b2d03f20cf86c8374bdfb60fe81097a0a11ac1117c034aafaa069655887a7"
+  "replay_sha256": "f43c23722d927f250c1a434f7fc3d14fff692b9128ecb5613a3af52052a10a1d",
+  "replay": "print-playbacks/f43c23722d927f250c1a434f7fc3d14fff692b9128ecb5613a3af52052a10a1d.json.gz",
+  "replaced_replay_sha256": "f0d9f1afbd69782292c03f5f3eb9f63fed101eece0c341b89cfd438e226f77e3"
 }

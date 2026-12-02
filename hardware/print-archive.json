@@ -2460,6 +2460,12 @@
       "bytes": 1163444,
       "sha256": "9811686b0845562a73dc24b7fd068b70144c2dacf3f9909697008ae116b60836"
     },
+    "42d90e5f397e71f703fe5b77f0d1b7f8af654732": {
+      "archive": "funnel-frame-mark2-119854ee327c19c8.zip",
+      "bytes": 14677218,
+      "offset": 770338,
+      "sha256": "72d11ed4394b9fae6eaf00b311b14e632f35d8fdb0ce45cfb90bdb3e47eaba80"
+    },
     "42eb93f39b9ddd2944b77ae6115c823418b9bc63": {
       "archive": "legacy-print-2-85eb212155f93ace.zip",
       "offset": 163697557,
@@ -4800,6 +4806,12 @@
       "bytes": 2521782,
       "sha256": "17878a03bf20f80832e3dd4f1dc5c36087607932f0cd61cdc1e8614c487ba29e"
     },
+    "8758cc77a5c539d7ec0cfa7eb09414b8a15d3a19": {
+      "archive": "small-petgf-mark1-2904202098864a2f.zip",
+      "bytes": 1622582,
+      "offset": 74,
+      "sha256": "a0a0fee254943b22e557aec89cfd5383a7d86b4be9edc65d13127e145462c2b2"
+    },
     "875feb7f77811cd99dbfd090d3f9871a87d10600": {
       "archive": "legacy-print-3-28ea610c134c407f.zip",
       "offset": 416813140,
@@ -6401,6 +6413,12 @@
       "offset": 461088655,
       "bytes": 1130165,
       "sha256": "e601b9e3965e61ae722855f4d4e93c54668aac8f63673204bb5e5bba94ecbb45"
+    },
+    "b294147b7b2d1258e53002a83fc805d0b645d8cc": {
+      "archive": "funnel-frame-mark2-119854ee327c19c8.zip",
+      "bytes": 770190,
+      "offset": 74,
+      "sha256": "54abbaaa26ec97673a9b6665e37935a0d4f54653a422e3748595736a27e0e1bc"
     },
     "b2aeec2dbea87582e8cd57b0b1516923474e4c12": {
       "archive": "legacy-print-4-5a0bc4e99ad5423d.zip",
@@ -8112,6 +8130,12 @@
       "bytes": 82229,
       "sha256": "c14552b13504d1c254584d57f2e7f3e19a0bba09a384e304183243770b220693"
     },
+    "e4de0972b6d27d9a1a04801e9fc489e14ed3bba9": {
+      "archive": "small-petgf-mark1-2904202098864a2f.zip",
+      "bytes": 12427323,
+      "offset": 1622730,
+      "sha256": "d4a29b3780e119997809ae4986f6fe21f7e5cc1ea974c883d0ab79c70f19df82"
+    },
     "e4fe27cc38e23710fe276e42efe7e76a1d20f78b": {
       "archive": "legacy-print-5-2deadf4a08b4b3fc.zip",
       "offset": 425668071,
@@ -9556,6 +9580,8 @@
     "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-11-26-production-snaps-mark2/2026-11-26-small-petgf-mark2-6c829073-textured-pei/2026-11-26-small-petgf-mark2-6c829073-textured-pei.gcode.3mf": "90eef5836c15b2abd468f8e35f6ad2135a847892",
     "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.3mf": "9dfb747596c022ef1cf486eba103eae00ef16daf",
     "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf": "68cdd009a18db0a551fc057b6b62c22c20de5236",
+    "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-7518a431-textured-pei/2026-12-01-small-petgf-mark1-7518a431-textured-pei.3mf": "8758cc77a5c539d7ec0cfa7eb09414b8a15d3a19",
+    "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-all-brim-mark1/2026-12-01-small-petgf-mark1-7518a431-textured-pei/2026-12-01-small-petgf-mark1-7518a431-textured-pei.gcode.3mf": "e4de0972b6d27d9a1a04801e9fc489e14ed3bba9",
     "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-heavy-brim-mark1/2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.3mf": "301ae75cd18c0abad152d0e4a13b8663aa465d72",
     "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-heavy-brim-mark1/2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf": "34f0eede207ebe1ecf3ac006745addb6854ffe0a",
     "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-mark1/2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.3mf": "f8855efe4f3f419add8b3200c18d7f40fb4ee1b6",
@@ -9725,6 +9751,8 @@
     "hardware/printed-parts/zone-c/funnel/prints/2026-11-16-textured-z004-mark2/2026-11-16-funnel-frame-textured-z004-mark2.3mf": "145788c5e451710afa54161715a0c9c609225e71",
     "hardware/printed-parts/zone-c/funnel/prints/2026-11-16-textured-z004-mark2/2026-11-16-funnel-frame-textured-z004-mark2.gcode.3mf": "24754c9a28e7f9539b3bfaf9c5b95ea5731e47d9",
     "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-11-24-funnel-frame-mark2-9e91e15f-textured-pei/2026-11-24-funnel-frame-mark2-9e91e15f-textured-pei.3mf": "e399abb7e436b3ca7608f1b7aa4bea200e5a3657",
-    "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-11-24-funnel-frame-mark2-9e91e15f-textured-pei/2026-11-24-funnel-frame-mark2-9e91e15f-textured-pei.gcode.3mf": "2a7950eb69f71829d34bb312c1b5c2c00343c4f8"
+    "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-11-24-funnel-frame-mark2-9e91e15f-textured-pei/2026-11-24-funnel-frame-mark2-9e91e15f-textured-pei.gcode.3mf": "2a7950eb69f71829d34bb312c1b5c2c00343c4f8",
+    "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-01-funnel-frame-mark2-06154485-textured-pei/2026-12-01-funnel-frame-mark2-06154485-textured-pei.3mf": "b294147b7b2d1258e53002a83fc805d0b645d8cc",
+    "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-01-funnel-frame-mark2-06154485-textured-pei/2026-12-01-funnel-frame-mark2-06154485-textured-pei.gcode.3mf": "42d90e5f397e71f703fe5b77f0d1b7f8af654732"
   }
 }
