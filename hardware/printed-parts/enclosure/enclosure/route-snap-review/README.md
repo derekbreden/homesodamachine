@@ -31,9 +31,8 @@ owns their sections independently of the back-top snap.
 
 ## Cable hooks
 
-Keep the relay ribbon's insulated web flat in its hook, with its conductors
-stacked across the seat height. Finish braid and heat shrink outside the
-retained straight span. The connector order through the web is GND, V5, IO2,
+Keep the bare relay ribbon's insulated web flat in its hook, with its conductors
+stacked across the seat height. The connector order through the web is GND, V5, IO2,
 IO19 from installed positive Z to negative Z. The V-K hook holds
 `J2-positive-K`. The [cable preparation instructions](../../../../assembly/cable-assemblies.md#back-top-clip-preparation-and-service)
 cover dressing and release. The [combined coupon result](https://github.com/derekbreden/homesodamachine/blob/3ab1ec6115ec6c853b0ac3bf33d2a4caf3e08c4e/future/snap-fit-tests/2026-10-26-mark2-combined/physical-result.json)

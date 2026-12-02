@@ -5,8 +5,8 @@
   },
   "native_artifact_sha256": {
     "foam-cap-lid-top": {
-      ".step": "60d7c5af03c9f7b685b8bd03c4c4e6bc6119347312b00560faa317e19049b8ca",
-      ".stl": "f2f58e7e8967718e6041e678cdfb82fbcea0092e34fd6bf0cc5f9dbb44f9a5bb"
+      ".step": "a68250d03471005f4030ef7f5412cb2ee456e8321eb8ae668f944b47befec1ff",
+      ".stl": "8a02d7a372cdf39514a5070ff034f4fc5c040f1f4d81661a47511aa912b9916a"
     },
     "foam-shell": {
       ".step": "344313cad502771a8f250eb0086857ae08b793d33eeb852fec0490a74c963659",
@@ -223,29 +223,29 @@
         "applied_source_bounds_mm": [
           123.10000000000002,
           138.60000000000002,
-          68.5,
-          85.1,
+          68.8,
+          85.60000000000001,
           4.400000000000006,
-          18.850000000000023
+          28.19999999999999
         ],
         "machine_bounds_mm": [
           123.10000000000002,
           138.60000000000002,
-          68.5,
-          85.1,
+          68.8,
+          85.60000000000001,
           4.400000000000006,
-          18.850000000000023
+          28.19999999999999
         ],
-        "name": "Front manifold 3-lane cable bank and lid root",
+        "name": "Front manifold stacked sleeved-trunk cradle and lid root",
         "sparse_infill_density": "100%",
         "sparse_infill_pattern": "zig-zag",
         "world_bounds_mm": [
-          68.5,
-          85.1,
+          68.8,
+          85.60000000000001,
           185.2,
           200.7,
           250.4,
-          264.85
+          274.2
         ]
       },
       {
@@ -832,7 +832,7 @@
   "source_sha256": {
     "hardware/cold-core-layout/layout/cap.rs": "d095bb82bd1bdc5163b87127323b8dcd1b8676cbc58abc91498d86a0919790a4",
     "hardware/manifold-layout/above-core.json": "4d73e30d0e5830506ff7acfe3f5f4802c98981e547f5344965869d5247569f05",
-    "hardware/printed-parts/cold-core/foam-cap/numbers/cables.rs": "1438c177c4350daeb9ae2427e9b74d01cbd03e1c6287d2faa904f871d4aaaa07",
+    "hardware/printed-parts/cold-core/foam-cap/numbers/cables.rs": "798aa5800558423b80aac1cfabb5bbb13458a4539fd925415179d02dc594d73e",
     "hardware/printed-parts/cold-core/foam-cap/numbers/clips.rs": "56a80ad0ef1a8c416276fefc31705a71cefc16bf3e36a62474c6181fa339938d",
     "hardware/printed-parts/cold-core/foam-cap/numbers/deck.rs": "db1643812b547b81a2be6f6c97b5033780d073860b966547cf0fc124e138c9d8",
     "hardware/printed-parts/cold-core/foam-cap/numbers/design.rs": "6f8aac00c5799dd6f20b87d1d0499f1c27baed901b22190e56eb552678b3f4f6",
@@ -841,16 +841,16 @@
     "hardware/printed-parts/cold-core/foam-cap/numbers/reservoir_a.rs": "0f34adc0acc449d45c526b24c53d6605aa403ac9332d39bb1611c68da4e0bb57",
     "hardware/printed-parts/cold-core/foam-cap/numbers/valve.rs": "83f50b467abb4fca2b19898760f29e47ace09b819a5beec7f38a46dfdb10539c",
     "hardware/printed-parts/cold-core/foam-cap/numbers/wells.rs": "7ea4a02de35cc5f6b5224f84bfeec852105d80c28580a15c8d8adb1ac55e8b28",
-    "hardware/printed-parts/cold-core/foam-cap/print_regions.rs": "7c303d0bfb10808063cfc8d54f039f1356c5ffa7b73104a453dd799928dcdd83",
+    "hardware/printed-parts/cold-core/foam-cap/print_regions.rs": "bd4adde516d2c5fcfb705e20ef85bd1c55014c7e9f0337244284dda1abdc7474",
     "hardware/printed-parts/cold-core/interface/lib.rs": "bca1c72c4a4cf6d6ccc1c4c9cce5276acf036e47416b3b435de3b008d2639cf0",
     "hardware/printed-parts/enclosure/enclosure/numbers/equipment_snap.rs": "c98834c147f47899669d521844566721961f524ac445992d5b3474549ec1197c",
     "hardware/printed-parts/enclosure/enclosure/numbers/junctions.rs": "b1c2676852be02af669eefd47ae0cec56ed859c22aad50ea016993eea1149fdf",
-    "hardware/printed-parts/enclosure/enclosure/numbers/shell.rs": "225cc3b273dafd90374131982909398a8e48594f7c4505ed65ea210d4637e20f",
+    "hardware/printed-parts/enclosure/enclosure/numbers/shell.rs": "f5804037646df7449563b038b7a17e49f050c95056e5100dcb300f8b2eeb0fa5",
     "hardware/printed-parts/valve-seat/numbers.rs": "b9beaf21e5f4ca81fc087fd921e64ea87babc7d2ab634e8df4a33ddabd7937ca",
-    "tools/hsm/assembly-docs/src/wiring/manifold-bank.json": "65b8f0aee8f793207a5b9e4778c2ec7d8aca2843f6729613effd1260883b50b6",
+    "tools/hsm/assembly-docs/src/wiring/manifold-bank.json": "5455f94941ee29589328823a3d6a1ce8428ae2fa4f3eeff6ea34d88fec478e99",
     "tools/hsm/assembly-docs/src/wiring/rear-level-hook.json": "dfc792b6633368896ad9f77e5bd427f928a1ef055284e8bb5e40fe2fa1403d3c"
   },
-  "source_stl_sha256": "f2f58e7e8967718e6041e678cdfb82fbcea0092e34fd6bf0cc5f9dbb44f9a5bb",
+  "source_stl_sha256": "8a02d7a372cdf39514a5070ff034f4fc5c040f1f4d81661a47511aa912b9916a",
   "support_free_regions": [
     {
       "bounds_source_mm": [

@@ -1678,7 +1678,7 @@
   "condenser-fan-pair": {
     "jacket": false,
     "kind": "Two-conductor condenser-fan branch",
-    "description": "The two 1.70 mm condenser-fan leads share the east-wall clip and one transported lower course. The negative retains its upper J2 manifold-bank passage; the positive leaves the manifold common directly.",
+    "description": "The two 1.70 mm condenser-fan leads share the east-wall clip and one transported lower course. The negative J2-FAN peels off J2 for open front-bottom landing, rides bare beside the sleeved J2 trunk through the east cusp of the lid's stacked manifold cradle, and seats in J2 cavity 2 after closure.",
     "bend_radius_mm": 10.0,
     "fanout_tangent_mm": [
       4.0,
@@ -1749,52 +1749,109 @@
         "route_status": "selected_layout",
         "entry_stations": [
           {
-            "point_mm": [
-              -36.97993789648436,
-              271.2029200200504,
-              297.6
+            "terminal": "J2.FAN",
+            "offset": [
+              0.0,
+              -6.7,
+              6.1
             ]
           },
           {
             "point_mm": [
-              -36.97993789648436,
-              206.7,
-              297.6
+              -26.0,
+              258.5,
+              315.5
             ]
           },
           {
             "point_mm": [
-              81.5,
-              206.7,
-              297.6
+              13.0,
+              258.5,
+              315.5
             ]
           },
           {
             "point_mm": [
-              81.5,
-              206.7,
-              255.65
+              13.0,
+              250.0,
+              298.6
             ]
           },
           {
             "point_mm": [
-              81.5,
-              178.0,
-              255.65
+              13.0,
+              213.5,
+              298.6
             ]
           },
           {
             "point_mm": [
-              81.5,
+              26.5,
+              210.0,
+              298.6
+            ]
+          },
+          {
+            "point_mm": [
+              28.5,
+              205.5,
+              294.2
+            ]
+          },
+          {
+            "point_mm": [
+              82.5,
+              205.5,
+              294.2
+            ]
+          },
+          {
+            "point_mm": [
+              82.5,
+              205.5,
+              263.1
+            ]
+          },
+          {
+            "point_mm": [
+              80.2,
+              202.0,
+              263.1
+            ]
+          },
+          {
+            "point_mm": [
+              80.2,
+              177.0,
+              263.1
+            ]
+          },
+          {
+            "point_mm": [
+              80.2,
+              176.0,
+              255.0
+            ]
+          },
+          {
+            "point_mm": [
+              80.2,
               164.0,
-              255.65
+              255.0
             ]
           },
           {
             "point_mm": [
               97.4,
               164.0,
-              255.65
+              255.0
+            ]
+          },
+          {
+            "point_mm": [
+              97.4,
+              164.0,
+              193.925
             ]
           }
         ],
@@ -2195,6 +2252,732 @@
         ],
         "bend_radius_mm": 4.0,
         "route_status": "selected_layout"
+      }
+    }
+  },
+  "manifold-a-trunk": {
+    "kind": "22 AWG 7-conductor front manifold A trunk in 1/2-inch black PET braided sleeve",
+    "description": "Seven front-going J1 conductors (COM, OUT3-OUT8 from the 5P + 4P ribbon pair after OUT1/V-A and OUT2/V-B peel off at the board) bundled in 1/2-inch black PET expandable braided sleeve (nominal OD 7.5 mm, ID 5.6 mm), crossing above the core through the open west-of-VB canal and seating in the lower semicircular tier of foam-cap-lid-top's stacked round-bundle cradle.",
+    "jacket": true,
+    "outer_diameter_mm": 7.5,
+    "inner_diameter_mm": 5.6,
+    "diameter_basis": "Seven 1.70 mm 22 AWG silicone conductors in 1+6 hex packing (5.10 mm core OD) inside Alex Tech 1/2-inch black PET expandable braided sleeve; physical installed OD awaits bench check.",
+    "bend_radius_mm": 10.0,
+    "end_trim_mm": 4.5,
+    "fanout_tangent_mm": [
+      4.0,
+      4.0
+    ],
+    "route_status": "selected_layout",
+    "core_section_frame": "Two perpendicular axes transported along the common centreline; 1+6 hexagonal packing inside the 5.6 mm inner bore.",
+    "cores": {
+      "J1-COM": [
+        0.0,
+        0.0
+      ],
+      "J1-OUT3": [
+        1.8,
+        0.0
+      ],
+      "J1-OUT4": [
+        0.9,
+        1.5588
+      ],
+      "J1-OUT5": [
+        -0.9,
+        1.5588
+      ],
+      "J1-OUT6": [
+        -1.8,
+        0.0
+      ],
+      "J1-OUT7": [
+        -0.9,
+        -1.5588
+      ],
+      "J1-OUT8": [
+        0.9,
+        -1.5588
+      ]
+    },
+    "stations": [
+      {
+        "point_mm": [
+          -46.0,
+          274.5,
+          315.0
+        ]
+      },
+      {
+        "point_mm": [
+          18.0,
+          274.5,
+          315.0
+        ]
+      },
+      {
+        "point_mm": [
+          18.0,
+          254.0,
+          294.6
+        ]
+      },
+      {
+        "point_mm": [
+          18.0,
+          213.5,
+          294.6
+        ]
+      },
+      {
+        "point_mm": [
+          77.2,
+          213.5,
+          294.6
+        ]
+      },
+      {
+        "point_mm": [
+          77.2,
+          218.5,
+          286.0
+        ]
+      },
+      {
+        "point_mm": [
+          77.2,
+          218.5,
+          258.8
+        ]
+      },
+      {
+        "point_mm": [
+          77.2,
+          180.5,
+          258.8
+        ]
+      }
+    ],
+    "fanouts": {
+      "J1-COM": {
+        "end_lands_mm": [
+          6.0,
+          4.0
+        ],
+        "bend_radius_mm": 3.0,
+        "entry_stations": [
+          {
+            "terminal": "J1.COM",
+            "offset": [
+              0.0,
+              3.3,
+              46.6
+            ]
+          }
+        ],
+        "exit_stations": [
+          {
+            "point_mm": [
+              78.5,
+              174.7,
+              258.8
+            ]
+          },
+          {
+            "terminal": "wago-mana.1",
+            "offset": [
+              -8.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "J1-OUT3": {
+        "end_lands_mm": [
+          6.0,
+          6.0
+        ],
+        "bend_radius_mm": 3.0,
+        "entry_stations": [
+          {
+            "terminal": "J1.OUT3",
+            "offset": [
+              0.0,
+              3.3,
+              46.6
+            ]
+          }
+        ],
+        "exit_stations": [
+          {
+            "terminal": "V-C.negative",
+            "offset": [
+              42.3,
+              52.909999,
+              83.075
+            ]
+          },
+          {
+            "terminal": "V-C.negative",
+            "offset": [
+              10.2,
+              10.91,
+              9.875
+            ]
+          }
+        ]
+      },
+      "J1-OUT4": {
+        "end_lands_mm": [
+          6.0,
+          6.0
+        ],
+        "bend_radius_mm": 3.0,
+        "entry_stations": [
+          {
+            "terminal": "J1.OUT4",
+            "offset": [
+              0.0,
+              3.3,
+              46.6
+            ]
+          }
+        ],
+        "exit_stations": [
+          {
+            "terminal": "V-D.negative",
+            "offset": [
+              101.9,
+              52.909999,
+              81.225
+            ]
+          },
+          {
+            "terminal": "V-D.negative",
+            "offset": [
+              41.8,
+              18.91,
+              33.875
+            ]
+          },
+          {
+            "terminal": "V-D.negative",
+            "offset": [
+              33.8,
+              18.91,
+              33.875
+            ]
+          },
+          {
+            "terminal": "V-D.negative",
+            "offset": [
+              25.8,
+              14.91,
+              13.875
+            ]
+          },
+          {
+            "terminal": "V-D.negative",
+            "offset": [
+              9.8,
+              6.91,
+              1.875
+            ]
+          }
+        ]
+      },
+      "J1-OUT5": {
+        "end_lands_mm": [
+          6.0,
+          6.0
+        ],
+        "bend_radius_mm": 3.0,
+        "entry_stations": [
+          {
+            "terminal": "J1.OUT5",
+            "offset": [
+              0.0,
+              3.3,
+              46.6
+            ]
+          }
+        ],
+        "exit_stations": [
+          {
+            "terminal": "V-E.negative",
+            "offset": [
+              47.0,
+              28.810001,
+              32.175
+            ]
+          },
+          {
+            "terminal": "V-E.negative",
+            "offset": [
+              17.1,
+              18.810001,
+              32.175
+            ]
+          },
+          {
+            "terminal": "V-E.negative",
+            "offset": [
+              17.09999999999998,
+              18.810000000000002,
+              -6.0
+            ]
+          },
+          {
+            "terminal": "V-E.negative",
+            "offset": [
+              17.09999999999998,
+              -5.189999999999998,
+              -6.0
+            ]
+          },
+          {
+            "terminal": "V-E.negative",
+            "offset": [
+              0.0,
+              -5.189999999999998,
+              -6.0
+            ]
+          }
+        ]
+      },
+      "J1-OUT6": {
+        "end_lands_mm": [
+          6.0,
+          6.0
+        ],
+        "bend_radius_mm": 3.0,
+        "entry_stations": [
+          {
+            "terminal": "J1.OUT6",
+            "offset": [
+              0.0,
+              3.3,
+              46.6
+            ]
+          }
+        ],
+        "exit_stations": [
+          {
+            "terminal": "V-F.negative",
+            "offset": [
+              -12.75,
+              28.810001,
+              -20.175
+            ]
+          },
+          {
+            "terminal": "V-F.negative",
+            "offset": [
+              -12.75,
+              13.810001,
+              6.0
+            ]
+          },
+          {
+            "terminal": "V-F.negative",
+            "offset": [
+              0.0,
+              13.810000000000002,
+              6.0
+            ]
+          },
+          {
+            "terminal": "V-F.negative",
+            "offset": [
+              0.0,
+              0.0,
+              6.0
+            ]
+          }
+        ]
+      },
+      "J1-OUT7": {
+        "end_lands_mm": [
+          6.0,
+          6.0
+        ],
+        "bend_radius_mm": 3.0,
+        "entry_stations": [
+          {
+            "terminal": "J1.OUT7",
+            "offset": [
+              0.0,
+              3.3,
+              46.6
+            ]
+          }
+        ],
+        "exit_stations": [
+          {
+            "terminal": "V-G.negative",
+            "offset": [
+              -9.17,
+              52.909999,
+              33.775
+            ]
+          },
+          {
+            "terminal": "V-G.negative",
+            "offset": [
+              -1.27,
+              34.91,
+              24.275
+            ]
+          },
+          {
+            "terminal": "V-G.negative",
+            "offset": [
+              -1.27,
+              30.91,
+              16.275
+            ]
+          }
+        ]
+      },
+      "J1-OUT8": {
+        "end_lands_mm": [
+          6.0,
+          6.0
+        ],
+        "bend_radius_mm": 3.0,
+        "entry_stations": [
+          {
+            "terminal": "J1.OUT8",
+            "offset": [
+              0.0,
+              3.3,
+              46.6
+            ]
+          }
+        ],
+        "exit_stations": [
+          {
+            "terminal": "V-H.negative",
+            "offset": [
+              101.9,
+              28.810001,
+              30.325
+            ]
+          },
+          {
+            "terminal": "V-H.negative",
+            "offset": [
+              80.4,
+              18.810001,
+              30.325
+            ]
+          },
+          {
+            "terminal": "V-H.negative",
+            "offset": [
+              80.39999999999998,
+              18.810000000000002,
+              -6.0
+            ]
+          },
+          {
+            "terminal": "V-H.negative",
+            "offset": [
+              80.39999999999998,
+              -9.189999999999998,
+              -6.0
+            ]
+          },
+          {
+            "terminal": "V-H.negative",
+            "offset": [
+              0.0,
+              -9.189999999999998,
+              -6.0
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "manifold-b-trunk": {
+    "kind": "22 AWG 3-conductor front manifold B trunk in 1/4-inch black PET braided sleeve",
+    "description": "Three front-top J2 conductors (COM, OUT1, OUT2 from the 3P + 3P ribbon pair after OUT4 is discarded, OUT3/V-K peels to back-top, and FAN peels for open front-bottom landing) bundled in 1/4-inch black PET expandable braided sleeve (nominal OD 6.0 mm, ID 4.4 mm), seating in the upper tier of foam-cap-lid-top's stacked round-bundle cradle.",
+    "jacket": true,
+    "outer_diameter_mm": 6.0,
+    "inner_diameter_mm": 4.4,
+    "diameter_basis": "Three 1.70 mm 22 AWG silicone conductors in equilateral triangle packing (3.66 mm core OD) inside Alex Tech 1/4-inch black PET expandable braided sleeve; physical installed OD awaits bench check.",
+    "bend_radius_mm": 10.0,
+    "end_trim_mm": 4.5,
+    "fanout_tangent_mm": [
+      4.0,
+      4.0
+    ],
+    "route_status": "selected_layout",
+    "core_section_frame": "Two perpendicular axes transported along the common centreline; equilateral 3-wire packing inside the 4.4 mm inner bore.",
+    "cores": {
+      "J2-COM": [
+        1.15,
+        0.0
+      ],
+      "J2-OUT1": [
+        -0.575,
+        0.996
+      ],
+      "J2-OUT2": [
+        -0.575,
+        -0.996
+      ]
+    },
+    "stations": [
+      {
+        "point_mm": [
+          -26.0,
+          265.0,
+          314.0
+        ]
+      },
+      {
+        "point_mm": [
+          10.0,
+          265.0,
+          314.0
+        ]
+      },
+      {
+        "point_mm": [
+          10.0,
+          250.0,
+          290.0
+        ]
+      },
+      {
+        "point_mm": [
+          18.0,
+          240.0,
+          282.0
+        ]
+      },
+      {
+        "point_mm": [
+          18.0,
+          224.0,
+          266.8
+        ]
+      },
+      {
+        "point_mm": [
+          27.5,
+          212.5,
+          266.8
+        ]
+      },
+      {
+        "point_mm": [
+          77.2,
+          212.5,
+          266.8
+        ]
+      },
+      {
+        "point_mm": [
+          77.2,
+          180.5,
+          266.8
+        ]
+      }
+    ],
+    "fanouts": {
+      "J2-COM": {
+        "end_lands_mm": [
+          6.0,
+          4.0
+        ],
+        "bend_radius_mm": 3.0,
+        "entry_stations": [
+          {
+            "terminal": "J2.COM",
+            "offset": [
+              0.0,
+              0.0,
+              35.6
+            ]
+          },
+          {
+            "terminal": "J2.COM",
+            "offset": [
+              0.0,
+              -6.2,
+              35.6
+            ]
+          },
+          {
+            "terminal": "J2.COM",
+            "offset": [
+              0.0,
+              -6.2,
+              45.6
+            ]
+          }
+        ],
+        "exit_stations": [
+          {
+            "point_mm": [
+              74.5,
+              173.8,
+              266.8
+            ]
+          },
+          {
+            "terminal": "wago-manb.1",
+            "offset": [
+              -9.25,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "J2-OUT1": {
+        "end_lands_mm": [
+          6.0,
+          6.0
+        ],
+        "bend_radius_mm": 3.0,
+        "entry_stations": [
+          {
+            "terminal": "J2.OUT1",
+            "offset": [
+              0.0,
+              0.0,
+              35.6
+            ]
+          },
+          {
+            "terminal": "J2.OUT1",
+            "offset": [
+              0.0,
+              -6.2,
+              35.6
+            ]
+          },
+          {
+            "terminal": "J2.OUT1",
+            "offset": [
+              0.0,
+              -6.2,
+              45.6
+            ]
+          }
+        ],
+        "exit_stations": [
+          {
+            "point_mm": [
+              75.5,
+              174.5,
+              293.5
+            ]
+          },
+          {
+            "point_mm": [
+              53.0,
+              174.5,
+              293.5
+            ]
+          },
+          {
+            "terminal": "V-I.negative",
+            "offset": [
+              142.54999999999995,
+              17.310000000000002,
+              13.974999999999966
+            ]
+          },
+          {
+            "terminal": "V-I.negative",
+            "offset": [
+              0.0,
+              17.310000000000002,
+              13.974999999999966
+            ]
+          },
+          {
+            "terminal": "V-I.negative",
+            "offset": [
+              0.0,
+              0.0,
+              13.974999999999966
+            ]
+          }
+        ]
+      },
+      "J2-OUT2": {
+        "end_lands_mm": [
+          6.0,
+          6.0
+        ],
+        "bend_radius_mm": 3.0,
+        "entry_stations": [
+          {
+            "terminal": "J2.OUT2",
+            "offset": [
+              0.0,
+              0.0,
+              35.6
+            ]
+          },
+          {
+            "terminal": "J2.OUT2",
+            "offset": [
+              0.0,
+              -6.2,
+              35.6
+            ]
+          },
+          {
+            "terminal": "J2.OUT2",
+            "offset": [
+              0.0,
+              -6.2,
+              45.6
+            ]
+          }
+        ],
+        "exit_stations": [
+          {
+            "terminal": "V-J.negative",
+            "offset": [
+              81.27,
+              50.91,
+              24.275
+            ]
+          },
+          {
+            "terminal": "V-J.negative",
+            "offset": [
+              73.27,
+              42.91,
+              16.275
+            ]
+          },
+          {
+            "terminal": "V-J.negative",
+            "offset": [
+              65.27,
+              30.91,
+              16.275
+            ]
+          },
+          {
+            "terminal": "V-J.negative",
+            "offset": [
+              45.27,
+              30.91,
+              16.275
+            ]
+          }
+        ]
       }
     }
   }

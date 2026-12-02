@@ -95,11 +95,11 @@ export function buildHarness(scene, data) {
     }
   }
   const routes = {
-    COM: [[-99.55, 17.65, -6.25], [-94, 18.2, -6.25], [-78, 7, -5.8], [-61, 3, -2.55], [21, 3, -2.55], [39, 3, -17.5], [51, 3.6, -21.2]],
-    FAN: [[-99.55, 17.65, -3.75], [-94, 18.2, -3.75], [-76, 7, -3.5], [-61, 3, -.85], [23, 3, -.85], [54, 3, -34], [89, 3, -50], [116, 3, -50]],
+    COM: [[-99.55, 17.65, -6.25], [-94, 18.2, -6.25], [-78, 7, -5.8], [-61, 3, -1.7], [21, 3, -1.7], [39, 3, -17.5], [51, 3.6, -21.2]],
+    FAN: [[-99.55, 17.65, -3.75], [-94, 18.2, -3.75], [-76, 7, -6], [-64, 3, -12], [23, 3, -14], [54, 3, -34], [89, 3, -50], [116, 3, -50]],
     OUT3: [[-99.55, 17.65, 1.25], [-94, 18.2, 1.25], [-76, 7, 2.5], [-64, 3, 18], [-49, 3, 40], [-28, 3, 50], [-14, 3, 50]],
-    OUT2: [[-99.55, 17.65, 3.75], [-94, 18.2, 3.75], [-76, 7, 4], [-60, 3, .85], [23, 3, .85], [56, 3, 24], [116, 3, 28]],
-    OUT1: [[-99.55, 17.65, 6.25], [-94, 18.2, 6.25], [-75, 7, 6], [-60, 3, 2.55], [23, 3, 2.55], [64, 3, 7], [116, 3, 5]],
+    OUT2: [[-99.55, 17.65, 3.75], [-94, 18.2, 3.75], [-76, 7, 4], [-60, 3, 0], [23, 3, 0], [56, 3, 24], [116, 3, 28]],
+    OUT1: [[-99.55, 17.65, 6.25], [-94, 18.2, 6.25], [-75, 7, 6], [-60, 3, 1.7], [23, 3, 1.7], [64, 3, 7], [116, 3, 5]],
   };
   for (const [key, points] of Object.entries(routes)) wire(key, points, ['COM', 'OUT3'].includes(key), assembled);
   const positiveRoutes = [
@@ -154,7 +154,7 @@ export function buildHarness(scene, data) {
       const t = j / 144;
       const angle = direction * t * Math.PI * 2 * 6 + i * Math.PI / 6;
       const weave = 1 + .035 * Math.cos(t * Math.PI * 2 * 144 + i * Math.PI);
-      points.push([-57 + t * 82, 3 + Math.cos(angle) * 2.05 * weave, Math.sin(angle) * 3.8 * weave]);
+      points.push([-57 + t * 82, 3 + Math.cos(angle) * 2.05 * weave, Math.sin(angle) * 3.0 * weave]);
     }
     tube(points, .18, mats.braid, braid, 144);
   }
@@ -163,13 +163,13 @@ export function buildHarness(scene, data) {
   for (const [i, x] of [-57, 25].entries()) {
     const collar = makeGroup('dress', dress);
     // Short open-ended heat-shrink tube: no end disk blocking the conductors.
-    const item = mesh(new THREE.CylinderGeometry(3.8, 3.8, 5.5, 40, 1, true), mats.band, collar, [x, 3, 0]);
+    const item = mesh(new THREE.CylinderGeometry(3.0, 3.0, 5.5, 40, 1, true), mats.band, collar, [x, 3, 0]);
     item.rotation.z = Math.PI / 2;
-    item.scale.x = .64;
+    item.scale.x = .72;
     const tie = makeGroup('dress', dress);
-    ring(tie, 2.5, .4, [x + (i ? -1 : 1), 3, 0], 1.6);
-    box([2.4, 1.7, 2], mats.band, tie, [x + (i ? -1 : 1), 6, 1.8]);
-    box([1, .4, .9], mats.band, tie, [x + (i ? -1 : 1), 6.7, 2.9], .1);
+    ring(tie, 2.2, .4, [x + (i ? -1 : 1), 3, 0], 1.35);
+    box([2.4, 1.7, 2], mats.band, tie, [x + (i ? -1 : 1), 5.6, 1.4]);
+    box([1, .4, .9], mats.band, tie, [x + (i ? -1 : 1), 6.3, 2.5], .1);
     dressing.push(collar, tie);
     moving.push({ group: collar, offset: [i ? 6 : -6, 13, 0] }, { group: tie, offset: [i ? 10 : -10, 7, 12] });
   }

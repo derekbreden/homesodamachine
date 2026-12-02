@@ -55,7 +55,7 @@ mouth side by side, `AM2`, `AM1`, `BM2` and `BM1` from +X to −X, below the J9
 display ribbon. The pairs turn through the integral transverse channel into
 the two motor terminal rooms. Each lead ends in a Faston receptacle on its
 motor tab. J9 shares that rear mouth and rises through the display chimney;
-both ribbons are bare inside the print and SIG-7's braid ends aft of the mouth.
+both 4P silicone ribbons stay bare end to end.
 The passage centres come from the same native geometry that cuts front-top.
 
 J9's free fore descent stations lie at Z281.5 beneath the 4 mm flavor-A
@@ -65,11 +65,15 @@ retain their selected coordinates. The
 [scoped native routing reading](../mechanical-qualification/enclosure-above-core/stem-elbow-routing-review.json)
 records these six free-bend changes with the front reservoir stem elbows.
 
-The compressor's three conductors share one jacket corridor below the funnel
-frame, through the gap between the valve banks and into the compressor bay.
-The annular jacket uses an 8 mm outside-diameter layout allowance. The three
-core positions rotate together through its bends, preserving their section
-spacing. Each end fanout has independently editable stations.
+The compressor's three conductors share one jacket corridor (`terminal-compressor-cord-jacket`,
+8 mm OD) below the funnel frame, through the gap between the valve banks and into the
+compressor bay. The two multi-ribbon front-going manifold trunks likewise carry modeled
+annular PET braided mesh jackets: `terminal-manifold-a-trunk-jacket` (7.5 mm OD, 1/2-inch
+PET mesh around J1's seven front-going leads `COM` and `OUT3`–`OUT8`) and
+`terminal-manifold-b-trunk-jacket` (6.0 mm OD, 1/4-inch PET mesh around J2's three
+front-top leads `COM`, `OUT1` and `OUT2`). Each jacket's core positions rotate together
+through its bends, preserving their section spacing, and each end fanout has independently
+editable stations.
 
 The thermal fuse's dressed 1 mm leads continue beyond the reference's fixed
 3 mm straight stubs to proposed insulated splice regions beside the retained
@@ -210,11 +214,19 @@ populated ports and one unused port. Their separate pigtails preserve the
 open-bench preparation and final through-opening connections.
 The three connectors seat edge-on in the west wall of back-top. From the display toward the rear, the wells hold compressor neutral, compressor hot and pump positive. The bank joins the front seam rib to the roof. Its wire mouths face inboard and its levers face the display.
 
-The front-going J1 leads pass below the west-wall joins before rising into the
-Z297.6 crossing above the drain stem and V-B inlet fitting. J2 and J9 use the
-same crossing height below the funnel frame. The manifold leads descend into
-their two fixed lid channels; the display ribbon retains the shared rear
-electrical mouth and chimney. The faucet leads pass west of the pump head
+The front-going sleeved J1 and J2 manifold trunks (`manifold-a-trunk` and
+`manifold-b-trunk`) run east behind the funnel-frame skirt (`Y = 265..274.5`,
+`Z = 314..315`), descend through the open canal west of V-B (`X = 10..18`) and
+split cleanly over and under V-B's low fore inlet: `manifold-a-trunk` (1/2-inch
+PET mesh, 7.5 mm OD) crosses east over V-B's inlet at `Y = 213.5, Z = 294.6`
+below the `Z = 299.9` funnel-frame underside and drops into the lower tier of
+`foam-cap-lid-top`'s stacked round-bundle cradle (`X = 77.2, Z = 258.8`), while
+`manifold-b-trunk` (1/4-inch PET mesh, 6.0 mm OD) crosses east under V-B's
+inlet and `drain-outlet-stem` at `Y = 212.5, Z = 266.8` directly into the
+cradle's upper tier (`X = 77.2, Z = 266.8`), with bare `J2-FAN` riding beside
+it into the cradle's east cusp (`X = 80.2, Z = 263.1`). J9 retains the
+`Z = 297.6` crossing and the shared rear electrical mouth and chimney. The
+faucet leads pass west of the pump head
 and butterfly keys. The rear neutral WAGO stands upright west of the
 continuous pump seat, with its wire mouths facing fore and levers facing east.
 Load the rear junctions with back-top separated from the cold core. The diaphragm-pump leads follow the saddle's outside

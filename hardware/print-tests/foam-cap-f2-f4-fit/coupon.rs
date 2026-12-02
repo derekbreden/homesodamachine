@@ -114,35 +114,40 @@ fn build_flavor_b(c: &clips::Clip) -> Result<Solid> {
 }
 
 fn bank_profile(s: &cables::Bank) -> Result<Profile> {
-    let (stock, depth, floor, crown, beak) = (s.stock, s.seat_depth, s.floor, s.crown, s.beak);
-    let r = depth / 2.;
-    let n = s.seat_heights.len();
+    let (stock, bore, floor, beak, land) = (s.stock, s.bore_width, s.floor, s.beak, s.beak_land);
+    let r = bore / 2.;
+    let xl = stock;
+    let xr = stock + bore;
     let width = s.width();
-    let z_roof = |i: usize| floor + s.seat_heights[i];
-    let z_top = |i: usize| z_roof(i) + crown + beak;
-    let x_left = |i: usize| (i + 1) as f64 * stock + i as f64 * depth;
+    let roof = floor + s.seat_height;
+    let nose_lo = roof + beak;
+    let nose_hi = nose_lo + land;
+    let top = nose_hi + beak;
 
-    let mut pen = Pen::new(v2(0., -SEAT_SINK))
-        .line_to(v2(width, -SEAT_SINK))
-        .line_to(v2(width, z_top(n - 1)))
-        .line_to(v2(x_left(n - 1) + depth, z_top(n - 1)));
-    for i in (0..n).rev() {
-        let xl = x_left(i);
-        let xr = xl + depth;
-        let roof = z_roof(i);
-        let top = z_top(i);
-        let wall_top = if i > 0 { top.max(z_top(i - 1)) } else { top };
+    let mut pen = Pen::new(v2(-s.west_foot, -SEAT_SINK))
+        .line_to(v2(width + s.east_foot, -SEAT_SINK));
+    if s.east_foot > 1e-6 {
         pen = pen
-            .line_to(v2(xr - beak, top - beak))
-            .line_to(v2(xr - beak, roof))
-            .line_to(v2(xr, roof))
-            .line_to(v2(xr, floor + r))
-            .arc_through(v2(xl + r, floor), v2(xl, floor + r))?
-            .line_to(v2(xl, wall_top))
-            .line_to(v2(xl - stock, wall_top));
-        if i > 0 && (z_top(i - 1) - wall_top).abs() > 1e-9 {
-            pen = pen.line_to(v2(xl - stock, z_top(i - 1)));
-        }
+            .line_to(v2(width + s.east_foot, BUTTRESS_TOE))
+            .line_to(v2(width, BUTTRESS_TOE + s.east_foot));
+    }
+    pen = pen
+        .line_to(v2(width, top))
+        .line_to(v2(xr, top))
+        .line_to(v2(xr - beak, nose_hi))
+        .line_to(v2(xr - beak, nose_lo))
+        .line_to(v2(xr, roof))
+        .line_to(v2(xr, floor + r))
+        .arc_through(v2(xl + r, floor), v2(xl, floor + r))?
+        .line_to(v2(xl, roof))
+        .line_to(v2(xl + beak, nose_lo))
+        .line_to(v2(xl + beak, nose_hi))
+        .line_to(v2(xl, top))
+        .line_to(v2(0., top));
+    if s.west_foot > 1e-6 {
+        pen = pen
+            .line_to(v2(0., BUTTRESS_TOE + s.west_foot))
+            .line_to(v2(-s.west_foot, BUTTRESS_TOE));
     }
     Ok(Profile::new(pen.close()?))
 }

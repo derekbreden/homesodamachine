@@ -2841,7 +2841,7 @@
       ],
       "planning": {
         "root": "HSM-0340",
-        "perUnit": 2,
+        "perUnit": 1,
         "materialAllowance": 0
       }
     },
@@ -2865,7 +2865,7 @@
       ],
       "planning": {
         "root": "HSM-0340",
-        "perUnit": 4,
+        "perUnit": 1,
         "materialAllowance": 0
       }
     },
@@ -2880,7 +2880,7 @@
       "estimated": true,
       "asOf": "2026-10-13",
       "basis": "ledger_estimate",
-      "note": "Acquired quantity from the purchase ledger; usable remainder after development is not separately counted. This is an inventory-credit estimate.",
+      "note": "Bench stock retained in inventory.md; no internal run uses 3/4-inch PET sleeve.",
       "sources": [
         {
           "path": "hardware/ledger/purchases.md",
@@ -2889,7 +2889,7 @@
       ],
       "planning": {
         "root": "HSM-0340",
-        "perUnit": 2,
+        "perUnit": 0,
         "materialAllowance": 0
       }
     },
@@ -2916,7 +2916,7 @@
       ],
       "planning": {
         "root": "HSM-0340",
-        "perUnit": 45,
+        "perUnit": 27,
         "materialAllowance": 0
       }
     },

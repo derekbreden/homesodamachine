@@ -151,9 +151,13 @@ stands flush with V-B's west face on a self-supporting 49.1° corbel growing off
 (`Z = 284.6–294.5`, `+4.92 mm` clear of `vb-outlet-stem/1`), with its fore jaw fused square into V-B and its
 2.00 mm aft free jaw offset by `+0.15 mm`. The flavor B clip (`X = 35.0`, `Y = 408–424`, `Z = 264.0`) grips
 16 mm of straight 4 mm LLDPE in 2.00 mm twin jaws over a monolithic west plinth buttress (`X = 28.0–30.95`,
-`+1.60 mm` clear of the pump east catch pocket). The front-going J1/J2 manifold cable bank sits inside the
-front-east lid corner (`X = 68.5–85.1`, `Y = 185.2–200.7`) as three low lanes (`[4+4+3]`, 11.45 / 11.45 /
-9.60 mm tall, 2.50 mm walls, analytic `R1.10` U-floors and 0.75 mm retaining lips). The rear level-wire hook
+`+1.60 mm` clear of the pump east catch pocket). The front-going J1/J2 manifold cradle sits inside the
+front-east lid corner (`X = 70.0–84.4`, `Y = 185.2–200.7`, `1.2 mm` 45° exterior root feet to `68.8–85.6`) as
+one open-top stacked U-cradle (`8.4 mm` bore with an analytic `R4.20` semicircular floor, `3.0 mm` side walls,
+`20.8 mm` total height to `Z = 274.2`, opposed support-free `45°` `1.5 mm` retaining beaks with `1.0 mm` vertical
+nose lands and a `5.4 mm` top mouth) holding sleeved `J1` (`manifold-a-trunk`, 1/2" PET mesh, nominal `Ø7.5 mm`,
+lower tier) under sleeved `J2` (`manifold-b-trunk`, 1/4" PET mesh, nominal `Ø6.0 mm`, upper tier) with bare
+`J2-FAN` (`Ø1.70 mm`) tucked in the east cusp. The rear level-wire hook
 (`X = −78.0..−65.3`, `Y = 416–432`, 13.30 mm tall) pairs one `R1.10` U-floor five-lead seat with a full-span
 4.5 mm 45° east buttress. These features print support-free above the lid's flat bed face.
 The tube clips' jaws stand side by side at the same print height, with both roots
@@ -193,7 +197,7 @@ records the Rust meshes, saved recipes, emitted paths and driver envelopes.
 The [native M5 driver reading](m5-lid-driver-review.json) retains the native reference.
 
 The [local solid regions](fore-snap-print-regions.json) give the V-A feed, V-B return, pump-discharge,
-flavor A corbel and flavor B plinth clips, the front manifold 3-lane cable bank, the rear level-wire hook,
+flavor A corbel and flavor B plinth clips, the front manifold stacked sleeved-trunk cradle, the rear level-wire hook,
 the two motor catches, the reservoir A clip pairs, the casing screw hosts and head bearings, and the PCB
 insert posts solid infill through their roots. Before preparing a print project,
 regenerate the regions from the cap dimensions and the exported pieces with

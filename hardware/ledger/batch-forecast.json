@@ -2555,7 +2555,7 @@
       "supplier": "amazon",
       "priceBasis": "merchandise",
       "status": "estimate",
-      "note": "Prime offer verified. Provisional 2/4/2 ft split of the BOM mixed 8 ft; actual size-by-size cut list remains open.",
+      "note": "Prime offer verified. 1 ft/build for J2 three-wire front-top manifold trunk (~188 mm modeled jacket).",
       "options": [
         {
           "quantity": 25,
@@ -2574,7 +2574,7 @@
       "supplier": "amazon",
       "priceBasis": "merchandise",
       "status": "estimate",
-      "note": "Prime offer verified. Provisional 2/4/2 ft split of the BOM mixed 8 ft; actual size-by-size cut list remains open.",
+      "note": "Prime offer verified. 1 ft/build for J1 seven-wire front-going manifold trunk (~252 mm modeled jacket).",
       "options": [
         {
           "quantity": 100,
@@ -2585,25 +2585,6 @@
       ],
       "sourceUrl": "https://www.amazon.com/dp/B074GMNW7T",
       "stock": "sleeve-1/2 inch"
-    },
-    {
-      "id": "sleeve-3/4 inch",
-      "name": "Alex Tech PET braided sleeve, 3/4 inch",
-      "unit": "ft",
-      "supplier": "amazon",
-      "priceBasis": "merchandise",
-      "status": "estimate",
-      "note": "Prime offer verified. Provisional 2/4/2 ft split of the BOM mixed 8 ft; actual size-by-size cut list remains open.",
-      "options": [
-        {
-          "quantity": 100,
-          "priceCents": 2099,
-          "label": "100 ft roll",
-          "available": true
-        }
-      ],
-      "sourceUrl": "https://www.amazon.com/dp/B074GMCGZX",
-      "stock": "sleeve-3/4 inch"
     },
     {
       "id": "heatshrink",

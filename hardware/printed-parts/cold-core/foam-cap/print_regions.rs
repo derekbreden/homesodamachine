@@ -118,7 +118,7 @@ fn main() -> Result<()> {
                                 ("Pump discharge clip and lid root", clips::pump_discharge()?.stock_bounds()),
                                 ("Flavor A corbel clip and V-B wall root", clips::flavor_a_stock_bounds(ROOT)),
                                 ("Flavor B clip, west plinth and lid root", clips::flavor_b_stock_bounds(ROOT)),
-                                ("Front manifold 3-lane cable bank and lid root", cables::manifold_bank().stock_bounds(ROOT)),
+                                ("Front manifold stacked sleeved-trunk cradle and lid root", cables::manifold_bank().stock_bounds(ROOT)),
                                 ("Rear level-wire hook, east buttress and lid root", cables::level_hook().stock_bounds(ROOT))] {
         let native = lid_bounds(low, high);
         let clipped = clip(native, lid.0, lid.1);

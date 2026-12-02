@@ -6,7 +6,7 @@ export function conductorRecords(data) {
     id: pin.net, pin: pin.pin, net: pin.net, title: `${pin.net} → ${targets[pin.net]}`,
     from: `PCB J2 · ${pin.net}`, to: targets[pin.net], ribbon: `${pin.ribbon}${pin.conductor}`,
     stripe: pin.stripe, cutMm: pin.cutMm, left: 'jst', right: pin.net === 'COM' ? 'ferrule' : 'disconnect',
-    sharedDress: pin.net !== 'OUT3',
+    sharedDress: !['OUT3', 'FAN'].includes(pin.net),
     fromPart: `${data.contact} contact · ${data.housing} cavity ${pin.pin}`,
     toPart: pin.termination,
     note: pin.net === 'FAN' ? 'Fan connection and final trim await the donor lead.' : pin.net === 'COM' ? 'This is the single +12 V feed. Four separate wires leave the Wago.' : 'This return goes directly to its PCB label; it bypasses the positive Wago.',

@@ -1225,8 +1225,7 @@ terminal entry, rising link and chimney.
 Thread DC-5's bare pump end from aft to the open underside before crimping the Fastons.
 Ring out and land the motor pairs while the pumps are loose, with +X serving pump A and
 −X serving pump B. Draw slack aft as the prepared pump/retainer unit enters motor-first.
-Thread SIG-7 with its display end free and the facet open. Both ribbons stay bare through
-the shared passage; the display braid ends aft of the mouth. Complete the central board
+Thread SIG-7 with its display end free and the facet open. Both ribbons stay bare end to end. Complete the central board
 connections through the open funnel aperture before the frame goes in. Unplug J13 by its
 housing before separating the quadrants.
 

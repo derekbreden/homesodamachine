@@ -158,7 +158,7 @@ export async function initHarness(root) {
   const j2Parts = [
     ['JST end', '1 XHP-6 housing · 5 SXH-001T-P0.6 contacts · cavity 3 empty'],
     ['Cable', '2 × 650 mm 3P ribbon blanks · 4 × 450 mm bulk-wire positive blanks · 22 AWG black silicone'],
-    ['Slip on first', '1/2 in PET mesh · 2 heat-shrink collars · 2 zip ties'],
+    ['Slip on first', '1/4 in PET mesh · 2 heat-shrink collars · 2 zip ties'],
     ['Far ends', '5 ferrules · Wago 221-415 · 6 valve disconnects · 2 provisional fan ends'],
     ['Tools', 'Stripper · SN-2549 JST crimper · ferrule and terminal crimpers · heat gun · flush cutters · multimeter'],
   ];
@@ -196,7 +196,7 @@ export async function initHarness(root) {
         ['Wire', `${record.ribbon ? `Ribbon ${record.ribbon}` : 'Bulk wire'} · ${record.stripe ? 'white-striped edge' : 'plain black'} · 22 AWG`],
         ['Bench cut', `${record.cutMm} mm${record.port ? ' blank · trim at fitting' : ''}`],
         ['From end', record.fromPart], ['To end', record.toPart],
-        ['Slip on before finishing', record.sharedDress ? 'Shared PET mesh · 2 heat-shrink collars · 2 zip ties around the four-wire trunk' : sleeved ? 'No shared mesh on this branch' : data.dress.sleeve],
+        ['Slip on before finishing', record.sharedDress ? '1/4 in PET mesh · 2 heat-shrink collars · 2 zip ties around the three-wire front-top trunk' : sleeved ? 'No shared mesh on this branch' : data.dress.sleeve],
       ];
     } else {
       [title, detail, rows] = partInfo(key);

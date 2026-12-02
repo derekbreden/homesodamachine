@@ -1,22 +1,28 @@
 {
   "id": "front-manifold-bank",
   "host": "foam-cap-lid-top",
+  "style": "stacked-round-cradle",
+  "bundles": [
+    "manifold-a-trunk",
+    "manifold-b-trunk"
+  ],
+  "loose_leads": [
+    "J2-FAN"
+  ],
   "origin": [
-    68.5,
+    70.0,
     192.95,
     253.4
   ],
-  "seat_depth": 2.2,
-  "seat_heights": [
-    7.75,
-    7.75,
-    5.9
-  ],
+  "bore_width": 8.4,
+  "seat_height": 15.6,
   "span": 15.5,
-  "stock": 2.5,
-  "floor": 1.15,
-  "crown": 1.8,
-  "beak": 0.75,
-  "stock_basis": "Eleven nominal 1.70 mm insulated 22 AWG leads on 1.85 mm pitch split across three low lanes [4+4+3] with coaxial R1.10 U-floors; the V-A, V-B and V-K branches split before this bank.",
-  "fit_scope": "The 2.2 mm depth, 0.75 mm retaining lip and four-lead section match the accepted cable coupon; the three-lane bank uses rounded R1.10 roots and 100% solid infill."
+  "stock": 3.0,
+  "floor": 1.2,
+  "beak": 1.5,
+  "beak_land": 1.0,
+  "west_foot": 1.2,
+  "east_foot": 1.2,
+  "stock_basis": "Stacked open-top round-bundle U-cradle for two PET-braided manifold trunks: lower J1 (7x 22 AWG in 1/2 in black PET mesh, nominal OD 7.5 mm) and upper J2 (3x 22 AWG in 1/4 in black PET mesh, nominal OD 6.0 mm, plus bare J2-FAN 1.70 mm tucked in the east cusp). V-A, V-B and V-K split off before the sleeves.",
+  "fit_scope": "8.4 mm bore (+0.45 mm radial around J1 OD 7.5 mm) with R4.2 semicircular floor, opposed 1.5 mm 45-degree support-free snap beaks (5.4 mm entry mouth), 3.0 mm solid walls, 1.2 mm 45-degree root feet and 100% zig-zag solid infill. Physical insertion of sleeved trunks awaits bench fit."
 }

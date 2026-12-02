@@ -35,19 +35,27 @@ fn p(at: &State, id: &str) -> Result<V> {
     at.point(id)
 }
 
-/// Where each front-going lead of the two board connectors is centred in the lid's three-lane
-/// low manifold bank (`[4+4+3]`, coaxial with the R1.10 U-floors at Z = 255.65 mm).
+/// Fallback centres for the front-going J1/J2 leads inside the lid's stacked round-bundle
+/// manifold cradle (`front-manifold-bank`): lower J1 PET-sleeved trunk at `(77.2, 192.95, 258.8)`
+/// and upper J2 PET-sleeved trunk at `(77.2, 192.95, 266.8)` with bare `J2-FAN` at `(80.2, 263.1)`.
+/// Installed routing carries J1 (`manifold-a-trunk`) and J2 (`manifold-b-trunk`) as jacketed
+/// bundles in `hardware/wiring/installed/bundle-routes.json`.
 fn manifold_centres() -> BTreeMap<&'static str, V> {
     let mut out = BTreeMap::new();
-    let z0 = 255.65;
-    for (x, wires) in [
-        (72.1, vec!["J1-OUT8", "J1-OUT7", "J1-OUT4", "J1-OUT3"]),
-        (76.8, vec!["J2-COM", "J1-OUT5", "J1-OUT6", "J2-OUT1"]),
-        (81.5, vec!["J2-FAN", "J2-OUT2", "J1-COM"]),
+    for (id, x, z) in [
+        ("J1-COM", 77.2, 258.8),
+        ("J1-OUT3", 79.0, 258.8),
+        ("J1-OUT4", 78.1, 260.36),
+        ("J1-OUT5", 76.3, 260.36),
+        ("J1-OUT6", 75.4, 258.8),
+        ("J1-OUT7", 76.3, 257.24),
+        ("J1-OUT8", 78.1, 257.24),
+        ("J2-COM", 78.35, 266.8),
+        ("J2-OUT1", 76.625, 267.8),
+        ("J2-OUT2", 76.625, 265.8),
+        ("J2-FAN", 80.2, 263.1),
     ] {
-        for (i, id) in wires.iter().enumerate() {
-            out.insert(*id, [x, 192.95, z0 + i as f64 * PITCH]);
-        }
+        out.insert(id, [x, 192.95, z]);
     }
     out
 }
@@ -498,7 +506,7 @@ fn dress_bank(
         return Ok(None);
     };
     saved.note = Some(
-        "Front-going J1/J2 leads retain their terminal lands and pass through the three-lane low lid bank using a shared board crossing and separated fore fanouts; physical dressing and packing remain unqualified."
+        "Front-going J1/J2 leads retain their terminal lands and pass through the stacked round-bundle lid cradle inside their PET-braided trunks."
             .into(),
     );
     let [x, _, z] = *manifold_centres()
