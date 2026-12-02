@@ -1,0 +1,11 @@
+{
+  "job_id": "1512278893",
+  "printer": "Mark1",
+  "connection_key": "H2C",
+  "outcome": "FAILED",
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.0,
+  "emitted_z_trim_mm": -0.02,
+  "observation": "Derek reported lifting on several pieces during the completed 12-brim compact-collar (5.0 x 1.88 mm) run on Mark1 bare Textured PEI, including display-cover and pump-snap-cap, and requested upgrading to the full Coupon 8 collar size (10.0 mm wide x 3.08 mm tall) with the identical breakaway seam.",
+  "follow_up": "../2026-12-02-production-accessories-full-coupon8-mark1/print-plan.json"
+}

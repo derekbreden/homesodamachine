@@ -2048,17 +2048,341 @@
       },
       "parts": [
         {
+          "name": "display-cover",
+          "stl": "hardware/printed-parts/enclosure/display-cover/display-cover.stl",
+          "features": [
+            {
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "width_mm": 10.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 3.08,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 40.0,
+              "corner_keep_mm": 18.0,
+              "reason": "Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 mm wide, 3.08 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, +0.75 mm vertical collar trench) after lifting observed on the compact 5.0 x 1.88 mm collar during Mark1 job 1512278893."
+            }
+          ],
+          "object_settings": {
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "sparse_infill_density": {
+              "value": "100%",
+              "reason": "The display-cover recipe: solid screw-bearing stock throughout the thin bezel."
+            },
+            "sparse_infill_pattern": {
+              "value": "zig-zag",
+              "reason": "The display-cover recipe: a continuous solid fill pattern for the screw-bearing bezel."
+            },
+            "enable_support": {
+              "value": "0",
+              "reason": "The display-cover recipe: the flat bezel prints on its back with open upward-facing counterbores."
+            },
+            "overhang_1_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            },
+            "overhang_2_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            }
+          }
+        },
+        {
+          "name": "enclosure-pump-retainer-1",
+          "stl": "hardware/printed-parts/enclosure/enclosure/enclosure-pump-retainer.stl",
+          "pose": {
+            "turns": [
+              [
+                "x",
+                90
+              ],
+              [
+                "z",
+                90
+              ]
+            ],
+            "reason": "The pump-retainer pose (Y-end down leaves the screw openings sideways with bridged roofs), turned 90 degrees about Z on the bed so Row 0 packs alongside display-cover and pump-snap-cap with full 10 mm Coupon 8 collars."
+          },
+          "regions": "pump-retainer",
+          "features": [
+            {
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "width_mm": 10.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 3.08,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 40.0,
+              "corner_keep_mm": 18.0,
+              "reason": "Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 mm wide, 3.08 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, +0.75 mm vertical collar trench) after lifting observed on the compact 5.0 x 1.88 mm collar during Mark1 job 1512278893."
+            }
+          ],
+          "object_settings": {
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "wall_loops": {
+              "value": "3",
+              "reason": "The pump-retainer recipe: keep the saved perimeter stock around the pump flange bearing and screw seats."
+            },
+            "support_style": {
+              "value": "tree_slim",
+              "reason": "The pump-retainer recipe: the sideways openings bridge clear in this pose; Tree Slim for removable supports at accessible surfaces."
+            },
+            "overhang_1_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            },
+            "overhang_2_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            }
+          }
+        },
+        {
+          "name": "pump-snap-cap",
+          "stl": "hardware/printed-parts/cold-core/foam-cap/pump-snap-cap.stl",
+          "features": [
+            {
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "exterior_only": true,
+              "width_mm": 10.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 3.08,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 35.0,
+              "corner_keep_mm": 12.0,
+              "reason": "Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 mm wide, 3.08 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, +0.75 mm vertical collar trench) after lifting observed on the compact 5.0 x 1.88 mm collar during Mark1 job 1512278893. Exterior-only perimeter with mouth clipped at +2.0 mm so concave cavities and any interior tree supports remain unobstructed.",
+              "mouth_overhang_mm": 2.0
+            }
+          ],
+          "object_settings": {
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "wall_generator": {
+              "value": "classic",
+              "reason": "Preserve the continuous fixed-width perimeters of the end-on spring wings."
+            },
+            "enable_support": {
+              "value": "1",
+              "reason": "Allow removable trees under the motor contact and the axial locating faces."
+            },
+            "wall_loops": {
+              "value": "3",
+              "reason": "The pump-snap-cap recipe: three Classic loops and solid infill keep the complete spring section."
+            },
+            "sparse_infill_density": {
+              "value": "100%",
+              "reason": "The pump-snap-cap recipe: solid stock through the cap body, leaves, roots and hooks."
+            },
+            "sparse_infill_pattern": {
+              "value": "zig-zag",
+              "reason": "The pump-snap-cap recipe: solid cap deposition."
+            },
+            "overhang_1_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            },
+            "overhang_2_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            }
+          },
+          "pose": {
+            "turns": [
+              [
+                "z",
+                90
+              ]
+            ],
+            "reason": "Turned 90 degrees in the XY bed plane so pump-snap-cap packs on Row 0 alongside display-cover and enclosure-pump-retainer-1 with full 10 mm Coupon 8 collars."
+          }
+        },
+        {
+          "name": "meter-snap-cap",
+          "stl": "hardware/printed-parts/enclosure/rear-equipment-caps/meter-snap-cap.stl",
+          "features": [
+            {
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "exterior_only": true,
+              "width_mm": 10.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 3.08,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 35.0,
+              "corner_keep_mm": 12.0,
+              "reason": "Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 mm wide, 3.08 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, +0.75 mm vertical collar trench) after lifting observed on the compact 5.0 x 1.88 mm collar during Mark1 job 1512278893. Exterior-only perimeter with mouth clipped at +2.0 mm so concave cavities and any interior tree supports remain unobstructed.",
+              "mouth_overhang_mm": 2.0
+            }
+          ],
+          "object_settings": {
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "wall_generator": {
+              "value": "classic",
+              "reason": "Preserve the continuous fixed-width perimeters of the end-on spring wings."
+            },
+            "wall_loops": {
+              "value": "3",
+              "reason": "The rear-equipment-caps recipe: three Classic loops and solid infill keep the complete spring section."
+            },
+            "sparse_infill_density": {
+              "value": "100%",
+              "reason": "The rear-equipment-caps recipe: solid stock through the cap body, leaves, roots and hooks."
+            },
+            "sparse_infill_pattern": {
+              "value": "zig-zag",
+              "reason": "The rear-equipment-caps recipe: solid cap deposition."
+            },
+            "enable_support": {
+              "value": "0",
+              "reason": "The rear-equipment-caps recipe: bridge the narrow port shoulder and leave its fitted opening clear."
+            },
+            "overhang_1_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            },
+            "overhang_2_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            }
+          },
+          "pose": {
+            "turns": [
+              [
+                "z",
+                90
+              ]
+            ],
+            "reason": "Turned 90 degrees in the XY bed plane to minimize Row 1 depth with full 10 mm Coupon 8 collars."
+          },
+          "start_plate_row": true
+        },
+        {
+          "name": "regulator-snap-cap",
+          "stl": "hardware/printed-parts/enclosure/rear-equipment-caps/regulator-snap-cap.stl",
+          "features": [
+            {
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "exterior_only": true,
+              "width_mm": 10.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 3.08,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 35.0,
+              "corner_keep_mm": 12.0,
+              "reason": "Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 mm wide, 3.08 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, +0.75 mm vertical collar trench) after lifting observed on the compact 5.0 x 1.88 mm collar during Mark1 job 1512278893. Exterior-only perimeter with mouth clipped at +2.0 mm so concave cavities and any interior tree supports remain unobstructed.",
+              "mouth_overhang_mm": 2.0
+            }
+          ],
+          "object_settings": {
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "wall_generator": {
+              "value": "classic",
+              "reason": "Preserve the continuous fixed-width perimeters of the end-on spring wings."
+            },
+            "enable_support": {
+              "value": "1",
+              "reason": "Use the open-end support access of the fitted water-regulator cover."
+            },
+            "wall_loops": {
+              "value": "3",
+              "reason": "The rear-equipment-caps recipe: three Classic loops and solid infill keep the complete spring section."
+            },
+            "sparse_infill_density": {
+              "value": "100%",
+              "reason": "The rear-equipment-caps recipe: solid stock through the cap body, leaves, roots and hooks."
+            },
+            "sparse_infill_pattern": {
+              "value": "zig-zag",
+              "reason": "The rear-equipment-caps recipe: solid cap deposition."
+            },
+            "overhang_1_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            },
+            "overhang_2_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            }
+          }
+        },
+        {
           "name": "asse-snap-cap",
           "stl": "hardware/printed-parts/enclosure/rear-equipment-caps/asse-snap-cap.stl",
           "features": [
             {
-              "name": "Compact heavy snap-off perimeter brim",
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
               "kind": "heavy_perimeter_brim",
               "separate_object": true,
               "exterior_only": true,
-              "width_mm": 5.0,
+              "width_mm": 10.0,
               "collar_gap_mm": 0.75,
-              "collar_height_mm": 1.88,
+              "collar_height_mm": 3.08,
               "contact_layers": 2,
               "contact_gap_mm": -0.06,
               "part_elephant_foot_mm": 0.15,
@@ -2075,7 +2399,8 @@
                   36.0
                 ]
               ],
-              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth) around the exterior U-perimeter for bare Textured PEI adhesion, keeping the interior U-cavity and the rear bed-rooted tree support landing pad clear."
+              "reason": "Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 mm wide, 3.08 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, +0.75 mm vertical collar trench) after lifting observed on the compact 5.0 x 1.88 mm collar during Mark1 job 1512278893. Exterior-only U-perimeter with mouth clipped at +2.0 mm and a 26 mm bare-PEI rear bay keeping both interior and rear tree supports unobstructed.",
+              "mouth_overhang_mm": 2.0
             }
           ],
           "object_settings": {
@@ -2122,13 +2447,13 @@
           "stl": "hardware/printed-parts/enclosure/rear-equipment-caps/pisco-snap-cap.stl",
           "features": [
             {
-              "name": "Compact heavy snap-off perimeter brim",
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
               "kind": "heavy_perimeter_brim",
               "separate_object": true,
               "exterior_only": true,
-              "width_mm": 5.0,
+              "width_mm": 10.0,
               "collar_gap_mm": 0.75,
-              "collar_height_mm": 1.88,
+              "collar_height_mm": 3.08,
               "contact_layers": 2,
               "contact_gap_mm": -0.06,
               "part_elephant_foot_mm": 0.15,
@@ -2137,7 +2462,8 @@
               "slot_width_mm": 1.4,
               "max_segment_mm": 24.0,
               "corner_keep_mm": 8.0,
-              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth) split into two independent left/right halves around the exterior U-perimeter for bare Textured PEI adhesion while keeping the narrow interior U-mouth unobstructed."
+              "reason": "Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 mm wide, 3.08 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, +0.75 mm vertical collar trench) after lifting observed on the compact 5.0 x 1.88 mm collar during Mark1 job 1512278893. Exterior-only perimeter with mouth clipped at +2.0 mm so concave cavities and any interior tree supports remain unobstructed.",
+              "mouth_overhang_mm": 2.0
             }
           ],
           "object_settings": {
@@ -2180,248 +2506,8 @@
           }
         },
         {
-          "name": "regulator-snap-cap",
-          "stl": "hardware/printed-parts/enclosure/rear-equipment-caps/regulator-snap-cap.stl",
-          "features": [
-            {
-              "name": "Compact heavy snap-off perimeter brim",
-              "kind": "heavy_perimeter_brim",
-              "separate_object": true,
-              "exterior_only": true,
-              "width_mm": 5.0,
-              "collar_gap_mm": 0.75,
-              "collar_height_mm": 1.88,
-              "contact_layers": 2,
-              "contact_gap_mm": -0.06,
-              "part_elephant_foot_mm": 0.15,
-              "tooth_width_mm": 1.8,
-              "tooth_pitch_mm": 5.5,
-              "slot_width_mm": 1.4,
-              "max_segment_mm": 35.0,
-              "corner_keep_mm": 12.0,
-              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth) around the exterior C-perimeter after Mark1 jobs 1508998505 and 1510558399 detached, keeping the interior C-mouth tree supports unobstructed."
-            }
-          ],
-          "object_settings": {
-            "brim_type": {
-              "value": "no_brim",
-              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
-            },
-            "brim_width": {
-              "value": "0",
-              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
-            },
-            "wall_generator": {
-              "value": "classic",
-              "reason": "Preserve the continuous fixed-width perimeters of the end-on spring wings."
-            },
-            "enable_support": {
-              "value": "1",
-              "reason": "Use the open-end support access of the fitted water-regulator cover."
-            },
-            "wall_loops": {
-              "value": "3",
-              "reason": "The rear-equipment-caps recipe: three Classic loops and solid infill keep the complete spring section."
-            },
-            "sparse_infill_density": {
-              "value": "100%",
-              "reason": "The rear-equipment-caps recipe: solid stock through the cap body, leaves, roots and hooks."
-            },
-            "sparse_infill_pattern": {
-              "value": "zig-zag",
-              "reason": "The rear-equipment-caps recipe: solid cap deposition."
-            },
-            "overhang_1_4_speed": {
-              "value": "0,0,0,0,0",
-              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
-            },
-            "overhang_2_4_speed": {
-              "value": "0,0,0,0,0",
-              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
-            }
-          }
-        },
-        {
-          "name": "meter-snap-cap",
-          "stl": "hardware/printed-parts/enclosure/rear-equipment-caps/meter-snap-cap.stl",
-          "features": [
-            {
-              "name": "Compact heavy snap-off perimeter brim",
-              "kind": "heavy_perimeter_brim",
-              "separate_object": true,
-              "exterior_only": true,
-              "width_mm": 5.0,
-              "collar_gap_mm": 0.75,
-              "collar_height_mm": 1.88,
-              "contact_layers": 2,
-              "contact_gap_mm": -0.06,
-              "part_elephant_foot_mm": 0.15,
-              "tooth_width_mm": 1.8,
-              "tooth_pitch_mm": 5.5,
-              "slot_width_mm": 1.4,
-              "max_segment_mm": 35.0,
-              "corner_keep_mm": 12.0,
-              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth) around the exterior C-perimeter after Mark1 job 1510558399 curled the outer spring leg ~3-4 mm off bare Textured PEI."
-            }
-          ],
-          "object_settings": {
-            "brim_type": {
-              "value": "no_brim",
-              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
-            },
-            "brim_width": {
-              "value": "0",
-              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
-            },
-            "wall_generator": {
-              "value": "classic",
-              "reason": "Preserve the continuous fixed-width perimeters of the end-on spring wings."
-            },
-            "wall_loops": {
-              "value": "3",
-              "reason": "The rear-equipment-caps recipe: three Classic loops and solid infill keep the complete spring section."
-            },
-            "sparse_infill_density": {
-              "value": "100%",
-              "reason": "The rear-equipment-caps recipe: solid stock through the cap body, leaves, roots and hooks."
-            },
-            "sparse_infill_pattern": {
-              "value": "zig-zag",
-              "reason": "The rear-equipment-caps recipe: solid cap deposition."
-            },
-            "enable_support": {
-              "value": "0",
-              "reason": "The rear-equipment-caps recipe: bridge the narrow port shoulder and leave its fitted opening clear."
-            },
-            "overhang_1_4_speed": {
-              "value": "0,0,0,0,0",
-              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
-            },
-            "overhang_2_4_speed": {
-              "value": "0,0,0,0,0",
-              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
-            }
-          }
-        },
-        {
-          "name": "pump-snap-cap",
-          "stl": "hardware/printed-parts/cold-core/foam-cap/pump-snap-cap.stl",
-          "features": [
-            {
-              "name": "Compact heavy snap-off perimeter brim",
-              "kind": "heavy_perimeter_brim",
-              "separate_object": true,
-              "exterior_only": true,
-              "width_mm": 5.0,
-              "collar_gap_mm": 0.75,
-              "collar_height_mm": 1.88,
-              "contact_layers": 2,
-              "contact_gap_mm": -0.06,
-              "part_elephant_foot_mm": 0.15,
-              "tooth_width_mm": 1.8,
-              "tooth_pitch_mm": 5.5,
-              "slot_width_mm": 1.4,
-              "max_segment_mm": 35.0,
-              "corner_keep_mm": 12.0,
-              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth) around the exterior U-perimeter after Mark1 job 1510558399 detached completely into spaghetti on bare Textured PEI."
-            }
-          ],
-          "object_settings": {
-            "brim_type": {
-              "value": "no_brim",
-              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
-            },
-            "brim_width": {
-              "value": "0",
-              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
-            },
-            "wall_generator": {
-              "value": "classic",
-              "reason": "Preserve the continuous fixed-width perimeters of the end-on spring wings."
-            },
-            "enable_support": {
-              "value": "1",
-              "reason": "Allow removable trees under the motor contact and the axial locating faces."
-            },
-            "wall_loops": {
-              "value": "3",
-              "reason": "The pump-snap-cap recipe: three Classic loops and solid infill keep the complete spring section."
-            },
-            "sparse_infill_density": {
-              "value": "100%",
-              "reason": "The pump-snap-cap recipe: solid stock through the cap body, leaves, roots and hooks."
-            },
-            "sparse_infill_pattern": {
-              "value": "zig-zag",
-              "reason": "The pump-snap-cap recipe: solid cap deposition."
-            },
-            "overhang_1_4_speed": {
-              "value": "0,0,0,0,0",
-              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
-            },
-            "overhang_2_4_speed": {
-              "value": "0,0,0,0,0",
-              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
-            }
-          }
-        },
-        {
-          "name": "display-cover",
-          "stl": "hardware/printed-parts/enclosure/display-cover/display-cover.stl",
-          "features": [
-            {
-              "name": "Compact heavy snap-off perimeter brim",
-              "kind": "heavy_perimeter_brim",
-              "separate_object": true,
-              "width_mm": 5.0,
-              "collar_gap_mm": 0.75,
-              "collar_height_mm": 1.88,
-              "contact_layers": 2,
-              "contact_gap_mm": -0.06,
-              "part_elephant_foot_mm": 0.15,
-              "tooth_width_mm": 1.8,
-              "tooth_pitch_mm": 5.5,
-              "slot_width_mm": 1.4,
-              "max_segment_mm": 35.0,
-              "corner_keep_mm": 12.0,
-              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar cleanly below the 3.0 mm bezel top, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, <=35 mm segments with 12 mm corner anchors) after Mark1 job 1510558399 lifted a bezel corner and nozzle-plowed its counterbore top skin."
-            }
-          ],
-          "object_settings": {
-            "brim_type": {
-              "value": "no_brim",
-              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
-            },
-            "brim_width": {
-              "value": "0",
-              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
-            },
-            "sparse_infill_density": {
-              "value": "100%",
-              "reason": "The display-cover recipe: solid screw-bearing stock throughout the thin bezel."
-            },
-            "sparse_infill_pattern": {
-              "value": "zig-zag",
-              "reason": "The display-cover recipe: a continuous solid fill pattern for the screw-bearing bezel."
-            },
-            "enable_support": {
-              "value": "0",
-              "reason": "The display-cover recipe: the flat bezel prints on its back with open upward-facing counterbores."
-            },
-            "overhang_1_4_speed": {
-              "value": "0,0,0,0,0",
-              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
-            },
-            "overhang_2_4_speed": {
-              "value": "0,0,0,0,0",
-              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
-            }
-          }
-        },
-        {
-          "name": "enclosure-pump-retainer",
+          "name": "enclosure-pump-retainer-2",
           "stl": "hardware/printed-parts/enclosure/enclosure/enclosure-pump-retainer.stl",
-          "quantity": 2,
           "pose": {
             "turns": [
               [
@@ -2434,21 +2520,21 @@
           "regions": "pump-retainer",
           "features": [
             {
-              "name": "Compact heavy snap-off perimeter brim",
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
               "kind": "heavy_perimeter_brim",
               "separate_object": true,
-              "width_mm": 5.0,
+              "width_mm": 10.0,
               "collar_gap_mm": 0.75,
-              "collar_height_mm": 1.88,
+              "collar_height_mm": 3.08,
               "contact_layers": 2,
               "contact_gap_mm": -0.06,
               "part_elephant_foot_mm": 0.15,
               "tooth_width_mm": 1.8,
               "tooth_pitch_mm": 5.5,
               "slot_width_mm": 1.4,
-              "max_segment_mm": 35.0,
-              "corner_keep_mm": 12.0,
-              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, <=35 mm segments with 12 mm corner anchors) added after un-brimmed enclosure-pump-retainer-2 lifted ~2-3 mm at its right end on Mark1 job 1511908184."
+              "max_segment_mm": 40.0,
+              "corner_keep_mm": 18.0,
+              "reason": "Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 mm wide, 3.08 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, +0.75 mm vertical collar trench) after lifting observed on the compact 5.0 x 1.88 mm collar during Mark1 job 1512278893."
             }
           ],
           "object_settings": {
@@ -2476,113 +2562,8 @@
               "value": "0,0,0,0,0",
               "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
             }
-          }
-        },
-        {
-          "name": "reservoir-b-fill-guide",
-          "stl": "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.stl",
-          "features": [
-            {
-              "name": "Compact heavy snap-off perimeter brim",
-              "kind": "heavy_perimeter_brim",
-              "separate_object": true,
-              "exterior_only": true,
-              "cavity_min_radius_mm": 0.5,
-              "width_mm": 5.0,
-              "collar_gap_mm": 0.75,
-              "collar_height_mm": 1.88,
-              "contact_layers": 2,
-              "contact_gap_mm": -0.06,
-              "part_elephant_foot_mm": 0.15,
-              "tooth_width_mm": 1.8,
-              "tooth_pitch_mm": 5.5,
-              "slot_width_mm": 1.4,
-              "max_segment_mm": 24.0,
-              "corner_keep_mm": 8.0,
-              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth) anchoring the sharp-cornered outer curve and ends while keeping the inner concave arc clear."
-            }
-          ],
-          "object_settings": {
-            "brim_type": {
-              "value": "no_brim",
-              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
-            },
-            "brim_width": {
-              "value": "0",
-              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
-            },
-            "wall_loops": {
-              "value": "3",
-              "reason": "The reservoir-b-fill-guide recipe: three Classic loops at each boundary of the selected holder wall."
-            },
-            "sparse_infill_pattern": {
-              "value": "gyroid",
-              "reason": "The reservoir-b-fill-guide recipe: the shared bulk recipe in thicker regions."
-            },
-            "overhang_1_4_speed": {
-              "value": "0,0,0,0,0",
-              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
-            },
-            "overhang_2_4_speed": {
-              "value": "0,0,0,0,0",
-              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
-            }
-          }
-        },
-        {
-          "name": "soda-bend-holder",
-          "stl": "hardware/printed-parts/soda-bend-holder/soda-bend-holder.stl",
-          "features": [
-            {
-              "name": "Compact heavy snap-off perimeter brim",
-              "kind": "heavy_perimeter_brim",
-              "separate_object": true,
-              "exterior_only": true,
-              "cavity_min_radius_mm": 1.0,
-              "width_mm": 5.0,
-              "collar_gap_mm": 0.75,
-              "collar_height_mm": 1.88,
-              "contact_layers": 2,
-              "contact_gap_mm": -0.06,
-              "part_elephant_foot_mm": 0.15,
-              "tooth_width_mm": 1.8,
-              "tooth_pitch_mm": 5.5,
-              "slot_width_mm": 1.4,
-              "max_segment_mm": 24.0,
-              "corner_keep_mm": 8.0,
-              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth) anchoring the 100%-solid 6-wall outer arc and sharp ends while keeping the inner concave arc clear."
-            }
-          ],
-          "object_settings": {
-            "brim_type": {
-              "value": "no_brim",
-              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
-            },
-            "brim_width": {
-              "value": "0",
-              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
-            },
-            "wall_loops": {
-              "value": "6",
-              "reason": "The soda-bend-holder recipe: the accepted Mark1 article of these exact bytes printed six walls (future/tube-bend-holder-exploration, D-26)."
-            },
-            "sparse_infill_density": {
-              "value": "100%",
-              "reason": "The soda-bend-holder recipe: the accepted article's solid recipe."
-            },
-            "sparse_infill_pattern": {
-              "value": "zig-zag",
-              "reason": "The soda-bend-holder recipe: the accepted article's solid recipe."
-            },
-            "overhang_1_4_speed": {
-              "value": "0,0,0,0,0",
-              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
-            },
-            "overhang_2_4_speed": {
-              "value": "0,0,0,0,0",
-              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
-            }
-          }
+          },
+          "start_plate_row": true
         },
         {
           "name": "elbow-cradle",
@@ -2592,23 +2573,19 @@
               [
                 "x",
                 -90
-              ],
-              [
-                "z",
-                90
               ]
             ],
-            "reason": "Flat aft face down (X -90 deg, turned Z +90 deg to keep the 4-row plate inside its 22 mm bed border) places the continuous R2.0 root fillets, R2.5/R4.5 L-elbows, 2.00 mm three-dot wings and noses in the XY build plane with zero supports (accepted on Mark2 task 1512004271)."
+            "reason": "Flat aft face down (X -90 deg) places the continuous R2.0 root fillets, R2.5/R4.5 L-elbows, 2.00 mm three-dot wings and noses in the XY build plane with zero supports (accepted on Mark2 task 1512004271) and keeps Row 2 compact with full 10 mm Coupon 8 collars."
           },
           "features": [
             {
-              "name": "Compact heavy snap-off perimeter brim",
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
               "kind": "heavy_perimeter_brim",
               "separate_object": true,
               "exterior_only": true,
-              "width_mm": 5.0,
+              "width_mm": 10.0,
               "collar_gap_mm": 0.75,
-              "collar_height_mm": 1.88,
+              "collar_height_mm": 3.08,
               "contact_layers": 2,
               "contact_gap_mm": -0.06,
               "part_elephant_foot_mm": 0.15,
@@ -2617,7 +2594,8 @@
               "slot_width_mm": 1.4,
               "max_segment_mm": 24.0,
               "corner_keep_mm": 8.0,
-              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim around the exterior perimeter while keeping the interior elbow mouth clear."
+              "reason": "Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 mm wide, 3.08 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, +0.75 mm vertical collar trench) after lifting observed on the compact 5.0 x 1.88 mm collar during Mark1 job 1512278893. Exterior-only perimeter with mouth clipped at +2.0 mm so concave cavities and any interior tree supports remain unobstructed.",
+              "mouth_overhang_mm": 2.0
             }
           ],
           "object_settings": {
@@ -2660,9 +2638,108 @@
           }
         },
         {
-          "name": "umbilical-organizer",
-          "stl": "hardware/printed-parts/faucet/umbilical-organizer/umbilical-organizer.stl",
+          "name": "soda-bend-holder",
+          "stl": "hardware/printed-parts/soda-bend-holder/soda-bend-holder.stl",
+          "features": [
+            {
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "exterior_only": true,
+              "cavity_min_radius_mm": 1.0,
+              "width_mm": 10.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 3.08,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 24.0,
+              "corner_keep_mm": 8.0,
+              "reason": "Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 mm wide, 3.08 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, +0.75 mm vertical collar trench) after lifting observed on the compact 5.0 x 1.88 mm collar during Mark1 job 1512278893. Exterior-only perimeter with mouth clipped at +2.0 mm so concave cavities and any interior tree supports remain unobstructed.",
+              "mouth_overhang_mm": 2.0
+            }
+          ],
           "object_settings": {
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "wall_loops": {
+              "value": "6",
+              "reason": "The soda-bend-holder recipe: the accepted Mark1 article of these exact bytes printed six walls (future/tube-bend-holder-exploration, D-26)."
+            },
+            "sparse_infill_density": {
+              "value": "100%",
+              "reason": "The soda-bend-holder recipe: the accepted article's solid recipe."
+            },
+            "sparse_infill_pattern": {
+              "value": "zig-zag",
+              "reason": "The soda-bend-holder recipe: the accepted article's solid recipe."
+            },
+            "overhang_1_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            },
+            "overhang_2_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            }
+          }
+        },
+        {
+          "name": "reservoir-b-fill-guide",
+          "stl": "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.stl",
+          "features": [
+            {
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "width_mm": 10.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 3.08,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 24.0,
+              "corner_keep_mm": 8.0,
+              "reason": "Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 mm wide, 3.08 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, +0.75 mm vertical collar trench) wrapping all outer flat ends and sharp corners while opening the bottom-left concave inner curve so the brim snaps off cleanly in one piece.",
+              "exclude_boxes_print_mm": [
+                [
+                  -22.0,
+                  -20.0,
+                  -0.5,
+                  -1.0
+                ]
+              ]
+            }
+          ],
+          "object_settings": {
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "wall_loops": {
+              "value": "3",
+              "reason": "The reservoir-b-fill-guide recipe: three Classic loops at each boundary of the selected holder wall."
+            },
+            "sparse_infill_pattern": {
+              "value": "gyroid",
+              "reason": "The reservoir-b-fill-guide recipe: the shared bulk recipe in thicker regions."
+            },
             "overhang_1_4_speed": {
               "value": "0,0,0,0,0",
               "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
@@ -2678,29 +2755,29 @@
           "stl": "hardware/printed-parts/collet-press/collet-press.stl",
           "features": [
             {
-              "name": "Compact heavy snap-off perimeter brim",
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
               "kind": "heavy_perimeter_brim",
               "separate_object": true,
-              "width_mm": 5.0,
+              "width_mm": 10.0,
               "collar_gap_mm": 0.75,
-              "collar_height_mm": 1.88,
+              "collar_height_mm": 3.08,
               "contact_layers": 2,
               "contact_gap_mm": -0.06,
               "part_elephant_foot_mm": 0.15,
               "tooth_width_mm": 1.8,
               "tooth_pitch_mm": 5.5,
               "slot_width_mm": 1.4,
-              "max_segment_mm": 35.0,
-              "corner_keep_mm": 12.0,
+              "max_segment_mm": 40.0,
+              "corner_keep_mm": 18.0,
               "exclude_boxes_print_mm": [
                 [
                   36.8,
-                  -16.0,
-                  46.0,
-                  16.0
+                  -22.0,
+                  52.0,
+                  22.0
                 ]
               ],
-              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, <=35 mm segments with 12 mm corner anchors) anchoring the 88 mm 100%-solid sharp-cornered handle while excluding X>=36.8 mm so the rising fork ramp stays completely unobstructed."
+              "reason": "Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 mm wide, 3.08 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, +0.75 mm vertical collar trench) after lifting observed on the compact 5.0 x 1.88 mm collar during Mark1 job 1512278893. Excludes X>=36.8 mm so the rising fork ramp stays clear through Z=3.08 mm."
             }
           ],
           "object_settings": {
@@ -2736,18 +2813,33 @@
               "value": "0,0,0,0,0",
               "reason": "The accessory plate runs shallow overhang walls at their own speed."
             }
+          },
+          "start_plate_row": true
+        },
+        {
+          "name": "umbilical-organizer",
+          "stl": "hardware/printed-parts/faucet/umbilical-organizer/umbilical-organizer.stl",
+          "object_settings": {
+            "overhang_1_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            },
+            "overhang_2_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            }
           }
         }
       ],
       "pose_reason": "The caps stand on an axial end, the display cover lies on its flat back with the counterbores up, the pump retainers stand on their Y-minus end, the fill guide and soda bend holder lie on their D backs, the three-dot elbow cradle lies on its flat aft face (X -90 deg), the umbilical organizer stands with its passages vertical and the collet press rests on its flat handle.",
-      "spacing_mm": 8,
-      "plate_border_mm": 22.0,
+      "spacing_mm": 6,
+      "plate_border_mm": 20.0,
       "plate_offset_mm": {
         "value": [
           0.0,
-          -15.0
+          0.0
         ],
-        "reason": "Hold the 4-row brimmed group at >= 22 mm front margin so the prime tower fits cleanly behind Row 4 at the far back left inside the 22 mm border while keeping the back middle clear for smooth timelapse snapshots."
+        "reason": "Center the full-Coupon-8 4-row group on the bed (>= 21 mm margin on all four sides) while leaving Row 3 left open for the prime tower inside the 20 mm bed border."
       },
       "settings": {
         "overhang_2_4_speed": {
@@ -2800,15 +2892,15 @@
         },
         "wipe_tower_x": {
           "value": [
-            "30"
+            "26"
           ],
-          "reason": "The tower stands at the far back left behind Row 4, clear of every part, brim and back-middle timelapse zone, inside the 22 mm bed border."
+          "reason": "The tower stands at the back left beside Row 3 (collet-press + reservoir-b-fill-guide), clear of every part and full 10 mm heavy brim, inside the 20 mm bed border."
         },
         "wipe_tower_y": {
           "value": [
-            "278"
+            "268"
           ],
-          "reason": "The tower stands at the far back left behind Row 4, clear of every part, brim and back-middle timelapse zone, inside the 22 mm bed border."
+          "reason": "The tower stands at the back left beside Row 3 (collet-press + reservoir-b-fill-guide), clear of every part and full 10 mm heavy brim, inside the 20 mm bed border."
         }
       }
     },

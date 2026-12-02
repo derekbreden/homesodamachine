@@ -70,6 +70,8 @@ struct Spec {
     #[serde(default = "d_cavity_min_r")]
     cavity_min_radius_mm: f64,
     #[serde(default)]
+    mouth_overhang_mm: Option<f64>,
+    #[serde(default)]
     exclude_boxes_print_mm: Vec<[f64; 4]>,
 }
 
@@ -169,6 +171,58 @@ pub fn build(print_vertices: &[[f64; 3]], faces: &[[usize; 3]], spec_val: &Value
                 }
             }
             exclusions = c_union(&exclusions, &deep_cavities);
+            // Optional mouth-chord clipping: when an exterior-only brim is wide (e.g. 10 mm)
+            // on a narrow U/C-cap, clip the protruding lobes past every deep-cavity hull chord
+            // to `mouth_overhang_mm` and open a clean channel between the inner leg faces so
+            // opposing collar ears never bridge across the open mouth.
+            if let Some(overhang) = spec.mouth_overhang_mm {
+                let mut mouth_clips: PathsD = Vec::new();
+                let hn = hull.len();
+                let far = spec.width_mm + 4.0;
+                for i in 0..hn {
+                    let a = hull[i];
+                    let b = hull[(i + 1) % hn];
+                    let dx = b[0] - a[0];
+                    let dy = b[1] - a[1];
+                    let len = dx.hypot(dy);
+                    if len < 6.0 { continue; }
+                    let (tx, ty) = (dx / len, dy / len);
+                    let (nx, ny) = (ty, -tx); // outward normal of CCW hull edge
+                    let mid_in = [(a[0] + b[0]) * 0.5 - nx * 0.35, (a[1] + b[1]) * 0.5 - ny * 0.35];
+                    if !point_in_paths(mid_in, &deep_cavities) {
+                        continue;
+                    }
+                    // 1) Clip outward past `overhang` across the full mouth span.
+                    let q1 = [
+                        [a[0] - tx * far + nx * overhang, a[1] - ty * far + ny * overhang],
+                        [b[0] + tx * far + nx * overhang, b[1] + ty * far + ny * overhang],
+                        [b[0] + tx * far + nx * far,      b[1] + ty * far + ny * far],
+                        [a[0] - tx * far + nx * far,      a[1] - ty * far + ny * far],
+                    ];
+                    let p1 = if signed_area(&q1) >= 0.0 { q1 } else { [q1[0], q1[3], q1[2], q1[1]] };
+                    mouth_clips.push(to_path(&p1));
+                    // 2) Open the mouth entrance channel between the two legs (inset 2.2 mm from
+                    // each outer tip corner so each leg tip keeps its full outer end-cap while
+                    // opposing sides stay completely clear of each other).
+                    let inset = 2.2_f64.min(len * 0.25);
+                    if len > 2.0 * inset + 2.0 {
+                        let c0 = [a[0] + tx * inset, a[1] + ty * inset];
+                        let c1 = [b[0] - tx * inset, b[1] - ty * inset];
+                        let q2 = [
+                            [c0[0] - nx * 0.35, c0[1] - ny * 0.35],
+                            [c1[0] - nx * 0.35, c1[1] - ny * 0.35],
+                            [c1[0] + nx * far,  c1[1] + ny * far],
+                            [c0[0] + nx * far,  c0[1] + ny * far],
+                        ];
+                        let p2 = if signed_area(&q2) >= 0.0 { q2 } else { [q2[0], q2[3], q2[2], q2[1]] };
+                        mouth_clips.push(to_path(&p2));
+                    }
+                }
+                if !mouth_clips.is_empty() {
+                    let clip_u = c_union_subjects(&mouth_clips);
+                    exclusions = c_union(&exclusions, &clip_u);
+                }
+            }
         }
     }
     for &[x0, y0, x1, y1] in &spec.exclude_boxes_print_mm {
