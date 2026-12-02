@@ -23,6 +23,7 @@ const LOCKS: &[&str] = &[".cargo-lock", ".cargo-build-lock"];
 const CONTAINERS: &[&str] = &[
     "runs",
     "prints",
+    "prints/trial",
     "printer-control",
     "printer-control/imports",
     "meshes/publication",
@@ -333,12 +334,20 @@ fn unit_hash(name: &str) -> Option<&str> {
         .map(|start| &name[start..start + 16])
 }
 
-/// Every cargo profile directory under `target`: each one holding `.fingerprint`.
+/// Whether `name` is a 16-hex-character cargo unit hash.
+fn is_unit_hash(name: &str) -> bool {
+    name.len() == 16
+        && name
+            .bytes()
+            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+}
+
+/// Every cargo profile directory under `target`: each one holding `.fingerprint` or `build`.
 fn profiles(target: &Path) -> Vec<PathBuf> {
     let mut out = Vec::new();
     let mut stack = vec![(target.to_path_buf(), 0)];
     while let Some((dir, depth)) = stack.pop() {
-        if dir.join(".fingerprint").is_dir() {
+        if dir.join(".fingerprint").is_dir() || dir.join("build").is_dir() {
             out.push(dir);
             continue;
         }
@@ -440,7 +449,11 @@ pub fn sweep(
             continue;
         }
         let mut read = HashMap::new();
-        for entry in std::fs::read_dir(profile.join(".fingerprint"))?.flatten() {
+        for entry in std::fs::read_dir(profile.join(".fingerprint"))
+            .into_iter()
+            .flatten()
+            .flatten()
+        {
             let name = entry.file_name().to_string_lossy().into_owned();
             if let Some(hash) = unit_hash(&name) {
                 let unit = entry.path();
@@ -488,6 +501,57 @@ pub fn sweep(
                 if apply {
                     arm(unit);
                 }
+            }
+        }
+        for crate_entry in std::fs::read_dir(profile.join("build"))
+            .into_iter()
+            .flatten()
+            .flatten()
+        {
+            if !crate_entry.file_type().is_ok_and(|t| t.is_dir()) {
+                continue;
+            }
+            let crate_dir = crate_entry.path();
+            let mut emptied = false;
+            for unit_entry in std::fs::read_dir(&crate_dir)
+                .into_iter()
+                .flatten()
+                .flatten()
+            {
+                let name = unit_entry.file_name().to_string_lossy().into_owned();
+                if !is_unit_hash(&name) || !unit_entry.file_type().is_ok_and(|t| t.is_dir()) {
+                    continue;
+                }
+                let unit = unit_entry.path();
+                let fingerprint = unit.join("fingerprint");
+                if !fingerprint.is_dir() {
+                    continue;
+                }
+                let seen = last_read(&fingerprint);
+                let last = ledger.get(&unit).map_or(now, |known| known.max(seen));
+                if last < cutoff {
+                    let size = freed(&unit);
+                    if apply {
+                        if let Err(error) = remove(&unit) {
+                            println!("  failed        {}: {error}", unit.display());
+                            sweep.failed += 1;
+                            continue;
+                        }
+                        emptied = true;
+                    }
+                    ledger.forget(&unit);
+                    sweep.removed += 1;
+                    bytes += size;
+                } else {
+                    sweep.kept += 1;
+                    ledger.set(&unit, last);
+                    if apply {
+                        arm(&fingerprint);
+                    }
+                }
+            }
+            if emptied {
+                let _ = std::fs::remove_dir(&crate_dir);
             }
         }
         println!(
@@ -934,6 +998,8 @@ mod tests {
         let old = now - 5. * DAY;
         aged(&root.join("runs/finished/model"), old);
         aged(&root.join("runs/current/model"), now);
+        aged(&root.join("prints/trial/old-trial/plate.3mf"), old);
+        aged(&root.join("prints/trial/new-trial/plate.3mf"), now);
         aged(&root.join("printer-control/imports/sent-before/plate.3mf"), old);
         aged(&root.join("printer-control/imports/sent-now/plate.3mf"), now);
         aged(&root.join("meshes/publication/uploaded.gz"), old);
@@ -948,6 +1014,8 @@ mod tests {
         collect(&root, &names, &mut uses, 3., true, now).unwrap();
         assert!(!root.join("runs/finished").exists());
         assert!(root.join("runs/current/model").is_file());
+        assert!(!root.join("prints/trial/old-trial").exists());
+        assert!(root.join("prints/trial/new-trial/plate.3mf").is_file());
         assert!(!root.join("printer-control/imports/sent-before").exists());
         assert!(root.join("printer-control/imports/sent-now/plate.3mf").is_file());
         assert!(!root.join("meshes/publication/uploaded.gz").exists());
@@ -1131,6 +1199,28 @@ mod tests {
         assert_eq!((swept.removed, swept.kept), (1, 3));
         assert!(!dirs[1].exists());
         assert!(dirs[0].is_dir() && dirs[2].is_dir() && dirs[3].is_dir());
+        std::fs::remove_dir_all(root).unwrap();
+    }
+    #[test]
+    fn sweep_drops_nested_build_dir_units_no_build_read() {
+        let root = temp();
+        let (now, old) = (crate::now(), crate::now() - 5. * DAY);
+        let profile = root.join("release");
+        let gone = profile.join("build/gone/0123456789abcdef");
+        let live = profile.join("build/live/fedcba9876543210");
+        read_at(&gone.join("fingerprint/lib-gone"), old);
+        read_at(&gone.join("out/libgone-0123456789abcdef.rlib"), old);
+        read_at(&live.join("fingerprint/lib-live"), now);
+        read_at(&live.join("out/liblive-fedcba9876543210.rlib"), old);
+        let mut uses = Ledger::open(root.join(LEDGER));
+        uses.set(&gone, old);
+        let swept = sweep(&root, &mut uses, now - DAY, now, true).unwrap();
+        assert_eq!((swept.removed, swept.kept, swept.busy), (1, 1, 0));
+        assert!(!gone.exists());
+        assert!(!profile.join("build/gone").exists());
+        assert!(live.join("out/liblive-fedcba9876543210.rlib").is_file());
+        let fp = std::fs::metadata(live.join("fingerprint/lib-live")).unwrap();
+        assert!(fp.accessed().unwrap() < fp.modified().unwrap());
         std::fs::remove_dir_all(root).unwrap();
     }
     #[test]
