@@ -33,6 +33,7 @@ const ABOVE_CORE: &str = "hardware/manifold-layout/above-core.json";
 const NAMEPLATE: &str = "hardware/printed-parts/enclosure/nameplate/nameplate.numbers.json";
 const DISPLAY_MOUNT: &str = "hardware/printed-parts/enclosure/display-cover/mount-dimensions.json";
 const PLACEMENT: &str = "hardware/manifold-layout/machine-export-physical.numbers.json";
+const CABLE_SITES: &str = "tools/hsm/assembly-docs/src/wiring/cable-sites.json";
 const FRONT_TOP_FEATURES: &str = "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.print-features.json";
 const BACK_TOP_FEATURES: &str = "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json";
 /// The pieces with regions, in the order the record lists them.
@@ -197,6 +198,16 @@ fn main() -> Result<()> {
     }
     regions.add("front-bottom", "Leak-stick sump piers and floor root",
                 [31.0, 45.0, 59.0, 118.0, b.outer[4], 24.5]);
+    for &[sx, sy, sz] in &b.pack.west_cradle {
+        let half_y = hsm_enclosure_quadrants::floor::mq6::PCB_X / 2.0;
+        let half_z = hsm_enclosure_quadrants::floor::mq6::PCB_Y / 2.0;
+        let x1 = sx + hsm_enclosure_quadrants::floor::mq6::PCB_T / 2.0 + hsm_enclosure_numbers::catalog::running()
+            + hsm_enclosure_numbers::shell::MQ6_RAIL_WALL + 0.5;
+        let y_fore_pad = hsm_enclosure_numbers::catalog::running() + hsm_enclosure_numbers::shell::MQ6_FORE_END_WALL + 0.5;
+        let y_aft_pad = hsm_enclosure_numbers::catalog::running() + hsm_enclosure_numbers::shell::MQ6_RAIL_WALL + 0.5;
+        regions.add("front-bottom", "MQ-6 gas sensor card cradle piers and west wall root",
+                    [b.outer[0], x1, sy - half_y - y_fore_pad, sy + half_y + y_aft_pad, b.outer[4], sz + half_z + 0.5]);
+    }
 
     // The flange retainers and local insert posts carry their clamp loads in reinforced stock.
     let mut meshes = Map::new();
@@ -223,6 +234,46 @@ fn main() -> Result<()> {
             regions.add(piece, row["name"].as_str().context("infill region name")?, bounds6(&row["bounds_source_mm"])?);
         }
     }
+
+    // Integral enclosure wall cable hooks (all 5 sites) and back-top fill-tube C-snap, carried
+    // through each quadrant's outer flank wall so hooks and clips print 100% solid.
+    for site in read(CABLE_SITES)?.as_array().into_iter().flatten() {
+        let id = site["id"].as_str().context("cable site id")?;
+        let host = site["host"].as_str().context("cable site host")?;
+        let Some(piece) = host.strip_prefix("enclosure-") else { continue };
+        let origin = point(&site["origin"])?;
+        let outward = point(&site["outward"])?;
+        let up = point(&site["profile_up"])?;
+        let d = site["seat_depth"].as_f64().context("seat_depth")?;
+        let h = site["seat_height"].as_f64().context("seat_height")?;
+        let span = site["span"].as_f64().context("span")?;
+        let stock = site["stock"].as_f64().context("stock")?;
+        let arm_stock = site["arm_stock"].as_f64().unwrap_or(stock);
+        let beak = site["beak"].as_f64().context("beak")?;
+        let proj = d + arm_stock;
+        let top = d + 2.0 * stock + h + beak + stock;
+        let x_tip = origin[0] + outward[0] * proj;
+        let (x0, x1) = if outward[0] > 0.0 { (b.outer[0], x_tip + 0.5) } else { (x_tip - 0.5, b.outer[1]) };
+        let z_tip = origin[2] + up[2] * top;
+        let (z0, z1) = (origin[2].min(z_tip) - 0.5, origin[2].max(z_tip) + 0.5);
+        regions.add(piece, &format!("Cable hook {id} and flank wall root"),
+                    [x0, x1, origin[1] - span / 2.0 - 0.5, origin[1] + span / 2.0 + 0.5, z0, z1]);
+    }
+    let mut saw_fill_tube_snap = false;
+    for stock in features["removable_support_stock"].as_array().into_iter().flatten() {
+        if stock["shape"].as_str() == Some("tube_wing_strips") {
+            let c = point(&stock["centre_source_mm"])?;
+            let ro = stock["bore_radius_mm"].as_f64().context("bore_radius_mm")?
+                + stock["wing_thickness_mm"].as_f64().context("wing_thickness_mm")?;
+            let lift = stock["upper_wing_lift_mm"].as_f64().context("upper_wing_lift_mm")?;
+            let sy = floats(&stock["span_y_mm"]);
+            let (y0, y1) = (sy[0], sy[1]);
+            regions.add("back-top", "Fill tube C-snap, corbel and east wall root",
+                        [c[0] - ro - 0.5, b.outer[1], y0 - 0.5, y1 + 0.5, c[2] - ro - lift - 0.5, c[2] + ro + 7.5]);
+            saw_fill_tube_snap = true;
+        }
+    }
+    anyhow::ensure!(saw_fill_tube_snap, "back-top print-features missing fill tube C-snap entry");
 
     // The rear wall: its equipment hosts, the C14 tunnel, the nameplate's insert lands, and the
     // funnel frame's receivers.
@@ -285,7 +336,7 @@ fn main() -> Result<()> {
     }
     let program = enc.join("heat-set-review/print_regions.rs");
     let mut sources = Map::new();
-    for path in [program.clone(), root.join(BOX), root.join(FRONT_TOP_FEATURES), root.join(BACK_TOP_FEATURES), root.join(ABOVE_CORE), root.join(NAMEPLATE),
+    for path in [program.clone(), root.join(BOX), root.join(CABLE_SITES), root.join(FRONT_TOP_FEATURES), root.join(BACK_TOP_FEATURES), root.join(ABOVE_CORE), root.join(NAMEPLATE),
                  root.join(DISPLAY_MOUNT), root.join(PLACEMENT)] {
         sources.insert(relative(&path, &root), json!(faucet::file_sha(&path)?));
     }

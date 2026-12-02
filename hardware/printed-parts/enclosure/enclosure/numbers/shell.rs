@@ -97,6 +97,7 @@ pub const RELIEF_CHAMFER: f64 = 45.0;
 
 /// The MQ6 card's rails.
 pub const MQ6_RAIL_WALL: f64 = 3.0;
+pub const MQ6_FORE_END_WALL: f64 = 5.0;
 pub const MQ6_GRIP: f64 = 5.0;
 pub const MQ6_HEADER_RELIEF: f64 = 2.0;
 

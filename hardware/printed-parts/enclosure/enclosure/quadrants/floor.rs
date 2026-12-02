@@ -64,15 +64,24 @@ pub fn west_cradle(g: &mut Graph, mut solid: Shape, inner: &Bounds, stations: &[
         let (zb, zt) = (sz - card_z / 2.0, sz + card_z / 2.0);
         for into in [1.0, -1.0] {
             let end = sy - into * card_y / 2.0;
-            let (pa, pb) = sorted(end - into * (press + MQ6_RAIL_WALL), end + into * grip);
+            // The fore pier carries the 4-pin header relief above Z=6.87, so its end wall
+            // widens to 5 mm; the aft pier keeps its full-height closed C-channel lip and
+            // 3 mm end wall to clear the rising wire-J11-AOUT run at Y73.88.
+            let end_wall = if into > 0.0 { MQ6_FORE_END_WALL } else { MQ6_RAIL_WALL };
+            let (pa, pb) = sorted(end - into * (press + end_wall), end + into * grip);
             let rail = g.box_([px0, px1, pa, pb, inner[4], zt]);
             solid = g.union(solid, &[rail]);
             let (ga, gb) = sorted(end - into * press, end + into * (grip + 1.0));
             let slot = g.box_([gx0, gx1, ga, gb, zb, zt + 1.0]);
             solid = g.cut(solid, &[slot]);
-            let (ha, hb) = sorted(end + into * (card_y / 2.0 - off - across), end + into * (card_y / 2.0 - off + across));
-            let header = g.box_([gx1, px1 + 1.0, ha, hb, sz - span - MQ6_HEADER_RELIEF, zt + 1.0]);
-            solid = g.cut(solid, &[header]);
+            // Only the fore pier (into > 0.0) clears the MQ-6 4-pin header; extend its relief
+            // flush to the PCB slot end (`ga`) so no thin 0.83 mm tooth remains, while the aft
+            // pier retains a full-width 5.0 mm solid inner lip along the full 20 mm card height.
+            if into > 0.0 {
+                let hb = (end + (card_y / 2.0 - off + across)).max(gb);
+                let header = g.box_([gx1 - 0.1, px1 + 1.0, ga, hb, sz - span - MQ6_HEADER_RELIEF, zt + 1.0]);
+                solid = g.cut(solid, &[header]);
+            }
         }
     }
     solid

@@ -1139,11 +1139,26 @@ Its jaws open upward with the funnel frame out. The [hand-fit record](https://gi
 covers the printed crop of this seat.
 
 Back-top carries the reservoir fill tube in one east-wall seat and has integral
-cable hooks for the relay ribbon, DC power pair and V-K lead. The
-[routing source](quadrants/routes.rs) owns their sections and sites. The tube
-seat's lower jaw has a wall corbel; its free upper jaw and the removable support
-strips use the [production print features](enclosure-back-top.print-features.json).
-The strips root on the lower jaw and can be reached through the tube mouth.
+cable hooks for the relay ribbon, DC power pair and V-K lead; front-top hosts the
+east fan-pair hook and front-bottom hosts the west J11 ribbon hook. The
+[routing source](quadrants/routes.rs) owns their sections and sites. Each wall
+cable hook pairs a 4.5 mm outer arm (4.0 mm on `dc1-west-pair` and
+`fan-east-pair` to preserve core-pocket and V-G coil clearance) inside its
+continuous 45° underside corbel with an analytic `R = seat_depth / 2` semicircular
+U-floor coaxial with the seated bottom wire (`vk-positive-east` spans 14 mm along
+the lead straight). Every hook and back-top's 8 mm fill-tube C-snap (with its 45°
+corbel) carry 100% zig-zag solid infill modifiers through their host flank wall in
+[`print-regions.json`](heat-set-review/print-regions.json). The tube seat's lower
+jaw has a wall corbel; its free upper jaw and the removable support strips use the
+[production print features](enclosure-back-top.print-features.json). The strips
+root on the lower jaw and can be reached through the tube mouth.
+
+On `enclosure-front-bottom`, the west-wall MQ-6 gas-sensor card cradle
+([`quadrants/floor.rs`](quadrants/floor.rs)) prints at 100% zig-zag solid infill
+rooted into the west flank and floor slab. Its fore pier carries a 5.0 mm end wall
+with the 4-pin `J11` header relief flushed to the PCB slot end above its 3.87 mm
+lower pocket; its aft pier carries a full-height closed C-channel inner lip and a
+3.0 mm end wall clearing the rising `wire-J11-AOUT` lead.
 
 The [routing review](route-snap-review/README.md) describes the print direction,
 other tube clips and release access. The [hand-fit record](https://github.com/derekbreden/homesodamachine/blob/f15bb9b4dbab8cd2046ea8e1e8e08d13539381d2/hardware/print-tests/tube-snap-corbel/prints/2026-11-20-mark1-upper-wing-support/physical-result/physical-result.json)

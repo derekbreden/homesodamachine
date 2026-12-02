@@ -20,6 +20,8 @@ struct CableSite {
     seat_height: f64,
     span: f64,
     stock: f64,
+    #[serde(default)]
+    arm_stock: Option<f64>,
     beak: f64,
 }
 
@@ -46,27 +48,37 @@ fn frame_place(g: &mut Graph, shape: Shape, origin: P3, x: P3, y: P3, z: P3) -> 
 }
 
 /// One hook's section, out from its root along the site's outward axis and up its profile:
-/// the arm, the beak over the seat and the chamfered entry under it, run along the site's span.
+/// a continuous 45-degree underside corbel, a thickened outer arm, an analytic semicircular
+/// `R = seat_depth / 2` U-floor coaxial with the bottom wire, and the retaining beak over the seat.
 fn cable_hook(g: &mut Graph, site: &CableSite) -> Shape {
     let (n, p) = (unit(site.outward), unit(site.profile_up));
     let u = unit(cross(n, p));
     let span = site.span;
     let origin = std::array::from_fn(|k| site.origin[k] - u[k] * span / 2.0);
-    let hook = g.prism(2, 0.0, span, cable_section(site));
-    frame_place(g, hook, origin, n, p, u)
-}
-
-/// The cable hook's section is shared by its stock and underside contact regions.
-fn cable_section(site: &CableSite) -> Vec<P2> {
     let (d, h, stock, beak) = (site.seat_depth, site.seat_height, site.stock, site.beak);
-    let projection = d + stock;
-    let floor = projection + stock;
+    let arm_stock = site.arm_stock.unwrap_or(stock);
+    let floor = d + 2.0 * stock;
+    let proj = d + arm_stock;
+    let r = d / 2.0;
     let roof = floor + h;
     let top = roof + beak + stock;
     let mouth = d - beak;
     let ro = route_root_overlap();
-    vec![[-ro, -ro], [projection, projection], [projection, top], [d, top], [mouth, top - beak],
-         [mouth, roof], [d, roof], [d, floor], [-ro, floor]]
+    let start = [-ro, -ro];
+    let segments = vec![
+        Step::Line([proj, proj]),
+        Step::Line([proj, top]),
+        Step::Line([d, top]),
+        Step::Line([mouth, top - beak]),
+        Step::Line([mouth, roof]),
+        Step::Line([d, roof]),
+        Step::Line([d, floor + r]),
+        Step::Arc([r, floor], [0.0, floor + r]),
+        Step::Line([-ro, floor + r]),
+        Step::Line(start),
+    ];
+    let hook = g.add(Op::ArcPrism { axis: 2, span: [0.0, span], start, segments }, vec![], None);
+    frame_place(g, hook, origin, n, p, u)
 }
 
 /// One integral tube seat: its host, the straight of the fluid route it holds, the axis and

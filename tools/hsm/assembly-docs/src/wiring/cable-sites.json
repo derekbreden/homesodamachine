@@ -21,6 +21,7 @@
     "seat_height": 7.5,
     "span": 16.0,
     "stock": 3.0,
+    "arm_stock": 4.0,
     "beak": 0.75,
     "centre_world_mm": [
       -96.75,
@@ -64,6 +65,7 @@
     "seat_height": 4.05,
     "span": 16.0,
     "stock": 3.0,
+    "arm_stock": 4.0,
     "beak": 0.75,
     "centre_world_mm": [
       97.4,
@@ -107,6 +109,7 @@
     "seat_height": 7.75,
     "span": 16.0,
     "stock": 3.0,
+    "arm_stock": 4.5,
     "beak": 0.75,
     "centre_world_mm": [
       -97.4,
@@ -160,6 +163,7 @@
     "seat_height": 7.75,
     "span": 16.0,
     "stock": 3.0,
+    "arm_stock": 4.5,
     "beak": 0.75,
     "centre_world_mm": [
       -97.4,
@@ -211,8 +215,9 @@
     ],
     "seat_depth": 2.2,
     "seat_height": 2.2,
-    "span": 8.0,
+    "span": 14.0,
     "stock": 3.0,
+    "arm_stock": 4.5,
     "beak": 0.6,
     "centre_world_mm": [
       97.4,
