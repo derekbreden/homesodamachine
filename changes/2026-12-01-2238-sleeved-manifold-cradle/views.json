@@ -1,0 +1,230 @@
+{
+  "views": [
+    {
+      "name": "cradle",
+      "caption": "3-lane bare-wire comb replaced by open-top stacked U-cradle holding PET-sleeved J1 (1/2 in, lower) and J2 (1/4 in, upper) with bare J2-FAN in the east cusp",
+      "before": "cradle-before.webp",
+      "after": "cradle-after.webp",
+      "width": 1200,
+      "height": 900,
+      "marks": [
+        {
+          "x": 600,
+          "y": 529.5,
+          "r": 71.6,
+          "label": "J1 1/2 in PET",
+          "at": [
+            77.2,
+            193,
+            258.8
+          ]
+        },
+        {
+          "x": 600,
+          "y": 404,
+          "r": 61.6,
+          "label": "J2 1/4 in PET",
+          "at": [
+            77.2,
+            193,
+            266.8
+          ]
+        }
+      ],
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          109.14116838988656,
+          155.2513464483159,
+          294.19892284134727
+        ],
+        "target": [
+          77.2,
+          193,
+          264
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 0.3183894493994108,
+        "far": 653.6042369129179,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [],
+      "ghost": [],
+      "only": [
+        "cold-core/foam-cap-lid-top",
+        "terminal-manifold-a-trunk-jacket",
+        "terminal-manifold-b-trunk-jacket",
+        "wire-J1-COM",
+        "wire-J1-OUT3",
+        "wire-J1-OUT4",
+        "wire-J1-OUT5",
+        "wire-J1-OUT6",
+        "wire-J1-OUT7",
+        "wire-J1-OUT8",
+        "wire-J2-COM",
+        "wire-J2-OUT1",
+        "wire-J2-OUT2",
+        "wire-J2-FAN",
+        "tube-fluid-14",
+        "wago-mana/1",
+        "wago-manb/1"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "1ff5e2f25528663b52d647511edde3e20cb8efabced54e0887ac90a39c77e891",
+          "commit": "eda92d4e3e782211dc2bf729b0749956f88f8917",
+          "taken": "2026-12-02T03:41:36.708Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "e999df219a089eb2a2c715bb40e5e148f56f226204b883ad75e01a3a122573c9",
+          "commit": "878cfe7f5bd16f66196f0cc27d0582552b0aeda1",
+          "published": true
+        }
+      },
+      "changed": [
+        "terminal-manifold-a-trunk-jacket",
+        "terminal-manifold-b-trunk-jacket",
+        "wire-J1-COM",
+        "wire-J1-OUT3",
+        "wire-J1-OUT4",
+        "wire-J1-OUT7",
+        "wire-J1-OUT5",
+        "wire-J1-OUT6",
+        "wire-J1-OUT8",
+        "wire-J2-COM",
+        "wire-J2-OUT2",
+        "wire-J2-OUT1",
+        "wire-J2-FAN",
+        "wire-J2-positive-K",
+        "cold-core/foam-cap-lid-top"
+      ],
+      "withinMeshing": []
+    },
+    {
+      "name": "crossing",
+      "caption": "Modeled PET mesh jackets route J1 over and J2 under V-B's low fore inlet below the funnel frame",
+      "before": "crossing-before.webp",
+      "after": "crossing-after.webp",
+      "width": 1200,
+      "height": 900,
+      "marks": [
+        {
+          "x": 576.8,
+          "y": 403.1,
+          "r": 30.3,
+          "label": "J1 over V-B inlet",
+          "at": [
+            40,
+            213.5,
+            294.6
+          ]
+        },
+        {
+          "x": 596.7,
+          "y": 532.2,
+          "r": 22.2,
+          "label": "J2 under V-B inlet",
+          "at": [
+            45,
+            212.5,
+            266.8
+          ]
+        }
+      ],
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          127.30803031485611,
+          112.84574072628698,
+          414.92360271199834
+        ],
+        "target": [
+          38,
+          222,
+          276
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 0.525233175400614,
+        "far": 757.0260999135196,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [],
+      "ghost": [],
+      "only": [
+        "cold-core/foam-cap-lid-top",
+        "terminal-manifold-a-trunk-jacket",
+        "terminal-manifold-b-trunk-jacket",
+        "wire-J1-COM",
+        "wire-J1-OUT3",
+        "wire-J1-OUT4",
+        "wire-J1-OUT5",
+        "wire-J1-OUT6",
+        "wire-J1-OUT7",
+        "wire-J1-OUT8",
+        "wire-J2-COM",
+        "wire-J2-OUT1",
+        "wire-J2-OUT2",
+        "wire-J2-FAN",
+        "cold-core/valve-v-b/1",
+        "cold-core/valve-v-b/10",
+        "cold-core/valve-v-b/11",
+        "cold-core/vb-inlet-turn/1",
+        "drain-outlet-stem/1"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "1ff5e2f25528663b52d647511edde3e20cb8efabced54e0887ac90a39c77e891",
+          "commit": "eda92d4e3e782211dc2bf729b0749956f88f8917",
+          "taken": "2026-12-02T03:41:36.708Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "e999df219a089eb2a2c715bb40e5e148f56f226204b883ad75e01a3a122573c9",
+          "commit": "878cfe7f5bd16f66196f0cc27d0582552b0aeda1",
+          "published": true
+        }
+      },
+      "changed": [
+        "terminal-manifold-a-trunk-jacket",
+        "terminal-manifold-b-trunk-jacket",
+        "wire-J1-COM",
+        "wire-J1-OUT3",
+        "wire-J1-OUT4",
+        "wire-J1-OUT7",
+        "wire-J1-OUT5",
+        "wire-J1-OUT6",
+        "wire-J1-OUT8",
+        "wire-J2-COM",
+        "wire-J2-OUT2",
+        "wire-J2-OUT1",
+        "wire-J2-FAN",
+        "wire-J2-positive-K",
+        "cold-core/foam-cap-lid-top"
+      ],
+      "withinMeshing": []
+    }
+  ]
+}
