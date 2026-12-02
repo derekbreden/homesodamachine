@@ -1,0 +1,422 @@
+{
+  "archive": "hardware/print-tests/f3a-f5-f7-fit/prints/mark2/2026-12-01-f3a-f5-f7-fit-mark2-477032a3/2026-12-01-f3a-f5-f7-fit-mark2-477032a3.gcode.3mf",
+  "archive_sha256": "e5bb737dca5a2ba4b64e641e42683de760ccf9ce67a86fb8341cb729a191b24b",
+  "bead_envelope_plate_mm": [
+    [
+      81.556201,
+      136.58120100000002
+    ],
+    [
+      243.44379899999998,
+      183.41879899999998
+    ]
+  ],
+  "bed_border_mm": 70.0,
+  "bed_margins_mm": {
+    "back": 136.58120100000002,
+    "front": 136.58120100000002,
+    "left": 81.556201,
+    "right": 81.55620100000002
+  },
+  "checks": {
+    "archive": true,
+    "bed_border": true,
+    "fine_and_transition_bands": true,
+    "show_faces_support_free": true,
+    "solid_hosts_sampled": true,
+    "z_trim": true
+  },
+  "emitted_z_trim_mm": [
+    0.0,
+    0.08
+  ],
+  "expected_emitted_textured_trim_mm": 0.08,
+  "fine_and_transition_bands": [],
+  "fine_band_unbacked_roads": [],
+  "fine_band_unbacked_statistics_requested": false,
+  "first_second_layer_stack": {
+    "1901": {
+      "fraction_over_first_layer": 0.9728912111878205,
+      "second_layer_centerline_outside_first_mm": 3.665394331834632,
+      "second_layer_model_bead_area_mm2": 582.0828831855562
+    },
+    "1902": {
+      "fraction_over_first_layer": 0.9350057064534527,
+      "second_layer_centerline_outside_first_mm": 18.590765541286856,
+      "second_layer_model_bead_area_mm2": 220.56535017953806
+    },
+    "1903": {
+      "fraction_over_first_layer": 0.9350004467829293,
+      "second_layer_centerline_outside_first_mm": 18.59023539634179,
+      "second_layer_model_bead_area_mm2": 220.56528493958564
+    },
+    "1904": {
+      "fraction_over_first_layer": 0.9343513336736673,
+      "second_layer_centerline_outside_first_mm": 16.848651282166074,
+      "second_layer_model_bead_area_mm2": 201.95983370237252
+    },
+    "1905": {
+      "fraction_over_first_layer": 0.9815690011060398,
+      "second_layer_centerline_outside_first_mm": 5.970889851375979,
+      "second_layer_model_bead_area_mm2": 1340.4256690269867
+    }
+  },
+  "gcode_md5_matches": true,
+  "layers": 121,
+  "minimum_bed_margin_mm": 81.556201,
+  "pass": true,
+  "project_check": true,
+  "scope": "Commanded paths and bead envelopes from this archive. Support removal, surface finish, fit and strength are physical observations.",
+  "show_face_contacts": [],
+  "show_face_minimum_bead_clearance_mm": null,
+  "solid_host_deposition": [
+    {
+      "minimum_coverage": 0.999412455934195,
+      "minimum_outline_coverage": 0.9935963901689708,
+      "name": "Front manifold stacked sleeved-trunk cradle and lid root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          191.77500019101427,
+          152.24999999981372,
+          4.400000000000006
+        ],
+        [
+          208.57500019101428,
+          167.74999999981372,
+          28.199000762939452
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9999695205583834,
+          "infill_core_mm2": 246.06750000000005,
+          "outline_coverage": 0.9935963901689708,
+          "print_z_mm": 4.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 260.40000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.334532,
+          "coverage": 0.999412455934195,
+          "infill_core_mm2": 68.08000000000001,
+          "outline_coverage": 0.9989247311827957,
+          "print_z_mm": 16.52,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 93.00000000000001
+        },
+        {
+          "bead_radius_inset_mm": 0.250142,
+          "coverage": 0.9996428571428572,
+          "infill_core_mm2": 84.00000000000001,
+          "outline_coverage": 0.9989247311827957,
+          "print_z_mm": 28.04,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 102.30000000000003
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -8.399999999720606,
+          -7.750000000186276,
+          4.400000000000006
+        ],
+        [
+          8.400000000279405,
+          7.749999999813724,
+          28.199000762939452
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9956877964639931,
+      "minimum_outline_coverage": 0.9941920322291853,
+      "name": "Cable hook dc1-west-pair (16 AWG pair, 4.0 mm arm) and wall root",
+      "object": 1902,
+      "plate_bounds_mm": [
+        [
+          125.57600076293946,
+          151.5,
+          0.0009999999999994458
+        ],
+        [
+          142.07400076293945,
+          168.5,
+          20.749
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9979473846259108,
+          "infill_core_mm2": 146.15500000000003,
+          "outline_coverage": 0.9978929024081116,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 157.80000000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9956877964639931,
+          "infill_core_mm2": 202.91250000000005,
+          "outline_coverage": 0.9941920322291853,
+          "print_z_mm": 10.52,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 223.40000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.232652,
+          "coverage": 0.9982801908109465,
+          "infill_core_mm2": 199.15000000000003,
+          "outline_coverage": 0.9982352941176471,
+          "print_z_mm": 20.6,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 221.00000000000006
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -8.249,
+          -8.5,
+          0.001
+        ],
+        [
+          8.249,
+          8.5,
+          20.749
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9952195813771518,
+      "minimum_outline_coverage": 0.9937111111111111,
+      "name": "Cable hook j11-west-ribbon (4P 22 AWG, 4.5 mm arm) and wall root",
+      "object": 1903,
+      "plate_bounds_mm": [
+        [
+          157.07600076293946,
+          151.5,
+          0.0009999999999994458
+        ],
+        [
+          172.77400057220459,
+          168.5,
+          19.699000762939452
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9979589406902182,
+          "infill_core_mm2": 146.98250000000002,
+          "outline_coverage": 0.9978929024081116,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 157.80000000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9952195813771518,
+          "infill_core_mm2": 204.48000000000005,
+          "outline_coverage": 0.9937111111111111,
+          "print_z_mm": 10.04,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 225.00000000000006
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9983626008542952,
+          "infill_core_mm2": 210.70000000000005,
+          "outline_coverage": 0.9983038029386344,
+          "print_z_mm": 19.4,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 231.40000000000003
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -7.848999904632568,
+          -8.5,
+          0.001
+        ],
+        [
+          7.848999904632568,
+          8.5,
+          19.699000762939452
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9942850505285167,
+      "minimum_outline_coverage": 0.9932801573426573,
+      "name": "Cable hook vk-positive-east (14 mm span, 1.60 mm mouth, 4.5 mm arm) and wall root",
+      "object": 1904,
+      "plate_bounds_mm": [
+        [
+          227.57599980926514,
+          152.5,
+          0.001000000000000334
+        ],
+        [
+          243.27399961853027,
+          167.5,
+          13.999
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.998045400886343,
+          "infill_core_mm2": 129.18250000000003,
+          "outline_coverage": 0.9979525862068965,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 139.20000000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9942850505285167,
+          "infill_core_mm2": 215.22500000000005,
+          "outline_coverage": 0.9932801573426573,
+          "print_z_mm": 7.16,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 228.80000000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.998273792666316,
+          "infill_core_mm2": 185.37750000000003,
+          "outline_coverage": 0.9981585365853659,
+          "print_z_mm": 13.64,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 205.00000000000003
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -7.848999904632568,
+          -7.5,
+          0.001
+        ],
+        [
+          7.848999904632568,
+          7.5,
+          13.999
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9969033323584565,
+      "minimum_outline_coverage": 0.9967073714100153,
+      "name": "MQ-6 gas sensor card cradle piers and west wall/floor root",
+      "object": 1905,
+      "plate_bounds_mm": [
+        [
+          81.72600038146973,
+          139.25000000018628,
+          0.0009999999999994458
+        ],
+        [
+          108.07500057201833,
+          180.75000000018628,
+          28.999
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9995727759702915,
+          "infill_core_mm2": 1064.7555091880135,
+          "outline_coverage": 0.9995792358923805,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.06613572432226826,
+          "stock_mm2": 1091.4977418574058
+        },
+        {
+          "bead_radius_inset_mm": 0.378799,
+          "coverage": 0.9969033323584565,
+          "infill_core_mm2": 508.48732691323784,
+          "outline_coverage": 0.9967073714100153,
+          "print_z_mm": 14.6,
+          "sampling_step_mm": 0.06613572432226826,
+          "stock_mm2": 579.1832226664908
+        },
+        {
+          "bead_radius_inset_mm": 0.378799,
+          "coverage": 0.9975398695958849,
+          "infill_core_mm2": 508.48732691323784,
+          "outline_coverage": 0.9976664627653549,
+          "print_z_mm": 28.76,
+          "sampling_step_mm": 0.06613572432226826,
+          "stock_mm2": 579.1832226664908
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -14.424000190734864,
+          -20.74999999981374,
+          0.001
+        ],
+        [
+          11.924999999813735,
+          20.75000000018626,
+          28.999
+        ]
+      ]
+    }
+  ],
+  "support_roads": 0,
+  "support_topology": {
+    "1901": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    },
+    "1902": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    },
+    "1903": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    },
+    "1904": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    },
+    "1905": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    }
+  }
+}

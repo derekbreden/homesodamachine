@@ -1,0 +1,61 @@
+{
+  "coordinate_frame": {
+    "plate_to_cad_transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -164.925000668,
+      -160.0,
+      0.0
+    ],
+    "plate_to_cad_translation_mm": [
+      -164.925001,
+      -160.0,
+      0.0
+    ]
+  },
+  "first_layer_z_mm": 0.2,
+  "inputs": {
+    "gcode": "hardware/print-tests/f3a-f5-f7-fit/prints/mark2/2026-12-01-f3a-f5-f7-fit-mark2-477032a3/2026-12-01-f3a-f5-f7-fit-mark2-477032a3.gcode.3mf plate_1.gcode, object 1903",
+    "gcode_sha256": "42364191c8ddc9d5d438a777c9e2a42212f3ebb300a9bba905d37506b3acbd6b",
+    "model": "hardware/print-tests/f3a-f5-f7-fit/parts/f5-hook-j11-4p.stl",
+    "model_sha256": "ec8a69e5bc37f59f66b3e80d5f868a77597384713f283a34e0675d90bf04bab7",
+    "profile": "hardware/print-tests/f3a-f5-f7-fit/prints/mark2/2026-12-01-f3a-f5-f7-fit-mark2-477032a3/2026-12-01-f3a-f5-f7-fit-mark2-477032a3.3mf",
+    "profile_sha256": "50ebb6d5052422e072398123ff7061f83ed7132ed4af1a5b6df9d5e47cc59147"
+  },
+  "interface_feature_policy": "All support bodies are retained; unlabelled interfaces have unknown contact count and build-up.",
+  "interfaces": [],
+  "piece": "f5-hook-j11-4p",
+  "schema": 1,
+  "slicer": "BambuStudio 02.08.02.61",
+  "slicer_settings": {
+    "layer_height": "0.24",
+    "support_bottom_z_distance": "0.3",
+    "support_interface_bottom_layers": "2",
+    "support_interface_spacing": "0",
+    "support_interface_top_layers": "3",
+    "support_object_xy_distance": "0.4",
+    "support_on_build_plate_only": "0",
+    "support_style": "default",
+    "support_threshold_angle": "35",
+    "support_top_z_distance": "0.24",
+    "support_type": "tree(auto)"
+  },
+  "summary": {
+    "bed_rooted_bodies": 0,
+    "bodies_without_interface_labels": 0,
+    "explicit_interface_islands": 0,
+    "interface_islands": 0,
+    "model_rooted_bodies": 0,
+    "shortest_build_up_mm": null,
+    "shortest_labelled_build_up_mm": null,
+    "support_bodies": 0
+  },
+  "trees": []
+}

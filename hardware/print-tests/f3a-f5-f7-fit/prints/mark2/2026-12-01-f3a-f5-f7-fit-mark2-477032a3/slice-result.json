@@ -1,0 +1,122 @@
+{
+  "error_string": "Success.",
+  "export_time": 1017,
+  "layer_height": 0.23999999463558197,
+  "plate_index": 0,
+  "prepare_time": 16,
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "feature_type_times": {
+        "Bottom surface": 93.1947021484375,
+        "Custom": 304.2761535644531,
+        "Flush": 15.0,
+        "Gap infill": 34.55416488647461,
+        "Inner wall": 710.9732055664062,
+        "Internal solid infill": 394.5263977050781,
+        "Outer wall": 496.9499816894531,
+        "Overhang wall": 4.6481146812438965,
+        "Sparse infill": 2322.19384765625,
+        "Top surface": 68.75321960449219,
+        "Travel": 490.8995361328125,
+        "Undefined": 482.383544921875
+      },
+      "filament_change_times": 0,
+      "filaments": [
+        {
+          "filament_id": "GFT01",
+          "id": 1,
+          "main_used_g": 50.108421325683594,
+          "total_used_g": 50.108421325683594
+        }
+      ],
+      "generate_support_material_time": 4,
+      "id": 1,
+      "infill_time": 37,
+      "layer_filament_change": 0,
+      "main_predication": 4600.91162109375,
+      "make_perimeters_time": 29,
+      "obj_cached_cnt": 0,
+      "objects": [
+        {
+          "bbox": {
+            "depth": 23.5,
+            "height": 28.200000762939453,
+            "width": 24.800006866455078,
+            "x": 187.77499389648438,
+            "y": 148.25,
+            "z": -4.697273681131264e-10
+          },
+          "id": 5,
+          "name": "f3a-manifold-cradle",
+          "triangle_count": 336
+        },
+        {
+          "bbox": {
+            "depth": 24.0,
+            "height": 20.75,
+            "width": 16.499996185302734,
+            "x": 125.57500457763672,
+            "y": 148.0,
+            "z": 0.0
+          },
+          "id": 9,
+          "name": "f5-hook-dc1-pair",
+          "triangle_count": 300
+        },
+        {
+          "bbox": {
+            "depth": 24.0,
+            "height": 19.700000762939453,
+            "width": 15.700003623962402,
+            "x": 157.0749969482422,
+            "y": 148.0,
+            "z": -4.697273681131264e-10
+          },
+          "id": 13,
+          "name": "f5-hook-j11-4p",
+          "triangle_count": 300
+        },
+        {
+          "bbox": {
+            "depth": 22.0,
+            "height": 14.0,
+            "width": 15.700002670288086,
+            "x": 227.5749969482422,
+            "y": 149.0,
+            "z": 0.0
+          },
+          "id": 17,
+          "name": "f5-hook-vk-single",
+          "triangle_count": 300
+        },
+        {
+          "bbox": {
+            "depth": 46.5,
+            "height": 29.0,
+            "width": 28.85000228881836,
+            "x": 81.7249984741211,
+            "y": 136.75,
+            "z": 0.0
+          },
+          "id": 21,
+          "name": "f7-mq6-cradle",
+          "triangle_count": 100
+        }
+      ],
+      "sliced_time": 474,
+      "sliced_time_with_cache": 376,
+      "total_predication": 5160.66836932001,
+      "triangle_count": 1336,
+      "warning_message": ""
+    }
+  ],
+  "sparse_infill_density": 15.0,
+  "upward_compatible_machine": [
+    "Bambu Lab H2S 0.4 nozzle",
+    "Bambu Lab H2D 0.4 nozzle",
+    "Bambu Lab H2D Pro 0.4 nozzle",
+    "Bambu Lab A2L 0.4 nozzle"
+  ],
+  "wall_loops": 3
+}

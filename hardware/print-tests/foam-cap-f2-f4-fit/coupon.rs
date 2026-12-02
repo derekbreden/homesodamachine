@@ -3,7 +3,7 @@
 //!
 //!   1. `f2-flavor-a-corbel`  — 49.1-deg self-supporting V-B wall corbel + single-fixed-jaw 2.00 mm C2 clip (4 mm LLDPE)
 //!   2. `f4-flavor-b-plinth`  — 16 mm span, 2.00 mm twin-jaw C2 clip + monolithic west plinth buttress (4 mm LLDPE)
-//!   3. `f3a-manifold-3lane`  — Option A ultra-low 3-lane [4+4+3] cable bank (11.45 mm, R1.10 U-floors, 2.5 mm walls)
+//!   3. `f3a-manifold-cradle` — Stacked round-bundle U-cradle (8.4 mm bore, R4.20 floor, 5.4 mm mouth, 3.0 mm walls, 1.2 mm root feet)
 //!   4. `f3b-level-hook`      — Lowered 5-lead level hook (13.30 mm, R1.10 U-floor, +4.5 mm 45-deg east buttress)
 //!
 //! Every coupon imports its dimensions directly from `hsm_foam_cap_numbers` and emits a matching
@@ -229,7 +229,7 @@ fn main() -> Result<()> {
     let f4_world = lid_pad(fb_bounds).union(&build_flavor_b(&fb_clip)?)?;
     let (f4_solid, f4_mod) = place_coupon(f4_world, fb_bounds);
 
-    // 3. F3a Option A: ultra-low 3-lane [4+4+3] cable bank on 7.4 mm lid pad.
+    // 3. F3a: stacked round-bundle PET-sleeved U-cradle on 7.4 mm lid pad.
     let bank = cables::manifold_bank();
     let f3a_bounds = bank.stock_bounds(ROOT);
     let f3a_feat = Plane::XZ
@@ -250,7 +250,7 @@ fn main() -> Result<()> {
     let items = [
         ("f2-flavor-a-corbel", "Flavor A 49.1-deg corbel and V-B wall root", f2_solid, f2_mod),
         ("f4-flavor-b-plinth", "Flavor B 16 mm clip, west plinth and lid root", f4_solid, f4_mod),
-        ("f3a-manifold-3lane", "Front manifold 3-lane [4+4+3] bank and lid root", f3a_solid, f3a_mod),
+        ("f3a-manifold-cradle", "Front manifold stacked sleeved-trunk cradle and lid root", f3a_solid, f3a_mod),
         ("f3b-level-hook", "Rear level-wire hook, 4.5 mm east buttress and lid root", f3b_solid, f3b_mod),
     ];
 
@@ -284,7 +284,7 @@ fn main() -> Result<()> {
     }
 
     let regions = json!({
-        "scope": "100% zig-zag solid infill through each redesigned foam-cap-lid-top feature (F2, F3a Option A, F3b, F4) and 3 mm into its wall or lid pad root.",
+        "scope": "100% zig-zag solid infill through each redesigned foam-cap-lid-top feature (F2, F3a stacked sleeved-trunk cradle, F3b, F4) and 3 mm into its wall or lid pad root.",
         "use": "Mark 2 fit and strength coupon plate matching production foam-cap-lid-top local deposition.",
         "producer": "hardware/print-tests/foam-cap-f2-f4-fit/coupon.rs",
         "native_artifact_sha256": native_sha,

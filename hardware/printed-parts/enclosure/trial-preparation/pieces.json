@@ -8000,6 +8000,78 @@
           "regions_file": "hardware/print-tests/foam-cap-f2-f4-fit/parts/coupon-solid-regions.json"
         }
       ]
+    },
+    "f3a-f5-f7-fit": {
+      "printer": "Mark2",
+      "nozzle": {
+        "side": "left",
+        "diameter_mm": 0.4,
+        "flow": "Standard",
+        "hardened": true,
+        "reason": "Match Mark2's installed fixed left hardened 0.4 mm Standard nozzle loaded with black Polymaker Fiberon PET-GF15."
+      },
+      "material": "Polymaker Fiberon PET-GF15, black",
+      "spacing_mm": 15.0,
+      "plate_border_mm": 70.0,
+      "pose_reason": "All five unverified F3a/F5/F7 updates (stacked PET-sleeved lid cradle, three hardened U-floored wall cable hook profiles covering all five enclosure hook sites, and the two-pier MQ-6 card cradle) stand upright in their exact production print-up orientations with zero supports and identical 100% zig-zag solid modifiers carried through each wall/lid root.",
+      "settings": {
+        "wall_loops": {
+          "value": "3",
+          "reason": "Match production foam-cap-lid-top three-loop Classic walls while 100% zig-zag solid modifiers pack every hook arm, cradle wall, and MQ-6 pier solid."
+        },
+        "wall_generator": {
+          "value": "classic",
+          "reason": "Match production Classic perimeter extrusion."
+        },
+        "sparse_infill_pattern": {
+          "value": "gyroid",
+          "reason": "Match production 15% gyroid in coupon base pads outside the 100% zig-zag solid modifiers."
+        },
+        "enable_support": {
+          "value": "0",
+          "reason": "Every feature (45-deg cradle root feet and beaks, 45-deg hook corbels and <=0.75 mm beak lips, open-top vertical MQ-6 slots) prints support-free."
+        },
+        "brim_type": {
+          "value": "no_brim",
+          "reason": "Compact coupon pads and 9 mm wall bases stay flat on Textured PEI without brims."
+        },
+        "brim_width": {
+          "value": "0",
+          "reason": "No brim on compact fit coupons."
+        }
+      },
+      "parts": [
+        {
+          "name": "f3a-manifold-cradle",
+          "stl": "hardware/print-tests/f3a-f5-f7-fit/parts/f3a-manifold-cradle.stl",
+          "regions": "f3a-manifold-cradle",
+          "regions_file": "hardware/print-tests/f3a-f5-f7-fit/parts/coupon-solid-regions.json"
+        },
+        {
+          "name": "f5-hook-dc1-pair",
+          "stl": "hardware/print-tests/f3a-f5-f7-fit/parts/f5-hook-dc1-pair.stl",
+          "regions": "f5-hook-dc1-pair",
+          "regions_file": "hardware/print-tests/f3a-f5-f7-fit/parts/coupon-solid-regions.json"
+        },
+        {
+          "name": "f5-hook-j11-4p",
+          "stl": "hardware/print-tests/f3a-f5-f7-fit/parts/f5-hook-j11-4p.stl",
+          "regions": "f5-hook-j11-4p",
+          "regions_file": "hardware/print-tests/f3a-f5-f7-fit/parts/coupon-solid-regions.json"
+        },
+        {
+          "name": "f5-hook-vk-single",
+          "stl": "hardware/print-tests/f3a-f5-f7-fit/parts/f5-hook-vk-single.stl",
+          "regions": "f5-hook-vk-single",
+          "regions_file": "hardware/print-tests/f3a-f5-f7-fit/parts/coupon-solid-regions.json"
+        },
+        {
+          "name": "f7-mq6-cradle",
+          "stl": "hardware/print-tests/f3a-f5-f7-fit/parts/f7-mq6-cradle.stl",
+          "regions": "f7-mq6-cradle",
+          "regions_file": "hardware/print-tests/f3a-f5-f7-fit/parts/coupon-solid-regions.json"
+        }
+      ]
     }
   }
 }

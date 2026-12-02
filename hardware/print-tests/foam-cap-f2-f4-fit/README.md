@@ -20,6 +20,7 @@ tools/run -- tools/hsm/target/release/enclosure-print-prep foam-cap-f2-f4-fit --
 
 - **Job**: Mark 2 task [`1512631790`](prints/mark2/2026-12-01-foam-cap-f2-f4-fit-mark2-e85deeba/launch.json), launched `2026-12-02T02:45:41Z` (`88` layers, `34 min`, `17.07 g`, `0` supports).
 - **Archive**: [`2026-12-01-foam-cap-f2-f4-fit-mark2-e85deeba.gcode.3mf`](prints/mark2/2026-12-01-foam-cap-f2-f4-fit-mark2-e85deeba/2026-12-01-foam-cap-f2-f4-fit-mark2-e85deeba.gcode.3mf) (`PET-CF #161616`, left `0.4 mm` hardened Standard nozzle, Textured PEI, `G29.1 Z0` + `G29.1 Z0.08`, `101.1 mm` min bed margin, 100% zig-zag solid modifier `3.0 mm` into each root).
+- **Result**: [`physical-result.json`](prints/mark2/2026-12-01-foam-cap-f2-f4-fit-mark2-e85deeba/physical-result.json) — `FINISH` (`88/88` layers, `0` errors). Derek (`2026-12-01`): *"Tube fit verified good on that last print from mark 2."* (`f2-flavor-a-corbel` and `f4-flavor-b-plinth` accepted; `f3a-manifold-3lane` superseded by the stacked PET-sleeved U-cradle in `f63c60c1f`).
 
 ## Bench Check
 

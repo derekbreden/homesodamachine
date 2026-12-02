@@ -137,7 +137,7 @@ for fixed-width brim types.
 | `elbow-cradle` | Mark1, left 0.4 | PET-GF black | Flat fore face down (X +90°), elbow mouth up | Three Classic loops, 100% zig-zag solid infill, support-free |
 | `soda-bend-holder` | Mark1, left 0.4 | PET-GF black | The flat back of the D on the bed, as exported | Six walls, 100% zig-zag (the accepted 2026-10-23 article) |
 | `foam-shell` | Mark2, left 0.4 Standard | PET-GF black | As exported, on its flat face | Classic, three loops, 15% gyroid; 0.24 mm layers and 0.20 mm first layer; support-free |
-| `foam-cap-lid-top` | Mark1, left 0.4 Standard | PET-GF black | As exported, on its flat face | Glued Textured PEI Plate (apply glue before printing this piece); Classic, three loops, 15% gyroid; 0.24 mm layers and 0.20 mm first layer; Tree(auto)/Default and open top-loading WAGO wells |
+| `foam-cap-lid-top` | Mark1, left 0.4 Standard | PET-GF black | As exported, on its flat face | Bare Textured PEI Plate without glue; Classic, three loops, 15% gyroid; 0.24 mm layers and 0.20 mm first layer; support-free with separate-object 2-layer heavy snap-off perimeter brim and open top-loading WAGO wells |
 | `cold-core-pour-rails` | Mark2, left 0.4 Standard | PET-GF black | Both rails on their top faces, feet up | Four perimeters and support off |
 | `labels` | Mark2, both 0.4 | PET-GF, two colours | [`labels.rs`](labels.rs) | — |
 | `funnel-cover` | Mark1, left 0.4 | PETG Basic black | [`zone-c/funnel-cover/prepare_print.rs`](../../zone-c/funnel-cover/prepare_print.rs) | — |

@@ -688,6 +688,27 @@
       "said": "Regarding the 5 way fit of the last print, it is good enough. If there were something between 29.94 and 30.18, that would likely be our fit, but as it is 30.20 (30.18) is preferable to what you gave me for 30.10 (29.94).",
       "tried": "the five-way WAGO in the 8.10 × 30.20 mm two-dot, four-bar Mark2 coupon for the front-top MAN-B pocket",
       "record": "hardware/print-tests/wago-pocket-support/prints/2026-11-27-fit-d-mark2/physical-result.json"
+    },
+    {
+      "material": "HSM-0073",
+      "date": "2026-12-01",
+      "said": "Turned out perfectly - worked perfectly - snapped together tight and firm all around - resists *a lot* of force pushing on the stem.",
+      "tried": "the three-dot Mark2 elbow-cradle coupon snapped into its matching funnel-frame receiver coupon and pushed on the stem",
+      "record": "hardware/print-tests/elbow-cradle-three-dot/prints/mark2/2026-12-01-elbow-cradle-three-dot-mark2-1472afe5/physical-result.json"
+    },
+    {
+      "material": "HSM-0072",
+      "date": "2026-12-01",
+      "said": "Turned out perfectly - worked perfectly - snapped together tight and firm all around - resists *a lot* of force pushing on the stem.",
+      "tried": "the three-dot Mark2 funnel-frame receiver coupon snapped with its matching elbow-cradle coupon under stem push-out force",
+      "record": "hardware/print-tests/elbow-cradle-three-dot/prints/mark2/2026-12-01-elbow-cradle-three-dot-mark2-1472afe5/physical-result.json"
+    },
+    {
+      "material": "HSM-0020",
+      "date": "2026-12-01",
+      "said": "Tube fit verified good on that last print from mark 2.",
+      "tried": "4 mm LLDPE tube fit in the Mark2 f2-flavor-a-corbel and f4-flavor-b-plinth cold-core lid clip coupons",
+      "record": "hardware/print-tests/foam-cap-f2-f4-fit/prints/mark2/2026-12-01-foam-cap-f2-f4-fit-mark2-e85deeba/physical-result.json"
     }
   ]
 }

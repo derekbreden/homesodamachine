@@ -1,0 +1,30 @@
+{
+  "archive": {
+    "gcode_sha256": "42364191c8ddc9d5d438a777c9e2a42212f3ebb300a9bba905d37506b3acbd6b",
+    "name": "2026-12-01-f3a-f5-f7-fit-mark2-477032a3.gcode.3mf",
+    "objects": [
+      "f3a-manifold-cradle",
+      "f5-hook-dc1-pair",
+      "f5-hook-j11-4p",
+      "f5-hook-vk-single",
+      "f7-mq6-cradle"
+    ],
+    "sha256": "e5bb737dca5a2ba4b64e641e42683de760ccf9ce67a86fb8341cb729a191b24b",
+    "slots": {
+      "1": {
+        "colour": "161616",
+        "type": "PET-CF"
+      }
+    }
+  },
+  "gcode_state": "RUNNING",
+  "hms": [],
+  "layer_num": 0,
+  "mc_remaining_time": 82,
+  "observed_at": "2026-12-02T05:00:01+00:00",
+  "print_error": 0,
+  "printer": "Mark2",
+  "printer_task_id": "1512931993",
+  "subtask_name": "2026-12-01-f3a-f5-f7-fit-mark2-477032a3.gcode.3mf",
+  "total_layer_num": 121
+}

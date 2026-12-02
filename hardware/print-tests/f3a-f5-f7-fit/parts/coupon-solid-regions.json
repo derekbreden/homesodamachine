@@ -1,0 +1,144 @@
+{
+  "native_artifact_sha256": {
+    "f3a-manifold-cradle": {
+      ".step": "fda1b7e90aef2f4694c7f19b092f22df8fe36c6971dc43e10201dfadb837fc4c",
+      ".stl": "1216ccf8406da60bb3740e00e6d0d0dcb375192aae4aad56bc50cfab2013a5b6"
+    },
+    "f5-hook-dc1-pair": {
+      ".step": "ea920ed55440264f11d95e8a324bc2785747c62d715d0d2f3f3f2dda030b7e34",
+      ".stl": "e2a33f3e11bba0674aebc339178a33b012d737f2a09be8acef9cf9b9601df234"
+    },
+    "f5-hook-j11-4p": {
+      ".step": "cbf46b9266428d99048547d1d722ba7db2b9ad0b9527e845290349f7617e4714",
+      ".stl": "ec8a69e5bc37f59f66b3e80d5f868a77597384713f283a34e0675d90bf04bab7"
+    },
+    "f5-hook-vk-single": {
+      ".step": "d0e6e951b14904544d6018d2915402ee6d874b304d2b65c7936ce1ebd340c9a2",
+      ".stl": "3bd8d6251719bee9dbadc84df52a15608fc6cfd874cd0f9a455433bff1da24db"
+    },
+    "f7-mq6-cradle": {
+      ".step": "9ee6de4daa8be54992d8f5fbe695aa34769aa1e78991474cf33d5893c1d9024c",
+      ".stl": "fd2244a901afc732bbc99b7b62381f7f616316d9f1d0f401007de2d9713fbe16"
+    }
+  },
+  "pieces": {
+    "f3a-manifold-cradle": [
+      {
+        "applied_source_bounds_mm": [
+          -8.399999999720606,
+          8.400000000279405,
+          -7.750000000186276,
+          7.749999999813724,
+          4.400000000000006,
+          28.19999999999999
+        ],
+        "machine_bounds_mm": [
+          -8.399999999720606,
+          8.400000000279405,
+          -7.750000000186276,
+          7.749999999813724,
+          4.400000000000006,
+          28.19999999999999
+        ],
+        "name": "Front manifold stacked sleeved-trunk cradle and lid root",
+        "sparse_infill_density": "100%",
+        "sparse_infill_pattern": "zig-zag"
+      }
+    ],
+    "f5-hook-dc1-pair": [
+      {
+        "applied_source_bounds_mm": [
+          -8.25,
+          8.25,
+          -8.5,
+          8.5,
+          0.0,
+          20.75
+        ],
+        "machine_bounds_mm": [
+          -8.25,
+          8.25,
+          -8.5,
+          8.5,
+          0.0,
+          20.75
+        ],
+        "name": "Cable hook dc1-west-pair (16 AWG pair, 4.0 mm arm) and wall root",
+        "sparse_infill_density": "100%",
+        "sparse_infill_pattern": "zig-zag"
+      }
+    ],
+    "f5-hook-j11-4p": [
+      {
+        "applied_source_bounds_mm": [
+          -7.850000000093132,
+          7.850000000093132,
+          -8.5,
+          8.5,
+          0.0,
+          19.700000000186265
+        ],
+        "machine_bounds_mm": [
+          -7.850000000093132,
+          7.850000000093132,
+          -8.5,
+          8.5,
+          0.0,
+          19.700000000186265
+        ],
+        "name": "Cable hook j11-west-ribbon (4P 22 AWG, 4.5 mm arm) and wall root",
+        "sparse_infill_density": "100%",
+        "sparse_infill_pattern": "zig-zag"
+      }
+    ],
+    "f5-hook-vk-single": [
+      {
+        "applied_source_bounds_mm": [
+          -7.850000000093132,
+          7.850000000093132,
+          -7.5,
+          7.5,
+          0.0,
+          14.0
+        ],
+        "machine_bounds_mm": [
+          -7.850000000093132,
+          7.850000000093132,
+          -7.5,
+          7.5,
+          0.0,
+          14.0
+        ],
+        "name": "Cable hook vk-positive-east (14 mm span, 1.60 mm mouth, 4.5 mm arm) and wall root",
+        "sparse_infill_density": "100%",
+        "sparse_infill_pattern": "zig-zag"
+      }
+    ],
+    "f7-mq6-cradle": [
+      {
+        "applied_source_bounds_mm": [
+          -14.424999999813735,
+          11.924999999813735,
+          -20.74999999981374,
+          20.75000000018626,
+          0.0,
+          29.0
+        ],
+        "machine_bounds_mm": [
+          -14.424999999813735,
+          11.924999999813735,
+          -20.74999999981374,
+          20.75000000018626,
+          0.0,
+          29.0
+        ],
+        "name": "MQ-6 gas sensor card cradle piers and west wall/floor root",
+        "sparse_infill_density": "100%",
+        "sparse_infill_pattern": "zig-zag"
+      }
+    ]
+  },
+  "producer": "hardware/print-tests/f3a-f5-f7-fit/coupon.rs",
+  "scope": "100% zig-zag solid infill through every unverified F3a/F5/F7 feature (stacked sleeved-trunk lid cradle, hardened enclosure wall cable hooks, and two-pier MQ-6 card cradle) and its host wall/lid root.",
+  "use": "Mark 2 fit and strength coupon plate matching production local solid deposition."
+}
