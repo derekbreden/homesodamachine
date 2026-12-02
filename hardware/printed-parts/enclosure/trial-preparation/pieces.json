@@ -2033,18 +2033,18 @@
     },
     "small-petgf": {
       "nonplanar_contacts": "hardware/printed-parts/enclosure/rear-equipment-caps/contact.json",
-      "printer": "Mark1",
+      "printer": "Mark2",
       "nozzle": {
         "side": "left",
         "diameter_mm": 0.4,
         "flow": "Standard",
         "hardened": true,
-        "reason": "Every abrasive stock runs on the left hotend (hardware/ledger/tools.md, Which hotends fit an H2C); Mark1's fixed left hardened Standard-flow hotend carries black PET-GF."
+        "reason": "Every abrasive stock runs on the left hotend (hardware/ledger/tools.md, Which hotends fit an H2C); Mark2's fixed left hardened Standard-flow hotend carries black PET-GF while Mark1 is out of commission awaiting a replacement left hotend heating assembly."
       },
       "material": "Polymaker Fiberon PET-GF15, black",
       "z_trim_mm": {
-        "value": 0.0,
-        "reason": "Zero added user Z trim (stock Bambu Textured PEI compensation, G29.1 Z-0.02) after bed adhesion detachment on Mark1 job 1508998505 at +0.10 mm user trim."
+        "value": 0.1,
+        "reason": "Explicit +0.10 mm first-layer user Z trim (emitting G29.1 Z0.08 on Textured PEI Plate, matching Mark2's standing z_trim_mm) requested by Derek for safety on Mark2 after Mark1 went out of commission during job 1514896109."
       },
       "parts": [
         {

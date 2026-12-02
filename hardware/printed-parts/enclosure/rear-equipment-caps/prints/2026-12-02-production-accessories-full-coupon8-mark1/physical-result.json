@@ -1,0 +1,11 @@
+{
+  "job_id": "1514896109",
+  "printer": "Mark1",
+  "connection_key": "H2C",
+  "outcome": "FAILED",
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.0,
+  "emitted_z_trim_mm": -0.02,
+  "observation": "Job failed at layer 0 on Mark1 (H2C) and took Mark1 out of commission; Derek ordered a replacement H2D/H2C left hotend heating assembly (Sahvaim B0HH43YX1C, Amazon 112-8615241-8649860) and requested re-targeting the full-Coupon-8 small-petgf plate to Mark2 at +0.10 mm first-layer Z offset (emitting G29.1 Z0.08 on Textured PEI Plate).",
+  "follow_up": "../2026-12-02-production-accessories-full-coupon8-mark2/print-plan.json"
+}
