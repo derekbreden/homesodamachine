@@ -1,0 +1,105 @@
+{
+  "views": [
+    {
+      "name": "mq6-cradle",
+      "caption": "Received Flying-Fish MQ-6 module seated in redesigned enclosure-front-bottom west_cradle with right-angle J11 pins exiting straight fore",
+      "before": "mq6-cradle-before.webp",
+      "after": "mq6-cradle-after.webp",
+      "width": 1200,
+      "height": 900,
+      "marks": [
+        {
+          "x": 448.4,
+          "y": 420.3,
+          "r": 51.5,
+          "label": "RA header",
+          "at": [
+            -78,
+            35,
+            14
+          ]
+        },
+        {
+          "x": 536,
+          "y": 473.5,
+          "r": 41.5,
+          "label": "3362P pot",
+          "at": [
+            -79,
+            46,
+            8
+          ]
+        },
+        {
+          "x": 720,
+          "y": 539,
+          "r": 35.4,
+          "label": "1.75 mm aft grip",
+          "at": [
+            -82,
+            69,
+            14
+          ]
+        }
+      ],
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          -53.8696505549743,
+          70.07820966701541,
+          134.5213977801028
+        ],
+        "target": [
+          -84,
+          52,
+          14
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 0.13401897864852416,
+        "far": 482.4709168111207,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [],
+      "ghost": [],
+      "only": [
+        "enclosure-front-bottom",
+        "mq6-sensor",
+        "mq6-sensor*",
+        "wire-J11-*"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "e999df219a089eb2a2c715bb40e5e148f56f226204b883ad75e01a3a122573c9",
+          "commit": "c157b712d4be3b8871dff13106ae8900a0b5b428",
+          "taken": "2026-12-02T07:30:02.001Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "7981192249c9b213c83fec33f6607c4e01c0054d861b8b761674f660176d3dfd",
+          "commit": "edbd356bebd21acae44e25db04bf0a799621fd77",
+          "published": true
+        }
+      },
+      "changed": [
+        "mq6-sensor",
+        "wire-J11-V5",
+        "wire-J11-GND",
+        "wire-J11-AOUT",
+        "wire-J11-DOUT",
+        "enclosure-front-bottom"
+      ],
+      "withinMeshing": []
+    }
+  ]
+}
