@@ -1,6 +1,6 @@
 {
-  "archive": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-front-bottom-buttressed-piers-mark1/2026-11-30-front-bottom-mark1-fa091ecd-textured-pei/2026-11-30-front-bottom-mark1-fa091ecd-textured-pei.gcode.3mf",
-  "archive_sha256": "64cc91f22bdb7928ad077338b0275bf163abf7d02d831efd750a5d0f3b206750",
+  "archive": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-front-bottom-buttressed-piers-mark1/2026-12-01-front-bottom-mark1-8b325e0e-textured-pei/2026-12-01-front-bottom-mark1-8b325e0e-textured-pei.gcode.3mf",
+  "archive_sha256": "1e526dc22ce56f2ffcfe11014fa65ab20289e6fa73314add3a61dd348a0c5ceb",
   "bead_envelope_plate_mm": [
     [
       51.8536395,
@@ -36,9 +36,9 @@
   "fine_band_unbacked_statistics_requested": false,
   "first_second_layer_stack": {
     "1901": {
-      "fraction_over_first_layer": 0.9965933506145102,
-      "second_layer_centerline_outside_first_mm": 36.06187736438162,
-      "second_layer_model_bead_area_mm2": 43850.82059951547
+      "fraction_over_first_layer": 0.9965933549446592,
+      "second_layer_centerline_outside_first_mm": 36.05990795782512,
+      "second_layer_model_bead_area_mm2": 43850.8204543671
     }
   },
   "gcode_md5_matches": true,
@@ -855,6 +855,124 @@
           45.0,
           118.0,
           24.5
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9959453691848058,
+      "minimum_outline_coverage": 0.9947600857698697,
+      "name": "MQ-6 gas sensor card cradle piers and west wall root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          55.0,
+          82.64999847412109,
+          0.0010000000000047748
+        ],
+        [
+          84.34999999962747,
+          124.14999847412109,
+          29.5
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9998151434486838,
+          "infill_core_mm2": 1186.025047184946,
+          "outline_coverage": 0.9998159263705482,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.0698004297976607,
+          "stock_mm2": 1217.5377899845462
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9964705609176542,
+          "infill_core_mm2": 629.4704478920103,
+          "outline_coverage": 0.9958111085343229,
+          "print_z_mm": 14.84,
+          "sampling_step_mm": 0.0698004297976607,
+          "stock_mm2": 672.271846391467
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9959453691848058,
+          "infill_core_mm2": 319.629248395943,
+          "outline_coverage": 0.9947600857698697,
+          "print_z_mm": 29.24,
+          "sampling_step_mm": 0.0698004297976607,
+          "stock_mm2": 343.09815409564516
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -107.5,
+          32.55,
+          -5.999
+        ],
+        [
+          -78.15000000037253,
+          74.05,
+          23.5
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9934267787318619,
+      "minimum_outline_coverage": 0.991806622093745,
+      "name": "Cable hook j11-west-ribbon and flank wall root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          55.0,
+          131.5999984741211,
+          11.424999999999997
+        ],
+        [
+          71.2,
+          148.5999984741211,
+          32.125
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9945939684133297,
+          "infill_core_mm2": 129.485,
+          "outline_coverage": 0.9922877810084391,
+          "print_z_mm": 11.96,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 141.01000000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9934267787318619,
+          "infill_core_mm2": 192.44750000000005,
+          "outline_coverage": 0.9920418799004648,
+          "print_z_mm": 21.8,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 212.99000000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9944375772558715,
+          "infill_core_mm2": 129.44000000000003,
+          "outline_coverage": 0.991806622093745,
+          "print_z_mm": 31.88,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 140.96750000000003
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -107.5,
+          81.5,
+          5.425
+        ],
+        [
+          -91.3,
+          98.5,
+          26.125
         ]
       ]
     }

@@ -22,11 +22,11 @@
       "blocked_facets": 0,
       "embedded_vertex_error_mm": 6.210996161826188e-10,
       "layer_ranges": [],
-      "modifiers_expected": 14,
+      "modifiers_expected": 16,
       "name": "enclosure-front-bottom",
       "partially_painted_facets": 0,
       "parts": {
-        "modifier_part": 14,
+        "modifier_part": 16,
         "normal_part": 1
       },
       "placed_bounds_mm": [
@@ -44,7 +44,7 @@
       "seam_painted_facets": 0,
       "source_comparison": "source triangles in order",
       "source_sha256_matches": true,
-      "vertices": 126724
+      "vertices": 126846
     }
   ],
   "pass": true,
