@@ -124,17 +124,17 @@ The soda inlet bend holder is PET-GF with the accepted 2 mm wall, 3 mm legs and 
 | Part | Qty | Material | Mass (kg) | $ |
 |---|---:|---|---:|---:|
 | Cold-core inner shell (foam-shell) | 1 | PET-GF | 1.253 | $31.34 <!--@printed--><!--parts HSM-0018--> |
-| Cold-core foam cap lid — top | 1 | PET-GF | 0.341 | $8.53 <!--@printed--><!--parts HSM-0020--> |
+| Cold-core foam cap lid — top | 1 | PET-GF | 0.339 | $8.48 <!--@printed--><!--parts HSM-0020--> |
 | Reservoir B fill bend holder | 1 | PET-GF | 0.003 | $0.07 <!--@printed--><!--parts HSM-0454--> |
 | PRV shroud | 1 | PETG | 0.008 | $0.09 <!--@printed--><!--parts HSM-0024--> |
 | Flavor reservoir body — left | 1 | PETG (translucent) | 0.381 | $4.27 <!--@printed--><!--parts HSM-0025--> |
 | Flavor reservoir body — right | 1 | PETG (translucent) | 0.381 | $4.27 <!--@printed--><!--parts HSM-0026--> |
 | Flavor reservoir cap — left | 1 | PETG (translucent) | 0.058 | $0.65 <!--@printed--><!--parts HSM-0027--> |
 | Flavor reservoir cap — right | 1 | PETG (translucent) | 0.058 | $0.65 <!--@printed--><!--parts HSM-0028--> |
-| Enclosure — front bottom + front top (two quadrants) | 1 set | PET-GF | 1.627 | $40.70 <!--@printed--><!--parts HSM-0078:630 HSM-0079:956--> |
+| Enclosure — front bottom + front top (two quadrants) | 1 set | PET-GF | 1.629 | $40.76 <!--@printed--><!--parts HSM-0078:630 HSM-0079:956--> |
 | Enclosure — pump retainer | 2 | PET-GF | 0.010 | $0.26 <!--@printed--><!--parts HSM-0082--> |
 | Carbonator reed bridge | 1 | PETG | 0.008 | $0.09 <!--@printed--><!--parts HSM-0029--> |
-| Enclosure — back bottom + back top (two quadrants) | 1 set | PET-GF | 1.531 | $38.31 <!--@printed--><!--parts HSM-0080:688.8 HSM-0081:766.1--> |
+| Enclosure — back bottom + back top (two quadrants) | 1 set | PET-GF | 1.532 | $38.32 <!--@printed--><!--parts HSM-0080:688.8 HSM-0081:766.1--> |
 | Display cover plate | 1 | PET-GF | 0.012 | $0.31 <!--@printed--><!--parts HSM-0076--> |
 | Status plate | 1 | PETG (black, white, clear) | 0.012 | $0.14 <!--@printed--><!--parts HSM-0579--> |
 | Rear port identification plates | 6 | PETG (blue, white ×2, red, black ×2) | 0.018 | $0.20 <!--@printed--><!--parts HSM-0062:2327.834 HSM-0063:2427.834 HSM-0064:2530.414 HSM-0065:2530.414 HSM-0066:2582.343 HSM-0067:2528.491--> |
@@ -150,9 +150,9 @@ The soda inlet bend holder is PET-GF with the accepted 2 mm wall, 3 mm legs and 
 | Rear equipment snap caps | 4 | PET-GF | 0.066 | $1.64 <!--@printed--><!--parts HSM-0448:22.44 HSM-0450:16.66 HSM-0449:11.52 HSM-0451:13.62--> |
 | G Ganen pump snap cap | 1 | PET-GF | 0.083 | $2.08 <!--@printed--><!--parts HSM-0455--> |
 | Soda inlet bend holder | 1 | PET-GF | 0.003 | $0.06 <!--@printed--><!--parts HSM-0358--> |
-| Funnel frame | 1 | PET-GF | 0.260 | $6.50 <!--@printed--><!--parts HSM-0072--> |
+| Funnel frame | 1 | PET-GF | 0.261 | $6.53 <!--@printed--><!--parts HSM-0072--> |
 | Funnel cover | 1 | PETG | 0.134 | $1.50 <!--@printed--><!--parts HSM-0071--> |
-| Funnel drain-elbow cradle | 1 | PET-GF | 0.008 | $0.20 <!--@printed--><!--parts HSM-0073--> |
+| Funnel drain-elbow cradle | 1 | PET-GF | 0.011 | $0.27 <!--@printed--><!--parts HSM-0073--> |
 | Reservoir liquid-tube grips | 4 | Bambu TPU 90A | 0.000785 | $0.04 <!--@printed--><!--parts HSM-0457--> |
 | Reservoir air-tube grips | 2 | Bambu TPU 90A | 0.000208 | $0.01 <!--@printed--><!--parts HSM-0458--> |
 | Reservoir cap gaskets | 2 | Bambu TPU 85A | 0.011102 | $0.54 <!--@printed--><!--parts HSM-0456--> |
@@ -160,9 +160,9 @@ The soda inlet bend holder is PET-GF with the accepted 2 mm wall, 3 mm legs and 
 | ASSE drain adapter | 1 | Siraya TPU 85A (clear) | 0.005709 | $0.19 <!--@printed--><!--parts HSM-0088--> |
 | Faucet tube sealing thimble | 1 | Bambu TPU 85A | 0.000449 | $0.02 <!--@printed--><!--parts HSM-0090--> |
 | Sculpted faucet mounting gasket | 1 | Bambu TPU 90A | 0.005959 | $0.27 <!--@printed--><!--parts HSM-0093--> |
-| **Printed parts total** | | | **~6.48** | **[$147.55](BOM_SEC7)** |
+| **Printed parts total** | | | **~6.48** | **[$147.67](BOM_SEC7)** |
 
-By material: PETG ≈ 1.09 kg / $12.17 — of which the four translucent reservoir parts are ≈ 0.88 kg / $9.82 — and PET-GF ≈ 5.37 kg / $134.24. Bambu TPU 85A ≈ 0.011551 kg / $0.56. Bambu TPU 90A ≈ 0.008301 kg / $0.37. Siraya TPU 85A ≈ 0.005709 kg / $0.19.
+By material: PETG ≈ 1.09 kg / $12.17 — of which the four translucent reservoir parts are ≈ 0.88 kg / $9.82 — and PET-GF ≈ 5.37 kg / $134.36. Bambu TPU 85A ≈ 0.011551 kg / $0.56. Bambu TPU 90A ≈ 0.008301 kg / $0.37. Siraya TPU 85A ≈ 0.005709 kg / $0.19.
 
 These geometry-based estimates use the shared wall and sparse-infill recipes.
 They exclude the additional material in the enclosure's
@@ -362,7 +362,7 @@ The papers packed with each machine ([`assembly/finish-pack-ship.md`](/hardware/
 | 4. CO2 subsystem | [$134.94](BOM_SEC4) |
 | 5. Refrigeration | [$124.40](BOM_SEC5) |
 | 6. Cold core insulation | [$25.46](BOM_SEC6) |
-| 7. Printed parts (PETG + PET-GF) | [$147.55](BOM_SEC7) |
+| 7. Printed parts (PETG + PET-GF) | [$147.67](BOM_SEC7) |
 | 8. Flavor subsystem | [$257.17](BOM_SEC8) |
 | 9. Dispensing | [$79.96](BOM_SEC9) |
 | 10. UI | [$0.00](BOM_SEC10) |
@@ -371,7 +371,7 @@ The papers packed with each machine ([`assembly/finish-pack-ship.md`](/hardware/
 | 13. Mechanical attach hardware | [$29.00](BOM_SEC13) |
 | 14. Cold kit | [$4.29](BOM_SEC14) |
 | 15. Customer documentation | [$25.14](BOM_SEC15) |
-| **Total** | **[$1,480.53](BOM_GRAND)** |
+| **Total** | **[$1,480.65](BOM_GRAND)** |
 
 ## External / user-supplied (not shipped)
 
