@@ -5478,9 +5478,8 @@
       "unproven": true
     },
     "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.stl": {
-      "commit": "9a8aae8ae31e369b67be29a8a5d29ff41c7055cd",
-      "inputs": "f4f72ec1e2ade06c6b5797cba34b280f49e303f25839d7d8053ae089fa1a305e",
-      "unproven": true
+      "commit": "eb76fb67c99dfb6af17e22b41f4ac7e6fea5e879",
+      "inputs": "f4f72ec1e2ade06c6b5797cba34b280f49e303f25839d7d8053ae089fa1a305e"
     },
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.mesh": {
       "commit": "0354b7c26c54199c36070abfb2297c88c4a73f77",
