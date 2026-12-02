@@ -204,10 +204,10 @@
     "scope": "machine",
     "material": "HSM-0073",
     "filament": "PET-GF",
-    "detail": "Mark1 \u00b7 13 PET-GF pieces, including all five equipment covers and support-free fore-face-down elbow cradle",
+    "detail": "Mark2 \u00b7 13 PET-GF pieces, including all five equipment covers and support-free fore-face-down elbow cradle",
     "thumbnail": "/parts/plates/small-petgf.webp",
     "href": "/parts#material:HSM-0073?view=print",
-    "download": "/print-archive/0de9faffc3556d73c7c73aba429994dc4760d27e/pet-gf-accessories-mark1.3mf",
+    "download": "/print-archive/6c65e993367223a0ba505d9ae7e00a3e2291d310/pet-gf-accessories-mark2.3mf",
     "parts": [
       {
         "label": "ASSE snap cap",

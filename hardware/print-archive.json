@@ -3888,6 +3888,12 @@
       "bytes": 4932443,
       "sha256": "a84def04d700230ad48b99fdbf548331d0a5b2bf3f13e1b0a069aefaa1fe3970"
     },
+    "6c65e993367223a0ba505d9ae7e00a3e2291d310": {
+      "archive": "pet-gf-accessories-mark2-f4d2670462f5acdc.zip",
+      "bytes": 1611770,
+      "offset": 74,
+      "sha256": "ffece537769dd3a240c65c0ebb093a0dc584a921c0316fdc42a9596daec29e82"
+    },
     "6cbb8c6fb3464f8e2133485d57b7f07a03e1a50e": {
       "archive": "legacy-print-2-85eb212155f93ace.zip",
       "offset": 1018173218,
@@ -5093,6 +5099,12 @@
       "offset": 743528498,
       "bytes": 3536975,
       "sha256": "32bb85a4a552bea90abb0a15f1dad19306b68ae6331b0f4b27c745b4750d78e1"
+    },
+    "8e9dfedee5fb13820291a4316b2669fd4c72261c": {
+      "archive": "pet-gf-accessories-mark2-f4d2670462f5acdc.zip",
+      "bytes": 13119957,
+      "offset": 1611918,
+      "sha256": "98b23992206fef5b4ed159ca929ae344c3195f909f5a8ca119d999ae4f8d6a1d"
     },
     "8eae77fce72e1cee2196f51ae6225f63e5eedd4f": {
       "archive": "legacy-print-3-28ea610c134c407f.zip",
@@ -9684,6 +9696,8 @@
     "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-01-production-accessories-z000-mark1/2026-12-01-small-petgf-mark1-223b0b14-textured-pei/2026-12-01-small-petgf-mark1-223b0b14-textured-pei.gcode.3mf": "fe32c0e57cdb801fe93ee2770d2adddc8cb56624",
     "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-02-production-accessories-full-coupon8-mark1/2026-12-02-small-petgf-mark1-7518a431-textured-pei/2026-12-02-small-petgf-mark1-7518a431-textured-pei.3mf": "0de9faffc3556d73c7c73aba429994dc4760d27e",
     "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-02-production-accessories-full-coupon8-mark1/2026-12-02-small-petgf-mark1-7518a431-textured-pei/2026-12-02-small-petgf-mark1-7518a431-textured-pei.gcode.3mf": "ea664cd57a80c27fa0140a54204c3c3fc47cbe0c",
+    "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-02-production-accessories-full-coupon8-mark2/2026-12-02-small-petgf-mark2-7518a431-textured-pei/2026-12-02-small-petgf-mark2-7518a431-textured-pei.3mf": "6c65e993367223a0ba505d9ae7e00a3e2291d310",
+    "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-02-production-accessories-full-coupon8-mark2/2026-12-02-small-petgf-mark2-7518a431-textured-pei/2026-12-02-small-petgf-mark2-7518a431-textured-pei.gcode.3mf": "8e9dfedee5fb13820291a4316b2669fd4c72261c",
     "hardware/printed-parts/enclosure/rear-identification/prints/2026-11-09-co2-width-mark1/HSM-CO2-width-Mark1-right-z005.3mf": "2c1c25d31f2c5a59865831172306b29751a141d5",
     "hardware/printed-parts/enclosure/rear-identification/prints/2026-11-09-co2-width-mark1/HSM-CO2-width-Mark1-right-z005.gcode.3mf": "6fc082ead3c8a985c83e2f23a20e7873b2c6cf59",
     "hardware/printed-parts/enclosure/rear-identification/prints/2026-11-27-chamfered-stop-mark1/2026-11-27-identification-mark1-65be4615/2026-11-27-identification-mark1-65be4615.3mf": "d7f614c6b682ce10a67454e1c8361d0885d1a997",
