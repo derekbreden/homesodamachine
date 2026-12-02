@@ -323,7 +323,7 @@
     "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.step.mesh": "df18c3c3e9b88866721283377708f85750d0950f5795b01d3140b9f6fd30623d",
     "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.stl": "c131070974bec201d6af7a1e5602b671f13f7c686dba3e79653aa612b34e1f68",
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.mesh": "c5dfe7360816734c0cc5b3a93fad6e50da8bdf16e1386809ccfebd1765370b41",
-    "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl": "bc4a439536b4a3f278f34475260e646e14d58ec1de419d4ee1d17ef3e36acedf",
+    "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl": "818af53ba5504126114178980fe1192c6b1270fcbd7a3179a833851850a9867a",
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.step.mesh": "386a39e7b7537b3b47934a4c077941b64da6b8e5842c7fa3fb08d4900de9cb53",
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.stl": "a6e672e24562b0a0c59a8e80f9a6ca893b516bc0017a66a87c96c25d5ea4d5f9",
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-cap.step": "002676b99d9abd0dcc5c9ef9b16abf7a3de1636a65f003e9077cc63c50ef329a",
@@ -834,9 +834,9 @@
     "hardware/reference/meanwell-irm90/meanwell-irm90.step.mesh": "c5ab179f21d889cb99dc038d5f9f9cdcf3e25e092b7560645c565bcdc94dcb00",
     "hardware/reference/meanwell-irm90/meanwell-irm90.step.npz": "32feaa8371fe3db27ac1e8514a512a1f3478ad8cb52f7f0e3bdf66b61f1f27af",
     "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.fine.step.npz": "ab023aa13553fe9c0d961c9e58a31885bdb5205e66f8b623cfe9a67812923965",
-    "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step": "fb24dfa14266da28fe06300508ae6584ca68da9ee851d136e4896d5970f09040",
+    "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step": "e9814aeed9fc127313097134b43ec2275fe89f0c28c32d80247c71ce6c3edf99",
     "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step.mesh": "cb66ab68db4fa7b8aa7d81e49500c68918810592bc473a4a14c3725756872695",
-    "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step.npz": "523da86d9c0b50b83777716e9c8987faa7cb318ddc21e27d9a380939aca80476",
+    "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step.npz": "ea7aff512ec2e37bd9cc5ee4825abf6ea621f1e8953f2f0ab1719ecf17813fdf",
     "hardware/reference/mudder-tube-cutter/mudder-tube-cutter.step": "cc59c0660d0e801b9c9b4c8ae1d12abaaa0af2d4f5178896ecfa0d5f5c1179fc",
     "hardware/reference/mudder-tube-cutter/mudder-tube-cutter.step.mesh": "983d7be615a9c8197ed9ac73ed7096c541c9a68ebcdcb534a801a0e92c4ddc78",
     "hardware/reference/mudder-tube-cutter/mudder-tube-cutter.step.npz": "bfb04fdd8d5d56a2c5e3f5399f4d90dbebc5647fbe967633bb153a57ec66feb9",
@@ -1163,7 +1163,7 @@
       "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.step.mesh": "df18c3c3e9b88866721283377708f85750d0950f5795b01d3140b9f6fd30623d",
       "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.stl": "c131070974bec201d6af7a1e5602b671f13f7c686dba3e79653aa612b34e1f68",
       "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.mesh": "c5dfe7360816734c0cc5b3a93fad6e50da8bdf16e1386809ccfebd1765370b41",
-      "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl": "bc4a439536b4a3f278f34475260e646e14d58ec1de419d4ee1d17ef3e36acedf",
+      "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl": "818af53ba5504126114178980fe1192c6b1270fcbd7a3179a833851850a9867a",
       "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.step.mesh": "386a39e7b7537b3b47934a4c077941b64da6b8e5842c7fa3fb08d4900de9cb53",
       "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.stl": "a6e672e24562b0a0c59a8e80f9a6ca893b516bc0017a66a87c96c25d5ea4d5f9",
       "hardware/printed-parts/enclosure/enclosure/enclosure-pump-retainer.step.mesh": "4fa17bc3bb681248e0333f035acec829b21ece32256fec3ba70117e79bf89dfe",
@@ -1532,7 +1532,7 @@
       "hardware/reference/kamoer-kphm400/kamoer-kphm400.step.mesh": "40dfb491c466a80c445f0e6305d6b69fa5aacefc89d091592882872001a9207a",
       "hardware/reference/meanwell-irm90/meanwell-irm90.step": "8fd515d22ce2ad70c53da588dc3d34d73ebe505b649cc82816c9a98273ad97a6",
       "hardware/reference/meanwell-irm90/meanwell-irm90.step.mesh": "c5ab179f21d889cb99dc038d5f9f9cdcf3e25e092b7560645c565bcdc94dcb00",
-      "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step": "fb24dfa14266da28fe06300508ae6584ca68da9ee851d136e4896d5970f09040",
+      "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step": "e9814aeed9fc127313097134b43ec2275fe89f0c28c32d80247c71ce6c3edf99",
       "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step.mesh": "cb66ab68db4fa7b8aa7d81e49500c68918810592bc473a4a14c3725756872695",
       "hardware/reference/mudder-tube-cutter/mudder-tube-cutter.step": "cc59c0660d0e801b9c9b4c8ae1d12abaaa0af2d4f5178896ecfa0d5f5c1179fc",
       "hardware/reference/mudder-tube-cutter/mudder-tube-cutter.step.mesh": "983d7be615a9c8197ed9ac73ed7096c541c9a68ebcdcb534a801a0e92c4ddc78",
@@ -3991,7 +3991,7 @@
     "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.step.mesh": 1796182512.753658,
     "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.stl": 1796182548.394172,
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.mesh": 1796197044.54287,
-    "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl": 1796182057.991412,
+    "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl": 1796197054.031836,
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.step.mesh": 1796181348.343118,
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.stl": 1796181357.065227,
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-cap.step": 1792920710,
@@ -4502,9 +4502,9 @@
     "hardware/reference/meanwell-irm90/meanwell-irm90.step.mesh": 1794271693.665262,
     "hardware/reference/meanwell-irm90/meanwell-irm90.step.npz": 1794271733.267325,
     "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.fine.step.npz": 1793697604,
-    "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step": 1794271411.5702882,
+    "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step": 1796197054.031836,
     "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step.mesh": 1796197044.54287,
-    "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step.npz": 1794271411.5702882,
+    "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step.npz": 1796197054.031836,
     "hardware/reference/mudder-tube-cutter/mudder-tube-cutter.step": 1794903779.805288,
     "hardware/reference/mudder-tube-cutter/mudder-tube-cutter.step.mesh": 1794903709.376099,
     "hardware/reference/mudder-tube-cutter/mudder-tube-cutter.step.npz": 1794903779.805288,
@@ -5547,8 +5547,8 @@
       "unproven": true
     },
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl": {
-      "commit": "5141b0ea9f38dfe8a01b0b7bd22574f04b7baf75",
-      "inputs": "dbddc9218a7e7c3086d3454799468ce98fe626860f892cc664f8ca7f40585b72",
+      "commit": "9c88fc107430ec04427b60dd769eef76b7a15e0f",
+      "inputs": "9f064435f2d36982816579903a7d6f9d8fbb93d24e5bd346345f3f08e376bc4d",
       "unproven": true
     },
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.step.mesh": {
@@ -6997,7 +6997,7 @@
       "unproven": true
     },
     "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step": {
-      "commit": "72d1bb056407126ff9162744457e4f7fb5a1933a",
+      "commit": "9c88fc107430ec04427b60dd769eef76b7a15e0f",
       "unproven": true
     },
     "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step.mesh": {
@@ -7005,7 +7005,7 @@
       "unproven": true
     },
     "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step.npz": {
-      "commit": "72d1bb056407126ff9162744457e4f7fb5a1933a",
+      "commit": "9c88fc107430ec04427b60dd769eef76b7a15e0f",
       "unproven": true
     },
     "hardware/reference/mudder-tube-cutter/mudder-tube-cutter.step": {
