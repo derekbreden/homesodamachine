@@ -1,0 +1,365 @@
+{
+  "archive": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-02-production-accessories-full-coupon8-mark1/2026-12-02-small-petgf-mark1-7518a431-textured-pei/2026-12-02-small-petgf-mark1-7518a431-textured-pei.gcode.3mf",
+  "archive_sha256": "4cd3dda7089acee30397906c68c1b1cffd6d914825b64c904ff20efa4ba3dbf7",
+  "bead_envelope_plate_mm": [
+    [
+      20.3611325,
+      21.3931325
+    ],
+    [
+      304.6388675,
+      298.6068675
+    ]
+  ],
+  "bed_border_mm": 20.0,
+  "bed_margins_mm": {
+    "back": 21.39313249999998,
+    "front": 21.3931325,
+    "left": 20.3611325,
+    "right": 20.361132499999997
+  },
+  "checks": {
+    "archive": true,
+    "bed_border": true,
+    "fine_and_transition_bands": true,
+    "show_faces_support_free": true,
+    "solid_hosts_sampled": true,
+    "z_trim": true
+  },
+  "emitted_z_trim_mm": [
+    0.0,
+    -0.02
+  ],
+  "expected_emitted_textured_trim_mm": -0.02,
+  "fine_and_transition_bands": [],
+  "fine_band_unbacked_roads": [],
+  "fine_band_unbacked_statistics_requested": false,
+  "first_second_layer_stack": {
+    "1901": {
+      "fraction_over_first_layer": 0.9610836764869872,
+      "second_layer_centerline_outside_first_mm": 32.91001887754974,
+      "second_layer_model_bead_area_mm2": 3555.0323738299994
+    },
+    "1902": {
+      "fraction_over_first_layer": 0.9807322943981701,
+      "second_layer_centerline_outside_first_mm": 8.580536531640117,
+      "second_layer_model_bead_area_mm2": 1909.4478366096077
+    },
+    "1903": {
+      "fraction_over_first_layer": 0.9481631944416049,
+      "second_layer_centerline_outside_first_mm": 9.019210216003614,
+      "second_layer_model_bead_area_mm2": 1060.4391037772755
+    },
+    "1904": {
+      "fraction_over_first_layer": 0.9414464772458386,
+      "second_layer_centerline_outside_first_mm": 6.492026890227452,
+      "second_layer_model_bead_area_mm2": 721.2905813234468
+    },
+    "1905": {
+      "fraction_over_first_layer": 0.9147228488583412,
+      "second_layer_centerline_outside_first_mm": 5.224071965316862,
+      "second_layer_model_bead_area_mm2": 466.94072223242836
+    },
+    "1906": {
+      "fraction_over_first_layer": 0.9210875812255278,
+      "second_layer_centerline_outside_first_mm": 7.968414530767933,
+      "second_layer_model_bead_area_mm2": 498.0363037600779
+    },
+    "1907": {
+      "fraction_over_first_layer": 0.920932838706901,
+      "second_layer_centerline_outside_first_mm": 4.5909052956578105,
+      "second_layer_model_bead_area_mm2": 439.5668878669798
+    },
+    "1908": {
+      "fraction_over_first_layer": 0.9807137852082186,
+      "second_layer_centerline_outside_first_mm": 8.648915115473608,
+      "second_layer_model_bead_area_mm2": 1909.4149456238736
+    },
+    "1909": {
+      "fraction_over_first_layer": 0.8871881213083663,
+      "second_layer_centerline_outside_first_mm": 52.53914235568744,
+      "second_layer_model_bead_area_mm2": 475.6388349678805
+    },
+    "1910": {
+      "fraction_over_first_layer": 0.9601685825630379,
+      "second_layer_centerline_outside_first_mm": 1.4899532218313811,
+      "second_layer_model_bead_area_mm2": 301.29472158653533
+    },
+    "1911": {
+      "fraction_over_first_layer": 0.9579063212310407,
+      "second_layer_centerline_outside_first_mm": 2.557560302467667,
+      "second_layer_model_bead_area_mm2": 305.4830154267778
+    },
+    "1912": {
+      "fraction_over_first_layer": 0.9777151855144749,
+      "second_layer_centerline_outside_first_mm": 27.898789308287476,
+      "second_layer_model_bead_area_mm2": 1763.2302374823028
+    },
+    "1913": {
+      "fraction_over_first_layer": 0.9185099851900778,
+      "second_layer_centerline_outside_first_mm": 193.760254069353,
+      "second_layer_model_bead_area_mm2": 708.2901599487074
+    }
+  },
+  "gcode_md5_matches": true,
+  "layers": 269,
+  "minimum_bed_margin_mm": 20.361132499999997,
+  "pass": true,
+  "project_check": true,
+  "scope": "Commanded paths and bead envelopes from this archive. Support removal, surface finish, fit and strength are physical observations.",
+  "show_face_contacts": [],
+  "show_face_minimum_bead_clearance_mm": null,
+  "solid_host_deposition": [
+    {
+      "minimum_coverage": 0.9946878075745932,
+      "minimum_outline_coverage": 0.9948723651370253,
+      "name": "Pump flange retainer and screw seats",
+      "object": 1902,
+      "plate_bounds_mm": [
+        [
+          194.10347802734375,
+          31.515312744140623,
+          0.0009999999999994458
+        ],
+        [
+          215.10147802734375,
+          122.51331274414062,
+          13.798999237060546
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9993462843046562,
+          "infill_core_mm2": 1858.993974291599,
+          "outline_coverage": 0.9993475824527698,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.08742484781799735,
+          "stock_mm2": 1909.553107357439
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9946878075745932,
+          "infill_core_mm2": 566.8813817627037,
+          "outline_coverage": 0.9948723651370253,
+          "print_z_mm": 6.92,
+          "sampling_step_mm": 0.08742484781799735,
+          "stock_mm2": 618.5869804309436
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9987021276595744,
+          "infill_core_mm2": 718.4517775039997,
+          "outline_coverage": 0.9986852750809061,
+          "print_z_mm": 13.64,
+          "sampling_step_mm": 0.08742484781799735,
+          "stock_mm2": 755.7501251020796
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -45.499,
+          14.251,
+          195.52500207519532
+        ],
+        [
+          45.499,
+          28.048999237060546,
+          216.5230020751953
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9949528346446067,
+      "minimum_outline_coverage": 0.9950824128302074,
+      "name": "Pump flange retainer and screw seats",
+      "object": 1908,
+      "plate_bounds_mm": [
+        [
+          30.483116699218748,
+          219.05391748046875,
+          0.0009999999999994458
+        ],
+        [
+          121.48111669921875,
+          240.05191748046875,
+          13.798999237060546
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9993339500462535,
+          "infill_core_mm2": 1858.993974291599,
+          "outline_coverage": 0.9993355747678514,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.08742484781799735,
+          "stock_mm2": 1909.553107357439
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9949528346446067,
+          "infill_core_mm2": 566.3616506896157,
+          "outline_coverage": 0.9950824128302074,
+          "print_z_mm": 6.92,
+          "sampling_step_mm": 0.08742484781799735,
+          "stock_mm2": 618.5869804309436
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9987021276595744,
+          "infill_core_mm2": 718.4517775039997,
+          "outline_coverage": 0.9986852750809061,
+          "print_z_mm": 13.64,
+          "sampling_step_mm": 0.08742484781799735,
+          "stock_mm2": 755.7501251020796
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -45.499,
+          14.251,
+          195.52500207519532
+        ],
+        [
+          45.499,
+          28.048999237060546,
+          216.5230020751953
+        ]
+      ]
+    }
+  ],
+  "support_roads": 89835,
+  "support_topology": {
+    "1901": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    },
+    "1902": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    },
+    "1903": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    },
+    "1904": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    },
+    "1905": {
+      "bed_rooted_bodies": 1,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 1,
+      "interface_islands": 1,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": 20.64,
+      "shortest_labelled_build_up_mm": 20.64,
+      "support_bodies": 1
+    },
+    "1906": {
+      "bed_rooted_bodies": 1,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 6,
+      "interface_islands": 6,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": 29.76,
+      "shortest_labelled_build_up_mm": 29.76,
+      "support_bodies": 1
+    },
+    "1907": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    },
+    "1908": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    },
+    "1909": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    },
+    "1910": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    },
+    "1911": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    },
+    "1912": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    },
+    "1913": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    }
+  }
+}
