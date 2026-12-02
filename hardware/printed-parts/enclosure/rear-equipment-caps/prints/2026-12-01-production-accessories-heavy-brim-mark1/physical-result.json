@@ -1,0 +1,29 @@
+{
+  "job_id": "1511908184",
+  "printer": "Mark1",
+  "connection_key": "H2C",
+  "outcome": "FAILED",
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.0,
+  "emitted_z_trim_mm": -0.02,
+  "photos": [
+    "physical-result/01-front-right-overview.jpg",
+    "physical-result/02-front-left-display-cover.jpg",
+    "physical-result/03-pump-snap-cap-brim.jpg",
+    "physical-result/04-caps-and-retainer2-lift.jpg",
+    "physical-result/05-full-plate-elevated.jpg",
+    "physical-result/06-back-left-and-caps.jpg",
+    "physical-result/07-retainer2-liftoff.jpg",
+    "physical-result/08-pump-and-caps-top.jpg",
+    "physical-result/09-retainer2-liftoff-closeup.jpg"
+  ],
+  "failures": [
+    {
+      "part": "enclosure-pump-retainer-2",
+      "mode": "corner/end liftoff",
+      "detail": "Un-brimmed 91 mm rectangular bar positioned near the right bed edge (X=205..295) lifted ~2-3 mm off bare Textured PEI at its right end early in the print, prompting cancellation."
+    }
+  ],
+  "observation": "All seven parts carrying the compact 5.0 x 1.88 mm Coupon 8 separate-object heavy perimeter brims (display-cover, pump-snap-cap, meter-snap-cap, regulator-snap-cap, asse-snap-cap, pisco-snap-cap, elbow-cradle) printed completely flat with crisp 0.75 mm vertical collar trenches and unobstructed tree supports on asse-snap-cap and regulator-snap-cap. Only un-brimmed enclosure-pump-retainer-2 curled ~2-3 mm up at its right end near the right bed border. Follow-up adds compact Coupon 8 heavy brims to all remaining sharp-cornered un-brimmed parts (both pump retainers, collet-press with fork clearance bay, soda-bend-holder, and reservoir-b-fill-guide), leaving only the circular chamfered umbilical-organizer un-brimmed.",
+  "follow_up": "../2026-12-01-production-accessories-all-brim-mark1/print-plan.json"
+}

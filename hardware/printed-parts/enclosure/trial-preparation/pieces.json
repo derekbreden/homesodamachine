@@ -2341,7 +2341,34 @@
             "reason": "The pump-retainer pose: Y-end down leaves the screw openings sideways, with their short roofs bridged and the head seats clear."
           },
           "regions": "pump-retainer",
+          "features": [
+            {
+              "name": "Compact heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "width_mm": 5.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 1.88,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 35.0,
+              "corner_keep_mm": 12.0,
+              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, <=35 mm segments with 12 mm corner anchors) added after un-brimmed enclosure-pump-retainer-2 lifted ~2-3 mm at its right end on Mark1 job 1511908184."
+            }
+          ],
           "object_settings": {
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
             "wall_loops": {
               "value": "3",
               "reason": "The pump-retainer recipe: keep the saved perimeter stock around the pump flange bearing and screw seats."
@@ -2363,7 +2390,36 @@
         {
           "name": "reservoir-b-fill-guide",
           "stl": "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.stl",
+          "features": [
+            {
+              "name": "Compact heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "exterior_only": true,
+              "cavity_min_radius_mm": 0.5,
+              "width_mm": 5.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 1.88,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 24.0,
+              "corner_keep_mm": 8.0,
+              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth) anchoring the sharp-cornered outer curve and ends while keeping the inner concave arc clear."
+            }
+          ],
           "object_settings": {
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
             "wall_loops": {
               "value": "3",
               "reason": "The reservoir-b-fill-guide recipe: three Classic loops at each boundary of the selected holder wall."
@@ -2385,7 +2441,36 @@
         {
           "name": "soda-bend-holder",
           "stl": "hardware/printed-parts/soda-bend-holder/soda-bend-holder.stl",
+          "features": [
+            {
+              "name": "Compact heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "exterior_only": true,
+              "cavity_min_radius_mm": 1.0,
+              "width_mm": 5.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 1.88,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 24.0,
+              "corner_keep_mm": 8.0,
+              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth) anchoring the 100%-solid 6-wall outer arc and sharp ends while keeping the inner concave arc clear."
+            }
+          ],
           "object_settings": {
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
             "wall_loops": {
               "value": "6",
               "reason": "The soda-bend-holder recipe: the accepted Mark1 article of these exact bytes printed six walls (future/tube-bend-holder-exploration, D-26)."
@@ -2492,6 +2577,33 @@
         {
           "name": "collet-press",
           "stl": "hardware/printed-parts/collet-press/collet-press.stl",
+          "features": [
+            {
+              "name": "Compact heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "width_mm": 5.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 1.88,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 35.0,
+              "corner_keep_mm": 12.0,
+              "exclude_boxes_print_mm": [
+                [
+                  36.8,
+                  -16.0,
+                  46.0,
+                  16.0
+                ]
+              ],
+              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, <=35 mm segments with 12 mm corner anchors) anchoring the 88 mm 100%-solid sharp-cornered handle while excluding X>=36.8 mm so the rising fork ramp stays completely unobstructed."
+            }
+          ],
           "object_settings": {
             "wall_loops": {
               "value": "6",
@@ -2511,7 +2623,11 @@
             },
             "brim_type": {
               "value": "no_brim",
-              "reason": "The full underside of the handle bears on the plate."
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
             },
             "overhang_1_4_speed": {
               "value": "0,0,0,0,0",
@@ -2525,14 +2641,14 @@
         }
       ],
       "pose_reason": "The caps stand on an axial end, the display cover lies on its flat back with the counterbores up, the pump retainers stand on their Y-minus end, the fill guide and soda bend holder lie on their D backs, the elbow cradle lies on its flat fore face with the elbow mouth up, the umbilical organizer stands with its passages vertical and the collet press rests on its flat handle.",
-      "spacing_mm": 10,
+      "spacing_mm": 8,
       "plate_border_mm": 22.0,
       "plate_offset_mm": {
         "value": [
           0.0,
-          -16.0
+          -15.0
         ],
-        "reason": "Hold the brimmed 4-row group toward the front (>= 22 mm front margin) so the back middle of the bed stays clear for smooth timelapse snapshots and every model and brim bead stays inside the 22 mm border."
+        "reason": "Hold the 4-row brimmed group at >= 22 mm front margin so the prime tower fits cleanly behind Row 4 at the far back left inside the 22 mm border while keeping the back middle clear for smooth timelapse snapshots."
       },
       "settings": {
         "overhang_2_4_speed": {
@@ -2587,13 +2703,13 @@
           "value": [
             "30"
           ],
-          "reason": "The tower stands at the back left beside Row 4, clear of every part, brim and back-middle timelapse zone, inside the 22 mm bed border."
+          "reason": "The tower stands at the far back left behind Row 4, clear of every part, brim and back-middle timelapse zone, inside the 22 mm bed border."
         },
         "wipe_tower_y": {
           "value": [
-            "245"
+            "278"
           ],
-          "reason": "The tower stands at the back left beside Row 4, clear of every part, brim and back-middle timelapse zone, inside the 22 mm bed border."
+          "reason": "The tower stands at the far back left behind Row 4, clear of every part, brim and back-middle timelapse zone, inside the 22 mm bed border."
         }
       }
     },
