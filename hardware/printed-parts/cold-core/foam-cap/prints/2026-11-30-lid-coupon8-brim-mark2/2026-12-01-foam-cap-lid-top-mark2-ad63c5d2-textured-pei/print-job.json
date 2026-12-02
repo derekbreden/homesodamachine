@@ -1,0 +1,35 @@
+{
+  "purpose": "Print the production cold-core equipment lid (HSM-0020, carrying the accepted F2 flavor_a corbel clip, F4 flavor_b plinth clip, F3b lowered buttressed level-wire hook, F3a stacked PET-sleeved J1/J2 manifold cradle, all 25 solid zig-zag modifiers, watershed eaves/gutters, west pocket drain, and raised top-open B-fill U-groove) on Mark2 bare Textured PEI Plate (no glue) using Coupon 8's separate-object 2-layer discrete snap-teeth heavy perimeter brim, +0.04 mm Z trim (G29.1 Z0.02), 0 supports, and 0% fan through Z<=13.40 mm.",
+  "printer": "Mark2",
+  "printer_task_id": "1513185591",
+  "submitted_name": "2026-12-01-foam-cap-lid-top-mark2-ad63c5d2-textured-pei.gcode.3mf",
+  "accepted_at": "2026-12-02T07:08:35+00:00",
+  "previous_job_id": "1512931993",
+  "firmware_state_at_launch": "RUNNING",
+  "firmware_total_layers": 224,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [],
+  "launch_receipt": ".cache/printer-control/Mark2-1513185591-launch.json",
+  "print_plan": "../print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "bed_type": "Textured PEI Plate (bare, no glue — Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim)",
+  "requested_z_trim_mm": 0.04,
+  "emitted_z_trim_commands_mm": [
+    0.0,
+    0.02
+  ],
+  "reported_left_external_spool": {
+    "colour": "161616",
+    "type": "PET-CF"
+  },
+  "source_stl": "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl",
+  "archive": "2026-12-01-foam-cap-lid-top-mark2-ad63c5d2-textured-pei.gcode.3mf",
+  "archive_sha256": "46e970c276562da60071bc76e6c342f386250a6e0008767cde2d32443097cd2a",
+  "gcode_sha256": "b64741066f2a1b0aac9ed0f10248ac295c44e55b82f57c1d262779688cfa1f2e"
+}

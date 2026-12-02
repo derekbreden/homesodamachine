@@ -7086,6 +7086,12 @@
       "bytes": 90175,
       "sha256": "2199a1c17321672ff2437b27071661561aad54a1ddf2ddb612ae039b6316f1ed"
     },
+    "c3e716f2a4e5ba564160ef859ae41d7040ca1d08": {
+      "archive": "funnel-frame-mark2-be1c128ad77c0c87.zip",
+      "bytes": 815003,
+      "offset": 74,
+      "sha256": "39f698de55c470c68f5ad5b023eff02250c0f533820534547163c1cfdd16fb01"
+    },
     "c42edec7622846256b27b7de8a6b1210aba2061a": {
       "archive": "legacy-print-4-5a0bc4e99ad5423d.zip",
       "offset": 867164370,
@@ -8652,6 +8658,12 @@
       "bytes": 1550190,
       "sha256": "dcae24539a35ff3d53476e70b378ee2a3eb08a7e7837b6b642eb3a2e8824f911"
     },
+    "f288d6432e73023288f1d7578aef3c4e5fb7c2ce": {
+      "archive": "funnel-frame-mark2-be1c128ad77c0c87.zip",
+      "bytes": 14986522,
+      "offset": 815151,
+      "sha256": "9b2f0ff68fbd68508bafc98bdd5fe6698e405e5a54a9610298541b7c883ef082"
+    },
     "f2a272d9e52dea5e8495380486f29b8196374186": {
       "archive": "cold-core-equipment-lid-mark2-f8a7ff5e58d1d8fb.zip",
       "bytes": 988830,
@@ -9809,6 +9821,8 @@
     "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-11-24-funnel-frame-mark2-9e91e15f-textured-pei/2026-11-24-funnel-frame-mark2-9e91e15f-textured-pei.3mf": "e399abb7e436b3ca7608f1b7aa4bea200e5a3657",
     "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-11-24-funnel-frame-mark2-9e91e15f-textured-pei/2026-11-24-funnel-frame-mark2-9e91e15f-textured-pei.gcode.3mf": "2a7950eb69f71829d34bb312c1b5c2c00343c4f8",
     "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-01-funnel-frame-mark2-06154485-textured-pei/2026-12-01-funnel-frame-mark2-06154485-textured-pei.3mf": "b294147b7b2d1258e53002a83fc805d0b645d8cc",
-    "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-01-funnel-frame-mark2-06154485-textured-pei/2026-12-01-funnel-frame-mark2-06154485-textured-pei.gcode.3mf": "42d90e5f397e71f703fe5b77f0d1b7f8af654732"
+    "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-01-funnel-frame-mark2-06154485-textured-pei/2026-12-01-funnel-frame-mark2-06154485-textured-pei.gcode.3mf": "42d90e5f397e71f703fe5b77f0d1b7f8af654732",
+    "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-02-funnel-frame-mark2-06154485-textured-pei/2026-12-02-funnel-frame-mark2-06154485-textured-pei.3mf": "c3e716f2a4e5ba564160ef859ae41d7040ca1d08",
+    "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-02-funnel-frame-mark2-06154485-textured-pei/2026-12-02-funnel-frame-mark2-06154485-textured-pei.gcode.3mf": "f288d6432e73023288f1d7578aef3c4e5fb7c2ce"
   }
 }

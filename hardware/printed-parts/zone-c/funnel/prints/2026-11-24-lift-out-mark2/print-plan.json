@@ -5,8 +5,8 @@
   "printer": "Mark2",
   "connection_key": "Mark2",
   "status": "prepared",
-  "prepared_utc": "2026-12-02T05:46:02+00:00",
-  "source_revision": "2530e78ad2995f782bf1485ddb20a2253ca99e4f",
+  "prepared_utc": "2026-12-02T07:17:57+00:00",
+  "source_revision": "ee10d92550c22d1358361ad5b82ee90ab943d72f",
   "material": "Polymaker Fiberon PET-GF15, black",
   "nozzle": {
     "diameter_mm": 0.4,
@@ -24,7 +24,7 @@
     0.02
   ],
   "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
-  "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
+  "recipe_sha256": "39e12f2dcec4c20168ca00e3028d379512f10a8eee621f6d0bf7db64c694fc6b",
   "profile": "hardware/printed-parts/petgf.profile.json",
   "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
   "source_stl": "hardware/printed-parts/zone-c/funnel/funnel-frame.stl",
@@ -33,19 +33,19 @@
   "source_fine_archive_sha256": "124b39b7ad92b5d6f390a0ba3e0db1ab75db994a74c0410b8653f308f6ca38a2",
   "print_regions": "hardware/printed-parts/zone-c/funnel/funnel-frame-solid-regions.json",
   "print_regions_sha256": "0c68e5c1927d3058daeef644761a30daebcf5e9fc289572d2da02bbd7d480a50",
-  "archive": "2026-12-01-funnel-frame-mark2-06154485-textured-pei/2026-12-01-funnel-frame-mark2-06154485-textured-pei.gcode.3mf",
-  "archive_sha256": "72d11ed4394b9fae6eaf00b311b14e632f35d8fdb0ce45cfb90bdb3e47eaba80",
-  "gcode_sha256": "9fcae108ff2471e8b5a92ce927f0d044864b2b4d05f7e6991e91dd34f29239df",
-  "project": "2026-12-01-funnel-frame-mark2-06154485-textured-pei/2026-12-01-funnel-frame-mark2-06154485-textured-pei.3mf",
-  "project_sha256": "54abbaaa26ec97673a9b6665e37935a0d4f54653a422e3748595736a27e0e1bc",
-  "preparation": "2026-12-01-funnel-frame-mark2-06154485-textured-pei/preparation.json",
-  "native_review": "2026-12-01-funnel-frame-mark2-06154485-textured-pei/review.json",
+  "archive": "2026-12-02-funnel-frame-mark2-06154485-textured-pei/2026-12-02-funnel-frame-mark2-06154485-textured-pei.gcode.3mf",
+  "archive_sha256": "9b2f0ff68fbd68508bafc98bdd5fe6698e405e5a54a9610298541b7c883ef082",
+  "gcode_sha256": "c77472af644e57d9adda70b7b8d36493c5409ab2289e2d03c817ea2093a2d328",
+  "project": "2026-12-02-funnel-frame-mark2-06154485-textured-pei/2026-12-02-funnel-frame-mark2-06154485-textured-pei.3mf",
+  "project_sha256": "39f698de55c470c68f5ad5b023eff02250c0f533820534547163c1cfdd16fb01",
+  "preparation": "2026-12-02-funnel-frame-mark2-06154485-textured-pei/preparation.json",
+  "native_review": "2026-12-02-funnel-frame-mark2-06154485-textured-pei/review.json",
   "support_audits": [
-    "2026-12-01-funnel-frame-mark2-06154485-textured-pei/support-audit-1901.json"
+    "2026-12-02-funnel-frame-mark2-06154485-textured-pei/support-audit-1901.json"
   ],
   "layers": 230,
-  "estimated_seconds": 40063.41605576115,
-  "minimum_bead_bed_margin_mm": 61.737554999999986,
+  "estimated_seconds": 41943.36918076115,
+  "minimum_bead_bed_margin_mm": 61.63420500000001,
   "native_slicer_warnings": [],
   "project_source_mesh_checks": [
     {
@@ -78,7 +78,7 @@
       "vertices": 28288
     }
   ],
-  "replay_sha256": "f43c23722d927f250c1a434f7fc3d14fff692b9128ecb5613a3af52052a10a1d",
-  "replay": "print-playbacks/f43c23722d927f250c1a434f7fc3d14fff692b9128ecb5613a3af52052a10a1d.json.gz",
-  "replaced_replay_sha256": "f0d9f1afbd69782292c03f5f3eb9f63fed101eece0c341b89cfd438e226f77e3"
+  "replay_sha256": "56148d4b12f0fc6ab3f2ef171fe395061b78bb8423305b14c516e64546d16d6b",
+  "replay": "print-playbacks/56148d4b12f0fc6ab3f2ef171fe395061b78bb8423305b14c516e64546d16d6b.json.gz",
+  "replaced_replay_sha256": "f43c23722d927f250c1a434f7fc3d14fff692b9128ecb5613a3af52052a10a1d"
 }

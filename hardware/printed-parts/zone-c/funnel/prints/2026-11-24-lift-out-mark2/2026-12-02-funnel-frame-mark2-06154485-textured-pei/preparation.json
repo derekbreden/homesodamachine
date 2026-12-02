@@ -1,29 +1,29 @@
 {
-  "archive": "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-01-funnel-frame-mark2-06154485-textured-pei/2026-12-01-funnel-frame-mark2-06154485-textured-pei.gcode.3mf",
-  "archive_sha256": "72d11ed4394b9fae6eaf00b311b14e632f35d8fdb0ce45cfb90bdb3e47eaba80",
+  "archive": "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-02-funnel-frame-mark2-06154485-textured-pei/2026-12-02-funnel-frame-mark2-06154485-textured-pei.gcode.3mf",
+  "archive_sha256": "9b2f0ff68fbd68508bafc98bdd5fe6698e405e5a54a9610298541b7c883ef082",
   "bed_type": "Textured PEI Plate",
   "brim_allowance_mm": 0.0,
   "connection_key": "Mark2",
   "cooling_recovery": {
     "added_commanded_motion_seconds": 1394.7363682611433,
-    "archive_sha256": "72d11ed4394b9fae6eaf00b311b14e632f35d8fdb0ce45cfb90bdb3e47eaba80",
+    "archive_sha256": "9b2f0ff68fbd68508bafc98bdd5fe6698e405e5a54a9610298541b7c883ef082",
     "changed": true,
     "estimate_scope": "Native estimate plus the added constant-feed motion time; acceleration and fan spin-up are not simulated.",
-    "input_archive_sha256": "9892aed53bdd7e4685860da1de466fff1ad6df98d1164cd1e35ba9625853d005",
+    "input_archive_sha256": "3a4186b3e86af39fdc413cd638f5d8fd3cb8567bda022a492067c66bf3c5161f",
     "members": [
       {
         "added_commanded_motion_seconds": 1394.7363682611433,
         "changed": true,
-        "input_gcode_sha256": "c867bb6105cc44cb613d6016e17c4441ddd07e0d12f481735f202d37da6ed2ae",
+        "input_gcode_sha256": "686c4972e05566487a8499bb8015280d1bcf85fa4ea6547bbe72a590e874d2fd",
         "internal_bridges_suppressed": [
-          34143,
-          106795.12220169851,
-          4983.772369412427
+          35647,
+          111511.87518287927,
+          5203.887508534174
         ],
         "member": "Metadata/plate_1.gcode",
         "native_cooled_seed_moves": 2137,
-        "ordinary_model_moves": 1502010,
-        "output_gcode_sha256": "9fcae108ff2471e8b5a92ce927f0d044864b2b4d05f7e6991e91dd34f29239df",
+        "ordinary_model_moves": 1523168,
+        "output_gcode_sha256": "c77472af644e57d9adda70b7b8d36493c5409ab2289e2d03c817ea2093a2d328",
         "petgf_slots": [
           0
         ],
@@ -83,8 +83,8 @@
     ]
   },
   "emitted_textured_trim_mm": 0.02,
-  "estimated_seconds": 40063.41605576115,
-  "gcode_sha256": "9fcae108ff2471e8b5a92ce927f0d044864b2b4d05f7e6991e91dd34f29239df",
+  "estimated_seconds": 41943.36918076115,
+  "gcode_sha256": "c77472af644e57d9adda70b7b8d36493c5409ab2289e2d03c817ea2093a2d328",
   "material": "Polymaker Fiberon PET-GF15, black",
   "nozzle": {
     "diameter_mm": 0.4,
@@ -123,8 +123,122 @@
         "nonmanifold_edges": 0
       },
       "facets": 56600,
-      "features": [],
+      "features": [
+        {
+          "collar_gap_mm": 2.3,
+          "collar_height_mm": 3.08,
+          "contact_gap_mm": 0.06,
+          "contact_layers": 2,
+          "corner_keep_mm": 20.0,
+          "exclude_boxes_print_mm": [
+            [
+              -103.0,
+              -83.0,
+              -85.5,
+              -63.0
+            ],
+            [
+              -103.0,
+              -43.0,
+              -85.5,
+              -23.0
+            ],
+            [
+              -103.0,
+              -1.0,
+              -85.5,
+              19.0
+            ],
+            [
+              -103.0,
+              40.5,
+              -85.5,
+              60.0
+            ],
+            [
+              85.5,
+              -89.0,
+              103.0,
+              -70.0
+            ],
+            [
+              85.5,
+              -58.5,
+              103.0,
+              -38.5
+            ],
+            [
+              85.5,
+              -16.5,
+              103.0,
+              6.0
+            ],
+            [
+              85.5,
+              35.0,
+              103.0,
+              55.0
+            ]
+          ],
+          "kind": "heavy_perimeter_brim",
+          "max_segment_mm": 40.0,
+          "name": "Heavy snap-off perimeter brim",
+          "part_elephant_foot_mm": 0.12,
+          "reason": "Separate-object two-layer (0.44 mm) discrete snap-teeth heavy perimeter brim (Coupon 8 recipe from Mark2 job 1508445023 and cold-core lid job 1508822033) anchoring the 175.5 x 131.6 mm sharp-cornered bed footprint on bare Textured PEI while keeping eight explicit bare-bed landing pads clear for the east/west flange tree trunks. collar_gap_mm = 2.30 clears the 30-degree front and rear lower corbels by +0.52 mm through the full 3.08 mm collar height; contact_gap_mm = 0.06 with part_elephant_foot_mm = 0.12 (over elefant_foot_compensation = 0) gives -0.060 mm L1 / +0.060 mm L2 tooth contact on the vertical east/west flanks and -0.118 mm L1 / -0.125 mm L2 bite on the 30-degree front/rear corbels.",
+          "separate_object": true,
+          "slot_width_mm": 1.4,
+          "tooth_pitch_mm": 5.5,
+          "tooth_width_mm": 1.8,
+          "width_mm": 10.0
+        }
+      ],
       "fins": [],
+      "heavy_perimeter_brim": {
+        "bounds_print_mm": [
+          [
+            -97.75,
+            -80.95428466796875,
+            0.0
+          ],
+          [
+            97.75,
+            70.654296875,
+            3.080000000074506
+          ]
+        ],
+        "brim_bed_margin_mm": 64.75,
+        "collar_gap_mm": 2.3,
+        "collar_height_mm": 3.08,
+        "contact_gap_mm": 0.06,
+        "contact_height_mm": 0.46,
+        "contact_layers": 2,
+        "exterior_only": false,
+        "name": "Heavy snap-off perimeter brim",
+        "outline_vertices": 4,
+        "part_elephant_foot_mm": 0.12,
+        "plate_bounds_mm": [
+          [
+            64.75,
+            79.04571533203125,
+            0.0
+          ],
+          [
+            260.25,
+            230.654296875,
+            3.080000000074506
+          ]
+        ],
+        "reason": "Separate-object two-layer (0.44 mm) discrete snap-teeth heavy perimeter brim (Coupon 8 recipe from Mark2 job 1508445023 and cold-core lid job 1508822033) anchoring the 175.5 x 131.6 mm sharp-cornered bed footprint on bare Textured PEI while keeping eight explicit bare-bed landing pads clear for the east/west flange tree trunks. collar_gap_mm = 2.30 clears the 30-degree front and rear lower corbels by +0.52 mm through the full 3.08 mm collar height; contact_gap_mm = 0.06 with part_elephant_foot_mm = 0.12 (over elefant_foot_compensation = 0) gives -0.060 mm L1 / +0.060 mm L2 tooth contact on the vertical east/west flanks and -0.118 mm L1 / -0.125 mm L2 bite on the 30-degree front/rear corbels.",
+        "relief_slots": 14,
+        "segments": 19,
+        "separate_object": true,
+        "slot_width_mm": 1.4,
+        "tier1_inner_offset_mm": -0.06,
+        "tooth_pitch_mm": 5.5,
+        "tooth_width_mm": 1.8,
+        "upper_inner_offset_mm": 0.06,
+        "width_mm": 10.0
+      },
       "identify_id": 1901,
       "model_bed_margin_mm": 64.25,
       "modifiers": [
@@ -248,7 +362,7 @@
   "piece": "funnel-frame",
   "plate_border_mm": 20.0,
   "plate_offset_mm": null,
-  "prepared_utc": "2026-12-02T05:46:02+00:00",
+  "prepared_utc": "2026-12-02T07:17:57+00:00",
   "printer": "Mark2",
   "profile": "hardware/printed-parts/petgf.profile.json",
   "profile_changes": {
@@ -277,8 +391,8 @@
     }
   },
   "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
-  "project": "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-01-funnel-frame-mark2-06154485-textured-pei/2026-12-01-funnel-frame-mark2-06154485-textured-pei.3mf",
-  "project_sha256": "54abbaaa26ec97673a9b6665e37935a0d4f54653a422e3748595736a27e0e1bc",
+  "project": "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-02-funnel-frame-mark2-06154485-textured-pei/2026-12-02-funnel-frame-mark2-06154485-textured-pei.3mf",
+  "project_sha256": "39f698de55c470c68f5ad5b023eff02250c0f533820534547163c1cfdd16fb01",
   "requested_z_trim_mm": 0.04,
   "settings_changes": {
     "bridge_angle": {
@@ -288,12 +402,12 @@
     },
     "brim_type": {
       "from": "auto_brim",
-      "reason": "The 2026-10-05 Mark2 frame recipe, whose article fit the 2026-10-07 build.",
+      "reason": "Replaced by the custom segmented heavy snap-off perimeter brim feature.",
       "to": "no_brim"
     },
     "brim_width": {
       "from": "5",
-      "reason": "The 2026-10-05 Mark2 frame recipe, whose article fit the 2026-10-07 build.",
+      "reason": "No slicer auto-brim outside the custom heavy snap-off perimeter brim.",
       "to": "0"
     },
     "curr_bed_type": {
@@ -353,13 +467,14 @@
     }
   },
   "settings_sha256": "1f3ac0b8d334f5494d46bd858c632129d67f94d213aedc43ed05c4201bfc182e",
-  "show_faces": "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-01-funnel-frame-mark2-06154485-textured-pei/show-faces.npz",
+  "show_faces": "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-02-funnel-frame-mark2-06154485-textured-pei/show-faces.npz",
   "sliced": true,
   "slicer_warnings": [],
   "spec": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
-  "spec_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
+  "spec_sha256": "39e12f2dcec4c20168ca00e3028d379512f10a8eee621f6d0bf7db64c694fc6b",
   "submitted": false,
   "tool_sha256": {
+    "hardware/printed-parts/enclosure/trial-preparation/heavy_brim.rs": "100b6cd52085431b1e3450b8b66e74953390cae5c1e778afe8ff8e672d360887",
     "hardware/printed-parts/enclosure/trial-preparation/prepare.rs": "7b6ccb328a4137a1d3919c5fe8e9d5de600ea72d4bddf28c8e778bbf701d6795",
     "tools/hsm/print-prep/src/approaches.rs": "5bf7b4ba8fdbf626534a9f95d048f34cd06b15e9b8eb078d498cec468fccbe29",
     "tools/hsm/print-prep/src/audit.rs": "fd3baaabf50277261cdb4e4e472dbd242e7ce8199beb40b9b2a8f4dd8091220d",

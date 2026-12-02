@@ -1,0 +1,39 @@
+{
+  "reported_date": "2026-12-02",
+  "reported_by": "Derek",
+  "scope": "f7-mq6-cradle (1 of 5 pieces on plate; f3a-manifold-cradle and f5 wall cable hooks not yet tested in C044)",
+  "outcome": "FAILED_FIT_MQ6_REFERENCE_MISMATCH",
+  "original_quote": "So, unfortunately, we had not scanned the MQ6 ahead of time for you there or MX6 or whatever this thing is called. So it's not surprising that there's not really a way this is actually going to fit into here. The distance is just about right here for this to fit in a little bit into this, as you can see here, but it's not going to go any further than that because it's going to hit right there. And these would obviously need to be bent too. So, if you need me to scan it, then you need me to scan it. But it sure would be nice if, from this video alone, you were able to get what you need to have a pretty good model, right? Like, surely, there's some still shots somewhere in here that give you sufficient information between them. One would think, good luck.",
+  "observation": "Bench fit test of the received ACEIRMC / Flying-Fish MQ-6 module (HSM-0039, B0978JSCZ8) in f7-mq6-cradle (Mark 2 job 1512931993). Card slot width matches the 1.6 mm FR-4 PCB cleanly so the leading corner enters, but insertion stops immediately because hardware/reference/mq6-gas-sensor/model.rs omitted four real features of the received Flying-Fish breakout board: (1) all discrete electronics sit on the back (+X) face — six unclipped steel sensor pins protrude ~6.1 mm off the back face, a blue 3362P trimmer potentiometer (~6.8 x 6.8 mm, ~5.9 mm tall) sits near the header-end VCC corner, plus an LM393 SOIC-8 (~1.8 mm tall), two LEDs and SMD resistors — slamming directly into the 5.0 mm fore card-guide pier; (2) the Ø19 mm chrome sensor base collar is NOT centered lengthwise (it sits ~12.8 mm from the non-header edge / ~19.2 mm from the header edge, leaving only ~3.0–3.3 mm bare PCB at the aft end vs ~9.5–9.7 mm at the header end), colliding with the 5.0 mm aft card-guide grip; (3) the 4-pin 2.54 mm header (AO/DO/GND/VCC) is a right-angle header mounted on the back face whose pins bend 90 degrees (~4.5 mm off the back face) and exit straight forward (~5.5–6.0 mm past the PCB edge, along -Y) instead of straight east (+X), blocked by the closed 5.0 mm fore end wall; (4) the PCB has four Ø3.0 mm corner mounting holes (contrary to existing docs claiming no mounting holes). Calibrated pixel metrology from C044 orthographic 1080p stills (two independent scale references at t=29s agreeing within 0.16%: 7.62 mm 4-pin pitch = 24.74 px/mm and 22.00 mm cradle pier gap = 24.70 px/mm; plus level edge-on profiles at t=64.5s, 72.5s, 80.5s) is sufficient to rebuild hardware/reference/mq6-gas-sensor/model.rs and redesign enclosure-front-bottom's west_cradle without a 3D scan. Live assembly ray checks confirm +12.7 mm east clearance from the PCB back face (X = -81.9) to the compressor (X = -69.1) — leaving +6.5 mm clear past the 6.1 mm sensor pins and +7.8 mm past the 3362 pot — and +24.0 mm fore clearance (-Y from Y = 38.3 to front wall Y = 14.0) directly facing wire-J11-* (Y = 23.2..35.2), so zero pins need to be bent or clipped once the fore wall opens and the pier grips clear the collar and pot.",
+  "measured_flying_fish_mq6_mm": {
+    "calibration": "t=29.0s: 24.74 px/mm (3 x 2.54 mm header pitch) vs 24.70 px/mm (22.00 mm f7-mq6-cradle pier gap); t=80.5s level profile: 23.88 px/mm (32.0 mm PCB length, 1.51 mm measured vs 1.60 mm nominal FR-4)",
+    "pcb_length_mm": 32.0,
+    "pcb_width_mm": 20.0,
+    "pcb_thickness_mm": 1.6,
+    "corner_mounting_holes": "4x approx Ø3.0 mm, one in each corner",
+    "sensor_collar_od_mm": 19.0,
+    "sensor_height_above_pcb_mm": 14.0,
+    "sensor_center_from_non_header_end_mm": 12.8,
+    "bare_pcb_past_collar_non_header_end_mm": 3.3,
+    "bare_pcb_past_collar_header_end_mm": 9.7,
+    "back_sensor_pins_protrusion_mm": 6.1,
+    "back_3362_pot_footprint_mm": [6.8, 6.8],
+    "back_3362_pot_height_mm": 5.9,
+    "back_3362_pot_from_header_edge_mm": [4.5, 11.5],
+    "back_lm393_height_mm": 1.8,
+    "header_type": "4-pin 2.54 mm right-angle male (AO, DO, GND, VCC) mounted on back face",
+    "header_pin_bend_height_above_back_mm": 4.5,
+    "header_pin_extension_past_pcb_edge_mm": 6.0
+  },
+  "printer": "Mark2",
+  "printer_task_id": "1512931993",
+  "launch_record": "print-job.json",
+  "source_video": {
+    "camera_path": "/ccapi/ver140/contents/card1/XFVC/REEL_0001/A_0001C044A261202_014717DE_CANON.MP4",
+    "archive_path": "~/Canon-R50V/2026-12-02/A_0001C044A261202_014717DE_CANON.MP4",
+    "filename": "A_0001C044A261202_014717DE_CANON.MP4",
+    "bytes": 383375080,
+    "sha256": "7d7903b0baad9efca86629e4557dd70b651e8e690e3576ca657979fa88c99745",
+    "duration_seconds": 85.92
+  }
+}

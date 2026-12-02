@@ -1,22 +1,22 @@
 {
-  "archive": "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-01-funnel-frame-mark2-06154485-textured-pei/2026-12-01-funnel-frame-mark2-06154485-textured-pei.gcode.3mf",
-  "archive_sha256": "72d11ed4394b9fae6eaf00b311b14e632f35d8fdb0ce45cfb90bdb3e47eaba80",
+  "archive": "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-02-funnel-frame-mark2-06154485-textured-pei/2026-12-02-funnel-frame-mark2-06154485-textured-pei.gcode.3mf",
+  "archive_sha256": "9b2f0ff68fbd68508bafc98bdd5fe6698e405e5a54a9610298541b7c883ef082",
   "bead_envelope_plate_mm": [
     [
-      61.819555,
+      61.716205,
       68.040718
     ],
     [
-      263.262445,
-      256.335445
+      263.365795,
+      256.43879499999997
     ]
   ],
   "bed_border_mm": 20.0,
   "bed_margins_mm": {
-    "back": 63.66455500000001,
+    "back": 63.56120500000003,
     "front": 68.040718,
-    "left": 61.819555,
-    "right": 61.737554999999986
+    "left": 61.716205,
+    "right": 61.63420500000001
   },
   "checks": {
     "archive": true,
@@ -43,7 +43,7 @@
   },
   "gcode_md5_matches": true,
   "layers": 230,
-  "minimum_bed_margin_mm": 61.737554999999986,
+  "minimum_bed_margin_mm": 61.63420500000001,
   "pass": true,
   "project_check": true,
   "scope": "Commanded paths and bead envelopes from this archive. Support removal, surface finish, fit and strength are physical observations.",

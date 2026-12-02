@@ -565,12 +565,12 @@
     "title": "Flavor-fill funnel frame · Mark2 print plan",
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "funnel-frame",
-    "project_sha256": "54abbaaa26ec97673a9b6665e37935a0d4f54653a422e3748595736a27e0e1bc",
-    "archive_sha256": "72d11ed4394b9fae6eaf00b311b14e632f35d8fdb0ce45cfb90bdb3e47eaba80",
-    "gcode_sha256": "9fcae108ff2471e8b5a92ce927f0d044864b2b4d05f7e6991e91dd34f29239df",
+    "project_sha256": "39f698de55c470c68f5ad5b023eff02250c0f533820534547163c1cfdd16fb01",
+    "archive_sha256": "9b2f0ff68fbd68508bafc98bdd5fe6698e405e5a54a9610298541b7c883ef082",
+    "gcode_sha256": "c77472af644e57d9adda70b7b8d36493c5409ab2289e2d03c817ea2093a2d328",
     "kind": "plan",
-    "sha256": "f43c23722d927f250c1a434f7fc3d14fff692b9128ecb5613a3af52052a10a1d",
-    "slice": "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-01-funnel-frame-mark2-06154485-textured-pei/2026-12-01-funnel-frame-mark2-06154485-textured-pei.gcode.3mf",
+    "sha256": "56148d4b12f0fc6ab3f2ef171fe395061b78bb8423305b14c516e64546d16d6b",
+    "slice": "hardware/printed-parts/zone-c/funnel/prints/2026-11-24-lift-out-mark2/2026-12-02-funnel-frame-mark2-06154485-textured-pei/2026-12-02-funnel-frame-mark2-06154485-textured-pei.gcode.3mf",
     "plate": 1,
     "layers": 230,
     "process": {
@@ -590,8 +590,8 @@
       "First-layer trim": "+0.04 mm over the plate preset"
     },
     "model_sha256": "d31cc33f11339cade5d90377819d8cdc29ed1bdb739ebbb200aa5c30efba32c9",
-    "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
-    "recipe_commit": "2530e78ad2995f782bf1485ddb20a2253ca99e4f"
+    "recipe_sha256": "39e12f2dcec4c20168ca00e3028d379512f10a8eee621f6d0bf7db64c694fc6b",
+    "recipe_commit": "ee10d92550c22d1358361ad5b82ee90ab943d72f"
   },
   "HSM-0073": {
     "title": "PET-GF accessory plate · Mark1 print plan",

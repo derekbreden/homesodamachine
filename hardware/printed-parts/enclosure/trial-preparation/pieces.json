@@ -463,11 +463,11 @@
         },
         "brim_type": {
           "value": "no_brim",
-          "reason": "The 2026-10-05 Mark2 frame recipe, whose article fit the 2026-10-07 build."
+          "reason": "Replaced by the custom segmented heavy snap-off perimeter brim feature."
         },
         "brim_width": {
           "value": "0",
-          "reason": "The 2026-10-05 Mark2 frame recipe, whose article fit the 2026-10-07 build."
+          "reason": "No slicer auto-brim outside the custom heavy snap-off perimeter brim."
         },
         "support_object_xy_distance": {
           "value": "0.5",
@@ -482,7 +482,76 @@
         {
           "stl": "hardware/printed-parts/zone-c/funnel/funnel-frame.stl",
           "regions": "funnel-frame",
-          "regions_file": "hardware/printed-parts/zone-c/funnel/funnel-frame-solid-regions.json"
+          "regions_file": "hardware/printed-parts/zone-c/funnel/funnel-frame-solid-regions.json",
+          "features": [
+            {
+              "name": "Heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "width_mm": 10.0,
+              "collar_gap_mm": 2.3,
+              "collar_height_mm": 3.08,
+              "contact_layers": 2,
+              "contact_gap_mm": 0.06,
+              "part_elephant_foot_mm": 0.12,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 40.0,
+              "corner_keep_mm": 20.0,
+              "exclude_boxes_print_mm": [
+                [
+                  -103.0,
+                  -83.0,
+                  -85.5,
+                  -63.0
+                ],
+                [
+                  -103.0,
+                  -43.0,
+                  -85.5,
+                  -23.0
+                ],
+                [
+                  -103.0,
+                  -1.0,
+                  -85.5,
+                  19.0
+                ],
+                [
+                  -103.0,
+                  40.5,
+                  -85.5,
+                  60.0
+                ],
+                [
+                  85.5,
+                  -89.0,
+                  103.0,
+                  -70.0
+                ],
+                [
+                  85.5,
+                  -58.5,
+                  103.0,
+                  -38.5
+                ],
+                [
+                  85.5,
+                  -16.5,
+                  103.0,
+                  6.0
+                ],
+                [
+                  85.5,
+                  35.0,
+                  103.0,
+                  55.0
+                ]
+              ],
+              "reason": "Separate-object two-layer (0.44 mm) discrete snap-teeth heavy perimeter brim (Coupon 8 recipe from Mark2 job 1508445023 and cold-core lid job 1508822033) anchoring the 175.5 x 131.6 mm sharp-cornered bed footprint on bare Textured PEI while keeping eight explicit bare-bed landing pads clear for the east/west flange tree trunks. collar_gap_mm = 2.30 clears the 30-degree front and rear lower corbels by +0.52 mm through the full 3.08 mm collar height; contact_gap_mm = 0.06 with part_elephant_foot_mm = 0.12 (over elefant_foot_compensation = 0) gives -0.060 mm L1 / +0.060 mm L2 tooth contact on the vertical east/west flanks and -0.118 mm L1 / -0.125 mm L2 bite on the 30-degree front/rear corbels."
+            }
+          ]
         }
       ]
     },
@@ -5799,7 +5868,7 @@
             },
             "support_object_xy_distance": {
               "value": "0.5",
-              "reason": "Keep the meter trial’s lateral tree clearance for removal through the open west side."
+              "reason": "Keep the meter trial\u2019s lateral tree clearance for removal through the open west side."
             },
             "support_on_build_plate_only": {
               "value": "0",
@@ -7409,7 +7478,7 @@
       "yaw_degrees": 0,
       "spacing_mm": 19.0,
       "plate_border_mm": 80.0,
-      "pose_reason": "Keep the parent pocket’s print-up, mouth direction and transverse bridge axis. The rear coupon has its ceiling-down section already expressed upright.",
+      "pose_reason": "Keep the parent pocket\u2019s print-up, mouth direction and transverse bridge axis. The rear coupon has its ceiling-down section already expressed upright.",
       "z_trim_mm": {
         "value": 0.1,
         "reason": "Use the measured textured PEI trim for the left 0.4 mm nozzle and black Fiberon PET-GF15."
@@ -7563,7 +7632,7 @@
       "yaw_degrees": 0,
       "spacing_mm": 19.0,
       "plate_border_mm": 80.0,
-      "pose_reason": "Keep the parent pocket’s print-up, mouth direction and transverse bridge axis. The rear coupon has its ceiling-down section already expressed upright.",
+      "pose_reason": "Keep the parent pocket\u2019s print-up, mouth direction and transverse bridge axis. The rear coupon has its ceiling-down section already expressed upright.",
       "z_trim_mm": {
         "value": 0.1,
         "reason": "Use the measured textured PEI trim for the left 0.4 mm nozzle and black Fiberon PET-GF15."
