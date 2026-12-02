@@ -118,7 +118,7 @@
     "hardware/magnetic-float-guide/magnetic-float-guide.pdf": "a859dec2d803a66ba4801399af7366562be0f24813922d9e410b2b6895968341",
     "hardware/manifold-layout/enclosure-assembly.facts.json": "d2ffd39abd7ca618ced8a5d240a8210748547f99f76a884122ba8a231b3c9b70",
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": "96be0d51a69a4bfce5f3984d9f08a82c5a97fa6c220bf7d72d389c15af217370",
-    "hardware/manifold-layout/enclosure-assembly.step.mesh": "e999df219a089eb2a2c715bb40e5e148f56f226204b883ad75e01a3a122573c9",
+    "hardware/manifold-layout/enclosure-assembly.step.mesh": "cbfcd56e7e05c525aa2e08569764a5ed409c0c9052fa75814cc751dbab2cde65",
     "hardware/manifold-layout/manifold-layout.step": "3fd31ca1b78af2be4868175bb325370c9cfdebf1bb465778901b55c1912ec7eb",
     "hardware/manifold-layout/manifold-layout.step.mesh": "bab8b49406c2fc510d46d51e99acfcc8bd70c6e1608564d3e03e6dbd0f4dafbe",
     "hardware/manifold-layout/studies/east-feed/parts/east-feed-ceiling.step": "e95046f067ee746da9528bfea02b503cede9a75098f6b1b513dab1bbaa2f058c",
@@ -322,7 +322,7 @@
     "hardware/printed-parts/enclosure/enclosure/enclosure-back-bottom.stl": "64b09206f6137b027b2bde9317e1591dbb3c337beea16bead12d3365ed55bc8a",
     "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.step.mesh": "df18c3c3e9b88866721283377708f85750d0950f5795b01d3140b9f6fd30623d",
     "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.stl": "c131070974bec201d6af7a1e5602b671f13f7c686dba3e79653aa612b34e1f68",
-    "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.mesh": "4e83a86dfbc441d60626ad3bf884fffe560f91d20aadd7a102712ce3ff337d8c",
+    "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.mesh": "c5dfe7360816734c0cc5b3a93fad6e50da8bdf16e1386809ccfebd1765370b41",
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl": "bc4a439536b4a3f278f34475260e646e14d58ec1de419d4ee1d17ef3e36acedf",
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.step.mesh": "386a39e7b7537b3b47934a4c077941b64da6b8e5842c7fa3fb08d4900de9cb53",
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.stl": "a6e672e24562b0a0c59a8e80f9a6ca893b516bc0017a66a87c96c25d5ea4d5f9",
@@ -337,9 +337,9 @@
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-retainer.stl": "9f2369510b934419be5f28e8fe18e6410962b840770b4f5d7dddf133fdf70582",
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-tube-setting-jig.step.mesh": "dd3c00a8529d368cbbc75c55032086674c5500ec528e039125d5a085b3a66a00",
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-tube-setting-jig.stl": "8cca75083a601ffa081cf3ef05e672c1f17bbc4e5e7f32cb4bb9e70298d6dcf9",
-    "hardware/printed-parts/enclosure/enclosure/enclosure.step.mesh": "42df5e340ba1e9ed2aae04e11da7585cfe8d83072ee8f10aa01a97bfab834796",
+    "hardware/printed-parts/enclosure/enclosure/enclosure.step.mesh": "621e08439e3ce882c20db39e8cc47662e942750bf9af67c2e074f405475752fa",
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step": "801b83049bee07937b20eb9f96be62e9c455ad20b6721d2be16a3f5383ba970a",
-    "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": "554fa5d7046d7fbf5d97e7428d5d6b5f5872c133dab024dda0714c3905671afa",
+    "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": "45297aee77b5146d55cf767988a0d0378fdc51d223a62554ce08e2f3fd43bb84",
     "hardware/printed-parts/enclosure/equipment-clamps/equipment-clamps-installed.step": "8bc611ff92d8e673c1538e62e2a0991a5230478cccdda3cb8aca0edaff66ba3f",
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step": "71483ed7b5cdce12ef4834fb98ab541df4ca7c09568a862e282966da992a76bf",
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step.mesh": "5b5fb3c0fda43cce6b0c373734314ffc43a7d70eb031289705dcc8a0b911971a",
@@ -835,7 +835,7 @@
     "hardware/reference/meanwell-irm90/meanwell-irm90.step.npz": "32feaa8371fe3db27ac1e8514a512a1f3478ad8cb52f7f0e3bdf66b61f1f27af",
     "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.fine.step.npz": "ab023aa13553fe9c0d961c9e58a31885bdb5205e66f8b623cfe9a67812923965",
     "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step": "fb24dfa14266da28fe06300508ae6584ca68da9ee851d136e4896d5970f09040",
-    "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step.mesh": "2d05151890ceae500ca3691532615e63590b24a5394b57106e680f030c4d04d1",
+    "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step.mesh": "cb66ab68db4fa7b8aa7d81e49500c68918810592bc473a4a14c3725756872695",
     "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step.npz": "523da86d9c0b50b83777716e9c8987faa7cb318ddc21e27d9a380939aca80476",
     "hardware/reference/mudder-tube-cutter/mudder-tube-cutter.step": "cc59c0660d0e801b9c9b4c8ae1d12abaaa0af2d4f5178896ecfa0d5f5c1179fc",
     "hardware/reference/mudder-tube-cutter/mudder-tube-cutter.step.mesh": "983d7be615a9c8197ed9ac73ed7096c541c9a68ebcdcb534a801a0e92c4ddc78",
@@ -1024,7 +1024,7 @@
       "hardware/install-guide/install-guide.pdf": "7468f01e45d723fe47e353c512fa512460bbf46e783849343446faad377de607",
       "hardware/magnetic-float-guide/magnetic-float-guide.pdf": "a859dec2d803a66ba4801399af7366562be0f24813922d9e410b2b6895968341",
       "hardware/manifold-layout/enclosure-assembly.facts.json": "d2ffd39abd7ca618ced8a5d240a8210748547f99f76a884122ba8a231b3c9b70",
-      "hardware/manifold-layout/enclosure-assembly.step.mesh": "e999df219a089eb2a2c715bb40e5e148f56f226204b883ad75e01a3a122573c9",
+      "hardware/manifold-layout/enclosure-assembly.step.mesh": "cbfcd56e7e05c525aa2e08569764a5ed409c0c9052fa75814cc751dbab2cde65",
       "hardware/mold-guide/mold-guide.pdf": "7e9621d8a3fd121ee2c27a2676cc4f2f3713f0229e2dd73f439889ed4ccb7622",
       "hardware/pcb/leak-stick/out/leak-stick.bom.csv": "79c2d23908cc753ab592501aca5013219dab8e7b165ba0f32b13d71032c49efd",
       "hardware/pcb/leak-stick/out/leak-stick.bottom.png": "8b7e03545eacfbb2142f1d5fd800ccd51c5d278c04de1570b8f0e0a7aca695d7",
@@ -1162,7 +1162,7 @@
       "hardware/printed-parts/enclosure/enclosure/enclosure-back-bottom.stl": "64b09206f6137b027b2bde9317e1591dbb3c337beea16bead12d3365ed55bc8a",
       "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.step.mesh": "df18c3c3e9b88866721283377708f85750d0950f5795b01d3140b9f6fd30623d",
       "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.stl": "c131070974bec201d6af7a1e5602b671f13f7c686dba3e79653aa612b34e1f68",
-      "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.mesh": "4e83a86dfbc441d60626ad3bf884fffe560f91d20aadd7a102712ce3ff337d8c",
+      "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.mesh": "c5dfe7360816734c0cc5b3a93fad6e50da8bdf16e1386809ccfebd1765370b41",
       "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl": "bc4a439536b4a3f278f34475260e646e14d58ec1de419d4ee1d17ef3e36acedf",
       "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.step.mesh": "386a39e7b7537b3b47934a4c077941b64da6b8e5842c7fa3fb08d4900de9cb53",
       "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.stl": "a6e672e24562b0a0c59a8e80f9a6ca893b516bc0017a66a87c96c25d5ea4d5f9",
@@ -1171,7 +1171,7 @@
       "hardware/printed-parts/enclosure/enclosure/enclosure-pump-tube-setting-jig.step.mesh": "dd3c00a8529d368cbbc75c55032086674c5500ec528e039125d5a085b3a66a00",
       "hardware/printed-parts/enclosure/enclosure/enclosure-pump-tube-setting-jig.stl": "8cca75083a601ffa081cf3ef05e672c1f17bbc4e5e7f32cb4bb9e70298d6dcf9",
       "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step": "801b83049bee07937b20eb9f96be62e9c455ad20b6721d2be16a3f5383ba970a",
-      "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": "554fa5d7046d7fbf5d97e7428d5d6b5f5872c133dab024dda0714c3905671afa",
+      "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": "45297aee77b5146d55cf767988a0d0378fdc51d223a62554ce08e2f3fd43bb84",
       "hardware/printed-parts/enclosure/nameplate/nameplate-001.step": "71483ed7b5cdce12ef4834fb98ab541df4ca7c09568a862e282966da992a76bf",
       "hardware/printed-parts/enclosure/nameplate/nameplate-001.step.mesh": "5b5fb3c0fda43cce6b0c373734314ffc43a7d70eb031289705dcc8a0b911971a",
       "hardware/printed-parts/enclosure/nameplate/nameplate-001.stl": "f3dd94fcc1c1082139286c1d8da2cf962a566394d4b3be8a548e269c82fb59c6",
@@ -1533,7 +1533,7 @@
       "hardware/reference/meanwell-irm90/meanwell-irm90.step": "8fd515d22ce2ad70c53da588dc3d34d73ebe505b649cc82816c9a98273ad97a6",
       "hardware/reference/meanwell-irm90/meanwell-irm90.step.mesh": "c5ab179f21d889cb99dc038d5f9f9cdcf3e25e092b7560645c565bcdc94dcb00",
       "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step": "fb24dfa14266da28fe06300508ae6584ca68da9ee851d136e4896d5970f09040",
-      "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step.mesh": "2d05151890ceae500ca3691532615e63590b24a5394b57106e680f030c4d04d1",
+      "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step.mesh": "cb66ab68db4fa7b8aa7d81e49500c68918810592bc473a4a14c3725756872695",
       "hardware/reference/mudder-tube-cutter/mudder-tube-cutter.step": "cc59c0660d0e801b9c9b4c8ae1d12abaaa0af2d4f5178896ecfa0d5f5c1179fc",
       "hardware/reference/mudder-tube-cutter/mudder-tube-cutter.step.mesh": "983d7be615a9c8197ed9ac73ed7096c541c9a68ebcdcb534a801a0e92c4ddc78",
       "hardware/reference/multiplex-asse1022/multiplex-asse1022.step": "8d357ab7bf93f99130ea024c00c35e0f4e93e0f4de4613e15215db0c0a02c069",
@@ -3341,6 +3341,7 @@
     "d327f043bbeb2022fb158b52007316f7879f8e9ecdf396f66c1936da5fdadc1d",
     "d331a1576fa7903738d4fc5fc923173b53954f300b36d8574f0d0d32419b5ea0",
     "d333e8bb295824802834cc52f3a31dcbd81631c31ccb31e9529be8043cef0006",
+    "d33c0efe0a29bc8fe7d7cc9c0cc3b901957b9f3fdd05c15e832a2408777cab30",
     "d3443ef70ae22770f4882ab567de6fe35d9391a54b2603eda470cb6247e1bb60",
     "d3487c3b9fd51f5bc5a4b44d155f5515f67e2461f524e51d0469a6c4e7b8b2a5",
     "d356953a8e005c22cdee44e99285791da599e0dc1f502197c2bd73e016c05682",
@@ -3785,7 +3786,7 @@
     "hardware/magnetic-float-guide/magnetic-float-guide.pdf": 1795765666.951245,
     "hardware/manifold-layout/enclosure-assembly.facts.json": 1796176361.021014,
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": 1793858653,
-    "hardware/manifold-layout/enclosure-assembly.step.mesh": 1796186227.210381,
+    "hardware/manifold-layout/enclosure-assembly.step.mesh": 1796197044.54287,
     "hardware/manifold-layout/manifold-layout.step": 1794269272.362814,
     "hardware/manifold-layout/manifold-layout.step.mesh": 1794445929.08732,
     "hardware/manifold-layout/studies/east-feed/parts/east-feed-ceiling.step": 1792828088,
@@ -3989,7 +3990,7 @@
     "hardware/printed-parts/enclosure/enclosure/enclosure-back-bottom.stl": 1795891735.182193,
     "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.step.mesh": 1796182512.753658,
     "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.stl": 1796182548.394172,
-    "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.mesh": 1796182046.765237,
+    "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.mesh": 1796197044.54287,
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl": 1796182057.991412,
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.step.mesh": 1796181348.343118,
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.stl": 1796181357.065227,
@@ -4004,9 +4005,9 @@
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-retainer.stl": 1795017184.805793,
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-tube-setting-jig.step.mesh": 1795772052.73662,
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-tube-setting-jig.stl": 1794162814,
-    "hardware/printed-parts/enclosure/enclosure/enclosure.step.mesh": 1796182512.753658,
+    "hardware/printed-parts/enclosure/enclosure/enclosure.step.mesh": 1796197044.54287,
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step": 1796001821.234322,
-    "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": 1796182522.244421,
+    "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": 1796197044.54287,
     "hardware/printed-parts/enclosure/equipment-clamps/equipment-clamps-installed.step": 1795290093.565653,
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step": 1794805059.108448,
     "hardware/printed-parts/enclosure/nameplate/nameplate-001.step.mesh": 1795996711.359714,
@@ -4502,7 +4503,7 @@
     "hardware/reference/meanwell-irm90/meanwell-irm90.step.npz": 1794271733.267325,
     "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.fine.step.npz": 1793697604,
     "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step": 1794271411.5702882,
-    "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step.mesh": 1794271403.428597,
+    "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step.mesh": 1796197044.54287,
     "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step.npz": 1794271411.5702882,
     "hardware/reference/mudder-tube-cutter/mudder-tube-cutter.step": 1794903779.805288,
     "hardware/reference/mudder-tube-cutter/mudder-tube-cutter.step.mesh": 1794903709.376099,
@@ -4886,7 +4887,7 @@
       "unproven": true
     },
     "hardware/manifold-layout/enclosure-assembly.step.mesh": {
-      "commit": "21422391dfc45570fd8e707310ed957902902b06",
+      "commit": "c157b712d4be3b8871dff13106ae8900a0b5b428",
       "unproven": true
     },
     "hardware/manifold-layout/manifold-layout.step": {
@@ -5541,7 +5542,7 @@
       "inputs": "f4f72ec1e2ade06c6b5797cba34b280f49e303f25839d7d8053ae089fa1a305e"
     },
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.mesh": {
-      "commit": "0354b7c26c54199c36070abfb2297c88c4a73f77",
+      "commit": "c157b712d4be3b8871dff13106ae8900a0b5b428",
       "inputs": "4de08c93bbf68087c2f05ce8f47b6723fba52fcecb6c43eb90f791aa390f5676",
       "unproven": true
     },
@@ -5594,7 +5595,7 @@
       "unproven": true
     },
     "hardware/printed-parts/enclosure/enclosure/enclosure.step.mesh": {
-      "commit": "7e865bde000dcea19a693212d594d6957b3c1218",
+      "commit": "c157b712d4be3b8871dff13106ae8900a0b5b428",
       "unproven": true
     },
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step": {
@@ -5603,7 +5604,7 @@
       "unproven": true
     },
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": {
-      "commit": "8720d3a5e265855bcfcec18ca6833fdf2946d7c5",
+      "commit": "c157b712d4be3b8871dff13106ae8900a0b5b428",
       "unproven": true
     },
     "hardware/printed-parts/enclosure/equipment-clamps/equipment-clamps-installed.step": {
@@ -7000,7 +7001,7 @@
       "unproven": true
     },
     "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step.mesh": {
-      "commit": "672d219df50cdfecc23516df7441c8e6e2ce8379",
+      "commit": "c157b712d4be3b8871dff13106ae8900a0b5b428",
       "unproven": true
     },
     "hardware/reference/mq6-gas-sensor/mq6-gas-sensor.step.npz": {
