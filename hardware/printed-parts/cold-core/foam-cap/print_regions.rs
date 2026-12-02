@@ -13,7 +13,7 @@
 use anyhow::{bail, Context, Result};
 use hsm_cold_core_interface as core;
 use hsm_cold_core_layout::cap::{Pose, world_to_cap};
-use hsm_foam_cap_numbers::{clips, deck, fits, pump, reservoir_a, valve, wells};
+use hsm_foam_cap_numbers::{cables, clips, deck, fits, pump, reservoir_a, valve, wells};
 use hsm_valve_seat_numbers as seat;
 use serde_json::{json, Map, Value};
 use sha2::{Digest, Sha256};
@@ -115,7 +115,11 @@ fn main() -> Result<()> {
                                 ("Reservoir A aft C2 pair and lid root", reservoir_a::aft_body()),
                                 ("V-B return clip and lid root", clips::vb_stock_bounds()?),
                                 ("V-A feed clip and lid root", clips::va_feed()?.stock_bounds),
-                                ("Pump discharge clip and lid root", clips::pump_discharge()?.stock_bounds())] {
+                                ("Pump discharge clip and lid root", clips::pump_discharge()?.stock_bounds()),
+                                ("Flavor A corbel clip and V-B wall root", clips::flavor_a_stock_bounds(ROOT)),
+                                ("Flavor B clip, west plinth and lid root", clips::flavor_b_stock_bounds(ROOT)),
+                                ("Front manifold 3-lane cable bank and lid root", cables::manifold_bank().stock_bounds(ROOT)),
+                                ("Rear level-wire hook, east buttress and lid root", cables::level_hook().stock_bounds(ROOT))] {
         let native = lid_bounds(low, high);
         let clipped = clip(native, lid.0, lid.1);
         if (0..3).any(|axis| clipped[2 * axis + 1] <= clipped[2 * axis]) {
@@ -175,11 +179,12 @@ fn main() -> Result<()> {
     }
 
     let sources = ["hardware/printed-parts/cold-core/foam-cap/print_regions.rs", "hardware/printed-parts/cold-core/foam-cap/numbers/lib.rs",
-                   "hardware/printed-parts/cold-core/foam-cap/numbers/clips.rs", "hardware/printed-parts/cold-core/foam-cap/numbers/design.rs", "hardware/printed-parts/cold-core/foam-cap/numbers/deck.rs", "hardware/printed-parts/cold-core/foam-cap/numbers/reservoir_a.rs",
+                   "hardware/printed-parts/cold-core/foam-cap/numbers/cables.rs", "hardware/printed-parts/cold-core/foam-cap/numbers/clips.rs", "hardware/printed-parts/cold-core/foam-cap/numbers/design.rs", "hardware/printed-parts/cold-core/foam-cap/numbers/deck.rs", "hardware/printed-parts/cold-core/foam-cap/numbers/reservoir_a.rs",
                    "hardware/printed-parts/cold-core/foam-cap/numbers/pump.rs", "hardware/printed-parts/cold-core/foam-cap/numbers/wells.rs", "hardware/printed-parts/cold-core/foam-cap/numbers/valve.rs",
                    "hardware/printed-parts/valve-seat/numbers.rs", "hardware/printed-parts/enclosure/enclosure/numbers/shell.rs", "hardware/printed-parts/enclosure/enclosure/numbers/equipment_snap.rs",
                    "hardware/printed-parts/enclosure/enclosure/numbers/junctions.rs",
-                   "hardware/printed-parts/cold-core/interface/lib.rs", "hardware/cold-core-layout/layout/cap.rs", "hardware/manifold-layout/above-core.json"];
+                   "hardware/printed-parts/cold-core/interface/lib.rs", "hardware/cold-core-layout/layout/cap.rs", "hardware/manifold-layout/above-core.json",
+                   "tools/hsm/assembly-docs/src/wiring/manifold-bank.json", "tools/hsm/assembly-docs/src/wiring/rear-level-hook.json"];
     let mut source_sha = Map::new();
     for s in sources {
         source_sha.insert(s.into(), json!(sha(&root.join(s))?));

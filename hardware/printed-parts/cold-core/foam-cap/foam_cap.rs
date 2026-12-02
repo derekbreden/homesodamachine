@@ -616,85 +616,152 @@ fn split_clip(bend: &cap::clips::SplitBend, straight_end: Option<V3>) -> Result<
     seat.cut(&plane.extrude(&Profile::new(slot), 2. * reach)?)
 }
 
-/// The crossover's clip, cut where V-B's wall roots so each half ends on the root's plane, and the
-/// self-supporting sloped bridge that joins its filled root to the wall.
+/// The crossover's clip: flush with V-B's west face (X = 24.7..32.7), fore jaw fused square into
+/// V-B's back wall, 2.00 mm aft free jaw (+0.15 mm single-fixed-jaw stand-out), carried by a
+/// continuous 49.1-degree self-supporting corbel off V-B's wall with zero freestanding spire.
 fn flavor_a_clip(c: &cap::clips::Clip, wall: &cap::valve::Wall) -> Result<Solid> {
-    let x0 = wall.root[0][0];
-    let y0 = wall.root[1][1] - OVERCUT;
-    let z0 = cap_face_z() - OVERCUT;
     let [cx, cy, cz] = c.centre;
-    let root_front = cy - (c.radius + c.wing);
-    let front = root_front + OVERCUT;
     let half = c.span / 2.;
-    let bridge = Plane::YZ.at(v3(x0, 0., 0.)).extrude(
-        &Profile::polygon(&[v2(y0, z0), v2(front, z0), v2(front, cz + front - root_front), v2(y0, cz + y0 - root_front)]),
-        cx + half - x0,
+    let x0 = cx - half;
+    let wall_aft = wall.bearing[1][1];
+    let y_fore_in = cy - (c.radius + c.wing) + OVERCUT;
+    let y_aft = cy + cap::clips::FLAVOR_A_FREE_SHIFT + c.radius + c.wing;
+    let z_foot = cap::clips::FLAVOR_A_CORBEL_FOOT_Z;
+    let z_corbel_top = cap::clips::FLAVOR_A_CORBEL_TOP_Z;
+    let nose = c.wing / 2.;
+    let z_fore_top = cz - (c.radius + nose) * cos(c.tip_degrees * PI / 180.) + nose;
+
+    let u = p3(c.along).unit();
+    let plane = Plane::new(p3(c.centre) - u * half, u.cross(V3::Z), u)?;
+    let fixed = Some(Fixed {
+        side: 1.0,
+        free_wing: c.wing,
+        free_shift: cap::clips::FLAVOR_A_FREE_SHIFT,
+    });
+    let reach = cz - z_foot;
+    let clip = plane.extrude(&clip_section(c.radius, c.wing, c.tip_degrees, reach, fixed)?, c.span)?;
+    // Fuse the fore fixed jaw flush into V-B's back wall with zero cleft.
+    let tie = Plane::YZ.at(v3(x0, 0., 0.)).extrude(
+        &Profile::polygon(&[
+            v2(wall_aft - OVERCUT, z_foot),
+            v2(y_fore_in, z_foot),
+            v2(y_fore_in, z_fore_top),
+            v2(wall_aft - OVERCUT, z_fore_top),
+        ]),
+        c.span,
     )?;
-    let left = cap::clips::Clip { centre: [(cx - half + x0) / 2., cy, cz], span: x0 - cx + half, ..*c };
-    let right = cap::clips::Clip { centre: [(cx + half + x0) / 2., cy, cz], span: cx + half - x0, ..*c };
-    tube_clip(&left)?.union(&tube_clip(&right)?.union(&bridge)?)
+    // Trim the lower-aft wedge along one continuous 49.1-degree self-supporting corbel plane.
+    let dy = y_aft - wall_aft;
+    let dz = z_corbel_top - z_foot;
+    let trim = Plane::YZ.at(v3(x0 - OVERCUT, 0., 0.)).extrude(
+        &Profile::polygon(&[
+            v2(wall_aft, z_foot),
+            v2(y_aft + 1., z_foot + dz * (dy + 1.) / dy),
+            v2(y_aft + 1., z_foot - 2.),
+            v2(wall_aft - 1., z_foot - 2.),
+            v2(wall_aft - 1., z_foot - dz / dy),
+        ]),
+        c.span + 2. * OVERCUT,
+    )?;
+    clip.union(&tie)?.cut(&trim)
+}
+
+/// The aft flavor line's clip: 16 mm span with 2.00 mm twin jaws and a monolithic west plinth
+/// buttress (+1.60 mm clear of the pump east catch pocket, zero extra fore/aft edges).
+fn flavor_b_clip(c: &cap::clips::Clip) -> Result<Solid> {
+    let [cx, cy, _] = c.centre;
+    let half = c.span / 2.;
+    let x_west_jaw = cx - (c.radius + c.wing);
+    let x_foot = cap::clips::FLAVOR_B_WEST_FOOT_X;
+    let z_face = cap_face_z();
+    let z_top = cap::clips::FLAVOR_B_PLINTH_TOP_Z;
+    let buttress = Plane::XZ.at(v3(0., cy + half, 0.)).extrude(
+        &Profile::polygon(&[
+            v2(x_foot, z_face - OVERCUT),
+            v2(x_west_jaw + OVERCUT, z_face - OVERCUT),
+            v2(x_west_jaw + OVERCUT, z_top),
+            v2(x_west_jaw, z_top),
+            v2(x_foot, z_face + 0.8),
+        ]),
+        c.span,
+    )?;
+    tube_clip(c)?.union(&buttress)
 }
 
 /// How far a cable seat's section runs down into the lid's face.
 const SEAT_SINK: f64 = 0.1;
+/// Toe height on a 45-degree cable-hook buttress so no knife-edge forms on the lid deck.
+const BUTTRESS_TOE: f64 = 0.8;
 
-/// The manifold bank's section: two stepped seats, each with its retaining lip.
-fn bank_section(s: &cap::cables::Bank) -> Vec<V2> {
-    let (stock, depth, beak) = (s.stock, s.seat_depth, s.beak);
-    let [first, second] = s.seat_heights;
-    let (a, b, c, d) = (stock, stock + depth, 2. * stock + depth, 2. * (stock + depth));
-    let width = 3. * stock + 2. * depth;
-    let (ra, rb) = (stock + first, stock + second);
-    let (ta, tb) = (ra + stock + beak, rb + stock + beak);
-    vec![
-        v2(0., -SEAT_SINK),
-        v2(width - stock, -SEAT_SINK),
-        v2(width, stock - SEAT_SINK),
-        v2(width, tb),
-        v2(d, tb),
-        v2(d - beak, tb - beak),
-        v2(d - beak, rb),
-        v2(d, rb),
-        v2(d, stock),
-        v2(c, stock),
-        v2(c, ta),
-        v2(b, ta),
-        v2(b - beak, ta - beak),
-        v2(b - beak, ra),
-        v2(b, ra),
-        v2(b, stock),
-        v2(a, stock),
-        v2(a, ta),
-        v2(0., ta),
-    ]
+/// The manifold bank's section: three low U-floored seats with analytic R1.10 semicircular roots
+/// and retaining lips.
+fn bank_profile(s: &cap::cables::Bank) -> Result<Profile> {
+    let (stock, depth, floor, crown, beak) = (s.stock, s.seat_depth, s.floor, s.crown, s.beak);
+    let r = depth / 2.;
+    let n = s.seat_heights.len();
+    let width = s.width();
+    let z_roof = |i: usize| floor + s.seat_heights[i];
+    let z_top = |i: usize| z_roof(i) + crown + beak;
+    let x_left = |i: usize| (i + 1) as f64 * stock + i as f64 * depth;
+
+    let mut pen = Pen::new(v2(0., -SEAT_SINK))
+        .line_to(v2(width, -SEAT_SINK))
+        .line_to(v2(width, z_top(n - 1)))
+        .line_to(v2(x_left(n - 1) + depth, z_top(n - 1)));
+    for i in (0..n).rev() {
+        let xl = x_left(i);
+        let xr = xl + depth;
+        let roof = z_roof(i);
+        let top = z_top(i);
+        let wall_top = if i > 0 { top.max(z_top(i - 1)) } else { top };
+        pen = pen
+            .line_to(v2(xr - beak, top - beak))
+            .line_to(v2(xr - beak, roof))
+            .line_to(v2(xr, roof))
+            .line_to(v2(xr, floor + r))
+            .arc_through(v2(xl + r, floor), v2(xl, floor + r))?
+            .line_to(v2(xl, wall_top))
+            .line_to(v2(xl - stock, wall_top));
+        if i > 0 && (z_top(i - 1) - wall_top).abs() > 1e-9 {
+            pen = pen.line_to(v2(xl - stock, z_top(i - 1)));
+        }
+    }
+    Ok(Profile::new(pen.close()?))
 }
 
-/// The level hook's section: one seat and its lip.
-fn hook_section(s: &cap::cables::Hook) -> Vec<V2> {
-    let (stock, depth, beak) = (s.stock, s.seat_depth, s.beak);
+/// The level hook's section: one lowered U-floored seat with an analytic R1.10 semicircular root,
+/// retaining lip, and a full-span 45-degree east buttress.
+fn hook_profile(s: &cap::cables::Hook) -> Result<Profile> {
+    let (stock, depth, floor, crown, beak) = (s.stock, s.seat_depth, s.floor, s.crown, s.beak);
+    let r = depth / 2.;
     let inner = stock + depth;
     let width = 2. * stock + depth;
-    let roof = stock + s.seat_height;
-    let top = roof + stock + beak;
-    vec![
-        v2(0., -SEAT_SINK),
-        v2(width, -SEAT_SINK),
-        v2(width, top),
-        v2(inner, top),
-        v2(inner - beak, top - beak),
-        v2(inner - beak, roof),
-        v2(inner, roof),
-        v2(inner, stock),
-        v2(stock, stock),
-        v2(stock, top),
-        v2(0., top),
-    ]
+    let roof = floor + s.seat_height;
+    let top = roof + crown + beak;
+    let buttress = s.east_buttress;
+    let mut pen = Pen::new(v2(0., -SEAT_SINK)).line_to(v2(width + buttress, -SEAT_SINK));
+    if buttress > 1e-6 {
+        pen = pen
+            .line_to(v2(width + buttress, BUTTRESS_TOE))
+            .line_to(v2(width, BUTTRESS_TOE + buttress));
+    }
+    pen = pen
+        .line_to(v2(width, top))
+        .line_to(v2(inner, top))
+        .line_to(v2(inner - beak, top - beak))
+        .line_to(v2(inner - beak, roof))
+        .line_to(v2(inner, roof))
+        .line_to(v2(inner, floor + r))
+        .arc_through(v2(stock + r, floor), v2(stock, floor + r))?
+        .line_to(v2(stock, top))
+        .line_to(v2(0., top));
+    Ok(Profile::new(pen.close()?))
 }
 
 /// A cable seat's section in the enclosure's XZ plane at `origin`, extruded along Y over `span`.
-fn cable_seat(points: &[V2], origin: [f64; 3], span: f64) -> Result<Solid> {
+fn cable_seat(profile: &Profile, origin: [f64; 3], span: f64) -> Result<Solid> {
     let origin = p3(origin) + V3::Y * (span / 2.);
-    Ok(Plane::XZ.at(origin).extrude(&Profile::polygon(points), span)?.transformed(&world_to_cap()))
+    Ok(Plane::XZ.at(origin).extrude(profile, span)?.transformed(&world_to_cap()))
 }
 
 // --- Reservoir A's anchors -------------------------------------------------------------------------
@@ -1355,14 +1422,15 @@ fn top_lid() -> Result<Solid> {
     body = body.union(&split_clip(&feed.bend, Some(p3(feed.exit)))?.transformed(&t))?;
     body = body.union(&pump_discharge_clip()?.transformed(&t))?;
     body = body.union(&flavor_a_clip(&cap::clips::flavor_a(), &wall)?.transformed(&t))?;
+    body = body.union(&flavor_b_clip(&cap::clips::flavor_b())?.transformed(&t))?;
     for clip in cap::clips::straight_clips() {
         body = body.union(&tube_clip(&clip)?.transformed(&t))?;
     }
     let bank = cap::cables::manifold_bank();
     let hook = cap::cables::level_hook();
     body = body
-        .union(&cable_seat(&bank_section(&bank), bank.origin, bank.span)?)?
-        .union(&cable_seat(&hook_section(&hook), hook.origin, hook.span)?)?;
+        .union(&cable_seat(&bank_profile(bank)?, bank.origin, bank.span)?)?
+        .union(&cable_seat(&hook_profile(&hook)?, hook.origin, hook.span)?)?;
     let air_top = body.bounds().max.z + OVERCUT;
     let mut air = vec![];
     for hole in cap::air_holes() {

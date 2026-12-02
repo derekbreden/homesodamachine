@@ -1,0 +1,14 @@
+[
+  "/Applications/BambuStudio.app/Contents/MacOS/BambuStudio",
+  "--slice",
+  "0",
+  "--arrange",
+  "0",
+  "--orient",
+  "0",
+  "--outputdir",
+  "/Users/derekbredensteiner/Developer/homesodamachine/hardware/print-tests/foam-cap-f2-f4-fit/prints/mark2/2026-12-01-foam-cap-f2-f4-fit-mark2-e85deeba/native",
+  "--export-3mf",
+  "2026-12-01-foam-cap-f2-f4-fit-mark2-e85deeba.gcode.3mf",
+  "/Users/derekbredensteiner/Developer/homesodamachine/hardware/print-tests/foam-cap-f2-f4-fit/prints/mark2/2026-12-01-foam-cap-f2-f4-fit-mark2-e85deeba/native/2026-12-01-foam-cap-f2-f4-fit-mark2-e85deeba.cli.3mf"
+]

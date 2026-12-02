@@ -111,6 +111,10 @@ path = "../../../hardware/print-tests/heavy-brim-breakaway/coupon.rs"
 name = "elbow-cradle-three-dot"
 path = "../../../hardware/print-tests/elbow-cradle-three-dot/coupon.rs"
 
+[[example]]
+name = "foam-cap-f2-f4-fit"
+path = "../../../hardware/print-tests/foam-cap-f2-f4-fit/coupon.rs"
+
 [dependencies]
 anyhow.workspace = true
 serde_json.workspace = true
@@ -121,3 +125,5 @@ hsm-faucet-numbers = { path = "../faucet-numbers" }
 hsm-aero-float-numbers = { path = "../aero-float-numbers" }
 hsm-carbonator-tube-numbers = { path = "../carbonator-tube-numbers" }
 hsm-reed-bridge-numbers = { path = "../reed-bridge-numbers" }
+hsm-foam-cap-numbers = { path = "../foam-cap-numbers" }
+hsm-cold-core-layout = { path = "../cold-core-layout" }

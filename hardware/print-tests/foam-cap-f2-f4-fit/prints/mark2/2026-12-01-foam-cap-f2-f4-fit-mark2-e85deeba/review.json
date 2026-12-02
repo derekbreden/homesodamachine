@@ -1,0 +1,348 @@
+{
+  "archive": "hardware/print-tests/foam-cap-f2-f4-fit/prints/mark2/2026-12-01-foam-cap-f2-f4-fit-mark2-e85deeba/2026-12-01-foam-cap-f2-f4-fit-mark2-e85deeba.gcode.3mf",
+  "archive_sha256": "e8e9dff2a19800bfdd8bda64df8ab41b61aed5a1a3707b8c11e1c0dae3a803bd",
+  "bead_envelope_plate_mm": [
+    [
+      101.140353,
+      147.915353
+    ],
+    [
+      223.909702,
+      172.084647
+    ]
+  ],
+  "bed_border_mm": 80.0,
+  "bed_margins_mm": {
+    "back": 147.915353,
+    "front": 147.915353,
+    "left": 101.140353,
+    "right": 101.09029799999999
+  },
+  "checks": {
+    "archive": true,
+    "bed_border": true,
+    "fine_and_transition_bands": true,
+    "show_faces_support_free": true,
+    "solid_hosts_sampled": true,
+    "z_trim": true
+  },
+  "emitted_z_trim_mm": [
+    0.0,
+    0.08
+  ],
+  "expected_emitted_textured_trim_mm": 0.08,
+  "fine_and_transition_bands": [],
+  "fine_band_unbacked_roads": [],
+  "fine_band_unbacked_statistics_requested": false,
+  "first_second_layer_stack": {
+    "1901": {
+      "fraction_over_first_layer": 0.9468505324213682,
+      "second_layer_centerline_outside_first_mm": 2.07515898676292,
+      "second_layer_model_bead_area_mm2": 151.41054597870962
+    },
+    "1902": {
+      "fraction_over_first_layer": 0.9692343499370599,
+      "second_layer_centerline_outside_first_mm": 3.163765034339075,
+      "second_layer_model_bead_area_mm2": 456.53364431191864
+    },
+    "1903": {
+      "fraction_over_first_layer": 0.9727891684792499,
+      "second_layer_centerline_outside_first_mm": 3.790247923866884,
+      "second_layer_model_bead_area_mm2": 577.3878408483621
+    },
+    "1904": {
+      "fraction_over_first_layer": 0.9705987053036537,
+      "second_layer_centerline_outside_first_mm": 3.4671846674884526,
+      "second_layer_model_bead_area_mm2": 496.1344840841659
+    }
+  },
+  "gcode_md5_matches": true,
+  "layers": 88,
+  "minimum_bed_margin_mm": 101.09029799999999,
+  "pass": true,
+  "project_check": true,
+  "scope": "Commanded paths and bead envelopes from this archive. Support removal, surface finish, fit and strength are physical observations.",
+  "show_face_contacts": [],
+  "show_face_minimum_bead_clearance_mm": null,
+  "solid_host_deposition": [
+    {
+      "minimum_coverage": 0.993718689788054,
+      "minimum_outline_coverage": 0.9906762295081967,
+      "name": "Flavor A 49.1-deg corbel and V-B wall root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          210.5760002861023,
+          158.4617699998775,
+          5.949999999627494
+        ],
+        [
+          218.57500019045546,
+          170.03722994232177,
+          20.117719805002594
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9995432747202557,
+          "infill_core_mm2": 21.895000000000003,
+          "outline_coverage": 0.9988636363636364,
+          "print_z_mm": 6.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 26.400000000000006
+        },
+        {
+          "bead_radius_inset_mm": 0.243642,
+          "coverage": 0.993718689788054,
+          "infill_core_mm2": 64.87500000000001,
+          "outline_coverage": 0.9906762295081967,
+          "print_z_mm": 13.16,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 73.20000000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9992699588048183,
+          "infill_core_mm2": 47.94250000000001,
+          "outline_coverage": 0.9983506944444445,
+          "print_z_mm": 19.88,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 57.60000000000001
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -6.598999904632568,
+          -1.5382300001224962,
+          5.949999999627494
+        ],
+        [
+          1.399999999720606,
+          10.037229942321778,
+          20.117719805002594
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9937348498974454,
+      "minimum_outline_coverage": 0.9918552036199095,
+      "name": "Flavor B 16 mm clip, west plinth and lid root",
+      "object": 1902,
+      "plate_bounds_mm": [
+        [
+          105.22499952325597,
+          152.0,
+          4.400000000000006
+        ],
+        [
+          116.27499952325597,
+          168.0,
+          20.766719268798827
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.999863495722866,
+          "infill_core_mm2": 164.83000000000004,
+          "outline_coverage": 0.9918552036199095,
+          "print_z_mm": 4.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 176.80000000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.243962,
+          "coverage": 0.9937348498974454,
+          "infill_core_mm2": 134.07500000000002,
+          "outline_coverage": 0.9940573770491803,
+          "print_z_mm": 12.68,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 146.40000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.325682,
+          "coverage": 1.0,
+          "infill_core_mm2": 22.950000000000003,
+          "outline_coverage": 0.9984375,
+          "print_z_mm": 20.6,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 44.80000000000001
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -5.524999999906868,
+          -8.0,
+          4.400000000000006
+        ],
+        [
+          5.525000000093129,
+          8.0,
+          20.766719268798827
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9993374741200828,
+      "minimum_outline_coverage": 0.9931694520015546,
+      "name": "Front manifold 3-lane [4+4+3] bank and lid root",
+      "object": 1903,
+      "plate_bounds_mm": [
+        [
+          174.9750000955537,
+          152.24999999981372,
+          4.400000000000006
+        ],
+        [
+          191.5750000955537,
+          167.74999999981372,
+          18.849000381469725
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9999382862079961,
+          "infill_core_mm2": 243.05750000000006,
+          "outline_coverage": 0.9931694520015546,
+          "print_z_mm": 4.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 257.30000000000007
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9993374741200828,
+          "infill_core_mm2": 120.75000000000003,
+          "outline_coverage": 0.9987096774193548,
+          "print_z_mm": 11.72,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 155.00000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.229532,
+          "coverage": 0.9995959595959596,
+          "infill_core_mm2": 99.00000000000001,
+          "outline_coverage": 0.9988849064117882,
+          "print_z_mm": 18.68,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 125.55000000000003
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -8.299999999813735,
+          -7.750000000186276,
+          4.400000000000006
+        ],
+        [
+          8.300000000186259,
+          7.749999999813724,
+          18.849000381469725
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9993912597718826,
+      "minimum_outline_coverage": 0.9927411417322834,
+      "name": "Rear level-wire hook, 4.5 mm east buttress and lid root",
+      "object": 1904,
+      "plate_bounds_mm": [
+        [
+          139.2749995230697,
+          152.0,
+          4.400000000000006
+        ],
+        [
+          151.9749995230697,
+          168.0,
+          20.699000762939452
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9999212546755036,
+          "infill_core_mm2": 190.48750000000004,
+          "outline_coverage": 0.9927411417322834,
+          "print_z_mm": 4.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 203.20000000000005
+        },
+        {
+          "bead_radius_inset_mm": 0.334532,
+          "coverage": 0.9995184038527691,
+          "infill_core_mm2": 72.67500000000001,
+          "outline_coverage": 0.9989837398373984,
+          "print_z_mm": 12.68,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 98.40000000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.334532,
+          "coverage": 0.9993912597718826,
+          "infill_core_mm2": 78.03000000000002,
+          "outline_coverage": 0.9989583333333333,
+          "print_z_mm": 20.36,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 103.20000000000002
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -6.350000000093132,
+          -8.0,
+          4.400000000000006
+        ],
+        [
+          6.349999999906871,
+          8.0,
+          20.699000762939452
+        ]
+      ]
+    }
+  ],
+  "support_roads": 0,
+  "support_topology": {
+    "1901": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    },
+    "1902": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    },
+    "1903": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    },
+    "1904": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    }
+  }
+}

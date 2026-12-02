@@ -1,0 +1,117 @@
+{
+  "native_artifact_sha256": {
+    "f2-flavor-a-corbel": {
+      ".step": "92b08c709d9186423d2dc5c08c6054342e9ccc7c89069780033e3ca8d0f8aa34",
+      ".stl": "848a84ccaf7fab8a0f63116dc5b3b6000c8a4c414c531df12e9e077ab408ceb9"
+    },
+    "f3a-manifold-3lane": {
+      ".step": "666bc0fb0afeb209c70bb068d10178fdb9186daf42b9279267a1384203625f8d",
+      ".stl": "89e5aad79a1cd8fbb31484cbf776bc80c91067d3e4727eecac48bbcbdaea241e"
+    },
+    "f3b-level-hook": {
+      ".step": "217d42e633c4f4e20b90c6644e1d98961ef91b72bd319c8622401d4e4ccb81d7",
+      ".stl": "a6b88bb4c1fb24d10e98a4051f01dff49524edd62a7bda79d4fb1a3e7ebe78ed"
+    },
+    "f4-flavor-b-plinth": {
+      ".step": "1c9052e49741d75857ba98728e778ac5cf7b30e14c47ba65972f89a1f7bb8234",
+      ".stl": "a444f39e34b341f2eac6bcec36a2bfebbadc7b44da56520bf4af80641a606465"
+    }
+  },
+  "pieces": {
+    "f2-flavor-a-corbel": [
+      {
+        "applied_source_bounds_mm": [
+          -6.600000000093132,
+          1.399999999720606,
+          -1.5382300001224962,
+          10.038229999877501,
+          5.949999999627494,
+          20.117719805002594
+        ],
+        "machine_bounds_mm": [
+          -6.600000000093132,
+          1.399999999720606,
+          -1.5382300001224962,
+          10.038229999877501,
+          5.949999999627494,
+          20.117719805002594
+        ],
+        "name": "Flavor A 49.1-deg corbel and V-B wall root",
+        "sparse_infill_density": "100%",
+        "sparse_infill_pattern": "zig-zag"
+      }
+    ],
+    "f3a-manifold-3lane": [
+      {
+        "applied_source_bounds_mm": [
+          -8.299999999813735,
+          8.300000000186259,
+          -7.750000000186276,
+          7.749999999813724,
+          4.400000000000006,
+          18.84999999962747
+        ],
+        "machine_bounds_mm": [
+          -8.299999999813735,
+          8.300000000186259,
+          -7.750000000186276,
+          7.749999999813724,
+          4.400000000000006,
+          18.84999999962747
+        ],
+        "name": "Front manifold 3-lane [4+4+3] bank and lid root",
+        "sparse_infill_density": "100%",
+        "sparse_infill_pattern": "zig-zag"
+      }
+    ],
+    "f3b-level-hook": [
+      {
+        "applied_source_bounds_mm": [
+          -6.350000000093132,
+          6.349999999906871,
+          -8.0,
+          8.0,
+          4.400000000000006,
+          20.69999999999999
+        ],
+        "machine_bounds_mm": [
+          -6.350000000093132,
+          6.349999999906871,
+          -8.0,
+          8.0,
+          4.400000000000006,
+          20.69999999999999
+        ],
+        "name": "Rear level-wire hook, 4.5 mm east buttress and lid root",
+        "sparse_infill_density": "100%",
+        "sparse_infill_pattern": "zig-zag"
+      }
+    ],
+    "f4-flavor-b-plinth": [
+      {
+        "applied_source_bounds_mm": [
+          -5.524999999906868,
+          5.525000000093129,
+          -8.0,
+          8.0,
+          4.400000000000006,
+          20.76771980524063
+        ],
+        "machine_bounds_mm": [
+          -5.524999999906868,
+          5.525000000093129,
+          -8.0,
+          8.0,
+          4.400000000000006,
+          20.76771980524063
+        ],
+        "name": "Flavor B 16 mm clip, west plinth and lid root",
+        "sparse_infill_density": "100%",
+        "sparse_infill_pattern": "zig-zag"
+      }
+    ]
+  },
+  "producer": "hardware/print-tests/foam-cap-f2-f4-fit/coupon.rs",
+  "scope": "100% zig-zag solid infill through each redesigned foam-cap-lid-top feature (F2, F3a Option A, F3b, F4) and 3 mm into its wall or lid pad root.",
+  "use": "Mark 2 fit and strength coupon plate matching production foam-cap-lid-top local deposition."
+}

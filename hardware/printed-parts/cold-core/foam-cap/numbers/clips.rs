@@ -92,10 +92,20 @@ impl DischargeBend {
     }
 }
 
-/// A flavor line's seat: a bore just over the flavor line's size, the jaws' section and the span.
+/// A flavor line's seat: a bore just over the 4 mm LLDPE line's size, 2.00 mm (3-wall) jaws and span.
 pub const FLAVOR_RADIUS: f64 = 4.1 / 2.;
-pub const FLAVOR_WING: f64 = 1.52;
+pub const FLAVOR_WING: f64 = 2.0;
 pub const FLAVOR_SPAN: f64 = 8.;
+/// Flavor A's single-free-jaw stand-out (matching reservoir_a::aft) and self-supporting corbel foot
+/// on V-B's back wall (no freestanding tower to the lid).
+pub const FLAVOR_A_FREE_SHIFT: f64 = reservoir_a::aft::FREE_SHIFT;
+pub const FLAVOR_A_CORBEL_FOOT_Z: f64 = 284.6;
+pub const FLAVOR_A_CORBEL_TOP_Z: f64 = 294.5;
+/// Flavor B's broad 16 mm span along the straight Y tube and monolithic west plinth foot (+1.60 mm
+/// clear of the pump east catch pocket at X = 26.40).
+pub const FLAVOR_B_SPAN: f64 = 16.;
+pub const FLAVOR_B_WEST_FOOT_X: f64 = 28.0;
+pub const FLAVOR_B_PLINTH_TOP_Z: f64 = 261.0;
 
 /// The V-A seat follows the bend from the board edge and continues onto the outgoing straight.
 pub struct FeedSeat {
@@ -135,27 +145,69 @@ pub fn va_feed() -> Result<FeedSeat> {
     Ok(FeedSeat { bend, exit, stock_bounds: bounds })
 }
 
-/// The crossover's seat, along X beside V-B's wall; its root joins the wall.
+/// The crossover's seat, along X flush with V-B's west face (X = 24.7..32.7); its fore jaw fuses
+/// into V-B's back wall above a self-supporting 50-degree corbel.
 pub fn flavor_a() -> Clip {
-    Clip { centre: [26.5, 266., 296.], along: [1., 0., 0.], radius: FLAVOR_RADIUS, wing: FLAVOR_WING, span: FLAVOR_SPAN, tip_degrees: TIP_DEGREES }
+    let x0 = crate::valve::wall().bearing[0][0];
+    Clip {
+        centre: [x0 + FLAVOR_SPAN / 2., 266., 296.],
+        along: [1., 0., 0.],
+        radius: FLAVOR_RADIUS,
+        wing: FLAVOR_WING,
+        span: FLAVOR_SPAN,
+        tip_degrees: TIP_DEGREES,
+    }
 }
 
-/// The aft flavor line's seat, along Y.
+/// The aft flavor line's seat, along Y (Y = 408..424) over a monolithic west plinth buttress.
 pub fn flavor_b() -> Clip {
-    Clip { centre: [35., 414., 264.], along: [0., 1., 0.], radius: FLAVOR_RADIUS, wing: FLAVOR_WING, span: FLAVOR_SPAN, tip_degrees: TIP_DEGREES }
+    Clip {
+        centre: [35., 416., 264.],
+        along: [0., 1., 0.],
+        radius: FLAVOR_RADIUS,
+        wing: FLAVOR_WING,
+        span: FLAVOR_B_SPAN,
+        tip_degrees: TIP_DEGREES,
+    }
 }
 
-/// The straight seats with free jaws on the lid.
+/// World-frame 100%-solid modifier bounds for flavor A's corbel carried `root` mm into V-B's wall.
+pub fn flavor_a_stock_bounds(root: f64) -> [P3; 2] {
+    let c = flavor_a();
+    let wall = crate::valve::wall();
+    let half = c.span / 2.;
+    let nose = c.wing / 2.;
+    let tip_z = c.centre[2] - (c.radius + nose) * c.tip_degrees.to_radians().cos() + nose;
+    let y_aft = c.centre[1] + FLAVOR_A_FREE_SHIFT + c.radius + c.wing;
+    [
+        [c.centre[0] - half, wall.bearing[1][1] - root, FLAVOR_A_CORBEL_FOOT_Z],
+        [c.centre[0] + half, y_aft, tip_z],
+    ]
+}
+
+/// World-frame 100%-solid modifier bounds for flavor B's clip, west plinth and lid root.
+pub fn flavor_b_stock_bounds(root: f64) -> [P3; 2] {
+    let c = flavor_b();
+    let half = c.span / 2.;
+    let nose = c.wing / 2.;
+    let tip_z = c.centre[2] - (c.radius + nose) * c.tip_degrees.to_radians().cos() + nose;
+    [
+        [FLAVOR_B_WEST_FOOT_X, c.centre[1] - half, cap_face_z() - root],
+        [c.centre[0] + c.radius + c.wing, c.centre[1] + half, tip_z],
+    ]
+}
+
+/// The straight free-jaw seats on the lid (reservoir A's fore pair; flavor B uses its own plinth).
 pub fn straight_clips() -> Vec<Clip> {
     let pair = reservoir_a::pair();
-    let mut clips = vec![flavor_b()];
-    clips.extend(pair.tube_centres.map(|centre| Clip {
-        centre,
-        along: reservoir_a::TUBE_AXIS,
-        radius: pair.seat_radius,
-        wing: reservoir_a::pair::WING,
-        span: reservoir_a::pair::SPAN,
-        tip_degrees: reservoir_a::pair::TIP_DEGREES,
-    }));
-    clips
+    pair.tube_centres
+        .map(|centre| Clip {
+            centre,
+            along: reservoir_a::TUBE_AXIS,
+            radius: pair.seat_radius,
+            wing: reservoir_a::pair::WING,
+            span: reservoir_a::pair::SPAN,
+            tip_degrees: reservoir_a::pair::TIP_DEGREES,
+        })
+        .into()
 }

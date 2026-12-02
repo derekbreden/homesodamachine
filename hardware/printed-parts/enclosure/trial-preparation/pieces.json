@@ -7934,6 +7934,72 @@
           }
         }
       ]
+    },
+    "foam-cap-f2-f4-fit": {
+      "printer": "Mark2",
+      "nozzle": {
+        "side": "left",
+        "diameter_mm": 0.4,
+        "flow": "Standard",
+        "hardened": true,
+        "reason": "Match Mark2's installed fixed left hardened 0.4 mm Standard nozzle loaded with black Polymaker Fiberon PET-GF15."
+      },
+      "material": "Polymaker Fiberon PET-GF15, black",
+      "spacing_mm": 15.0,
+      "plate_border_mm": 80.0,
+      "pose_reason": "All four redesigned foam-cap-lid-top features (F2 49.1-deg V-B corbel + 2.00 mm single-jaw clip, F4 16 mm 2.00 mm twin-jaw plinth clip, F3a Option A low 3-lane [4+4+3] cable bank, F3b lowered buttressed level hook) stand upright in exact production Z orientation on compact 7.4 mm lid pads (21.0 mm stub for V-B) with zero supports and identical 100% zig-zag solid modifiers 3 mm into each root.",
+      "settings": {
+        "wall_loops": {
+          "value": "3",
+          "reason": "Match production foam-cap-lid-top: three fixed-width Classic walls pack the 2.00 mm flavor jaws and 2.50-3.00 mm cable-bank walls continuously."
+        },
+        "wall_generator": {
+          "value": "classic",
+          "reason": "Match production foam-cap-lid-top Classic perimeter extrusion."
+        },
+        "sparse_infill_pattern": {
+          "value": "gyroid",
+          "reason": "Match production foam-cap-lid-top 15% gyroid in base pads outside the 100% zig-zag solid root modifiers."
+        },
+        "enable_support": {
+          "value": "0",
+          "reason": "The 49.1-deg F2 corbel, R1.10 cable U-floors and 0.75 mm cable retaining beaks all print support-free."
+        },
+        "brim_type": {
+          "value": "no_brim",
+          "reason": "Compact 20-25 mm square coupon pads stay flat on Textured PEI without brims."
+        },
+        "brim_width": {
+          "value": "0",
+          "reason": "No brim on compact fit coupons."
+        }
+      },
+      "parts": [
+        {
+          "name": "f2-flavor-a-corbel",
+          "stl": "hardware/print-tests/foam-cap-f2-f4-fit/parts/f2-flavor-a-corbel.stl",
+          "regions": "f2-flavor-a-corbel",
+          "regions_file": "hardware/print-tests/foam-cap-f2-f4-fit/parts/coupon-solid-regions.json"
+        },
+        {
+          "name": "f4-flavor-b-plinth",
+          "stl": "hardware/print-tests/foam-cap-f2-f4-fit/parts/f4-flavor-b-plinth.stl",
+          "regions": "f4-flavor-b-plinth",
+          "regions_file": "hardware/print-tests/foam-cap-f2-f4-fit/parts/coupon-solid-regions.json"
+        },
+        {
+          "name": "f3a-manifold-3lane",
+          "stl": "hardware/print-tests/foam-cap-f2-f4-fit/parts/f3a-manifold-3lane.stl",
+          "regions": "f3a-manifold-3lane",
+          "regions_file": "hardware/print-tests/foam-cap-f2-f4-fit/parts/coupon-solid-regions.json"
+        },
+        {
+          "name": "f3b-level-hook",
+          "stl": "hardware/print-tests/foam-cap-f2-f4-fit/parts/f3b-level-hook.stl",
+          "regions": "f3b-level-hook",
+          "regions_file": "hardware/print-tests/foam-cap-f2-f4-fit/parts/coupon-solid-regions.json"
+        }
+      ]
     }
   }
 }

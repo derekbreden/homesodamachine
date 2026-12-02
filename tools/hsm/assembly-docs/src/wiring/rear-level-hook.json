@@ -10,7 +10,10 @@
   "seat_height": 9.6,
   "span": 16.0,
   "stock": 3.0,
+  "floor": 1.15,
+  "crown": 1.8,
   "beak": 0.75,
-  "stock_basis": "Five nominal 1.70 mm insulated 22 AWG leads on 1.85 mm pitch.",
-  "fit_scope": "The accepted cable entry and retaining lip with a five-lead seat; complete installed dressing retains its physical-fit scope."
+  "east_buttress": 4.5,
+  "stock_basis": "Five nominal 1.70 mm insulated 22 AWG leads on 1.85 mm pitch seated coaxially on the R1.10 U-floor.",
+  "fit_scope": "The accepted cable entry and retaining lip with a lowered five-lead seat, R1.10 U-floor, 4.5 mm 45-degree east buttress and 100% solid infill."
 }

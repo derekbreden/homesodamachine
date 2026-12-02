@@ -1,0 +1,110 @@
+{
+  "error_string": "Success.",
+  "export_time": 764,
+  "layer_height": 0.23999999463558197,
+  "plate_index": 0,
+  "prepare_time": 22,
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "feature_type_times": {
+        "Bottom surface": 64.14332580566406,
+        "Bridge": 13.640936851501465,
+        "Custom": 304.6719055175781,
+        "Flush": 15.0,
+        "Gap infill": 40.02470397949219,
+        "Inner wall": 347.76141357421875,
+        "Internal solid infill": 200.77317810058594,
+        "Outer wall": 256.6238708496094,
+        "Overhang wall": 6.354154109954834,
+        "Sparse infill": 531.78759765625,
+        "Top surface": 42.82135772705078,
+        "Travel": 283.4355773925781,
+        "Undefined": 274.5235900878906
+      },
+      "filament_change_times": 0,
+      "filaments": [
+        {
+          "filament_id": "GFT01",
+          "id": 1,
+          "main_used_g": 17.06797981262207,
+          "total_used_g": 17.06797981262207
+        }
+      ],
+      "generate_support_material_time": 3,
+      "id": 1,
+      "infill_time": 22,
+      "layer_filament_change": 0,
+      "main_predication": 1772.2908935546875,
+      "make_perimeters_time": 21,
+      "obj_cached_cnt": 0,
+      "objects": [
+        {
+          "bbox": {
+            "depth": 20.076454162597656,
+            "height": 21.0,
+            "width": 13.200003623962402,
+            "x": 210.5749969482422,
+            "y": 149.96177673339844,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "f2-flavor-a-corbel",
+          "triangle_count": 900
+        },
+        {
+          "bbox": {
+            "depth": 24.0,
+            "height": 20.767719268798828,
+            "width": 19.05000114440918,
+            "x": 101.2249984741211,
+            "y": 148.0,
+            "z": -3.994138353391463e-10
+          },
+          "id": 9,
+          "name": "f4-flavor-b-plinth",
+          "triangle_count": 1020
+        },
+        {
+          "bbox": {
+            "depth": 23.5,
+            "height": 18.850000381469727,
+            "width": 24.599994659423828,
+            "x": 170.97500610351562,
+            "y": 148.25,
+            "z": 2.65137245492042e-10
+          },
+          "id": 13,
+          "name": "f3a-manifold-3lane",
+          "triangle_count": 868
+        },
+        {
+          "bbox": {
+            "depth": 24.0,
+            "height": 20.700000762939453,
+            "width": 20.70000648498535,
+            "x": 135.27499389648438,
+            "y": 148.0,
+            "z": -4.697273681131264e-10
+          },
+          "id": 17,
+          "name": "f3b-level-hook",
+          "triangle_count": 316
+        }
+      ],
+      "sliced_time": 405,
+      "sliced_time_with_cache": 342,
+      "total_predication": 2119.8887737180007,
+      "triangle_count": 3104,
+      "warning_message": ""
+    }
+  ],
+  "sparse_infill_density": 15.0,
+  "upward_compatible_machine": [
+    "Bambu Lab H2S 0.4 nozzle",
+    "Bambu Lab H2D 0.4 nozzle",
+    "Bambu Lab H2D Pro 0.4 nozzle",
+    "Bambu Lab A2L 0.4 nozzle"
+  ],
+  "wall_loops": 3
+}

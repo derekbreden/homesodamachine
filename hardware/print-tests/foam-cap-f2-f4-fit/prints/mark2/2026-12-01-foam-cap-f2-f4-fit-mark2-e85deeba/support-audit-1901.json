@@ -1,0 +1,61 @@
+{
+  "coordinate_frame": {
+    "plate_to_cad_transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -217.175000191,
+      -160.0,
+      0.0
+    ],
+    "plate_to_cad_translation_mm": [
+      -217.175,
+      -160.0,
+      0.0
+    ]
+  },
+  "first_layer_z_mm": 0.2,
+  "inputs": {
+    "gcode": "hardware/print-tests/foam-cap-f2-f4-fit/prints/mark2/2026-12-01-foam-cap-f2-f4-fit-mark2-e85deeba/2026-12-01-foam-cap-f2-f4-fit-mark2-e85deeba.gcode.3mf plate_1.gcode, object 1901",
+    "gcode_sha256": "078b3bda4ab46edfc711f9e09d017be65587a67f9a64706904f7843d4a4c3f37",
+    "model": "hardware/print-tests/foam-cap-f2-f4-fit/parts/f2-flavor-a-corbel.stl",
+    "model_sha256": "848a84ccaf7fab8a0f63116dc5b3b6000c8a4c414c531df12e9e077ab408ceb9",
+    "profile": "hardware/print-tests/foam-cap-f2-f4-fit/prints/mark2/2026-12-01-foam-cap-f2-f4-fit-mark2-e85deeba/2026-12-01-foam-cap-f2-f4-fit-mark2-e85deeba.3mf",
+    "profile_sha256": "b682f7fec7e3757510e60c7982615695a7f43d8dbf8982e5fabffafcddc38906"
+  },
+  "interface_feature_policy": "All support bodies are retained; unlabelled interfaces have unknown contact count and build-up.",
+  "interfaces": [],
+  "piece": "f2-flavor-a-corbel",
+  "schema": 1,
+  "slicer": "BambuStudio 02.08.02.61",
+  "slicer_settings": {
+    "layer_height": "0.24",
+    "support_bottom_z_distance": "0.3",
+    "support_interface_bottom_layers": "2",
+    "support_interface_spacing": "0",
+    "support_interface_top_layers": "3",
+    "support_object_xy_distance": "0.4",
+    "support_on_build_plate_only": "0",
+    "support_style": "default",
+    "support_threshold_angle": "35",
+    "support_top_z_distance": "0.24",
+    "support_type": "tree(auto)"
+  },
+  "summary": {
+    "bed_rooted_bodies": 0,
+    "bodies_without_interface_labels": 0,
+    "explicit_interface_islands": 0,
+    "interface_islands": 0,
+    "model_rooted_bodies": 0,
+    "shortest_build_up_mm": null,
+    "shortest_labelled_build_up_mm": null,
+    "support_bodies": 0
+  },
+  "trees": []
+}

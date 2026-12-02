@@ -1,0 +1,29 @@
+{
+  "archive": {
+    "gcode_sha256": "078b3bda4ab46edfc711f9e09d017be65587a67f9a64706904f7843d4a4c3f37",
+    "name": "2026-12-01-foam-cap-f2-f4-fit-mark2-e85deeba.gcode.3mf",
+    "objects": [
+      "f2-flavor-a-corbel",
+      "f4-flavor-b-plinth",
+      "f3a-manifold-3lane",
+      "f3b-level-hook"
+    ],
+    "sha256": "e8e9dff2a19800bfdd8bda64df8ab41b61aed5a1a3707b8c11e1c0dae3a803bd",
+    "slots": {
+      "1": {
+        "colour": "161616",
+        "type": "PET-CF"
+      }
+    }
+  },
+  "gcode_state": "RUNNING",
+  "hms": [],
+  "layer_num": 0,
+  "mc_remaining_time": 34,
+  "observed_at": "2026-12-02T02:45:41+00:00",
+  "print_error": 0,
+  "printer": "Mark2",
+  "printer_task_id": "1512631790",
+  "subtask_name": "2026-12-01-foam-cap-f2-f4-fit-mark2-e85deeba.gcode.3mf",
+  "total_layer_num": 88
+}
