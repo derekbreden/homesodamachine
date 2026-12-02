@@ -3,6 +3,7 @@ import { test, afterEach } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { randomUUID } from "node:crypto";
 import { readMaterialCatalog } from "../lib/material-catalog.js";
 import { readMaterialStock } from "../lib/material-stock.js";
@@ -287,4 +288,137 @@ test("physical definitions price through the same material configurations", () =
   value.costs = readPartCosts(folder, value);
   assert.equal(value.costs.ledger.usd, 18);
   assert.equal(value.costs.direct["HSM-1002"].elements[0].measure.value, 0.5);
+});
+
+test("purchase-derived balances track ON-ORDER to ACQUIRED, ASIN reorders, deductions, and reported baselines without editing stock.json", () => {
+  const folder = stockFixture();
+  const ledgerDir = path.join(folder, "ledger");
+  const write = (name, value) =>
+    fs.writeFileSync(
+      path.join(ledgerDir, name),
+      typeof value === "string" ? value : JSON.stringify(value, null, 2),
+    );
+  const stock = JSON.parse(fs.readFileSync(path.join(ledgerDir, "stock.json"), "utf8"));
+  stock.schema = 3;
+  stock.bindings = {};
+  stock.resources = [
+    {
+      id: "petgf-black",
+      name: "PET-GF Black",
+      unit: "kg",
+      match: { asin: "B0TESTFIL1", packSize: 3 },
+      reported: { onHand: 5, asOf: "2026-10-13" },
+      planning: { root: "HSM-1000", perUnit: 0.5, materialAllowance: 0 },
+    },
+    {
+      id: "petgf-white",
+      name: "PET-GF White",
+      unit: "kg",
+      reported: { onHand: 2, asOf: "2026-10-13" },
+      planning: { root: "HSM-1000", perUnit: 0.1, materialAllowance: 0 },
+    },
+    {
+      id: "screws",
+      name: "Screws",
+      materials: ["HSM-1003"],
+      unit: "pieces",
+      match: { asin: "B0TESTSCR1", packSize: 20, exclude: ["pur-bad-batch"] },
+      deducted: 5,
+      planning: { root: "HSM-1000", perUnit: 2, materialAllowance: 0 },
+    },
+    {
+      id: "regulators",
+      name: "Custom board",
+      materials: ["HSM-1004"],
+      unit: "pieces",
+      purchases: [{ id: "pur-board-1" }],
+      planning: { root: "HSM-1000", perUnit: 1, materialAllowance: 0 },
+    },
+  ];
+  write("stock.json", stock);
+
+  const mdRows = [
+    "| Item | Source | Qty | Cost | Order | Ordered | Delivered | Status |",
+    "|---|---|---|---|---|---|---|---|",
+    "| <!--purchase:pur-fil-old--> Old spool | [B0TESTFIL1](https://www.amazon.com/dp/B0TESTFIL1) | 1 | $75 | 1 | 2026-10-01 | 2026-10-03 | ACQUIRED |",
+    "| <!--purchase:pur-fil-new--> New spool | [B0TESTFIL1](https://www.amazon.com/dp/B0TESTFIL1) | 1 | $75 | 2 | 2026-11-29 | — | ON-ORDER |",
+    "| <!--purchase:pur-scr-1--> Screws pack | [B0TESTSCR1](https://www.amazon.com/dp/B0TESTSCR1) | 1 pk (20) | $8 | 3 | 2026-11-01 | 2026-11-03 | ACQUIRED |",
+    "| <!--purchase:pur-bad-batch--> Bad batch | [B0TESTSCR1](https://www.amazon.com/dp/B0TESTSCR1) | 1 pk (20) | $8 | 4 | 2026-10-01 | 2026-10-02 | ACQUIRED |",
+    "| <!--purchase:pur-desc-ref--> Sealant for B0TESTSCR1 | [B0OTHER001](https://www.amazon.com/dp/B0OTHER001) | 1 | $5 | 5 | 2026-11-05 | 2026-11-06 | ACQUIRED |",
+    "| <!--purchase:pur-board-1--> Custom board | [jlcpcb.com](https://jlcpcb.com/) | 5 | $95 | W1 | 2026-11-29 | — | ON-ORDER |",
+  ];
+  write("purchases.md", mdRows.join("\n") + "\n");
+
+  const purchasesExport = {
+    purchases: [
+      { purchase_id: "pur-fil-old", fulfillment: "ACQUIRED", quantity: 1, delivery_date: { precision: "day", value: "2026-10-03" } },
+      { purchase_id: "pur-fil-new", fulfillment: "ON-ORDER", quantity: 1, order_date: { precision: "day", value: "2026-11-29" } },
+      { purchase_id: "pur-scr-1", fulfillment: "ACQUIRED", quantity: 1, delivery_date: { precision: "day", value: "2026-11-03" } },
+      { purchase_id: "pur-bad-batch", fulfillment: "ACQUIRED", quantity: 1, delivery_date: { precision: "day", value: "2026-10-02" } },
+      { purchase_id: "pur-desc-ref", fulfillment: "ACQUIRED", quantity: 1, delivery_date: { precision: "day", value: "2026-11-06" } },
+      { purchase_id: "pur-board-1", fulfillment: "ON-ORDER", quantity: 5, order_date: { precision: "day", value: "2026-11-29" } },
+    ],
+  };
+  write("purchases.export.json", purchasesExport);
+
+  const before = readStockLedger(folder);
+  assert.equal(before.resources["petgf-black"].onHand, 5, "historical purchase <= reported.asOf is folded into baseline");
+  assert.equal(before.resources["petgf-black"].incoming, 3, "ON-ORDER purchase adds to incoming");
+  assert.equal(before.resources.screws.onHand, 15, "20 acquired - 5 deducted; excluded batch and description cross-ref ignored");
+  assert.equal(before.resources.screws.incoming, 0);
+  assert.equal(before.resources.regulators.onHand, 0);
+  assert.equal(before.resources.regulators.incoming, 5);
+  assert.equal(before.resources.regulators.estimated, false);
+  assert.equal(before.resources.regulators.sources[0].line, 8, "live line number resolved from purchases.md");
+  assert.equal(catalog(folder).stock.inputs["HSM-1004"][0].resource, "regulators", "resource.materials binds HSM-xxxx directly");
+
+  // Flip ON-ORDER -> ACQUIRED and add a new Amazon reorder without touching stock.json
+  mdRows.push("| <!--purchase:pur-scr-2--> Screws reorder | [B0TESTSCR1](https://www.amazon.com/dp/B0TESTSCR1) | 2 pk (40) | $16 | 6 | 2026-12-01 | — | ON-ORDER |");
+  write("purchases.md", mdRows.join("\n") + "\n");
+  purchasesExport.purchases[1] = { purchase_id: "pur-fil-new", fulfillment: "ACQUIRED", quantity: 1, delivery_date: { precision: "day", value: "2026-12-02" } };
+  purchasesExport.purchases[5] = { purchase_id: "pur-board-1", fulfillment: "ACQUIRED", quantity: 5, delivery_date: { precision: "day", value: "2026-12-03" } };
+  purchasesExport.purchases.push({ purchase_id: "pur-scr-2", fulfillment: "ON-ORDER", quantity: 2, order_date: { precision: "day", value: "2026-12-01" } });
+  write("purchases.export.json", purchasesExport);
+
+  const after = readStockLedger(folder);
+  assert.equal(after.resources["petgf-black"].onHand, 8, "post-baseline delivery adds +3 kg");
+  assert.equal(after.resources["petgf-black"].incoming, 0);
+  assert.equal(after.resources.regulators.onHand, 5, "delivery flips ON-ORDER to onHand without editing stock.json");
+  assert.equal(after.resources.regulators.incoming, 0);
+  assert.equal(after.resources.regulators.asOf, "2026-12-03");
+  assert.equal(after.resources.screws.onHand, 15);
+  assert.equal(after.resources.screws.incoming, 40, "new ASIN reorder picked up automatically");
+
+  // Broken purchase reference fails fast
+  stock.resources[3].purchases.push({ id: "pur-does-not-exist" });
+  write("stock.json", stock);
+  assert.throws(() => readStockLedger(folder), /Unknown purchase pur-does-not-exist/);
+});
+
+test("published stock.json derives balances from purchases without duplicate order status or line numbers", () => {
+  const hardware = fileURLToPath(new URL("../../hardware", import.meta.url));
+  const raw = JSON.parse(fs.readFileSync(path.join(hardware, "ledger/stock.json"), "utf8"));
+  assert.equal(raw.schema, 3);
+  assert.equal(raw.observations, undefined, "observations patch layer retired");
+  for (const resource of raw.resources) {
+    assert.equal(resource.onHand, undefined, `${resource.id} must derive onHand from purchases or reported`);
+    assert.equal(resource.incoming, undefined, `${resource.id} must derive incoming from purchases`);
+    for (const source of resource.sources || []) {
+      assert.notEqual(source.path, "hardware/ledger/purchases.md", `${resource.id} must not hardcode purchases.md lines`);
+    }
+  }
+  const ledger = readStockLedger(hardware);
+  for (const [mat, id] of [
+    ["HSM-0048", "Main board — JLCPCB-assembled, delivered (order.md)"],
+    ["HSM-0588", "Flavor reservoir reed stick — JLCPCB-assembled (order.md)"],
+    ["HSM-0589", "Front-bay sump leak stick — JLCPCB-assembled (order.md)"],
+  ]) {
+    assert.ok(ledger.resources[id].materials.includes(mat), `${id} carries explicit ${mat}`);
+  }
+  assert.equal(ledger.resources["B0F8NKJD6X"].incoming, 0);
+  assert.equal(ledger.resources["B0F8NKJD6X"].onHand, 1);
+  assert.equal(ledger.resources["B09MVPJXFJ"].incoming, 0);
+  assert.equal(ledger.resources["B09MVPJXFJ"].onHand, 7);
+  assert.equal(ledger.resources["B08BCRZZS3"].incoming, 0);
+  assert.equal(ledger.resources["B08BCRZZS3"].onHand, 200);
 });

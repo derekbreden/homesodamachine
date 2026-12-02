@@ -233,9 +233,10 @@ BOM, and a part number prints that part's cost.
 assembly quantities and the current BOM's manufacturing inputs. The material
 explorer's Stock tab opens that plan for the selected material.
 [`stock.md`](stock.md) defines usable balances, completed assembly stock,
-reservations and measured attended work; [`stock.json`](stock.json) holds
-observations, physical activity and the explicit identity bindings to inventory
-evidence. Completion consumes its recorded inputs and adds completed stock in
+reservations and measured attended work; [`stock.json`](stock.json) maps BOM
+materials and supply identities to [`purchases.md`](purchases.md) /
+[`purchases.export.json`](purchases.export.json) and stores recorded physical
+activity. Completion consumes its recorded inputs and adds completed stock in
 the same entry. Costing and availability read the authored physical BOM
 quantities; purchasing credits completed stock before expanding those inputs.
 

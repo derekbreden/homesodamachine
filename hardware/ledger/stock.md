@@ -14,12 +14,23 @@ BOM lines and material configurations; an input quantity does not depend on its
 price. Unmeasured input quantities retain an explicit physical planning
 allowance or remain unknown.
 
-`resources` owns the opening on-hand, incoming and reserved balances, physical
-units, planning allowances and evidence. `bindings` connects material identities
-to supplier stock; `printing` selects stock colors; `kits` states the outputs a
+`resources` defines each stock identity's physical unit, material links (`materials`),
+planning allowances, optional provisional reserve (`deducted`), optional reported
+filament baseline (`reported`), and its link to the purchase ledger: either `match`
+(source-column Amazon ASINs with `packSize` and optional `exclude`/`overrides`) or
+explicit `purchases` (immutable `pur-…` purchase IDs with optional per-order quantity
+or `packSize`). `web/lib/stock-ledger.js` derives opening `onHand`, `incoming`,
+`asOf`, and `purchases.md` evidence links directly from
+[`purchases.export.json`](purchases.export.json) and [`purchases.md`](purchases.md):
+`ACQUIRED` and `REPLACEMENT` purchases add to `onHand`, `ON-ORDER` purchases add to
+`incoming`, and `CANCELLED`, `RETURNED`, `REPLACED`, or `MISSING` purchases receive
+no credit. Updating fulfillment in `purchases.md` and running `purchases --write`
+updates stock availability and incoming balances with no edit to `stock.json`.
+
+`printing` selects stock colors and filament mixes; `kits` states the outputs a
 donor supplies together. These identities remain stable when their display names
-or supplier offers change. `observations` carries dated opening corrections.
-Supplier offers and lot prices belong to [`batch-forecast.json`](batch-forecast.json).
+or supplier offers change. Supplier offers and lot prices belong to
+[`batch-forecast.json`](batch-forecast.json).
 Reusable equipment is required across a batch and stays available after work.
 Provisional purchasing reserves, such as an unmeasured wire-color allocation,
 belong to the stock definition and shrink with the remaining physical demand.

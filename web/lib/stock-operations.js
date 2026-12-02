@@ -12,7 +12,7 @@ import {
   convertStock,
   stockMaterialUnit,
 } from "./material-stock.js";
-import { projectStock, materialKey } from "./stock-ledger.js";
+import { projectStock, readPurchasesIndex, materialKey } from "./stock-ledger.js";
 
 const run = promisify(execFile);
 const repoRoot = path.resolve(
@@ -295,7 +295,7 @@ export function recordStockEvent(hardwareDir, payload) {
         record.resources.push(clone(catalog.stock.resources[entry.resource]));
     event.recordedAt = new Date().toISOString();
     (record.events ||= []).push(event);
-    projectStock(record);
+    projectStock(record, readPurchasesIndex(hardwareDir));
     temporary = file + "." + randomUUID() + ".tmp";
     const output = fs.openSync(temporary, "wx", 0o644);
     try {

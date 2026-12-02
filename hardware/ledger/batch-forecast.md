@@ -7,11 +7,14 @@ consume their requirements before later units can use the remaining stock.
 
 ## Stock and demand
 
-[`stock.json`](stock.json) owns available, incoming and reserved balances with
-their evidence and uncertainty. The material catalog owns assembly contents;
-[`bom.md`](bom.md) supplies physical manufacturing inputs. Completed machines and
-subassemblies satisfy demand before their components are expanded. The
-[build planner](https://homesodamachine.com/build) reads those same records.
+[`stock.json`](stock.json) maps each BOM supply identity to
+[`purchases.md`](purchases.md) / [`purchases.export.json`](purchases.export.json)
+(deriving opening on-hand and incoming balances directly from purchase
+fulfillment) and records physical counts, reserves, and completed assembly work.
+The material catalog owns assembly contents; [`bom.md`](bom.md) supplies physical
+manufacturing inputs. Completed machines and subassemblies satisfy demand before
+their components are expanded. The [build planner](https://homesodamachine.com/build)
+reads those same records.
 
 On-hand stock, estimated quantities, existing orders and proposed purchases
 have distinct representations. Incoming orders reduce duplicate purchasing but

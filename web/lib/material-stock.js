@@ -59,20 +59,24 @@ export function readMaterialStock(hardwareDir, catalog) {
     for (const id of config.quantities.keys())
       if (!home.has(id)) home.set(id, c);
   });
+  const materialBindings = { ...(record.bindings || {}) };
+  for (const resource of Object.values(resources)) {
+    for (const materialId of resource.materials || [])
+      materialBindings[materialId] = resource.id;
+  }
   function match(id, line) {
-    const binding = record.bindings?.[id];
-    if (binding && resources[binding]) return resources[binding];
     const code = asin(line.href);
     const exact = Object.values(resources).filter((item) =>
       code
         ? item.id === code || asin(item.href) === code
         : line.href && identity(item.href) === identity(line.href),
     );
-    const found = exact.length
-      ? exact
-      : Object.values(resources).filter(
-          (item) => stockName(item.name) === stockName(line.name),
-        );
+    if (exact.length === 1) return exact[0];
+    const binding = materialBindings[id];
+    if (binding && resources[binding]) return resources[binding];
+    const found = Object.values(resources).filter(
+      (item) => stockName(item.name) === stockName(line.name),
+    );
     return found.length === 1 ? found[0] : null;
   }
   const add = (id, resource, quantity, extra = {}) =>
