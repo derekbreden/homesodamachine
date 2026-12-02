@@ -1,0 +1,22 @@
+{
+  "purpose": "Record Derek's in-hand test of the Mark2 three-dot elbow-cradle and funnel-frame-receiver test pair.",
+  "date": "2026-12-01",
+  "printer": "Mark2",
+  "printer_task_id": "1512004271",
+  "launch_record": "launch.json",
+  "completion": {
+    "gcode_state": "FINISH",
+    "layer_num": 120,
+    "total_layer_num": 120,
+    "print_error": 0,
+    "hms": [],
+    "observed_at": "2026-12-02T01:38:09+00:00"
+  },
+  "parts": [
+    "elbow-cradle-three-dot",
+    "funnel-frame-receiver"
+  ],
+  "derek_report": "Turned out perfectly - worked perfectly - snapped together tight and firm all around - resists *a lot* of force pushing on the stem.",
+  "outcome": "accepted",
+  "limitations": "Bench hand test on the receiver coupon only; production port into elbow-cradle and funnel-frame and full-machine install check are not yet run."
+}

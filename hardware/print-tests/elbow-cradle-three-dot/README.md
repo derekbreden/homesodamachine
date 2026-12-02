@@ -21,8 +21,9 @@ tools/run -- tools/hsm/target/release/enclosure-print-prep elbow-cradle-three-do
 
 ## Mark 2 Test Print (2026-12-01)
 
-- **Job**: Mark 2 task [`1512004271`](prints/mark2/2026-12-01-elbow-cradle-three-dot-mark2-1472afe5/launch.json), launched `2026-12-01T23:07:28Z` (`RUNNING`, `print_error: 0`, `hms: []`, `120` layers, `1h 19m`, `39.32 g`).
+- **Job**: Mark 2 task [`1512004271`](prints/mark2/2026-12-01-elbow-cradle-three-dot-mark2-1472afe5/launch.json), launched `2026-12-01T23:07:28Z`, finished `120/120` layers (`FINISH`, `print_error: 0`, `hms: []`, `39.32 g`).
 - **Archive**: [`2026-12-01-elbow-cradle-three-dot-mark2-1472afe5.gcode.3mf`](prints/mark2/2026-12-01-elbow-cradle-three-dot-mark2-1472afe5/2026-12-01-elbow-cradle-three-dot-mark2-1472afe5.gcode.3mf) (`PET-CF #161616`, left `0.4 mm` hardened nozzle, Textured PEI, `G29.1 Z0` + `G29.1 Z0.08`, `0` supports, `93.7 mm` min bed margin).
+- **Physical result** ([`physical-result.json`](prints/mark2/2026-12-01-elbow-cradle-three-dot-mark2-1472afe5/physical-result.json)): Accepted by Derek in hand — *"Turned out perfectly - worked perfectly - snapped together tight and firm all around - resists \*a lot\* of force pushing on the stem."*
 
 ## Bench Check
 
