@@ -1155,10 +1155,14 @@ root on the lower jaw and can be reached through the tube mouth.
 
 On `enclosure-front-bottom`, the west-wall MQ-6 gas-sensor card cradle
 ([`quadrants/floor.rs`](quadrants/floor.rs)) prints at 100% zig-zag solid infill
-rooted into the west flank and floor slab. Its fore pier carries a 5.0 mm end wall
-with the 4-pin `J11` header relief flushed to the PCB slot end above its 3.87 mm
-lower pocket; its aft pier carries a full-height closed C-channel inner lip and a
-3.0 mm end wall clearing the rising `wire-J11-AOUT` lead.
+rooted into the west flank and floor slab, sized to the received Flying-Fish MQ-6
+board (`C044` metrology). Its aft pier carries a full-height closed C-channel with
+a 1.75 mm grip clearing the offset Ø19 mm sensor collar, six 6.1 mm back pins and
+aft 0805 SMD resistors, backed by a 3.0 mm end wall clearing the `J11` riser. Its
+fore pier carries a 4.5 mm lower U-slot (`Z3.0..7.5`, 3.0 mm grip) below the
+right-angle header shroud and west solder tails and ahead of the `3362P` trimmer
+pot, topped by a 5.0 mm fore end-stop wall ending flush at `X−81.65` and `Y38.05`
+so the right-angle 4-pin header exits straight forward (`−Y`) without bending pins.
 
 The [routing review](route-snap-review/README.md) describes the print direction,
 other tube clips and release access. The [hand-fit record](https://github.com/derekbreden/homesodamachine/blob/f15bb9b4dbab8cd2046ea8e1e8e08d13539381d2/hardware/print-tests/tube-snap-corbel/prints/2026-11-20-mark1-upper-wing-support/physical-result/physical-result.json)

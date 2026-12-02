@@ -1,36 +1,89 @@
 {
-  "purpose": "This record identifies the evidence and limits of the gas module's exterior reference.",
+  "purpose": "This record identifies the evidence and calibrated metrology of the received ACEIRMC / Flying-Fish MQ-6 gas sensor module.",
   "units": "mm",
   "purchase": {
-    "brand": "ACEIRMC",
+    "brand": "ACEIRMC (Flying-Fish carrier PCB)",
     "asin": "B0978JSCZ8",
     "ledger": "hardware/ledger/purchases.md"
   },
-  "retained_module_datums": {
-    "source_commit": "936483dd4590b80f6084dd25c897b900be0ad26e",
-    "source_path": "hardware/reference/mq6-gas-sensor/mq6_gas_sensor.py",
-    "source_sha256": "ce1602bf172ebe8eabea1e30059a5efb7b20c4d73af6839811c80d7dfac1f2a7",
+  "video_metrology": {
+    "source_video": "~/Canon-R50V/2026-12-02/A_0001C044A261202_014717DE_CANON.MP4",
+    "sha256": "7d7903b0baad9efca86629e4557dd70b651e8e690e3576ca657979fa88c99745",
+    "recorded_date": "2026-12-02",
+    "physical_result": "hardware/print-tests/f3a-f5-f7-fit/prints/mark2/2026-12-01-f3a-f5-f7-fit-mark2-477032a3/physical-result.json",
+    "calibration": "Dual independent scale check in C044 t=29.0s orthographic back view: 24.74 px/mm (3 x 2.54 mm header pitch = 7.62 mm) vs 24.70 px/mm (adjacent printed f7-mq6-cradle 22.00 mm pier gap, 0.16% agreement); level edge-on side profile at t=80.5s: 23.88 px/mm across 32.0 mm PCB length."
+  },
+  "measured_module_datums": {
     "pcb_xyz_mm": [
       32.0,
       20.0,
       1.6
     ],
-    "pcb_bottom_z_mm": 6.0,
+    "pcb_bottom_z_mm": 6.1,
+    "corner_mounting_holes_mm": {
+      "count": 4,
+      "diameter_mm": 3.0,
+      "edge_inset_mm": 2.5
+    },
     "can_center_xy_mm": [
-      0.0,
+      3.2,
       0.0
     ],
     "can_diameter_mm": 19.0,
     "can_height_above_board_mm": 14.0,
+    "back_sensor_pins": {
+      "count": 6,
+      "diameter_mm": 1.0,
+      "circle_diameter_mm": 9.5,
+      "protrusion_below_board_mm": 6.1
+    },
+    "trimmer_pot_3362p": {
+      "footprint_mm": [
+        6.8,
+        6.8
+      ],
+      "height_below_board_mm": 5.9,
+      "x_range_mm": [
+        -11.5,
+        -4.7
+      ],
+      "y_range_mm": [
+        2.0,
+        8.8
+      ]
+    },
+    "comparator_lm393": {
+      "footprint_mm": [
+        5.0,
+        6.0
+      ],
+      "height_below_board_mm": 1.8,
+      "x_range_mm": [
+        -10.5,
+        -5.5
+      ],
+      "y_range_mm": [
+        -7.5,
+        -1.5
+      ]
+    },
     "header": {
+      "type": "4-pin 2.54 mm right-angle male on back (-Z) face",
+      "pin_order_minus_y_to_plus_y": [
+        "AO",
+        "DO",
+        "GND",
+        "VCC"
+      ],
       "pin_count": 4,
       "pin_pitch_mm": 2.54,
       "pin_square_mm": 0.64,
-      "pin_length_below_board_mm": 6.0,
-      "row_x_mm": -13.0,
-      "row_center_y_mm": 0.0
-    },
-    "basis": "Existing module envelope; no received-unit metrology record establishes these values."
+      "row_center_y_mm": -0.66,
+      "pin_bend_below_board_mm": 4.5,
+      "pin_extension_past_pcb_edge_mm": 6.0,
+      "sensor_side_solder_tail_protrusion_mm": 1.6,
+      "shroud_depth_below_board_mm": 3.4
+    }
   },
   "sensor_form": {
     "url": "https://www.winsen-sensor.com/d/files/manual/mq-6.pdf",
@@ -39,13 +92,12 @@
     "valid_from": "2021-07-01",
     "figure": "Fig1.Sensor Structure",
     "page": 3,
-    "scope": "Generic MQ-6 sensor encapsulation, not the ACEIRMC carrier PCB",
+    "scope": "Generic MQ-6 sensor encapsulation, paired with C044 received-board carrier metrology",
     "form": [
       "wide cylindrical base",
       "annular shoulder",
       "tapered mesh cap"
     ],
-    "shoulder_basis": "Undimensioned drawing proportions idealized inside the retained module can envelope",
     "fractions": {
       "base_height_of_can_height": 0.32,
       "shoulder_height_of_can_height": 0.1,
@@ -57,12 +109,10 @@
   },
   "omitted_geometry": [
     "mesh weave and sensing internals",
-    "carrier adjustment pot, comparator and LEDs without verified received-board placement",
-    "unverified header insulator outline"
+    "0805 SMD resistors and LEDs (<0.8 mm height on back face)"
   ],
   "limits": [
-    "Sensor shoulders are visual idealization, not contact metrology.",
-    "The official sensor drawing does not identify the carrier board's layout.",
-    "The preserved can height is the repository's existing envelope, not the manufacturer's total height with loose leads."
+    "Dimensions are photogrammetrically measured from Canon R50 V 1080p video C044 (±0.2 mm) rather than a 3D scan.",
+    "Cradle clearances retain >=1.0 mm margin past every modeled component envelope."
   ]
 }

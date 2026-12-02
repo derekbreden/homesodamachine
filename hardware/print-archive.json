@@ -4278,6 +4278,12 @@
       "bytes": 9101393,
       "sha256": "42c34e8321632858bd23a3d102872cc96d155d9e43b2b3ab36156cbb9d6c9d4c"
     },
+    "774a23df6bfe7a407503e1d386c090d4e6152103": {
+      "archive": "front-bottom-mark1-a9d6edb607cf38b4.zip",
+      "bytes": 38169098,
+      "offset": 2650078,
+      "sha256": "11abd72f9f2ae2be47b589798538889d2d0353f0cb364d824730a139c573a565"
+    },
     "775e4c84b0a1a3a5ec08d3186c623452c6efe5c4": {
       "archive": "legacy-print-3-28ea610c134c407f.zip",
       "offset": 25479295,
@@ -6797,6 +6803,12 @@
       "bytes": 689402,
       "offset": 54493,
       "sha256": "af0c2aaac7608a312aaeb56af307a11b20878d87f9925bf8a65efde1c5203303"
+    },
+    "bba51f6df27035351ccc1f1de21992e07af9592b": {
+      "archive": "front-bottom-mark1-a9d6edb607cf38b4.zip",
+      "bytes": 2649930,
+      "offset": 74,
+      "sha256": "7fb42963d5347ed40ac75e1438f118ef4d0096da4001af8de604e39183c52c17"
     },
     "bbb679b2ee7c2d77c8395c8d9f492b6bdd63ebb8": {
       "archive": "legacy-print-4-5a0bc4e99ad5423d.zip",
@@ -9614,6 +9626,8 @@
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-front-bottom-buttressed-piers-mark1/2026-11-30-front-bottom-mark1-fa091ecd-textured-pei/2026-11-30-front-bottom-mark1-fa091ecd-textured-pei.gcode.3mf": "426ce79e1b0ff1db2e1b8237fd1455b5127b2196",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-front-bottom-buttressed-piers-mark1/2026-12-01-front-bottom-mark1-8b325e0e-textured-pei/2026-12-01-front-bottom-mark1-8b325e0e-textured-pei.3mf": "ef475872b9e2a3c2aef9734343e46de52792996c",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-front-bottom-buttressed-piers-mark1/2026-12-01-front-bottom-mark1-8b325e0e-textured-pei/2026-12-01-front-bottom-mark1-8b325e0e-textured-pei.gcode.3mf": "a360d27c34b4e54660c8c910d5565218191b08c8",
+    "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-front-bottom-buttressed-piers-mark1/2026-12-02-front-bottom-mark1-fd0c8121-textured-pei/2026-12-02-front-bottom-mark1-fd0c8121-textured-pei.3mf": "bba51f6df27035351ccc1f1de21992e07af9592b",
+    "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-front-bottom-buttressed-piers-mark1/2026-12-02-front-bottom-mark1-fd0c8121-textured-pei/2026-12-02-front-bottom-mark1-fd0c8121-textured-pei.gcode.3mf": "774a23df6bfe7a407503e1d386c090d4e6152103",
     "hardware/printed-parts/enclosure/enclosure/support-bottom-gap/front-top-h2c-v18/2026-10-04-enclosure-front-top-flush-frame-h2c-v18-input.3mf": "7fdee04e0a1bcf37186cb0e630e3486c79d9707b",
     "hardware/printed-parts/enclosure/enclosure/support-bottom-gap/mark2-v2/2026-10-04-rc62-valve-frame-fit-mark2-v2-input.3mf": "61d9703060857159ef65d14852111ccefc55a1f2",
     "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-488b9c76/2026-11-29-floor-liner-mark2-488b9c76.3mf": "fc0cae189b259226e5068188b9d7d2f91a0b3ce2",

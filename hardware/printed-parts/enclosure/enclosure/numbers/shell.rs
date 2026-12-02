@@ -95,11 +95,12 @@ pub const FLOOR_BORE_DEPTH: f64 = FLOOR_SCREW_LENGTH - FLOOR_WASHER_THICKNESS + 
 pub const FLOOR_HEATSET_MIN_WALL: f64 = 2.6;
 pub const RELIEF_CHAMFER: f64 = 45.0;
 
-/// The MQ6 card's rails.
+/// The MQ6 card's rails (calibrated to the received Flying-Fish MQ-6 breakout board).
 pub const MQ6_RAIL_WALL: f64 = 3.0;
 pub const MQ6_FORE_END_WALL: f64 = 5.0;
-pub const MQ6_GRIP: f64 = 5.0;
-pub const MQ6_HEADER_RELIEF: f64 = 2.0;
+pub const MQ6_AFT_GRIP: f64 = 1.75;
+pub const MQ6_FORE_GRIP: f64 = 3.0;
+pub const MQ6_FORE_LOWER_H: f64 = 4.5;
 
 /// The condenser's slot cradles and mount.
 pub const COND_RAIL_WALL: f64 = 3.0;

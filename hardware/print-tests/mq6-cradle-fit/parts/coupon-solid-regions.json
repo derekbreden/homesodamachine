@@ -1,0 +1,36 @@
+{
+  "native_artifact_sha256": {
+    "mq6-cradle-fit": {
+      ".step": "28eb6077630fcfab4b18e648bac2f8425d9949f2aa0ad6808cf9f52251bcb0f0",
+      ".stl": "c8fede0a12558edda2520800da1bf3606871fe6608465288c00cb41b272f087c"
+    }
+  },
+  "pieces": {
+    "mq6-cradle-fit": [
+      {
+        "applied_source_bounds_mm": [
+          -14.424999999813735,
+          11.924999999813735,
+          -20.74999999981374,
+          20.75000000018626,
+          0.0,
+          29.0
+        ],
+        "machine_bounds_mm": [
+          -14.424999999813735,
+          11.924999999813735,
+          -20.74999999981374,
+          20.75000000018626,
+          0.0,
+          29.0
+        ],
+        "name": "MQ-6 gas sensor card cradle piers and west wall/floor root",
+        "sparse_infill_density": "100%",
+        "sparse_infill_pattern": "zig-zag"
+      }
+    ]
+  },
+  "producer": "hardware/print-tests/mq6-cradle-fit/coupon.rs",
+  "scope": "100% zig-zag solid infill through the redesigned Flying-Fish MQ-6 cradle piers and their west-wall/floor roots.",
+  "use": "Fast standalone bench fit coupon matching production enclosure-front-bottom local solid deposition."
+}

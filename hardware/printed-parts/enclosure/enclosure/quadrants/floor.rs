@@ -4,26 +4,15 @@ use crate::catalog::running;
 use crate::columns::{cond_slot_half, cond_slot_mouth};
 use crate::handholds::{handhold_levels, handhold_y};
 use crate::plan::{Bounds, Graph, Shape};
-use crate::quadrant::sorted;
 use crate::shell::*;
 use crate::walls::{front_bottom_flank_face, lip_face_x};
 use crate::ystacks::y_stack_gap;
 
-/// The MQ6 gas sensor's card, as the reference catalog measures it.
+/// The MQ6 gas sensor's card, as measured from C044 on the received Flying-Fish module.
 pub mod mq6 {
     pub const PCB_X: f64 = 32.0;
     pub const PCB_Y: f64 = 20.0;
     pub const PCB_T: f64 = 1.6;
-    pub const CAN_D: f64 = 19.0;
-    pub const PIN_SQ: f64 = 0.64;
-    pub const PIN_PITCH: f64 = 2.54;
-    pub const PIN_COUNT: f64 = 4.0;
-    pub const PIN_ROW_INSET: f64 = 3.0;
-
-    /// The header's half span along its row, and its row's offset from the card's middle.
-    pub fn header_span() -> (f64, f64) {
-        ((PIN_COUNT - 1.0) * PIN_PITCH / 2.0 + PIN_SQ / 2.0, PCB_X / 2.0 - PIN_ROW_INSET)
-    }
 }
 
 pub fn floor_bosses(g: &mut Graph, mut solid: Shape, inner: &Bounds, stations: &[[f64; 4]],
@@ -47,14 +36,21 @@ pub fn floor_bosses(g: &mut Graph, mut solid: Shape, inner: &Bounds, stations: &
     solid
 }
 
-/// The MQ6 card's slotted rails off the west lip.
+/// The MQ6 card's slotted rails off the west lip, sized to the received Flying-Fish MQ-6 board.
+///
+/// - Aft pier (`+Y`): full-height closed C-channel with `MQ6_AFT_GRIP` (1.75 mm) grip clearing
+///   the offset Ø19 mm sensor base collar (+1.55 mm), the six 6.1 mm back sensor pins (+6.95 mm),
+///   and the aft 0805 SMD resistors, backed by a 3.0 mm aft end wall clearing `wire-J11`.
+/// - Fore pier (`-Y`): lower `MQ6_FORE_LOWER_H` (4.5 mm, Z3.0..7.5) full-capture U-slot gripping
+///   `MQ6_FORE_GRIP` (3.0 mm) of the bare lower-fore PCB corner below the right-angle header
+///   shroud (+1.08 mm), west solder tails (+1.50 mm), and 4 pins (+2.35 mm) and ahead of the
+///   3362P blue trimmer pot (+1.50 mm); above Z7.5, the solid 5.0 mm fore end-stop wall stops
+///   flush at `gx1` (`X = -81.65`) and `y_fore_slot` (`Y = 38.05`) so the right-angle header
+///   exits straight forward (`-Y`) without bending pins and the west solder tails stay open.
 pub fn west_cradle(g: &mut Graph, mut solid: Shape, inner: &Bounds, stations: &[[f64; 3]],
                    [y0, y1, z0, z1]: [f64; 4]) -> Shape {
-    let (span, off) = mq6::header_span();
-    let across = mq6::PIN_SQ / 2.0 + MQ6_HEADER_RELIEF;
     let (card_x, card_y, card_z) = (mq6::PCB_T, mq6::PCB_X, mq6::PCB_Y);
     let press = running();
-    let grip = MQ6_GRIP.min((card_y - mq6::CAN_D) / 2.0);
     for &[sx, sy, sz] in stations {
         if !(y0 <= sy && sy <= y1 && z0 <= sz && sz <= z1) {
             continue;
@@ -62,27 +58,29 @@ pub fn west_cradle(g: &mut Graph, mut solid: Shape, inner: &Bounds, stations: &[
         let (gx0, gx1) = (sx - card_x / 2.0 - press, sx + card_x / 2.0 + press);
         let (px0, px1) = (lip_face_x()[0], gx1 + MQ6_RAIL_WALL);
         let (zb, zt) = (sz - card_z / 2.0, sz + card_z / 2.0);
-        for into in [1.0, -1.0] {
-            let end = sy - into * card_y / 2.0;
-            // The fore pier carries the 4-pin header relief above Z=6.87, so its end wall
-            // widens to 5 mm; the aft pier keeps its full-height closed C-channel lip and
-            // 3 mm end wall to clear the rising wire-J11-AOUT run at Y73.88.
-            let end_wall = if into > 0.0 { MQ6_FORE_END_WALL } else { MQ6_RAIL_WALL };
-            let (pa, pb) = sorted(end - into * (press + end_wall), end + into * grip);
-            let rail = g.box_([px0, px1, pa, pb, inner[4], zt]);
-            solid = g.union(solid, &[rail]);
-            let (ga, gb) = sorted(end - into * press, end + into * (grip + 1.0));
-            let slot = g.box_([gx0, gx1, ga, gb, zb, zt + 1.0]);
-            solid = g.cut(solid, &[slot]);
-            // Only the fore pier (into > 0.0) clears the MQ-6 4-pin header; extend its relief
-            // flush to the PCB slot end (`ga`) so no thin 0.83 mm tooth remains, while the aft
-            // pier retains a full-width 5.0 mm solid inner lip along the full 20 mm card height.
-            if into > 0.0 {
-                let hb = (end + (card_y / 2.0 - off + across)).max(gb);
-                let header = g.box_([gx1 - 0.1, px1 + 1.0, ga, hb, sz - span - MQ6_HEADER_RELIEF, zt + 1.0]);
-                solid = g.cut(solid, &[header]);
-            }
-        }
+
+        // Aft pier (+Y end): full-height closed C-channel with short 1.75 mm grip.
+        let aft_end = sy + card_y / 2.0;
+        let aft_pa = aft_end - MQ6_AFT_GRIP;
+        let aft_pb = aft_end + press + MQ6_RAIL_WALL;
+        let aft_rail = g.box_([px0, px1, aft_pa, aft_pb, inner[4], zt]);
+        solid = g.union(solid, &[aft_rail]);
+        let aft_slot = g.box_([gx0, gx1, aft_pa - 1.0, aft_end + press, zb, zt + 1.0]);
+        solid = g.cut(solid, &[aft_slot]);
+
+        // Fore pier (-Y end): lower full-capture U-slot (Z <= zb + MQ6_FORE_LOWER_H) +
+        // upper fore end-stop wall (Z = zb + MQ6_FORE_LOWER_H .. zt, X = px0..gx1, Y <= fore_slot).
+        let fore_end = sy - card_y / 2.0;
+        let fore_pa = fore_end - press - MQ6_FORE_END_WALL;
+        let fore_slot_y0 = fore_end - press;
+        let fore_pb = fore_end + MQ6_FORE_GRIP;
+        let z_step = zb + MQ6_FORE_LOWER_H;
+
+        let fore_lower = g.box_([px0, px1, fore_pa, fore_pb, inner[4], z_step]);
+        let fore_upper = g.box_([px0, gx1, fore_pa, fore_slot_y0, z_step - 0.1, zt]);
+        solid = g.union(solid, &[fore_lower, fore_upper]);
+        let fore_slot = g.box_([gx0, gx1, fore_slot_y0, fore_pb + 1.0, zb, z_step + 0.1]);
+        solid = g.cut(solid, &[fore_slot]);
     }
     solid
 }

@@ -1,0 +1,56 @@
+{
+  "coordinate_frame": {
+    "plate_to_cad_transform": [
+      0.0,
+      -1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -160.0,
+      162.5,
+      0.0
+    ]
+  },
+  "first_layer_z_mm": 0.2,
+  "inputs": {
+    "gcode": "hardware/print-tests/mq6-cradle-fit/prints/mark1/2026-12-02-mq6-cradle-fit-mark1-5ce1e7fa-textured-pei/2026-12-02-mq6-cradle-fit-mark1-5ce1e7fa-textured-pei.gcode.3mf plate_1.gcode, object 1901",
+    "gcode_sha256": "00840d8041c413a98f6d57503a0e6602944e192f60211c65d43e11541fe01538",
+    "model": "hardware/print-tests/mq6-cradle-fit/parts/mq6-cradle-fit.stl",
+    "model_sha256": "c8fede0a12558edda2520800da1bf3606871fe6608465288c00cb41b272f087c",
+    "profile": "hardware/print-tests/mq6-cradle-fit/prints/mark1/2026-12-02-mq6-cradle-fit-mark1-5ce1e7fa-textured-pei/2026-12-02-mq6-cradle-fit-mark1-5ce1e7fa-textured-pei.3mf",
+    "profile_sha256": "5dad68fcd888479cd874b1b4ca4413ac4e0fa33d700884564b6b253642bd7c60"
+  },
+  "interface_feature_policy": "All support bodies are retained; unlabelled interfaces have unknown contact count and build-up.",
+  "interfaces": [],
+  "piece": "mq6-cradle-fit",
+  "schema": 1,
+  "slicer": "BambuStudio 02.08.02.61",
+  "slicer_settings": {
+    "layer_height": "0.24",
+    "support_bottom_z_distance": "0.3",
+    "support_interface_bottom_layers": "2",
+    "support_interface_spacing": "0",
+    "support_interface_top_layers": "3",
+    "support_object_xy_distance": "0.4",
+    "support_on_build_plate_only": "0",
+    "support_style": "default",
+    "support_threshold_angle": "35",
+    "support_top_z_distance": "0.24",
+    "support_type": "tree(auto)"
+  },
+  "summary": {
+    "bed_rooted_bodies": 0,
+    "bodies_without_interface_labels": 0,
+    "explicit_interface_islands": 0,
+    "interface_islands": 0,
+    "model_rooted_bodies": 0,
+    "shortest_build_up_mm": null,
+    "shortest_labelled_build_up_mm": null,
+    "support_bodies": 0
+  },
+  "trees": []
+}

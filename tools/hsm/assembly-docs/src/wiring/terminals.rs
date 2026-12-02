@@ -754,16 +754,19 @@ fn pump_motors(at: &mut State) -> Result<()> {
 }
 fn sensors(src: &Sources, at: &mut State, root: &Path) -> Result<()> {
     let pose = frame_placed(src, at, root, "mq6-sensor", &src.reference_step("mq6-sensor")?)?;
-    for i in 0..4 {
+    // Received Flying-Fish MQ-6 right-angle 4-pin header tips (AO=-4.47, DO=-1.93, GND=+0.61,
+    // VCC=+3.15 in local Y; exiting -X to X=-22.0 at Z=1.6, i.e. 4.5 mm off the PCB back face).
+    // Mapped in graph order: mq6.1=V5(VCC), mq6.2=GND, mq6.3=DOUT(DO), mq6.4=AOUT(AO).
+    for (i, pin_y) in [3.15_f64, 0.61, -1.93, -4.47].into_iter().enumerate() {
         apply(
             at,
             &format!("mq6.{}", i + 1),
             "mq6-sensor",
             &pose,
-            [-13., (i as f64 - 1.5) * 2.54, 0.],
-            [0., 0., -1.],
+            [-22.0, pin_y, 1.6],
+            [-1.0, 0.0, 0.0],
             "pin-header",
-            "Native header tips; VCC/GND/DO/AO assignment follows module description",
+            "Right-angle header tips measured from C044 Flying-Fish MQ-6 (VCC/GND/DO/AO silkscreen)",
             "nominal",
             &(i + 1).to_string(),
         );

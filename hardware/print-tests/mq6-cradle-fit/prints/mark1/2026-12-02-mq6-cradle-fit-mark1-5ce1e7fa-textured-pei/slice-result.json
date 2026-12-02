@@ -1,0 +1,69 @@
+{
+  "error_string": "Success.",
+  "export_time": 308,
+  "layer_height": 0.23999999463558197,
+  "plate_index": 0,
+  "prepare_time": 20,
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "feature_type_times": {
+        "Bottom surface": 44.6570930480957,
+        "Custom": 304.3003234863281,
+        "Flush": 15.0,
+        "Gap infill": 19.62822151184082,
+        "Inner wall": 292.543212890625,
+        "Internal solid infill": 195.82522583007812,
+        "Outer wall": 172.23048400878906,
+        "Sparse infill": 1102.143798828125,
+        "Top surface": 32.236328125,
+        "Travel": 176.17767333984375,
+        "Undefined": 167.66171264648438
+      },
+      "filament_change_times": 0,
+      "filaments": [
+        {
+          "filament_id": "GFT01",
+          "id": 1,
+          "main_used_g": 22.999608993530273,
+          "total_used_g": 22.999608993530273
+        }
+      ],
+      "generate_support_material_time": 2,
+      "id": 1,
+      "infill_time": 30,
+      "layer_filament_change": 0,
+      "main_predication": 2020.5333251953125,
+      "make_perimeters_time": 21,
+      "obj_cached_cnt": 0,
+      "objects": [
+        {
+          "bbox": {
+            "depth": 28.85000228881836,
+            "height": 29.0,
+            "width": 46.5,
+            "x": 139.25,
+            "y": 145.5749969482422,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "mq6-cradle-fit",
+          "triangle_count": 110
+        }
+      ],
+      "sliced_time": 185,
+      "sliced_time_with_cache": 119,
+      "total_predication": 2346.317626953125,
+      "triangle_count": 110,
+      "warning_message": ""
+    }
+  ],
+  "sparse_infill_density": 15.0,
+  "upward_compatible_machine": [
+    "Bambu Lab H2S 0.4 nozzle",
+    "Bambu Lab H2D 0.4 nozzle",
+    "Bambu Lab H2D Pro 0.4 nozzle",
+    "Bambu Lab A2L 0.4 nozzle"
+  ],
+  "wall_loops": 3
+}

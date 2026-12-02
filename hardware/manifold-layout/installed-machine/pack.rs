@@ -91,8 +91,8 @@ mod place {
     pub const SUCTION_LANE_INBOARD: f64 = 25.4;
     /// The air a seated part keeps off the face it stands beside.
     pub const CLEARANCE_FLOOR: f64 = 1.0;
-    /// Where the MQ6 board's fore edge stands.
-    pub const MQ6_Y0: f64 = 38.3;
+    /// Where the MQ6 board's fore pin tips stand (6.0 mm right-angle header ahead of the Y38.3 PCB edge).
+    pub const MQ6_Y0: f64 = 32.3;
     /// How far the compressor's grommets squeeze onto their floor bosses, and the slip each boss
     /// keeps inside its grommet.
     pub const FLOOR_GROMMET_SQUEEZE: f64 = 0.4;

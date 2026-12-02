@@ -1,31 +1,33 @@
 {
   "source": {
     "path": "hardware/reference/mq6-gas-sensor/model.rs",
-    "sha256": "cbc0ef3dee58d82fa74bec69e4df68ed935bf0882ba1d0effa774f3b364f17a2"
+    "sha256": "610d970aa1218a59eaf88fc1ee7e8e0735ea8870ec570cebb9398a0c91dcbba5"
   },
   "members": {
-    "mq6-gas-sensor.step": "fb24dfa14266da28fe06300508ae6584ca68da9ee851d136e4896d5970f09040",
-    "mq6-gas-sensor.step.npz": "523da86d9c0b50b83777716e9c8987faa7cb318ddc21e27d9a380939aca80476",
-    "mq6-gas-sensor.step.mesh": "2d05151890ceae500ca3691532615e63590b24a5394b57106e680f030c4d04d1"
+    "mq6-gas-sensor.step": "e9814aeed9fc127313097134b43ec2275fe89f0c28c32d80247c71ce6c3edf99",
+    "mq6-gas-sensor.step.npz": "ea7aff512ec2e37bd9cc5ee4825abf6ea621f1e8953f2f0ab1719ecf17813fdf",
+    "mq6-gas-sensor.step.mesh": "cb66ab68db4fa7b8aa7d81e49500c68918810592bc473a4a14c3725756872695"
   },
   "fine_models": {
     "mq6-gas-sensor.step": {
       "path": "mq6-gas-sensor.step.npz",
-      "sha256": "523da86d9c0b50b83777716e9c8987faa7cb318ddc21e27d9a380939aca80476",
-      "source_step_sha256": "fb24dfa14266da28fe06300508ae6584ca68da9ee851d136e4896d5970f09040",
+      "sha256": "ea7aff512ec2e37bd9cc5ee4825abf6ea621f1e8953f2f0ab1719ecf17813fdf",
+      "source_step_sha256": "e9814aeed9fc127313097134b43ec2275fe89f0c28c32d80247c71ce6c3edf99",
       "producer": "hardware/reference/mq6-gas-sensor/model.rs",
       "presentation_indices": [
         0,
         1,
         2,
-        3
+        3,
+        4,
+        5
       ]
     }
   },
   "fine_payload": {
     "path": "mq6-gas-sensor.step.mesh",
-    "sha256": "2d05151890ceae500ca3691532615e63590b24a5394b57106e680f030c4d04d1",
-    "source_step_sha256": "fb24dfa14266da28fe06300508ae6584ca68da9ee851d136e4896d5970f09040",
+    "sha256": "cb66ab68db4fa7b8aa7d81e49500c68918810592bc473a4a14c3725756872695",
+    "source_step_sha256": "e9814aeed9fc127313097134b43ec2275fe89f0c28c32d80247c71ce6c3edf99",
     "producer": "hardware/reference/mq6-gas-sensor/model.rs",
     "color_space": "linear-rgb",
     "meshes": [
@@ -60,10 +62,26 @@
           0.5225215554237366,
           0.5382355451583862
         ]
+      },
+      {
+        "name": "header-shroud",
+        "color": [
+          0.03,
+          0.03,
+          0.035
+        ]
+      },
+      {
+        "name": "trimmer-pot",
+        "color": [
+          0.06,
+          0.28,
+          0.72
+        ]
       }
     ]
   },
   "inputs": {
-    "hardware/reference/mq6-gas-sensor/replica-evidence.json": "3b52f823a8174d2ecb3fbae1c2b792533269a69474ffc2660ba7dfcbcdcb8867"
+    "hardware/reference/mq6-gas-sensor/replica-evidence.json": "05cb42989a9b0ee9436513e75fa01d08a704e092d5dbf02b5f9eb49d638db896"
   }
 }

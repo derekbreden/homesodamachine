@@ -119,6 +119,10 @@ path = "../../../hardware/print-tests/foam-cap-f2-f4-fit/coupon.rs"
 name = "f3a-f5-f7-fit"
 path = "../../../hardware/print-tests/f3a-f5-f7-fit/coupon.rs"
 
+[[example]]
+name = "mq6-cradle-fit"
+path = "../../../hardware/print-tests/mq6-cradle-fit/coupon.rs"
+
 [dependencies]
 anyhow.workspace = true
 serde_json.workspace = true

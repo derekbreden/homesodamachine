@@ -1,25 +1,19 @@
 # MQ-6 gas sensor module
 
-`model.rs` draws the ACEIRMC module's board, header pins and stepped sensor exterior
-for the machine viewer. The source preserves the board, pin and can datums used by
-the printed cradle. The PCB retains the `mq6-gas-sensor` body identity; `sensor-base`,
-`sensor-cap` and `header-pins` carry the other material regions.
+`model.rs` draws the received ACEIRMC / Flying-Fish MQ-6 module's PCB (with its four Ø3.0 mm
+corner mounting holes), offset stepped sensor can, six unclipped back-side sensor legs (6.1 mm),
+blue `3362P` trimmer potentiometer (5.9 mm), `LM393` comparator, and right-angle 4-pin 2.54 mm
+male header (`AO` / `DO` / `GND` / `VCC` exiting 6.0 mm straight off the fore edge, with 1.6 mm
+solder tails on the sensor face). The PCB retains the `mq6-gas-sensor` body identity;
+`sensor-base`, `sensor-cap`, `header-pins`, `header-shroud` and `trimmer-pot` carry the
+other material regions.
 
-The [Winsen mechanical drawing](https://www.winsen-sensor.com/d/files/manual/mq-6.pdf)
-establishes the sensor's wide cylindrical base, annular shoulder and tapered mesh
-cap. Its undimensioned shoulders are idealized from the drawing's proportions
-inside the repository's existing can envelope. Their proportions do not establish
-the received module's contact geometry. The wire weave and internal sensing
-elements are omitted.
+The carrier layout and component protrusions are measured from Canon R50 V bench video `C044`
+(`2026-12-02`, dual-calibrated to `0.16%` agreement against the `7.62 mm` 4-pin header pitch and
+the adjacent `22.00 mm` printed cradle gap; [physical result](../../print-tests/f3a-f5-f7-fit/prints/mark2/2026-12-01-f3a-f5-f7-fit-mark2-477032a3/physical-result.json)).
+The [Winsen mechanical drawing](https://www.winsen-sensor.com/d/files/manual/mq-6.pdf) provides
+the stepped cylindrical base, shoulder and tapered mesh cap proportions.
 
-The purchase identity is ACEIRMC `B0978JSCZ8`. No received-board photograph or
-matching carrier drawing accompanies this reference. Adjustment-pot, comparator
-and LED placement remain unmodeled. The board envelope is suitable for its current
-edge cradle; a part that conforms to those omitted components needs evidence from
-the received board.
-
-[`replica-evidence.json`](replica-evidence.json) records the source and dimensional
-basis. [`reference-parameters.json`](reference-parameters.json) retains the board
-station consumed by its mount.
-
-The source derivations are preserved at their recorded revision: [mq6_gas_sensor.py](https://github.com/derekbreden/homesodamachine/blob/239a5b9d66dbaa215ea6ebe78ce86b5c255bf417/hardware/reference/mq6-gas-sensor/mq6_gas_sensor.py).
+[`replica-evidence.json`](replica-evidence.json) records the source and dimensional basis.
+[`reference-parameters.json`](reference-parameters.json) retains the board card-plane station
+consumed by its mount.

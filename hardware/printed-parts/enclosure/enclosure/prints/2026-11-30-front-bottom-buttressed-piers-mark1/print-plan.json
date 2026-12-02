@@ -5,8 +5,8 @@
   "printer": "Mark1",
   "connection_key": "H2C",
   "status": "prepared",
-  "prepared_utc": "2026-12-02T05:49:56+00:00",
-  "source_revision": "a8dcb358f7b5a0b52ae91e04c74356d283a8a1c3",
+  "prepared_utc": "2026-12-02T07:44:23+00:00",
+  "source_revision": "edbd356bebd21acae44e25db04bf0a799621fd77",
   "material": "Polymaker Fiberon PET-GF15, black",
   "nozzle": {
     "diameter_mm": 0.4,
@@ -24,27 +24,27 @@
     0.02
   ],
   "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
-  "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
+  "recipe_sha256": "9aea3326d6dac9bec7591cd4ec5ab6bf8cfe9b683e47660a15d1ad93db7e899c",
   "profile": "hardware/printed-parts/petgf.profile.json",
   "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
   "source_stl": "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl",
-  "source_stl_sha256": "bc4a439536b4a3f278f34475260e646e14d58ec1de419d4ee1d17ef3e36acedf",
+  "source_stl_sha256": "818af53ba5504126114178980fe1192c6b1270fcbd7a3179a833851850a9867a",
   "source_fine_archive": "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.npz",
-  "source_fine_archive_sha256": "4de8dbe1cafa87f4e09e3a818df0aeca75a60d4e97be1a65028202fe8dd0a8d5",
+  "source_fine_archive_sha256": "13205c63384e4f5e6316928b3b4425678705e0fc2bf446386a62f61c6b7bdaf9",
   "print_regions": "hardware/printed-parts/enclosure/enclosure/heat-set-review/print-regions.json",
-  "print_regions_sha256": "2a3467544584da57047cf2e7f5865a4f09fa93a0408ebead3cd3b51413806f35",
-  "archive": "2026-12-01-front-bottom-mark1-8b325e0e-textured-pei/2026-12-01-front-bottom-mark1-8b325e0e-textured-pei.gcode.3mf",
-  "archive_sha256": "1e526dc22ce56f2ffcfe11014fa65ab20289e6fa73314add3a61dd348a0c5ceb",
-  "gcode_sha256": "d4e507524218e67958973a61e7d058097c37c851e5b864ce6c471455f1870547",
-  "project": "2026-12-01-front-bottom-mark1-8b325e0e-textured-pei/2026-12-01-front-bottom-mark1-8b325e0e-textured-pei.3mf",
-  "project_sha256": "eb6f137981b5ca434c8a93c4303f717c492a47017fb45980afc06e508828d99e",
-  "preparation": "2026-12-01-front-bottom-mark1-8b325e0e-textured-pei/preparation.json",
-  "native_review": "2026-12-01-front-bottom-mark1-8b325e0e-textured-pei/review.json",
+  "print_regions_sha256": "9b76d915faaf68efcdd8fdaf73545c031f5fca89bb8ab3f6319c79671d32519a",
+  "archive": "2026-12-02-front-bottom-mark1-fd0c8121-textured-pei/2026-12-02-front-bottom-mark1-fd0c8121-textured-pei.gcode.3mf",
+  "archive_sha256": "11abd72f9f2ae2be47b589798538889d2d0353f0cb364d824730a139c573a565",
+  "gcode_sha256": "3d7160c51df2dc6987851dfaa4b61cfe65d953bb43c54ecda2c8a2034d2cb156",
+  "project": "2026-12-02-front-bottom-mark1-fd0c8121-textured-pei/2026-12-02-front-bottom-mark1-fd0c8121-textured-pei.3mf",
+  "project_sha256": "7fb42963d5347ed40ac75e1438f118ef4d0096da4001af8de604e39183c52c17",
+  "preparation": "2026-12-02-front-bottom-mark1-fd0c8121-textured-pei/preparation.json",
+  "native_review": "2026-12-02-front-bottom-mark1-fd0c8121-textured-pei/review.json",
   "support_audits": [
-    "2026-12-01-front-bottom-mark1-8b325e0e-textured-pei/support-audit-1901.json"
+    "2026-12-02-front-bottom-mark1-fd0c8121-textured-pei/support-audit-1901.json"
   ],
   "layers": 754,
-  "estimated_seconds": 93345.21725819526,
+  "estimated_seconds": 93141.4784818638,
   "minimum_bead_bed_margin_mm": 51.853639499999986,
   "native_slicer_warnings": [],
   "project_source_mesh_checks": [
@@ -75,10 +75,10 @@
       "seam_painted_facets": 0,
       "source_comparison": "source triangles in order",
       "source_sha256_matches": true,
-      "vertices": 126846
+      "vertices": 126853
     }
   ],
-  "replay_sha256": "05a3b67ed2087c2a11b90bac1a50b731cf3e35d7f644e160f09344fefe53b023",
-  "replay": "print-playbacks/05a3b67ed2087c2a11b90bac1a50b731cf3e35d7f644e160f09344fefe53b023.json.gz",
-  "replaced_replay_sha256": "c980c64bad74022e9eb3c14081b1abc52156bd9a076ba22101064c0f19b74a57"
+  "replay_sha256": "14f0f21fe39fd2802341d66f047c9e1becef3f00b177982f903b5f12f1bc17bc",
+  "replay": "print-playbacks/14f0f21fe39fd2802341d66f047c9e1becef3f00b177982f903b5f12f1bc17bc.json.gz",
+  "replaced_replay_sha256": "05a3b67ed2087c2a11b90bac1a50b731cf3e35d7f644e160f09344fefe53b023"
 }

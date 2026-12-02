@@ -20,38 +20,38 @@
     {
       "bed_contact_z_mm": 0.0,
       "blocked_facets": 0,
-      "embedded_vertex_error_mm": 6.210996161826188e-10,
+      "embedded_vertex_error_mm": 4.976801193379288e-10,
       "layer_ranges": [],
-      "modifiers_expected": 16,
-      "name": "enclosure-front-bottom",
+      "modifiers_expected": 1,
+      "name": "mq6-cradle-fit",
       "partially_painted_facets": 0,
       "parts": {
-        "modifier_part": 16,
+        "modifier_part": 1,
         "normal_part": 1
       },
       "placed_bounds_mm": [
         [
-          52.0,
-          52.099998474,
+          139.25,
+          145.574999809,
           0.0
         ],
         [
-          273.0,
-          267.900001526,
-          180.800003052
+          185.75,
+          174.425000191,
+          29.0
         ]
       ],
       "seam_painted_facets": 0,
       "source_comparison": "source triangles in order",
       "source_sha256_matches": true,
-      "vertices": 126846
+      "vertices": 57
     }
   ],
   "pass": true,
   "problems": [],
   "project_sha256_matches": true,
   "support": {
-    "brim_type": "auto_brim",
+    "brim_type": "no_brim",
     "max_bridge_length": "0",
     "support_object_xy_distance": "0.4",
     "support_style": "default",
@@ -61,9 +61,9 @@
   },
   "z_trim_block": [
     "+0.0",
-    "0.04 - 0.01",
-    "0.04 - 0.02",
-    "0.04 + 0.01",
-    "0.04"
+    "0.10 - 0.01",
+    "0.10 - 0.02",
+    "0.10 + 0.01",
+    "0.10"
   ]
 }

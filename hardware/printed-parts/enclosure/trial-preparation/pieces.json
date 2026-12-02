@@ -8141,6 +8141,53 @@
           "regions_file": "hardware/print-tests/f3a-f5-f7-fit/parts/coupon-solid-regions.json"
         }
       ]
+    },
+    "mq6-cradle-fit": {
+      "printer": "Mark1",
+      "nozzle": {
+        "side": "left",
+        "diameter_mm": 0.4,
+        "flow": "Standard",
+        "hardened": true,
+        "reason": "Match Mark1 and Mark2's fixed left hardened 0.4 mm Standard nozzle loaded with black Polymaker Fiberon PET-GF15."
+      },
+      "material": "Polymaker Fiberon PET-GF15, black",
+      "plate_border_mm": 80.0,
+      "pose_reason": "Standalone crop of enclosure-front-bottom's redesigned Flying-Fish MQ-6 cradle standing upright in exact production floor-down orientation with zero supports and identical 100% zig-zag solid infill carried through both piers and their west-wall/floor roots.",
+      "settings": {
+        "wall_loops": {
+          "value": "3",
+          "reason": "Match production three-loop Classic walls while the 100% zig-zag solid modifier packs both piers and roots solid."
+        },
+        "wall_generator": {
+          "value": "classic",
+          "reason": "Match production Classic perimeter extrusion."
+        },
+        "sparse_infill_pattern": {
+          "value": "gyroid",
+          "reason": "Match production 15% gyroid outside the 100% zig-zag solid modifier."
+        },
+        "enable_support": {
+          "value": "0",
+          "reason": "Every vertical face and open-top card slot prints completely support-free."
+        },
+        "brim_type": {
+          "value": "no_brim",
+          "reason": "Compact 29 x 46 mm coupon slab stays flat on Textured PEI without a brim."
+        },
+        "brim_width": {
+          "value": "0",
+          "reason": "No brim on compact fit coupon."
+        }
+      },
+      "parts": [
+        {
+          "name": "mq6-cradle-fit",
+          "stl": "hardware/print-tests/mq6-cradle-fit/parts/mq6-cradle-fit.stl",
+          "regions": "mq6-cradle-fit",
+          "regions_file": "hardware/print-tests/mq6-cradle-fit/parts/coupon-solid-regions.json"
+        }
+      ]
     }
   }
 }
