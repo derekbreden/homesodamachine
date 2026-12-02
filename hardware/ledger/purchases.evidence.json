@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-02",
   "reporting_period": {
     "start": "2026-01-01",
     "end": "2026-12-31"
@@ -10463,6 +10463,19 @@
         "src-27f58013b20649ca90c7b2a4363a1911",
         "src-0c6dc97af2cb486c8f449edffd9e92ca"
       ]
+    },
+    "pur-57f0ef0cd8af410a83079f2e83413fea": {
+      "vendor": "Amazon",
+      "purpose": "equipment_tooling",
+      "amount_evidence": "estimate",
+      "order_ids": [
+        "amazon:112-8615241-8649860"
+      ],
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-84cfeac7db5d4f8bb95a23c99b362515",
+        "src-13cf53c8eb094d808ce10c42ccddfd40"
+      ]
     }
   },
   "orders": {
@@ -17030,6 +17043,19 @@
         "src-27f58013b20649ca90c7b2a4363a1911",
         "src-0c6dc97af2cb486c8f449edffd9e92ca"
       ]
+    },
+    "amazon:112-8615241-8649860": {
+      "vendor": "Amazon",
+      "reference": "112-8615241-8649860",
+      "order_date": {
+        "precision": "day",
+        "value": "2026-12-02"
+      },
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-84cfeac7db5d4f8bb95a23c99b362515",
+        "src-13cf53c8eb094d808ce10c42ccddfd40"
+      ]
     }
   },
   "events": [
@@ -21788,6 +21814,24 @@
       "order_ids": [
         "amazon:112-5794313-7232232"
       ]
+    },
+    {
+      "event_id": "evt-77ee544b67e842518005da763a64a368",
+      "vendor": "Amazon",
+      "event_type": "charge",
+      "confirmation": "expected",
+      "event_date": null,
+      "amount_minor": 3731,
+      "currency": "USD",
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-84cfeac7db5d4f8bb95a23c99b362515",
+        "src-13cf53c8eb094d808ce10c42ccddfd40"
+      ],
+      "verified_at": "2026-12-02",
+      "order_ids": [
+        "amazon:112-8615241-8649860"
+      ]
     }
   ],
   "allocations": [
@@ -23757,6 +23801,14 @@
       "purchase_id": "pur-3dd77ca3921441c886af827d206f505c",
       "order_id": "amazon:112-5794313-7232232",
       "amount_minor": 3153,
+      "currency": "USD"
+    },
+    {
+      "allocation_id": "alloc-1bd492fbde2d44319161f9938cb5a541",
+      "event_id": "evt-77ee544b67e842518005da763a64a368",
+      "purchase_id": "pur-57f0ef0cd8af410a83079f2e83413fea",
+      "order_id": "amazon:112-8615241-8649860",
+      "amount_minor": 3731,
       "currency": "USD"
     }
   ],
@@ -36749,6 +36801,34 @@
       "proves": [],
       "verified_at": "2026-11-30",
       "note": "Amazon order confirmation email received 2026-11-30 corroborates order 112-5794313-7232232 (1 item: 3D Printing Supplies), Grand Total USD 31.53, arriving Sunday (2026-12-06). No completed payment or shipment proved."
+    },
+    "src-84cfeac7db5d4f8bb95a23c99b362515": {
+      "vendor": "Amazon",
+      "document_type": "merchant_order_page",
+      "reference": "112-8615241-8649860",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-02"
+      },
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "verified_at": "2026-12-02",
+      "note": "Signed-in Mac Chrome Amazon Order Details and printable Order Summary identify quantity 1 of Sahvaim H2D Hotend Heating Assembly for Bambu Lab H2D/H2C Left Hotend (B0HH43YX1C, zirconia ceramic heater base with pre-installed thermistor and heater cartridge, quick-clamp replacement kit), sold by Sahvaim, ordered 2026-12-02 for USD 34.79 subtotal plus USD 0.00 shipping and USD 2.52 estimated tax (Grand Total USD 37.31). Status Ordered, arriving Friday (2026-12-04). Order-scoped Your Payments transactions page reports no transactions yet; shipment, delivery, final tax and completed payment are pending."
+    },
+    "src-13cf53c8eb094d808ce10c42ccddfd40": {
+      "vendor": "Amazon",
+      "document_type": "order_confirmation",
+      "reference": "112-8615241-8649860",
+      "document_date": null,
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-02"
+      },
+      "proves": [],
+      "verified_at": "2026-12-02",
+      "note": "Amazon order confirmation email received 2026-12-02 corroborates order 112-8615241-8649860 (1 item: Electronics), Grand Total USD 37.31, arriving Friday (2026-12-04). No completed payment or shipment proved."
     }
   },
   "coverage": [
@@ -39432,6 +39512,27 @@
         "amazon:112-5794313-7232232"
       ],
       "note": "Scoped to named Amazon order 112-5794313-7232232 verified in signed-in Mac Chrome Order Details, printable summary, order-scoped Your Payments transactions, and Amazon order confirmation email; no account-completeness claim."
+    },
+    {
+      "coverage_id": "coverage-27fcd2bdf42c4ab082babc20177a8869",
+      "vendor": "Amazon",
+      "stream": "named Mark 1 H2C left hotend heating assembly replacement order",
+      "evidence_type": "merchant_order_page",
+      "checked_at": "2026-12-02",
+      "examined_period": {
+        "start": "2026-12-02",
+        "end": "2026-12-02"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-84cfeac7db5d4f8bb95a23c99b362515",
+        "src-13cf53c8eb094d808ce10c42ccddfd40"
+      ],
+      "order_ids": [
+        "amazon:112-8615241-8649860"
+      ],
+      "note": "Scoped to named Amazon order 112-8615241-8649860 verified in signed-in Mac Chrome Order Details, printable summary, order-scoped Your Payments transactions, and Amazon order confirmation email; no account-completeness claim."
     }
   ],
   "gaps": [
@@ -40117,6 +40218,28 @@
       "sources_checked": [
         "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-11-30",
         "Amazon order confirmation email received 2026-11-30"
+      ]
+    },
+    {
+      "gap_id": "gap-711deeed735048d1a4296be77d3edf3f",
+      "vendor": "Amazon",
+      "purchase_ids": [
+        "pur-57f0ef0cd8af410a83079f2e83413fea"
+      ],
+      "order_ids": [
+        "amazon:112-8615241-8649860"
+      ],
+      "event_ids": [
+        "evt-77ee544b67e842518005da763a64a368"
+      ],
+      "source_ids": [
+        "src-84cfeac7db5d4f8bb95a23c99b362515",
+        "src-13cf53c8eb094d808ce10c42ccddfd40"
+      ],
+      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-12-02 with no merchant transactions posted yet.",
+      "sources_checked": [
+        "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-12-02",
+        "Amazon order confirmation email received 2026-12-02"
       ]
     }
   ],

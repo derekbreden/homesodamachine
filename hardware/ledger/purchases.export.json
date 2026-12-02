@@ -241,6 +241,14 @@
       "purchase_id": "pur-948d7739124f4714952a9a2f273141f1"
     },
     {
+      "allocation_id": "alloc-1bd492fbde2d44319161f9938cb5a541",
+      "amount_minor": 3731,
+      "currency": "USD",
+      "event_id": "evt-77ee544b67e842518005da763a64a368",
+      "order_id": "amazon:112-8615241-8649860",
+      "purchase_id": "pur-57f0ef0cd8af410a83079f2e83413fea"
+    },
+    {
       "allocation_id": "alloc-1c6bc4daf17a4cea8b402250b4755f74",
       "amount_minor": 799,
       "currency": "USD",
@@ -1969,7 +1977,7 @@
       "purchase_id": "pur-e09e5d28db894792aef087da03caea51"
     }
   ],
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-02",
   "coverage": [
     {
       "checked_at": "2026-10-04",
@@ -2218,6 +2226,27 @@
       ],
       "stream": "heat-set insert tip order",
       "vendor": "CNCKitchen USA"
+    },
+    {
+      "checked_at": "2026-12-02",
+      "complete_period": null,
+      "coverage": "partial",
+      "coverage_id": "coverage-27fcd2bdf42c4ab082babc20177a8869",
+      "evidence_type": "merchant_order_page",
+      "examined_period": {
+        "end": "2026-12-02",
+        "start": "2026-12-02"
+      },
+      "note": "Scoped to named Amazon order 112-8615241-8649860 verified in signed-in Mac Chrome Order Details, printable summary, order-scoped Your Payments transactions, and Amazon order confirmation email; no account-completeness claim.",
+      "order_ids": [
+        "amazon:112-8615241-8649860"
+      ],
+      "source_ids": [
+        "src-13cf53c8eb094d808ce10c42ccddfd40",
+        "src-84cfeac7db5d4f8bb95a23c99b362515"
+      ],
+      "stream": "named Mark 1 H2C left hotend heating assembly replacement order",
+      "vendor": "Amazon"
     },
     {
       "checked_at": "2026-10-13",
@@ -7287,6 +7316,31 @@
     },
     {
       "allocation_ids": [
+        "alloc-1bd492fbde2d44319161f9938cb5a541"
+      ],
+      "allocation_status": "all_project",
+      "amount_minor": 3731,
+      "confirmation": "expected",
+      "currency": "USD",
+      "event_date": null,
+      "event_id": "evt-77ee544b67e842518005da763a64a368",
+      "event_type": "charge",
+      "order_ids": [
+        "amazon:112-8615241-8649860"
+      ],
+      "purchase_ids": [
+        "pur-57f0ef0cd8af410a83079f2e83413fea"
+      ],
+      "source_ids": [
+        "src-13cf53c8eb094d808ce10c42ccddfd40",
+        "src-84cfeac7db5d4f8bb95a23c99b362515"
+      ],
+      "unallocated_to_purchase_minor": 0,
+      "vendor": "Amazon",
+      "verified_at": "2026-12-02"
+    },
+    {
+      "allocation_ids": [
         "alloc-988db8f4d25f4e09943ec7fda0f8e138"
       ],
       "allocation_status": "all_project",
@@ -11134,6 +11188,27 @@
       ]
     },
     {
+      "event_ids": [
+        "evt-77ee544b67e842518005da763a64a368"
+      ],
+      "gap_id": "gap-711deeed735048d1a4296be77d3edf3f",
+      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-12-02 with no merchant transactions posted yet.",
+      "order_ids": [
+        "amazon:112-8615241-8649860"
+      ],
+      "purchase_ids": [
+        "pur-57f0ef0cd8af410a83079f2e83413fea"
+      ],
+      "source_ids": [
+        "src-13cf53c8eb094d808ce10c42ccddfd40",
+        "src-84cfeac7db5d4f8bb95a23c99b362515"
+      ],
+      "sources_checked": [
+        "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-12-02",
+        "Amazon order confirmation email received 2026-12-02"
+      ]
+    },
+    {
       "gap_id": "gap-7b003c39b4994fdd80743a158f753784",
       "missing_fact": "The item price is known, but project tax and the exact project share of the mixed completed charge remain unresolved. No project payment event is recorded.",
       "order_ids": [
@@ -11557,7 +11632,7 @@
       ]
     }
   ],
-  "input_fingerprint": "sha256:a9be449f499840d60eb47971cb7719a2b67695acedda1db33b36042571b8e2a0",
+  "input_fingerprint": "sha256:e402593d4165530eb13f6bb077588f686844d5af0b78986ec407963198269d96",
   "orders": [
     {
       "allocation_status": "all_project",
@@ -15965,6 +16040,26 @@
       "reference": "112-8598924-2300214",
       "source_ids": [
         "saved-amazon:112-8598924-2300214"
+      ],
+      "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
+      "event_ids": [
+        "evt-77ee544b67e842518005da763a64a368"
+      ],
+      "order_date": {
+        "precision": "day",
+        "value": "2026-12-02"
+      },
+      "order_id": "amazon:112-8615241-8649860",
+      "purchase_ids": [
+        "pur-57f0ef0cd8af410a83079f2e83413fea"
+      ],
+      "reference": "112-8615241-8649860",
+      "source_ids": [
+        "src-13cf53c8eb094d808ce10c42ccddfd40",
+        "src-84cfeac7db5d4f8bb95a23c99b362515"
       ],
       "vendor": "Amazon"
     },
@@ -33770,6 +33865,53 @@
       "source_ids": [
         "legacy-ledger-2026",
         "saved-amazon:112-2018641-1609045"
+      ],
+      "split_charge": false,
+      "stream": "purchase",
+      "unit_amount_minor": null,
+      "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
+      "amount_evidence": "estimate",
+      "amount_minor": 3731,
+      "contributes": true,
+      "currency": "USD",
+      "delivery_date": null,
+      "description": "Sahvaim H2D Hotend Heating Assembly for Bambu Lab H2D / H2C Left Hotend — zirconia ceramic heater base with pre-installed thermistor, heater cartridge, and quick-clamp kit for Mark 1 repair; sold by Sahvaim; $34.79 item + $2.52 estimated tax, free shipping; estimated delivery Friday, 2026-12-04",
+      "event_ids": [
+        "evt-77ee544b67e842518005da763a64a368"
+      ],
+      "fulfillment": "ON-ORDER",
+      "invoice_date": null,
+      "ledger_purchase_id": "pur-57f0ef0cd8af410a83079f2e83413fea",
+      "merchant_charge_allocated_minor": 0,
+      "merchant_refund_allocated_minor": 0,
+      "order_date": {
+        "precision": "day",
+        "value": "2026-12-02"
+      },
+      "order_ids": [
+        "amazon:112-8615241-8649860"
+      ],
+      "payment_evidence": "unknown",
+      "price_basis": "row_total",
+      "purchase_id": "pur-57f0ef0cd8af410a83079f2e83413fea",
+      "purpose": "equipment_tooling",
+      "quantity": 1,
+      "quantity_text": "1",
+      "receipt_date": null,
+      "record_role": "purchase",
+      "row_date": {
+        "precision": "day",
+        "value": "2026-12-02"
+      },
+      "row_date_basis": "order_date",
+      "section": "13. Printing consumables",
+      "service_period": null,
+      "source_ids": [
+        "src-13cf53c8eb094d808ce10c42ccddfd40",
+        "src-84cfeac7db5d4f8bb95a23c99b362515"
       ],
       "split_charge": false,
       "stream": "purchase",
@@ -65296,6 +65438,20 @@
       "verified_at": "2026-11-10"
     },
     {
+      "document_date": null,
+      "document_type": "order_confirmation",
+      "note": "Amazon order confirmation email received 2026-12-02 corroborates order 112-8615241-8649860 (1 item: Electronics), Grand Total USD 37.31, arriving Friday (2026-12-04). No completed payment or shipment proved.",
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-02"
+      },
+      "proves": [],
+      "reference": "112-8615241-8649860",
+      "source_id": "src-13cf53c8eb094d808ce10c42ccddfd40",
+      "vendor": "Amazon",
+      "verified_at": "2026-12-02"
+    },
+    {
       "document_date": {
         "precision": "day",
         "value": "2026-10-11"
@@ -68585,6 +68741,22 @@
       "source_id": "src-84538fd649a445de836e5a033a2fe94e",
       "vendor": "Amazon",
       "verified_at": "2026-11-11"
+    },
+    {
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-02"
+      },
+      "document_type": "merchant_order_page",
+      "note": "Signed-in Mac Chrome Amazon Order Details and printable Order Summary identify quantity 1 of Sahvaim H2D Hotend Heating Assembly for Bambu Lab H2D/H2C Left Hotend (B0HH43YX1C, zirconia ceramic heater base with pre-installed thermistor and heater cartridge, quick-clamp replacement kit), sold by Sahvaim, ordered 2026-12-02 for USD 34.79 subtotal plus USD 0.00 shipping and USD 2.52 estimated tax (Grand Total USD 37.31). Status Ordered, arriving Friday (2026-12-04). Order-scoped Your Payments transactions page reports no transactions yet; shipment, delivery, final tax and completed payment are pending.",
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "reference": "112-8615241-8649860",
+      "source_id": "src-84cfeac7db5d4f8bb95a23c99b362515",
+      "vendor": "Amazon",
+      "verified_at": "2026-12-02"
     },
     {
       "document_date": {
@@ -73307,7 +73479,7 @@
           "unknown_amount_ids": []
         },
         {
-          "amount_minor": 40855,
+          "amount_minor": 44586,
           "currency": "USD",
           "fulfillment": "ON-ORDER",
           "purchase_ids": [
@@ -73315,6 +73487,7 @@
             "pur-301d68520c0d4f8bacf53735dcc47bd3",
             "pur-3dd77ca3921441c886af827d206f505c",
             "pur-4eaf76e6557740d7b0e85e0be8664f71",
+            "pur-57f0ef0cd8af410a83079f2e83413fea",
             "pur-5caf48bbb5b44f2bbac11f37b1608ead",
             "pur-b9bafafdb5144a699d5736dc3fa62751",
             "pur-dbc71b375de04d3ea5faf605fd2d6f54",
@@ -73340,6 +73513,7 @@
         "pur-301d68520c0d4f8bacf53735dcc47bd3",
         "pur-3dd77ca3921441c886af827d206f505c",
         "pur-4eaf76e6557740d7b0e85e0be8664f71",
+        "pur-57f0ef0cd8af410a83079f2e83413fea",
         "pur-5caf48bbb5b44f2bbac11f37b1608ead",
         "pur-b6c01a5b012340fc888139c1070dc054",
         "pur-b9bafafdb5144a699d5736dc3fa62751",
@@ -73362,6 +73536,7 @@
         "evt-5855ab6b917c4163aa3ef12f1b1d8d75",
         "evt-5fddb80e882c4533bf9042d5a74088cc",
         "evt-731100d8da264efb889eb0e8a4d330b8",
+        "evt-77ee544b67e842518005da763a64a368",
         "evt-8733331cccaa40d2b47ffde578a9bcd0",
         "evt-95d9935a302643fdb1fa901b9d6b7c1d",
         "evt-a3c8a2e1a259405e85d14c27817deb58",
@@ -73746,6 +73921,7 @@
             "evt-6717a43cd68d4f1d80ba7a21e90df127",
             "evt-69d186cf3c4c436788b6706105b50532",
             "evt-731100d8da264efb889eb0e8a4d330b8",
+            "evt-77ee544b67e842518005da763a64a368",
             "evt-81bd30c2e599483b94ba3150fdc59781",
             "evt-8733331cccaa40d2b47ffde578a9bcd0",
             "evt-88d09a48acef421f95613ba1f60d2f08",
@@ -74541,13 +74717,15 @@
         },
         {
           "currency": "USD",
-          "estimate_minor": 0,
+          "estimate_minor": 3731,
           "evidence_scope": "retrieved_records_only",
           "final_vendor_amount_minor": 0,
           "legacy_unverified_minor": 0,
           "month": "2026-12",
-          "purchase_ids": [],
-          "total_minor": 0,
+          "purchase_ids": [
+            "pur-57f0ef0cd8af410a83079f2e83413fea"
+          ],
+          "total_minor": 3731,
           "unknown_amount_ids": []
         }
       ],
@@ -74573,7 +74751,7 @@
           "purpose": "engineering_software_services"
         },
         {
-          "amount_minor": 2412817,
+          "amount_minor": 2416548,
           "currency": "USD",
           "purpose": "equipment_tooling"
         },
@@ -74591,10 +74769,10 @@
       "totals": [
         {
           "currency": "USD",
-          "estimate_minor": 286882,
+          "estimate_minor": 290613,
           "final_vendor_amount_minor": 2973765,
           "legacy_unverified_minor": 1898308,
-          "total_minor": 5158955
+          "total_minor": 5162686
         }
       ],
       "undated_unallocated": [
@@ -74750,6 +74928,7 @@
         "gap-406f4b1a03284eca962e6b3bffb8b9c7",
         "gap-40a04fd67b1f469ebec51aa79a1e2aa7",
         "gap-55aefb37c76140789e0bf094e8e3443f",
+        "gap-711deeed735048d1a4296be77d3edf3f",
         "gap-7b003c39b4994fdd80743a158f753784",
         "gap-7dc719f6e334459abab4ecaec07873e1",
         "gap-8703c8fb55124412b9d51de641020ca7",
@@ -74773,11 +74952,11 @@
       "by_currency": [
         {
           "currency": "USD",
-          "estimated_purchase_minor": 286882,
+          "estimated_purchase_minor": 290613,
           "legacy_unverified_purchase_minor": 1898308,
           "order_only_charge_allocation_minor": 6561,
           "partial_charge_purchase_minor": 0,
-          "purchases_without_merchant_charge_minor": 2500309,
+          "purchases_without_merchant_charge_minor": 2504040,
           "undated_charge_minor": 563952,
           "undated_refund_minor": 0,
           "undated_unallocated_purchase_minor": 1015275,
@@ -74804,6 +74983,7 @@
         "pur-4cac3e81d16a4257b9c6b725ba967b74",
         "pur-4eaf76e6557740d7b0e85e0be8664f71",
         "pur-5090fe33ed404b20b5f3401171bf8565",
+        "pur-57f0ef0cd8af410a83079f2e83413fea",
         "pur-5caf48bbb5b44f2bbac11f37b1608ead",
         "pur-5da1ea9540d44a8897b0c2774fe1ff35",
         "pur-79ed4268d7cf4c8ba55804d8d07a8adc",
@@ -74845,6 +75025,7 @@
         "coverage-1f9f500839104ee2a3658df8b8e78217",
         "coverage-228add9c63ce466f80b797dacb387aa9",
         "coverage-27569856b3b641519414ed37185cfa22",
+        "coverage-27fcd2bdf42c4ab082babc20177a8869",
         "coverage-289b30c85ed54017820f5c3461d2a7b8",
         "coverage-295e75abc74e4148bd60c74ec0137b63",
         "coverage-2d51b79d574e41f6b0434890709865bc",
@@ -75616,6 +75797,7 @@
         "pur-5721d22b6aa748d58b83a4b52e08a9da",
         "pur-57954d1a404e4b6eb447cae49ca523a8",
         "pur-57e04103c7ac43849fbd8093315f419e",
+        "pur-57f0ef0cd8af410a83079f2e83413fea",
         "pur-5840f094e6e44e87a7ac1206b1dbc4d1",
         "pur-5873cb3e243b4a5a80e50eb259c0b7c9",
         "pur-595ada576c604f64b3c62540638aaed5",
@@ -75988,6 +76170,7 @@
         "evt-6717a43cd68d4f1d80ba7a21e90df127",
         "evt-69d186cf3c4c436788b6706105b50532",
         "evt-731100d8da264efb889eb0e8a4d330b8",
+        "evt-77ee544b67e842518005da763a64a368",
         "evt-81bd30c2e599483b94ba3150fdc59781",
         "evt-8733331cccaa40d2b47ffde578a9bcd0",
         "evt-88d09a48acef421f95613ba1f60d2f08",
@@ -76141,7 +76324,7 @@
   "validation": {
     "errors": [],
     "warnings": [
-      "30 authored evidence gap(s) remain",
+      "31 authored evidence gap(s) remain",
       "coverage-008d521abab24498bf9db4a8c5993e38: evidence coverage is unknown",
       "coverage-013f6586dbf840c8836ae7289d9827b3: evidence coverage is partial",
       "coverage-07575d26f1b2453ba683076fe7b7fa9c: evidence coverage is partial",
@@ -76154,6 +76337,7 @@
       "coverage-1f9f500839104ee2a3658df8b8e78217: evidence coverage is partial",
       "coverage-228add9c63ce466f80b797dacb387aa9: evidence coverage is partial",
       "coverage-27569856b3b641519414ed37185cfa22: evidence coverage is partial",
+      "coverage-27fcd2bdf42c4ab082babc20177a8869: evidence coverage is partial",
       "coverage-289b30c85ed54017820f5c3461d2a7b8: evidence coverage is partial",
       "coverage-295e75abc74e4148bd60c74ec0137b63: evidence coverage is partial",
       "coverage-2d51b79d574e41f6b0434890709865bc: evidence coverage is unknown",
@@ -76268,7 +76452,7 @@
       "coverage-fee7edc5545c4ce58fba854587790eb4: evidence coverage is partial",
       "Legacy order 112-0019658-3684217: row valuation USD 139.80, preserved project invoice USD 139.81; historical allocation residual USD +0.01. Original prices retained; no balancing payment invented.",
       "Legacy order 112-0066205-0960237: row valuation USD 423.94, preserved project invoice USD 423.95; historical allocation residual USD +0.01. Original prices retained; no balancing payment invented.",
-      "37 legacy named order(s) lack an exact invoice allocation check",
+      "38 legacy named order(s) lack an exact invoice allocation check",
       "1 ON-ORDER purchase(s) older than 45 days require fulfillment evidence",
       "1 preserved potentially project order(s) have no named Markdown row"
     ]

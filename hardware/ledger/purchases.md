@@ -622,6 +622,7 @@ General shop equipment supporting fabrication, assembly, and teardown. Not proje
 | <!--purchase:pur-8fe1335da7204781906afee061531814--> Comfy Materials FDA-compliant food-grade PETG-Carbon, 1.75 mm × 1 kg, Gray | [B0BTLNK74C](https://www.amazon.com/dp/B0BTLNK74C) | 2 | $75.06 | 112-3739807-8848229 | 2026-05-09 | 2026-05-09 | ACQUIRED |
 | <!--purchase:pur-d0a38d1d52934be7866d5286a6a8271e--> Bambu Lab Induction Heating Assembly - Right (H2C and H2C Laser, Bambu SKU 3DPP431) | [innoaddi.com](https://www.innoaddi.com/products/induction-heating-assembly-right) | 1 | $68.98 | — | — | 2026-05-26 | ACQUIRED |
 | <!--purchase:pur-5c066280c9c7489f8f90b851374b4995--> InnoAddi order #2941 — Bambu Lab Induction Heating Assembly - Right (H2C and H2C Laser); $58.99 + $7.99 standard shipping, $0.00 tax | [innoaddi.com](https://www.innoaddi.com/products/induction-heating-assembly-right) | 1 | $66.98 | 2941 | 2026-10-06 | 2026-10-10 | ACQUIRED |
+| <!--purchase:pur-57f0ef0cd8af410a83079f2e83413fea--> Sahvaim H2D Hotend Heating Assembly for Bambu Lab H2D / H2C Left Hotend — zirconia ceramic heater base with pre-installed thermistor, heater cartridge, and quick-clamp kit for Mark 1 repair; sold by Sahvaim; $34.79 item + $2.52 estimated tax, free shipping; estimated delivery Friday, 2026-12-04 | [B0HH43YX1C](https://www.amazon.com/dp/B0HH43YX1C) | 1 | $37.31 | 112-8615241-8649860 | 2026-12-02 | — | ON-ORDER |
 | <!--purchase:pur-a748e002d30f4feaa479ad9601062796--> Shineboc 20-pc Wet/Dry Sanding Sponge Set, foam-backed silicon-carbide, 3" × 4", 9 grits (180/320/400/600/800/1200/2000/2500/3000) | [B0D8ZC6HKY](https://www.amazon.com/dp/B0D8ZC6HKY) | 1 pk (20) | $10.71 | 112-0610257-0936212 | 2026-05-11 | 2026-05-12 | ACQUIRED |
 | <!--purchase:pur-44adc7b9b6a948ba9ce096a473c52946--> Polymaker Fiberon PET-CF17, 1.75 mm × 1 kg, Black | [B0G2CC2YP8](https://www.amazon.com/dp/B0G2CC2YP8) | 2 | $96.50 | 114-0500457-4192257 | 2026-05-17 | 2026-05-18 | ACQUIRED |
 | <!--purchase:pur-59c9bb0bb7b746f0b3502f5435444298--> Polymaker Fiberon PET-CF17, 1.75 mm × 3 kg, Black | [B0DJNVQJX9](https://www.amazon.com/dp/B0DJNVQJX9) | 1 | $117.96 | 114-7618665-2979463 | 2026-06-13 | 2026-06-15 | ACQUIRED |
@@ -882,17 +883,17 @@ Printed copies of the [install guide](/hardware/install-guide/README.md). Lulu o
 | Acquired hardware valuation — includes replaced/returned originals | [$44,006.99](LEDGER_ACQUIRED_HW) |
 | Engineering services (§18) | [$7,120.94](LEDGER_LABOR) |
 | Acquired procurement valuation (combined) | [$51,127.93](LEDGER_ACQUIRED_COMBINED) |
-| ON-ORDER | [$408.55](LEDGER_ON_ORDER) |
+| ON-ORDER | [$445.86](LEDGER_ON_ORDER) |
 | MISSING — not in hand | [$53.07](LEDGER_MISSING) |
 | LIKELY-TO-BUY | $0.00 |
-| **Recorded procurement valuation — includes commitments** | [$51,589.55](LEDGER_GRAND_TOTAL) |
+| **Recorded procurement valuation — includes commitments** | [$51,626.86](LEDGER_GRAND_TOTAL) |
 
 Price evidence within the procurement valuation:
 
 | Amount basis | USD |
 |---|---|
 | Final vendor amounts | [$29,737.65](LEDGER_FINAL_VENDOR) |
-| Estimated amounts | [$2,868.82](LEDGER_ESTIMATES) |
+| Estimated amounts | [$2,906.13](LEDGER_ESTIMATES) |
 | Legacy / unverified amounts | [$18,983.08](LEDGER_LEGACY_UNVERIFIED) |
 
 Merchant-evidenced payments (project shares; includes the undated bucket):
