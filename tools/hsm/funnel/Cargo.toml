@@ -28,6 +28,7 @@ path = "../../../hardware/printed-parts/zone-c/funnel-mold/funnel_mold.rs"
 
 [dependencies]
 anyhow.workspace = true
+hsm-enclosure-numbers = { path = "../enclosure-numbers" }
 hsm-geometry = { path = "../geometry" }
 hsm-kernel = { path = "../kernel" }
 hsm-zone-c-numbers = { path = "../zone-c-numbers" }

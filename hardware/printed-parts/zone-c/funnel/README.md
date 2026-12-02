@@ -41,8 +41,8 @@ roof fit, mold fit and lift-out clearance. Water exclusion has not been
 measured on a cast part.
 
 The integral silicone plug is a rectangle with square corners,
-centred on the outlet, 12.85 mm tall with its flat bottom at Z306.05 resting on the cradle's
-hook tops.
+centred on the outlet, 12.85 mm tall with its flat bottom at Z306.05 resting on the frame's
+solid 6.15 mm drain floor.
 Its walls run up into the bowl's underside, so none of its top shows. Its straight
 6 mm outlet grips the elbow's 6.35 mm male stem over 11.265 mm, from Z306.05 to
 the bowl opening at Z317.315. The stem retains its full 20.912 mm length. The
@@ -51,7 +51,7 @@ elbow stays in the cradle when the silicone funnel lifts out for cleaning.
 The intended cleaning motion is lifting the whole silicone funnel out by hand.
 Its straight bore slides off the uncut elbow stem under the frame.
 To refit, press the plug into the frame's socket
-until its flat bottom bears on the cradle's hook tops and the brim seats in the frame's roof recess.
+until its flat bottom bears on the solid drain floor and the brim seats in the frame's roof recess.
 Fit it after the enclosure halves and upper seam screws are closed. Smooth
 the apron flat onto the roof, and lift it to wipe
 both faces during cleaning.
@@ -119,13 +119,16 @@ use the enclosure's PET-GF support-removal strategy. The back wedges' 45° faces
 print without support. Clamping and full-frame fit with the added screws await a
 physical assembly.
 
-## Drain socket and snap web
+## Drain socket and three-dot catch pockets
 
-The socket floor forms a T. Its crossbar spans the front of the socket and its
-middle runs between the wing slots. A straight bore through the raised floor
-guides the elbow stem with a sliding fit. Each wing passes through its slot
-and springs outward over the lower ledge. The square silicone plug enters
-through the flared socket mouth and rests on the hook tops, clear of the T.
+The silicone plug socket ends on a flat, continuous 6.15 mm solid drain floor (`Z299.90..306.05`)
+with only the centered Ø6.75 mm stem guide bore and its 0.60 mm × 45° bottom entry bevel. Two
+symmetric outboard pockets (`|X| = 23.10..29.30`, `Y_drain = -1.45..+18.05`, `Z = 0.00..13.35`)
+carry the shared [`equipment_snap::CHEEK`](../../enclosure/enclosure/numbers/equipment_snap.rs)
+three-dot catch profile behind 3.01 mm solid backing walls outside the silicone plug socket,
+leaving a continuous 45° mouth chamfer at the bed face and 100% solid zig-zag cheek modifiers
+in [`funnel-frame-solid-regions.json`](funnel-frame-solid-regions.json). Setting
+`bridge_angle = 180` bridges both 5.82 × 19.50 mm pocket ceilings across their short X span.
 
 The cradle and elbow attach to the removable frame and travel with it;
 disconnect the V-B feed before frame withdrawal. The bare-frame lift review
@@ -139,14 +142,10 @@ The PET-GF cradle holds the scanned
 [NeoFit ATEU44W stem elbow](/hardware/reference/neofit-stem-elbow/README.md)
 under the frame's drain hole, with its stem up and female socket aft. The
 bend axis is X0, Y179.20, Z290.289. The uncut stem ends at the bowl opening;
-the socket collar has 1.713 mm air below the frame's lower web.
-
-The pocket adds radially to the scanned profiles and
-axially across the socket collar's transitions. Its
-lower horizontal seat follows the body through the widest collar station and
-carries that radius through the aft exit, with a full 3 mm floor. The open
-upper mouth lets the elbow drop straight into the lower seat. The bend,
-shoulder and female socket retain their native geometry.
+the central body (`|X| <= 13.00`, `Y_drain = -11.00..+17.80`, `Z_world = 279.19..299.90`)
+bears dead-flush against the frame's flat underside (`catch_gap = 0.0`) with 2.32 mm upper
+retaining C-cheeks over the collar and a 7.05 mm top stem slide-in slot. All internal bore
+transitions are ≤ 45° self-supporting when printed aft-face down.
 
 The aft collet takes the trimmed stem of `drain-outlet-stem` to the complete
 16.891 mm female receiving depth, leaving 0.412 mm shoulder air. This elbow
@@ -155,39 +154,18 @@ straight black LLDPE link is 36.469 mm long including 16.891 mm insertion at
 each end, with 2.687 mm exposed tube. The frame carries this assembled drain
 joint; disconnect it before withdrawing the frame.
 
-The body is wide. Both X sides carry
- wings along its full length,
- above the body, through the frame's slots. Each flat hook
-reaches outward, past its slot's
-outer edge. The hook tip has X air to the socket wall;
-the receiver's R0.25 corners preserve at least 0.15 mm normal static air at the
-hook ends. The slots extend 0.25 mm beyond the fore wing ends and 2.10 mm
-beyond their aft ends.
+Two symmetric 2.00 mm continuous XY-plane L-arm spring wings (`Y_drain = -1.20..+17.80`,
+19.0 mm span) exit the central block at `Z_world = 288.71..290.71` (`+1.59 mm` above
+`yb-stem-elbow/1`) through R2.0 mm root fillets, turn through concentric R2.50 / R4.50 mm
+elbows, and feed directly into `equipment_snap::wing(-28.40)` (0.80 mm inward free bias,
+1.57 mm radial capture per side, 0.23 mm crest shortfall below the 13.35 mm pocket roof).
+Downward pull creates a net inward closing moment that resists cam-out, while the open
+fore/aft bays allow tool-free two-finger release. The bench pair was accepted on Mark 2
+([task 1512004271](../../../print-tests/elbow-cradle-three-dot/prints/mark2/2026-12-01-elbow-cradle-three-dot-mark2-1472afe5/physical-result.json)).
 
-The lower body begins at Z279.242 and ends at Z290.410. Its two plain lower
-side faces have 0.65 mm relief per side; a 45° return preserves the complete
-3 mm wing-root band. Both inboard wing roots carry continuous concave fillets
-(`WING_ROOT_FILLET` in [`../numbers/cradle.rs`](../numbers/cradle.rs)) along
-their full Y length, staying clear of the elbow pocket and well below the
-frame's catch web. The flat aft face has 1 mm air to the attached elbow's
-collar. The flexure roots are at Z290.410;
-the wing slots, hooks and silicone bearing planes share the frame's fixed
-interface datums.
-
-The installed cradle hangs below its insertion datum. Each hook's underside
-clears its ledge by the allowances for a static fit and a supported print
-surface. Its flat top supports the silicone plug.
-
-The tip-loaded cantilever model sets the inner edge of the slot from the
-wing's inward travel as its hook passes the outer edge.
-The [cradle trial](https://github.com/derekbreden/homesodamachine/blob/a5e21ae84af9e907ee83d64db26d29ae19bc407f/hardware/printed-parts/zone-c/funnel/cradle-trial/README.md) records accepted insertion for its
-identified meshes; it does not establish this joint's loaded retention or lifetime.
-
-The cradle prints on its flat fore face (X rotated +90°, elbow mouth facing
-upward) with three Classic perimeters and solid infill so continuous XY paths
-run through the wing-root fillets, wings and hooks with zero supports. Its
-accepted trial retains its artifact-bound scope; the complete installed joint
-and its release access retain their stated qualification limits.
+The cradle prints aft-face down (`X -90°`, `Y_world = 197.00` on the bed) with three Classic
+perimeters, 100% zig-zag infill, and zero supports so continuous XY fibers wrap through the
+roots, L-elbows, leaves, and noses in every layer.
 
 ## Regenerate
 

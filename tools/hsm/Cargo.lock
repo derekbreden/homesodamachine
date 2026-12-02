@@ -1777,6 +1777,7 @@ name = "hsm-funnel"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "hsm-enclosure-numbers",
  "hsm-geometry",
  "hsm-kernel",
  "hsm-manifold",
@@ -2618,6 +2619,7 @@ name = "hsm-zone-c-numbers"
 version = "0.1.0"
 dependencies = [
  "hsm-enclosure-interface",
+ "hsm-enclosure-numbers",
  "serde",
  "serde_json",
 ]

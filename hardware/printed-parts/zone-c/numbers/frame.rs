@@ -1,7 +1,7 @@
 //! The PET-GF frame the funnel drops into under the roof, with its screw seats into the shell's
-//! ledges and the cradle's snap socket under the drain. Its numbers are in its own frame: its
-//! flat underside at Z = 0, under the funnel's plan centre. Its seat is the funnel brim's bearing
-//! plane in the machine.
+//! ledges, a solid slotless floor under the silicone plug, and twin outboard `equipment_snap`
+//! three-dot catch pockets for the drain cradle. Its numbers are in its own frame: its flat
+//! underside at Z = 0, under the funnel's plan centre.
 use crate::{Color, P2, catalog, cradle, funnel};
 use hsm_enclosure_interface as interface;
 use interface::funnel_mount::{self, BACK_SCREW_GRIP, BACK_SEAT_SLOPE, PAD_HALF_Y, REAR_ACCESS, SCREW_GRIP};
@@ -18,10 +18,8 @@ pub const WIDTH: f64 = 196.5;
 pub const BODY_WIDTH: f64 = 176.5;
 pub const DEPTH: f64 = funnel::COLLAR_D + 24.6;
 pub const CORNER: f64 = 6.0;
-/// The socket mouth's height above the cradle's hook ledges.
-pub const SOCKET_DEPTH: f64 = 19.0;
-/// The T-shaped stem guide stands this far above the hook ledges.
-pub const SOCKET_FLOOR_RISE: f64 = 2.4;
+/// The plug socket's top above the frame's lower web datum (`Z = 3.0 + 19.0 = 22.0`).
+pub const SOCKET_TOP_Z: f64 = cradle::WEB + 19.0;
 /// The interior the frame is drawn against, the brim's seat in it, and the shell's Y seam.
 pub const INNER: [f64; 6] = [-104.5, 104.5, 0.0, 290.0, 0.0, 352.0];
 pub const SEAT: f64 = 349.0;
@@ -74,9 +72,6 @@ pub struct Frame {
     pub head_radius: f64,
     pub front_head_inside: f64,
     pub screws: Vec<Screw>,
-    /// The back ledges' seats: the pocket flank they fall from, |X| in the frame's own frame,
-    /// their rise per run, and the slip the frame's matching faces keep square to them. A back
-    /// screw stands square to its seat; its head seat stands `back_screw_grip` from the seat.
     pub back_seat_flank: f64,
     pub back_seat_slope: f64,
     pub back_seat_air: f64,
@@ -93,8 +88,10 @@ pub struct Frame {
     pub socket_flare: P2,
     pub hole_radius: f64,
     pub web_cut_z: P2,
-    pub slot_x: P2,
-    pub slot_y: P2,
+    pub snap_outer: f64,
+    pub snap_z_ceil: f64,
+    pub snap_release_room: f64,
+    pub snap_y: P2,
     pub funnel: funnel::Dimensions,
     pub forming_air: f64,
     pub forming_clip_z: P2,
@@ -104,9 +101,8 @@ pub struct Frame {
 pub fn frame() -> Frame {
     let (cx, cy) = (0.0, CENTER_Y);
     let floor = SEAT - funnel::DROP - cradle::WEB;
-    let socket_floor_z = cradle::WEB + SOCKET_FLOOR_RISE;
+    let socket_floor_z = cradle::PLUG_FLOOR_Z;
     let r = roof();
-    let snap = cradle::stations();
     let half = funnel::PLUG_W / 2.0;
     let gap = (2.0 * cradle::SOCKET_HALF - funnel::PLUG_W) / 2.0;
     let rear_limit = INNER[1] - interface::Y_STACK_HIGH_DEPTH - interface::slide_slip();
@@ -121,6 +117,7 @@ pub fn frame() -> Frame {
         .map(|s| s.0.abs() - s.3 - interface::slide_slip())
         .reduce(f64::min)
         .expect("the frame's front screws");
+    let running = interface::fits::running();
     Frame {
         color: catalog::petgf_black(),
         roof_width: WIDTH,
@@ -151,14 +148,16 @@ pub fn frame() -> Frame {
         drain_xy: (0.0, 0.0),
         socket_size: (2.0 * (half + gap), 2.0 * (funnel::plug_half_length(half) + gap)),
         socket_radius: cradle::SOCKET_CORNER,
-        socket_z: cradle::WEB,
+        socket_z: socket_floor_z,
         socket_floor_z,
-        socket_height: SOCKET_DEPTH,
+        socket_height: SOCKET_TOP_Z - socket_floor_z,
         socket_flare: (2.0, 1.0),
         hole_radius: cradle::stem_passage_radius(),
         web_cut_z: (-1.0, socket_floor_z + 1.0),
-        slot_x: (snap.slot_in, snap.slot_out),
-        slot_y: (cradle::SLOT_FORE - cradle::END_SLIP, cradle::SLOT_AFT + cradle::END_SLIP),
+        snap_outer: cradle::SNAP_OUTER,
+        snap_z_ceil: cradle::SNAP_Z_CEIL,
+        snap_release_room: cradle::SNAP_RELEASE_ROOM,
+        snap_y: (cradle::WING_Y0 - running, cradle::WING_Y1 + running),
         funnel: funnel::dimensions(),
         forming_air: FORMING_AIR,
         forming_clip_z: (socket_floor_z, SEAT - floor),

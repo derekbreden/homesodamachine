@@ -1,0 +1,58 @@
+{
+  "coordinate_frames": {
+    "funnel-frame": "Print STL coordinates (Z = 0 on flat underside bed, drain at drain_xy)."
+  },
+  "native_artifact_sha256": {
+    "funnel-frame": {
+      ".step": "956f6d82bcfc3c9ecea3fa627b0ecedf3003117391bb6e1410f927958acdc1c4",
+      ".stl": "d31cc33f11339cade5d90377819d8cdc29ed1bdb739ebbb200aa5c30efba32c9"
+    }
+  },
+  "pieces": {
+    "funnel-frame": [
+      {
+        "applied_source_bounds_mm": [
+          -26.0,
+          -18.0,
+          -2.5,
+          19.0,
+          0.0,
+          15.6
+        ],
+        "machine_bounds_mm": [
+          -26.0,
+          -18.0,
+          -2.5,
+          19.0,
+          0.0,
+          15.6
+        ],
+        "name": "West three-dot cheek and socket backing wall",
+        "sparse_infill_density": "100%",
+        "sparse_infill_pattern": "zig-zag"
+      },
+      {
+        "applied_source_bounds_mm": [
+          18.0,
+          26.0,
+          -2.5,
+          19.0,
+          0.0,
+          15.6
+        ],
+        "machine_bounds_mm": [
+          18.0,
+          26.0,
+          -2.5,
+          19.0,
+          0.0,
+          15.6
+        ],
+        "name": "East three-dot cheek and socket backing wall",
+        "sparse_infill_density": "100%",
+        "sparse_infill_pattern": "zig-zag"
+      }
+    ]
+  },
+  "producer": "hardware/printed-parts/zone-c/funnel/funnel_frame.rs"
+}

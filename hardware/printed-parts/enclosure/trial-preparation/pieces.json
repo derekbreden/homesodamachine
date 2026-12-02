@@ -472,11 +472,17 @@
         "support_object_xy_distance": {
           "value": "0.5",
           "reason": "The 2026-10-05 Mark2 frame recipe, whose article fit the 2026-10-07 build."
+        },
+        "bridge_angle": {
+          "value": "180",
+          "reason": "Force both 5.82 x 19.50 mm three-dot snap pocket ceilings to bridge across the short 5.82 mm X span instead of lengthwise along Y (verified on Mark2 task 1512004271)."
         }
       },
       "parts": [
         {
-          "stl": "hardware/printed-parts/zone-c/funnel/funnel-frame.stl"
+          "stl": "hardware/printed-parts/zone-c/funnel/funnel-frame.stl",
+          "regions": "funnel-frame",
+          "regions_file": "hardware/printed-parts/zone-c/funnel/funnel-frame-solid-regions.json"
         }
       ]
     },
@@ -545,32 +551,48 @@
             "turns": [
               [
                 "x",
+                -90
+              ],
+              [
+                "z",
                 90
               ]
             ],
-            "reason": "Flat fore face down places the continuous R1.5 mm wing-root fillets, 1.30 mm snap wings and withdrawal hooks in the XY build plane with the open elbow mouth up, keeping snap bending in-plane and eliminating hook support."
+            "reason": "Flat aft face down (X -90 deg, turned Z +90 deg to keep the 4-row plate inside its 22 mm bed border) places the continuous R2.0 root fillets, R2.5/R4.5 L-elbows, 2.00 mm three-dot wings and noses in the XY build plane with zero supports (accepted on Mark2 task 1512004271)."
           },
           "object_settings": {
+            "enable_support": {
+              "value": "0",
+              "reason": "All internal bore transitions are <= 45 deg self-supporting in the aft-face-down pose (verified on Mark2 task 1512004271)."
+            },
             "wall_generator": {
               "value": "classic",
-              "reason": "Preserve continuous fixed-width perimeters through the R1.5 mm wing roots, 1.30 mm wings and snap hooks."
+              "reason": "Preserve continuous fixed-width perimeters through the R2.0 root fillets, R2.5/R4.5 L-elbows, 2.00 mm wings and three-dot noses."
             },
             "wall_loops": {
               "value": "3",
-              "reason": "Match the snap-cap recipe: three Classic loops and solid infill fill the 1.30 mm wings continuously."
+              "reason": "Match the accepted Mark2 three-dot snap recipe: three Classic loops fill the 2.00 mm spring arms continuously."
             },
             "sparse_infill_density": {
               "value": "100%",
-              "reason": "Match the snap-cap recipe: solid stock through the cradle deck, root fillets, wings and hooks."
+              "reason": "Solid stock through the cradle body, root fillets, L-elbows, wings and noses."
             },
             "sparse_infill_pattern": {
               "value": "zig-zag",
-              "reason": "Match the snap-cap recipe: continuous solid deposition."
+              "reason": "Continuous solid deposition across the cradle body and wings."
+            },
+            "overhang_1_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Keep walls at normal speed through shallow overhangs as verified on Mark2 task 1512004271."
+            },
+            "overhang_2_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Keep walls at normal speed through shallow overhangs as verified on Mark2 task 1512004271."
             }
           }
         }
       ],
-      "pose_reason": "Flat fore face down (X +90 deg): the continuous R1.5 mm root fillets, 1.30 mm snap wings and hooks lie in the XY plane with the elbow socket mouth facing up (zone-c/funnel/README.md)."
+      "pose_reason": "Flat aft face down (X -90 deg): continuous XY glass-filled fibers wrap around the R2.0 roots, R2.5/R4.5 L-elbows, 2.00 mm three-dot wings and noses with zero supports (accepted on Mark2 task 1512004271)."
     },
     "soda-bend-holder": {
       "printer": "Mark1",
@@ -2500,10 +2522,14 @@
             "turns": [
               [
                 "x",
+                -90
+              ],
+              [
+                "z",
                 90
               ]
             ],
-            "reason": "Flat fore face down places the continuous R1.5 mm wing-root fillets, 1.30 mm snap wings and withdrawal hooks in the XY build plane with the open elbow mouth up, keeping snap bending in-plane and eliminating hook support."
+            "reason": "Flat aft face down (X -90 deg, turned Z +90 deg to keep the 4-row plate inside its 22 mm bed border) places the continuous R2.0 root fillets, R2.5/R4.5 L-elbows, 2.00 mm three-dot wings and noses in the XY build plane with zero supports (accepted on Mark2 task 1512004271)."
           },
           "features": [
             {
@@ -2522,10 +2548,14 @@
               "slot_width_mm": 1.4,
               "max_segment_mm": 24.0,
               "corner_keep_mm": 8.0,
-              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim (5.0 mm wide, 1.88 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth) split into two independent left/right halves around the exterior U-perimeter and outward hook tips while keeping the interior elbow mouth clear."
+              "reason": "Compact Coupon 8 separate-object 2-layer discrete snap-teeth heavy brim around the exterior perimeter while keeping the interior elbow mouth clear."
             }
           ],
           "object_settings": {
+            "enable_support": {
+              "value": "0",
+              "reason": "All internal bore transitions are <= 45 deg self-supporting in the aft-face-down pose (verified on Mark2 task 1512004271)."
+            },
             "brim_type": {
               "value": "no_brim",
               "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
@@ -2536,19 +2566,19 @@
             },
             "wall_generator": {
               "value": "classic",
-              "reason": "Preserve continuous fixed-width perimeters through the R1.5 mm wing roots, 1.30 mm wings and snap hooks."
+              "reason": "Preserve continuous fixed-width perimeters through the R2.0 root fillets, R2.5/R4.5 L-elbows, 2.00 mm wings and three-dot noses."
             },
             "wall_loops": {
               "value": "3",
-              "reason": "Match the snap-cap recipe: three Classic loops and solid infill fill the 1.30 mm wings continuously."
+              "reason": "Match the accepted Mark2 three-dot snap recipe: three Classic loops fill the 2.00 mm spring arms continuously."
             },
             "sparse_infill_density": {
               "value": "100%",
-              "reason": "Match the snap-cap recipe: solid stock through the cradle deck, root fillets, wings and hooks."
+              "reason": "Solid stock through the cradle body, root fillets, L-elbows, wings and noses."
             },
             "sparse_infill_pattern": {
               "value": "zig-zag",
-              "reason": "Match the snap-cap recipe: continuous solid deposition."
+              "reason": "Continuous solid deposition."
             },
             "overhang_1_4_speed": {
               "value": "0,0,0,0,0",
@@ -2640,7 +2670,7 @@
           }
         }
       ],
-      "pose_reason": "The caps stand on an axial end, the display cover lies on its flat back with the counterbores up, the pump retainers stand on their Y-minus end, the fill guide and soda bend holder lie on their D backs, the elbow cradle lies on its flat fore face with the elbow mouth up, the umbilical organizer stands with its passages vertical and the collet press rests on its flat handle.",
+      "pose_reason": "The caps stand on an axial end, the display cover lies on its flat back with the counterbores up, the pump retainers stand on their Y-minus end, the fill guide and soda bend holder lie on their D backs, the three-dot elbow cradle lies on its flat aft face (X -90 deg), the umbilical organizer stands with its passages vertical and the collet press rests on its flat handle.",
       "spacing_mm": 8,
       "plate_border_mm": 22.0,
       "plate_offset_mm": {

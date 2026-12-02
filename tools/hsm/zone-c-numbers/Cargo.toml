@@ -11,5 +11,6 @@ path = "../../../hardware/printed-parts/zone-c/numbers/lib.rs"
 
 [dependencies]
 hsm-enclosure-interface = { path = "../enclosure-interface" }
+hsm-enclosure-numbers = { path = "../enclosure-numbers" }
 serde = { workspace = true, features = ["derive"] }
 serde_json.workspace = true

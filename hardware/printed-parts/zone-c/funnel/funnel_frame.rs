@@ -8,6 +8,7 @@ mod funnel_geometry;
 #[allow(dead_code)]
 mod zone_files;
 use anyhow::Result;
+use hsm_enclosure_numbers::equipment_snap;
 use hsm_kernel::{Body, Loop, Plane, Profile, Seg, Solid, V2, V3, v2, v3};
 use hsm_kernel::write::PrintOutput;
 use hsm_zone_c_numbers::catalog;
@@ -89,7 +90,7 @@ fn brim(n: &Frame) -> Result<Solid> {
         .extrude(&plan, n.roof_top + 1.0 - n.seat)
 }
 
-/// The socket leaves a raised T around the stem and a lower ledge beyond each wing slot.
+/// The silicone plug socket stops on a flat, continuous 6.15 mm drain floor with zero wing slots.
 fn socket(n: &Frame) -> Result<Solid> {
     let (w, d) = n.socket_size;
     let (x, y) = n.drain_xy;
@@ -105,17 +106,63 @@ fn socket(n: &Frame) -> Result<Solid> {
         section(w, d, r, z1 - h)?,
         section(w + 2.0 * grow, d + 2.0 * grow, r + grow, z1)?,
     ])?;
-    let pocket = rounded(w, d, r, x, y, z0, z1)?.union(&lead)?;
-    let wing_front = y + n.slot_y.0;
-    let inner = n.slot_x.0;
-    let (left, right) = (x - w / 2.0, x + w / 2.0);
-    let (front, back) = (y - d / 2.0, y + d / 2.0);
-    let floor_plan = Profile::new(Loop::polygon(&[
-        v2(left, front), v2(right, front), v2(right, wing_front), v2(x + inner, wing_front),
-        v2(x + inner, back), v2(x - inner, back), v2(x - inner, wing_front), v2(left, wing_front),
-    ]));
-    let floor = Plane::XY.at(v3(0.0, 0.0, z0)).extrude(&floor_plan, n.socket_floor_z - z0)?;
-    pocket.cut(&floor)
+    rounded(w, d, r, x, y, z0, z1)?.union(&lead)
+}
+
+/// Twin outboard `equipment_snap::CHEEK` pockets with a continuous 0.60 mm x 45° mouth chamfer
+/// and a 0.60 mm x 45° bottom entry bevel on the centered stem bore.
+fn snap_pocket_cuts(n: &Frame) -> Result<Vec<Solid>> {
+    let (dx, dy) = n.drain_xy;
+    let py0 = dy + n.snap_y.0;
+    let py1 = dy + n.snap_y.1;
+    let outer = n.snap_outer;
+    let z_ceil = n.snap_z_ceil;
+    let outer_wall = outer + n.snap_release_room;
+    let mut cuts = vec![];
+
+    // 0.60 mm x 45° bottom entry bevel on the centered vertical elbow-stem guide bore
+    let circle_at_z = |z: f64, r: f64| -> Result<_> {
+        Ok(Profile::circle(v2(dx, dy), r).place(&Plane::XY.at(v3(0.0, 0.0, z))))
+    };
+    cuts.push(Solid::loft(&[
+        circle_at_z(-0.20, n.hole_radius + 0.80)?,
+        circle_at_z(0.60, n.hole_radius)?,
+    ])?);
+
+    let ch = 0.60;
+    let over = 0.25;
+    let bevel_slope = (equipment_snap::CHEEK[5][0] - equipment_snap::CHEEK[6][0])
+        / (equipment_snap::CHEEK[5][1] - equipment_snap::CHEEK[6][1]);
+    let rect_at_z = |xa: f64, xb: f64, ya: f64, yb: f64, z: f64| -> Result<_> {
+        let (x0, x1) = (xa.min(xb), xa.max(xb));
+        Ok(Profile::polygon(&[v2(x0, ya), v2(x1, ya), v2(x1, yb), v2(x0, yb)])
+            .place(&Plane::XY.at(v3(0.0, 0.0, z))))
+    };
+
+    for side in [-1.0, 1.0] {
+        let at = |r: f64| dx + side * (outer + r);
+        let mut pts: Vec<V2> = equipment_snap::CHEEK
+            .into_iter()
+            .map(|[r, d]| v2(at(r), z_ceil + d))
+            .collect();
+        pts.push(v2(at(equipment_snap::CHEEK[6][0]), -1.0));
+        pts.push(v2(dx + side * outer_wall, -1.0));
+        pts.push(v2(dx + side * outer_wall, z_ceil));
+        let pocket = Plane::XZ
+            .at(v3(0.0, py0, 0.0))
+            .extrude(&Profile::polygon(&pts), -(py1 - py0))?;
+        cuts.push(pocket);
+
+        let x_in_at = |z: f64| dx + side * (outer + equipment_snap::CHEEK[6][0] + bevel_slope * z + 0.15);
+        let x_out = dx + side * outer_wall;
+        let z_lo = -0.4;
+        let z_hi = ch + over;
+        cuts.push(Solid::loft(&[
+            rect_at_z(x_in_at(z_lo), x_out + side * (ch - z_lo), py0 - (ch - z_lo), py1 + (ch - z_lo), z_lo)?,
+            rect_at_z(x_in_at(z_hi), x_out - side * over, py0 + over, py1 - over, z_hi)?,
+        ])?);
+    }
+    Ok(cuts)
 }
 
 /// Under each back notch the flange keeps a wedge whose face rises outward at the back seat's
@@ -230,12 +277,7 @@ fn build(n: &Frame) -> Result<Solid> {
     let (dx, dy) = n.drain_xy;
     let (z0, z1) = n.web_cut_z;
     let mut tools = vec![socket(n)?, forming, brim(n)?, cylinder(dx, dy, n.hole_radius, z0, z1)?];
-    let (sx0, sx1) = n.slot_x;
-    let (sy0, sy1) = n.slot_y;
-    for side in [-1.0, 1.0] {
-        tools.push(block(dx + (side * sx0).min(side * sx1), dx + (side * sx0).max(side * sx1),
-                         dy + sy0, dy + sy1, z0, z1));
-    }
+    tools.extend(snap_pocket_cuts(n)?);
     tools.extend(screws);
     body = body.cut_all(&tools)?;
     let half = n.body_half_width;
@@ -273,9 +315,39 @@ fn main() -> Result<()> {
     for (file,bytes) in [(format!("{name}.step"),step.as_slice()),
                          (format!("{name}.step.npz"),model.as_slice()),
                          (payload_name,payload.as_slice()),
-                         (stl_name,printed.stl_bytes())] {
+                         (stl_name.clone(),printed.stl_bytes())] {
         zone_files::keep(&out.join(file),bytes)?;
     }
+    let stl_sha = format!("{:x}", Sha256::digest(printed.stl_bytes()));
+    let (dx, dy) = n.drain_xy;
+    let solid_regions = json!({
+        "producer": "hardware/printed-parts/zone-c/funnel/funnel_frame.rs",
+        "coordinate_frames": {
+            "funnel-frame": "Print STL coordinates (Z = 0 on flat underside bed, drain at drain_xy)."
+        },
+        "native_artifact_sha256": {
+            "funnel-frame": { ".step": digest, ".stl": stl_sha }
+        },
+        "pieces": {
+            "funnel-frame": [
+                {
+                    "name": "West three-dot cheek and socket backing wall",
+                    "machine_bounds_mm": [dx - 26.0, dx - 18.0, dy - 2.5, dy + 19.0, 0.0, 15.6],
+                    "applied_source_bounds_mm": [dx - 26.0, dx - 18.0, dy - 2.5, dy + 19.0, 0.0, 15.6],
+                    "sparse_infill_density": "100%",
+                    "sparse_infill_pattern": "zig-zag"
+                },
+                {
+                    "name": "East three-dot cheek and socket backing wall",
+                    "machine_bounds_mm": [dx + 18.0, dx + 26.0, dy - 2.5, dy + 19.0, 0.0, 15.6],
+                    "applied_source_bounds_mm": [dx + 18.0, dx + 26.0, dy - 2.5, dy + 19.0, 0.0, 15.6],
+                    "sparse_infill_density": "100%",
+                    "sparse_infill_pattern": "zig-zag"
+                }
+            ]
+        }
+    });
+    zone_files::json(&out.join("funnel-frame-solid-regions.json"), &solid_regions)?;
     // Each back screw's line as the frame draws it, and its insert's mouth on back-top's seat.
     let lift = n.back_seat_air * (1.0 + n.back_seat_slope.powi(2)).sqrt();
     let back_screws: Vec<_> = n.screws.iter().filter(|s| !s.5).map(|&(x, y, _, _, side, _, row)| {
