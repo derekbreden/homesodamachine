@@ -31,7 +31,7 @@
     "hardware/assembly/scenes/glb/pump-cartridge.glb": "8329920973ebf1302d8a0d0e3053f8fbd41766bd3e5fe57909db932a2c1ecb2e",
     "hardware/assembly/scenes/glb/pump-mount.glb.mesh": "5902102b55b68c87625283b55832a736fe2528d899368bdf1e04211911298362",
     "hardware/carbonator-filming-guide/carbonator-filming-guide.pdf": "2736c5bff75bbb02c5f316c0fecc21923465f8618fd265e81161cff288cff2aa",
-    "hardware/cold-core-layout/cold-core-assembly.step": "bf5843ed9ad58f5bc25b88767db7570f09965948e37b3bd37eca79431db08e5a",
+    "hardware/cold-core-layout/cold-core-assembly.step": "8a45f0f89fbb7f63a2067c353dc02c9dcb63d06de40d8c4360eed20b232a4127",
     "hardware/cold-core-layout/cold-core-assembly.step.mesh": "68541759cf1241b0cb3d4b34c32112882984b598731bf459dc7a613f6c9d4b94",
     "hardware/cold-core-layout/cold-core-pour.step": "73457fca00434440066539015632374e8ef82129fc6e8b957b23a1038815206f",
     "hardware/cold-core-layout/cold-core-pour.step.mesh": "7471dfcedfed9bcfdeb969feca27213a51455e7dbfd70a7aa71c29d865e22986",
@@ -951,7 +951,7 @@
       "hardware/assembly/scenes/glb/pump-cartridge.glb": "8329920973ebf1302d8a0d0e3053f8fbd41766bd3e5fe57909db932a2c1ecb2e",
       "hardware/assembly/scenes/glb/pump-mount.glb.mesh": "5902102b55b68c87625283b55832a736fe2528d899368bdf1e04211911298362",
       "hardware/carbonator-filming-guide/carbonator-filming-guide.pdf": "2736c5bff75bbb02c5f316c0fecc21923465f8618fd265e81161cff288cff2aa",
-      "hardware/cold-core-layout/cold-core-assembly.step": "bf5843ed9ad58f5bc25b88767db7570f09965948e37b3bd37eca79431db08e5a",
+      "hardware/cold-core-layout/cold-core-assembly.step": "8a45f0f89fbb7f63a2067c353dc02c9dcb63d06de40d8c4360eed20b232a4127",
       "hardware/cold-core-layout/cold-core-assembly.step.mesh": "68541759cf1241b0cb3d4b34c32112882984b598731bf459dc7a613f6c9d4b94",
       "hardware/cold-core-layout/cold-core-pour.step": "73457fca00434440066539015632374e8ef82129fc6e8b957b23a1038815206f",
       "hardware/cold-core-layout/cold-core-pour.step.mesh": "7471dfcedfed9bcfdeb969feca27213a51455e7dbfd70a7aa71c29d865e22986",
@@ -3638,7 +3638,7 @@
     "hardware/assembly/scenes/glb/pump-cartridge.glb": 1792921613,
     "hardware/assembly/scenes/glb/pump-mount.glb.mesh": 1796182540.498016,
     "hardware/carbonator-filming-guide/carbonator-filming-guide.pdf": 1795765666.951245,
-    "hardware/cold-core-layout/cold-core-assembly.step": 1796178999.895491,
+    "hardware/cold-core-layout/cold-core-assembly.step": 1796183504.94824,
     "hardware/cold-core-layout/cold-core-assembly.step.mesh": 1796183496.05188,
     "hardware/cold-core-layout/cold-core-pour.step": 1796110218.837501,
     "hardware/cold-core-layout/cold-core-pour.step.mesh": 1796110212.159306,
@@ -4594,8 +4594,8 @@
       "unproven": true
     },
     "hardware/cold-core-layout/cold-core-assembly.step": {
-      "commit": "ec15562245dfd379845babac12ad4f3e1c6f20e1",
-      "inputs": "a2e3ce5762d8bb16c31e4c802f347ae38fc330b2f07d190445e20d84c7382c8b",
+      "commit": "951c50d27dd0fb6ba1fb890b9951b755b503fc5a",
+      "inputs": "c527dbd243864c13d1be26b5b9e98baed3d2304e134a0f3ac1e0ede863d42e27",
       "unproven": true
     },
     "hardware/cold-core-layout/cold-core-assembly.step.mesh": {
