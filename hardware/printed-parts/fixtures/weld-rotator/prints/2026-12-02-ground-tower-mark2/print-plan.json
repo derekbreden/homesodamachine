@@ -1,0 +1,127 @@
+{
+  "purpose": "Bind the current weld-rotator-ground mesh to its production project, native slice and published replay.",
+  "piece": "weld-rotator-ground",
+  "material_id": "HSM-0120",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "status": "prepared",
+  "prepared_utc": "2026-12-03T02:45:36+00:00",
+  "source_revision": "d1d40693cfabd8494143833f96ab727c38ee90a8",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true,
+    "reason": "Use Mark2's fixed left hardened 0.4 mm Standard nozzle for black Polymaker Fiberon PET-GF15.",
+    "side": "left",
+    "sliced_diameter_mm": 0.4,
+    "sliced_volume_type": "Standard"
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.1,
+  "emitted_z_trim_commands_mm": [
+    0,
+    0.08
+  ],
+  "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+  "recipe_sha256": "d7dbe60015ce33c31501043ad0911b6462d9c72ed2d34346dabcf9b09bca3bac",
+  "profile": "hardware/printed-parts/petgf.profile.json",
+  "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
+  "source_stl": "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.stl",
+  "source_stl_sha256": "d09fd9df4b53096022d375a7d6e883d33bbfb7dea7c2b995490c15ff6679d281",
+  "plate_parts": [
+    {
+      "material_id": "HSM-0120",
+      "stl": "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.stl",
+      "model_sha256": "d09fd9df4b53096022d375a7d6e883d33bbfb7dea7c2b995490c15ff6679d281",
+      "objects": [
+        "weld-rotator-ground-tower"
+      ]
+    },
+    {
+      "material_id": "HSM-0121",
+      "stl": "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.stl",
+      "model_sha256": "27e5464605c627000b55ced5ef6d4e1476c226a2389990df918b498c40ff2ccd",
+      "objects": [
+        "weld-rotator-ground-arm"
+      ]
+    }
+  ],
+  "source_fine_archive": "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.step.npz",
+  "source_fine_archive_sha256": "f9ebf5d2bf11cad9fd258d57e4d84c071ece4d0e823bc8e10d5e6145922c6734",
+  "archive": "2026-12-02-weld-rotator-ground-mark2-9d7e2699/2026-12-02-weld-rotator-ground-mark2-9d7e2699.gcode.3mf",
+  "archive_sha256": "15c7e96541b2380a2403dee017bfa5c475524d7c969be733f06443ca866c2506",
+  "gcode_sha256": "a9df409a5f1b050404d7caac3622e07f83b914b0dbf0cdc8397b894cfd2fd194",
+  "project": "2026-12-02-weld-rotator-ground-mark2-9d7e2699/2026-12-02-weld-rotator-ground-mark2-9d7e2699.3mf",
+  "project_sha256": "2d0dcb22ea1331eb491f9934953c77177394ec3770bb7fe9030a0463e5b19e34",
+  "preparation": "2026-12-02-weld-rotator-ground-mark2-9d7e2699/preparation.json",
+  "native_review": "2026-12-02-weld-rotator-ground-mark2-9d7e2699/review.json",
+  "support_audits": [
+    "2026-12-02-weld-rotator-ground-mark2-9d7e2699/support-audit-1901.json",
+    "2026-12-02-weld-rotator-ground-mark2-9d7e2699/support-audit-1902.json"
+  ],
+  "layers": 167,
+  "estimated_seconds": 12123.719452993022,
+  "minimum_bead_bed_margin_mm": 95.85291649999999,
+  "native_slicer_warnings": [],
+  "project_source_mesh_checks": [
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 4.980620360583998e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "weld-rotator-ground-tower",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          113.25,
+          96,
+          0
+        ],
+        [
+          171.25,
+          224,
+          40
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 1846
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 5.280611503621913e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "weld-rotator-ground-arm",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          183.25,
+          140.350000381,
+          0
+        ],
+        [
+          211.75,
+          179.649999619,
+          39.400001526
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 1143
+    }
+  ],
+  "replay_sha256": "1cfffad1e2898e65f1651c06945cd79ed6338a4e7a1a548a9384872a7657dfaf",
+  "replay": "print-playbacks/1cfffad1e2898e65f1651c06945cd79ed6338a4e7a1a548a9384872a7657dfaf.json.gz"
+}

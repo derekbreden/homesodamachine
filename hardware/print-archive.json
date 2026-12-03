@@ -474,6 +474,12 @@
       "bytes": 4792674,
       "sha256": "c1b76dcba86a946f39c04a3e90250b2989ad26e9b12a8f346742f5f5e815e0fe"
     },
+    "0d8db68b428cfd789f4d61e855a920cfb2394317": {
+      "archive": "weld-rotator-ground-mark2-26282e8896e77ed8.zip",
+      "bytes": 80350,
+      "offset": 74,
+      "sha256": "2d0dcb22ea1331eb491f9934953c77177394ec3770bb7fe9030a0463e5b19e34"
+    },
     "0da6e3e71e19beeb1c70bee996bcac4346e7d15c": {
       "archive": "legacy-print-1-96fff246bf8249b5.zip",
       "offset": 334467167,
@@ -3599,6 +3605,12 @@
       "bytes": 5876042,
       "offset": 74,
       "sha256": "efd62d6ea6ac786ae6fe548d01bb75e0aa2875790428d0ebac7a88f269cde181"
+    },
+    "632c6965931f092329e5aea824e0ae010a0e13cb": {
+      "archive": "weld-rotator-ground-mark2-26282e8896e77ed8.zip",
+      "bytes": 3327382,
+      "offset": 80498,
+      "sha256": "15c7e96541b2380a2403dee017bfa5c475524d7c969be733f06443ca866c2506"
     },
     "63d067b1d4d8ec0415eb4b6b12a8fca9434bb0a1": {
       "archive": "legacy-print-2-85eb212155f93ace.zip",
@@ -9826,6 +9838,8 @@
     "hardware/printed-parts/fixtures/tube-insertion/ready/tube-insertion-tpu-85a-mark2.3mf": "72c486cb55191c642a9426f738e0fcfb72309a73",
     "hardware/printed-parts/fixtures/tube-miter-box/tube-miter-box-petgf-mark2.3mf": "8d3be78c0a58bf0bb50c4fde0088d4f72622c464",
     "hardware/printed-parts/fixtures/tube-miter-box/tube-miter-box-petgf.3mf": "44a75329115dce1154f2c4dae11bbca84b083410",
+    "hardware/printed-parts/fixtures/weld-rotator/prints/2026-12-02-ground-tower-mark2/2026-12-02-weld-rotator-ground-mark2-9d7e2699/2026-12-02-weld-rotator-ground-mark2-9d7e2699.3mf": "0d8db68b428cfd789f4d61e855a920cfb2394317",
+    "hardware/printed-parts/fixtures/weld-rotator/prints/2026-12-02-ground-tower-mark2/2026-12-02-weld-rotator-ground-mark2-9d7e2699/2026-12-02-weld-rotator-ground-mark2-9d7e2699.gcode.3mf": "632c6965931f092329e5aea824e0ae010a0e13cb",
     "hardware/printed-parts/gaskets.3mf": "e543db6f13b5dc804517aff8edaa3f2beb6d983a",
     "hardware/printed-parts/petg-8mm-high-flow.3mf": "c3771d0a370b5ef6039aad09913625b4d8144539",
     "hardware/printed-parts/petgf.3mf": "e7f2f1c9e55e5bcf29c4533b92afc3b21c22e805",

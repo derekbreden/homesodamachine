@@ -2024,5 +2024,61 @@
       "Supports": "Off · zero support bodies",
       "Orientation": "Continuous rail tops on the bed"
     }
+  },
+  "HSM-0120": {
+    "title": "Weld rotator ground brush tower and carriage · Mark2 print plan",
+    "sha256": "1cfffad1e2898e65f1651c06945cd79ed6338a4e7a1a548a9384872a7657dfaf",
+    "slice": "hardware/printed-parts/fixtures/weld-rotator/prints/2026-12-02-ground-tower-mark2/2026-12-02-weld-rotator-ground-mark2-9d7e2699/2026-12-02-weld-rotator-ground-mark2-9d7e2699.gcode.3mf",
+    "plate": 1,
+    "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+    "recipe_target": "weld-rotator-ground",
+    "recipe_sha256": "d7dbe60015ce33c31501043ad0911b6462d9c72ed2d34346dabcf9b09bca3bac",
+    "project_sha256": "2d0dcb22ea1331eb491f9934953c77177394ec3770bb7fe9030a0463e5b19e34",
+    "archive_sha256": "15c7e96541b2380a2403dee017bfa5c475524d7c969be733f06443ca866c2506",
+    "gcode_sha256": "a9df409a5f1b050404d7caac3622e07f83b914b0dbf0cdc8397b894cfd2fd194",
+    "kind": "plan",
+    "layers": 167,
+    "model_sha256": "d09fd9df4b53096022d375a7d6e883d33bbfb7dea7c2b995490c15ff6679d281",
+    "recipe_commit": "d1d40693cfabd8494143833f96ab727c38ee90a8",
+    "process": {
+      "Material": "Polymaker Fiberon PET-GF15, black",
+      "Printer": "Mark2",
+      "Nozzle": "Left 0.4 mm hardened Standard",
+      "Build plate": "Textured PEI Plate",
+      "Layer heights": "0.2 mm first, 0.24 mm nominal",
+      "Walls": "6",
+      "Infill": "40% gyroid",
+      "Supports": "Off · zero support bodies",
+      "Brim": "Off",
+      "Plate": "Ground brush tower (HSM-0120, flat on −t side face) and guided brush carriage (HSM-0121, flat on bottom face)"
+    }
+  },
+  "HSM-0121": {
+    "title": "Weld rotator ground brush tower and carriage · Mark2 print plan",
+    "sha256": "1cfffad1e2898e65f1651c06945cd79ed6338a4e7a1a548a9384872a7657dfaf",
+    "slice": "hardware/printed-parts/fixtures/weld-rotator/prints/2026-12-02-ground-tower-mark2/2026-12-02-weld-rotator-ground-mark2-9d7e2699/2026-12-02-weld-rotator-ground-mark2-9d7e2699.gcode.3mf",
+    "plate": 1,
+    "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+    "recipe_target": "weld-rotator-ground",
+    "recipe_sha256": "d7dbe60015ce33c31501043ad0911b6462d9c72ed2d34346dabcf9b09bca3bac",
+    "project_sha256": "2d0dcb22ea1331eb491f9934953c77177394ec3770bb7fe9030a0463e5b19e34",
+    "archive_sha256": "15c7e96541b2380a2403dee017bfa5c475524d7c969be733f06443ca866c2506",
+    "gcode_sha256": "a9df409a5f1b050404d7caac3622e07f83b914b0dbf0cdc8397b894cfd2fd194",
+    "kind": "plan",
+    "layers": 167,
+    "model_sha256": "27e5464605c627000b55ced5ef6d4e1476c226a2389990df918b498c40ff2ccd",
+    "recipe_commit": "d1d40693cfabd8494143833f96ab727c38ee90a8",
+    "process": {
+      "Material": "Polymaker Fiberon PET-GF15, black",
+      "Printer": "Mark2",
+      "Nozzle": "Left 0.4 mm hardened Standard",
+      "Build plate": "Textured PEI Plate",
+      "Layer heights": "0.2 mm first, 0.24 mm nominal",
+      "Walls": "6",
+      "Infill": "40% gyroid",
+      "Supports": "Off · zero support bodies",
+      "Brim": "Off",
+      "Plate": "Ground brush tower (HSM-0120, flat on −t side face) and guided brush carriage (HSM-0121, flat on bottom face)"
+    }
   }
 }

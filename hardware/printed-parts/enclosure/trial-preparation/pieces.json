@@ -8280,6 +8280,52 @@
           "regions_file": "hardware/print-tests/mq6-cradle-fit/parts/coupon-solid-regions.json"
         }
       ]
+    },
+    "weld-rotator-ground": {
+      "printer": "Mark2",
+      "nozzle": {
+        "side": "left",
+        "diameter_mm": 0.4,
+        "flow": "Standard",
+        "hardened": true,
+        "reason": "Use Mark2's fixed left hardened 0.4 mm Standard nozzle for black Polymaker Fiberon PET-GF15."
+      },
+      "material": "Polymaker Fiberon PET-GF15, black",
+      "settings": {
+        "wall_loops": {
+          "value": "6",
+          "reason": "Six perimeters reinforce the M5 column, 45-degree gusset, dovetail rails, spring pockets, and M3 insert bosses per weld-rotator/README.md."
+        },
+        "sparse_infill_density": {
+          "value": "40%",
+          "reason": "Match the structural fixture infill in weld-rotator/README.md."
+        },
+        "sparse_infill_pattern": {
+          "value": "gyroid",
+          "reason": "Isotropic structural fill inside the tower column and brush carriage."
+        },
+        "enable_support": {
+          "value": "0",
+          "reason": "Both parts print 100% support-free in their exported frames: 54-degree teardrop horizontal bores, upward-opening 45-degree dovetail channel, and 45-degree V-roof rear clamp-tab pocket."
+        },
+        "brim_type": {
+          "value": "no_brim",
+          "reason": "Broad flat bed faces keep both parts anchored while avoiding brim flash along the brush carriage's 45-degree sliding dovetail edge."
+        }
+      },
+      "spacing_mm": 12,
+      "plate_border_mm": 20,
+      "parts": [
+        {
+          "name": "weld-rotator-ground-tower",
+          "stl": "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.stl"
+        },
+        {
+          "name": "weld-rotator-ground-arm",
+          "stl": "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.stl"
+        }
+      ],
+      "pose_reason": "Both parts print flat in their exported frames: ground tower on its flat -t side face and brush carriage on its bottom face."
     }
   }
 }
