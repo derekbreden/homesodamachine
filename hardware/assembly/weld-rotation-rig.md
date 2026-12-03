@@ -22,9 +22,9 @@ the laser.
 | Reduction | Purchased 20T × 15 mm HTD-5M pulley, purchased 550-5M-15 belt, integral printed 90T pulley |
 | Controller | Acquired ESP32-DevKitC-32E and ULN2803A module |
 | Indicating | Ordered Neoteck 0.0005-inch test indicator and magnetic base |
-| Structure | PET-GF base and four riser feet, rail motor tower, sliding motor carriage and pads, turntable with a screwed-on upper race ring and spool, tube nest, bearing cage and continuity arm |
+| Structure | PET-GF base and four riser feet, rail motor tower, sliding motor carriage and pads, turntable with a screwed-on upper race ring and spool, tube nest, bearing cage, bolt-on guided brush tower and spring-loaded brush carriage |
 | Rotary bearing | 36 acquired 10 mm PP balls on a 165 mm pitch circle |
-| Work contact | Stationary 6 × 25 × 50 mm shoe made by one 25 mm crosscut from the acquired nominal 1/4 × 2 inch C110 bar; no copper drilling |
+| Work contact | Stationary 6 × 25 × 50 mm C110 shoe driven radially by two 6 × 30 mm stainless compression springs inside the guided brush tower, bridged by a limp 18 AWG silicone jumper to a stationary rear C110 clamp tab; no copper drilling |
 
 The order records and ownership status are in
 [`purchases.md`](/hardware/ledger/purchases.md). Printable geometry, individual
@@ -156,24 +156,37 @@ The adjusters touch lightly; they do not deform the 0.065-inch wall.
 
 ## Continuous work contact
 
-The laser's work lead clamps to the exposed 38 mm top of the stationary C110
-shoe. The PET-GF ground arm places its face 1.0 mm inside the nominal tube
-surface, so its 5 mm in-plane leaf stays loaded against the tube through
-runout. The shoe is one 25 mm crosscut from the acquired
-[YTKavq 1/4 × 2 × 12 inch C110 bar](https://www.amazon.com/dp/B0DR2PX6TT),
-stood with the stock's 2-inch width vertical. A printed shelf carries its cut
-edge and one M3 side clamp grips it through a heat-set insert in the arm; the
-copper has no drilled or tapped feature. The bar's delivered thickness window
-leaves 0.75–1.50 mm of preload when the tube seats the shoe against the fork's
-back wall. The PP balls and printed races are not part of the electrical path,
-and no cable turns with the vessel.
+The X1 Pro's work lead clamps to a stationary C110 copper tab locked in the rear
+pocket behind the bolt-on ground tower, isolating clamp weight and cable pull
+from the brush mechanism. A limp 18 AWG silicone jumper
+([`B07HGTKQ89`](https://www.amazon.com/dp/B07HGTKQ89)) bridges that rear clamp
+tab to the sliding 6 × 25 × 50 mm C110 contact shoe, pinched under the clamp
+screw at each end so no copper drilling or tapping is needed.
+
+The shoe sits with its factory broad face vertical inside a PET-GF brush
+carriage guided by a 45-degree dovetail channel in the ground tower. Two
+acquired uxcell 6 mm OD × 30 mm stainless compression springs (0.6 mm wire
+[`B076LRZHP5`](https://www.amazon.com/dp/B076LRZHP5) or stiffer 0.8 mm wire
+[`B0C33FQDB6`](https://www.amazon.com/dp/B0C33FQDB6), interchangeable in the
+same pockets) drive the carriage radially against the 5-inch tube through
+runout. A centered rear M3 × 20 screw through the tower back wall into the
+carriage's rear insert captures the carriage when no tube is loaded and retracts
+the shoe clear of the tube during loading and indicating; during welding it is
+backed off so its head floats clear and the springs supply free radial follow.
+Both copper pieces are crosscuts from the acquired
+[YTKavq 1/4 × 2 × 12 inch C110 bar](https://www.amazon.com/dp/B0DR2PX6TT). The
+PP balls and printed races are not part of the electrical path, and no cable
+turns with the vessel.
 
 Scuff the tube contact stripe and copper immediately before use. With the laser
-disabled, meter shoe-to-tube continuity through two dry revolutions. Any blink
-fails setup. This contact exists for the welder's conductance interlock; it is
-not a protective-earth connection.
+disabled, meter continuity from the rear clamp tab to the tube through two dry
+revolutions. Any blink fails setup. This contact exists for the welder's
+conductance interlock; it is not a protective-earth connection.
 
-The current cantilevered PET-GF ground arm failed its physical work-contact check in the [2026-12-02 bench record](/hardware/printed-parts/fixtures/weld-rotator/physical-observations-2026-12-02.json) (`C045`): work-clamp weight and cable pull open a visible gap between the shoe and tube, and unclipped preload does not hold contact reliably. A redesign of the ground tower and shoe mechanism is open.
+The [2026-12-02 bench record](/hardware/printed-parts/fixtures/weld-rotator/physical-observations-2026-12-02.json)
+(`C045`) documents the earlier cantilevered leaf-arm failure that drove this
+guided spring-loaded brush tower; physical assembly and continuity verification
+of the new tower and carriage remain to be run on the bench.
 
 ## Driver, pedal and wiring
 

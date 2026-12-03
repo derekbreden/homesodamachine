@@ -7,7 +7,7 @@ Printed M5 threaded passages use the shared Ø5.2 mm fit selected in the
 [M5 sample comparison](https://github.com/derekbreden/homesodamachine/blob/6e2695bee227cf6ad5ea6089fb934eba0f8d47ec/hardware/print-tests/m5-seam-bearing/physical-result.json).
 The [native host reading](m5-pass-fit-reading.json) retains its identified M5 passage scope.
 The [fastener reading](fastener-fit-reading.json) binds the current rail access and shoe clearances.
-The [2026-12-02 bench record](physical-observations-2026-12-02.json) logs the physical trial of the current cantilever ground arm failing copper-to-tube contact under work-clamp pull and low preload (`C045`), alongside the received endcap seam feeler-gauge readings (`C046`) and X1 Pro `AS-12` nozzle alignment (`C047`).
+The [2026-12-02 bench record](physical-observations-2026-12-02.json) logs the bench continuity failure (`C045`), the received endcap seam feeler-gauge readings (`C046`), and X1 Pro `AS-12` nozzle alignment (`C047`).
 
 PET-GF fixture that stands a 5-inch 316L carbonator tube vertically and turns
 it under the hand-held laser-weld head. The stationary structure is a
@@ -33,8 +33,8 @@ adjustment and never a reprint.
 | `weld-rotator-motor-tower.stl` | 1 | Two rails and a rear wall outside the belt's swept path; carries the carriage on four M3 inserts |
 | `weld-rotator-motor-carriage.stl` | 1 | Sliding pilot skin, flange-bolt stations and clamp walls for the purchased 23HS30-2804S motor |
 | `weld-rotator-motor-clamp-pad.stl` | 2 | Load-spreading pads for the carriage's four M3 side screws |
-| `weld-rotator-ground-tower.stl` | 1 | Stationary support for the continuity shoe |
-| `weld-rotator-ground-arm.stl` | 1 | Replaceable mm in-plane leaf spring that holds the copper shoe on the tube |
+| `weld-rotator-ground-tower.stl` | 1 | Bolt-on rigid brush housing with 45-degree dovetail channel, rear spring sockets, retract bore, unobstructed M5 base wells, and stationary rear copper clamp-tab pocket |
+| `weld-rotator-ground-arm.stl` | 1 | Guided spring-loaded brush carriage that carries the copper shoe, two 6 × 30 mm compression springs, and the rear M3 × 20 retract/stop insert |
 | `weld-rotator-turntable-90t.stl` | 1 | Moving disk, 90T pulley, nest register, purge bore; flat underside carries the race ring and spool |
 | `weld-rotator-race-ring.stl` | 1 | Upper bearing race, printed groove-up and screwed groove-down to the turntable |
 | `weld-rotator-spool.stl` | 1 | Hub and lift-catch flange, inserted through the base and screwed up into the turntable |
@@ -174,8 +174,19 @@ yield instead of using the fixture as a rigid puller.
   base-foot retainers, 3 × M3 × 25 spool screws, 3 × M3 × 8 race-ring screws,
   common M3 screws for the carriage and motor pads,
   common M3 nest retainers, 3 × M3 × 25 tube
-  adjusters, 2 × M3 × 12 ground-arm retainers, and
-  a common M3 ground-shoe side-clamp screw into its printed-arm insert.
+  adjusters, 1 × M3 × 12 ground-shoe side-clamp screw into the brush carriage's
+  clamp-jaw insert, 1 × M3 × 20 captive stop/retract screw through the ground
+  tower's rear wall into the brush carriage's rear insert (optional Ø7 × 0.5 mm
+  or Ø9 × 0.8 mm M3 washer under the head), and 1 × M3 × 20 rear clamp-tab
+  screw into the ground tower's rear lug insert.
+- Two uxcell 6 mm OD × 30 mm free-length 304 stainless compression springs in
+  the brush carriage's Ø7.0 mm bores (acquired 0.6 mm wire
+  [`B076LRZHP5`](https://www.amazon.com/dp/B076LRZHP5) for ~10 N pair preload,
+  or acquired 0.8 mm wire [`B0C33FQDB6`](https://www.amazon.com/dp/B0C33FQDB6)
+  for ~25 N pair preload — interchangeable in the same pockets) and a limp
+  ~60–80 mm jumper of acquired 18 AWG silicone stranded wire
+  ([`B07HGTKQ89`](https://www.amazon.com/dp/B07HGTKQ89)) bridging the sliding
+  copper shoe to the stationary rear copper clamp tab.
 - Three hex drivers cover the whole fixture: **2.5 mm** for every M3, **4 mm**
   for the six M5 × 10 SHCS, and **3 mm** for the two M5 ×
   countersunk motor screws, which are DIN 7991 and
@@ -192,7 +203,9 @@ yield instead of using the fixture as a rigid puller.
   mm slice and stand the bar's uncut
   mm mill width vertically: the result is the required
   × ×
-  mm shoe. Put the 1/4-inch edge on the BA4555 table so
+  mm shoe. Cut a second short tab (6 × 25 × ~45 mm) from the same bar for the
+  stationary rear clamp pocket on the ground tower. Put the 1/4-inch edge on
+  the BA4555 table so
   the 2-inch face stands vertically; the installed 24 TPI M42 blade then has
   about six teeth in the 6 mm cut width. Run the saw at its 125 FPM low setting
   with a light downfeed and let the gullets clear. The factory broad face, not
@@ -236,12 +249,14 @@ plates are worth watching through their first two layers rather than left alone.
   tension. The two 90-degree flange countersinks rise from the bed face and
   need no support. Motor clamp pads: print on either 48 × 12 mm face; keep the
   screw-tip sockets clean.
-- Ground tower: print on its foot. Ground arm: print flat, with its
-  mm leaf and shoe fork in the bed plane; use 100%
-  infill and reject any layer separation. Its leaf, full-width copper shelf,
-  and mounting pad share one bed face. The horizontal shoe-clamp bore keeps its
-  complete round lower section and closes through a 36-degree teardrop roof,
-  so it prints without trapped support.
+- Ground tower: print flat on its −t side face as exported (6 walls, 40% gyroid,
+  support disabled). Every horizontal bore carries a steep support-free teardrop
+  roof, the 45-degree dovetail channel opens upward, the rear clamp-tab pocket
+  closes through a 45-degree V-roof, and its M3 insert bore prints vertically.
+- Ground arm (brush carriage): print flat on its bottom face as exported
+  (6 walls, 40% gyroid or 100% infill, support disabled). Its dovetail
+  shoulders, full-width copper shelf, and horizontal spring, retract, and
+  shoe-clamp teardrop bores print support-free.
 - Nest: 0.20 mm layer, 6 walls, 100% infill, on its register face. Keep the
   three radial stepped adjuster passages clear. The annular register socket's
   opposed 45-degree roofs print without support.
@@ -255,8 +270,10 @@ ring.
 1. Heat-set six M5 tower inserts in the base. Heat-set M3 inserts: three nest
    inserts down from the turntable's register face; three spool and three
    race-ring inserts up from the turntable's flat underside; three tube-adjuster
-   inserts inward from the nest collar's outside face; two in the ground tower;
-   one inward from the ground arm clamp jaw's outside face;
+   inserts inward from the nest collar's outside face; one in the ground tower's
+   rear clamp-tab lug (+t face); two in the ground brush carriage (one centered
+   in the rear face between the two spring bores, one inward from the shoe clamp
+   jaw's outside face);
    four inward from the carriage's two
    outside walls; four downward into the tower's rail tops; and two downward
    from the top of each base foot.
@@ -310,24 +327,36 @@ ring.
    before loading a tube.
 12. Run the turntable dry for ten revolutions, clean the race, and re-check
     belt tracking before loading a tube.
-13. Bolt down the ground tower and flexure arm. Slide the crosscut C110 shoe
-    down into the fork until it seats on the printed shelf, with one factory
-    broad face toward the tube and the bar's 2-inch width vertical. Tighten the
-    side-clamp screw only until the shoe cannot move in the fork. The loaded
-    tube seats the shoe against the fork's back wall; the delivered stock's
-    thickness leaves 0.75–1.50 mm of preload and deflects the long leaf
-    outward. Nothing is drilled or tapped in the copper.
+13. Bolt the ground tower onto the base's two existing M5 stations with two
+    M5 × 10 SHCS straight down the open top-deck access wells (4 mm hex). Drop
+    two 6 × 30 mm stainless compression springs into the brush carriage's rear
+    pockets, slide the carriage into the tower's 45-degree dovetail channel so
+    the spring tails land in the 2 mm rear locating sockets, and thread one
+    M3 × 20 screw through the tower's rear wall into the carriage's rear insert.
+    Tighten that rear screw to retract the carriage up to 4.5 mm clear while
+    loading or indicating a tube; back it out once the tube is seated so the
+    head floats ~3.5 mm proud behind the tower and the springs drive the shoe
+    freely against the tube. Slide the 6 × 25 × 50 mm C110 shoe onto the
+    carriage shelf with one factory broad face toward the tube and clamp it
+    with the M3 × 12 side screw, pinching one stripped end of the ~60–80 mm
+    18 AWG silicone jumper tightly against the copper. Seat the stationary rear
+    C110 clamp tab in the tower's rear pocket and clamp it and the jumper's
+    other stripped end with the rear M3 × 20 screw. Nothing is drilled or tapped
+    in the copper.
 
 ## Continuous work contact
 
-Clamp the X1 Pro work lead to the exposed upper
- mm of the C110 shoe, not to the tube and never to
-the PP bearing. The stationary shoe wipes the tube OD 15–65 mm above the nest
-and leaves the work cable still through every lap. Scuff only that contact
-stripe and the copper face immediately before welding. With the welder
-disabled, meter shoe-to-tube continuity while the pedal turns two complete
-revolutions. Any blink is a stop condition: clean the faces before enabling
-the laser.
+Clamp the X1 Pro work lead to the stationary rear C110 clamp tab behind the
+ground tower, not to the sliding shoe, the tube, or the PP bearing. That keeps
+work-clamp weight and cable pull completely off the brush mechanism. The two
+6 × 30 mm compression springs (21 mm nominal working length, 9 mm preload) drive
+the guided brush carriage radially so the stationary C110 shoe wipes the tube OD
+cleanly through runout, bridged to the rear clamp tab by the limp 18 AWG
+silicone jumper. Scuff only that contact stripe and the copper face immediately
+before welding. With the welder disabled, meter continuity from the rear clamp
+tab to the tube while the pedal turns two complete revolutions. Any blink is a
+stop condition: clean the faces (or swap the 0.6 mm-wire springs for the
+0.8 mm-wire pair) before enabling the laser.
 
 ## Indicating the tube
 
@@ -340,11 +369,9 @@ it will not hold correctly on the PET-GF base or the 316L tube. Lock both arm
 joints and shake-test the base before turning. Read the end-cap face separately;
 face runout at the weld circle must be at or below 0.30 mm TIR.
 
-The tube's working rim is mm above the base bottom and
- mm above the bench. The
-highest PET-GF near the tube is the ground arm at
- mm, leaving more than 125 mm of metal between the
-closure weld and printed structure.
+The tube's working rim sits well above the printed brush box (see `numbers.rs`
+for exact elevations), keeping bare stainless steel between the closure weld
+and the PET-GF structure.
 
 ## Control
 

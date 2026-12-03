@@ -6,7 +6,7 @@
 use anyhow::{Context, Result, bail, ensure};
 use hsm_catalog::{aluminium, copper, petgf_black, stainless, tpu_black};
 use hsm_kernel::part::{AssemblyBody, write_assembly_with_root, write_part, write_shown};
-use hsm_kernel::{Body, Curve, Edges, Loop, Pen, Plane, Profile, Solid, V2, V3, v2, v3};
+use hsm_kernel::{Body, Curve, Loop, Pen, Plane, Profile, Solid, V2, V3, v2, v3};
 use hsm_print_payload::{ANGULAR_DEFLECTION, LINEAR_DEFLECTION_RATIO};
 use hsm_weld_rotator_numbers::{
     SERVICE_BORE_D, base, bearing, belt, carriage, clamp, drive, foot, ground, m3, m5, motor,
@@ -188,15 +188,20 @@ fn slot(x0: f64, x1: f64, y: f64, diameter: f64, z: f64, h: f64) -> Result<Solid
     Solid::union_all(&[cuboid(x0, x1, y - r, y + r, z, z + h), cylinder(x0, y, z, r, h)?, cylinder(x1, y, z, r, h)?])
 }
 
-/// A bore along Y, from `y0` to `y1`, that prints without support in a piece printed flat: the
-/// whole round bore under a roof of two planes tangent to it.
+/// A horizontal bore along `axis` from `origin` for `length`, topped with a single-profile
+/// support-free 54-degree teardrop roof pointing toward `up` (the piece's print build direction).
 #[track_caller]
-fn teardrop(radius: f64, x: f64, z: f64, y0: f64, y1: f64) -> Result<Solid> {
+fn teardrop_bore(origin: V3, axis: V3, up: V3, radius: f64, length: f64) -> Result<Solid> {
+    let (axis, up) = (axis.unit(), up.unit());
+    let plane = Plane::new(origin, up.cross(axis), axis)?;
     let a = ground::TEARDROP_ROOF_ANGLE.to_radians();
-    let (half, tangent) = (radius * a.sin(), z + radius * a.cos());
-    let roof = Profile::polygon(&[v2(x - half, tangent), v2(x + half, tangent), v2(x, z + radius / a.cos())]);
-    let roof = Plane::XZ.at(v3(0., y0, 0.)).extrude(&roof, -(y1 - y0))?;
-    Solid::cylinder(v3(x, y0, z), V3::Y, radius, y1 - y0)?.union(&roof)
+    let (half, tangent, apex) = (radius * a.sin(), radius * a.cos(), radius / a.cos());
+    let section = Pen::new(v2(half, tangent))
+        .line_to(v2(0., apex))
+        .line_to(v2(-half, tangent))
+        .arc_center(V2::ZERO, v2(half, tangent), true)
+        .close()?;
+    plane.extrude(&Profile::new(section), length)
 }
 
 /// The belt round both pulleys for a motor shaft `center` from the turntable's axis: its two wraps
@@ -488,68 +493,207 @@ fn clamp_pad_piece() -> Result<Solid> {
     cuboid(-x, x, -y, y, 0., z).cut_all(&sockets)
 }
 
-/// The ground tower: the foot with its M5 passages and heads' seats, and the post with the arm's
-/// inserts in its top.
+/// The ground tower, exported in its support-free print frame (lying flat on its `-t` side face):
+/// one continuous solid column, 45-degree structural gusset, enclosed 45-degree dovetail brush-box
+/// channel, rear spring sockets and captive M3 retract bore, unobstructed M5 base-bolt access
+/// wells, and a stationary rear copper clamp tab pocket.
 fn ground_tower_piece() -> Result<Solid> {
-    let (z0, z1) = (ground::FOOT_Z0, ground::FOOT_Z1);
-    let solid = Solid::union_all(&[
-        cuboid(ground::FOOT_X0, ground::FOOT_X1, ground::FOOT_Y0, ground::FOOT_Y1, z0, z1),
-        cuboid(ground::POST_X0, ground::POST_X1, ground::POST_Y0, ground::POST_Y1, z1, ground::TOP_Z),
-    ])?;
-    let mut cuts = vec![];
-    for [x, y] in ground::BASE_POINTS {
-        cuts.push(cylinder(x, y, z0, m5::shank_d() / 2., z1 - z0)?);
-        cuts.push(cylinder(x, y, z1 - m5::HEAD_DEPTH, m5::HEAD_D / 2., m5::HEAD_DEPTH)?);
+    let silhouette = Profile::polygon(&[
+        v2(ground::COL_R0, ground::FOOT_Z0),
+        v2(ground::COL_R1, ground::FOOT_Z0),
+        v2(ground::COL_R1, ground::TAB_LUG_Z0),
+        v2(ground::TAB_LUG_R1, ground::TAB_LUG_Z0),
+        v2(ground::TAB_LUG_R1, ground::DECK_Z),
+        v2(ground::BOX_R1, ground::DECK_Z),
+        v2(ground::BOX_R1, ground::BOX_Z1),
+        v2(ground::BOX_R0, ground::BOX_Z1),
+        v2(ground::BOX_R0, ground::BOX_Z0),
+        v2(ground::COL_R0, ground::DECK_Z),
+    ]);
+    let body = Plane::XZ.at(v3(0., ground::T_POS, 0.)).extrude(&silhouette, ground::T_POS - ground::T_NEG)?;
+
+    let (z0, z1, bevel) = (ground::CH_Z0, ground::CH_Z1, ground::DOVETAIL_BEVEL);
+    let channel_profile = Profile::polygon(&[
+        v2(ground::CH_T0, z0),
+        v2(ground::DOVETAIL_T0, z0),
+        v2(ground::DOVETAIL_T1, z0 + bevel),
+        v2(ground::T_POS + 0.02, z0 + bevel),
+        v2(ground::T_POS + 0.02, z1 - bevel),
+        v2(ground::DOVETAIL_T1, z1 - bevel),
+        v2(ground::DOVETAIL_T0, z1),
+        v2(ground::CH_T0, z1),
+    ]);
+    let channel =
+        Plane::YZ.at(v3(ground::BOX_R0 - 0.01, 0., 0.)).extrude(&channel_profile, ground::CH_R1 - ground::BOX_R0 + 0.01)?;
+
+    let mut cuts = vec![channel];
+    // Horizontal bores in print frame (build-up is +Y = +t) carry 54-degree teardrop roofs along +Y.
+    for dz in ground::SPRING_Z_OFFSETS {
+        cuts.push(teardrop_bore(
+            v3(ground::CH_R1 - 0.01, ground::SPRING_T, ground::CH_MID_Z + dz),
+            V3::X,
+            V3::Y,
+            ground::SPRING_BORE_D / 2.,
+            ground::SPRING_REAR_SOCKET_DEPTH + 0.01,
+        )?);
     }
-    let depth = ground::ARM_INSERT_DEPTH;
-    for [x, y] in ground::ARM_POINTS {
-        cuts.push(cylinder(x, y, ground::TOP_Z - depth, m3::INSERT_D / 2., depth + 0.01)?);
+    cuts.push(teardrop_bore(
+        v3(ground::CH_R1 - 0.01, ground::SPRING_T, ground::CH_MID_Z),
+        V3::X,
+        V3::Y,
+        ground::RETRACT_BORE_D / 2.,
+        ground::BOX_R1 - ground::CH_R1 + 0.02,
+    )?);
+    for [r, t] in ground::base_points_local() {
+        cuts.push(teardrop_bore(
+            v3(r, t, ground::FOOT_Z0 - 0.01),
+            V3::Z,
+            V3::Y,
+            m5::shank_d() / 2.,
+            ground::M5_SEAT_Z - ground::FOOT_Z0 + 0.02,
+        )?);
+        cuts.push(teardrop_bore(
+            v3(r, t, ground::M5_SEAT_Z),
+            V3::Z,
+            V3::Y,
+            ground::M5_WELL_D / 2.,
+            ground::DECK_Z - ground::M5_SEAT_Z + 0.01,
+        )?);
     }
-    solid.cut_all(&cuts)
+    // Stationary rear copper clamp tab pocket (45-degree V-roof along +t for support-free
+    // printing) and its vertical-in-print M3 clamp bore.
+    let tab_pocket_profile = Profile::polygon(&[
+        v2(ground::TAB_POCKET_R0, ground::TAB_POCKET_T0),
+        v2(ground::TAB_POCKET_R1, ground::TAB_POCKET_T0),
+        v2(ground::TAB_POCKET_R1, ground::TAB_POCKET_T1),
+        v2(ground::TAB_CLAMP_R, ground::TAB_POCKET_T1 + ground::TAB_POCKET_ROOF_H),
+        v2(ground::TAB_POCKET_R0, ground::TAB_POCKET_T1),
+    ]);
+    cuts.push(
+        Plane::XY
+            .at(v3(0., 0., ground::TAB_POCKET_Z0))
+            .extrude(&tab_pocket_profile, ground::DECK_Z - ground::TAB_POCKET_Z0 + 0.01)?,
+    );
+    let tab_bore_origin = v3(ground::TAB_CLAMP_R, ground::T_POS + 0.01, ground::TAB_CLAMP_Z);
+    cuts.push(Solid::cylinder(
+        tab_bore_origin,
+        -V3::Y,
+        ground::SHOE_CLAMP_SHANK_D / 2.,
+        ground::T_POS - ground::TAB_POCKET_T1 + 0.02,
+    )?);
+    cuts.push(Solid::cylinder(
+        tab_bore_origin,
+        -V3::Y,
+        m3::INSERT_D / 2.,
+        ground::SHOE_CLAMP_INSERT_DEPTH + 0.01,
+    )?);
+
+    let local = body.cut_all(&cuts)?;
+    Ok(local.rotate(V3::ZERO, V3::X, 90.).translate(v3(-ground::BOX_R0, ground::BOX_Z1, -ground::T_NEG)))
 }
 
-/// The ground arm: the leaf spring from its pad to the nose, rounded at its roots, the shoe's
-/// holder with its back wall, jaws and shelf, the arm's counterbored screws, and the clamp
-/// screw's support-free bores through the clamp jaw.
+/// The guided spring-loaded brush carriage (`weld-rotator-ground-arm`), exported in its
+/// support-free print frame (flat on its bottom face): holds the existing C110 copper shoe with an
+/// M3 side clamp, rides in the tower's 45-degree dovetail channel, and pockets both 6 × 30 mm
+/// compression springs and the rear M3 × 20 captive stop / retract insert.
 fn ground_arm_piece() -> Result<Solid> {
-    let (z, top) = (ground::TOP_Z, ground::TOP_Z + ground::ARM_H);
-    let (beam0, beam1, nose) = (ground::BEAM_X0, ground::BEAM_X1, ground::NOSE_Y / 2.);
-    let spring = Solid::union_all(&[
-        cuboid(ground::PAD_X0, ground::PAD_X1, ground::PAD_Y0, ground::PAD_Y1, z, top),
-        cuboid(beam0, beam1, ground::BEAM_Y0, ground::BEAM_Y1, z, top),
-        cuboid(beam0, ground::HOLDER_BACK_FACE_X, -nose, nose, z, top),
-    ])?;
-    let roots = [[beam0, ground::PAD_Y1], [beam1, ground::PAD_Y1], [beam0, nose], [beam1, -nose]];
-    let at_root = |p: V3| roots.iter().any(|&[x, y]| (p.x - x).hypot(p.y - y) < 1e-6);
-    let edges = Edges(spring.edges("|Z")?.iter().filter(|e| at_root(e.center)).cloned().collect());
-    ensure!(edges.len() == roots.len(), "the spring is rounded at the corners where it meets the pad and the nose");
-    let (h0, h1) = (ground::SHOE_Z0, ground::SHOE_Z0 + ground::HOLDER_H);
-    let (back, front) = (ground::HOLDER_BACK_FACE_X, ground::HOLDER_FRONT_X);
-    let (clamp_out, clamp_in) = (ground::HOLDER_CLAMP_OUTER_Y, ground::HOLDER_CLAMP_INNER_Y);
-    let (fixed_in, fixed_out) = (ground::HOLDER_FIXED_INNER_Y, ground::HOLDER_FIXED_OUTER_Y);
+    let (z0, z1) = (ground::SLIDER_Z0, ground::SLIDER_Z1);
+    let bevel = ground::DOVETAIL_BEVEL;
+    let slider_profile = Profile::polygon(&[
+        v2(ground::SLIDER_T0, z0),
+        v2(ground::SLIDER_DOVETAIL_T0, z0),
+        v2(ground::SLIDER_DOVETAIL_T1, z0 + bevel),
+        v2(ground::SLIDER_DOVETAIL_T1, z1 - bevel),
+        v2(ground::SLIDER_DOVETAIL_T0, z1),
+        v2(ground::SLIDER_T0, z1),
+    ]);
+    let slider =
+        Plane::YZ.at(v3(ground::HEAD_R1, 0., 0.)).extrude(&slider_profile, ground::SLIDER_R1 - ground::HEAD_R1)?;
     let solid = Solid::union_all(&[
-        spring.fillet(&edges, ground::SPRING_FILLET_R)?,
-        cuboid(back - ground::HOLDER_BACK_T, back, clamp_out, fixed_out, h0, h1),
-        cuboid(back, front, clamp_out, clamp_in, h0, h1),
-        cuboid(back, front, fixed_in, fixed_out, h0, h1),
-        cuboid(ground::HOLDER_SHELF_X0, front, clamp_out, fixed_out, h0 - ground::HOLDER_SHELF_H, h0),
+        slider,
+        cuboid(ground::SHOE_BACK_R, ground::HEAD_R1, ground::FIXED_JAW_T0, ground::CLAMP_JAW_T1, z0, z1),
+        cuboid(ground::SHOE_SHELF_FRONT_R, ground::SHOE_BACK_R, ground::FIXED_JAW_T0, ground::CLAMP_JAW_T0, z0, ground::SHOE_Z0),
+        cuboid(ground::SHOE_SHELF_FRONT_R, ground::SHOE_BACK_R, ground::FIXED_JAW_T0, ground::FIXED_JAW_T1, ground::SHOE_Z0, z1),
+        cuboid(ground::CLAMP_JAW_FRONT_R, ground::SHOE_BACK_R, ground::CLAMP_JAW_T0, ground::CLAMP_JAW_T1, z0, z1),
     ])?;
+
     let mut cuts = vec![];
-    for [x, y] in ground::ARM_POINTS {
-        cuts.push(cylinder(x, y, z, ground::ARM_SHANK_D / 2., ground::ARM_H)?);
-        cuts.push(cylinder(x, y, top - m3::HEAD_DEPTH, m3::HEAD_D / 2., m3::HEAD_DEPTH)?);
+    // Horizontal bores in print frame (build-up is +Z) carry 54-degree teardrop roofs along +Z.
+    for dz in ground::SPRING_Z_OFFSETS {
+        cuts.push(teardrop_bore(
+            v3(ground::SLIDER_R1 + 0.01, ground::SPRING_T, ground::CH_MID_Z + dz),
+            -V3::X,
+            V3::Z,
+            ground::SPRING_BORE_D / 2.,
+            ground::SLIDER_R1 - ground::SPRING_FRONT_R + 0.01,
+        )?);
     }
-    let bores = [(ground::SHOE_CLAMP_SHANK_D, clamp_in + 0.1), (m3::INSERT_D, clamp_out + ground::SHOE_CLAMP_INSERT_DEPTH)];
-    for (diameter, end) in bores {
-        cuts.push(teardrop(diameter / 2., ground::SHOE_CLAMP_X, ground::SHOE_CLAMP_Z, clamp_out - 0.1, end)?);
-    }
-    solid.cut_all(&cuts)
+    let retract_origin = v3(ground::SLIDER_R1 + 0.01, ground::SPRING_T, ground::CH_MID_Z);
+    cuts.push(teardrop_bore(
+        retract_origin,
+        -V3::X,
+        V3::Z,
+        m3::INSERT_D / 2.,
+        ground::RETRACT_INSERT_DEPTH + 0.01,
+    )?);
+    cuts.push(teardrop_bore(
+        retract_origin,
+        -V3::X,
+        V3::Z,
+        m3::SHANK_D / 2.,
+        ground::SLIDER_R1 - ground::RETRACT_CLEARANCE_END_R + 0.01,
+    )?);
+    let clamp_origin = v3(ground::SHOE_CLAMP_R, ground::CLAMP_JAW_T1 + 0.01, ground::SHOE_CLAMP_Z);
+    cuts.push(teardrop_bore(
+        clamp_origin,
+        -V3::Y,
+        V3::Z,
+        ground::SHOE_CLAMP_SHANK_D / 2.,
+        ground::CLAMP_JAW_T1 - ground::CLAMP_JAW_T0 + 0.02,
+    )?);
+    cuts.push(teardrop_bore(
+        clamp_origin,
+        -V3::Y,
+        V3::Z,
+        m3::INSERT_D / 2.,
+        ground::SHOE_CLAMP_INSERT_DEPTH + 0.01,
+    )?);
+
+    let local = solid.cut_all(&cuts)?;
+    Ok(local.translate(v3(-ground::CLAMP_JAW_FRONT_R, 0., -z0)))
 }
 
-/// The copper ground shoe, in its holder.
+/// The copper ground shoe, in its assembly pose against the tube.
 fn shoe_piece() -> Solid {
-    let (y, z0) = (ground::SHOE_Y / 2., ground::SHOE_Z0);
-    cuboid(ground::SHOE_BACK_X, ground::SHOE_FRONT_X, -y, y, z0, z0 + ground::SHOE_Z)
+    let half = ground::SHOE_WIDTH / 2.;
+    cuboid(ground::SHOE_FRONT_R, ground::SHOE_BACK_R, -half, half, ground::SHOE_Z0, ground::SHOE_Z0 + ground::SHOE_Z)
+        .rotate(V3::ZERO, V3::Z, ground::axis_angle_deg())
+}
+
+/// The stationary rear copper clamp tab, in its assembly pose behind the ground tower.
+fn ground_clamp_tab_body() -> Solid {
+    let r0 = ground::TAB_POCKET_R0 + (ground::TAB_POCKET_R1 - ground::TAB_POCKET_R0 - ground::SHOE_T) / 2.;
+    let t0 = ground::TAB_POCKET_T0 + ground::SHOE_SIDE_CLEARANCE;
+    cuboid(r0, r0 + ground::SHOE_T, t0, t0 + ground::SHOE_WIDTH, ground::TAB_POCKET_Z0, ground::TAB_POCKET_Z0 + ground::TAB_STOCK_H)
+        .rotate(V3::ZERO, V3::Z, ground::axis_angle_deg())
+}
+
+/// The two 6 × 30 mm stainless compression springs at their nominal 21 mm working length.
+fn ground_springs_body() -> Result<Solid> {
+    let inset = 0.05;
+    let len = ground::SPRING_REAR_R - ground::SPRING_FRONT_R - 2. * inset;
+    let parts = ground::SPRING_Z_OFFSETS
+        .into_iter()
+        .map(|dz| {
+            Solid::cylinder(
+                v3(ground::SPRING_FRONT_R + inset, ground::SPRING_T, ground::CH_MID_Z + dz),
+                V3::X,
+                ground::SPRING_OD / 2.,
+                len,
+            )
+        })
+        .collect::<Result<Vec<_>>>()?;
+    Ok(Solid::compose(&parts).rotate(V3::ZERO, V3::Z, ground::axis_angle_deg()))
 }
 
 /// One body of the assembly: its name, its solid in place, and its colour.
@@ -572,8 +716,6 @@ fn assembly(p: &Pieces) -> Result<Vec<Row>> {
         ("stationary-base", &p.base),
         ("motor-tower", &p.motor_tower),
         ("motor-carriage", &p.carriage),
-        ("ground-tower", &p.ground_tower),
-        ("ground-flexure-arm", &p.ground_arm),
         ("turntable-90t", &p.turntable),
         ("upper-race-ring", &p.race_ring),
         ("ball-cage", &p.cage),
@@ -582,11 +724,29 @@ fn assembly(p: &Pieces) -> Result<Vec<Row>> {
     for (name, solid) in in_place {
         rows.push(row(name, solid.clone(), pet));
     }
+    let ground_angle = ground::axis_angle_deg();
+    rows.push(row(
+        "ground-tower",
+        p.ground_tower
+            .translate(v3(ground::BOX_R0, -ground::BOX_Z1, ground::T_NEG))
+            .rotate(V3::ZERO, V3::X, -90.)
+            .rotate(V3::ZERO, V3::Z, ground_angle),
+        pet,
+    ));
+    rows.push(row(
+        "ground-flexure-arm",
+        p.ground_arm
+            .translate(v3(ground::CLAMP_JAW_FRONT_R, 0., ground::SLIDER_Z0))
+            .rotate(V3::ZERO, V3::Z, ground_angle),
+        pet,
+    ));
     let (center, y, z) = (drive::center_nominal(), clamp::PAD_Y_CENTER, clamp::PAD_Z0);
     rows.push(row("motor-clamp-pad-negative-y", p.clamp_pad.translate(v3(center, -y, z)), pet));
     let turned = p.clamp_pad.rotate(V3::ZERO, V3::Z, 180.);
     rows.push(row("motor-clamp-pad-positive-y", turned.translate(v3(center, y, z)), pet));
     rows.push(row("c110-ground-shoe", p.shoe.clone(), copper()));
+    rows.push(row("ground-clamp-tab", ground_clamp_tab_body(), copper()));
+    rows.push(row("ground-springs", ground_springs_body()?, stainless()));
     rows.push(row("tube-nest", p.nest.translate(v3(0., 0., nest::SEAT_Z)), pet));
     rows.push(row("10mm-pp-balls", balls()?, tpu_black()));
     rows.push(row("23hs30-2804s", motor_body(center)?, stainless()));

@@ -1,11 +1,11 @@
 {
-  "purpose": "Records the selected regular insert hosts, carriage head access and ground-shoe clearance.",
+  "purpose": "Records the selected regular insert hosts, carriage and ground-tower driver access, and guided brush-carriage clearances.",
   "units": "mm",
-  "payload_sha256": "d7a746e69e71d20f99f08f4a822d0422e85b3b81265bacce6e4c1598ad7215cd",
+  "payload_sha256": "a8ebefead590b499815b6001005d98487de1908f7ff7c4e80e852903e10f76d3",
   "source_sha256": {
-    "hardware/fasteners.rs": "50162d37160debb41e3ac3f8bdf0df286817725e6d5281cb3ed36a25574e65cd",
-    "hardware/printed-parts/fixtures/weld-rotator/numbers.rs": "021a4d94a8d896b073caee28efb04f602314c45d14f99015d74461694ec83fda",
-    "hardware/printed-parts/fixtures/weld-rotator/weld_rotator.rs": "3d696047d5d08c966c9b2d57808426765e4c6df6983efe91595f488a878e1b28"
+    "hardware/fasteners.rs": "a2a6417a74fdbee7daeb29cde762d49bc91ecbdafbbb186b99f372322d5abf49",
+    "hardware/printed-parts/fixtures/weld-rotator/numbers.rs": "5cb2411f07bf93f166e3d91794874f821125a6a9089a809af291253369f40aac",
+    "hardware/printed-parts/fixtures/weld-rotator/weld_rotator.rs": "102b9e1d5e034967125edf027925fd2a61974d224dfb57d9189ade88ece6bd4f"
   },
   "selected_inserts": {
     "M3_length_mm": 5.7,
@@ -177,6 +177,20 @@
     ],
     "scope": "Each ray reaches the carriage head bearing with no wall above it. The rail axes lie beyond the enlarged side walls."
   },
+  "ground_tower_m5_driver_reading": {
+    "direction": [
+      0,
+      0,
+      -1
+    ],
+    "stations_xy": [
+      [-99.5, -60.0],
+      [-99.5, -40.0]
+    ],
+    "first_hit_part": "stationary-base",
+    "first_hit_z_mm": 2.3,
+    "scope": "Vertical rays from Z=150 mm along both existing base M5 stations pass through the ground-tower driver wells unobstructed to the stationary base's M5 insert floors."
+  },
   "ground_arm_neighbors": [
     {
       "part": "c110-ground-shoe",
@@ -185,14 +199,19 @@
     },
     {
       "part": "ground-tower",
-      "gap_mm": 0.0,
+      "gap_mm": 0.3,
       "intersection_volume_mm3": 0.0
     },
     {
       "part": "5in-316l-tube",
-      "gap_mm": 0.4999999999999929,
+      "gap_mm": 0.925,
+      "intersection_volume_mm3": 0.0
+    },
+    {
+      "part": "ground-springs",
+      "gap_mm": 0.05,
       "intersection_volume_mm3": 0.0
     }
   ],
-  "physical_status": "Revised insert walls, rail stations, adjusters and shoe clamp require physical assembly and hand tightening."
+  "physical_status": "Bolt-on guided spring-loaded ground tower and brush carriage built and linted cleanly (0 findings); physical print, insert installation, and dry-rotation continuity verification remain to be run on the bench."
 }

@@ -1,8 +1,8 @@
 //! The cap-weld tube rotator's numbers, in millimetres and degrees. The PET-GF fixture stands the
 //! carbonator's stainless tube upright in a nest on a ball-race turntable and turns it under the
 //! hand-held laser-weld head. A stepper on a sliding carriage drives the turntable's printed
-//! pulley through a bought HTD-5M belt, and a copper shoe on a printed leaf spring carries the
-//! welder's continuity path to the tube.
+//! pulley through a bought HTD-5M belt, and a copper shoe in a spring-loaded guided brush
+//! carriage carries the welder's continuity path to the tube.
 //!
 //! World frame: Z is the rotary axis, up through the tube; X points from the tube's axis toward
 //! the motor; Z = 0 is the base's bottom face. The feet, the nest and the clamp pads are cut in
@@ -559,115 +559,173 @@ pub mod clamp {
     pub const PAD_Z0: f64 = SCREW_Z - PAD_Z / 2.;
 }
 
-/// The continuity path: a stationary C110 shoe, cut from flat bar and stood with its mill width
-/// vertical, held on the tube by a replaceable PET-GF leaf spring on a printed tower, so the
-/// welder's interlock path runs neither through the bearing nor round the vessel.
+/// The continuity path: a stationary C110 shoe cut from flat bar and stood with its mill width
+/// vertical, pressed squarely against the tube by a rigid dovetail-guided brush carriage backed by
+/// two 6 × 30 mm stainless compression springs on a bolt-on tower. A rear M3 × 20 screw captures
+/// the carriage and retracts it clear of the tube during loading and indicating, and a stationary
+/// copper clamp tab behind the tower takes the welder's work lead so clamp weight and cable pull
+/// never reach the sliding shoe.
+///
+/// The tower and carriage share a radial local frame `(r, t, z)` rotated about the tube's axis by
+/// `axis_angle_deg()` through the midpoint of the base's two existing M5 stations: `r` runs
+/// radially outward from the tube axis, `t` runs tangentially (+90° CCW), and `z` is world Z.
 pub mod ground {
-    use super::base;
+    use super::{base, m3, m5, tube};
+    use std::f64::consts::SQRT_2;
 
-    /// The tower's M5 stations down into the base.
+    /// The tower's M5 stations down into the stationary base (world XY, unchanged so a new tower
+    /// bolts directly onto an existing printed base).
     pub const BASE_POINTS: [[f64; 2]; 2] = [[-99.5, -60.], [-99.5, -40.]];
-    /// The tower's foot along X, from its outer end.
-    pub const FOOT_X0: f64 = -118.;
-    /// The tower's foot along X, to its end toward the tube.
-    pub const FOOT_X1: f64 = -96.;
-    /// The tower's foot along Y, from its −Y side.
-    pub const FOOT_Y0: f64 = -68.;
-    /// The tower's foot along Y, to its +Y side.
-    pub const FOOT_Y1: f64 = -32.;
-    /// The tower's foot's underside, on the base's top face.
+    /// Midpoint of the base's two M5 stations, setting the brush axis's azimuth.
+    pub const AXIS_REF_X: f64 = -99.5;
+    pub const AXIS_REF_Y: f64 = -50.;
+
+    /// Azimuth of the outward radial axis `+r` from the tube centre, in degrees.
+    pub fn axis_angle_deg() -> f64 {
+        AXIS_REF_Y.atan2(AXIS_REF_X).to_degrees()
+    }
+
+    /// Convert a world XY point into the brush frame's `(r, t)` coordinates.
+    pub fn world_to_local(x: f64, y: f64) -> [f64; 2] {
+        let a = axis_angle_deg().to_radians();
+        let (s, c) = a.sin_cos();
+        [x * c + y * s, -x * s + y * c]
+    }
+
+    /// The base's two M5 stations in local `(r, t)`.
+    pub fn base_points_local() -> [[f64; 2]; 2] {
+        [world_to_local(BASE_POINTS[0][0], BASE_POINTS[0][1]), world_to_local(BASE_POINTS[1][0], BASE_POINTS[1][1])]
+    }
+
+    /// Tower width bounds along `t` (`40 mm` total width; the flat `T_NEG` face lies on the print
+    /// bed and stays inside the base's −X edge, while `T_POS` gives full solid wall above the rear
+    /// copper clamp tab's 45° V-roof and M3 heat-set insert).
+    pub const T_NEG: f64 = -19.;
+    pub const T_POS: f64 = 21.;
+    /// The tower's foot underside, on the base's top face.
     pub const FOOT_Z0: f64 = base::Z;
-    /// The tower's foot's top, where the M5 heads seat.
-    pub const FOOT_Z1: f64 = base::Z + 8.;
-    /// The post along X, from its outer face.
-    pub const POST_X0: f64 = -117.;
-    /// The post along X, to its face toward the tube.
-    pub const POST_X1: f64 = -103.;
-    /// The post along Y, from its −Y face.
-    pub const POST_Y0: f64 = -66.;
-    /// The post along Y, to its +Y face.
-    pub const POST_Y1: f64 = -34.;
-    /// The post's top, the arm's seat.
-    pub const TOP_Z: f64 = 76.;
-    /// The arm's thickness.
-    pub const ARM_H: f64 = 10.;
-    /// The arm's two screws down into the post's inserts.
-    pub const ARM_POINTS: [[f64; 2]; 2] = [[-109., -59.], [-109., -41.]];
-    /// The arm's pad on the post, along X from its outer end.
-    pub const PAD_X0: f64 = -117.;
-    /// The pad along X, to its end toward the tube.
-    pub const PAD_X1: f64 = -99.;
-    /// The pad along Y, from its −Y side.
-    pub const PAD_Y0: f64 = -65.;
-    /// The pad along Y, to its +Y side.
-    pub const PAD_Y1: f64 = -35.;
-    /// The leaf spring's centre line along X.
-    pub const BEAM_CENTER_X: f64 = -104.5;
-    /// The leaf spring's thickness, in the plane it bends in.
-    pub const BEAM_T: f64 = 5.;
-    /// The leaf spring's −X face.
-    pub const BEAM_X0: f64 = BEAM_CENTER_X - BEAM_T / 2.;
-    /// The leaf spring's +X face.
-    pub const BEAM_X1: f64 = BEAM_CENTER_X + BEAM_T / 2.;
-    /// The leaf spring along Y, from the pad.
-    pub const BEAM_Y0: f64 = -40.;
-    /// The leaf spring along Y, to its tip past the nose.
-    pub const BEAM_Y1: f64 = 5.;
-    /// The nose's width along Y: the bar from the spring's tip out to the shoe's holder.
-    pub const NOSE_Y: f64 = 10.;
-    /// The round at the spring's roots, where it meets the pad and the nose.
-    pub const SPRING_FILLET_R: f64 = 2.;
-    /// The shoe's face on the tube.
-    pub const SHOE_FRONT_X: f64 = -62.5;
-    /// The bar's nominal thickness, the shoe's depth along X.
+    /// The M5 head seat height inside the foot, matching the motor tower's screw engagement.
+    pub const M5_SEAT_Z: f64 = FOOT_Z0 + 8. - m5::HEAD_DEPTH;
+    /// The vertical driver access well for the two M5 base screws.
+    pub const M5_WELL_D: f64 = m5::HEAD_D + 0.2;
+    /// The lower column's front face along `r`, clearing the turntable platter and tube adjusters.
+    pub const COL_R0: f64 = 98.5;
+    /// The lower column's rear face along `r`, staying inside the base's −X edge.
+    pub const COL_R1: f64 = 123.5;
+    /// The open top deck of the lower column above the two M5 stations and the base of the 45°
+    /// front gusset (above the rotating M3 tube adjusters).
+    pub const DECK_Z: f64 = 68.5;
+
+    /// The brush box's front face along `r`, leaving retract clearance behind the shoe holder.
+    pub const BOX_R0: f64 = 77.;
+    /// The brush box's rear outer face along `r`, clear in front of the inner M5 driver well while
+    /// keeping a 3.0 mm solid wall behind the 2.0 mm rear spring sockets.
+    pub const BOX_R1: f64 = 101.;
+    /// The brush box's bottom face: meets the 45° gusset rising from `(COL_R0, DECK_Z)` flush at
+    /// `BOX_R0`.
+    pub const BOX_Z0: f64 = DECK_Z + (COL_R0 - BOX_R0);
+    /// The brush box's top face.
+    pub const BOX_Z1: f64 = BOX_Z0 + 50.;
+
+    /// The dovetail guide channel's walls and open `+t` retention slot inside the brush box.
+    pub const CH_WALL_Z: f64 = 5.;
+    pub const CH_Z0: f64 = BOX_Z0 + CH_WALL_Z;
+    pub const CH_Z1: f64 = BOX_Z1 - CH_WALL_Z;
+    /// Channel mid-height along Z, shared by the retract screw and the shoe clamp screw.
+    pub const CH_MID_Z: f64 = (CH_Z0 + CH_Z1) / 2.;
+    /// The channel's floor on the `-t` side (printed flat on the bed).
+    pub const CH_T0: f64 = -12.5;
+    /// Where the channel's 45° inward dovetail lips begin along `t`.
+    pub const DOVETAIL_T0: f64 = 2.5;
+    /// Run and rise of each 45° dovetail lip.
+    pub const DOVETAIL_BEVEL: f64 = 7.;
+    /// Where the dovetail lips finish narrowing into the open `+t` window.
+    pub const DOVETAIL_T1: f64 = DOVETAIL_T0 + DOVETAIL_BEVEL;
+    /// The channel's rear stop wall inner face along `r`.
+    pub const CH_R1: f64 = 96.;
+
+    /// Running clearance on every mating face of the printed PET-GF dovetail slide.
+    pub const SLIDE_CLEARANCE: f64 = 0.3;
+    /// The slider carriage's bottom and top faces along `z` (bottom face prints flat on the bed).
+    pub const SLIDER_Z0: f64 = CH_Z0 + SLIDE_CLEARANCE;
+    pub const SLIDER_Z1: f64 = CH_Z1 - SLIDE_CLEARANCE;
+    /// The slider's `-t` face and dovetail shoulder along `t`.
+    pub const SLIDER_T0: f64 = CH_T0 + SLIDE_CLEARANCE;
+    pub const SLIDER_DOVETAIL_T0: f64 = DOVETAIL_T0 + SLIDE_CLEARANCE - SLIDE_CLEARANCE * SQRT_2;
+    pub const SLIDER_DOVETAIL_T1: f64 = SLIDER_DOVETAIL_T0 + DOVETAIL_BEVEL;
+    /// The slider's rear face along `r` at nominal working contact (leaving 4.5 mm retract stroke
+    /// to `CH_R1`).
+    pub const SLIDER_R1: f64 = 91.5;
+
+    /// The two uxcell 6 mm OD × 30 mm free-length stainless compression springs, stacked vertically
+    /// inside the slider and backed by the tower's rear spring-stop wall.
+    pub const SPRING_OD: f64 = 6.;
+    pub const SPRING_BORE_D: f64 = 7.;
+    pub const SPRING_T: f64 = -4.;
+    pub const SPRING_Z_OFFSETS: [f64; 2] = [-11., 11.];
+    /// Front spring seat inside the slider body (`21.0 mm` nominal working length = `9.0 mm`
+    /// preload compression from the 30 mm free length).
+    pub const SPRING_FRONT_R: f64 = 77.;
+    /// Rear spring locating pocket depth into the tower's rear wall.
+    pub const SPRING_REAR_SOCKET_DEPTH: f64 = 2.;
+    pub const SPRING_REAR_R: f64 = CH_R1 + SPRING_REAR_SOCKET_DEPTH;
+
+    /// The rear M3 × 20 captive stop and retract screw passing through the tower's back wall into
+    /// an M3 heat-set insert centred between the two springs on the slider's back face.
+    pub const RETRACT_BORE_D: f64 = 3.6;
+    pub const RETRACT_INSERT_DEPTH: f64 = m3::INSERT_DEPTH;
+    /// Deep clearance bore past the slider's M3 insert (2.8 mm solid wall behind the shoe) so
+    /// tightening an M3 × 20 pulls the shoe a full 4.5 mm clear of the tube without bottoming.
+    pub const RETRACT_CLEARANCE_END_R: f64 = 72.3;
+
+    /// The existing 6 × 25 × 50 mm C110 copper shoe, seated in the slider's front pocket with its
+    /// broad factory face tangent to the 5-inch tube at nominal working position.
+    pub const SHOE_FRONT_R: f64 = tube::OD / 2.;
     pub const SHOE_T: f64 = 6.;
-    /// The shoe's back face, seated on the holder's back wall.
-    pub const SHOE_BACK_X: f64 = SHOE_FRONT_X - SHOE_T;
-    /// The shoe's width along Y: one crosscut from the bar.
-    pub const SHOE_Y: f64 = 25.;
-    /// The room either side of the shoe in its holder.
-    pub const SHOE_SIDE_CLEARANCE: f64 = 0.4;
-    /// The shoe's height: the bar's mill width, stood vertical.
+    pub const SHOE_BACK_R: f64 = SHOE_FRONT_R + SHOE_T;
+    pub const SHOE_WIDTH: f64 = 25.;
     pub const SHOE_Z: f64 = 50.;
-    /// The shelf under the shoe.
-    pub const HOLDER_SHELF_H: f64 = 3.;
-    /// The shoe's underside, on the shelf.
-    pub const SHOE_Z0: f64 = TOP_Z + HOLDER_SHELF_H;
-    /// The holder's height up the shoe.
-    pub const HOLDER_H: f64 = 12.;
-    /// The holder's back wall.
-    pub const HOLDER_BACK_T: f64 = 3.;
-    /// The back wall's face the loaded tube seats the shoe's back on.
-    pub const HOLDER_BACK_FACE_X: f64 = SHOE_BACK_X;
-    /// The holder's jaws' ends toward the tube.
-    pub const HOLDER_FRONT_X: f64 = -64.;
-    /// The fixed jaw's thickness.
-    pub const HOLDER_SIDE_T: f64 = 3.;
-    /// The clamp jaw's thickness, which takes the clamp screw's insert.
-    pub const HOLDER_CLAMP_T: f64 = 11.;
-    /// The shelf's outer end, under the back wall.
-    pub const HOLDER_SHELF_X0: f64 = HOLDER_BACK_FACE_X - HOLDER_BACK_T;
-    /// The clamp jaw's inner face, on −Y.
-    pub const HOLDER_CLAMP_INNER_Y: f64 = -(SHOE_Y / 2. + SHOE_SIDE_CLEARANCE);
-    /// The clamp jaw's outer face.
-    pub const HOLDER_CLAMP_OUTER_Y: f64 = HOLDER_CLAMP_INNER_Y - HOLDER_CLAMP_T;
-    /// The fixed jaw's inner face, on +Y.
-    pub const HOLDER_FIXED_INNER_Y: f64 = SHOE_Y / 2. + SHOE_SIDE_CLEARANCE;
-    /// The fixed jaw's outer face.
-    pub const HOLDER_FIXED_OUTER_Y: f64 = HOLDER_FIXED_INNER_Y + HOLDER_SIDE_T;
-    /// The clamp screw's shank bore through the clamp jaw.
+    pub const SHOE_SIDE_CLEARANCE: f64 = 0.4;
+    /// The shoe shelf's thickness above the slider's bottom bed face.
+    pub const SHOE_SHELF_H: f64 = 3.;
+    pub const SHOE_Z0: f64 = SLIDER_Z0 + SHOE_SHELF_H;
+    /// Front edge of the shoe shelf and fixed `-t` jaw, clearing the rotating tube by 2.0 mm.
+    pub const SHOE_SHELF_FRONT_R: f64 = SHOE_FRONT_R + 2.;
+    /// Rear face of the wide shoe-holder head, leaving 4.5 mm retract stroke to `BOX_R0`.
+    pub const HEAD_R1: f64 = 72.5;
+    /// Fixed `-t` jaw bounds.
+    pub const FIXED_JAW_T1: f64 = -(SHOE_WIDTH / 2. + SHOE_SIDE_CLEARANCE);
+    pub const FIXED_JAW_T0: f64 = FIXED_JAW_T1 - 4.;
+    /// Clamping `+t` jaw bounds, taking one regular M3 insert and an M3 × 12 clamp screw that
+    /// locks the copper shoe and pinches the stripped 18 AWG silicone jumper wire against it.
+    pub const CLAMP_JAW_T0: f64 = SHOE_WIDTH / 2. + SHOE_SIDE_CLEARANCE;
+    pub const CLAMP_JAW_T1: f64 = CLAMP_JAW_T0 + 9.5;
+    /// Front face of the `+t` clamp jaw: clears the curved tube OD by 0.82 mm at `CLAMP_JAW_T0`
+    /// while preserving a 2.6 mm solid wall in front of the M3 insert pilot.
+    pub const CLAMP_JAW_FRONT_R: f64 = SHOE_FRONT_R - 0.5;
+    pub const SHOE_CLAMP_R: f64 = 67.6;
+    pub const SHOE_CLAMP_Z: f64 = CH_MID_Z;
     pub const SHOE_CLAMP_SHANK_D: f64 = 3.4;
-    /// The depth of the clamp screw's insert in the jaw's outer face.
-    pub const SHOE_CLAMP_INSERT_DEPTH: f64 = super::m3::INSERT_DEPTH;
-    /// The clamp screw's axis along X: on the shoe's middle.
-    pub const SHOE_CLAMP_X: f64 = SHOE_FRONT_X - SHOE_T / 2.;
-    /// The clamp screw's axis height: the holder's middle.
-    pub const SHOE_CLAMP_Z: f64 = SHOE_Z0 + HOLDER_H / 2.;
-    /// The roof over the clamp screw's sideways bores, from the vertical, so they print without
-    /// support.
-    pub const TEARDROP_ROOF_ANGLE: f64 = 36.;
-    /// The arm's screws' shank bore.
-    pub const ARM_SHANK_D: f64 = 3.4;
-    /// The depth of the post's inserts under the arm's screws.
-    pub const ARM_INSERT_DEPTH: f64 = super::m3::INSERT_DEPTH;
+    pub const SHOE_CLAMP_INSERT_DEPTH: f64 = m3::INSERT_DEPTH;
+
+    /// Stationary rear copper clamp tab pocket behind the tower column, where the X1 Pro red
+    /// alligator work clamp bites far away from the tube and puts zero load on the sliding brush.
+    /// The pocket is topped with a 45° V-roof along `+t` so it prints support-free with zero flat
+    /// ceiling; an M3 × 20 clamp screw locks the copper tab and jumper against the `-t` wall.
+    pub const TAB_LUG_R1: f64 = 135.;
+    pub const TAB_LUG_Z0: f64 = 48.;
+    pub const TAB_POCKET_R0: f64 = 125.;
+    pub const TAB_POCKET_R1: f64 = 131.6;
+    pub const TAB_POCKET_T0: f64 = -16.2;
+    pub const TAB_POCKET_T1: f64 = TAB_POCKET_T0 + SHOE_WIDTH + 2. * SHOE_SIDE_CLEARANCE;
+    pub const TAB_POCKET_ROOF_H: f64 = (TAB_POCKET_R1 - TAB_POCKET_R0) / 2.;
+    pub const TAB_POCKET_Z0: f64 = 52.;
+    pub const TAB_CLAMP_R: f64 = (TAB_POCKET_R0 + TAB_POCKET_R1) / 2.;
+    pub const TAB_CLAMP_Z: f64 = (TAB_POCKET_Z0 + DECK_Z) / 2.;
+    /// Proxy C110 copper tab shown seated in the rear clamp pocket in the assembly model.
+    pub const TAB_STOCK_H: f64 = 45.;
+
+    /// Steep 54° from-horizontal (36° from-vertical) roof angle for horizontal support-free
+    /// teardrop bores.
+    pub const TEARDROP_ROOF_ANGLE: f64 = 54.;
 }
