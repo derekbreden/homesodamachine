@@ -930,7 +930,7 @@
     "hardware/refrigeration-guide/refrigeration-guide.pdf": "f01080604bfac658dcb0df70e4c5ccde410a7ea743165a7d942fdd8346917a5b",
     "hardware/tube-insertion-guide/tube-insertion-guide.pdf": "f3a8b71c321e4c8fc361be8fa8a0e0454e156c6dd1fe45a70db50058a9925144",
     "hardware/water-inlet-jet-guide/water-inlet-jet-guide.pdf": "62ad760f880f62e892482e4d04f66354441f305e9246d9a4ca3102f815e8a4aa",
-    "hardware/weld-rotator-guide/weld-rotator-guide.pdf": "466bff82b6cd6b023c36e980a6f7cffed76bb055c0c83e86f9266ea543bf846e",
+    "hardware/weld-rotator-guide/weld-rotator-guide.pdf": "095a8cc1e613792771bd8be44e8446e2be268fff64775f42b05f669931c0b87d",
     "hardware/wiring/enclosure-wiring.step": "a81163b2009bde773cec3bdbb6861758108497bb815998efca1b0b019d652031",
     "hardware/wiring/enclosure-wiring.step.mesh": "48d077fd9e5662505ece1b6fbf4a3106fc8a1cbda19321c9a38ce51a9560d8c3"
   },
@@ -1574,7 +1574,7 @@
       "hardware/refrigeration-guide/refrigeration-guide.pdf": "f01080604bfac658dcb0df70e4c5ccde410a7ea743165a7d942fdd8346917a5b",
       "hardware/tube-insertion-guide/tube-insertion-guide.pdf": "f3a8b71c321e4c8fc361be8fa8a0e0454e156c6dd1fe45a70db50058a9925144",
       "hardware/water-inlet-jet-guide/water-inlet-jet-guide.pdf": "62ad760f880f62e892482e4d04f66354441f305e9246d9a4ca3102f815e8a4aa",
-      "hardware/weld-rotator-guide/weld-rotator-guide.pdf": "466bff82b6cd6b023c36e980a6f7cffed76bb055c0c83e86f9266ea543bf846e"
+      "hardware/weld-rotator-guide/weld-rotator-guide.pdf": "095a8cc1e613792771bd8be44e8446e2be268fff64775f42b05f669931c0b87d"
     },
     "sidecars": {}
   },
@@ -4603,7 +4603,7 @@
     "hardware/refrigeration-guide/refrigeration-guide.pdf": 1795900257.797239,
     "hardware/tube-insertion-guide/tube-insertion-guide.pdf": 1795765666.951245,
     "hardware/water-inlet-jet-guide/water-inlet-jet-guide.pdf": 1795765666.951245,
-    "hardware/weld-rotator-guide/weld-rotator-guide.pdf": 1795765666.951245,
+    "hardware/weld-rotator-guide/weld-rotator-guide.pdf": 1796269341.776774,
     "hardware/wiring/enclosure-wiring.step": 1793955212,
     "hardware/wiring/enclosure-wiring.step.mesh": 1793955212
   },
