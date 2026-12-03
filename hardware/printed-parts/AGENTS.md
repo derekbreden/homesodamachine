@@ -32,6 +32,13 @@ inspection while Derek can view the attempt, and state what remains under review
 assembly can contain parts from different completed producers; first view does not establish
 print readiness.
 
+When a part is ready to print, give Derek the website Print-view link
+(`https://homesodamachine.com/parts#material:<id>?view=print`) rather than listing local STL paths,
+bed orientation, walls, infill, or support settings in prose — the site's Print tab is how he
+previews a print. Slice and review the plate with [`enclosure-print-prep`](enclosure/trial-preparation/README.md)
+and publish its replay with `node tools/print-plan.mjs --material <id>` (passing `--all-parts` on a
+multi-part plate) so the link opens the current toolpath replay and emitted settings.
+
 The pump retainer's standalone files carry one printable clamp. Its seated model places
 independent copies and their purchased hardware in the assemblies and named views. Select the
 assembly producer when changing their installation; the publisher retains the installed bodies.

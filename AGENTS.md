@@ -54,3 +54,8 @@ Use [`tools/run`](tools/hsm/run-slots/README.md) for Cargo, slicing and renderin
 
 Look in the repo before asking Derek for information. Use only this Mac when
 you need his Chrome.
+
+When a response links to the part(s) in question on `homesodamachine.com` (3D model, Print view,
+material page, or pick link), set those website links off in a visually distinct block (such as a
+standalone blockquote at the top of the reply, separated from prose and local file links) so Derek
+can spot them immediately while scanning.
