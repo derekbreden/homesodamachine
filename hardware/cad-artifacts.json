@@ -6308,9 +6308,8 @@
       "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-assembly.step": {
-      "commit": "beced0f9275941826f71e526b65c82d752401153",
-      "inputs": "144e41c2b6f63e3fa0b0cbb0bd855e8ed0b9369d0454ee802276ee09573b2fa2",
-      "unproven": true
+      "commit": "645e7849d465b3d7c75cbc15c4dd115ddd35d343",
+      "inputs": "144e41c2b6f63e3fa0b0cbb0bd855e8ed0b9369d0454ee802276ee09573b2fa2"
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-assembly.step.mesh": {
       "commit": "1a5f6b3b85834ea4bbe178ca043f448bc77ac762",
@@ -6363,9 +6362,8 @@
       "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.step": {
-      "commit": "beced0f9275941826f71e526b65c82d752401153",
-      "inputs": "144e41c2b6f63e3fa0b0cbb0bd855e8ed0b9369d0454ee802276ee09573b2fa2",
-      "unproven": true
+      "commit": "645e7849d465b3d7c75cbc15c4dd115ddd35d343",
+      "inputs": "144e41c2b6f63e3fa0b0cbb0bd855e8ed0b9369d0454ee802276ee09573b2fa2"
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.step.mesh": {
       "commit": "1a5f6b3b85834ea4bbe178ca043f448bc77ac762",
@@ -6373,9 +6371,8 @@
       "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.stl": {
-      "commit": "beced0f9275941826f71e526b65c82d752401153",
-      "inputs": "144e41c2b6f63e3fa0b0cbb0bd855e8ed0b9369d0454ee802276ee09573b2fa2",
-      "unproven": true
+      "commit": "645e7849d465b3d7c75cbc15c4dd115ddd35d343",
+      "inputs": "144e41c2b6f63e3fa0b0cbb0bd855e8ed0b9369d0454ee802276ee09573b2fa2"
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-shoe.step": {
       "commit": "05768b3db38bb4a81372679c52c91157e2fa39a2",
@@ -6388,9 +6385,8 @@
       "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.step": {
-      "commit": "beced0f9275941826f71e526b65c82d752401153",
-      "inputs": "144e41c2b6f63e3fa0b0cbb0bd855e8ed0b9369d0454ee802276ee09573b2fa2",
-      "unproven": true
+      "commit": "645e7849d465b3d7c75cbc15c4dd115ddd35d343",
+      "inputs": "144e41c2b6f63e3fa0b0cbb0bd855e8ed0b9369d0454ee802276ee09573b2fa2"
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.step.mesh": {
       "commit": "1a5f6b3b85834ea4bbe178ca043f448bc77ac762",
@@ -6398,9 +6394,8 @@
       "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.stl": {
-      "commit": "beced0f9275941826f71e526b65c82d752401153",
-      "inputs": "144e41c2b6f63e3fa0b0cbb0bd855e8ed0b9369d0454ee802276ee09573b2fa2",
-      "unproven": true
+      "commit": "645e7849d465b3d7c75cbc15c4dd115ddd35d343",
+      "inputs": "144e41c2b6f63e3fa0b0cbb0bd855e8ed0b9369d0454ee802276ee09573b2fa2"
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-motor-carriage.step": {
       "commit": "50ef4464c3062ffb12550f5ef8584e16d2436a69",
