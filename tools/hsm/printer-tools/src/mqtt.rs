@@ -300,6 +300,72 @@ impl Connection {
             self.printer.name
         )
     }
+    pub fn xcam_control(
+        &mut self,
+        module_name: &str,
+        enabled: bool,
+        sensitivity: Option<&str>,
+    ) -> Result<()> {
+        while self.next(Duration::ZERO)?.is_some() {}
+        let mut body = json!({
+            "module_name": module_name,
+            "control": enabled,
+            "enable": enabled,
+            "print_halt": true,
+        });
+        if let Some(level) = sensitivity {
+            body["halt_print_sensitivity"] = json!(level);
+        }
+        let sequence = self.send("xcam", "xcam_control_set", body)?;
+        let deadline = Instant::now() + Duration::from_millis(600);
+        while Instant::now() < deadline {
+            if let Some(message) = self.next(deadline.saturating_duration_since(Instant::now()))? {
+                if message["xcam"]["sequence_id"] == sequence
+                    && message["xcam"].get("result").is_some()
+                {
+                    if !message["xcam"]["result"]
+                        .as_str()
+                        .is_some_and(|s| s.eq_ignore_ascii_case("success"))
+                    {
+                        bail!(
+                            "{}: xcam command rejected for {module_name}: result={}, reason={}, err_code={}",
+                            self.printer.name,
+                            message["xcam"]["result"],
+                            message["xcam"]["reason"],
+                            message["xcam"]["err_code"]
+                        )
+                    }
+                    break;
+                }
+            }
+        }
+        Ok(())
+    }
+    pub fn verify_full_throttle(&mut self) -> Result<Value> {
+        let deadline = Instant::now() + self.timeout;
+        while Instant::now() < deadline {
+            self.send("pushing", "pushall", json!({"version":1,"push_target":1}))?;
+            let wait = Duration::from_secs(2).min(deadline.saturating_duration_since(Instant::now()));
+            let poll_until = Instant::now() + wait;
+            while Instant::now() < poll_until {
+                if let Some(message) =
+                    self.next(poll_until.saturating_duration_since(Instant::now()))?
+                {
+                    if message["print"].get("xcam").is_some()
+                        && crate::ai::not_at_full_throttle(&self.state["print"]).is_empty()
+                    {
+                        return Ok(self.state["print"].clone());
+                    }
+                }
+            }
+        }
+        let remaining = crate::ai::not_at_full_throttle(&self.state["print"]);
+        bail!(
+            "{}: AI monitoring did not reach full throttle ({})",
+            self.printer.name,
+            remaining.join(", ")
+        )
+    }
 }
 impl Drop for Connection {
     fn drop(&mut self) {

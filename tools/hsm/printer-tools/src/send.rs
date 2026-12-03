@@ -115,13 +115,24 @@ pub fn run(root: &Path, args: &mut Args, background: bool) -> Result<()> {
         before["gcode_state"],
         state::text(&before["job_id"])
     );
+    let degraded_ai = crate::ai::not_at_full_throttle(&before);
+    if !degraded_ai.is_empty() {
+        println!(
+            "AI monitoring warning ({}): {}",
+            options.printer,
+            degraded_ai.join(", ")
+        );
+    }
     let result = if background {
         crate::ax::send(root, &cache, &options, &details, &imported, &mut watch)?
     } else {
         foreground(root, &cache, &options, &details, &imported, &mut watch)?
     };
     if let Some(result) = result {
-        let receipt = json!({"printer":options.printer,"observed_at":crate::now(),"archive":details,"printer_task_id":state::text(&result["job_id"]),"gcode_state":result["gcode_state"],"subtask_name":result["subtask_name"],"print_error":result["print_error"],"hms":result["hms"],"layer_num":result["layer_num"],"total_layer_num":result["total_layer_num"],"mc_remaining_time":result["mc_remaining_time"]});
+        let mut receipt = json!({"printer":options.printer,"observed_at":crate::now(),"archive":details,"printer_task_id":state::text(&result["job_id"]),"gcode_state":result["gcode_state"],"subtask_name":result["subtask_name"],"print_error":result["print_error"],"hms":result["hms"],"layer_num":result["layer_num"],"total_layer_num":result["total_layer_num"],"mc_remaining_time":result["mc_remaining_time"]});
+        if let Some(ai_monitoring) = crate::ai::decode(&result) {
+            receipt["ai_monitoring"] = ai_monitoring;
+        }
         let path = cache.join(format!(
             "{}-{}-launch.json",
             options.printer,

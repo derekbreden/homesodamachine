@@ -1,4 +1,5 @@
 //! Optional native printer commands preserve reviewed toolpaths and verify explicit LAN/application actions.
+mod ai;
 mod archive;
 mod ax;
 mod camera;
@@ -40,7 +41,7 @@ fn run() -> Result<()> {
         errors: Vec::new(),
     };
     if args.flag("--help") || args.flag("-h") {
-        println!("hsm-printer [--root CHECKOUT] COMMAND [OPTIONS]\nCommands: status [all|PRINTER], camera [all|PRINTER] [on|off], recordings [all|PRINTER] [--archive-dir DIR] [--limit COUNT], light PRINTER on|off [--node NODE], print ARCHIVE PRINTER, send ARCHIVE PRINTER, archive SOURCE DESTINATION, purge-archive [--output PATH], gc, picker-check\nprint holds Bambu Connect in front; send uses background accessibility with the visible external-spool picker. Both accept --dry-run, --attempts, --accept-timeout and --timelapse. camera reads or sets automatic print-process recording; recordings archives compact elapsed-time camera playback. gc preserves the timelapse retention flags. No command runs on the normal build path.");
+        println!("hsm-printer [--root CHECKOUT] COMMAND [OPTIONS]\nCommands: status [all|PRINTER], ai [all|PRINTER] [high], camera [all|PRINTER] [on|off], recordings [all|PRINTER] [--archive-dir DIR] [--limit COUNT], light PRINTER on|off [--node NODE], print ARCHIVE PRINTER, send ARCHIVE PRINTER, archive SOURCE DESTINATION, purge-archive [--output PATH], gc, picker-check\nprint holds Bambu Connect in front; send uses background accessibility with the visible external-spool picker. Both accept --dry-run, --attempts, --accept-timeout and --timelapse. ai reads decoded AI monitoring settings or sets every supported monitor to on/high. camera reads or sets automatic print-process recording; recordings archives compact elapsed-time camera playback. gc preserves the timelapse retention flags. No command runs on the normal build path.");
         return Ok(());
     }
     let requested_root = args.option("--root").map(PathBuf::from);
@@ -53,6 +54,7 @@ fn run() -> Result<()> {
         "print" => send::run(&checkout(requested_root.as_deref())?, &mut args, false),
         "send" => send::run(&checkout(requested_root.as_deref())?, &mut args, true),
         "gc" => gc::run(&mut args),
+        "ai" => ai::run(&mut args),
         "camera" => camera::run(&mut args),
         "recordings" => recordings::run(&checkout(requested_root.as_deref())?, &mut args),
         "purge-archive" => purge::run(&checkout(requested_root.as_deref())?, &mut args),
@@ -177,6 +179,9 @@ fn summary(printer: &config::Printer, timeout: Duration) -> Result<Value> {
             .iter()
             .map(|n| json!({"id":n["id"],"type":n["type"],"diameter":n["diameter"],"sn":n["sn"]}))
             .collect::<Vec<_>>());
+    }
+    if let Some(ai_monitoring) = ai::decode(&status) {
+        result["ai_monitoring"] = ai_monitoring;
     }
     Ok(result)
 }

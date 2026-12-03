@@ -1,7 +1,16 @@
 # Printer tools
 
-`hsm-printer` runs the optional printer status, light, camera recording, Bambu
-Connect send, print-only archive and timelapse-retention commands in Rust.
+`hsm-printer` runs the optional printer status, AI monitoring, light, camera
+recording, Bambu Connect send, print-only archive and timelapse-retention
+commands in Rust.
+
+`status` decodes each printer's `xcam.cfg` and `cfg` AI monitoring flags into
+`ai_monitoring` alongside job, temperature, nozzle and external-spool telemetry.
+`ai [all|PRINTER]` reads those flags; `ai [all|PRINTER] high` enables every
+supported AI monitor at `high` sensitivity over LAN MQTT (`xcam_control_set`)
+and verifies the reported bitmask from a fresh `pushall` report. `print` and
+`send` warn in preflight output when any supported AI monitor is off or below
+`high` and record `ai_monitoring` in the launch receipt.
 
 `camera` reads or explicitly sets automatic print-process recording and verifies
 the reported setting. `recordings` makes compact, elapsed-time chamber-camera
@@ -30,10 +39,11 @@ stdin configuration, never process arguments.
 Directory flushes open metadata only so cloud-offloaded archives stay offloaded.
 
 Printer names and credentials come from the existing Bambu Studio configuration
-and private timelapse runner. They are not stored in the checkout. `status` and
-`camera` without a mode are read-only; `light`, `camera on|off`, `recordings`,
-`print`, `send`, and `gc --apply` perform their named explicit
-actions. These commands are outside the normal build.
+and private timelapse runner. They are not stored in the checkout. `status`,
+`ai` without a mode and `camera` without a mode are read-only; `ai high`,
+`light`, `camera on|off`, `recordings`, `print`, `send`, and `gc --apply`
+perform their named explicit actions. These commands are outside the normal
+build.
 
 `picker-check` renders synthetic popovers and calls native Vision OCR without
 opening Bambu Connect or contacting a printer. Rust fixture tests exercise

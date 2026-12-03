@@ -26,6 +26,49 @@ Chamber illumination supports the printer's camera-based detection during a prin
 [Print-process recordings](bambu-recordings.md) covers automatic chamber video
 and compact playback archived in iCloud Drive.
 
+## AI monitoring
+
+Both H2Cs keep every supported AI camera monitor **on at `high` sensitivity**:
+spaghetti detection (`spaghetti_detector`), nozzle clumping (`clump_detector`),
+air printing (`airprint_detector`), purge chute pile-up (`pileup_detector`),
+first-layer inspection (`first_layer_inspector`), build-plate marker detection
+(`buildplate_marker_detector`) and build-plate alignment (`plate_offset_switch`).
+
+```sh
+hsm-printer ai
+hsm-printer ai Mark2 high
+hsm-printer ai all high
+```
+
+`hsm-printer status` and `hsm-printer ai` decode `xcam.cfg`, `cfg`, `fun` and
+`fun2` from LAN MQTT telemetry into `ai_monitoring`, including `full_throttle`
+and `not_at_full_throttle`. `hsm-printer ai <printer> high` sets every supported
+monitor to on / `high` via `xcam_control_set` and verifies the updated bitmask
+from a fresh `pushall` report. `hsm-printer send` and `hsm-printer print` print
+a preflight warning whenever any supported monitor is off or below `high`, and
+record `ai_monitoring` in the launch receipt.
+
+Treat every AI firing as a diagnostic signal, never an annoyance to silence:
+
+1. **Do not lower sensitivity or switch a detector off** when an alert fires and
+   the plate looks fine at a glance. Keep every monitor at on / `high`.
+2. **Capture the evidence while paused:** record the alert type, layer number
+   and HMS/error state from `hsm-printer status`, take a close photo of the
+   nozzle tip and suspect area if paused, and pull the corresponding `/ipcam`
+   segment (1 fps compact playback in `Bambu-recordings`, full 30 fps segment
+   on the printer under `/ipcam`).
+3. **Diagnose what the camera saw and fix the cause:** separate an early
+   physical failure (edge lift, curling beads on the nozzle, ooze on arrival,
+   wobbling support tips, unseasoned or contaminated plate zone) from a
+   repeatable visual trigger (glare on dark PET-GF, seam wisps, support
+   geometry) and resolve it in the slice, plate preparation, chamber lighting
+   or part geometry.
+
+The [Mark 1 job 1514896109 failure record](../hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-02-production-accessories-full-coupon8-mark1/physical-result.json)
+records a first-layer front-row detachment that climbed onto the left hotend
+while `clump_detector` was off and `spaghetti_detector` was on `low`, damaging
+Mark 1's left hotend heating assembly.
+
 ## Maintenance
 
 The [H2C maintenance log](bambu-maintenance.md) records completed service on
@@ -43,7 +86,8 @@ under **XYZ Axis Cleaning** and **Lead Screws Lubrication**. Each has a
 
 Derek's request to start a print on a printer confirms that its bed is clear.
 Proceed without a separate bed-clear question. Check the printer's current job,
-material and nozzle mapping, print errors, and shared-circuit startup spacing.
+material and nozzle mapping, print errors, AI monitoring state, and
+shared-circuit startup spacing.
 
 `status` reports the job state and task number (`job_id`) and, for each machine, its two
 external spools and every nozzle it knows.
