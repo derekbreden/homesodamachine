@@ -1,0 +1,105 @@
+{
+  "purpose": "Records physical bench observations from Canon EOS R50 V clips C045, C046 and C047 covering the assembled weld rotator's copper work contact, the received carbonator endcap-to-tube seam clearance, and the XLaserlab X1 Pro AS-12 nozzle and wire-feed alignment at the recessed corner joint.",
+  "reported_date": "2026-12-02",
+  "reported_by": "Derek",
+  "units": "mm",
+  "observations": {
+    "copper_work_contact": {
+      "materials": [
+        "HSM-0120",
+        "HSM-0121",
+        "HSM-0127"
+      ],
+      "outcome": "FAILED_CONTACT_CLAMP_PULL_AND_LOW_PRELOAD",
+      "original_quote": "So, we don't have great contact between the copper and the tube when this guy is clipped. When you unclip it, I mean we kind of almost do, but you can see it's not really holding it very closely there at all. Just a little bit of pressure is all it takes for it to come undone.",
+      "findings": [
+        "With the XLaserlab X1 Pro red work-lead alligator clamp attached to the upper exposed end of the 6 x 25 x 50 mm C110 shoe (HSM-0127), clamp weight and cable leverage twist and pull the cantilevered 5 x 10 mm PET-GF leaf spring (HSM-0121) outward (-X), opening a visible ~1-2 mm daylight gap along the entire copper-to-tube interface.",
+        "The red alligator clamp jaw and insulated sleeve sit directly alongside the 6 mm copper bar close to the 316L tube wall, creating mechanical jaw proximity and out-of-plane pulling torque above the leaf spring's midplane.",
+        "With the work clamp removed, the copper shoe barely touches near the bottom of its face, leans slightly away toward the top, and separates cleanly by ~1-2 mm under a light fingertip touch on the arm; the nominal 1.0 mm cantilever preload does not supply dependable contact force.",
+        "Visual context only (not an affirmative fit acceptance): the printed weld-rotator base, ball cage with 36 PP balls, turntable with 550-5M-15 belt, tube nest, motor tower/stepper assembly, ground tower, ground arm and copper shoe are assembled on the bench with the 5-inch 316L tube seated in the nest."
+      ],
+      "source_video": {
+        "camera_path": "/ccapi/ver140/contents/card1/XFVC/REEL_0001/A_0001C045A261202_1922003A_CANON.MP4",
+        "archive_path": "~/Canon-R50V/2026-12-02/A_0001C045A261202_1922003A_CANON.MP4",
+        "filename": "A_0001C045A261202_1922003A_CANON.MP4",
+        "bytes": 111429521,
+        "sha256": "f39b171f98ee571b92ab4bd5ded41e41633fb47d3a235de3170190e1550a9bfe",
+        "duration_seconds": 24.82
+      }
+    },
+    "endcap_to_tube_seam": {
+      "materials": [
+        "HSM-0004",
+        "HSM-0567"
+      ],
+      "scope": "Feeler-gauge check of the radial seam between a tapped SendCutSend 1/4-inch 316L circular end plate (endcap-circular-2hole.dxf) seated recessed inside the OnlineMetals #12498 5-inch OD x 0.065-inch wall 316L welded tube standing on the weld rotator.",
+      "original_quote": "Alright, and here we will take a look at the seams on these guys. So we've got a zero point something there, and that one fits. And whatever the next one down is, or next one up is here, that one, also fits one spot there. Yep, that one fits too. So what was it, one more up from that? That one. Yeah, that one kind of barely fits, and then the one up from that for sure, the 025, that one surely doesn't. Yeah, we can't get that guy in there at all. That's as good as it gets. So that'll give you some sense of size for that.",
+      "feeler_gauge_series": [
+        {
+          "timestamp_s": 11,
+          "blade_in": 0.02,
+          "blade_mm": 0.5,
+          "result": "fits"
+        },
+        {
+          "timestamp_s": 28,
+          "blade_in": 0.022,
+          "blade_mm": 0.55,
+          "result": "fits_at_widest_spot"
+        },
+        {
+          "timestamp_s": 46,
+          "blade_in": 0.024,
+          "blade_mm": 0.6,
+          "result": "barely_fits_at_widest_spot"
+        },
+        {
+          "timestamp_s": 61,
+          "blade_in": 0.025,
+          "blade_mm": 0.63,
+          "result": "does_not_fit"
+        }
+      ],
+      "measured_max_one_sided_gap_mm": 0.6,
+      "measured_max_one_sided_gap_in": 0.024,
+      "go_no_go_bounds_mm": [
+        0.6,
+        0.63
+      ],
+      "nominal_modeled_diametral_clearance_mm": 0.254,
+      "nominal_modeled_diametral_clearance_in": 0.01,
+      "findings": [
+        "With the end plate shifted against one side of the tube bore (near-zero gap on the opposite arc), maximum radial seam gap is 0.60 mm (0.024 in) barely fitting and < 0.63 mm (0.025 in) no-go — approximately 0.30 mm (0.012 in) radial clearance if centered, about 2.4x the nominal 0.010 in diametral slip in hardware/cut-parts/carbonation/endcaps-circular/numbers.rs.",
+        "Both 1/4-inch NPT port holes are tapped cleanly and the longitudinal internal weld seam of the 5-inch welded 316L tube is visible at the upper bore rim.",
+        "Background shows the DM542T stepper driver, ESP32/ULN2803A bench wiring, welding helmet, and X1 Pro laser head staged beside the rotator."
+      ],
+      "source_video": {
+        "camera_path": "/ccapi/ver140/contents/card1/XFVC/REEL_0001/A_0001C046A261202_195452DE_CANON.MP4",
+        "archive_path": "~/Canon-R50V/2026-12-02/A_0001C046A261202_195452DE_CANON.MP4",
+        "filename": "A_0001C046A261202_195452DE_CANON.MP4",
+        "bytes": 347652945,
+        "sha256": "54e18d836d5499f5dcda3a3e93da5511ef44ab5877be8caf8facf3c82d3c1fd8",
+        "duration_seconds": 77.88
+      }
+    },
+    "x1_pro_nozzle_and_wire_alignment": {
+      "scope": "Bench close-up of the XLaserlab X1 Pro gun tip, copper wire-feed nozzle, underside brass wire guide, ER316L filler wire and red aiming laser aligned into the recessed 1/4-inch carbonator endcap corner fillet.",
+      "original_quote": "Alright, and then just to give you a sense of what we're dealing with here as far as the tip of our laser welder and our nozzle feed and stuff here, and how it lines up. So you can see the dot is not precisely where it, rather the wires fed out too far, but I fed it out further just so that I could get more light in there for you to see in this angle right now, but normally that wire feed would be just a tad bit shorter there for everything we got going on.",
+      "observed_nozzle_marking": "AS-12",
+      "findings": [
+        "The X1 Pro gun is fitted with a tapered copper wire-feed nozzle engraved 'AS-12', featuring an underside notched wire exit channel fed from a threaded brass wire-guide tube mounted directly below the barrel.",
+        "The coaxial red aiming laser dot intersects the filler wire just past the copper nozzle tip; in the close-up frames (t=25-27 s) Derek intentionally extended wire stickout slightly beyond normal welding length so camera light reached the corner.",
+        "In normal wire-stickout alignment (t=44-46 s), the AS-12 copper tip works near-contact (roughly 2-5 mm standoff from the corner root) at a moderate approach angle from the endcap side rather than the illustrative 16 mm nozzle gap and 60-degree pitch currently stored as unverified proxy parameters in hardware/assembly/weld-position.md and hardware/printed-parts/fixtures/pgfun-positioner/design.json.",
+        "The underside brass wire-guide stud and nut pass low over the endcap face and opposite tube rim during the shallow-to-moderate corner approach and must be accounted for in any future gun-positioner pose calibration."
+      ],
+      "source_video": {
+        "camera_path": "/ccapi/ver140/contents/card1/XFVC/REEL_0001/A_0001C047A261202_200155WX_CANON.MP4",
+        "archive_path": "~/Canon-R50V/2026-12-02/A_0001C047A261202_200155WX_CANON.MP4",
+        "filename": "A_0001C047A261202_200155WX_CANON.MP4",
+        "bytes": 215079613,
+        "sha256": "b02efea4e049126dd422b84f8dad506aedf82f32975b2fc159ca1dc5b5aa3035",
+        "duration_seconds": 48.08
+      }
+    }
+  }
+}

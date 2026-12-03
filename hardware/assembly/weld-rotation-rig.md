@@ -173,6 +173,8 @@ disabled, meter shoe-to-tube continuity through two dry revolutions. Any blink
 fails setup. This contact exists for the welder's conductance interlock; it is
 not a protective-earth connection.
 
+The current cantilevered PET-GF ground arm failed its physical work-contact check in the [2026-12-02 bench record](/hardware/printed-parts/fixtures/weld-rotator/physical-observations-2026-12-02.json) (`C045`): work-clamp weight and cable pull open a visible gap between the shoe and tube, and unclipped preload does not hold contact reliably. A redesign of the ground tower and shoe mechanism is open.
+
 ## Driver, pedal and wiring
 
 Set the DM542T logic selector to **5 V** and use three acquired ULN2803A channels

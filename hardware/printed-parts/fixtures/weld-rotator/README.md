@@ -7,6 +7,7 @@ Printed M5 threaded passages use the shared Ø5.2 mm fit selected in the
 [M5 sample comparison](https://github.com/derekbreden/homesodamachine/blob/6e2695bee227cf6ad5ea6089fb934eba0f8d47ec/hardware/print-tests/m5-seam-bearing/physical-result.json).
 The [native host reading](m5-pass-fit-reading.json) retains its identified M5 passage scope.
 The [fastener reading](fastener-fit-reading.json) binds the current rail access and shoe clearances.
+The [2026-12-02 bench record](physical-observations-2026-12-02.json) logs the physical trial of the current cantilever ground arm failing copper-to-tube contact under work-clamp pull and low preload (`C045`), alongside the received endcap seam feeler-gauge readings (`C046`) and X1 Pro `AS-12` nozzle alignment (`C047`).
 
 PET-GF fixture that stands a 5-inch 316L carbonator tube vertically and turns
 it under the hand-held laser-weld head. The stationary structure is a
