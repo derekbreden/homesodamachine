@@ -657,7 +657,7 @@
     "hardware/printed-parts/fixtures/water-inlet-jet/water-inlet-jet-fixture-loose.step": "08a7d22ff6e635309e5dfecc990566412e24d7db60b860b0d5c9b6d396baa57f",
     "hardware/printed-parts/fixtures/water-inlet-jet/water-inlet-jet-fixture-loose.step.mesh": "96f7458c618c6748ff6ad4fc7762f3e4606bce53a889a07fab6fbe903411a6a2",
     "hardware/printed-parts/fixtures/water-inlet-jet/water-inlet-jet-fixture-loose.stl": "cb72908a0c3588a4b27f30969928007aa7758bd8e0aa79cf43bb8b64b2f614ed",
-    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-assembly.step": "7f0257f2507bfd451f027fb479a208ae133c7831097d81cd082e2ac377421d36",
+    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-assembly.step": "749315d2e81535283a9b61ea3172ab572ecd2e68d34d04d8f1330467e0e0185b",
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-assembly.step.mesh": "ff9a0587733718035f7ad4cd419be8843420970b3a9ef1c0b34acaa7ee4d3b55",
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ball-cage.step": "5ac3b058b8a4b99002702c3d5e3e25c8f00f9750a97e7de89470918d16c6c861",
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ball-cage.step.mesh": "209751334a96e126f5bf15558e171e0ad68d1fc32d04ca1a2f84ae95008e841c",
@@ -668,14 +668,14 @@
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-base.step": "97fb803f0172d45be3b39fd536c9ed668f010b1ba1acfef7ac24fc38a436e74c",
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-base.step.mesh": "1be29fe7679de0b97bf4bc857bf6b7631f084d748751ddb7ab10cb9b1b088521",
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-base.stl": "9af41dc6390bd81e9c95582c54d94d6044171791d94356f92a728b45997787f1",
-    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.step": "25092f5ec426a9d08243b12677e935971a1b59703a38bce12d317c58158aab2e",
+    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.step": "89362d1f20ca8834a22ac668385754cb02570eb4b64ee3d9d7408aca105f5135",
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.step.mesh": "c2da73c2328b98c36bd5cc527d3da066f73c16fa68b1157f75a74b17ff84b5a3",
-    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.stl": "27e5464605c627000b55ced5ef6d4e1476c226a2389990df918b498c40ff2ccd",
-    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-shoe.step": "044183d75e14eb3022eede81228dbdfa247e36cfe3870822e574ddb9c4e7d83b",
+    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.stl": "5f8d6011028756a4926daef1553451e8673e93fcd24a20a25e02280be7fa0c2a",
+    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-shoe.step": "ce051a45d8fe6b65a7c1be30916142535d8b5f9009c3ba725e56e5c7bf323e5c",
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-shoe.step.mesh": "c015bb20217633f21f4583e9e2df8cacbe37bbe42775877a5653cb08bc6bcb7f",
-    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.step": "4d51d5b4701a487be3347d0e1d25a3ee8acd755367b30ab59bef5c90396a94c6",
+    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.step": "70456d2ea23c2c26b3407b7853ecbf0ada4aa8870238d433c4fc535d67d82f9d",
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.step.mesh": "f5ea31216728061af13e9aeec24e6ff93f2a4e113b9d59cb10e8ecf65962f065",
-    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.stl": "d09fd9df4b53096022d375a7d6e883d33bbfb7dea7c2b995490c15ff6679d281",
+    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.stl": "be0578c3d107700e3488eff96967063ffe294c8aa75977ce0a32149945bb060a",
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-motor-carriage.step": "71c1defb5d86d0f76ac72f0af5ab49e5a06a71a0c32801a79f57d74486fb1a8f",
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-motor-carriage.step.mesh": "30b2017726976945bb6c17afae1285348cd9f4e19fd7c944fdfa1118a94e7c4d",
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-motor-carriage.stl": "a63b74b0c35c7b566ae8d10399bb3ba340897364224f14640b199c498274d8a2",
@@ -1424,7 +1424,7 @@
       "hardware/printed-parts/fixtures/water-inlet-jet/water-inlet-jet-fixture-loose.step": "08a7d22ff6e635309e5dfecc990566412e24d7db60b860b0d5c9b6d396baa57f",
       "hardware/printed-parts/fixtures/water-inlet-jet/water-inlet-jet-fixture-loose.step.mesh": "96f7458c618c6748ff6ad4fc7762f3e4606bce53a889a07fab6fbe903411a6a2",
       "hardware/printed-parts/fixtures/water-inlet-jet/water-inlet-jet-fixture-loose.stl": "cb72908a0c3588a4b27f30969928007aa7758bd8e0aa79cf43bb8b64b2f614ed",
-      "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-assembly.step": "7f0257f2507bfd451f027fb479a208ae133c7831097d81cd082e2ac377421d36",
+      "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-assembly.step": "749315d2e81535283a9b61ea3172ab572ecd2e68d34d04d8f1330467e0e0185b",
       "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-assembly.step.mesh": "ff9a0587733718035f7ad4cd419be8843420970b3a9ef1c0b34acaa7ee4d3b55",
       "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ball-cage.step": "5ac3b058b8a4b99002702c3d5e3e25c8f00f9750a97e7de89470918d16c6c861",
       "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ball-cage.step.mesh": "209751334a96e126f5bf15558e171e0ad68d1fc32d04ca1a2f84ae95008e841c",
@@ -1435,14 +1435,14 @@
       "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-base.step": "97fb803f0172d45be3b39fd536c9ed668f010b1ba1acfef7ac24fc38a436e74c",
       "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-base.step.mesh": "1be29fe7679de0b97bf4bc857bf6b7631f084d748751ddb7ab10cb9b1b088521",
       "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-base.stl": "9af41dc6390bd81e9c95582c54d94d6044171791d94356f92a728b45997787f1",
-      "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.step": "25092f5ec426a9d08243b12677e935971a1b59703a38bce12d317c58158aab2e",
+      "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.step": "89362d1f20ca8834a22ac668385754cb02570eb4b64ee3d9d7408aca105f5135",
       "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.step.mesh": "c2da73c2328b98c36bd5cc527d3da066f73c16fa68b1157f75a74b17ff84b5a3",
-      "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.stl": "27e5464605c627000b55ced5ef6d4e1476c226a2389990df918b498c40ff2ccd",
-      "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-shoe.step": "044183d75e14eb3022eede81228dbdfa247e36cfe3870822e574ddb9c4e7d83b",
+      "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.stl": "5f8d6011028756a4926daef1553451e8673e93fcd24a20a25e02280be7fa0c2a",
+      "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-shoe.step": "ce051a45d8fe6b65a7c1be30916142535d8b5f9009c3ba725e56e5c7bf323e5c",
       "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-shoe.step.mesh": "c015bb20217633f21f4583e9e2df8cacbe37bbe42775877a5653cb08bc6bcb7f",
-      "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.step": "4d51d5b4701a487be3347d0e1d25a3ee8acd755367b30ab59bef5c90396a94c6",
+      "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.step": "70456d2ea23c2c26b3407b7853ecbf0ada4aa8870238d433c4fc535d67d82f9d",
       "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.step.mesh": "f5ea31216728061af13e9aeec24e6ff93f2a4e113b9d59cb10e8ecf65962f065",
-      "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.stl": "d09fd9df4b53096022d375a7d6e883d33bbfb7dea7c2b995490c15ff6679d281",
+      "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.stl": "be0578c3d107700e3488eff96967063ffe294c8aa75977ce0a32149945bb060a",
       "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-motor-carriage.step": "71c1defb5d86d0f76ac72f0af5ab49e5a06a71a0c32801a79f57d74486fb1a8f",
       "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-motor-carriage.step.mesh": "30b2017726976945bb6c17afae1285348cd9f4e19fd7c944fdfa1118a94e7c4d",
       "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-motor-carriage.stl": "a63b74b0c35c7b566ae8d10399bb3ba340897364224f14640b199c498274d8a2",
@@ -4330,7 +4330,7 @@
     "hardware/printed-parts/fixtures/water-inlet-jet/water-inlet-jet-fixture-loose.step": 1793652093,
     "hardware/printed-parts/fixtures/water-inlet-jet/water-inlet-jet-fixture-loose.step.mesh": 1794037810,
     "hardware/printed-parts/fixtures/water-inlet-jet/water-inlet-jet-fixture-loose.stl": 1793652093,
-    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-assembly.step": 1796263477.625638,
+    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-assembly.step": 1796266790.449968,
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-assembly.step.mesh": 1796266784.00512,
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ball-cage.step": 1793652093,
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ball-cage.step.mesh": 1796263188.081405,
@@ -4341,14 +4341,14 @@
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-base.step": 1794442189.34567,
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-base.step.mesh": 1796263188.081405,
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-base.stl": 1794442189.34567,
-    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.step": 1796263477.625638,
+    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.step": 1796266790.449968,
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.step.mesh": 1796266784.00512,
-    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.stl": 1796263477.625638,
-    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-shoe.step": 1796262695.021182,
+    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.stl": 1796266790.449968,
+    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-shoe.step": 1796266790.449968,
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-shoe.step.mesh": 1796266784.00512,
-    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.step": 1796263477.625638,
+    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.step": 1796266790.449968,
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.step.mesh": 1796266784.00512,
-    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.stl": 1796263477.625638,
+    "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.stl": 1796266790.449968,
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-motor-carriage.step": 1795020131.409314,
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-motor-carriage.step.mesh": 1796263188.081405,
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-motor-carriage.stl": 1795020131.409314,
@@ -6308,8 +6308,9 @@
       "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-assembly.step": {
-      "commit": "645e7849d465b3d7c75cbc15c4dd115ddd35d343",
-      "inputs": "144e41c2b6f63e3fa0b0cbb0bd855e8ed0b9369d0454ee802276ee09573b2fa2"
+      "commit": "fd24b443b9af218a7bdb91da029643152a838012",
+      "inputs": "b883551b287f8d8d9f242101527ca3350bab3feeeeb9a88f72645d5d0e5dd893",
+      "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-assembly.step.mesh": {
       "commit": "cae6ab363ad5dee4058590057fee95a98b1d0420",
@@ -6362,8 +6363,9 @@
       "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.step": {
-      "commit": "645e7849d465b3d7c75cbc15c4dd115ddd35d343",
-      "inputs": "144e41c2b6f63e3fa0b0cbb0bd855e8ed0b9369d0454ee802276ee09573b2fa2"
+      "commit": "fd24b443b9af218a7bdb91da029643152a838012",
+      "inputs": "b883551b287f8d8d9f242101527ca3350bab3feeeeb9a88f72645d5d0e5dd893",
+      "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.step.mesh": {
       "commit": "cae6ab363ad5dee4058590057fee95a98b1d0420",
@@ -6371,12 +6373,13 @@
       "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.stl": {
-      "commit": "645e7849d465b3d7c75cbc15c4dd115ddd35d343",
-      "inputs": "144e41c2b6f63e3fa0b0cbb0bd855e8ed0b9369d0454ee802276ee09573b2fa2"
+      "commit": "fd24b443b9af218a7bdb91da029643152a838012",
+      "inputs": "b883551b287f8d8d9f242101527ca3350bab3feeeeb9a88f72645d5d0e5dd893",
+      "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-shoe.step": {
-      "commit": "05768b3db38bb4a81372679c52c91157e2fa39a2",
-      "inputs": "9eff206c7908a10293ed0a8e12050818f5be01fa2dec441b798c32fc755ba430",
+      "commit": "fd24b443b9af218a7bdb91da029643152a838012",
+      "inputs": "b883551b287f8d8d9f242101527ca3350bab3feeeeb9a88f72645d5d0e5dd893",
       "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-shoe.step.mesh": {
@@ -6385,8 +6388,9 @@
       "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.step": {
-      "commit": "645e7849d465b3d7c75cbc15c4dd115ddd35d343",
-      "inputs": "144e41c2b6f63e3fa0b0cbb0bd855e8ed0b9369d0454ee802276ee09573b2fa2"
+      "commit": "fd24b443b9af218a7bdb91da029643152a838012",
+      "inputs": "b883551b287f8d8d9f242101527ca3350bab3feeeeb9a88f72645d5d0e5dd893",
+      "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.step.mesh": {
       "commit": "cae6ab363ad5dee4058590057fee95a98b1d0420",
@@ -6394,8 +6398,9 @@
       "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.stl": {
-      "commit": "645e7849d465b3d7c75cbc15c4dd115ddd35d343",
-      "inputs": "144e41c2b6f63e3fa0b0cbb0bd855e8ed0b9369d0454ee802276ee09573b2fa2"
+      "commit": "fd24b443b9af218a7bdb91da029643152a838012",
+      "inputs": "b883551b287f8d8d9f242101527ca3350bab3feeeeb9a88f72645d5d0e5dd893",
+      "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-motor-carriage.step": {
       "commit": "50ef4464c3062ffb12550f5ef8584e16d2436a69",
