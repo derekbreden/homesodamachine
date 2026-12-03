@@ -1,0 +1,110 @@
+{
+  "error_string": "Success.",
+  "export_time": 1361,
+  "layer_height": 0.23999999463558197,
+  "plate_index": 0,
+  "prepare_time": 26,
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "feature_type_times": {
+        "Bottom surface": 313.5820007324219,
+        "Bridge": 1430.8328857421875,
+        "Custom": 303.7412414550781,
+        "Flush": 15.0,
+        "Gap infill": 141.87318420410156,
+        "Inner wall": 3487.04833984375,
+        "Internal solid infill": 1023.5396118164062,
+        "Outer wall": 1144.040771484375,
+        "Overhang wall": 0.01000976376235485,
+        "Sparse infill": 6105.759765625,
+        "Top surface": 230.74264526367188,
+        "Travel": 815.6044311523438,
+        "Undefined": 807.6404418945312
+      },
+      "filament_change_times": 0,
+      "filaments": [
+        {
+          "filament_id": "GFT01",
+          "id": 1,
+          "main_used_g": 125.5133285522461,
+          "total_used_g": 125.5133285522461
+        }
+      ],
+      "generate_support_material_time": 10,
+      "id": 1,
+      "infill_time": 305,
+      "layer_filament_change": 0,
+      "main_predication": 14674.8671875,
+      "make_perimeters_time": 77,
+      "obj_cached_cnt": 0,
+      "objects": [
+        {
+          "bbox": {
+            "depth": 112.0,
+            "height": 40.0,
+            "width": 58.0,
+            "x": 103.25,
+            "y": 104.0,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "weld-rotator-ground-tower",
+          "triangle_count": 3716
+        },
+        {
+          "bbox": {
+            "depth": 39.29999542236328,
+            "height": 39.400001525878906,
+            "width": 28.5,
+            "x": 193.25,
+            "y": 140.35000610351562,
+            "z": 6.054534651411814e-11
+          },
+          "id": 9,
+          "name": "weld-rotator-ground-arm",
+          "triangle_count": 2286
+        },
+        {
+          "bbox": {
+            "depth": 132.0,
+            "height": 3.0799999237060547,
+            "width": 78.0,
+            "x": 93.25,
+            "y": 94.0,
+            "z": -9.5367431640625e-7
+          },
+          "id": 13,
+          "name": "weld-rotator-ground-tower — Full Coupon 8 heavy snap-off perimeter brim",
+          "triangle_count": 3918
+        },
+        {
+          "bbox": {
+            "depth": 59.300048828125,
+            "height": 3.0799999237060547,
+            "width": 48.5,
+            "x": 183.25,
+            "y": 130.3499755859375,
+            "z": -9.536137781651632e-7
+          },
+          "id": 17,
+          "name": "weld-rotator-ground-arm — Full Coupon 8 heavy snap-off perimeter brim",
+          "triangle_count": 1564
+        }
+      ],
+      "sliced_time": 2000,
+      "sliced_time_with_cache": 1533,
+      "total_predication": 15369.380956634885,
+      "triangle_count": 11484,
+      "warning_message": ""
+    }
+  ],
+  "sparse_infill_density": 40.0,
+  "upward_compatible_machine": [
+    "Bambu Lab H2S 0.4 nozzle",
+    "Bambu Lab H2D 0.4 nozzle",
+    "Bambu Lab H2D Pro 0.4 nozzle",
+    "Bambu Lab A2L 0.4 nozzle"
+  ],
+  "wall_loops": 6
+}

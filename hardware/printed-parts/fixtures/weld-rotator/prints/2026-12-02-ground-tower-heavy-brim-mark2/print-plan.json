@@ -5,8 +5,8 @@
   "printer": "Mark2",
   "connection_key": "Mark2",
   "status": "prepared",
-  "prepared_utc": "2026-12-03T02:45:36+00:00",
-  "source_revision": "d1d40693cfabd8494143833f96ab727c38ee90a8",
+  "prepared_utc": "2026-12-03T03:03:00+00:00",
+  "source_revision": "ce4a32551a4844f72f9e2c44204b5f4f7b6c33e2",
   "material": "Polymaker Fiberon PET-GF15, black",
   "nozzle": {
     "diameter_mm": 0.4,
@@ -24,16 +24,16 @@
     0.08
   ],
   "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
-  "recipe_sha256": "d7dbe60015ce33c31501043ad0911b6462d9c72ed2d34346dabcf9b09bca3bac",
+  "recipe_sha256": "f589e4dfe30fa537449aa060abff869d3974ff4192ce54ed7f53611a81e6d43c",
   "profile": "hardware/printed-parts/petgf.profile.json",
   "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
   "source_stl": "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.stl",
-  "source_stl_sha256": "d09fd9df4b53096022d375a7d6e883d33bbfb7dea7c2b995490c15ff6679d281",
+  "source_stl_sha256": "be0578c3d107700e3488eff96967063ffe294c8aa75977ce0a32149945bb060a",
   "plate_parts": [
     {
       "material_id": "HSM-0120",
       "stl": "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.stl",
-      "model_sha256": "d09fd9df4b53096022d375a7d6e883d33bbfb7dea7c2b995490c15ff6679d281",
+      "model_sha256": "be0578c3d107700e3488eff96967063ffe294c8aa75977ce0a32149945bb060a",
       "objects": [
         "weld-rotator-ground-tower"
       ]
@@ -41,28 +41,28 @@
     {
       "material_id": "HSM-0121",
       "stl": "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.stl",
-      "model_sha256": "27e5464605c627000b55ced5ef6d4e1476c226a2389990df918b498c40ff2ccd",
+      "model_sha256": "5f8d6011028756a4926daef1553451e8673e93fcd24a20a25e02280be7fa0c2a",
       "objects": [
         "weld-rotator-ground-arm"
       ]
     }
   ],
   "source_fine_archive": "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.step.npz",
-  "source_fine_archive_sha256": "f9ebf5d2bf11cad9fd258d57e4d84c071ece4d0e823bc8e10d5e6145922c6734",
-  "archive": "2026-12-02-weld-rotator-ground-mark2-9d7e2699/2026-12-02-weld-rotator-ground-mark2-9d7e2699.gcode.3mf",
-  "archive_sha256": "15c7e96541b2380a2403dee017bfa5c475524d7c969be733f06443ca866c2506",
-  "gcode_sha256": "a9df409a5f1b050404d7caac3622e07f83b914b0dbf0cdc8397b894cfd2fd194",
-  "project": "2026-12-02-weld-rotator-ground-mark2-9d7e2699/2026-12-02-weld-rotator-ground-mark2-9d7e2699.3mf",
-  "project_sha256": "2d0dcb22ea1331eb491f9934953c77177394ec3770bb7fe9030a0463e5b19e34",
-  "preparation": "2026-12-02-weld-rotator-ground-mark2-9d7e2699/preparation.json",
-  "native_review": "2026-12-02-weld-rotator-ground-mark2-9d7e2699/review.json",
+  "source_fine_archive_sha256": "6b883909bfe2b48162dc55a4ba17d013d647e7860554e98f8dd819c1dbe0e21a",
+  "archive": "2026-12-02-weld-rotator-ground-mark2-7cffa7b7/2026-12-02-weld-rotator-ground-mark2-7cffa7b7.gcode.3mf",
+  "archive_sha256": "faee4a54e4514c55de8656ca881af6a8450858a6a96473c156dc47073c9a034d",
+  "gcode_sha256": "7c1e5d7b1edd966d13fe1de48c132cb421da3a319836ff8bef4eb79fb290fb78",
+  "project": "2026-12-02-weld-rotator-ground-mark2-7cffa7b7/2026-12-02-weld-rotator-ground-mark2-7cffa7b7.3mf",
+  "project_sha256": "5bf302cc08187a46c1a6f81683db0a641c63aaa9b5e3155eb8dfea7246578862",
+  "preparation": "2026-12-02-weld-rotator-ground-mark2-7cffa7b7/preparation.json",
+  "native_review": "2026-12-02-weld-rotator-ground-mark2-7cffa7b7/review.json",
   "support_audits": [
-    "2026-12-02-weld-rotator-ground-mark2-9d7e2699/support-audit-1901.json",
-    "2026-12-02-weld-rotator-ground-mark2-9d7e2699/support-audit-1902.json"
+    "2026-12-02-weld-rotator-ground-mark2-7cffa7b7/support-audit-1901.json",
+    "2026-12-02-weld-rotator-ground-mark2-7cffa7b7/support-audit-1902.json"
   ],
   "layers": 167,
-  "estimated_seconds": 12123.719452993022,
-  "minimum_bead_bed_margin_mm": 95.85291649999999,
+  "estimated_seconds": 15369.380956634885,
+  "minimum_bead_bed_margin_mm": 93.17692299999999,
   "native_slicer_warnings": [],
   "project_source_mesh_checks": [
     {
@@ -78,20 +78,20 @@
       },
       "placed_bounds_mm": [
         [
-          113.25,
-          96,
+          103.25,
+          104,
           0
         ],
         [
-          171.25,
-          224,
+          161.25,
+          216,
           40
         ]
       ],
       "seam_painted_facets": 0,
       "source_comparison": "source triangles in order",
       "source_sha256_matches": true,
-      "vertices": 1846
+      "vertices": 1852
     },
     {
       "bed_contact_z_mm": 0,
@@ -106,12 +106,12 @@
       },
       "placed_bounds_mm": [
         [
-          183.25,
+          193.25,
           140.350000381,
           0
         ],
         [
-          211.75,
+          221.75,
           179.649999619,
           39.400001526
         ]
@@ -122,6 +122,7 @@
       "vertices": 1143
     }
   ],
-  "replay_sha256": "1cfffad1e2898e65f1651c06945cd79ed6338a4e7a1a548a9384872a7657dfaf",
-  "replay": "print-playbacks/1cfffad1e2898e65f1651c06945cd79ed6338a4e7a1a548a9384872a7657dfaf.json.gz"
+  "replay_sha256": "70096c91c98a9b9be1033f8a81e4b526ce56522de5c8e3d2cff8dd5fa2664d91",
+  "replay": "print-playbacks/70096c91c98a9b9be1033f8a81e4b526ce56522de5c8e3d2cff8dd5fa2664d91.json.gz",
+  "replaced_replay_sha256": "1cfffad1e2898e65f1651c06945cd79ed6338a4e7a1a548a9384872a7657dfaf"
 }

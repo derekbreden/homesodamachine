@@ -604,26 +604,33 @@ pub mod ground {
     pub const T_POS: f64 = 21.;
     /// The tower's foot underside, on the base's top face.
     pub const FOOT_Z0: f64 = base::Z;
-    /// The M5 head seat height inside the foot, matching the motor tower's screw engagement.
-    pub const M5_SEAT_Z: f64 = FOOT_Z0 + 8. - m5::HEAD_DEPTH;
+    /// The M5 head seat height inside the tower column for two in-stock M5 × 60 SHCS: 52.5 mm of
+    /// clamped PET-GF column above the base top face, giving 7.5 mm of thread engagement into the
+    /// base's 9.5 mm brass inserts (+2.2 mm above the Z = 2.3 mm floor) while keeping the heads
+    /// only 18.5 mm below `DECK_Z` for a 2-inch 4 mm hex bit.
+    pub const M5_SEAT_Z: f64 = 64.5;
     /// The vertical driver access well for the two M5 base screws.
     pub const M5_WELL_D: f64 = m5::HEAD_D + 0.2;
-    /// The lower column's front face along `r`, clearing the turntable platter and tube adjusters.
-    pub const COL_R0: f64 = 98.5;
+    /// The lower column's front face along `r`, clearing the R = 94 platter and backed-out R ≤ 93
+    /// rotating M3 tube adjusters.
+    pub const COL_R0: f64 = 96.5;
     /// The lower column's rear face along `r`, staying inside the base's −X edge.
     pub const COL_R1: f64 = 123.5;
-    /// The open top deck of the lower column above the two M5 stations and the base of the 45°
-    /// front gusset (above the rotating M3 tube adjusters).
-    pub const DECK_Z: f64 = 68.5;
+    /// Elevation where the front column breaks inward at 45° above the rotating M3 tube adjusters
+    /// into the underside of the brush box.
+    pub const GUSSET_Z0: f64 = 68.5;
+    /// The open top deck of the lower column above the two M5 stations: overlaps 14 mm vertically
+    /// with the brush box so the tower has no pinch neck while leaving 11 mm of clear room below
+    /// the rear M3 retract screw.
+    pub const DECK_Z: f64 = 88.;
 
     /// The brush box's front face along `r`, leaving retract clearance behind the shoe holder.
     pub const BOX_R0: f64 = 77.;
     /// The brush box's rear outer face along `r`, clear in front of the inner M5 driver well while
     /// keeping a 3.0 mm solid wall behind the 2.0 mm rear spring sockets.
     pub const BOX_R1: f64 = 101.;
-    /// The brush box's bottom face: meets the 45° gusset rising from `(COL_R0, DECK_Z)` flush at
-    /// `BOX_R0`.
-    pub const BOX_Z0: f64 = DECK_Z + (COL_R0 - BOX_R0);
+    /// The brush box's bottom face, clearing the Z = 72 tube-nest collar and rotating adjusters.
+    pub const BOX_Z0: f64 = 74.;
     /// The brush box's top face.
     pub const BOX_Z1: f64 = BOX_Z0 + 50.;
 
@@ -713,16 +720,18 @@ pub mod ground {
     /// The pocket is topped with a 45° V-roof along `+t` so it prints support-free with zero flat
     /// ceiling; an M3 × 20 clamp screw locks the copper tab and jumper against the `-t` wall.
     pub const TAB_LUG_R1: f64 = 135.;
-    pub const TAB_LUG_Z0: f64 = 48.;
+    pub const TAB_LUG_Z0: f64 = 36.;
+    pub const TAB_LUG_Z1: f64 = 58.;
     pub const TAB_POCKET_R0: f64 = 125.;
     pub const TAB_POCKET_R1: f64 = 131.6;
     pub const TAB_POCKET_T0: f64 = -16.2;
     pub const TAB_POCKET_T1: f64 = TAB_POCKET_T0 + SHOE_WIDTH + 2. * SHOE_SIDE_CLEARANCE;
     pub const TAB_POCKET_ROOF_H: f64 = (TAB_POCKET_R1 - TAB_POCKET_R0) / 2.;
-    pub const TAB_POCKET_Z0: f64 = 52.;
+    pub const TAB_POCKET_Z0: f64 = 40.;
     pub const TAB_CLAMP_R: f64 = (TAB_POCKET_R0 + TAB_POCKET_R1) / 2.;
-    pub const TAB_CLAMP_Z: f64 = (TAB_POCKET_Z0 + DECK_Z) / 2.;
-    /// Proxy C110 copper tab shown seated in the rear clamp pocket in the assembly model.
+    pub const TAB_CLAMP_Z: f64 = (TAB_POCKET_Z0 + TAB_LUG_Z1) / 2.;
+    /// Proxy C110 copper tab shown seated in the rear clamp pocket in the assembly model (top stays
+    /// 14 mm below the rear M3 retract screw for straight horizontal driver access).
     pub const TAB_STOCK_H: f64 = 45.;
 
     /// Steep 54° from-horizontal (36° from-vertical) roof angle for horizontal support-free

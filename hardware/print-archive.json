@@ -5766,6 +5766,12 @@
       "bytes": 96501,
       "sha256": "4127d016034e0fe67fe5bae80d9eba45dd5f54eb974f2ed3ea74b9430199971e"
     },
+    "a13038d20b08e6dda27365a5c1e356dccdf3faac": {
+      "archive": "weld-rotator-ground-mark2-38d4251deef5325d.zip",
+      "bytes": 4313830,
+      "offset": 134935,
+      "sha256": "faee4a54e4514c55de8656ca881af6a8450858a6a96473c156dc47073c9a034d"
+    },
     "a1628996ce5d2f73e1a097c01ea3c9c4d7994ce8": {
       "archive": "legacy-print-3-28ea610c134c407f.zip",
       "offset": 1110336195,
@@ -7157,6 +7163,12 @@
       "bytes": 422575,
       "offset": 36312,
       "sha256": "976d3e80ef8a98bb74c88737969f3e9c24ca6de2ecbceae81a7250cc6d5bf82e"
+    },
+    "c4fda73f3d4c568c1078e377bace04e90770c765": {
+      "archive": "weld-rotator-ground-mark2-38d4251deef5325d.zip",
+      "bytes": 134787,
+      "offset": 74,
+      "sha256": "5bf302cc08187a46c1a6f81683db0a641c63aaa9b5e3155eb8dfea7246578862"
     },
     "c52703514373837a0a310e2782eb6762b5cdf592": {
       "archive": "legacy-print-4-5a0bc4e99ad5423d.zip",
@@ -9838,6 +9850,8 @@
     "hardware/printed-parts/fixtures/tube-insertion/ready/tube-insertion-tpu-85a-mark2.3mf": "72c486cb55191c642a9426f738e0fcfb72309a73",
     "hardware/printed-parts/fixtures/tube-miter-box/tube-miter-box-petgf-mark2.3mf": "8d3be78c0a58bf0bb50c4fde0088d4f72622c464",
     "hardware/printed-parts/fixtures/tube-miter-box/tube-miter-box-petgf.3mf": "44a75329115dce1154f2c4dae11bbca84b083410",
+    "hardware/printed-parts/fixtures/weld-rotator/prints/2026-12-02-ground-tower-heavy-brim-mark2/2026-12-02-weld-rotator-ground-mark2-7cffa7b7/2026-12-02-weld-rotator-ground-mark2-7cffa7b7.3mf": "c4fda73f3d4c568c1078e377bace04e90770c765",
+    "hardware/printed-parts/fixtures/weld-rotator/prints/2026-12-02-ground-tower-heavy-brim-mark2/2026-12-02-weld-rotator-ground-mark2-7cffa7b7/2026-12-02-weld-rotator-ground-mark2-7cffa7b7.gcode.3mf": "a13038d20b08e6dda27365a5c1e356dccdf3faac",
     "hardware/printed-parts/fixtures/weld-rotator/prints/2026-12-02-ground-tower-mark2/2026-12-02-weld-rotator-ground-mark2-9d7e2699/2026-12-02-weld-rotator-ground-mark2-9d7e2699.3mf": "0d8db68b428cfd789f4d61e855a920cfb2394317",
     "hardware/printed-parts/fixtures/weld-rotator/prints/2026-12-02-ground-tower-mark2/2026-12-02-weld-rotator-ground-mark2-9d7e2699/2026-12-02-weld-rotator-ground-mark2-9d7e2699.gcode.3mf": "632c6965931f092329e5aea824e0ae010a0e13cb",
     "hardware/printed-parts/gaskets.3mf": "e543db6f13b5dc804517aff8edaa3f2beb6d983a",

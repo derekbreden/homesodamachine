@@ -30,20 +30,20 @@
       },
       "placed_bounds_mm": [
         [
-          113.25,
-          96.0,
+          103.25,
+          104.0,
           0.0
         ],
         [
-          171.25,
-          224.0,
+          161.25,
+          216.0,
           40.0
         ]
       ],
       "seam_painted_facets": 0,
       "source_comparison": "source triangles in order",
       "source_sha256_matches": true,
-      "vertices": 1846
+      "vertices": 1852
     },
     {
       "bed_contact_z_mm": 0.0,
@@ -58,12 +58,12 @@
       },
       "placed_bounds_mm": [
         [
-          183.25,
+          193.25,
           140.350000381,
           0.0
         ],
         [
-          211.75,
+          221.75,
           179.649999619,
           39.400001526
         ]

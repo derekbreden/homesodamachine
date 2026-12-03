@@ -1,22 +1,22 @@
 {
-  "archive": "hardware/printed-parts/fixtures/weld-rotator/prints/2026-12-02-ground-tower-mark2/2026-12-02-weld-rotator-ground-mark2-9d7e2699/2026-12-02-weld-rotator-ground-mark2-9d7e2699.gcode.3mf",
-  "archive_sha256": "15c7e96541b2380a2403dee017bfa5c475524d7c969be733f06443ca866c2506",
+  "archive": "hardware/printed-parts/fixtures/weld-rotator/prints/2026-12-02-ground-tower-heavy-brim-mark2/2026-12-02-weld-rotator-ground-mark2-7cffa7b7/2026-12-02-weld-rotator-ground-mark2-7cffa7b7.gcode.3mf",
+  "archive_sha256": "faee4a54e4514c55de8656ca881af6a8450858a6a96473c156dc47073c9a034d",
   "bead_envelope_plate_mm": [
     [
-      113.10291649999999,
-      95.85291649999999
+      93.17692299999999,
+      93.92692299999999
     ],
     [
-      211.89708349999998,
-      224.14708349999998
+      231.82307699999998,
+      226.07307699999998
     ]
   ],
   "bed_border_mm": 20.0,
   "bed_margins_mm": {
-    "back": 95.85291650000002,
-    "front": 95.85291649999999,
-    "left": 113.10291649999999,
-    "right": 113.10291650000002
+    "back": 93.92692300000002,
+    "front": 93.92692299999999,
+    "left": 93.17692299999999,
+    "right": 93.17692300000002
   },
   "checks": {
     "archive": true,
@@ -36,9 +36,9 @@
   "fine_band_unbacked_statistics_requested": false,
   "first_second_layer_stack": {
     "1901": {
-      "fraction_over_first_layer": 0.9813069253113728,
-      "second_layer_centerline_outside_first_mm": 12.487641263265292,
-      "second_layer_model_bead_area_mm2": 3130.7617887816455
+      "fraction_over_first_layer": 0.9839731720393968,
+      "second_layer_centerline_outside_first_mm": 12.40839993009648,
+      "second_layer_model_bead_area_mm2": 3454.8153247673517
     },
     "1902": {
       "fraction_over_first_layer": 0.9548340622541404,
@@ -48,7 +48,7 @@
   },
   "gcode_md5_matches": true,
   "layers": 167,
-  "minimum_bed_margin_mm": 95.85291649999999,
+  "minimum_bed_margin_mm": 93.17692299999999,
   "pass": true,
   "project_check": true,
   "scope": "Commanded paths and bead envelopes from this archive. Support removal, surface finish, fit and strength are physical observations.",

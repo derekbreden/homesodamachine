@@ -1,11 +1,11 @@
 {
   "purpose": "Records the selected regular insert hosts, carriage and ground-tower driver access, and guided brush-carriage clearances.",
   "units": "mm",
-  "payload_sha256": "a8ebefead590b499815b6001005d98487de1908f7ff7c4e80e852903e10f76d3",
+  "payload_sha256": "ff9a0587733718035f7ad4cd419be8843420970b3a9ef1c0b34acaa7ee4d3b55",
   "source_sha256": {
     "hardware/fasteners.rs": "a2a6417a74fdbee7daeb29cde762d49bc91ecbdafbbb186b99f372322d5abf49",
-    "hardware/printed-parts/fixtures/weld-rotator/numbers.rs": "5cb2411f07bf93f166e3d91794874f821125a6a9089a809af291253369f40aac",
-    "hardware/printed-parts/fixtures/weld-rotator/weld_rotator.rs": "102b9e1d5e034967125edf027925fd2a61974d224dfb57d9189ade88ece6bd4f"
+    "hardware/printed-parts/fixtures/weld-rotator/numbers.rs": "67e3f79021f76408f56eeeb6928e8131c340de033bad18dfda9ecf89bbc21264",
+    "hardware/printed-parts/fixtures/weld-rotator/weld_rotator.rs": "c8e322d426095e8c759fb29dfcd84648c178bf99f32edc35f0d2d6772cae50d9"
   },
   "selected_inserts": {
     "M3_length_mm": 5.7,

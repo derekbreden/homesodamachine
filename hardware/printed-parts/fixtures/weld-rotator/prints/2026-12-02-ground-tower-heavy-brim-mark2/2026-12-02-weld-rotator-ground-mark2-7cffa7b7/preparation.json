@@ -1,29 +1,29 @@
 {
-  "archive": "hardware/printed-parts/fixtures/weld-rotator/prints/2026-12-02-ground-tower-mark2/2026-12-02-weld-rotator-ground-mark2-9d7e2699/2026-12-02-weld-rotator-ground-mark2-9d7e2699.gcode.3mf",
-  "archive_sha256": "15c7e96541b2380a2403dee017bfa5c475524d7c969be733f06443ca866c2506",
+  "archive": "hardware/printed-parts/fixtures/weld-rotator/prints/2026-12-02-ground-tower-heavy-brim-mark2/2026-12-02-weld-rotator-ground-mark2-7cffa7b7/2026-12-02-weld-rotator-ground-mark2-7cffa7b7.gcode.3mf",
+  "archive_sha256": "faee4a54e4514c55de8656ca881af6a8450858a6a96473c156dc47073c9a034d",
   "bed_type": "Textured PEI Plate",
   "brim_allowance_mm": 0.0,
   "connection_key": "Mark2",
   "cooling_recovery": {
-    "added_commanded_motion_seconds": 308.06613268052183,
-    "archive_sha256": "15c7e96541b2380a2403dee017bfa5c475524d7c969be733f06443ca866c2506",
+    "added_commanded_motion_seconds": 368.73642538488537,
+    "archive_sha256": "faee4a54e4514c55de8656ca881af6a8450858a6a96473c156dc47073c9a034d",
     "changed": true,
     "estimate_scope": "Native estimate plus the added constant-feed motion time; acceleration and fan spin-up are not simulated.",
-    "input_archive_sha256": "1f6768d5f5365ad37c9a9c0756e84e6b8984977c1e53c163c82581f21e751bbe",
+    "input_archive_sha256": "30b69dd26d5b1c45d1d274459fcdca97a6b7fb94ebe337fd306fd962ebdff90f",
     "members": [
       {
-        "added_commanded_motion_seconds": 308.06613268052183,
+        "added_commanded_motion_seconds": 368.73642538488537,
         "changed": true,
-        "input_gcode_sha256": "0377fe3f1307665b144c8ee70f9840030940c0506a6971db0b2d14be00c012f2",
+        "input_gcode_sha256": "6f9b7857cb9295f5c368b32e81f67b3d4777b760c9de7a9a05f6b40150460257",
         "internal_bridges_suppressed": [
-          2273,
-          10198.6345659097,
-          475.9362797424587
+          4056,
+          18741.934186394505,
+          874.6235953650855
         ],
         "member": "Metadata/plate_1.gcode",
-        "native_cooled_seed_moves": 658,
-        "ordinary_model_moves": 547755,
-        "output_gcode_sha256": "a9df409a5f1b050404d7caac3622e07f83b914b0dbf0cdc8397b894cfd2fd194",
+        "native_cooled_seed_moves": 768,
+        "ordinary_model_moves": 729382,
+        "output_gcode_sha256": "7c1e5d7b1edd966d13fe1de48c132cb421da3a319836ff8bef4eb79fb290fb78",
         "petgf_slots": [
           0
         ],
@@ -33,53 +33,53 @@
         },
         "recovery_by_feature": {
           "Bridge": [
-            13.0,
-            4.408299010161307,
+            9.0,
+            2.6154284989122663,
             0.0
           ],
           "Floating vertical shell": [
-            88.0,
-            114.26124655820273,
-            7.020942098624623
+            126.0,
+            246.83812914019924,
+            15.17296351783003
           ],
           "Inner wall": [
-            300.0,
-            487.4125220565189,
-            28.808979048671574
+            297.0,
+            528.6633289880458,
+            31.339856015798862
           ],
           "Internal solid infill": [
-            148.0,
-            1425.3115099865859,
-            88.0423312108795
+            183.0,
+            1692.20197537673,
+            104.23709301420242
           ],
           "Outer wall": [
-            709.0,
-            2173.1836099620778,
-            83.32330231660396
+            712.0,
+            2209.9977367578776,
+            84.65822971718572
           ],
           "Sparse infill": [
-            4054.0,
-            1644.0912744600162,
-            100.8705780057279
+            5078.0,
+            2173.119964710113,
+            133.32828311985995
           ]
         },
         "recovery_fan_percent": [
           "70"
         ],
-        "recovery_moves": 5312,
+        "recovery_moves": 6405,
         "recovery_speed_limit_mm_s": [
           "15",
           "15",
           "15"
         ],
         "scope": "The complete centerline lies in a recent native-cooled external bridge or overhang footprint; internal bridges over sparse infill inside the previous layer's outer contour keep part cooling off. Motion coordinates and extrusion words are retained; only local part cooling and bridge/recovery feed rates change.",
-        "speed_limited_moves": 5293
+        "speed_limited_moves": 6390
       }
     ]
   },
   "emitted_textured_trim_mm": 0.08,
-  "estimated_seconds": 12123.719452993022,
-  "gcode_sha256": "a9df409a5f1b050404d7caac3622e07f83b914b0dbf0cdc8397b894cfd2fd194",
+  "estimated_seconds": 15369.380956634885,
+  "gcode_sha256": "7c1e5d7b1edd966d13fe1de48c132cb421da3a319836ff8bef4eb79fb290fb78",
   "material": "Polymaker Fiberon PET-GF15, black",
   "nozzle": {
     "diameter_mm": 0.4,
@@ -113,28 +113,92 @@
         "bodies": 1,
         "boundary_edges": 0,
         "closed_oriented_single_body": true,
-        "edges": 5556,
+        "edges": 5574,
         "inconsistent_edges": 0,
         "nonmanifold_edges": 0
       },
-      "facets": 3704,
-      "features": [],
+      "facets": 3716,
+      "features": [
+        {
+          "collar_gap_mm": 0.75,
+          "collar_height_mm": 3.08,
+          "contact_gap_mm": -0.06,
+          "contact_layers": 2,
+          "corner_keep_mm": 18.0,
+          "kind": "heavy_perimeter_brim",
+          "max_segment_mm": 40.0,
+          "name": "Full Coupon 8 heavy snap-off perimeter brim",
+          "part_elephant_foot_mm": 0.15,
+          "reason": "Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 mm wide, 3.08 mm collar, -0.06 mm breakaway seam on 1.8/5.5 mm teeth, +0.75 mm vertical collar trench) requested by Derek for bare Textured PEI.",
+          "separate_object": true,
+          "slot_width_mm": 1.4,
+          "tooth_pitch_mm": 5.5,
+          "tooth_width_mm": 1.8,
+          "width_mm": 10.0
+        }
+      ],
       "fins": [],
+      "heavy_perimeter_brim": {
+        "bounds_print_mm": [
+          [
+            -39.0,
+            -66.0,
+            0.0
+          ],
+          [
+            39.0,
+            66.0,
+            3.080000000074506
+          ]
+        ],
+        "brim_bed_margin_mm": 93.25,
+        "collar_gap_mm": 0.75,
+        "collar_height_mm": 3.08,
+        "contact_gap_mm": -0.06,
+        "contact_height_mm": 0.46,
+        "contact_layers": 2,
+        "exterior_only": false,
+        "name": "Full Coupon 8 heavy snap-off perimeter brim",
+        "outline_vertices": 13,
+        "part_elephant_foot_mm": 0.15,
+        "plate_bounds_mm": [
+          [
+            93.25,
+            94.0,
+            0.0
+          ],
+          [
+            171.25,
+            226.0,
+            3.080000000074506
+          ]
+        ],
+        "reason": "Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 mm wide, 3.08 mm collar, -0.06 mm breakaway seam on 1.8/5.5 mm teeth, +0.75 mm vertical collar trench) requested by Derek for bare Textured PEI.",
+        "relief_slots": 2,
+        "segments": 2,
+        "separate_object": true,
+        "slot_width_mm": 1.4,
+        "tier1_inner_offset_mm": -0.21,
+        "tooth_pitch_mm": 5.5,
+        "tooth_width_mm": 1.8,
+        "upper_inner_offset_mm": -0.06,
+        "width_mm": 10.0
+      },
       "identify_id": 1901,
-      "model_bed_margin_mm": 96.0,
+      "model_bed_margin_mm": 103.25,
       "modifiers": [],
       "name": "weld-rotator-ground-tower",
       "object_id": 2,
       "object_settings": {},
       "plate_bounds_mm": [
         [
-          113.25,
-          96.0,
+          103.25,
+          104.0,
           0.0
         ],
         [
-          171.25,
-          224.0,
+          161.25,
+          216.0,
           40.0
         ]
       ],
@@ -161,15 +225,15 @@
       "seam_enforcer": null,
       "source_center_mm": [
         29.0,
-        64.0,
+        56.0,
         20.0
       ],
-      "step_sha256": "4d51d5b4701a487be3347d0e1d25a3ee8acd755367b30ab59bef5c90396a94c6",
+      "step_sha256": "70456d2ea23c2c26b3407b7853ecbf0ada4aa8870238d433c4fc535d67d82f9d",
       "stl": "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.stl",
-      "stl_sha256": "d09fd9df4b53096022d375a7d6e883d33bbfb7dea7c2b995490c15ff6679d281",
+      "stl_sha256": "be0578c3d107700e3488eff96967063ffe294c8aa75977ce0a32149945bb060a",
       "support_free_regions": [],
       "translation_mm": [
-        142.25,
+        132.25,
         160.0,
         20.0
       ],
@@ -203,22 +267,94 @@
         "nonmanifold_edges": 0
       },
       "facets": 2286,
-      "features": [],
+      "features": [
+        {
+          "collar_gap_mm": 0.75,
+          "collar_height_mm": 3.08,
+          "contact_gap_mm": -0.06,
+          "contact_layers": 2,
+          "corner_keep_mm": 10.0,
+          "exclude_boxes_print_mm": [
+            [
+              -4.5,
+              -0.8,
+              25.0,
+              35.0
+            ]
+          ],
+          "kind": "heavy_perimeter_brim",
+          "max_segment_mm": 30.0,
+          "name": "Full Coupon 8 heavy snap-off perimeter brim",
+          "part_elephant_foot_mm": 0.15,
+          "reason": "Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 mm wide, 3.08 mm collar, -0.06 mm breakaway seam on 1.8/5.5 mm teeth, +0.75 mm vertical collar trench) requested by Derek for bare Textured PEI. Excludes the inside L-corner and rising +t 45-degree dovetail bevel (centered print X>=-4.5, Y>=-0.8 mm through Y=35 mm) so the 3.08 mm collar stays clear of the sliding rail and terminates squarely behind the clamp jaw.",
+          "separate_object": true,
+          "slot_width_mm": 1.4,
+          "tooth_pitch_mm": 5.5,
+          "tooth_width_mm": 1.8,
+          "width_mm": 10.0
+        }
+      ],
       "fins": [],
+      "heavy_perimeter_brim": {
+        "bounds_print_mm": [
+          [
+            -24.25,
+            -29.6500244140625,
+            0.0
+          ],
+          [
+            24.25,
+            29.6500244140625,
+            3.080000000074506
+          ]
+        ],
+        "brim_bed_margin_mm": 93.25,
+        "collar_gap_mm": 0.75,
+        "collar_height_mm": 3.08,
+        "contact_gap_mm": -0.06,
+        "contact_height_mm": 0.46,
+        "contact_layers": 2,
+        "exterior_only": false,
+        "name": "Full Coupon 8 heavy snap-off perimeter brim",
+        "outline_vertices": 10,
+        "part_elephant_foot_mm": 0.15,
+        "plate_bounds_mm": [
+          [
+            183.25,
+            130.3499755859375,
+            0.0
+          ],
+          [
+            231.75,
+            189.6500244140625,
+            3.080000000074506
+          ]
+        ],
+        "reason": "Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 mm wide, 3.08 mm collar, -0.06 mm breakaway seam on 1.8/5.5 mm teeth, +0.75 mm vertical collar trench) requested by Derek for bare Textured PEI. Excludes the inside L-corner and rising +t 45-degree dovetail bevel (centered print X>=-4.5, Y>=-0.8 mm through Y=35 mm) so the 3.08 mm collar stays clear of the sliding rail and terminates squarely behind the clamp jaw.",
+        "relief_slots": 0,
+        "segments": 1,
+        "separate_object": true,
+        "slot_width_mm": 1.4,
+        "tier1_inner_offset_mm": -0.21,
+        "tooth_pitch_mm": 5.5,
+        "tooth_width_mm": 1.8,
+        "upper_inner_offset_mm": -0.06,
+        "width_mm": 10.0
+      },
       "identify_id": 1902,
-      "model_bed_margin_mm": 113.25,
+      "model_bed_margin_mm": 103.25,
       "modifiers": [],
       "name": "weld-rotator-ground-arm",
       "object_id": 4,
       "object_settings": {},
       "plate_bounds_mm": [
         [
-          183.25,
+          193.25,
           140.35000038146973,
           0.0
         ],
         [
-          211.75,
+          221.75,
           179.64999961853027,
           39.40000152606517
         ]
@@ -249,12 +385,12 @@
         2.75,
         19.700000762846322
       ],
-      "step_sha256": "25092f5ec426a9d08243b12677e935971a1b59703a38bce12d317c58158aab2e",
+      "step_sha256": "89362d1f20ca8834a22ac668385754cb02570eb4b64ee3d9d7408aca105f5135",
       "stl": "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.stl",
-      "stl_sha256": "27e5464605c627000b55ced5ef6d4e1476c226a2389990df918b498c40ff2ccd",
+      "stl_sha256": "5f8d6011028756a4926daef1553451e8673e93fcd24a20a25e02280be7fa0c2a",
       "support_free_regions": [],
       "translation_mm": [
-        197.5,
+        207.5,
         160.0,
         19.700000763032584
       ],
@@ -266,7 +402,7 @@
   "piece": "weld-rotator-ground",
   "plate_border_mm": 20.0,
   "plate_offset_mm": null,
-  "prepared_utc": "2026-12-03T02:45:36+00:00",
+  "prepared_utc": "2026-12-03T03:03:00+00:00",
   "printer": "Mark2",
   "profile": "hardware/printed-parts/petgf.profile.json",
   "profile_changes": {
@@ -295,14 +431,19 @@
     }
   },
   "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
-  "project": "hardware/printed-parts/fixtures/weld-rotator/prints/2026-12-02-ground-tower-mark2/2026-12-02-weld-rotator-ground-mark2-9d7e2699/2026-12-02-weld-rotator-ground-mark2-9d7e2699.3mf",
-  "project_sha256": "2d0dcb22ea1331eb491f9934953c77177394ec3770bb7fe9030a0463e5b19e34",
+  "project": "hardware/printed-parts/fixtures/weld-rotator/prints/2026-12-02-ground-tower-heavy-brim-mark2/2026-12-02-weld-rotator-ground-mark2-7cffa7b7/2026-12-02-weld-rotator-ground-mark2-7cffa7b7.3mf",
+  "project_sha256": "5bf302cc08187a46c1a6f81683db0a641c63aaa9b5e3155eb8dfea7246578862",
   "requested_z_trim_mm": 0.1,
   "settings_changes": {
     "brim_type": {
       "from": "auto_brim",
-      "reason": "Broad flat bed faces keep both parts anchored while avoiding brim flash along the brush carriage's 45-degree sliding dovetail edge.",
+      "reason": "Replaced by the separate-object Full Coupon 8 heavy snap-off perimeter brims on both parts.",
       "to": "no_brim"
+    },
+    "brim_width": {
+      "from": "5",
+      "reason": "Replaced by the separate-object Full Coupon 8 heavy snap-off perimeter brims on both parts.",
+      "to": "0"
     },
     "enable_support": {
       "from": "1",
@@ -360,14 +501,15 @@
       "to": "6"
     }
   },
-  "settings_sha256": "1a63649e917ffa52e34a7a2adf2ed3410dd3827a0cc37c717d7fcde0cd17e712",
-  "show_faces": "hardware/printed-parts/fixtures/weld-rotator/prints/2026-12-02-ground-tower-mark2/2026-12-02-weld-rotator-ground-mark2-9d7e2699/show-faces.npz",
+  "settings_sha256": "f359f17718cfc164b340c0add2e0d33fb73b7baac749a640562b70c8d67225cc",
+  "show_faces": "hardware/printed-parts/fixtures/weld-rotator/prints/2026-12-02-ground-tower-heavy-brim-mark2/2026-12-02-weld-rotator-ground-mark2-7cffa7b7/show-faces.npz",
   "sliced": true,
   "slicer_warnings": [],
   "spec": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
-  "spec_sha256": "d7dbe60015ce33c31501043ad0911b6462d9c72ed2d34346dabcf9b09bca3bac",
+  "spec_sha256": "f589e4dfe30fa537449aa060abff869d3974ff4192ce54ed7f53611a81e6d43c",
   "submitted": false,
   "tool_sha256": {
+    "hardware/printed-parts/enclosure/trial-preparation/heavy_brim.rs": "35ee7eab339fdff684b0c6072ac278f8ae59a1cf1ad8d35e91c77ad1fd0b39c8",
     "hardware/printed-parts/enclosure/trial-preparation/prepare.rs": "7b6ccb328a4137a1d3919c5fe8e9d5de600ea72d4bddf28c8e778bbf701d6795",
     "tools/hsm/print-prep/src/approaches.rs": "5bf7b4ba8fdbf626534a9f95d048f34cd06b15e9b8eb078d498cec468fccbe29",
     "tools/hsm/print-prep/src/audit.rs": "fd3baaabf50277261cdb4e4e472dbd242e7ce8199beb40b9b2a8f4dd8091220d",

@@ -498,17 +498,21 @@ fn clamp_pad_piece() -> Result<Solid> {
 /// channel, rear spring sockets and captive M3 retract bore, unobstructed M5 base-bolt access
 /// wells, and a stationary rear copper clamp tab pocket.
 fn ground_tower_piece() -> Result<Solid> {
+    let gusset_r = ground::COL_R0 - (ground::BOX_Z0 - ground::GUSSET_Z0);
     let silhouette = Profile::polygon(&[
         v2(ground::COL_R0, ground::FOOT_Z0),
         v2(ground::COL_R1, ground::FOOT_Z0),
         v2(ground::COL_R1, ground::TAB_LUG_Z0),
         v2(ground::TAB_LUG_R1, ground::TAB_LUG_Z0),
-        v2(ground::TAB_LUG_R1, ground::DECK_Z),
+        v2(ground::TAB_LUG_R1, ground::TAB_LUG_Z1),
+        v2(ground::COL_R1, ground::TAB_LUG_Z1),
+        v2(ground::COL_R1, ground::DECK_Z),
         v2(ground::BOX_R1, ground::DECK_Z),
         v2(ground::BOX_R1, ground::BOX_Z1),
         v2(ground::BOX_R0, ground::BOX_Z1),
         v2(ground::BOX_R0, ground::BOX_Z0),
-        v2(ground::COL_R0, ground::DECK_Z),
+        v2(gusset_r, ground::BOX_Z0),
+        v2(ground::COL_R0, ground::GUSSET_Z0),
     ]);
     let body = Plane::XZ.at(v3(0., ground::T_POS, 0.)).extrude(&silhouette, ground::T_POS - ground::T_NEG)?;
 
@@ -572,7 +576,7 @@ fn ground_tower_piece() -> Result<Solid> {
     cuts.push(
         Plane::XY
             .at(v3(0., 0., ground::TAB_POCKET_Z0))
-            .extrude(&tab_pocket_profile, ground::DECK_Z - ground::TAB_POCKET_Z0 + 0.01)?,
+            .extrude(&tab_pocket_profile, ground::TAB_LUG_Z1 - ground::TAB_POCKET_Z0 + 0.01)?,
     );
     let tab_bore_origin = v3(ground::TAB_CLAMP_R, ground::T_POS + 0.01, ground::TAB_CLAMP_Z);
     cuts.push(Solid::cylinder(

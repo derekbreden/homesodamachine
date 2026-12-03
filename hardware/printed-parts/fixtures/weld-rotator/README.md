@@ -166,8 +166,10 @@ yield instead of using the fixture as a rigid puller.
 - Acquired 22 AWG wire, ferrules, 1/4-inch braided sleeve, and heat-shrink for
   the pedal and low-voltage control harness, plus one acquired 3.3 kΩ resistor
   for the pedal input's external pull-up.
-- 6 × ruthex M5 × 9.5 inserts and 6 × M5 × 10 SHCS: four
-  motor-tower-to-base and two ground-tower-to-base.
+- 6 × ruthex M5 × 9.5 inserts in the base: 4 × M5 × 10 SHCS for the motor
+  tower and 2 × acquired SVLING M5 × 60 SHCS ([`B0GHNHFYJN`](https://www.amazon.com/dp/B0GHNHFYJN))
+  through the ground tower's lower column into the base's two existing M5
+  inserts (optional 1 mm M5 flat washers [`B009OK27FI`](https://www.amazon.com/dp/B009OK27FI)).
 - 2 × M5 × countersunk screws through the motor's
   own flange holes, each into an M5 square nut in the motor's corner channel.
 - Regular ruthex M3 inserts. Screws from acquired stock: 8 × M3 × 25
@@ -188,7 +190,7 @@ yield instead of using the fixture as a rigid puller.
   ([`B07HGTKQ89`](https://www.amazon.com/dp/B07HGTKQ89)) bridging the sliding
   copper shoe to the stationary rear copper clamp tab.
 - Three hex drivers cover the whole fixture: **2.5 mm** for every M3, **4 mm**
-  for the six M5 × 10 SHCS, and **3 mm** for the two M5 ×
+  for the four M5 × 10 motor-tower SHCS and two M5 × 60 ground-tower SHCS, and **3 mm** for the two M5 ×
   countersunk motor screws, which are DIN 7991 and
   do not share the SHCS socket. The nest retainers are the one station a
   1/4-inch hex bit body does not reach: its Ø mm
@@ -328,7 +330,8 @@ ring.
 12. Run the turntable dry for ten revolutions, clean the race, and re-check
     belt tracking before loading a tube.
 13. Bolt the ground tower onto the base's two existing M5 stations with two
-    M5 × 10 SHCS straight down the open top-deck access wells (4 mm hex). Drop
+    M5 × 60 SHCS (`B0GHNHFYJN`) straight down the shallow top-deck access wells
+    (4 mm hex bit on the HOTO PixelDrive). Drop
     two 6 × 30 mm stainless compression springs into the brush carriage's rear
     pockets, slide the carriage into the tower's 45-degree dovetail channel so
     the spring tails land in the 2 mm rear locating sockets, and thread one

@@ -10,24 +10,24 @@
       0.0,
       0.0,
       1.0,
-      -113.25,
-      -96.0,
+      -103.25,
+      -104.0,
       0.0
     ],
     "plate_to_cad_translation_mm": [
-      -113.25,
-      -96.0,
+      -103.25,
+      -104.0,
       0.0
     ]
   },
   "first_layer_z_mm": 0.2,
   "inputs": {
-    "gcode": "hardware/printed-parts/fixtures/weld-rotator/prints/2026-12-02-ground-tower-mark2/2026-12-02-weld-rotator-ground-mark2-9d7e2699/2026-12-02-weld-rotator-ground-mark2-9d7e2699.gcode.3mf plate_1.gcode, object 1901",
-    "gcode_sha256": "a9df409a5f1b050404d7caac3622e07f83b914b0dbf0cdc8397b894cfd2fd194",
+    "gcode": "hardware/printed-parts/fixtures/weld-rotator/prints/2026-12-02-ground-tower-heavy-brim-mark2/2026-12-02-weld-rotator-ground-mark2-7cffa7b7/2026-12-02-weld-rotator-ground-mark2-7cffa7b7.gcode.3mf plate_1.gcode, object 1901",
+    "gcode_sha256": "7c1e5d7b1edd966d13fe1de48c132cb421da3a319836ff8bef4eb79fb290fb78",
     "model": "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.stl",
-    "model_sha256": "d09fd9df4b53096022d375a7d6e883d33bbfb7dea7c2b995490c15ff6679d281",
-    "profile": "hardware/printed-parts/fixtures/weld-rotator/prints/2026-12-02-ground-tower-mark2/2026-12-02-weld-rotator-ground-mark2-9d7e2699/2026-12-02-weld-rotator-ground-mark2-9d7e2699.3mf",
-    "profile_sha256": "2d0dcb22ea1331eb491f9934953c77177394ec3770bb7fe9030a0463e5b19e34"
+    "model_sha256": "be0578c3d107700e3488eff96967063ffe294c8aa75977ce0a32149945bb060a",
+    "profile": "hardware/printed-parts/fixtures/weld-rotator/prints/2026-12-02-ground-tower-heavy-brim-mark2/2026-12-02-weld-rotator-ground-mark2-7cffa7b7/2026-12-02-weld-rotator-ground-mark2-7cffa7b7.3mf",
+    "profile_sha256": "5bf302cc08187a46c1a6f81683db0a641c63aaa9b5e3155eb8dfea7246578862"
   },
   "interface_feature_policy": "All support bodies are retained; unlabelled interfaces have unknown contact count and build-up.",
   "interfaces": [],
