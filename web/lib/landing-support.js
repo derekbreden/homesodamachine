@@ -36,7 +36,7 @@ export function renderLandingSupport() {
         </li>
         <li>
           <a class="home-support-supplier-logo home-support-supplier-logo--jlc" href="https://jlcpcb.com/"><img src="/suppliers/jlcpcb.svg" width="141" height="31" loading="lazy" alt="JLCPCB"></a>
-          <p>Circuit boards and controller assembly.</p>
+          <p>Assembled circuit boards.</p>
         </li>
         <li>
           <a class="home-support-supplier-logo home-support-supplier-logo--scs" href="https://sendcutsend.com/"><img src="/suppliers/sendcutsend.svg" width="169" height="30" loading="lazy" alt="SendCutSend"></a>
