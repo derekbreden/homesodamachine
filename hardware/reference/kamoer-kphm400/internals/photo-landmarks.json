@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "unit": "Kamoer KPHM600-SW3B17 12V peristaltic flavor pump (HSM-0044)",
+  "purpose": "Photogrammetric internal teardown landmarks captured from Canon EOS R50 V videos C048 & C049 (2026-12-03), anchored to the scan-verified exterior datums of hardware/reference/kamoer-kphm400/scan_model.rs and ISO 688Z bearing dimensions.",
+  "source_videos": [
+    {
+      "clip": "Canon-R50V/2026-12-03/A_0001C048A261203_2212119V_CANON.MP4",
+      "duration_s": 162.46,
+      "resolution": "1920x1080",
+      "shows": "Disassembly of 4 long front screws, separation of front cover, demonstration that rear head body separates from square mounting flange exposing the 8-slot white POM dog-clutch drive hub and rear cross-pin shaft, and rotor/tube geometry."
+    },
+    {
+      "clip": "Canon-R50V/2026-12-03/A_0001C049A261203_2215225E_CANON.MP4",
+      "duration_s": 140.84,
+      "resolution": "1920x1080",
+      "shows": "Slip-on 688Z front ball bearing removal/reinstall, close-up macro tour of front cover interior (cylindrical occlusion track, bearing cup, 2 internal screw towers, dual clamping ribs in both outlet troughs), and reassembly torque test confirming lowest screwdriver setting clamps & seals BPT over 1/4 in LLDPE."
+    }
+  ],
+  "calibration_anchors": [
+    {
+      "feature": "Front rotor ball bearing (stamped '688Z' on steel shield, C048 t=132s & C049 t=0s)",
+      "value_mm": { "id": 8.0, "od": 16.0, "width": 5.0 },
+      "basis": "ISO 15 standard 688Z thin-section deep-groove ball bearing",
+      "uncertainty_mm": 0.02
+    },
+    {
+      "feature": "4x head cover corner screw pattern",
+      "value_mm": { "x_pitch": 34.0, "y_pitch": 37.4, "positions": [[-17.0, -18.7], [17.0, -18.7], [-17.0, 18.7], [17.0, 18.7]] },
+      "basis": "scan_model.rs & C049 t=54s / C048 t=120s (agreement within 0.2%)",
+      "uncertainty_mm": 0.1
+    },
+    {
+      "feature": "Square mounting flange width & thickness",
+      "value_mm": { "width": 62.6, "depth": 62.6, "z_span": [-8.0, 0.0] },
+      "basis": "scan_model.rs (3D scan registered)",
+      "uncertainty_mm": 0.1
+    },
+    {
+      "feature": "PharMed BPT B17 tube & inserted black 1/4 in LLDPE stubs",
+      "value_mm": { "bpt_id": 6.4, "bpt_od": 9.6, "bpt_wall": 1.6, "lldpe_od": 6.35 },
+      "basis": "BOM HSM-0044 / Saint-Gobain B17 spec",
+      "uncertainty_mm": 0.1
+    }
+  ],
+  "measured_internal_features_mm": {
+    "occlusion_track_inner_radius": {
+      "value": 20.0,
+      "basis": "C049 t=54s (342 px at 17.10 px/mm = 20.00 mm), cross-checked with roller sweep + 2x1.6 mm BPT occlusion",
+      "uncertainty_mm": 0.3
+    },
+    "bearing_cup_bore_diameter": {
+      "value": 16.0,
+      "outer_wall_diameter": 18.8,
+      "center_y": 0.5,
+      "basis": "Receives ISO 688Z OD 16.0 mm; confirmed on C049 t=54s (248 px at 15.6 px/mm floor scale)",
+      "uncertainty_mm": 0.15
+    },
+    "rotor_yellow_plate_diameter": {
+      "value": 31.0,
+      "basis": "C048 t=158s (416 px at 13.4 px/mm)",
+      "uncertainty_mm": 0.4
+    },
+    "roller_pin_pcd": {
+      "value": 23.0,
+      "pin_radius": 11.5,
+      "pin_diameter": 3.0,
+      "roller_count": 3,
+      "alternate_holes": 3,
+      "basis": "C048 t=158s (r = 154.3 px at 13.4 px/mm)",
+      "uncertainty_mm": 0.4
+    },
+    "roller_barrel_diameter": {
+      "value": 11.2,
+      "outer_sweep_radius": 17.1,
+      "radial_occlusion_gap": 2.9,
+      "basis": "C048 t=158s & t=132s flanged POM spool rollers; 2.9 mm gap = ~9.4% compression on 3.2 mm double BPT wall",
+      "uncertainty_mm": 0.4
+    },
+    "outlet_clamping_channel_diameter": {
+      "value": 8.8,
+      "clamping_ribs_per_half": 2,
+      "rib_protrusion": 0.55,
+      "rib_pitch": 4.3,
+      "basis": "C049 t=54s (150 px at 17.10 px/mm = 8.77 mm); compresses 9.6 mm BPT onto 6.35 mm LLDPE",
+      "uncertainty_mm": 0.3
+    },
+    "drive_hub_8slot_od": {
+      "value": 25.0,
+      "flange_pocket_diameter": 25.8,
+      "slot_count": 8,
+      "slot_pitch_deg": 45.0,
+      "slot_width": 3.1,
+      "basis": "C048 t=120s (330 px pocket at 12.84 px/mm = 25.7 mm)",
+      "uncertainty_mm": 0.4
+    },
+    "rear_drive_cross_pin": {
+      "shaft_diameter": 9.6,
+      "pin_diameter": 2.5,
+      "pin_length": 22.0,
+      "basis": "C048 t=120s (280 px at 12.65 px/mm = 22.1 mm; shaft 123 px = 9.7 mm)",
+      "uncertainty_mm": 0.4
+    },
+    "head_fasteners": {
+      "count": 4,
+      "size": "M3 x 45 mm",
+      "engagement": "Threads into 4 brass inserts embedded in square mounting flange at Z = -8.0",
+      "structural_note": "Single bolt stack clamps head_cover + head_back + flange together; removing the 4 cover screws also releases head_back off the 8-slot dog clutch."
+    }
+  },
+  "limits": [
+    "Internal dimensions are photogrammetrically calibrated from 1080p macro video frames anchored to scan_model.rs and ISO 688Z bearing dimensions (~±0.3-0.5 mm). Before printing a precision-fit replacement cover or bearing seat, verify critical tolerances (bearing cup ID, occlusion track radius, and Z parting-plane stackup) with calipers on the disassembled head."
+  ]
+}

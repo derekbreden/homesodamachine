@@ -11,6 +11,10 @@ name = "kamoer-scan"
 path = "../../../hardware/reference/kamoer-kphm400/scan_model.rs"
 
 [[example]]
+name = "kamoer-internals"
+path = "../../../hardware/reference/kamoer-kphm400/internals/internals_model.rs"
+
+[[example]]
 name = "teyleten-scan"
 path = "../../../hardware/reference/teyleten-relay/scan_model.rs"
 
