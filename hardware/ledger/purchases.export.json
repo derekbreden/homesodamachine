@@ -585,6 +585,14 @@
       "purchase_id": "pur-870e9ad9da324c92bdac254c7fb54fa7"
     },
     {
+      "allocation_id": "alloc-4199dc80a290486aa8b9f074753103c0",
+      "amount_minor": 8889,
+      "currency": "USD",
+      "event_id": "evt-a606c39c74f54cbbb7510228d75b8d2a",
+      "order_id": "bambu:us805513784591437824",
+      "purchase_id": "pur-2fe2519378c241f8bda019d28e3c59ac"
+    },
+    {
       "allocation_id": "alloc-42b8617e92d04039babac8507a99d26d",
       "amount_minor": 768,
       "currency": "USD",
@@ -1079,6 +1087,14 @@
       "event_id": "evt-9ed31057386d4c8fb11aeec9f8b619f8",
       "order_id": "amazon:112-1265759-9506602",
       "purchase_id": "pur-c692f77e911c4e6fa40da3baf52ca7bd"
+    },
+    {
+      "allocation_id": "alloc-88096c347f35432cbb03c3ac07d79ec1",
+      "amount_minor": 832,
+      "currency": "USD",
+      "event_id": "evt-a606c39c74f54cbbb7510228d75b8d2a",
+      "order_id": "bambu:us805513784591437824",
+      "purchase_id": "pur-a4e659860a344784ba61c1d69b3639e0"
     },
     {
       "allocation_id": "alloc-8bb78428ad344b5b9c3eabd28822fbfc",
@@ -1833,6 +1849,14 @@
       "purchase_id": "pur-ddb913745e3c493195aa3411e9795a3d"
     },
     {
+      "allocation_id": "alloc-e99403e9fd72478290003b6569816a5c",
+      "amount_minor": 2598,
+      "currency": "USD",
+      "event_id": "evt-a606c39c74f54cbbb7510228d75b8d2a",
+      "order_id": "bambu:us805513784591437824",
+      "purchase_id": "pur-7fc02e3fca324a099debe3009b2812ad"
+    },
+    {
       "allocation_id": "alloc-ea2ae98cf9c04662b7cd85f0aa96be4f",
       "amount_minor": 3478,
       "currency": "USD",
@@ -1977,7 +2001,7 @@
       "purchase_id": "pur-e09e5d28db894792aef087da03caea51"
     }
   ],
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-04",
   "coverage": [
     {
       "checked_at": "2026-10-04",
@@ -2287,6 +2311,27 @@
       ],
       "stream": "subscription",
       "vendor": "Anthropic"
+    },
+    {
+      "checked_at": "2026-12-04",
+      "complete_period": null,
+      "coverage": "partial",
+      "coverage_id": "coverage-2badb0a7c10b4ca992b0023edfaf8f3b",
+      "evidence_type": "merchant_order_page",
+      "examined_period": {
+        "end": "2026-12-04",
+        "start": "2026-12-04"
+      },
+      "note": "Scoped to named Bambu Lab US order us805513784591437824 verified in signed-in Mac Chrome Bambu Lab US Order Details and Gmail order confirmation email; no account-completeness claim.",
+      "order_ids": [
+        "bambu:us805513784591437824"
+      ],
+      "source_ids": [
+        "src-d018cd8750194057b93bf2c5489204a8",
+        "src-d44dbe7f91104476b840805aec9acabb"
+      ],
+      "stream": "named H2C build plate, liquid glue, wiper pads and silicone socks order",
+      "vendor": "Bambu Lab"
     },
     {
       "checked_at": "2026-10-04",
@@ -8756,6 +8801,35 @@
     },
     {
       "allocation_ids": [
+        "alloc-4199dc80a290486aa8b9f074753103c0",
+        "alloc-88096c347f35432cbb03c3ac07d79ec1",
+        "alloc-e99403e9fd72478290003b6569816a5c"
+      ],
+      "allocation_status": "all_project",
+      "amount_minor": 12319,
+      "confirmation": "expected",
+      "currency": "USD",
+      "event_date": null,
+      "event_id": "evt-a606c39c74f54cbbb7510228d75b8d2a",
+      "event_type": "charge",
+      "order_ids": [
+        "bambu:us805513784591437824"
+      ],
+      "purchase_ids": [
+        "pur-2fe2519378c241f8bda019d28e3c59ac",
+        "pur-7fc02e3fca324a099debe3009b2812ad",
+        "pur-a4e659860a344784ba61c1d69b3639e0"
+      ],
+      "source_ids": [
+        "src-d018cd8750194057b93bf2c5489204a8",
+        "src-d44dbe7f91104476b840805aec9acabb"
+      ],
+      "unallocated_to_purchase_minor": 0,
+      "vendor": "Bambu Lab",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "allocation_ids": [
         "alloc-0666e29e3ff146d487d0b682859db9a1"
       ],
       "allocation_status": "all_project",
@@ -11189,6 +11263,29 @@
     },
     {
       "event_ids": [
+        "evt-a606c39c74f54cbbb7510228d75b8d2a"
+      ],
+      "gap_id": "gap-5dddbff159854f75babc2fe6c5f2ef5d",
+      "missing_fact": "Shipment, delivery date, paid invoice, and completed merchant charge/date remain pending; order us805513784591437824 placed 2026-12-04 is currently Processing with no invoice issued yet.",
+      "order_ids": [
+        "bambu:us805513784591437824"
+      ],
+      "purchase_ids": [
+        "pur-2fe2519378c241f8bda019d28e3c59ac",
+        "pur-7fc02e3fca324a099debe3009b2812ad",
+        "pur-a4e659860a344784ba61c1d69b3639e0"
+      ],
+      "source_ids": [
+        "src-d018cd8750194057b93bf2c5489204a8",
+        "src-d44dbe7f91104476b840805aec9acabb"
+      ],
+      "sources_checked": [
+        "Signed-in Bambu Lab US Order Details checked 2026-12-04",
+        "Bambu Lab US order confirmation email received 2026-12-04"
+      ]
+    },
+    {
+      "event_ids": [
         "evt-77ee544b67e842518005da763a64a368"
       ],
       "gap_id": "gap-711deeed735048d1a4296be77d3edf3f",
@@ -11632,7 +11729,7 @@
       ]
     }
   ],
-  "input_fingerprint": "sha256:e402593d4165530eb13f6bb077588f686844d5af0b78986ec407963198269d96",
+  "input_fingerprint": "sha256:6ed181b4aa2d57078ebb7bbb5691f061108e1783e94df6348bd3ed8aac73314d",
   "orders": [
     {
       "allocation_status": "all_project",
@@ -20477,6 +20574,28 @@
     },
     {
       "allocation_status": "all_project",
+      "event_ids": [
+        "evt-a606c39c74f54cbbb7510228d75b8d2a"
+      ],
+      "order_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "order_id": "bambu:us805513784591437824",
+      "purchase_ids": [
+        "pur-2fe2519378c241f8bda019d28e3c59ac",
+        "pur-7fc02e3fca324a099debe3009b2812ad",
+        "pur-a4e659860a344784ba61c1d69b3639e0"
+      ],
+      "reference": "us805513784591437824",
+      "source_ids": [
+        "src-d018cd8750194057b93bf2c5489204a8",
+        "src-d44dbe7f91104476b840805aec9acabb"
+      ],
+      "vendor": "Bambu Lab"
+    },
+    {
+      "allocation_status": "all_project",
       "event_ids": [],
       "order_date": {
         "precision": "day",
@@ -28098,6 +28217,53 @@
       "stream": "purchase",
       "unit_amount_minor": null,
       "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
+      "amount_evidence": "final_vendor_amount",
+      "amount_minor": 8889,
+      "contributes": true,
+      "currency": "USD",
+      "delivery_date": null,
+      "description": "Bambu Textured PEI Plate (H2C) ×1 ($54.99) + Nozzle Wiping Pad - H2 Series (H2D/H2C, 5 pads/pack) ×2 packs ($13.98) + Silicone Sock for Hotend — H2C Left Hotend (3/pack) ×4 packs ($11.96) + Silicone Sock for Hotend — H2C Right Hotend (3/pack) ×4 packs ($7.96)",
+      "event_ids": [
+        "evt-a606c39c74f54cbbb7510228d75b8d2a"
+      ],
+      "fulfillment": "ON-ORDER",
+      "invoice_date": null,
+      "ledger_purchase_id": "pur-2fe2519378c241f8bda019d28e3c59ac",
+      "merchant_charge_allocated_minor": 0,
+      "merchant_refund_allocated_minor": 0,
+      "order_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "order_ids": [
+        "bambu:us805513784591437824"
+      ],
+      "payment_evidence": "unknown",
+      "price_basis": "row_total",
+      "purchase_id": "pur-2fe2519378c241f8bda019d28e3c59ac",
+      "purpose": "equipment_tooling",
+      "quantity": null,
+      "quantity_text": "",
+      "receipt_date": null,
+      "record_role": "purchase",
+      "row_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "row_date_basis": "order_date",
+      "section": "15. 3D printing equipment and filaments (Bambu Lab direct)",
+      "service_period": null,
+      "source_ids": [
+        "src-d018cd8750194057b93bf2c5489204a8",
+        "src-d44dbe7f91104476b840805aec9acabb"
+      ],
+      "split_charge": false,
+      "stream": "purchase",
+      "unit_amount_minor": null,
+      "vendor": "Bambu Lab"
     },
     {
       "allocation_status": "all_project",
@@ -40247,6 +40413,53 @@
     },
     {
       "allocation_status": "all_project",
+      "amount_evidence": "final_vendor_amount",
+      "amount_minor": 2598,
+      "contributes": true,
+      "currency": "USD",
+      "delivery_date": null,
+      "description": "Liquid Glue — All Series / 4 pcs ×1 ($59.96 − $33.98 item discount)",
+      "event_ids": [
+        "evt-a606c39c74f54cbbb7510228d75b8d2a"
+      ],
+      "fulfillment": "ON-ORDER",
+      "invoice_date": null,
+      "ledger_purchase_id": "pur-7fc02e3fca324a099debe3009b2812ad",
+      "merchant_charge_allocated_minor": 0,
+      "merchant_refund_allocated_minor": 0,
+      "order_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "order_ids": [
+        "bambu:us805513784591437824"
+      ],
+      "payment_evidence": "unknown",
+      "price_basis": "row_total",
+      "purchase_id": "pur-7fc02e3fca324a099debe3009b2812ad",
+      "purpose": "consumables_materials",
+      "quantity": null,
+      "quantity_text": "",
+      "receipt_date": null,
+      "record_role": "purchase",
+      "row_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "row_date_basis": "order_date",
+      "section": "15. 3D printing equipment and filaments (Bambu Lab direct)",
+      "service_period": null,
+      "source_ids": [
+        "src-d018cd8750194057b93bf2c5489204a8",
+        "src-d44dbe7f91104476b840805aec9acabb"
+      ],
+      "split_charge": false,
+      "stream": "purchase",
+      "unit_amount_minor": null,
+      "vendor": "Bambu Lab"
+    },
+    {
+      "allocation_status": "all_project",
       "amount_evidence": "legacy_unverified",
       "amount_minor": 1286,
       "contributes": true,
@@ -45875,6 +46088,53 @@
       "stream": "purchase",
       "unit_amount_minor": null,
       "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
+      "amount_evidence": "final_vendor_amount",
+      "amount_minor": 832,
+      "contributes": true,
+      "currency": "USD",
+      "delivery_date": null,
+      "description": "NE sales tax (5.5% state $6.32 + 1.75% Lincoln $2.00); shipping waived",
+      "event_ids": [
+        "evt-a606c39c74f54cbbb7510228d75b8d2a"
+      ],
+      "fulfillment": "ON-ORDER",
+      "invoice_date": null,
+      "ledger_purchase_id": "pur-a4e659860a344784ba61c1d69b3639e0",
+      "merchant_charge_allocated_minor": 0,
+      "merchant_refund_allocated_minor": 0,
+      "order_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "order_ids": [
+        "bambu:us805513784591437824"
+      ],
+      "payment_evidence": "unknown",
+      "price_basis": "row_total",
+      "purchase_id": "pur-a4e659860a344784ba61c1d69b3639e0",
+      "purpose": "unclassified",
+      "quantity": null,
+      "quantity_text": "",
+      "receipt_date": null,
+      "record_role": "purchase",
+      "row_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "row_date_basis": "order_date",
+      "section": "15. 3D printing equipment and filaments (Bambu Lab direct)",
+      "service_period": null,
+      "source_ids": [
+        "src-d018cd8750194057b93bf2c5489204a8",
+        "src-d44dbe7f91104476b840805aec9acabb"
+      ],
+      "split_charge": false,
+      "stream": "purchase",
+      "unit_amount_minor": null,
+      "vendor": "Bambu Lab"
     },
     {
       "allocation_status": "all_project",
@@ -70984,6 +71244,26 @@
       "verified_at": "2026-10-04"
     },
     {
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "document_type": "email_order_confirmation",
+      "note": "Bambu Lab US order confirmation email received 2026-12-04 corroborates all five line items, USD 114.87 subtotal, USD 0.00 credit, USD 0.00 shipping, USD 8.32 tax (Lincoln USD 2.00 + Nebraska USD 6.32), and USD 123.19 Grand Total / Net Payment for order us805513784591437824. Delivery estimate is 3-6 business days after shipping. Does not independently prove shipment, delivery, or completed merchant charge.",
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "reference": "us805513784591437824",
+      "source_id": "src-d018cd8750194057b93bf2c5489204a8",
+      "vendor": "Bambu Lab",
+      "verified_at": "2026-12-04"
+    },
+    {
       "document_date": null,
       "document_type": "completed_merchant_transaction",
       "merchant_event_date": {
@@ -71040,6 +71320,22 @@
       "source_id": "src-d4488f0ba1844e7faf9448e44f401941",
       "vendor": "Amazon",
       "verified_at": "2026-10-04"
+    },
+    {
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "document_type": "merchant_order_page",
+      "note": "Signed-in Bambu Lab US Order Details for us805513784591437824 (placed 2026-12-04, status Processing) itemizes Bambu Textured PEI Plate H2C x1 (USD 54.99), Liquid Glue All Series / 4 pcs x1 (USD 25.98 after USD 33.98 item discount from USD 59.96), Nozzle Wiping Pad - H2 Series H2D/H2C x2 packs (USD 13.98), Silicone Sock for Hotend H2C Left Hotend x4 packs (USD 11.96), and Silicone Sock for Hotend H2C Right Hotend x4 packs (USD 7.96). Subtotal USD 114.87, shipping USD 0.00, tax USD 8.32 (Lincoln 1.75% USD 2.00 + Nebraska 5.5% USD 6.32), Grand Total and Net Payment USD 123.19; no credit applied and no paid invoice issued yet. Future 115 loyalty credits shown on order details are not yet issued. Shipment, delivery, and completed merchant charge remain pending.",
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "reference": "us805513784591437824",
+      "source_id": "src-d44dbe7f91104476b840805aec9acabb",
+      "vendor": "Bambu Lab",
+      "verified_at": "2026-12-04"
     },
     {
       "document_date": null,
@@ -73479,16 +73775,19 @@
           "unknown_amount_ids": []
         },
         {
-          "amount_minor": 44586,
+          "amount_minor": 56905,
           "currency": "USD",
           "fulfillment": "ON-ORDER",
           "purchase_ids": [
             "pur-102a420aa468471e96598b29a19cf4e6",
+            "pur-2fe2519378c241f8bda019d28e3c59ac",
             "pur-301d68520c0d4f8bacf53735dcc47bd3",
             "pur-3dd77ca3921441c886af827d206f505c",
             "pur-4eaf76e6557740d7b0e85e0be8664f71",
             "pur-57f0ef0cd8af410a83079f2e83413fea",
             "pur-5caf48bbb5b44f2bbac11f37b1608ead",
+            "pur-7fc02e3fca324a099debe3009b2812ad",
+            "pur-a4e659860a344784ba61c1d69b3639e0",
             "pur-b9bafafdb5144a699d5736dc3fa62751",
             "pur-dbc71b375de04d3ea5faf605fd2d6f54",
             "pur-e6ed1077c0d343a98f43eff9a558103a",
@@ -73510,11 +73809,14 @@
       "expected_refund_event_ids": [],
       "outstanding_purchase_ids": [
         "pur-102a420aa468471e96598b29a19cf4e6",
+        "pur-2fe2519378c241f8bda019d28e3c59ac",
         "pur-301d68520c0d4f8bacf53735dcc47bd3",
         "pur-3dd77ca3921441c886af827d206f505c",
         "pur-4eaf76e6557740d7b0e85e0be8664f71",
         "pur-57f0ef0cd8af410a83079f2e83413fea",
         "pur-5caf48bbb5b44f2bbac11f37b1608ead",
+        "pur-7fc02e3fca324a099debe3009b2812ad",
+        "pur-a4e659860a344784ba61c1d69b3639e0",
         "pur-b6c01a5b012340fc888139c1070dc054",
         "pur-b9bafafdb5144a699d5736dc3fa62751",
         "pur-c887374045604177851c4a81cc779f0e",
@@ -73540,6 +73842,7 @@
         "evt-8733331cccaa40d2b47ffde578a9bcd0",
         "evt-95d9935a302643fdb1fa901b9d6b7c1d",
         "evt-a3c8a2e1a259405e85d14c27817deb58",
+        "evt-a606c39c74f54cbbb7510228d75b8d2a",
         "evt-afa937140f37458b8384ec75776d3b51",
         "evt-dd0206f40969457c9efecbf842c1cdac"
       ],
@@ -73931,6 +74234,7 @@
             "evt-99939add7e964cfb9fb65ee05dc98a55",
             "evt-a3c8a2e1a259405e85d14c27817deb58",
             "evt-a44b7291eb25461f97cd8d045faebd4e",
+            "evt-a606c39c74f54cbbb7510228d75b8d2a",
             "evt-afa937140f37458b8384ec75776d3b51",
             "evt-c73bf4b9bbe14a74b8b42e94dabd00aa",
             "evt-dd0206f40969457c9efecbf842c1cdac",
@@ -74719,13 +75023,16 @@
           "currency": "USD",
           "estimate_minor": 3731,
           "evidence_scope": "retrieved_records_only",
-          "final_vendor_amount_minor": 0,
+          "final_vendor_amount_minor": 12319,
           "legacy_unverified_minor": 0,
           "month": "2026-12",
           "purchase_ids": [
-            "pur-57f0ef0cd8af410a83079f2e83413fea"
+            "pur-2fe2519378c241f8bda019d28e3c59ac",
+            "pur-57f0ef0cd8af410a83079f2e83413fea",
+            "pur-7fc02e3fca324a099debe3009b2812ad",
+            "pur-a4e659860a344784ba61c1d69b3639e0"
           ],
-          "total_minor": 3731,
+          "total_minor": 16050,
           "unknown_amount_ids": []
         }
       ],
@@ -74736,7 +75043,7 @@
           "purpose": "components"
         },
         {
-          "amount_minor": 669675,
+          "amount_minor": 672273,
           "currency": "USD",
           "purpose": "consumables_materials"
         },
@@ -74751,7 +75058,7 @@
           "purpose": "engineering_software_services"
         },
         {
-          "amount_minor": 2416548,
+          "amount_minor": 2425437,
           "currency": "USD",
           "purpose": "equipment_tooling"
         },
@@ -74761,7 +75068,7 @@
           "purpose": "hosting_domains"
         },
         {
-          "amount_minor": 50529,
+          "amount_minor": 51361,
           "currency": "USD",
           "purpose": "unclassified"
         }
@@ -74770,9 +75077,9 @@
         {
           "currency": "USD",
           "estimate_minor": 290613,
-          "final_vendor_amount_minor": 2973765,
+          "final_vendor_amount_minor": 2986084,
           "legacy_unverified_minor": 1898308,
-          "total_minor": 5162686
+          "total_minor": 5175005
         }
       ],
       "undated_unallocated": [
@@ -74928,6 +75235,7 @@
         "gap-406f4b1a03284eca962e6b3bffb8b9c7",
         "gap-40a04fd67b1f469ebec51aa79a1e2aa7",
         "gap-55aefb37c76140789e0bf094e8e3443f",
+        "gap-5dddbff159854f75babc2fe6c5f2ef5d",
         "gap-711deeed735048d1a4296be77d3edf3f",
         "gap-7b003c39b4994fdd80743a158f753784",
         "gap-7dc719f6e334459abab4ecaec07873e1",
@@ -74956,7 +75264,7 @@
           "legacy_unverified_purchase_minor": 1898308,
           "order_only_charge_allocation_minor": 6561,
           "partial_charge_purchase_minor": 0,
-          "purchases_without_merchant_charge_minor": 2504040,
+          "purchases_without_merchant_charge_minor": 2516359,
           "undated_charge_minor": 563952,
           "undated_refund_minor": 0,
           "undated_unallocated_purchase_minor": 1015275,
@@ -75028,6 +75336,7 @@
         "coverage-27fcd2bdf42c4ab082babc20177a8869",
         "coverage-289b30c85ed54017820f5c3461d2a7b8",
         "coverage-295e75abc74e4148bd60c74ec0137b63",
+        "coverage-2badb0a7c10b4ca992b0023edfaf8f3b",
         "coverage-2d51b79d574e41f6b0434890709865bc",
         "coverage-307700ff6b0148c09b07a24ee33c547b",
         "coverage-30e83ca3a089411d845602c78b7c2aac",
@@ -75713,6 +76022,7 @@
         "pur-2ea84071bce44b5fbac595a3c4e6cd90",
         "pur-2efa25e348044fe08067b69459e4ec19",
         "pur-2f14d60432b24b319fc62deac47e5bc0",
+        "pur-2fe2519378c241f8bda019d28e3c59ac",
         "pur-301d68520c0d4f8bacf53735dcc47bd3",
         "pur-309471632e7349928ff68b62bc97314f",
         "pur-3185ba3b336046a39ecb13f213d48f8a",
@@ -75892,6 +76202,7 @@
         "pur-7dbe18c3a31842fdb95ee876aba52106",
         "pur-7e10c7635d424871a6d1ec291cb0451f",
         "pur-7f274b6a86f5498d86be3c929534fef7",
+        "pur-7fc02e3fca324a099debe3009b2812ad",
         "pur-7fdf05c1bdde4ed8bb23130334e10db1",
         "pur-7ff00d6c81e044de8b1322aa40adad89",
         "pur-8108029584db4221867aed4085f839a3",
@@ -75970,6 +76281,7 @@
         "pur-a306c668d8404ae7b814b49320456fb2",
         "pur-a315ebcc82034331b7c9b9a3f9714aa4",
         "pur-a42cf53d49fa43ca9f11e1024291cc25",
+        "pur-a4e659860a344784ba61c1d69b3639e0",
         "pur-a52a7f9d818044e8a32955ecd3a28d01",
         "pur-a53ccd97d110495190a9b5e728f00720",
         "pur-a5a649c9e5d44becb55d3921d1a625f7",
@@ -76180,6 +76492,7 @@
         "evt-99939add7e964cfb9fb65ee05dc98a55",
         "evt-a3c8a2e1a259405e85d14c27817deb58",
         "evt-a44b7291eb25461f97cd8d045faebd4e",
+        "evt-a606c39c74f54cbbb7510228d75b8d2a",
         "evt-afa937140f37458b8384ec75776d3b51",
         "evt-c73bf4b9bbe14a74b8b42e94dabd00aa",
         "evt-dd0206f40969457c9efecbf842c1cdac",
@@ -76324,7 +76637,7 @@
   "validation": {
     "errors": [],
     "warnings": [
-      "31 authored evidence gap(s) remain",
+      "32 authored evidence gap(s) remain",
       "coverage-008d521abab24498bf9db4a8c5993e38: evidence coverage is unknown",
       "coverage-013f6586dbf840c8836ae7289d9827b3: evidence coverage is partial",
       "coverage-07575d26f1b2453ba683076fe7b7fa9c: evidence coverage is partial",
@@ -76340,6 +76653,7 @@
       "coverage-27fcd2bdf42c4ab082babc20177a8869: evidence coverage is partial",
       "coverage-289b30c85ed54017820f5c3461d2a7b8: evidence coverage is partial",
       "coverage-295e75abc74e4148bd60c74ec0137b63: evidence coverage is partial",
+      "coverage-2badb0a7c10b4ca992b0023edfaf8f3b: evidence coverage is partial",
       "coverage-2d51b79d574e41f6b0434890709865bc: evidence coverage is unknown",
       "coverage-307700ff6b0148c09b07a24ee33c547b: evidence coverage is partial",
       "coverage-30e83ca3a089411d845602c78b7c2aac: evidence coverage is partial",

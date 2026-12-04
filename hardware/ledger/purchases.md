@@ -736,6 +736,9 @@ A confirmation carries no order date. The number after `us` is a snowflake ID: `
 | <!--purchase:pur-25f35741f88e40729bec555987f79640--> 2026-10-08 | us784775952755326977 | ASA Aero filament with spool, White 46100, 1 kg ×2 ($99.98) + NE tax $7.25; shipping waived — the magnetic-float material | $107.23 | ACQUIRED (delivered Oct 13; Bambu delivery confirmation in Gmail) |
 | <!--purchase:pur-8b3d0e7a5c9f4e2b4a7d1c3e5f6a8b07--> 2026-10-26 | us791135084148191233 | H2C Induction Hotend (Right), standard flow, hardened steel: 0.8 mm ×2 ($79.98) + 0.6 mm ×2 ($79.98) + NE tax $11.60; shipping waived | $171.56 | ACQUIRED (delivery confirmed; exact day unknown) |
 | <!--purchase:pur-6655f4a0c1c747bc8ce06a69596eb432--> 2026-11-07 | us795729195777990656 | PETG Basic filament with spool ×3 — Red 30201, White 30106, Navy Blue 30604 (1 kg each, one of each color; $15.29 each after bulk discount, $45.87 subtotal) + shipping $6.99 + NE tax $3.83 | $56.69 | ACQUIRED (delivered 2026-11-12; all three spools named in shipment notification) |
+| <!--purchase:pur-2fe2519378c241f8bda019d28e3c59ac--> 2026-12-04 | us805513784591437824 | Bambu Textured PEI Plate (H2C) ×1 ($54.99) + Nozzle Wiping Pad - H2 Series (H2D/H2C, 5 pads/pack) ×2 packs ($13.98) + Silicone Sock for Hotend — H2C Left Hotend (3/pack) ×4 packs ($11.96) + Silicone Sock for Hotend — H2C Right Hotend (3/pack) ×4 packs ($7.96) | $88.89 | ON-ORDER |
+| <!--purchase:pur-7fc02e3fca324a099debe3009b2812ad--> 2026-12-04 | us805513784591437824 | Liquid Glue — All Series / 4 pcs ×1 ($59.96 − $33.98 item discount) | $25.98 | ON-ORDER |
+| <!--purchase:pur-a4e659860a344784ba61c1d69b3639e0--> 2026-12-04 | us805513784591437824 | NE sales tax (5.5% state $6.32 + 1.75% Lincoln $2.00); shipping waived | $8.32 | ON-ORDER |
 | **§15 acquired valuation** | | | **[$9,766.80](LEDGER_SEC15)** | |
 
 ## 16. Laser welding / cleaning / cutting
@@ -883,16 +886,16 @@ Printed copies of the [install guide](/hardware/install-guide/README.md). Lulu o
 | Acquired hardware valuation — includes replaced/returned originals | [$44,006.99](LEDGER_ACQUIRED_HW) |
 | Engineering services (§18) | [$7,120.94](LEDGER_LABOR) |
 | Acquired procurement valuation (combined) | [$51,127.93](LEDGER_ACQUIRED_COMBINED) |
-| ON-ORDER | [$445.86](LEDGER_ON_ORDER) |
+| ON-ORDER | [$569.05](LEDGER_ON_ORDER) |
 | MISSING — not in hand | [$53.07](LEDGER_MISSING) |
 | LIKELY-TO-BUY | $0.00 |
-| **Recorded procurement valuation — includes commitments** | [$51,626.86](LEDGER_GRAND_TOTAL) |
+| **Recorded procurement valuation — includes commitments** | [$51,750.05](LEDGER_GRAND_TOTAL) |
 
 Price evidence within the procurement valuation:
 
 | Amount basis | USD |
 |---|---|
-| Final vendor amounts | [$29,737.65](LEDGER_FINAL_VENDOR) |
+| Final vendor amounts | [$29,860.84](LEDGER_FINAL_VENDOR) |
 | Estimated amounts | [$2,906.13](LEDGER_ESTIMATES) |
 | Legacy / unverified amounts | [$18,983.08](LEDGER_LEGACY_UNVERIFIED) |
 

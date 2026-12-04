@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-04",
   "reporting_period": {
     "start": "2026-01-01",
     "end": "2026-12-31"
@@ -10476,6 +10476,45 @@
         "src-84cfeac7db5d4f8bb95a23c99b362515",
         "src-13cf53c8eb094d808ce10c42ccddfd40"
       ]
+    },
+    "pur-2fe2519378c241f8bda019d28e3c59ac": {
+      "vendor": "Bambu Lab",
+      "purpose": "equipment_tooling",
+      "amount_evidence": "final_vendor_amount",
+      "order_ids": [
+        "bambu:us805513784591437824"
+      ],
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-d44dbe7f91104476b840805aec9acabb",
+        "src-d018cd8750194057b93bf2c5489204a8"
+      ]
+    },
+    "pur-7fc02e3fca324a099debe3009b2812ad": {
+      "vendor": "Bambu Lab",
+      "purpose": "consumables_materials",
+      "amount_evidence": "final_vendor_amount",
+      "order_ids": [
+        "bambu:us805513784591437824"
+      ],
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-d44dbe7f91104476b840805aec9acabb",
+        "src-d018cd8750194057b93bf2c5489204a8"
+      ]
+    },
+    "pur-a4e659860a344784ba61c1d69b3639e0": {
+      "vendor": "Bambu Lab",
+      "purpose": "unclassified",
+      "amount_evidence": "final_vendor_amount",
+      "order_ids": [
+        "bambu:us805513784591437824"
+      ],
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-d44dbe7f91104476b840805aec9acabb",
+        "src-d018cd8750194057b93bf2c5489204a8"
+      ]
     }
   },
   "orders": {
@@ -17056,6 +17095,19 @@
         "src-84cfeac7db5d4f8bb95a23c99b362515",
         "src-13cf53c8eb094d808ce10c42ccddfd40"
       ]
+    },
+    "bambu:us805513784591437824": {
+      "vendor": "Bambu Lab",
+      "reference": "us805513784591437824",
+      "order_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-d44dbe7f91104476b840805aec9acabb",
+        "src-d018cd8750194057b93bf2c5489204a8"
+      ]
     }
   },
   "events": [
@@ -21832,6 +21884,24 @@
       "order_ids": [
         "amazon:112-8615241-8649860"
       ]
+    },
+    {
+      "event_id": "evt-a606c39c74f54cbbb7510228d75b8d2a",
+      "vendor": "Bambu Lab",
+      "event_type": "charge",
+      "confirmation": "expected",
+      "event_date": null,
+      "amount_minor": 12319,
+      "currency": "USD",
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-d44dbe7f91104476b840805aec9acabb",
+        "src-d018cd8750194057b93bf2c5489204a8"
+      ],
+      "verified_at": "2026-12-04",
+      "order_ids": [
+        "bambu:us805513784591437824"
+      ]
     }
   ],
   "allocations": [
@@ -23809,6 +23879,30 @@
       "purchase_id": "pur-57f0ef0cd8af410a83079f2e83413fea",
       "order_id": "amazon:112-8615241-8649860",
       "amount_minor": 3731,
+      "currency": "USD"
+    },
+    {
+      "allocation_id": "alloc-4199dc80a290486aa8b9f074753103c0",
+      "event_id": "evt-a606c39c74f54cbbb7510228d75b8d2a",
+      "purchase_id": "pur-2fe2519378c241f8bda019d28e3c59ac",
+      "order_id": "bambu:us805513784591437824",
+      "amount_minor": 8889,
+      "currency": "USD"
+    },
+    {
+      "allocation_id": "alloc-e99403e9fd72478290003b6569816a5c",
+      "event_id": "evt-a606c39c74f54cbbb7510228d75b8d2a",
+      "purchase_id": "pur-7fc02e3fca324a099debe3009b2812ad",
+      "order_id": "bambu:us805513784591437824",
+      "amount_minor": 2598,
+      "currency": "USD"
+    },
+    {
+      "allocation_id": "alloc-88096c347f35432cbb03c3ac07d79ec1",
+      "event_id": "evt-a606c39c74f54cbbb7510228d75b8d2a",
+      "purchase_id": "pur-a4e659860a344784ba61c1d69b3639e0",
+      "order_id": "bambu:us805513784591437824",
+      "amount_minor": 832,
       "currency": "USD"
     }
   ],
@@ -32462,7 +32556,7 @@
         "order_date"
       ],
       "verified_at": "2026-10-09",
-      "note": "Gmail order confirmation from Liliumfaucet, received 2026-02-01 19:11 America/Chicago: one under-sink carbonated soda maker with the black 3-way faucet, 110–120 V AC (SKU 102), USD 1,129.00 subtotal, free shipping, USD 1,129.00 total. A shipment-status update followed on 2026-02-06. No delivery date or completed merchant charge is stated."
+      "note": "Gmail order confirmation from Liliumfaucet, received 2026-02-01 19:11 America/Chicago: one under-sink carbonated soda maker with the black 3-way faucet, 110\u2013120 V AC (SKU 102), USD 1,129.00 subtotal, free shipping, USD 1,129.00 total. A shipment-status update followed on 2026-02-06. No delivery date or completed merchant charge is stated."
     },
     "src-d6f9512dde3e40729b20f6af320816bd": {
       "vendor": "Howdy Brewer",
@@ -32688,7 +32782,7 @@
         "price"
       ],
       "verified_at": "2026-10-05",
-      "note": "Signed-in Amazon order history and individual order details: one pack, $8.99 item subtotal, $0.00 shipping, $0.65 estimated tax and $9.64 grand total; ordered 2026-10-05, estimated delivery 2026-10-06. M4 socket-head screw kit; the selected SS M4 516PCS Socket Cap listing was Prime-verified on 2026-10-05. Contains twelve M4 × 20 screws, 129 hex nuts, 129 flat washers and a hex key. Delivery is pending; the order summary does not establish a completed merchant charge or its date."
+      "note": "Signed-in Amazon order history and individual order details: one pack, $8.99 item subtotal, $0.00 shipping, $0.65 estimated tax and $9.64 grand total; ordered 2026-10-05, estimated delivery 2026-10-06. M4 socket-head screw kit; the selected SS M4 516PCS Socket Cap listing was Prime-verified on 2026-10-05. Contains twelve M4 \u00d7 20 screws, 129 hex nuts, 129 flat washers and a hex key. Delivery is pending; the order summary does not establish a completed merchant charge or its date."
     },
     "src-aa79e0fc10164b8086dd556b9cdec6fb": {
       "vendor": "Amazon",
@@ -32703,7 +32797,7 @@
         "price"
       ],
       "verified_at": "2026-10-05",
-      "note": "Signed-in Amazon order history and individual order details: one pack, $8.99 item subtotal, $0.00 shipping, $0.65 estimated tax and $9.64 grand total; ordered 2026-10-05, estimated delivery 2026-10-07. uxcell 25-piece 6 × 25 mm 304 stainless dowel-pin pack; the selected 6mm X 25mm listing was Prime-verified on 2026-10-05. Delivery is pending; the order summary does not establish a completed merchant charge or its date."
+      "note": "Signed-in Amazon order history and individual order details: one pack, $8.99 item subtotal, $0.00 shipping, $0.65 estimated tax and $9.64 grand total; ordered 2026-10-05, estimated delivery 2026-10-07. uxcell 25-piece 6 \u00d7 25 mm 304 stainless dowel-pin pack; the selected 6mm X 25mm listing was Prime-verified on 2026-10-05. Delivery is pending; the order summary does not establish a completed merchant charge or its date."
     },
     "src-5b11f53981d74149bcc6a2119c6eddc8": {
       "vendor": "Bambu Lab",
@@ -32733,7 +32827,7 @@
         "order_date"
       ],
       "verified_at": "2026-10-07",
-      "note": "Gmail order confirmation received 2026-10-07 00:46 America/Chicago: neoFit ABU44M-E bag of 10 at USD 27.58, neoFit ARD4M4-E bag of 10 at USD 11.89, white 4 mm OD LLDPE tubing 4 × 25 ft at USD 18.00; USD 57.47 subtotal, USD 45.07 shipping, USD 7.44 tax, USD 109.98 total; ground, 4–5 business days in transit. No shipment, delivery or completed merchant charge is stated."
+      "note": "Gmail order confirmation received 2026-10-07 00:46 America/Chicago: neoFit ABU44M-E bag of 10 at USD 27.58, neoFit ARD4M4-E bag of 10 at USD 11.89, white 4 mm OD LLDPE tubing 4 \u00d7 25 ft at USD 18.00; USD 57.47 subtotal, USD 45.07 shipping, USD 7.44 tax, USD 109.98 total; ground, 4\u20135 business days in transit. No shipment, delivery or completed merchant charge is stated."
     },
     "src-68c3c555ba354b03a40e08e8375f0c42": {
       "vendor": "Fresh Water Systems",
@@ -32855,7 +32949,7 @@
         "order_date"
       ],
       "verified_at": "2026-10-11",
-      "note": "Gmail order confirmation received 2026-10-11 21:21 America/Chicago, sent through KB-3D for CNCKitchen USA: Installation Tips SET+ Adapter compatible with 900M & T18 at USD 19.90 and 90° Installation Tip for Tricky Places, Full Set M2 to M8, at USD 23.90; USD 43.80 subtotal, USD 11.99 shipping, USD 0.00 taxes, USD 55.79 total; estimated delivery 2026-10-15. No shipment, delivery or completed merchant charge is stated."
+      "note": "Gmail order confirmation received 2026-10-11 21:21 America/Chicago, sent through KB-3D for CNCKitchen USA: Installation Tips SET+ Adapter compatible with 900M & T18 at USD 19.90 and 90\u00b0 Installation Tip for Tricky Places, Full Set M2 to M8, at USD 23.90; USD 43.80 subtotal, USD 11.99 shipping, USD 0.00 taxes, USD 55.79 total; estimated delivery 2026-10-15. No shipment, delivery or completed merchant charge is stated."
     },
     "src-69cd4bc147fd4e9eb7b6db4f753f08e1": {
       "vendor": "Bambu Lab",
@@ -34052,7 +34146,7 @@
         "price"
       ],
       "verified_at": "2026-10-15",
-      "note": "Gmail order confirmation received 2026-10-15 00:46 America/Chicago: two PureSec 1/4\" RO push-to-connect 90° elbow bulkhead 5-packs (B0968K4JRN) at USD 10.99 each and one uxcell 24 mm OD × 16 mm ID × 3 mm silicone flat washer 10-pack (B07D23JJMR) at USD 6.15; grand total USD 30.18. It does not establish a completed charge."
+      "note": "Gmail order confirmation received 2026-10-15 00:46 America/Chicago: two PureSec 1/4\" RO push-to-connect 90\u00b0 elbow bulkhead 5-packs (B0968K4JRN) at USD 10.99 each and one uxcell 24 mm OD \u00d7 16 mm ID \u00d7 3 mm silicone flat washer 10-pack (B07D23JJMR) at USD 6.15; grand total USD 30.18. It does not establish a completed charge."
     },
     "src-f3504a07b3da4440a42381a5c35446a4": {
       "vendor": "Amazon",
@@ -34082,7 +34176,7 @@
         "price"
       ],
       "verified_at": "2026-10-17",
-      "note": "Signed-in Amazon order history and order details: ordered 2026-10-17; MECCANIXITY UL1007 16 AWG solid core wire 25 ft in white (B0FK5G1Q1J) and black (B0FK5HH8H1), sold by MECCANIXITY at USD 11.99 each, white arriving 2026-10-18 and black 2026-10-19. The order's other project lines are a BNUOK M3 × 6 SHCS 120-pack (USD 7.12), an iexcell M5 × 150 304 stainless SHCS 10-pack (USD 8.86), a SVLING M5 × 60 SHCS 40-pack (USD 7.50), a Small Parts DIN 125 M5 black-oxide washer 100-pack (USD 7.16) and a Mean Well IRM-90-12ST (USD 30.13); USD 84.75 item subtotal, USD 0.00 shipping, USD 6.14 estimated tax and USD 90.89 grand total. The tax is not itemized; it is allocated in proportion to item price, USD 0.87 per spool."
+      "note": "Signed-in Amazon order history and order details: ordered 2026-10-17; MECCANIXITY UL1007 16 AWG solid core wire 25 ft in white (B0FK5G1Q1J) and black (B0FK5HH8H1), sold by MECCANIXITY at USD 11.99 each, white arriving 2026-10-18 and black 2026-10-19. The order's other project lines are a BNUOK M3 \u00d7 6 SHCS 120-pack (USD 7.12), an iexcell M5 \u00d7 150 304 stainless SHCS 10-pack (USD 8.86), a SVLING M5 \u00d7 60 SHCS 40-pack (USD 7.50), a Small Parts DIN 125 M5 black-oxide washer 100-pack (USD 7.16) and a Mean Well IRM-90-12ST (USD 30.13); USD 84.75 item subtotal, USD 0.00 shipping, USD 6.14 estimated tax and USD 90.89 grand total. The tax is not itemized; it is allocated in proportion to item price, USD 0.87 per spool."
     },
     "src-0649cb496f6e45c3a07e83026856a9f2": {
       "vendor": "Amazon",
@@ -34124,7 +34218,7 @@
         "order_date"
       ],
       "verified_at": "2026-10-24",
-      "note": "Gmail order confirmation received 2026-10-24 02:41 America/Chicago: neoFit ACHV44-E bag of 10 at USD 80.40, neoFit ATEU44W 3 × bag of 10 at USD 36.18, neoFit ATBU444-E bag of 10 at USD 17.64, black 4 mm OD LLDPE tubing 100 ft at USD 13.00; USD 147.22 subtotal, USD 14.58 shipping, USD 11.74 tax, USD 173.54 total; ground, 4–5 business days in transit. No shipment, delivery or completed merchant charge is stated."
+      "note": "Gmail order confirmation received 2026-10-24 02:41 America/Chicago: neoFit ACHV44-E bag of 10 at USD 80.40, neoFit ATEU44W 3 \u00d7 bag of 10 at USD 36.18, neoFit ATBU444-E bag of 10 at USD 17.64, black 4 mm OD LLDPE tubing 100 ft at USD 13.00; USD 147.22 subtotal, USD 14.58 shipping, USD 11.74 tax, USD 173.54 total; ground, 4\u20135 business days in transit. No shipment, delivery or completed merchant charge is stated."
     },
     "src-b822cdd28ba249e6afcbe01ecef2028a": {
       "vendor": "Amazon",
@@ -34169,7 +34263,7 @@
         "price"
       ],
       "verified_at": "2026-10-24",
-      "note": "Signed-in Amazon order details: ordered 2026-10-24; Klein Tools 54866MB MODbox Roll Dispenser (B0H9B8LC8V) × 2 at USD 19.98 each, arriving 2026-10-25; Polymaker PolyDryer Filament Storage Box (B0CK17RTP4) × 2 at USD 27.99 each, sold by Polymaker LLC, and Klein Tools 54823MB MODbox 3-Drawer Tool Box (B0CZ7FQGMG) at USD 169.98, both arriving 2026-10-26; Klein Tools 54400MBX MODbox Tall Compartment Box (B0GLKTG7C6) at USD 64.98, arriving 2026-10-27. The Klein items are sold by Amazon.com. USD 330.90 item subtotal, USD 0.00 shipping, USD 23.99 estimated tax and USD 354.89 grand total. The tax is not itemized; it is allocated in proportion to item price: USD 4.71 to the compartment box, 12.32 to the 3-drawer, 2.90 to the two roll dispensers and 4.06 to the two storage boxes."
+      "note": "Signed-in Amazon order details: ordered 2026-10-24; Klein Tools 54866MB MODbox Roll Dispenser (B0H9B8LC8V) \u00d7 2 at USD 19.98 each, arriving 2026-10-25; Polymaker PolyDryer Filament Storage Box (B0CK17RTP4) \u00d7 2 at USD 27.99 each, sold by Polymaker LLC, and Klein Tools 54823MB MODbox 3-Drawer Tool Box (B0CZ7FQGMG) at USD 169.98, both arriving 2026-10-26; Klein Tools 54400MBX MODbox Tall Compartment Box (B0GLKTG7C6) at USD 64.98, arriving 2026-10-27. The Klein items are sold by Amazon.com. USD 330.90 item subtotal, USD 0.00 shipping, USD 23.99 estimated tax and USD 354.89 grand total. The tax is not itemized; it is allocated in proportion to item price: USD 4.71 to the compartment box, 12.32 to the 3-drawer, 2.90 to the two roll dispensers and 4.06 to the two storage boxes."
     },
     "src-ae55c5c9340f446d9252acbc07d9463c": {
       "vendor": "Amazon",
@@ -34257,7 +34351,7 @@
         "order_date"
       ],
       "verified_at": "2026-10-28",
-      "note": "Gmail order confirmation received 2026-10-28 10:43 America/Chicago: neoFit AME4-N2-E acetal black male elbow, 1/4\" tube × 1/4\" NPTF, 2 × bag of 10 at USD 15.60; USD 31.20 subtotal, USD 14.60 shipping, USD 3.33 tax, USD 49.13 total; 2-business-day shipping. No shipment or delivery is stated."
+      "note": "Gmail order confirmation received 2026-10-28 10:43 America/Chicago: neoFit AME4-N2-E acetal black male elbow, 1/4\" tube \u00d7 1/4\" NPTF, 2 \u00d7 bag of 10 at USD 15.60; USD 31.20 subtotal, USD 14.60 shipping, USD 3.33 tax, USD 49.13 total; 2-business-day shipping. No shipment or delivery is stated."
     },
     "src-25efb07a466642cda375aa9fe665d977": {
       "vendor": "Fresh Water Systems",
@@ -34292,7 +34386,7 @@
         "delivery"
       ],
       "verified_at": "2026-10-28",
-      "note": "Account order page opened from the vendor's order email link. Its payment line shows USD 173.54 dated 2026-10-24, the order total; fulfillment status Delivered Oct 28 at 9:21am, UPS 1Z89YF110338370723, one shipment carrying all four lines (ACHV44-E bag of 10, ATEU44W 3 × bag of 10, ATBU444-E bag of 10, LLDPE4M-BLACK 100 ft). Gmail lists out-for-delivery (08:51) and delivered (09:23 America/Chicago) notices dated 2026-10-28. No bank posting or funding ownership is established.",
+      "note": "Account order page opened from the vendor's order email link. Its payment line shows USD 173.54 dated 2026-10-24, the order total; fulfillment status Delivered Oct 28 at 9:21am, UPS 1Z89YF110338370723, one shipment carrying all four lines (ACHV44-E bag of 10, ATEU44W 3 \u00d7 bag of 10, ATBU444-E bag of 10, LLDPE4M-BLACK 100 ft). Gmail lists out-for-delivery (08:51) and delivered (09:23 America/Chicago) notices dated 2026-10-28. No bank posting or funding ownership is established.",
       "merchant_event_date": {
         "precision": "day",
         "value": "2026-10-24"
@@ -34311,7 +34405,7 @@
         "price"
       ],
       "verified_at": "2026-11-05",
-      "note": "Signed-in Amazon order details: ordered 2026-11-05; InoKraft 7500W Electric Garage Heater, 240V with NEMA 14-50P Plug (B0FLJTSTDC) × 1 at USD 203.99, sold by InoKraft, arriving 2026-11-07. USD 203.99 item subtotal, USD 0.00 shipping, USD 14.79 estimated tax and USD 218.78 grand total."
+      "note": "Signed-in Amazon order details: ordered 2026-11-05; InoKraft 7500W Electric Garage Heater, 240V with NEMA 14-50P Plug (B0FLJTSTDC) \u00d7 1 at USD 203.99, sold by InoKraft, arriving 2026-11-07. USD 203.99 item subtotal, USD 0.00 shipping, USD 14.79 estimated tax and USD 218.78 grand total."
     },
     "src-7df9aab746b345d58fe00d83a461fdaf": {
       "vendor": "Amazon",
@@ -34326,7 +34420,7 @@
         "price"
       ],
       "verified_at": "2026-11-05",
-      "note": "Signed-in Amazon order details: ordered 2026-11-05; Xpokcai Hex Head Lag Bolts for Wood, Lag Screws 1/4\" x 3\", 15 PCS, 304 stainless with flat washers (B0FYWYHS7X) × 1 at USD 9.99, sold by Xpokcai, arriving 2026-11-07. USD 9.99 item subtotal, USD 0.00 shipping, USD 0.72 estimated tax and USD 10.71 grand total."
+      "note": "Signed-in Amazon order details: ordered 2026-11-05; Xpokcai Hex Head Lag Bolts for Wood, Lag Screws 1/4\" x 3\", 15 PCS, 304 stainless with flat washers (B0FYWYHS7X) \u00d7 1 at USD 9.99, sold by Xpokcai, arriving 2026-11-07. USD 9.99 item subtotal, USD 0.00 shipping, USD 0.72 estimated tax and USD 10.71 grand total."
     },
     "src-90bc01d9bacd48c7afd5ebe7ecbb72bd": {
       "vendor": "Amazon",
@@ -34341,7 +34435,7 @@
         "price"
       ],
       "verified_at": "2026-11-05",
-      "note": "Signed-in Amazon order details: ordered 2026-11-05; Etoolia 6 Pack Heavy Duty Garage Bike Storage and Utility Hooks, 5.7 inches (B08GYMXKPY) × 1 at USD 6.99, sold by E-Tools Store, arriving 2026-11-07. USD 6.99 item subtotal, USD 0.00 shipping, USD 0.51 estimated tax and USD 7.50 grand total."
+      "note": "Signed-in Amazon order details: ordered 2026-11-05; Etoolia 6 Pack Heavy Duty Garage Bike Storage and Utility Hooks, 5.7 inches (B08GYMXKPY) \u00d7 1 at USD 6.99, sold by E-Tools Store, arriving 2026-11-07. USD 6.99 item subtotal, USD 0.00 shipping, USD 0.51 estimated tax and USD 7.50 grand total."
     },
     "src-35f369bc6e3446ec949a14ece09fd73d": {
       "vendor": "Amazon",
@@ -34356,7 +34450,7 @@
         "price"
       ],
       "verified_at": "2026-11-05",
-      "note": "Signed-in Amazon order details: ordered 2026-11-05; Shelly 1 Mini Gen4 Smart Relay Switch, Wi-Fi, Matter & Zigbee, 1-Channel 8A, Dry Contacts (B0DZHZDJXT) × 1 at USD 24.98, sold by Shelly USA, arriving 2026-11-07. USD 24.98 item subtotal, USD 0.00 shipping, USD 1.81 estimated tax and USD 26.79 grand total."
+      "note": "Signed-in Amazon order details: ordered 2026-11-05; Shelly 1 Mini Gen4 Smart Relay Switch, Wi-Fi, Matter & Zigbee, 1-Channel 8A, Dry Contacts (B0DZHZDJXT) \u00d7 1 at USD 24.98, sold by Shelly USA, arriving 2026-11-07. USD 24.98 item subtotal, USD 0.00 shipping, USD 1.81 estimated tax and USD 26.79 grand total."
     },
     "src-31109b54fe584e64ba1562e2ae77d7af": {
       "vendor": "Amazon",
@@ -34371,7 +34465,7 @@
         "price"
       ],
       "verified_at": "2026-11-05",
-      "note": "Signed-in Amazon order details: ordered 2026-11-05; nVent Gardner Bender PS915143, 9 ft, 14/3 SJTW Appliance Power Cord, 15A/125V (B07BQ8PY21) × 1 at USD 10.59, sold by Amazon.com, arriving 2026-11-07. USD 10.59 item subtotal, USD 0.00 shipping, USD 0.77 estimated tax and USD 11.36 grand total."
+      "note": "Signed-in Amazon order details: ordered 2026-11-05; nVent Gardner Bender PS915143, 9 ft, 14/3 SJTW Appliance Power Cord, 15A/125V (B07BQ8PY21) \u00d7 1 at USD 10.59, sold by Amazon.com, arriving 2026-11-07. USD 10.59 item subtotal, USD 0.00 shipping, USD 0.77 estimated tax and USD 11.36 grand total."
     },
     "src-eed2cf5000974d36baf0375355543249": {
       "vendor": "Amazon",
@@ -34386,7 +34480,7 @@
         "price"
       ],
       "verified_at": "2026-11-05",
-      "note": "Signed-in Amazon order details: ordered 2026-11-05; LISTENJIALE 50 pcs adjustable 3-16mm waterproof cable glands, PG7 PG9 PG11 PG13.5 PG16 PG19 (B09Z24H77M) × 1 at USD 12.99, sold by ListenJiaLe, arriving 2026-11-07. USD 12.99 item subtotal, USD 0.00 shipping, USD 0.94 estimated tax and USD 13.93 grand total."
+      "note": "Signed-in Amazon order details: ordered 2026-11-05; LISTENJIALE 50 pcs adjustable 3-16mm waterproof cable glands, PG7 PG9 PG11 PG13.5 PG16 PG19 (B09Z24H77M) \u00d7 1 at USD 12.99, sold by ListenJiaLe, arriving 2026-11-07. USD 12.99 item subtotal, USD 0.00 shipping, USD 0.94 estimated tax and USD 13.93 grand total."
     },
     "src-0e5230e241814fb2a9d81a1b0ade8fa4": {
       "vendor": "Amazon",
@@ -34401,7 +34495,7 @@
         "price"
       ],
       "verified_at": "2026-11-05",
-      "note": "Signed-in Amazon order details: ordered 2026-11-05; Zulkit IP65 Waterproof ABS Plastic Electrical Box - Hinged Shell, 2 Cable Glands, 5.9 x 3.9 x 2.8 inch (B08KY7VK8W) × 1 at USD 9.99, sold by VeSumly, arriving 2026-11-07. USD 9.99 item subtotal, USD 0.00 shipping, USD 0.72 estimated tax and USD 10.71 grand total."
+      "note": "Signed-in Amazon order details: ordered 2026-11-05; Zulkit IP65 Waterproof ABS Plastic Electrical Box - Hinged Shell, 2 Cable Glands, 5.9 x 3.9 x 2.8 inch (B08KY7VK8W) \u00d7 1 at USD 9.99, sold by VeSumly, arriving 2026-11-07. USD 9.99 item subtotal, USD 0.00 shipping, USD 0.72 estimated tax and USD 10.71 grand total."
     },
     "src-57d7a55650e950b4bd37fd8b57f1ae54": {
       "vendor": "Amazon",
@@ -34431,7 +34525,7 @@
         "order_date"
       ],
       "verified_at": "2026-11-07",
-      "note": "Gmail order confirmation received on the order date: PETG Basic Red 30201, White 30106 and Navy Blue 30604, one filament-with-spool unit per color, 1 kg each. Each spool is USD 15.29 after a USD 1.70 Filament Bulk Sale discount from USD 16.99. USD 45.87 subtotal, USD 0.00 credit, USD 6.99 shipping, USD 3.83 tax (Nebraska USD 2.90 and Lincoln USD 0.93), USD 56.69 grand total and net payment. Preparing for shipment; delivery estimate is 3–6 business days after shipping, without a dispatch or delivery date. The confirmation does not independently establish a completed merchant charge."
+      "note": "Gmail order confirmation received on the order date: PETG Basic Red 30201, White 30106 and Navy Blue 30604, one filament-with-spool unit per color, 1 kg each. Each spool is USD 15.29 after a USD 1.70 Filament Bulk Sale discount from USD 16.99. USD 45.87 subtotal, USD 0.00 credit, USD 6.99 shipping, USD 3.83 tax (Nebraska USD 2.90 and Lincoln USD 0.93), USD 56.69 grand total and net payment. Preparing for shipment; delivery estimate is 3\u20136 business days after shipping, without a dispatch or delivery date. The confirmation does not independently establish a completed merchant charge."
     },
     "src-f5612a35b03b44a29c64faf1858e54a1": {
       "vendor": "Fresh Water Systems",
@@ -36240,7 +36334,7 @@
         "order_date"
       ],
       "verified_at": "2026-11-16",
-      "note": "Signed-in Amazon Order Details identifies one 3M ScotchBlue Original 2090-24NC painter’s tape, 0.94 in × 60 yd (180 ft) roll (B00004Z4CP), ordered November 16 for USD 4.49 plus USD 0.33 estimated tax, with free shipping. Displayed order total USD 4.82. Estimated arrival November 17. Fulfillment and completed payment are pending."
+      "note": "Signed-in Amazon Order Details identifies one 3M ScotchBlue Original 2090-24NC painter\u2019s tape, 0.94 in \u00d7 60 yd (180 ft) roll (B00004Z4CP), ordered November 16 for USD 4.49 plus USD 0.33 estimated tax, with free shipping. Displayed order total USD 4.82. Estimated arrival November 17. Fulfillment and completed payment are pending."
     },
     "src-1c76b36d35114756aac96799ba97b66f": {
       "vendor": "Amazon",
@@ -36829,6 +36923,40 @@
       "proves": [],
       "verified_at": "2026-12-02",
       "note": "Amazon order confirmation email received 2026-12-02 corroborates order 112-8615241-8649860 (1 item: Electronics), Grand Total USD 37.31, arriving Friday (2026-12-04). No completed payment or shipment proved."
+    },
+    "src-d44dbe7f91104476b840805aec9acabb": {
+      "vendor": "Bambu Lab",
+      "document_type": "merchant_order_page",
+      "reference": "us805513784591437824",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "verified_at": "2026-12-04",
+      "note": "Signed-in Bambu Lab US Order Details for us805513784591437824 (placed 2026-12-04, status Processing) itemizes Bambu Textured PEI Plate H2C x1 (USD 54.99), Liquid Glue All Series / 4 pcs x1 (USD 25.98 after USD 33.98 item discount from USD 59.96), Nozzle Wiping Pad - H2 Series H2D/H2C x2 packs (USD 13.98), Silicone Sock for Hotend H2C Left Hotend x4 packs (USD 11.96), and Silicone Sock for Hotend H2C Right Hotend x4 packs (USD 7.96). Subtotal USD 114.87, shipping USD 0.00, tax USD 8.32 (Lincoln 1.75% USD 2.00 + Nebraska 5.5% USD 6.32), Grand Total and Net Payment USD 123.19; no credit applied and no paid invoice issued yet. Future 115 loyalty credits shown on order details are not yet issued. Shipment, delivery, and completed merchant charge remain pending."
+    },
+    "src-d018cd8750194057b93bf2c5489204a8": {
+      "vendor": "Bambu Lab",
+      "document_type": "email_order_confirmation",
+      "reference": "us805513784591437824",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "verified_at": "2026-12-04",
+      "note": "Bambu Lab US order confirmation email received 2026-12-04 corroborates all five line items, USD 114.87 subtotal, USD 0.00 credit, USD 0.00 shipping, USD 8.32 tax (Lincoln USD 2.00 + Nebraska USD 6.32), and USD 123.19 Grand Total / Net Payment for order us805513784591437824. Delivery estimate is 3-6 business days after shipping. Does not independently prove shipment, delivery, or completed merchant charge."
     }
   },
   "coverage": [
@@ -39533,6 +39661,27 @@
         "amazon:112-8615241-8649860"
       ],
       "note": "Scoped to named Amazon order 112-8615241-8649860 verified in signed-in Mac Chrome Order Details, printable summary, order-scoped Your Payments transactions, and Amazon order confirmation email; no account-completeness claim."
+    },
+    {
+      "coverage_id": "coverage-2badb0a7c10b4ca992b0023edfaf8f3b",
+      "vendor": "Bambu Lab",
+      "stream": "named H2C build plate, liquid glue, wiper pads and silicone socks order",
+      "evidence_type": "merchant_order_page",
+      "checked_at": "2026-12-04",
+      "examined_period": {
+        "start": "2026-12-04",
+        "end": "2026-12-04"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-d44dbe7f91104476b840805aec9acabb",
+        "src-d018cd8750194057b93bf2c5489204a8"
+      ],
+      "order_ids": [
+        "bambu:us805513784591437824"
+      ],
+      "note": "Scoped to named Bambu Lab US order us805513784591437824 verified in signed-in Mac Chrome Bambu Lab US Order Details and Gmail order confirmation email; no account-completeness claim."
     }
   ],
   "gaps": [
@@ -40241,6 +40390,30 @@
         "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-12-02",
         "Amazon order confirmation email received 2026-12-02"
       ]
+    },
+    {
+      "gap_id": "gap-5dddbff159854f75babc2fe6c5f2ef5d",
+      "vendor": "Bambu Lab",
+      "purchase_ids": [
+        "pur-2fe2519378c241f8bda019d28e3c59ac",
+        "pur-7fc02e3fca324a099debe3009b2812ad",
+        "pur-a4e659860a344784ba61c1d69b3639e0"
+      ],
+      "order_ids": [
+        "bambu:us805513784591437824"
+      ],
+      "event_ids": [
+        "evt-a606c39c74f54cbbb7510228d75b8d2a"
+      ],
+      "source_ids": [
+        "src-d44dbe7f91104476b840805aec9acabb",
+        "src-d018cd8750194057b93bf2c5489204a8"
+      ],
+      "missing_fact": "Shipment, delivery date, paid invoice, and completed merchant charge/date remain pending; order us805513784591437824 placed 2026-12-04 is currently Processing with no invoice issued yet.",
+      "sources_checked": [
+        "Signed-in Bambu Lab US Order Details checked 2026-12-04",
+        "Bambu Lab US order confirmation email received 2026-12-04"
+      ]
     }
   ],
   "details": {
@@ -40395,7 +40568,7 @@
     "pur-95fc0f0d3a9e416681c286ceeb960800": [
       {
         "purchase_id": "pur-0de724fb2be44bf9b3730bcdec8c7d10",
-        "description": "Jun 28–Jul 28, 2026 Max plan - 20x",
+        "description": "Jun 28\u2013Jul 28, 2026 Max plan - 20x",
         "amount_minor": 20000,
         "currency": "USD",
         "quantity": 1,
@@ -40423,7 +40596,7 @@
       },
       {
         "purchase_id": "pur-51cad0064ff44d83871965e7765a65c9",
-        "description": "Jul 28–Aug 28, 2026 Max plan - 20x",
+        "description": "Jul 28\u2013Aug 28, 2026 Max plan - 20x",
         "amount_minor": 20000,
         "currency": "USD",
         "quantity": 1,
