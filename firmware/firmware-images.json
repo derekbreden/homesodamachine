@@ -1,22 +1,22 @@
 {
   "_": "Written by hsm-publish-firmware. The images are fetched, not committed — web/scripts/fetch-firmware.mjs reads this at deploy and /api/firmware serves it.",
   "bundle": {
-    "bytes": 2604166,
+    "bytes": 2609675,
     "images": 4,
-    "sha256": "bcac6aa255c713e4019bda30571f46c040ef41c71d706311d257ac29cf63a8fa"
+    "sha256": "b0683a474d93d7e075012334bda5321d2db1a64150f1b053fa5e6d9b26277be9"
   },
   "images": {
     "appliance": {
-      "build_epoch": 1796092891,
-      "bytes": 570048,
-      "crc32": 3054825441,
+      "build_epoch": 1796363963,
+      "bytes": 580816,
+      "crc32": 2658663396,
       "env": "appliance",
       "file": "appliance.bin",
       "kind": "app",
       "machine": "appliance",
-      "sha256": "796354d156b8e1c5674d2c20850cea551047467b41b5b1442e3e28d897d667b5",
-      "signature": "08a9da2b8f37595f03f1db619aabc1dac0a382678683c014d902527077e96cc597097ac63cabe7af2160c92d7ec262e2cdd13c94ca5af77ac95f954afc384e03",
-      "version": "2026.11.30 cb1367c65",
+      "sha256": "1a1d2fd97a76a608e677140f46b40d12f094322e631684dc25a40166af1f3e63",
+      "signature": "556fb5763a30d630201cc66311f2ef78c81124ce80f07e87cce3adbf98ae57b6f14d901f37352e76340b52bf1c713d086c98c0c2fd85b226523d4383ffdfb307",
+      "version": "2026.12.03 8d27e9e55",
       "what": "the main board's own firmware"
     },
     "art": {
@@ -34,36 +34,36 @@
       "what": "the machine display's loading animation"
     },
     "enclosure": {
-      "build_epoch": 1796092891,
+      "build_epoch": 1796363963,
       "bytes": 1699024,
-      "crc32": 3493354853,
+      "crc32": 1645350272,
       "env": "esp32s3_front",
       "file": "enclosure.bin",
       "kind": "app",
       "machine": "appliance",
-      "sha256": "9beed0ca5ef9f6475489482274ddc94aa39e4ab68e994968296148de606f80b5",
-      "signature": "6a7b34aa36d1d7da37f7c206eaa3e6fe227137abd5174ec0083a02686253c91be6a5f5de6dd03bb1fb52881fb34283d281fcc16a11ef7a54afa53fb9b51da306",
-      "version": "2026.11.30 cb1367c65",
+      "sha256": "1a7c854af576596f54d312dffbf4e6d910caaf31f96dbd8ecea2e1f19b98a2db",
+      "signature": "cb5f49c30a860639a88c281150fc305222bd4ea6bcebe010511cf8382486db06e35e6486909451fc361696d1834c2bdcb3375bcd621a4238838762a3a0731208",
+      "version": "2026.12.03 8d27e9e55",
       "what": "the 4.3\" machine display"
     },
     "faucet": {
-      "build_epoch": 1796092891,
+      "build_epoch": 1796363963,
       "bytes": 1991152,
-      "crc32": 4062848861,
+      "crc32": 2102407217,
       "env": "esp32s3_faucet",
       "file": "faucet.bin",
       "kind": "app",
       "machine": "appliance",
-      "sha256": "b932c0b7ec6ad3efc50ef919b373d7c34f4ef33e97a299eba601686836bd140e",
-      "signature": "aa7e25464bb3d66c7d129366890459c424dc878b6297de4f83767ccf1befb7c70aa4687d7eb2d194d0279834994c1ba2fd32b693a69f1a25e8ea52b57e27ef02",
-      "version": "2026.11.30 cb1367c65",
+      "sha256": "5cd36b2f7144d1b5929f934b49083d763e8541484b2b921522e61182129503dd",
+      "signature": "a9b81e398c7fcdfb714cf5a34ce927fb0129be03e9215e1c8c4f17388240864e6128161224982028e5af99ddcb449f05eab16fc3ffa0b282cbf0377ccad15308",
+      "version": "2026.12.03 8d27e9e55",
       "what": "the 1.47\" faucet display"
     }
   },
   "release": {
-    "asset": "fw-bcac6aa255c713e4.tar.gz",
+    "asset": "fw-b0683a474d93d7e0.tar.gz",
     "tag": "firmware",
-    "url": "https://github.com/derekbreden/homesodamachine/releases/download/firmware/fw-bcac6aa255c713e4.tar.gz"
+    "url": "https://github.com/derekbreden/homesodamachine/releases/download/firmware/fw-b0683a474d93d7e0.tar.gz"
   },
   "signing": {
     "algorithm": "ed25519",
@@ -71,12 +71,6 @@
     "public_key": "c264c2b36f80e2a878833403060c3bd9b3bd9328b2979a35cbc2340986409150"
   },
   "source": {
-    "commit": "cb1367c65a0fe03689c3c5bac1b1f7d4b5cf3a93"
-  },
-  "unproven": {
-    "_": "source.commit does not describe these images: an uncommitted path below reaches what built them.",
-    "paths": [
-      "tools/hsm/sandbox/Cargo.toml"
-    ]
+    "commit": "8d27e9e554f827e0fbb00fbb4ea91f0d6cd95112"
   }
 }
