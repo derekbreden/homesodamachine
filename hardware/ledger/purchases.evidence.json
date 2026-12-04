@@ -10515,6 +10515,32 @@
         "src-d44dbe7f91104476b840805aec9acabb",
         "src-d018cd8750194057b93bf2c5489204a8"
       ]
+    },
+    "pur-5c9e7bde067a467f9b807859279d1fa8": {
+      "vendor": "Amazon",
+      "purpose": "equipment_tooling",
+      "amount_evidence": "estimate",
+      "order_ids": [
+        "amazon:112-8158831-6624222"
+      ],
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-94f632a4aac84e4f982e270096336265",
+        "src-cc355c782e6b402ca57dbd6dc4b29860"
+      ]
+    },
+    "pur-7d71bd7f8ed34fd7bb74ee73a8b58701": {
+      "vendor": "Amazon",
+      "purpose": "consumables_materials",
+      "amount_evidence": "estimate",
+      "order_ids": [
+        "amazon:112-8158831-6624222"
+      ],
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-94f632a4aac84e4f982e270096336265",
+        "src-cc355c782e6b402ca57dbd6dc4b29860"
+      ]
     }
   },
   "orders": {
@@ -17108,6 +17134,19 @@
         "src-d44dbe7f91104476b840805aec9acabb",
         "src-d018cd8750194057b93bf2c5489204a8"
       ]
+    },
+    "amazon:112-8158831-6624222": {
+      "vendor": "Amazon",
+      "reference": "112-8158831-6624222",
+      "order_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-94f632a4aac84e4f982e270096336265",
+        "src-cc355c782e6b402ca57dbd6dc4b29860"
+      ]
     }
   },
   "events": [
@@ -21902,6 +21941,24 @@
       "order_ids": [
         "bambu:us805513784591437824"
       ]
+    },
+    {
+      "event_id": "evt-a39f952c30614669bac5f31c460e85e6",
+      "vendor": "Amazon",
+      "event_type": "charge",
+      "confirmation": "expected",
+      "event_date": null,
+      "amount_minor": 1714,
+      "currency": "USD",
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-94f632a4aac84e4f982e270096336265",
+        "src-cc355c782e6b402ca57dbd6dc4b29860"
+      ],
+      "verified_at": "2026-12-04",
+      "order_ids": [
+        "amazon:112-8158831-6624222"
+      ]
     }
   ],
   "allocations": [
@@ -23903,6 +23960,22 @@
       "purchase_id": "pur-a4e659860a344784ba61c1d69b3639e0",
       "order_id": "bambu:us805513784591437824",
       "amount_minor": 832,
+      "currency": "USD"
+    },
+    {
+      "allocation_id": "alloc-9a870a36c3c143ebafa0fde85ce4dd55",
+      "event_id": "evt-a39f952c30614669bac5f31c460e85e6",
+      "purchase_id": "pur-5c9e7bde067a467f9b807859279d1fa8",
+      "order_id": "amazon:112-8158831-6624222",
+      "amount_minor": 750,
+      "currency": "USD"
+    },
+    {
+      "allocation_id": "alloc-aa75e53bbf8b4d80a74e4ae19f84501d",
+      "event_id": "evt-a39f952c30614669bac5f31c460e85e6",
+      "purchase_id": "pur-7d71bd7f8ed34fd7bb74ee73a8b58701",
+      "order_id": "amazon:112-8158831-6624222",
+      "amount_minor": 964,
       "currency": "USD"
     }
   ],
@@ -36957,6 +37030,34 @@
       ],
       "verified_at": "2026-12-04",
       "note": "Bambu Lab US order confirmation email received 2026-12-04 corroborates all five line items, USD 114.87 subtotal, USD 0.00 credit, USD 0.00 shipping, USD 8.32 tax (Lincoln USD 2.00 + Nebraska USD 6.32), and USD 123.19 Grand Total / Net Payment for order us805513784591437824. Delivery estimate is 3-6 business days after shipping. Does not independently prove shipment, delivery, or completed merchant charge."
+    },
+    "src-94f632a4aac84e4f982e270096336265": {
+      "vendor": "Amazon",
+      "document_type": "merchant_order_page",
+      "reference": "112-8158831-6624222",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "verified_at": "2026-12-04",
+      "note": "Signed-in Mac Chrome Amazon Order Details and printable Order Summary identify two project items ordered 2026-12-04: qty 1 pack (11 pcs) EILKBLA Hotend Silicone Sock for Bambu Lab H2D/H2S/H2C Left Hotend (B0H1HJHDBM, sold by EILKBLA Direct, USD 6.99) and qty 1 pack (200 pcs) Chinco 2.56 inch Pointed Tip Lint-Free Foam Cleaning Swabs, Deep Blue (B0GGY9QYHM, sold by Chinco, USD 8.99). Subtotal USD 15.98 plus USD 0.00 shipping and USD 1.16 estimated tax (Grand Total USD 17.14; proportional estimated tax USD 0.51 and USD 0.65). Arriving Sunday (2026-12-06). Order-scoped Your Payments transactions page reports no transactions yet; shipment, delivery, final tax and completed payment are pending."
+    },
+    "src-cc355c782e6b402ca57dbd6dc4b29860": {
+      "vendor": "Amazon",
+      "document_type": "order_confirmation",
+      "reference": "112-8158831-6624222",
+      "document_date": null,
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "proves": [],
+      "verified_at": "2026-12-04",
+      "note": "Amazon order confirmation email received 2026-12-04 corroborates order 112-8158831-6624222 (2 items: 1 Cleaning Supplies, 1 Electronics), Grand Total USD 17.14, arriving Sunday (2026-12-06). No completed payment or shipment proved."
     }
   },
   "coverage": [
@@ -39682,6 +39783,27 @@
         "bambu:us805513784591437824"
       ],
       "note": "Scoped to named Bambu Lab US order us805513784591437824 verified in signed-in Mac Chrome Bambu Lab US Order Details and Gmail order confirmation email; no account-completeness claim."
+    },
+    {
+      "coverage_id": "coverage-736fc00640a344f1944c22716659f7b2",
+      "vendor": "Amazon",
+      "stream": "named H2C spare silicone socks and nozzle-camera foam swabs order",
+      "evidence_type": "merchant_order_page",
+      "checked_at": "2026-12-04",
+      "examined_period": {
+        "start": "2026-12-04",
+        "end": "2026-12-04"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-94f632a4aac84e4f982e270096336265",
+        "src-cc355c782e6b402ca57dbd6dc4b29860"
+      ],
+      "order_ids": [
+        "amazon:112-8158831-6624222"
+      ],
+      "note": "Scoped to named Amazon order 112-8158831-6624222 verified in signed-in Mac Chrome Order Details, printable summary, order-scoped Your Payments transactions, and Amazon order confirmation email; no account-completeness claim."
     }
   ],
   "gaps": [
@@ -40413,6 +40535,29 @@
       "sources_checked": [
         "Signed-in Bambu Lab US Order Details checked 2026-12-04",
         "Bambu Lab US order confirmation email received 2026-12-04"
+      ]
+    },
+    {
+      "gap_id": "gap-0ab9ce0f4e154f8aa6f0eb406bd645a3",
+      "vendor": "Amazon",
+      "purchase_ids": [
+        "pur-5c9e7bde067a467f9b807859279d1fa8",
+        "pur-7d71bd7f8ed34fd7bb74ee73a8b58701"
+      ],
+      "order_ids": [
+        "amazon:112-8158831-6624222"
+      ],
+      "event_ids": [
+        "evt-a39f952c30614669bac5f31c460e85e6"
+      ],
+      "source_ids": [
+        "src-94f632a4aac84e4f982e270096336265",
+        "src-cc355c782e6b402ca57dbd6dc4b29860"
+      ],
+      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-12-04 with no merchant transactions posted yet.",
+      "sources_checked": [
+        "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-12-04",
+        "Amazon order confirmation email received 2026-12-04"
       ]
     }
   ],

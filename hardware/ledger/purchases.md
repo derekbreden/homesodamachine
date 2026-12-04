@@ -623,6 +623,7 @@ General shop equipment supporting fabrication, assembly, and teardown. Not proje
 | <!--purchase:pur-d0a38d1d52934be7866d5286a6a8271e--> Bambu Lab Induction Heating Assembly - Right (H2C and H2C Laser, Bambu SKU 3DPP431) | [innoaddi.com](https://www.innoaddi.com/products/induction-heating-assembly-right) | 1 | $68.98 | — | — | 2026-05-26 | ACQUIRED |
 | <!--purchase:pur-5c066280c9c7489f8f90b851374b4995--> InnoAddi order #2941 — Bambu Lab Induction Heating Assembly - Right (H2C and H2C Laser); $58.99 + $7.99 standard shipping, $0.00 tax | [innoaddi.com](https://www.innoaddi.com/products/induction-heating-assembly-right) | 1 | $66.98 | 2941 | 2026-10-06 | 2026-10-10 | ACQUIRED |
 | <!--purchase:pur-57f0ef0cd8af410a83079f2e83413fea--> Sahvaim H2D Hotend Heating Assembly for Bambu Lab H2D / H2C Left Hotend — zirconia ceramic heater base with pre-installed thermistor, heater cartridge, and quick-clamp kit for Mark 1 repair; sold by Sahvaim; $34.79 item + $2.52 estimated tax, free shipping; estimated delivery Friday, 2026-12-04 | [B0HH43YX1C](https://www.amazon.com/dp/B0HH43YX1C) | 1 | $37.31 | 112-8615241-8649860 | 2026-12-02 | — | ON-ORDER |
+| <!--purchase:pur-5c9e7bde067a467f9b807859279d1fa8--> EILKBLA Hotend Silicone Sock for Bambu Lab H2D / H2S / H2C Left Hotend, 11-pack — spare heater-block silicone covers for H2C left hotends; sold by EILKBLA Direct; $6.99 item + $0.51 proportional estimated tax, free shipping; estimated delivery Sunday, 2026-12-06 | [B0H1HJHDBM](https://www.amazon.com/dp/B0H1HJHDBM) | 1 pk (11) | $7.50 | 112-8158831-6624222 | 2026-12-04 | — | ON-ORDER |
 | <!--purchase:pur-a748e002d30f4feaa479ad9601062796--> Shineboc 20-pc Wet/Dry Sanding Sponge Set, foam-backed silicon-carbide, 3" × 4", 9 grits (180/320/400/600/800/1200/2000/2500/3000) | [B0D8ZC6HKY](https://www.amazon.com/dp/B0D8ZC6HKY) | 1 pk (20) | $10.71 | 112-0610257-0936212 | 2026-05-11 | 2026-05-12 | ACQUIRED |
 | <!--purchase:pur-44adc7b9b6a948ba9ce096a473c52946--> Polymaker Fiberon PET-CF17, 1.75 mm × 1 kg, Black | [B0G2CC2YP8](https://www.amazon.com/dp/B0G2CC2YP8) | 2 | $96.50 | 114-0500457-4192257 | 2026-05-17 | 2026-05-18 | ACQUIRED |
 | <!--purchase:pur-59c9bb0bb7b746f0b3502f5435444298--> Polymaker Fiberon PET-CF17, 1.75 mm × 3 kg, Black | [B0DJNVQJX9](https://www.amazon.com/dp/B0DJNVQJX9) | 1 | $117.96 | 114-7618665-2979463 | 2026-06-13 | 2026-06-15 | ACQUIRED |
@@ -643,6 +644,7 @@ General shop equipment supporting fabrication, assembly, and teardown. Not proje
 | <!--purchase:pur-3dd77ca3921441c886af827d206f505c--> 3D-Fuel Pro PCTG, 1.75 mm × 1 kg, Transparent Smoke Black — flavor-reservoir candidate filament evaluation; sold by 3D-Fuel; $29.40 item + $2.13 estimated tax, free shipping; estimated delivery Sunday, 2026-12-06 | [B0HK7PPFML](https://www.amazon.com/dp/B0HK7PPFML) | 1 spool (1 kg) | $31.53 | 112-5794313-7232232 | 2026-11-30 | — | ON-ORDER |
 | <!--purchase:pur-1793c2ba70bf431eae6e2855baaf3447--> Elmer's disappearing purple school glue sticks, washable, 6 g × 12 — print-bed adhesion/release layer | [B003ULCZ7M](https://www.amazon.com/dp/B003ULCZ7M) | 1 pk (12) | $7.38 | 114-9764609-4555460 | 2026-03-22 | 2026-03-24 | ACQUIRED |
 | <!--purchase:pur-3a63430840ba477eb03e79c3cc433bda--> PATIKIL round foam pouncers, 2" diameter, 40-pack — Engineering Plate glue-stippling trial; $20.49 item + $1.49 estimated tax, free shipping; delivered; exact delivery date unverified | [B0CGKTJYZT](https://www.amazon.com/dp/B0CGKTJYZT) | 1 pk (40) | $21.98 | 112-3250291-4198614 | 2026-11-18 | — | ACQUIRED |
+| <!--purchase:pur-7d71bd7f8ed34fd7bb74ee73a8b58701--> Chinco 200 pcs lint-free foam-tipped cleaning swabs, 2.56" pointed tip, Deep Blue — IPA lens swabs for the recessed H2C toolhead nozzle camera; sold by Chinco; $8.99 item + $0.65 proportional estimated tax, free shipping; estimated delivery Sunday, 2026-12-06 | [B0GGY9QYHM](https://www.amazon.com/dp/B0GGY9QYHM) | 1 pk (200) | $9.64 | 112-8158831-6624222 | 2026-12-04 | — | ON-ORDER |
 | <!--purchase:pur-8a85e9d576814316aeb8ba10a5f0992b--> Koala resin-coated 4×6 glossy photo paper, 72lb, 100 sheets — 4×6 photo stock for borderless printing on the ET-8550 (`4x6.Fullbleed`) | [B073WWB1HS](https://www.amazon.com/dp/B073WWB1HS) | 1 pk (100) | $13.92 | 112-4209023-0725839 | 2026-07-24 | 2026-07-25 | ACQUIRED |
 | <!--purchase:pur-6dd10d63447c4556b8167bbdd09f099a--> Koala resin-coated 8.5×11 glossy photo paper, 72lb, 50 sheets — print stock for the [Letter shop guides](/hardware/assembly/guides/README.md), borderless on the ET-8550 (`Letter.Fullbleed`). Same RC base as the 4×6 stock: waterproof, and stiff enough at 260 gsm that a letter sheet stands at a bench instead of flopping | [B073WWL82Z](https://www.amazon.com/dp/B073WWL82Z) | 2 pk (50 ea) | $18.22 ea | 112-7818515-5395414 | 2026-07-25 | 2026-07-27 | ACQUIRED |
 | <!--purchase:pur-f0788bb2ff724b8f8cfec5aa85337da4--> A-SUB satin resin-coated 13×19 photo paper, 72lb (260 gsm), warm white, 50 sheets — print stock for the customer's one-sheet quick start ([quickstart/](/hardware/quickstart/README.md), kept at the `archive-quickstart` tag), borderless on the ET-8550 from the rear feed. Same 260 gsm RC base as the Koala stock, satin rather than gloss; $39.99 + $2.90 tax | [B0DSJ9X4CR](https://www.amazon.com/dp/B0DSJ9X4CR) | 1 pk (50) | $42.89 | 112-6847774-7837033 | 2026-09-03 | 2026-09-08 | ACQUIRED |
@@ -886,17 +888,17 @@ Printed copies of the [install guide](/hardware/install-guide/README.md). Lulu o
 | Acquired hardware valuation — includes replaced/returned originals | [$44,006.99](LEDGER_ACQUIRED_HW) |
 | Engineering services (§18) | [$7,120.94](LEDGER_LABOR) |
 | Acquired procurement valuation (combined) | [$51,127.93](LEDGER_ACQUIRED_COMBINED) |
-| ON-ORDER | [$569.05](LEDGER_ON_ORDER) |
+| ON-ORDER | [$586.19](LEDGER_ON_ORDER) |
 | MISSING — not in hand | [$53.07](LEDGER_MISSING) |
 | LIKELY-TO-BUY | $0.00 |
-| **Recorded procurement valuation — includes commitments** | [$51,750.05](LEDGER_GRAND_TOTAL) |
+| **Recorded procurement valuation — includes commitments** | [$51,767.19](LEDGER_GRAND_TOTAL) |
 
 Price evidence within the procurement valuation:
 
 | Amount basis | USD |
 |---|---|
 | Final vendor amounts | [$29,860.84](LEDGER_FINAL_VENDOR) |
-| Estimated amounts | [$2,906.13](LEDGER_ESTIMATES) |
+| Estimated amounts | [$2,923.27](LEDGER_ESTIMATES) |
 | Legacy / unverified amounts | [$18,983.08](LEDGER_LEGACY_UNVERIFIED) |
 
 Merchant-evidenced payments (project shares; includes the undated bucket):

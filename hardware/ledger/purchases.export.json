@@ -1241,6 +1241,14 @@
       "purchase_id": "pur-301d68520c0d4f8bacf53735dcc47bd3"
     },
     {
+      "allocation_id": "alloc-9a870a36c3c143ebafa0fde85ce4dd55",
+      "amount_minor": 750,
+      "currency": "USD",
+      "event_id": "evt-a39f952c30614669bac5f31c460e85e6",
+      "order_id": "amazon:112-8158831-6624222",
+      "purchase_id": "pur-5c9e7bde067a467f9b807859279d1fa8"
+    },
+    {
       "allocation_id": "alloc-9ba3a70a3c0b41649fbf4e8c2d6e2125",
       "amount_minor": 389900,
       "currency": "USD",
@@ -1351,6 +1359,14 @@
       "event_id": "evt-d3b134e34785419c80b032d8ae15d6d1",
       "order_id": "bambu:us784775952755326977",
       "purchase_id": "pur-25f35741f88e40729bec555987f79640"
+    },
+    {
+      "allocation_id": "alloc-aa75e53bbf8b4d80a74e4ae19f84501d",
+      "amount_minor": 964,
+      "currency": "USD",
+      "event_id": "evt-a39f952c30614669bac5f31c460e85e6",
+      "order_id": "amazon:112-8158831-6624222",
+      "purchase_id": "pur-7d71bd7f8ed34fd7bb74ee73a8b58701"
     },
     {
       "allocation_id": "alloc-ab6f94f2388a4784875ee3a4528d6fe9",
@@ -3224,6 +3240,27 @@
         "src-b9e1354dc6984607a233c080e7f07e76"
       ],
       "stream": "named sump leak-stick conformal coating order",
+      "vendor": "Amazon"
+    },
+    {
+      "checked_at": "2026-12-04",
+      "complete_period": null,
+      "coverage": "partial",
+      "coverage_id": "coverage-736fc00640a344f1944c22716659f7b2",
+      "evidence_type": "merchant_order_page",
+      "examined_period": {
+        "end": "2026-12-04",
+        "start": "2026-12-04"
+      },
+      "note": "Scoped to named Amazon order 112-8158831-6624222 verified in signed-in Mac Chrome Order Details, printable summary, order-scoped Your Payments transactions, and Amazon order confirmation email; no account-completeness claim.",
+      "order_ids": [
+        "amazon:112-8158831-6624222"
+      ],
+      "source_ids": [
+        "src-94f632a4aac84e4f982e270096336265",
+        "src-cc355c782e6b402ca57dbd6dc4b29860"
+      ],
+      "stream": "named H2C spare silicone socks and nozzle-camera foam swabs order",
       "vendor": "Amazon"
     },
     {
@@ -8603,6 +8640,33 @@
     },
     {
       "allocation_ids": [
+        "alloc-9a870a36c3c143ebafa0fde85ce4dd55",
+        "alloc-aa75e53bbf8b4d80a74e4ae19f84501d"
+      ],
+      "allocation_status": "all_project",
+      "amount_minor": 1714,
+      "confirmation": "expected",
+      "currency": "USD",
+      "event_date": null,
+      "event_id": "evt-a39f952c30614669bac5f31c460e85e6",
+      "event_type": "charge",
+      "order_ids": [
+        "amazon:112-8158831-6624222"
+      ],
+      "purchase_ids": [
+        "pur-5c9e7bde067a467f9b807859279d1fa8",
+        "pur-7d71bd7f8ed34fd7bb74ee73a8b58701"
+      ],
+      "source_ids": [
+        "src-94f632a4aac84e4f982e270096336265",
+        "src-cc355c782e6b402ca57dbd6dc4b29860"
+      ],
+      "unallocated_to_purchase_minor": 0,
+      "vendor": "Amazon",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "allocation_ids": [
         "alloc-2226cb82f09d49439dcbc98e5e689ba0"
       ],
       "allocation_status": "all_project",
@@ -11055,6 +11119,28 @@
       ]
     },
     {
+      "event_ids": [
+        "evt-a39f952c30614669bac5f31c460e85e6"
+      ],
+      "gap_id": "gap-0ab9ce0f4e154f8aa6f0eb406bd645a3",
+      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-12-04 with no merchant transactions posted yet.",
+      "order_ids": [
+        "amazon:112-8158831-6624222"
+      ],
+      "purchase_ids": [
+        "pur-5c9e7bde067a467f9b807859279d1fa8",
+        "pur-7d71bd7f8ed34fd7bb74ee73a8b58701"
+      ],
+      "source_ids": [
+        "src-94f632a4aac84e4f982e270096336265",
+        "src-cc355c782e6b402ca57dbd6dc4b29860"
+      ],
+      "sources_checked": [
+        "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-12-04",
+        "Amazon order confirmation email received 2026-12-04"
+      ]
+    },
+    {
       "gap_id": "gap-139e9a25137a44468a9921f622868bfa",
       "missing_fact": "Preserved line allocations total USD 139.80; saved project invoice amount is USD 139.81. The one-cent allocation residual is unresolved; line values are preserved and no balancing payment is invented.",
       "order_ids": [
@@ -11729,7 +11815,7 @@
       ]
     }
   ],
-  "input_fingerprint": "sha256:6ed181b4aa2d57078ebb7bbb5691f061108e1783e94df6348bd3ed8aac73314d",
+  "input_fingerprint": "sha256:e42fd7bb7c21da446ebc114d02ef9209cdf898b9581ac3eae650af4a99f90143",
   "orders": [
     {
       "allocation_status": "all_project",
@@ -15826,6 +15912,27 @@
       "reference": "112-8121022-3791448",
       "source_ids": [
         "saved-amazon:112-8121022-3791448"
+      ],
+      "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
+      "event_ids": [
+        "evt-a39f952c30614669bac5f31c460e85e6"
+      ],
+      "order_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "order_id": "amazon:112-8158831-6624222",
+      "purchase_ids": [
+        "pur-5c9e7bde067a467f9b807859279d1fa8",
+        "pur-7d71bd7f8ed34fd7bb74ee73a8b58701"
+      ],
+      "reference": "112-8158831-6624222",
+      "source_ids": [
+        "src-94f632a4aac84e4f982e270096336265",
+        "src-cc355c782e6b402ca57dbd6dc4b29860"
       ],
       "vendor": "Amazon"
     },
@@ -34663,6 +34770,53 @@
     {
       "allocation_status": "all_project",
       "amount_evidence": "estimate",
+      "amount_minor": 750,
+      "contributes": true,
+      "currency": "USD",
+      "delivery_date": null,
+      "description": "EILKBLA Hotend Silicone Sock for Bambu Lab H2D / H2S / H2C Left Hotend, 11-pack — spare heater-block silicone covers for H2C left hotends; sold by EILKBLA Direct; $6.99 item + $0.51 proportional estimated tax, free shipping; estimated delivery Sunday, 2026-12-06",
+      "event_ids": [
+        "evt-a39f952c30614669bac5f31c460e85e6"
+      ],
+      "fulfillment": "ON-ORDER",
+      "invoice_date": null,
+      "ledger_purchase_id": "pur-5c9e7bde067a467f9b807859279d1fa8",
+      "merchant_charge_allocated_minor": 0,
+      "merchant_refund_allocated_minor": 0,
+      "order_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "order_ids": [
+        "amazon:112-8158831-6624222"
+      ],
+      "payment_evidence": "unknown",
+      "price_basis": "row_total",
+      "purchase_id": "pur-5c9e7bde067a467f9b807859279d1fa8",
+      "purpose": "equipment_tooling",
+      "quantity": 1,
+      "quantity_text": "1 pk (11)",
+      "receipt_date": null,
+      "record_role": "purchase",
+      "row_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "row_date_basis": "order_date",
+      "section": "13. Printing consumables",
+      "service_period": null,
+      "source_ids": [
+        "src-94f632a4aac84e4f982e270096336265",
+        "src-cc355c782e6b402ca57dbd6dc4b29860"
+      ],
+      "split_charge": false,
+      "stream": "purchase",
+      "unit_amount_minor": null,
+      "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
+      "amount_evidence": "estimate",
       "amount_minor": 943,
       "contributes": true,
       "currency": "USD",
@@ -39979,6 +40133,53 @@
       "source_ids": [
         "legacy-ledger-2026",
         "saved-amazon:112-4234665-4274626"
+      ],
+      "split_charge": false,
+      "stream": "purchase",
+      "unit_amount_minor": null,
+      "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
+      "amount_evidence": "estimate",
+      "amount_minor": 964,
+      "contributes": true,
+      "currency": "USD",
+      "delivery_date": null,
+      "description": "Chinco 200 pcs lint-free foam-tipped cleaning swabs, 2.56\" pointed tip, Deep Blue — IPA lens swabs for the recessed H2C toolhead nozzle camera; sold by Chinco; $8.99 item + $0.65 proportional estimated tax, free shipping; estimated delivery Sunday, 2026-12-06",
+      "event_ids": [
+        "evt-a39f952c30614669bac5f31c460e85e6"
+      ],
+      "fulfillment": "ON-ORDER",
+      "invoice_date": null,
+      "ledger_purchase_id": "pur-7d71bd7f8ed34fd7bb74ee73a8b58701",
+      "merchant_charge_allocated_minor": 0,
+      "merchant_refund_allocated_minor": 0,
+      "order_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "order_ids": [
+        "amazon:112-8158831-6624222"
+      ],
+      "payment_evidence": "unknown",
+      "price_basis": "row_total",
+      "purchase_id": "pur-7d71bd7f8ed34fd7bb74ee73a8b58701",
+      "purpose": "consumables_materials",
+      "quantity": 1,
+      "quantity_text": "1 pk (200)",
+      "receipt_date": null,
+      "record_role": "purchase",
+      "row_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "row_date_basis": "order_date",
+      "section": "13. Printing consumables",
+      "service_period": null,
+      "source_ids": [
+        "src-94f632a4aac84e4f982e270096336265",
+        "src-cc355c782e6b402ca57dbd6dc4b29860"
       ],
       "split_charge": false,
       "stream": "purchase",
@@ -69643,6 +69844,22 @@
     {
       "document_date": {
         "precision": "day",
+        "value": "2026-12-04"
+      },
+      "document_type": "merchant_order_page",
+      "note": "Signed-in Mac Chrome Amazon Order Details and printable Order Summary identify two project items ordered 2026-12-04: qty 1 pack (11 pcs) EILKBLA Hotend Silicone Sock for Bambu Lab H2D/H2S/H2C Left Hotend (B0H1HJHDBM, sold by EILKBLA Direct, USD 6.99) and qty 1 pack (200 pcs) Chinco 2.56 inch Pointed Tip Lint-Free Foam Cleaning Swabs, Deep Blue (B0GGY9QYHM, sold by Chinco, USD 8.99). Subtotal USD 15.98 plus USD 0.00 shipping and USD 1.16 estimated tax (Grand Total USD 17.14; proportional estimated tax USD 0.51 and USD 0.65). Arriving Sunday (2026-12-06). Order-scoped Your Payments transactions page reports no transactions yet; shipment, delivery, final tax and completed payment are pending.",
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "reference": "112-8158831-6624222",
+      "source_id": "src-94f632a4aac84e4f982e270096336265",
+      "vendor": "Amazon",
+      "verified_at": "2026-12-04"
+    },
+    {
+      "document_date": {
+        "precision": "day",
         "value": "2026-10-10"
       },
       "document_type": "delivery_confirmation",
@@ -71088,6 +71305,20 @@
       "source_id": "src-cb28d3a701d344de847194f5133ddf5b",
       "vendor": "SendCutSend",
       "verified_at": "2026-11-10"
+    },
+    {
+      "document_date": null,
+      "document_type": "order_confirmation",
+      "note": "Amazon order confirmation email received 2026-12-04 corroborates order 112-8158831-6624222 (2 items: 1 Cleaning Supplies, 1 Electronics), Grand Total USD 17.14, arriving Sunday (2026-12-06). No completed payment or shipment proved.",
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "proves": [],
+      "reference": "112-8158831-6624222",
+      "source_id": "src-cc355c782e6b402ca57dbd6dc4b29860",
+      "vendor": "Amazon",
+      "verified_at": "2026-12-04"
     },
     {
       "document_date": {
@@ -73775,7 +74006,7 @@
           "unknown_amount_ids": []
         },
         {
-          "amount_minor": 56905,
+          "amount_minor": 58619,
           "currency": "USD",
           "fulfillment": "ON-ORDER",
           "purchase_ids": [
@@ -73785,7 +74016,9 @@
             "pur-3dd77ca3921441c886af827d206f505c",
             "pur-4eaf76e6557740d7b0e85e0be8664f71",
             "pur-57f0ef0cd8af410a83079f2e83413fea",
+            "pur-5c9e7bde067a467f9b807859279d1fa8",
             "pur-5caf48bbb5b44f2bbac11f37b1608ead",
+            "pur-7d71bd7f8ed34fd7bb74ee73a8b58701",
             "pur-7fc02e3fca324a099debe3009b2812ad",
             "pur-a4e659860a344784ba61c1d69b3639e0",
             "pur-b9bafafdb5144a699d5736dc3fa62751",
@@ -73814,7 +74047,9 @@
         "pur-3dd77ca3921441c886af827d206f505c",
         "pur-4eaf76e6557740d7b0e85e0be8664f71",
         "pur-57f0ef0cd8af410a83079f2e83413fea",
+        "pur-5c9e7bde067a467f9b807859279d1fa8",
         "pur-5caf48bbb5b44f2bbac11f37b1608ead",
+        "pur-7d71bd7f8ed34fd7bb74ee73a8b58701",
         "pur-7fc02e3fca324a099debe3009b2812ad",
         "pur-a4e659860a344784ba61c1d69b3639e0",
         "pur-b6c01a5b012340fc888139c1070dc054",
@@ -73841,6 +74076,7 @@
         "evt-77ee544b67e842518005da763a64a368",
         "evt-8733331cccaa40d2b47ffde578a9bcd0",
         "evt-95d9935a302643fdb1fa901b9d6b7c1d",
+        "evt-a39f952c30614669bac5f31c460e85e6",
         "evt-a3c8a2e1a259405e85d14c27817deb58",
         "evt-a606c39c74f54cbbb7510228d75b8d2a",
         "evt-afa937140f37458b8384ec75776d3b51",
@@ -74232,6 +74468,7 @@
             "evt-95d9935a302643fdb1fa901b9d6b7c1d",
             "evt-998ca791689f49919e825d9ad1e0def0",
             "evt-99939add7e964cfb9fb65ee05dc98a55",
+            "evt-a39f952c30614669bac5f31c460e85e6",
             "evt-a3c8a2e1a259405e85d14c27817deb58",
             "evt-a44b7291eb25461f97cd8d045faebd4e",
             "evt-a606c39c74f54cbbb7510228d75b8d2a",
@@ -75021,7 +75258,7 @@
         },
         {
           "currency": "USD",
-          "estimate_minor": 3731,
+          "estimate_minor": 5445,
           "evidence_scope": "retrieved_records_only",
           "final_vendor_amount_minor": 12319,
           "legacy_unverified_minor": 0,
@@ -75029,10 +75266,12 @@
           "purchase_ids": [
             "pur-2fe2519378c241f8bda019d28e3c59ac",
             "pur-57f0ef0cd8af410a83079f2e83413fea",
+            "pur-5c9e7bde067a467f9b807859279d1fa8",
+            "pur-7d71bd7f8ed34fd7bb74ee73a8b58701",
             "pur-7fc02e3fca324a099debe3009b2812ad",
             "pur-a4e659860a344784ba61c1d69b3639e0"
           ],
-          "total_minor": 16050,
+          "total_minor": 17764,
           "unknown_amount_ids": []
         }
       ],
@@ -75043,7 +75282,7 @@
           "purpose": "components"
         },
         {
-          "amount_minor": 672273,
+          "amount_minor": 673237,
           "currency": "USD",
           "purpose": "consumables_materials"
         },
@@ -75058,7 +75297,7 @@
           "purpose": "engineering_software_services"
         },
         {
-          "amount_minor": 2425437,
+          "amount_minor": 2426187,
           "currency": "USD",
           "purpose": "equipment_tooling"
         },
@@ -75076,10 +75315,10 @@
       "totals": [
         {
           "currency": "USD",
-          "estimate_minor": 290613,
+          "estimate_minor": 292327,
           "final_vendor_amount_minor": 2986084,
           "legacy_unverified_minor": 1898308,
-          "total_minor": 5175005
+          "total_minor": 5176719
         }
       ],
       "undated_unallocated": [
@@ -75224,6 +75463,7 @@
     "uncertainty": {
       "authored_gap_ids": [
         "gap-083a0e4705eb4c0b8438f31067c1573e",
+        "gap-0ab9ce0f4e154f8aa6f0eb406bd645a3",
         "gap-139e9a25137a44468a9921f622868bfa",
         "gap-185474032e1c4eff87199dab31a87387",
         "gap-1b4d6f383f084b22ac7dd2ceac00a416",
@@ -75260,11 +75500,11 @@
       "by_currency": [
         {
           "currency": "USD",
-          "estimated_purchase_minor": 290613,
+          "estimated_purchase_minor": 292327,
           "legacy_unverified_purchase_minor": 1898308,
           "order_only_charge_allocation_minor": 6561,
           "partial_charge_purchase_minor": 0,
-          "purchases_without_merchant_charge_minor": 2516359,
+          "purchases_without_merchant_charge_minor": 2518073,
           "undated_charge_minor": 563952,
           "undated_refund_minor": 0,
           "undated_unallocated_purchase_minor": 1015275,
@@ -75292,11 +75532,13 @@
         "pur-4eaf76e6557740d7b0e85e0be8664f71",
         "pur-5090fe33ed404b20b5f3401171bf8565",
         "pur-57f0ef0cd8af410a83079f2e83413fea",
+        "pur-5c9e7bde067a467f9b807859279d1fa8",
         "pur-5caf48bbb5b44f2bbac11f37b1608ead",
         "pur-5da1ea9540d44a8897b0c2774fe1ff35",
         "pur-79ed4268d7cf4c8ba55804d8d07a8adc",
         "pur-7a2c9d6f4b8e4d1a3f6c0b2d4e5f7a96",
         "pur-7cb5c1d8028249feb0e80687059fc82e",
+        "pur-7d71bd7f8ed34fd7bb74ee73a8b58701",
         "pur-87565d390bcc451a9fbfb44dc871d585",
         "pur-88c94356779a413f95d4e1b878b4bb18",
         "pur-8d0598d87bd8438496d8a9fbf38dcf9a",
@@ -75374,6 +75616,7 @@
         "coverage-6ef6cf03f4f84bfbb645acce4d20418b",
         "coverage-6f09f0ecac974e95b9a132a416090dae",
         "coverage-7188286c97054157819317cd85fdd659",
+        "coverage-736fc00640a344f1944c22716659f7b2",
         "coverage-73c6e929ef054d8e8dd93989f037bd69",
         "coverage-76a3b357443d4aea9b4407572b138808",
         "coverage-78a9ed2f481043abade203167e2c5d18",
@@ -76119,6 +76362,7 @@
         "pur-5b4ca0da0cbb4ae4bdb07bbb8bda907e",
         "pur-5b5c8cd276b14f3a96bf99861ccfff54",
         "pur-5c49121cf5a14ebdb16ac543b00ecda5",
+        "pur-5c9e7bde067a467f9b807859279d1fa8",
         "pur-5caf48bbb5b44f2bbac11f37b1608ead",
         "pur-5cc9903a311f466796a8f5afbb32c1de",
         "pur-5ceb76c50ae54fffba3b019d5d0f792a",
@@ -76198,6 +76442,7 @@
         "pur-7c081a15a0504c4eac18cc184b6ee918",
         "pur-7cc5387d18e14997aeb34592d542a3be",
         "pur-7d2568aa0bd84ac1ae5192fbf9e16a5c",
+        "pur-7d71bd7f8ed34fd7bb74ee73a8b58701",
         "pur-7d828979728342ebb0edb827756b63ce",
         "pur-7dbe18c3a31842fdb95ee876aba52106",
         "pur-7e10c7635d424871a6d1ec291cb0451f",
@@ -76490,6 +76735,7 @@
         "evt-95d9935a302643fdb1fa901b9d6b7c1d",
         "evt-998ca791689f49919e825d9ad1e0def0",
         "evt-99939add7e964cfb9fb65ee05dc98a55",
+        "evt-a39f952c30614669bac5f31c460e85e6",
         "evt-a3c8a2e1a259405e85d14c27817deb58",
         "evt-a44b7291eb25461f97cd8d045faebd4e",
         "evt-a606c39c74f54cbbb7510228d75b8d2a",
@@ -76637,7 +76883,7 @@
   "validation": {
     "errors": [],
     "warnings": [
-      "32 authored evidence gap(s) remain",
+      "33 authored evidence gap(s) remain",
       "coverage-008d521abab24498bf9db4a8c5993e38: evidence coverage is unknown",
       "coverage-013f6586dbf840c8836ae7289d9827b3: evidence coverage is partial",
       "coverage-07575d26f1b2453ba683076fe7b7fa9c: evidence coverage is partial",
@@ -76691,6 +76937,7 @@
       "coverage-6ef6cf03f4f84bfbb645acce4d20418b: evidence coverage is partial",
       "coverage-6f09f0ecac974e95b9a132a416090dae: evidence coverage is partial",
       "coverage-7188286c97054157819317cd85fdd659: evidence coverage is partial",
+      "coverage-736fc00640a344f1944c22716659f7b2: evidence coverage is partial",
       "coverage-73c6e929ef054d8e8dd93989f037bd69: evidence coverage is partial",
       "coverage-76a3b357443d4aea9b4407572b138808: evidence coverage is partial",
       "coverage-78a9ed2f481043abade203167e2c5d18: evidence coverage is unknown",
@@ -76766,7 +77013,7 @@
       "coverage-fee7edc5545c4ce58fba854587790eb4: evidence coverage is partial",
       "Legacy order 112-0019658-3684217: row valuation USD 139.80, preserved project invoice USD 139.81; historical allocation residual USD +0.01. Original prices retained; no balancing payment invented.",
       "Legacy order 112-0066205-0960237: row valuation USD 423.94, preserved project invoice USD 423.95; historical allocation residual USD +0.01. Original prices retained; no balancing payment invented.",
-      "38 legacy named order(s) lack an exact invoice allocation check",
+      "39 legacy named order(s) lack an exact invoice allocation check",
       "1 ON-ORDER purchase(s) older than 45 days require fulfillment evidence",
       "1 preserved potentially project order(s) have no named Markdown row"
     ]
