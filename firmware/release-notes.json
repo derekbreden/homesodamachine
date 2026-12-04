@@ -1,9 +1,9 @@
 {
-  "summary": "Signed cloud updates, device auth, phone management & factory reset",
+  "summary": "Leak-safety shutoff hardening & automatic flavor-pump tube care",
   "notes": [
-    "Cryptographic Ed25519 signature verification on cloud firmware updates",
-    "Per-unit Ed25519 device identity and challenge-response cloud authentication",
-    "Silence and reset sump-leak and refill-lockout alerts from the iPhone app anywhere",
-    "Manage and remove individual trusted phones, custom flavor names, and factory reset"
+    "Cut compressor and condenser fan immediately whenever a sump leak is latched",
+    "Persist sump-leak latches across power cycles and abort timed-out clean fills instead of starting later rounds",
+    "Prevent parked-roller flat spots with a 48-hour idle closed-loop recirculation jog on both flavor pumps",
+    "Monitor reservoir reed-to-reed pumping duration for early peristaltic tube wear warnings"
   ]
 }
