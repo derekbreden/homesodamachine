@@ -9,7 +9,7 @@ enum SettingKind: UInt8, Codable, CaseIterable {
 }
 
 /// The main board's display preference. Probe and history samples always arrive in Celsius.
-enum MachineTemperatureUnit: UInt8, CaseIterable {
+nonisolated enum MachineTemperatureUnit: UInt8, CaseIterable, Sendable {
     case fahrenheit = 0, celsius = 1
 
     var label: String { self == .fahrenheit ? "Fahrenheit" : "Celsius" }

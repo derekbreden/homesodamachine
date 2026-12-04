@@ -165,12 +165,16 @@ struct SoftwareUpdateView: View {
                 Note("This usually takes a few minutes. Keep your device near the machine and leave the machine plugged in.")
             }
             if !a.unknown.isEmpty { Note(unheard(a.unknown)) }
-            ActionButton(title: "Update now") { install(a.behind) }
-                .disabled(!ble.linked)
-            if catalog.hasPendingUpdateBadge(for: ble) {
-                ActionButton(title: "Not now", primary: false) {
-                    catalog.dismissUpdateBadge(for: ble)
-                    done()
+            GlassEffectContainer(spacing: 12) {
+                VStack(spacing: 12) {
+                    ActionButton(title: "Update now") { install(a.behind) }
+                        .disabled(!ble.linked)
+                    if catalog.hasPendingUpdateBadge(for: ble) {
+                        ActionButton(title: "Not now", primary: false) {
+                            catalog.dismissUpdateBadge(for: ble)
+                            done()
+                        }
+                    }
                 }
             }
             if !ble.linked {
@@ -258,9 +262,13 @@ struct SoftwareUpdateView: View {
             case .failed:
                 title("The update didn’t finish")
                 Note(status.err.message)
-                ActionButton(title: "Try again") { retryDirect() }
-                    .disabled(!ble.linked)
-                ActionButton(title: "Done", primary: false) { done() }
+                GlassEffectContainer(spacing: 12) {
+                    VStack(spacing: 12) {
+                        ActionButton(title: "Try again") { retryDirect() }
+                            .disabled(!ble.linked)
+                        ActionButton(title: "Done", primary: false) { done() }
+                    }
+                }
             case .idle:
                 title(sawDirectOtaActive ? "Checking your machine" : "Starting update")
                 ProgressView().tint(Theme.accent)
@@ -278,9 +286,13 @@ struct SoftwareUpdateView: View {
         if let why = push.failure {
             title("The update didn’t finish")
             Note(why)
-            ActionButton(title: "Try again") { retry() }
-                .disabled(!ble.linked)
-            ActionButton(title: "Done", primary: false) { done() }
+            GlassEffectContainer(spacing: 12) {
+                VStack(spacing: 12) {
+                    ActionButton(title: "Try again") { retry() }
+                        .disabled(!ble.linked)
+                    ActionButton(title: "Done", primary: false) { done() }
+                }
+            }
         } else if push.finished && ble.otaQueue.isEmpty && !settling {
             let a = assessment
             switch a.verdict {

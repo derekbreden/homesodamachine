@@ -19,20 +19,29 @@ struct TrustStatusView: View {
                     Text("Request ends in \(ask.remainingSeconds(at: tick.date)) seconds")
                         .font(.caption.monospacedDigit()).foregroundStyle(Theme.textSecondary)
                 }
-                HStack(spacing: 20) {
-                    if ask.ended != nil {
-                        let seconds = ask.retrySeconds(at: tick.date)
-                        Button(seconds > 0 ? "Ask again in \(seconds)s" : "Ask again") {
-                            if let retry { retry() }
-                            else { Task { _ = await ble.retryTrustAsk() } }
+                GlassEffectContainer(spacing: 12) {
+                    HStack(spacing: 12) {
+                        if ask.ended != nil {
+                            let seconds = ask.retrySeconds(at: tick.date)
+                            Button(seconds > 0 ? "Ask again in \(seconds)s" : "Ask again") {
+                                if let retry { retry() }
+                                else { Task { _ = await ble.retryTrustAsk() } }
+                            }
+                            .buttonStyle(.glassProminent)
+                            .tint(Theme.accent)
+                            .foregroundStyle(Theme.onAccent)
+                            .disabled(seconds > 0 || !ble.linked)
                         }
-                        .disabled(seconds > 0 || !ble.linked)
+                        if ask.ended == nil || offersClose {
+                            Button(ask.ended == nil ? "Cancel request" : "Close") { ble.withdrawTrustAsk() }
+                                .buttonStyle(.glass)
+                                .foregroundStyle(Theme.textPrimary)
+                        }
                     }
-                    if ask.ended == nil || offersClose {
-                        Button(ask.ended == nil ? "Cancel request" : "Close") { ble.withdrawTrustAsk() }
-                    }
+                    .buttonBorderShape(.capsule)
+                    .font(.subheadline.weight(.semibold))
+                    .frame(minHeight: 44)
                 }
-                .font(.subheadline.weight(.semibold)).frame(minHeight: 44)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .contain)
@@ -45,14 +54,19 @@ struct TrustAskOverlay: View {
 
     var body: some View {
         ZStack {
-            Color.black.opacity(0.45).ignoresSafeArea().accessibilityHidden(true)
-            TrustStatusView(ask: ask)
-                .padding(24)
-                .frame(maxWidth: 420)
-                .background(Theme.surface, in: RoundedRectangle(cornerRadius: 20))
-                .padding(24)
-                .accessibilityAddTraits(.isModal)
+            Color.black.opacity(0.45)
+                .ignoresSafeArea()
+                .accessibilityHidden(true)
+            GlassEffectContainer(spacing: 16) {
+                TrustStatusView(ask: ask)
+                    .padding(24)
+                    .frame(maxWidth: 420)
+                    .glassEffect(.regular.tint(Theme.modalGlassTint), in: .rect(cornerRadius: 24))
+            }
+            .padding(24)
+            .accessibilityAddTraits(.isModal)
         }
+        .transition(.opacity.combined(with: .scale(scale: 0.96)))
     }
 }
 
@@ -119,7 +133,11 @@ struct KeptTrustOutcome: View {
                      ? "Someone tapped Don’t Trust on the machine. Your change is kept on this device."
                      : "Your change is kept here. Ask again when you are at the machine.")
                 Button(seconds > 0 ? "Ask again in \(seconds)s" : "Ask again", action: retry)
-                    .frame(minHeight: 44).disabled(seconds > 0 || !ble.linked)
+                    .buttonStyle(.glass)
+                    .buttonBorderShape(.capsule)
+                    .foregroundStyle(Theme.textPrimary)
+                    .frame(minHeight: 44)
+                    .disabled(seconds > 0 || !ble.linked)
             }
         }
     }

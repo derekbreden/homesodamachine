@@ -25,7 +25,6 @@ struct ImageLibraryView: View {
     @Environment(Navigator.self) var nav
     @Environment(EditSessions.self) var edits
     let channel: Int
-    let width: CGFloat
     let entry: RouteEntry
 
     @State private var cropping: UIImage?
@@ -45,10 +44,6 @@ struct ImageLibraryView: View {
     }
 
     var body: some View {
-        let room = min(560, width)
-        let columns = max(1, Int((room + 12) / 84))
-        let tileWidth = min(112, (room - CGFloat(columns - 1) * 12) / CGFloat(columns))
-        let tileHeight = tileWidth * 80 / 43
         VStack(alignment: .leading, spacing: 20) {
             if let why = ble.imageSizeMismatch {
                 Notice(title: "Pictures can’t be sent", message: "\(why.prefix(1).uppercased())\(why.dropFirst()).",
@@ -67,37 +62,47 @@ struct ImageLibraryView: View {
             }
             if let conflict = currentConflict, let chosen = choice?.art {
                 Notice(title: "Machine’s image changed", message: "The machine now uses Image \((ble.settingSnapshot(.art(channel: channel))?.byte ?? conflict.byte ?? 0) + 1). Your choice is Image \(chosen + 1).", icon: "exclamationmark.triangle.fill")
-                HStack(spacing: 24) {
-                    Button("Use mine") { choose(chosen, basedOn: ble.settingSnapshot(.art(channel: channel))) }
-                    Button("Keep machine’s image") {
-                        if let key { release(); edits.discard(key) }
-                        self.conflict = nil
-                        nav.finish(entry)
+                GlassEffectContainer(spacing: 12) {
+                    HStack(spacing: 12) {
+                        Button("Use mine") { choose(chosen, basedOn: ble.settingSnapshot(.art(channel: channel))) }
+                            .buttonStyle(.glassProminent)
+                            .tint(Theme.accent)
+                            .foregroundStyle(Theme.onAccent)
+                        Button("Keep machine’s image") {
+                            if let key { release(); edits.discard(key) }
+                            self.conflict = nil
+                            nav.finish(entry)
+                        }
+                        .buttonStyle(.glass)
+                        .foregroundStyle(Theme.textPrimary)
                     }
-                }.frame(minHeight: 44)
+                    .buttonBorderShape(.capsule)
+                    .frame(minHeight: 44)
+                }
             }
             SectionTitle("Choose an image")
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: columns),
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 76, maximum: 112), spacing: 12)],
                       alignment: .leading, spacing: 16) {
                 ForEach(0..<ble.flavorArt.factory, id: \.self) { art in
-                    tile(art: art, label: "Image \(art + 1)", height: tileHeight, custom: false)
+                    tile(art: art, label: "Image \(art + 1)", custom: false)
                 }
                 ForEach(heldCustomArt, id: \.self) { art in
-                    tile(art: art, label: "Your picture", height: tileHeight, custom: true)
+                    tile(art: art, label: "Your picture", custom: true)
                 }
                 if let active = ble.activeUpload {
-                    pendingTile(active.preview, progress: sendingProgress, height: tileHeight) { ble.cancelImageUpload() }
+                    pendingTile(active.preview, progress: sendingProgress) { ble.cancelImageUpload() }
                 }
                 ForEach(ble.imageQueue) { item in
-                    pendingTile(item.preview, progress: nil, height: tileHeight) { ble.cancelQueuedImage(id: item.id) }
+                    pendingTile(item.preview, progress: nil) { ble.cancelQueuedImage(id: item.id) }
                 }
                 if ble.nextFreeSlot() != nil && ble.linked && !ble.demoMode {
-                    addTile(width: tileWidth, height: tileHeight)
+                    addTile
                 }
             }
             Note(footnote)
         }
-        .frame(maxWidth: room).frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: 560, alignment: .leading)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .onAppear {
             guard ble.linked, !ble.demoMode else { return }
             ble.queryImageSlots()
@@ -147,12 +152,12 @@ struct ImageLibraryView: View {
         return ble.activeUpload?.id == id || ble.imageQueue.contains { $0.id == id }
     }
 
-    private func tile(art: Int, label: String, height: CGFloat, custom: Bool) -> some View {
+    private func tile(art: Int, label: String, custom: Bool) -> some View {
         let chosen = worn == art
         let pending = write?.running == true && choice?.art == art && choice?.upload == nil
         return Button { choose(art) } label: {
             VStack(spacing: 8) {
-                FlavorArtView(art: art, height: height)
+                FlavorArtView(art: art)
                     .overlay {
                         if pending || custom && ble.picture(art: art) == nil && ble.linked {
                             ProgressView().tint(Theme.textSecondary)
@@ -167,7 +172,7 @@ struct ImageLibraryView: View {
                 Text(label).font(.caption).lineLimit(1)
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(BigBlueCardButtonStyle(cornerRadius: 10))
         .disabled(!(ble.linked || ble.demoMode) || ble.settingSnapshot(.art(channel: channel)) == nil)
         .accessibilityAddTraits(chosen ? .isSelected : [])
         .contextMenu {
@@ -177,37 +182,50 @@ struct ImageLibraryView: View {
         }
     }
 
-    private func pendingTile(_ image: UIImage?, progress: Double?, height: CGFloat, cancel: @escaping () -> Void) -> some View {
+    private func pendingTile(_ image: UIImage?, progress: Double?, cancel: @escaping () -> Void) -> some View {
         VStack(spacing: 8) {
-            ZStack {
-                Group {
-                    if let image { Image(uiImage: image).resizable().scaledToFill() } else { Theme.placeholder }
-                }
-                .frame(width: height * 43 / 80, height: height).clipped()
-                .clipShape(RoundedRectangle(cornerRadius: 8))
-                .opacity(0.35)
-                VStack(spacing: 10) {
-                    if let progress {
-                        ProgressView(value: progress).tint(Theme.accent)
-                        Text("\(Int(progress * 100))%").font(.caption.monospacedDigit())
-                    } else {
-                        ProgressView().tint(Theme.accent)
+            Color.clear
+                .aspectRatio(43.0 / 80.0, contentMode: .fit)
+                .overlay {
+                    ZStack {
+                        Group {
+                            if let image { Image(uiImage: image).resizable().scaledToFill() } else { Theme.placeholder }
+                        }
+                        .opacity(0.35)
+                        VStack(spacing: 10) {
+                            if let progress {
+                                ProgressView(value: progress).tint(Theme.accent)
+                                Text("\(Int(progress * 100))%").font(.caption.monospacedDigit())
+                            } else {
+                                ProgressView().tint(Theme.accent)
+                            }
+                        }
+                        .padding(10)
                     }
                 }
-                .padding(10)
-            }
-            .frame(width: height * 43 / 80, height: height)
+                .clipped()
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .strokeBorder(Theme.cardStroke, lineWidth: 1)
+                )
             Button("Cancel", action: cancel).font(.caption).frame(minHeight: 44)
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Picture being sent")
     }
 
-    private func addTile(width: CGFloat, height: CGFloat) -> some View {
+    private var addTile: some View {
         PhotosPicker(selection: picked, matching: .images, photoLibrary: .shared()) {
             VStack(spacing: 8) {
-                Image(systemName: "plus").font(.title2).frame(width: height * 43 / 80, height: height)
-                    .background(Theme.surface, in: RoundedRectangle(cornerRadius: 8))
+                Color.clear
+                    .aspectRatio(43.0 / 80.0, contentMode: .fit)
+                    .overlay {
+                        Image(systemName: "plus")
+                            .font(.title2.weight(.medium))
+                            .foregroundStyle(Theme.textPrimary)
+                    }
+                    .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 10))
                 Text("Add photo").font(.caption)
             }
         }

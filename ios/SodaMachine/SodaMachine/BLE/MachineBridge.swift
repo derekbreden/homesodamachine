@@ -269,6 +269,8 @@ extension BLEManager {
     /// page's readings are read.
     func handleBridgeVersion(_ payload: Data) {
         let first = bridgeVersion == nil
+        bridgeMissingTask?.cancel()
+        bridgeMissingTask = nil
         bridgeVersion = Int(payload.first ?? 0)
         bridgeMissing = false
         if first { current?.stampedSettingsUnavailable = false }
@@ -280,8 +282,12 @@ extension BLEManager {
     /// The faucet answered IDENTITY without saying it carries the bridge.
     func noteIdentityAnswered() {
         let gen = linkGeneration
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
-            guard let self, gen == self.linkGeneration, self.linked, self.bridgeVersion == nil else { return }
+        bridgeMissingTask?.cancel()
+        bridgeMissingTask = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(1500))
+            guard !Task.isCancelled, let self, gen == self.linkGeneration,
+                  self.linked, self.bridgeVersion == nil else { return }
+            self.bridgeMissingTask = nil
             self.bridgeMissing = true
         }
     }
@@ -328,10 +334,15 @@ extension BLEManager {
         let gen = linkGeneration
         sendBLEFrame(type: BridgeFrame.request, payload: Data([id, type] + body))
         let wait = type == MachineMessage.primeOpen ? Self.primeOpenWait : Self.answerWait
+        let waitMs = Int((wait * 1000).rounded())
         return await withCheckedContinuation { continuation in
             bridgeWaiting[id] = continuation
-            DispatchQueue.main.asyncAfter(deadline: .now() + wait) { [weak self] in
-                guard let self, let waiting = self.bridgeWaiting.removeValue(forKey: id) else { return }
+            bridgeTimeouts[id]?.cancel()
+            bridgeTimeouts[id] = Task { [weak self] in
+                try? await Task.sleep(for: .milliseconds(waitMs))
+                guard !Task.isCancelled, let self,
+                      let waiting = self.bridgeWaiting.removeValue(forKey: id) else { return }
+                self.bridgeTimeouts.removeValue(forKey: id)
                 log.info("no answer to 0x\(String(type, radix: 16)) id \(id)")
                 waiting.resume(returning: .failure(gen == self.linkGeneration ? .noAnswer : .offline))
             }
@@ -346,7 +357,9 @@ extension BLEManager {
         let type = b[1]
         let body = Data(b.dropFirst(2))
         take(type, body)
-        guard id != 0, let waiting = bridgeWaiting.removeValue(forKey: id) else { return }
+        guard id != 0 else { return }
+        bridgeTimeouts.removeValue(forKey: id)?.cancel()
+        guard let waiting = bridgeWaiting.removeValue(forKey: id) else { return }
         switch type {
         case 0xD0: waiting.resume(returning: .failure(.refused))
         case 0xD1: waiting.resume(returning: .failure(.linkDown))
@@ -362,6 +375,11 @@ extension BLEManager {
 
     /// The link went: whatever was waiting will not be answered on it.
     func abandonBridgeRequests() {
+        bridgeMissingTask?.cancel()
+        bridgeMissingTask = nil
+        let timeouts = bridgeTimeouts
+        bridgeTimeouts = [:]
+        for (_, task) in timeouts { task.cancel() }
         let waiting = bridgeWaiting
         bridgeWaiting = [:]
         for (_, w) in waiting { w.resume(returning: .failure(.offline)) }

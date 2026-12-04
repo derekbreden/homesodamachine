@@ -182,16 +182,16 @@ struct CareHomeView: View {
     @Environment(BLEManager.self) var ble
     @Environment(Navigator.self) var nav
     @Environment(\.dynamicTypeSize) private var typeSize
-    let width: CGFloat
 
     var body: some View {
-        let count = typeSize.isAccessibilitySize ? 1 : width >= 760 ? 3 : width >= 600 ? 2 : 1
+        let columns = typeSize.isAccessibilitySize
+            ? [GridItem(.flexible())]
+            : [GridItem(.adaptive(minimum: 260), spacing: 16, alignment: .top)]
         VStack(alignment: .leading, spacing: 20) {
             MachineNotices()
             RunningCard()
             Note("One operation at a time, on either flavor.")
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 16, alignment: .top), count: count),
-                      alignment: .leading, spacing: 16) {
+            LazyVGrid(columns: columns, alignment: .leading, spacing: 16) {
                 card("Fill", icon: "arrow.down.to.line", detail: "Add concentrate through the top funnel.") { .fill($0) }
                 card("Clean", icon: "sparkles", detail: "Rinse the funnel, reservoir and flavor line.") { .clean($0) }
                 card("Prime", icon: "drop", detail: "Bring concentrate to the faucet.") { .prime($0) }
@@ -211,15 +211,22 @@ struct CareHomeView: View {
         return VStack(alignment: .leading, spacing: 12) {
             Label(title, systemImage: icon).font(.title3.weight(.medium))
             Note(detail).frame(minHeight: 34, alignment: .topLeading)
-            HStack(spacing: 12) {
-                ActionButton(title: name0, primary: false) { nav.push(route(0)) }
-                    .accessibilityLabel("\(title), \(name0)")
-                ActionButton(title: name1, primary: false) { nav.push(route(1)) }
-                    .accessibilityLabel("\(title), \(name1)")
+            GlassEffectContainer(spacing: 12) {
+                HStack(spacing: 12) {
+                    ActionButton(title: name0, primary: false) { nav.push(route(0)) }
+                        .accessibilityLabel("\(title), \(name0)")
+                    ActionButton(title: name1, primary: false) { nav.push(route(1)) }
+                        .accessibilityLabel("\(title), \(name1)")
+                }
             }
         }
-        .padding(16).frame(maxWidth: .infinity, alignment: .topLeading)
-        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 16))
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .background(Theme.cardSurface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .strokeBorder(Theme.cardStroke, lineWidth: 1)
+        )
     }
 }
 
@@ -242,11 +249,14 @@ struct RunningCard: View {
                     Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(Theme.textSecondary)
                 }
                 .padding(16).frame(maxWidth: .infinity, alignment: .leading)
-                .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14))
-                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Theme.accent.opacity(0.6), lineWidth: 1))
-                .contentShape(Rectangle())
+                .background(Theme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .strokeBorder(Theme.activeStroke, lineWidth: 1.25)
+                )
+                .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
             }
-            .buttonStyle(.plain)
+            .buttonStyle(BigBlueCardButtonStyle(cornerRadius: 18))
             .accessibilityElement(children: .combine)
         }
     }
@@ -364,9 +374,7 @@ struct FillView: View {
     @Environment(BLEManager.self) var ble
     @Environment(Navigator.self) var nav
     @Environment(RunLog.self) var runs
-    @Environment(\.dynamicTypeSize) private var typeSize
     let channel: Int
-    let width: CGFloat
     let entry: RouteEntry
 
     private var key: RunLog.Key? { ble.current.map { RunLog.Key(machine: $0.id, kind: .fill, channel: channel) } }
@@ -377,13 +385,12 @@ struct FillView: View {
     private var blocker: Blocker? { Blocker.against(.fill, channel: channel, in: ble.appliance, flavorName: ble.flavorDisplayName(channel:)) }
 
     var body: some View {
-        let wide = width >= 650 && !typeSize.isAccessibilitySize
         VStack(alignment: .leading, spacing: 24) {
             if runningHere || record.phase == .stopping {
                 if !ble.linked && !ble.demoMode { lostContact }
-                FlexibleColumns(wide: wide, spacing: 28) {
+                AdaptiveSplit(spacing: 28, primaryIdealRatio: 0.42) {
                     RunHeading(icon: "arrow.down.to.line", title: "Filling", channel: channel)
-                } right: {
+                } secondary: {
                     VStack(alignment: .leading, spacing: 20) {
                         if record.phase == .stopping {
                             Notice(title: "Stopping filling…",
@@ -414,9 +421,9 @@ struct FillView: View {
                 if let blocker { BlockerNotice(blocker: blocker) }
                 if record.unsureSince != nil { unsure("filling") }
                 if let problem = record.problem { problem.notice }
-                FlexibleColumns(wide: wide, spacing: 28) {
+                AdaptiveSplit(spacing: 28, primaryIdealRatio: 0.42) {
                     CareFlavorColumn(channel: channel)
-                } right: {
+                } secondary: {
                     VStack(alignment: .leading, spacing: 20) {
                         Text("Add concentrate").font(.title2.weight(.semibold))
                         Note("Pour concentrate into the top funnel.")
@@ -555,9 +562,7 @@ struct CleanView: View {
     @Environment(BLEManager.self) var ble
     @Environment(Navigator.self) var nav
     @Environment(RunLog.self) var runs
-    @Environment(\.dynamicTypeSize) private var typeSize
     let channel: Int
-    let width: CGFloat
     let entry: RouteEntry
 
     private var key: RunLog.Key? { ble.current.map { RunLog.Key(machine: $0.id, kind: .clean, channel: channel) } }
@@ -569,13 +574,12 @@ struct CleanView: View {
     private var blocker: Blocker? { Blocker.against(.clean, channel: channel, in: ble.appliance, flavorName: ble.flavorDisplayName(channel:)) }
 
     var body: some View {
-        let wide = width >= 650 && !typeSize.isAccessibilitySize
         VStack(alignment: .leading, spacing: 24) {
             if runningHere || record.phase == .stopping {
                 if !ble.linked && !ble.demoMode { lostContact }
-                FlexibleColumns(wide: wide, spacing: 28) {
+                AdaptiveSplit(spacing: 28, primaryIdealRatio: 0.42) {
                     RunHeading(icon: "sparkles", title: "Cleaning", channel: channel)
-                } right: {
+                } secondary: {
                     VStack(alignment: .leading, spacing: 20) {
                         if record.phase == .stopping {
                             Notice(title: "Stopping cleaning…",
@@ -604,9 +608,9 @@ struct CleanView: View {
                 if let blocker { BlockerNotice(blocker: blocker) }
                 if record.unsureSince != nil { unsure("cleaning") }
                 if let problem = record.problem { problem.notice }
-                FlexibleColumns(wide: wide, spacing: 28) {
+                AdaptiveSplit(spacing: 28, primaryIdealRatio: 0.42) {
                     CareFlavorColumn(channel: channel)
-                } right: {
+                } secondary: {
                     VStack(alignment: .leading, spacing: 20) {
                         Text(rounds == 3 ? "Three rinse cycles" : "\(rounds) rinse cycles").font(.title2.weight(.semibold))
                         Note("Place a pitcher under the faucet. The machine rinses the funnel path, then fills and flushes the reservoir \(rounds == 3 ? "three times" : "\(rounds) times").")
@@ -765,9 +769,7 @@ struct PrimeView: View {
     @Environment(BLEManager.self) var ble
     @Environment(Navigator.self) var nav
     @Environment(RunLog.self) var runs
-    @Environment(\.dynamicTypeSize) private var typeSize
     let channel: Int
-    let width: CGFloat
     let entry: RouteEntry
 
     @State private var opening = false
@@ -780,12 +782,11 @@ struct PrimeView: View {
     private var blocker: Blocker? { Blocker.against(.prime, channel: channel, in: ble.appliance, flavorName: ble.flavorDisplayName(channel:)) }
 
     var body: some View {
-        let wide = width >= 650 && !typeSize.isAccessibilitySize
         VStack(alignment: .leading, spacing: 24) {
             if ours, let session {
-                FlexibleColumns(wide: wide, spacing: 28) {
+                AdaptiveSplit(spacing: 28, primaryIdealRatio: 0.42) {
                     RunHeading(icon: "hand.tap", title: session.phase == .running ? "Priming" : "Ready to prime", channel: channel)
-                } right: {
+                } secondary: {
                     VStack(alignment: .leading, spacing: 20) {
                         if let problem = record.problem { problem.notice }
                         Panel {
@@ -812,9 +813,9 @@ struct PrimeView: View {
                 if let blocker { BlockerNotice(blocker: blocker) }
                 if record.unsureSince != nil { unsure("Prime") }
                 if let problem = record.problem { problem.notice }
-                FlexibleColumns(wide: wide, spacing: 28) {
+                AdaptiveSplit(spacing: 28, primaryIdealRatio: 0.42) {
                     CareFlavorColumn(channel: channel)
-                } right: {
+                } secondary: {
                     VStack(alignment: .leading, spacing: 20) {
                         Text("Continue at the machine").font(.title2.weight(.semibold))
                         Note("Place a glass under the faucet. Open Prime on the machine, then hold its pad to run the pump. Release to stop.")

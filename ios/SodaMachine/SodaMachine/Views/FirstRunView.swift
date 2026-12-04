@@ -33,51 +33,56 @@ struct AddMachineSheet: View {
 }
 
 /// Finding a machine: what the page is, the picture of where to hold the
-/// device, and the button that opens Apple's sheet. In a column the button
-/// stays on the screen under the words, which scroll when they need to, and
-/// the picture takes the room they leave. A landscape page puts the picture
-/// beside the words and the button.
+/// device, and the button that opens Apple's sheet. Uses iOS 27.1
+/// `ArrangementView` so portrait stacks the illustration over the copy and
+/// actions, while landscape, iPhone Duo, and iPad split them side-by-side.
 struct FindYourMachine: View {
     @Environment(MachineAccess.self) var access
+    @Environment(\.dynamicTypeSize) private var typeSize
     let title: String
     var subtitle: String?
     /// The quieter way out, under the button.
     var other: (title: String, action: () -> Void)?
 
     var body: some View {
-        GeometryReader { page in
-            if page.size.width > page.size.height * 1.2 {
-                HStack(spacing: 32) {
-                    HoldAtFaucet().padding(.vertical, 24)
-                    ScrollView {
-                        VStack(spacing: 20) { heading; instruction; actions }
-                            .padding(.vertical, 20)
-                            .frame(minHeight: page.size.height)
+        Group {
+            if typeSize.isAccessibilitySize {
+                ScrollView {
+                    VStack(spacing: 24) {
+                        heading
+                        HoldAtFaucet().frame(maxHeight: 220)
+                        instruction
+                        actions
                     }
-                    .scrollBounceBehavior(.basedOnSize)
-                    .frame(maxWidth: 400)
+                    .frame(maxWidth: 480)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 24)
                 }
-                .padding(.horizontal, 24)
+                .contentMargins(for: .container, edges: .horizontal)
+                .scrollBounceBehavior(.basedOnSize)
             } else {
-                VStack(spacing: 0) {
-                    GeometryReader { room in
-                        ScrollView {
-                            VStack(spacing: 28) {
-                                heading.frame(maxWidth: 480)
-                                HoldAtFaucet().frame(maxWidth: 640, maxHeight: min(max(room.size.height * 0.55, 140), 560))
-                                instruction.frame(maxWidth: 480)
-                            }
-                            .padding(.vertical, 20)
-                            .frame(maxWidth: .infinity, minHeight: room.size.height)
-                        }
-                        .scrollBounceBehavior(.basedOnSize)
-                    }
-                    actions.frame(maxWidth: 480).padding(.bottom, 8)
+                ArrangementView {
+                    FindFaucetArtwork()
+                        .splitArrangementLayoutRatio(
+                            minHorizontal: 0.42,
+                            idealHorizontal: 0.50,
+                            maxHorizontal: 0.58,
+                            minVertical: 0.28,
+                            idealVertical: 0.42,
+                            maxVertical: 0.50
+                        )
+                } secondary: {
+                    FindFaucetCopy(
+                        heading: heading,
+                        instruction: instruction,
+                        actions: actions
+                    )
                 }
-                .padding(.horizontal, 24)
+                .arrangementViewStyle(.split)
+                .contentMargins(for: .container)
             }
         }
-        .background(Theme.background.ignoresSafeArea())
+        .background(BigBlueBackdrop())
         .foregroundStyle(Theme.textPrimary)
         .tint(Theme.accent)
     }
@@ -103,15 +108,66 @@ struct FindYourMachine: View {
     }
 
     private var actions: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 10) {
             AddOutcome()
             ActionButton(title: "Find your machine", working: access.opening) { access.add() }
                 .disabled(access.opening)
             if let other {
                 Button(other.title, action: other.action)
-                    .font(.body.weight(.medium)).frame(minHeight: 44)
+                    .font(.body.weight(.medium))
+                    .foregroundStyle(Theme.textPrimary)
+                    .buttonStyle(.glass)
+                    .buttonBorderShape(.capsule)
+                    .frame(minHeight: 44)
             }
         }
+    }
+}
+
+private struct FindFaucetArtwork: View {
+    @Environment(\.splitArrangementAxis) private var axis
+
+    var body: some View {
+        HoldAtFaucet()
+            .frame(maxWidth: 560, maxHeight: axis == .horizontal ? 520 : 380)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .padding(.vertical, axis == .horizontal ? 24 : 12)
+            .padding(.trailing, axis == .horizontal ? 16 : 0)
+    }
+}
+
+private struct FindFaucetCopy<Heading: View, Instruction: View, Actions: View>: View {
+    @Environment(\.splitArrangementAxis) private var axis
+    let heading: Heading
+    let instruction: Instruction
+    let actions: Actions
+
+    var body: some View {
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(spacing: 20) {
+                    heading
+                    instruction
+                    if axis == .horizontal {
+                        actions
+                    }
+                }
+                .frame(maxWidth: 440)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 20)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+
+            if axis != .horizontal {
+                actions
+                    .frame(maxWidth: 440)
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 8)
+                    .padding(.bottom, 8)
+            }
+        }
+        .padding(.leading, axis == .horizontal ? 16 : 0)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 

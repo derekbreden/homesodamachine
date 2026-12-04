@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 import UIKit
 import UserNotifications
@@ -5,16 +6,18 @@ import UserNotifications
 final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     var onRegisterDeviceToken: ((Data) -> Void)?
     var onFailToRegister: ((Error) -> Void)?
-    var onNotificationTap: ((PushNotificationTap) -> Void)?
+    var onNotificationAction: ((PendingNotificationAction) -> Void)?
     private var pendingDeviceToken: Data?
     private var pendingError: Error?
-    private var pendingTap: PushNotificationTap?
+    private var pendingAction: PendingNotificationAction?
 
     func application(
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
         UNUserNotificationCenter.current().delegate = self
+        NotificationCategories.register()
+        BackgroundTransferKeeper.register()
         return true
     }
 
@@ -40,15 +43,34 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         }
     }
 
-    func attach(pushManager: CloudPushManager) {
+    func attach(
+        pushManager: CloudPushManager,
+        ble: BLEManager,
+        directory: MachineDirectory,
+        liveActivities: LiveActivityController
+    ) {
         onRegisterDeviceToken = { [weak pushManager] token in
             pushManager?.didRegisterForRemoteNotifications(deviceToken: token)
         }
         onFailToRegister = { [weak pushManager] error in
             pushManager?.didFailToRegisterForRemoteNotifications(error: error)
         }
-        onNotificationTap = { [weak pushManager] tap in
-            pushManager?.handleNotificationTap(tap)
+        onNotificationAction = { [weak pushManager, weak ble, weak directory, weak liveActivities] action in
+            switch action {
+            case .open(let tap):
+                pushManager?.handleNotificationTap(tap)
+            case .silenceLeak(let unit):
+                pushManager?.handleNotificationTap(PushNotificationTap(unit: unit, code: "water_leak"))
+                guard let ble, let directory else { return }
+                Task {
+                    _ = await NotificationCategories.performSilenceLeak(
+                        unit: unit,
+                        ble: ble,
+                        directory: directory
+                    )
+                    liveActivities?.sync(ble: ble, directory: directory)
+                }
+            }
         }
         if let token = pendingDeviceToken {
             pendingDeviceToken = nil
@@ -58,9 +80,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
             pendingError = nil
             pushManager.didFailToRegisterForRemoteNotifications(error: error)
         }
-        if let tap = pendingTap {
-            pendingTap = nil
-            pushManager.handleNotificationTap(tap)
+        if let action = pendingAction {
+            pendingAction = nil
+            onNotificationAction?(action)
         }
     }
 
@@ -76,20 +98,12 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse
     ) async {
-        let userInfo = response.notification.request.content.userInfo
-        let rawUnit = (userInfo["unit"] as? String)?
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-            .uppercased()
-        let unit = (rawUnit?.isEmpty == false) ? rawUnit : nil
-        let code = (userInfo["code"] as? String)
-            ?? (userInfo["event"] as? String)
-            ?? ""
-        let tap = PushNotificationTap(unit: unit, code: code)
+        guard let action = PendingNotificationAction.from(response: response) else { return }
         await MainActor.run {
-            if let onNotificationTap = self.onNotificationTap {
-                onNotificationTap(tap)
+            if let onNotificationAction = self.onNotificationAction {
+                onNotificationAction(action)
             } else {
-                self.pendingTap = tap
+                self.pendingAction = action
             }
         }
     }
@@ -105,6 +119,7 @@ struct SodaMachineApp: App {
     @State private var writer: SettingWriter
     @State private var mix: MixController
     @State private var access: MachineAccess
+    @State private var liveActivities = LiveActivityController()
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
@@ -112,6 +127,8 @@ struct SodaMachineApp: App {
         let bleManager = BLEManager(directory: directory)
         let pushManager = CloudPushManager(directory: directory, credentials: bleManager.lanCredentials)
         bleManager.pushManager = pushManager
+        AppDependencyManager.shared.add(dependency: directory)
+        AppDependencyManager.shared.add(dependency: bleManager)
         _directory = State(initialValue: directory)
         _bleManager = State(initialValue: bleManager)
         _pushManager = State(initialValue: pushManager)
@@ -132,8 +149,15 @@ struct SodaMachineApp: App {
                 .environment(access)
                 .environment(mix)
                 .environment(writer)
+                .environment(liveActivities)
                 .task {
-                    appDelegate.attach(pushManager: pushManager)
+                    appDelegate.attach(
+                        pushManager: pushManager,
+                        ble: bleManager,
+                        directory: directory,
+                        liveActivities: liveActivities
+                    )
+                    liveActivities.sync(ble: bleManager, directory: directory)
                     await pushManager.refreshAuthorizationStatus()
                     await firmwareCatalog.refreshIfStale()
                 }
@@ -141,11 +165,13 @@ struct SodaMachineApp: App {
                     if phase == .active {
                         bleManager.handleReturnToForeground()
                         access.becameActive()
+                        liveActivities.sync(ble: bleManager, directory: directory)
                         Task {
                             await pushManager.handleReturnToForeground()
                             await firmwareCatalog.refreshIfStale()
                         }
                     } else if phase == .background {
+                        liveActivities.sync(ble: bleManager, directory: directory)
                         bleManager.handleEnterBackground()
                     }
                 }

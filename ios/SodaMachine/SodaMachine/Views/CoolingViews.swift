@@ -83,11 +83,14 @@ struct MachineCoolingButton: View {
                 }
                 .padding(.horizontal, 16).padding(.vertical, 12)
                 .frame(maxWidth: .infinity, minHeight: 54, alignment: .leading)
-                .background(Theme.surface, in: RoundedRectangle(cornerRadius: 16))
-                .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Theme.ice.opacity(0.18), lineWidth: 1))
-                .contentShape(Rectangle())
+                .background(Theme.cardSurface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 20, style: .continuous)
+                        .strokeBorder(Theme.cardHighlightStroke, lineWidth: 1)
+                )
+                .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
             }
-            .buttonStyle(.plain)
+            .buttonStyle(BigBlueCardButtonStyle(cornerRadius: 20))
             .accessibilityLabel("Machine settings")
             .accessibilityValue((status?.tankTenthsC == nil ? "No tank wall reading" : "Tank wall " + tank) + ", " + cooling.spokenTitle)
         }
@@ -194,6 +197,9 @@ struct CoolingSettings: View {
                 Note(ble.canChange ? "Waiting for the machine’s saved unit." : "Connect to the machine to change its temperature unit.")
                 if ble.canChange {
                     Button("Read saved unit") { Task { _ = await ble.readSetting(.temperatureUnit) } }
+                        .buttonStyle(.glass)
+                        .buttonBorderShape(.capsule)
+                        .foregroundStyle(Theme.textPrimary)
                         .frame(minHeight: 44)
                 }
             }

@@ -171,18 +171,19 @@ extension BLEManager {
     /// long after anyone has stopped watching a particular view.
     func startFacePump() {
         stopFacePump()
-        // A timer scheduled here fires on the main run loop.
-        facePump = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
-            MainActor.assumeIsolated {
-                self?.resumeFaceIfStalled()
-                self?.nudgeUploadIfStalled()
+        facePumpTask = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .milliseconds(200))
+                guard !Task.isCancelled, let self else { return }
+                self.resumeFaceIfStalled()
+                self.nudgeUploadIfStalled()
             }
         }
     }
 
     func stopFacePump() {
-        facePump?.invalidate()
-        facePump = nil
+        facePumpTask?.cancel()
+        facePumpTask = nil
     }
 
     /// Say something on the machine's console. This phone has no wire on it and
@@ -462,6 +463,8 @@ extension BLEManager {
     /// to undo on either side; one still being made is let go before its
     /// BEGIN goes out.
     func cancelImageUpload() {
+        imageAdvanceTask?.cancel()
+        imageAdvanceTask = nil
         guard let active = activeUpload else { return }
         if imageBegun == active.id { sendBLEFrame(type: ImageFrame.abort, payload: Data()) }
         imageBundle = Data()
@@ -499,6 +502,8 @@ extension BLEManager {
     /// on its way failed and can be tried again; the ones waiting behind it
     /// never started.
     func interruptUploads() {
+        imageAdvanceTask?.cancel()
+        imageAdvanceTask = nil
         if let active = activeUpload {
             forgetPreview(slot: active.slot)
             keepFailed(active)
@@ -588,6 +593,8 @@ extension BLEManager {
     }
 
     func startNextImage() {
+        imageAdvanceTask?.cancel()
+        imageAdvanceTask = nil
         guard activeUpload == nil, !imageQueue.isEmpty else { return }
         let item = imageQueue.removeFirst()
         activeUpload = item
@@ -624,16 +631,24 @@ extension BLEManager {
         }
         activeUpload = nil
         imageUploadState = outcome
+        imageAdvanceTask?.cancel()
+        imageAdvanceTask = nil
         if !imageQueue.isEmpty {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
-                self?.startNextImage()
+            imageAdvanceTask = Task { [weak self] in
+                try? await Task.sleep(for: .milliseconds(300))
+                guard !Task.isCancelled, let self else { return }
+                self.imageAdvanceTask = nil
+                self.startNextImage()
             }
         } else if outcome == .done {
             // Let the ring finish visibly, then clear so the grid is just the
             // pictures again.
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
-                if self?.activeUpload == nil, self?.imageQueue.isEmpty == true {
-                    self?.imageUploadState = .idle
+            imageAdvanceTask = Task { [weak self] in
+                try? await Task.sleep(for: .milliseconds(500))
+                guard !Task.isCancelled, let self else { return }
+                self.imageAdvanceTask = nil
+                if self.activeUpload == nil, self.imageQueue.isEmpty {
+                    self.imageUploadState = .idle
                 }
             }
         }
@@ -743,6 +758,13 @@ extension BLEManager {
                 sendBLEFrame(type: ImageFrame.data, payload: payload, withResponse: false)
                 imageSentOffset = end
                 imageUploadState = .sending(sent: imageSentOffset, total: imageBundle.count)
+                let fraction = Double(imageSentOffset) / Double(imageBundle.count)
+                let pct = Int((fraction * 100).rounded())
+                updateTransferProgress(
+                    title: "Uploading Display Image",
+                    subtitle: "Sending to \(current?.displayName ?? "machine") (\(pct)%)",
+                    fraction: fraction
+                )
             }
 
             // Everything is queued on the stream. END makes the board verify and commit it.

@@ -19,38 +19,43 @@ struct MachinesSheet: View {
     @State private var adding = false
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                HStack {
-                    Text("Your machines").font(.title2.weight(.semibold))
-                    Spacer(minLength: 12)
-                    Button("Done") { nav.managing = false }.font(.body.weight(.semibold)).frame(minHeight: 44)
-                }
-                if directory.known.isEmpty {
-                    Note("No machines are on this device. Add one here, or close this to set one up.")
-                } else {
-                    if directory.current == nil { Note("No machine is open. Open the one you want to use.") }
-                    TimelineView(.periodic(from: .now, by: 5)) { context in
-                        GroupedPanel {
-                            ForEach(Array(directory.known.enumerated()), id: \.element.id) { index, machine in
-                                row(machine, at: context.date)
-                                if index < directory.known.count - 1 { RowDivider(inset: 0) }
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    if directory.known.isEmpty {
+                        Note("No machines are on this device. Add one here, or close this to set one up.")
+                    } else {
+                        if directory.current == nil { Note("No machine is open. Open the one you want to use.") }
+                        TimelineView(.periodic(from: .now, by: 5)) { context in
+                            GroupedPanel {
+                                ForEach(Array(directory.known.enumerated()), id: \.element.id) { index, machine in
+                                    row(machine, at: context.date)
+                                    if index < directory.known.count - 1 { RowDivider(inset: 6) }
+                                }
                             }
                         }
                     }
+                    if let why = access.removalProblem { Note(why) }
+                    ActionButton(title: "Add a machine", primary: false) { adding = true }
+                        .disabled(ble.transferInFlight || nav.locked)
+                    if ble.transferInFlight {
+                        Note("Finish sending to \(ble.current?.displayName ?? "this machine") before opening or adding another.")
+                    }
+                    Note("A machine’s name is shared by every device that connects to it.")
                 }
-                if let why = access.removalProblem { Note(why) }
-                ActionButton(title: "Add a machine", primary: false) { adding = true }
-                    .disabled(ble.transferInFlight || nav.locked)
-                if ble.transferInFlight {
-                    Note("Finish sending to \(ble.current?.displayName ?? "this machine") before opening or adding another.")
-                }
-                Note("A machine’s name is shared by every device that connects to it.")
+                .frame(maxWidth: 560).frame(maxWidth: .infinity)
+                .padding(.vertical, 20)
             }
-            .frame(maxWidth: 560).frame(maxWidth: .infinity)
-            .padding(24)
+            .contentMargins(for: .container, edges: .horizontal)
+            .background(BigBlueBackdrop())
+            .navigationTitle("Your machines")
+            .toolbarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { nav.managing = false }
+                }
+            }
         }
-        .background(Theme.background.ignoresSafeArea())
         .foregroundStyle(Theme.textPrimary)
         .tint(Theme.accent)
         .onAppear { ble.beginBrowsing() }
@@ -71,7 +76,7 @@ struct MachinesSheet: View {
 
     private func row(_ machine: KnownMachine, at now: Date) -> some View {
         let inUse = machine.id == directory.current?.id
-        return HStack(spacing: 12) {
+        return HStack(spacing: 8) {
             Button { open(machine) } label: {
                 HStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 6) {
@@ -84,17 +89,18 @@ struct MachinesSheet: View {
                     }
                     Text("Open").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.accent)
                 }
-                .padding(.vertical, 16)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 14)
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(BigBlueRowButtonStyle())
             .disabled(nav.locked || ble.transferInFlight)
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Open \(directory.label(for: machine))\(inUse ? ", in use" : "")")
             Button { ask(remove: machine) } label: {
                 Image(systemName: "trash").frame(width: 44, height: 44)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(BigBlueRowButtonStyle())
             .foregroundStyle(Theme.error)
             .disabled(inUse && (nav.locked || ble.transferInFlight))
             .accessibilityLabel("Remove \(directory.label(for: machine))")
@@ -144,27 +150,35 @@ struct ChooseMachineView: View {
     @State private var adding = false
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 20) {
-                Text("Choose a machine").font(.largeTitle.weight(.semibold))
-                Note("Open the machine you want to use.")
-                GroupedPanel {
-                    ForEach(Array(directory.known.enumerated()), id: \.element.id) { index, machine in
-                        SettingsRow(title: directory.label(for: machine),
-                                    detail: machine.isDemo ? "Demo" : machine.supported ? nil : "Prototype") {
-                            ble.select(machine)
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    Note("Open the machine you want to use.")
+                    GroupedPanel {
+                        ForEach(Array(directory.known.enumerated()), id: \.element.id) { index, machine in
+                            SettingsRow(title: directory.label(for: machine),
+                                        detail: machine.isDemo ? "Demo" : machine.supported ? nil : "Prototype") {
+                                ble.select(machine)
+                            }
+                            if index < directory.known.count - 1 { RowDivider(inset: 6) }
                         }
-                        if index < directory.known.count - 1 { RowDivider() }
                     }
+                    ActionButton(title: "Add a machine", primary: false) { adding = true }
+                    Button("Your machines") { nav.managing = true }
+                        .font(.body.weight(.medium))
+                        .foregroundStyle(Theme.textPrimary)
+                        .buttonStyle(.glass)
+                        .buttonBorderShape(.capsule)
+                        .frame(minHeight: 44)
                 }
-                ActionButton(title: "Add a machine", primary: false) { adding = true }
-                Button("Your machines") { nav.managing = true }
-                    .font(.body.weight(.medium)).frame(minHeight: 44)
+                .frame(maxWidth: 560).frame(maxWidth: .infinity)
+                .padding(.vertical, 20)
             }
-            .frame(maxWidth: 560).frame(maxWidth: .infinity)
-            .padding(24)
+            .contentMargins(for: .container, edges: .horizontal)
+            .background(BigBlueBackdrop())
+            .navigationTitle("Choose a machine")
+            .toolbarTitleDisplayMode(.large)
         }
-        .background(Theme.background.ignoresSafeArea())
         .foregroundStyle(Theme.textPrimary)
         .tint(Theme.accent)
         .sheet(isPresented: $adding) { AddMachineSheet() }

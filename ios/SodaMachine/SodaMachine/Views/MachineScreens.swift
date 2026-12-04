@@ -64,45 +64,71 @@ struct StatusPolling: ViewModifier {
 struct MachineHomeView: View {
     @Environment(BLEManager.self) var ble
     @Environment(Navigator.self) var nav
+    @Environment(\.pageContentWidth) private var pageWidth
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.dynamicTypeSize) private var typeSize
-    let width: CGFloat
-    let height: CGFloat
+
+    private var isWide: Bool {
+        guard !typeSize.isAccessibilitySize else { return false }
+        if pageWidth > 0 { return pageWidth >= 560 }
+        return horizontalSizeClass == .regular
+    }
 
     var body: some View {
-        let compact = !typeSize.isAccessibilitySize && (height < 520 || (width >= 360 && width < 552 && height < 740))
         VStack(alignment: .leading, spacing: 20) {
             MachineNotices()
-            if width >= 760 && !typeSize.isAccessibilitySize {
-                HStack(alignment: .top, spacing: 24) {
-                    flavorPair(compact: compact, artHeight: 200).frame(maxWidth: .infinity)
+            if isWide {
+                AdaptiveSplit(
+                    spacing: 24,
+                    primaryIdealRatio: 0.62,
+                    secondaryMinWidth: 220,
+                    secondaryMaxWidth: 290
+                ) {
+                    MachineFlavorsSection()
+                } secondary: {
                     VStack(spacing: 12) {
                         MachineCoolingButton()
-                        history
-                    }.frame(width: min(280, width * 0.34))
+                        GroupedPanel {
+                            SettingsRow(title: "History", icon: "clock.arrow.circlepath") { nav.push(.history) }
+                        }
+                    }
                 }
             } else {
                 MachineCoolingButton()
-                flavorPair(compact: compact, artHeight: 152)
-                history
+                MachineFlavorsSection()
+                GroupedPanel {
+                    SettingsRow(title: "History", icon: "clock.arrow.circlepath") { nav.push(.history) }
+                }
             }
         }
         .modifier(StatusPolling(visible: nav.tab == .machine && nav.top == nil))
     }
+}
 
-    private var history: some View {
-        GroupedPanel {
-            SettingsRow(title: "History", icon: "clock.arrow.circlepath") { nav.push(.history) }
+private struct MachineFlavorsSection: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.adaptiveSplitAxis) private var splitAxis
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.pageContentWidth) private var pageWidth
+
+    private var artHeight: CGFloat {
+        if splitAxis == .horizontal {
+            return pageWidth >= 740 ? 196 : 164
         }
+        return verticalSizeClass == .compact ? 124 : 154
     }
 
-    private func flavorPair(compact: Bool, artHeight: CGFloat) -> some View {
+    var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionTitle("Flavors")
-            LazyVGrid(columns: typeSize.isAccessibilitySize ? [GridItem(.flexible())]
-                                                            : [GridItem(.flexible(), spacing: 12), GridItem(.flexible())],
-                      spacing: 12) {
-                FlavorCard(channel: 0, compact: compact, artHeight: artHeight)
-                FlavorCard(channel: 1, compact: compact, artHeight: artHeight)
+            LazyVGrid(
+                columns: typeSize.isAccessibilitySize
+                    ? [GridItem(.flexible())]
+                    : [GridItem(.flexible(), spacing: 12), GridItem(.flexible())],
+                spacing: 12
+            ) {
+                FlavorCard(channel: 0, artHeight: artHeight)
+                FlavorCard(channel: 1, artHeight: artHeight)
             }
         }
     }
@@ -197,33 +223,37 @@ struct LeakProtectionActions: View {
     var body: some View {
         if sumpLatched || refillLocked {
             VStack(alignment: .leading, spacing: 10) {
-                if sumpLatched {
-                    HStack(spacing: 12) {
-                        ActionButton(
-                            title: silenced ? "Alarm silenced" : "Silence alarm",
-                            primary: !silenced,
-                            working: busyAction == .silence
-                        ) { send(.silence) }
-                        .disabled(busyAction != nil || silenced || !ble.canChange)
+                GlassEffectContainer(spacing: 12) {
+                    VStack(alignment: .leading, spacing: 10) {
+                        if sumpLatched {
+                            HStack(spacing: 12) {
+                                ActionButton(
+                                    title: silenced ? "Alarm silenced" : "Silence alarm",
+                                    primary: !silenced,
+                                    working: busyAction == .silence
+                                ) { send(.silence) }
+                                .disabled(busyAction != nil || silenced || !ble.canChange)
 
-                        ActionButton(
-                            title: "Reset leak alert",
-                            primary: false,
-                            working: busyAction == .clearSump
-                        ) { send(.clearSump) }
-                        .disabled(busyAction != nil || wetNow || !ble.canChange)
-                    }
-                    if wetNow {
-                        Note("The sump sensor still reads wet. Dry the base before resetting.")
+                                ActionButton(
+                                    title: "Reset leak alert",
+                                    primary: false,
+                                    working: busyAction == .clearSump
+                                ) { send(.clearSump) }
+                                .disabled(busyAction != nil || wetNow || !ble.canChange)
+                            }
+                        }
+                        if refillLocked {
+                            ActionButton(
+                                title: "Reset refill lockout",
+                                primary: !sumpLatched,
+                                working: busyAction == .clearRefill
+                            ) { send(.clearRefill) }
+                            .disabled(busyAction != nil || !ble.canChange)
+                        }
                     }
                 }
-                if refillLocked {
-                    ActionButton(
-                        title: "Reset refill lockout",
-                        primary: !sumpLatched,
-                        working: busyAction == .clearRefill
-                    ) { send(.clearRefill) }
-                    .disabled(busyAction != nil || !ble.canChange)
+                if sumpLatched && wetNow {
+                    Note("The sump sensor still reads wet. Dry the base before resetting.")
                 }
                 if let feedback {
                     Note(feedback)
@@ -254,8 +284,8 @@ struct LeakProtectionActions: View {
 struct FlavorCard: View {
     @Environment(BLEManager.self) var ble
     @Environment(Navigator.self) var nav
+    @Environment(\.adaptiveSplitAxis) private var splitAxis
     let channel: Int
-    let compact: Bool
     let artHeight: CGFloat
 
     private var state: ApplianceState { ble.appliance }
@@ -268,54 +298,43 @@ struct FlavorCard: View {
 
     var body: some View {
         Button { nav.push(.flavor(channel)) } label: {
-            Group {
-                if compact {
-                    HStack(spacing: 12) {
-                        FlavorArtView(art: art, height: 110)
-                        VStack(alignment: .leading, spacing: 10) {
-                            HStack(spacing: 4) {
-                                Text(label).font(.headline).lineLimit(1)
-                                Spacer(minLength: 0)
-                                Image(systemName: "chevron.right").font(.caption.weight(.semibold))
-                            }
-                            Text(ratioText).font(.title3.weight(.medium).monospacedDigit())
-                            LevelGauge(level: level)
-                            Text(level == nil ? (active ? "On tap" : "Unknown") : "\(levelText)\(active ? " · On tap" : "")")
-                                .font(.caption).foregroundStyle(active ? Theme.accent : Theme.textSecondary)
-                        }
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 4) {
+                    Text(label)
+                        .font(.subheadline.weight(.semibold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.85)
+                    Spacer(minLength: 2)
+                    Image(systemName: "chevron.right").font(.caption.weight(.semibold))
+                        .foregroundStyle(Theme.textSecondary)
+                }
+                FlavorArtView(art: art, height: artHeight).frame(maxWidth: .infinity).padding(.vertical, 2)
+                HStack(spacing: 4) {
+                    if active {
+                        Label("On tap", systemImage: "checkmark.circle.fill")
+                            .font(.caption2.weight(.medium)).foregroundStyle(Theme.accent)
+                            .lineLimit(1)
                     }
-                } else {
-                    VStack(alignment: .leading, spacing: 14) {
-                        HStack {
-                            Text(label).font(.subheadline.weight(.semibold)).lineLimit(1)
-                            Spacer(minLength: 2)
-                            Image(systemName: "chevron.right").font(.caption.weight(.semibold))
-                        }
-                        FlavorArtView(art: art, height: artHeight).frame(maxWidth: .infinity).padding(.vertical, 4)
-                        HStack {
-                            if active {
-                                Label("On tap", systemImage: "checkmark.circle.fill")
-                                    .font(.caption2.weight(.medium)).foregroundStyle(Theme.accent)
-                            }
-                            Spacer(minLength: 0)
-                            Text(ratioText).font(.subheadline.weight(.medium).monospacedDigit())
-                        }
-                        LevelGauge(level: level)
-                        HStack {
-                            Text("Reservoir").font(.caption).foregroundStyle(Theme.textSecondary)
-                            Spacer(minLength: 2)
-                            Text(levelText).font(.caption.weight(.medium))
-                        }
-                    }
+                    Spacer(minLength: 0)
+                    Text(ratioText).font(.subheadline.weight(.medium).monospacedDigit())
+                }
+                LevelGauge(level: level)
+                HStack(spacing: 4) {
+                    Text("Reservoir").font(.caption).foregroundStyle(Theme.textSecondary)
+                    Spacer(minLength: 2)
+                    Text(levelText).font(.caption.weight(.medium))
                 }
             }
-            .padding(16).frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18))
-            .overlay(RoundedRectangle(cornerRadius: 18)
-                .strokeBorder(active ? Theme.accent.opacity(0.7) : Theme.ice.opacity(0.08), lineWidth: active ? 1.25 : 0.5))
-            .contentShape(Rectangle())
+            .padding(splitAxis == .horizontal ? 16 : 14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Theme.cardSurface, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .strokeBorder(active ? Theme.activeStroke : Theme.cardStroke, lineWidth: active ? 1.5 : 1)
+            )
+            .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(BigBlueCardButtonStyle(cornerRadius: 20))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(label)\(active ? ", on tap" : ""), ratio \(ratioText), reservoir \(levelText)")
     }
@@ -347,9 +366,7 @@ struct FlavorDetailView: View {
     @Environment(BLEManager.self) var ble
     @Environment(Navigator.self) var nav
     @Environment(MixController.self) var mix
-    @Environment(\.dynamicTypeSize) private var typeSize
     let channel: Int
-    let width: CGFloat
     let entry: RouteEntry
     @State private var selecting = false
     @State private var selectionProblem: String?
@@ -368,24 +385,9 @@ struct FlavorDetailView: View {
     }
 
     var body: some View {
-        let wide = width >= 600 && !typeSize.isAccessibilitySize
-        FlexibleColumns(wide: wide, spacing: 24) {
-            VStack(spacing: 12) {
-                if wide {
-                    FlavorArtView(art: art, height: 240)
-                    Button("Change image") { nav.push(.images(channel)) }.font(.subheadline.weight(.medium)).frame(minHeight: 44)
-                } else {
-                    HStack(spacing: 20) {
-                        FlavorArtView(art: art, height: 132)
-                        VStack(alignment: .leading, spacing: 12) {
-                            Text("Display image").font(.headline)
-                            Note("Shown on both machine displays.")
-                            Button("Change image") { nav.push(.images(channel)) }.font(.subheadline.weight(.medium)).frame(minHeight: 44)
-                        }
-                    }.frame(maxWidth: .infinity, alignment: .leading)
-                }
-            }.frame(maxWidth: .infinity)
-        } right: {
+        AdaptiveSplit(spacing: 24, primaryIdealRatio: 0.36) {
+            FlavorArtRegion(art: art) { nav.push(.images(channel)) }
+        } secondary: {
             VStack(alignment: .leading, spacing: 16) {
                 Panel {
                     HStack {
@@ -396,27 +398,46 @@ struct FlavorDetailView: View {
                             .font(.caption.weight(.medium))
                             .foregroundStyle(pending == nil && ble.current?.settingStorageProblem != true ? Theme.textSecondary : Theme.accent)
                     }
-                    HStack(alignment: .top, spacing: 10) {
-                        VStack(spacing: 8) {
-                            Button { if let ratio { mix.changed(channel: channel, to: max(6, ratio - 1)) } } label: {
-                                Image(systemName: "minus").frame(width: 44, height: 44)
-                                    .background(Theme.ice.opacity(0.10), in: Circle())
-                            }.accessibilityLabel("Stronger mix").disabled(ratio == 6)
-                            Text("More flavor").font(.caption).foregroundStyle(Theme.textSecondary)
-                        }.frame(maxWidth: .infinity)
-                        Text(ratio.map { "1:\($0)" } ?? "—")
-                            .font(.largeTitle.weight(.medium).monospacedDigit())
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                            .accessibilityLabel(ratio.map { "1 to \($0)" } ?? "Mix unavailable")
-                        VStack(spacing: 8) {
-                            Button { if let ratio { mix.changed(channel: channel, to: min(24, ratio + 1)) } } label: {
-                                Image(systemName: "plus").frame(width: 44, height: 44)
-                                    .background(Theme.ice.opacity(0.10), in: Circle())
-                            }.accessibilityLabel("Lighter mix").disabled(ratio == 24)
-                            Text("Lighter").font(.caption).foregroundStyle(Theme.textSecondary)
-                        }.frame(maxWidth: .infinity)
+                    GlassEffectContainer(spacing: 16) {
+                        HStack(alignment: .top, spacing: 10) {
+                            VStack(spacing: 8) {
+                                Button { if let ratio { mix.changed(channel: channel, to: max(6, ratio - 1)) } } label: {
+                                    Image(systemName: "minus")
+                                        .font(.title3.weight(.semibold))
+                                        .foregroundStyle(Theme.textPrimary)
+                                        .frame(width: 48, height: 48)
+                                        .contentShape(Circle())
+                                }
+                                .buttonStyle(.plain)
+                                .glassEffect(.regular.interactive(), in: .circle)
+                                .opacity(ratio == 6 || !mix.canEdit(channel: channel) ? 0.45 : 1)
+                                .accessibilityLabel("Stronger mix")
+                                .disabled(ratio == 6)
+                                Text("More flavor").font(.caption).foregroundStyle(Theme.textSecondary)
+                            }.frame(maxWidth: .infinity)
+                            Text(ratio.map { "1:\($0)" } ?? "—")
+                                .font(.largeTitle.weight(.medium).monospacedDigit())
+                                .frame(maxWidth: .infinity, minHeight: 48)
+                                .accessibilityLabel(ratio.map { "1 to \($0)" } ?? "Mix unavailable")
+                            VStack(spacing: 8) {
+                                Button { if let ratio { mix.changed(channel: channel, to: min(24, ratio + 1)) } } label: {
+                                    Image(systemName: "plus")
+                                        .font(.title3.weight(.semibold))
+                                        .foregroundStyle(Theme.textPrimary)
+                                        .frame(width: 48, height: 48)
+                                        .contentShape(Circle())
+                                }
+                                .buttonStyle(.plain)
+                                .glassEffect(.regular.interactive(), in: .circle)
+                                .opacity(ratio == 24 || !mix.canEdit(channel: channel) ? 0.45 : 1)
+                                .accessibilityLabel("Lighter mix")
+                                .disabled(ratio == 24)
+                                Text("Lighter").font(.caption).foregroundStyle(Theme.textSecondary)
+                            }.frame(maxWidth: .infinity)
+                        }
                     }
-                    .padding(.vertical, 8).disabled(!mix.canEdit(channel: channel))
+                    .padding(.vertical, 8)
+                    .disabled(!mix.canEdit(channel: channel))
                     Text("1:6–1:24 · Match your concentrate bottle.")
                         .font(.caption).foregroundStyle(Theme.textSecondary)
                     Divider().overlay(Theme.ice.opacity(0.15))
@@ -432,10 +453,19 @@ struct FlavorDetailView: View {
                 if let selectionProblem {
                     Notice(title: selectionConflict == nil ? "Couldn’t put this flavor on tap" : "Flavor on tap changed elsewhere", message: selectionProblem, icon: "exclamationmark.triangle.fill")
                     if selectionConflict != nil {
-                        HStack(spacing: 20) {
-                            Button("Use this flavor") { use(expected: ble.settingSnapshot(.selection)) }
-                            Button("Keep machine’s choice") { self.selectionProblem = nil; selectionConflict = nil }
-                        }.frame(minHeight: 44)
+                        GlassEffectContainer(spacing: 12) {
+                            HStack(spacing: 12) {
+                                Button("Use this flavor") { use(expected: ble.settingSnapshot(.selection)) }
+                                    .buttonStyle(.glassProminent)
+                                    .tint(Theme.accent)
+                                    .foregroundStyle(Theme.onAccent)
+                                Button("Keep machine’s choice") { self.selectionProblem = nil; selectionConflict = nil }
+                                    .buttonStyle(.glass)
+                                    .foregroundStyle(Theme.textPrimary)
+                            }
+                            .buttonBorderShape(.capsule)
+                            .frame(minHeight: 44)
+                        }
                     }
                 }
                 if !ble.flavorNamesUnavailable {
@@ -450,13 +480,16 @@ struct FlavorDetailView: View {
                 }
                 VStack(alignment: .leading, spacing: 12) {
                     SectionTitle("Care")
-                    HStack(spacing: 12) {
-                        ActionButton(title: "Fill", primary: false) { nav.push(.fill(channel)) }
-                        ActionButton(title: "Clean", primary: false) { nav.push(.clean(channel)) }
-                        ActionButton(title: "Prime", primary: false) { nav.push(.prime(channel)) }
+                    GlassEffectContainer(spacing: 12) {
+                        HStack(spacing: 12) {
+                            ActionButton(title: "Fill", primary: false) { nav.push(.fill(channel)) }
+                            ActionButton(title: "Clean", primary: false) { nav.push(.clean(channel)) }
+                            ActionButton(title: "Prime", primary: false) { nav.push(.prime(channel)) }
+                        }
                     }
                 }.padding(.top, 8)
-            }.frame(maxWidth: .infinity)
+            }
+            .frame(maxWidth: .infinity)
         }
         .modifier(StatusPolling(visible: nav.top == entry))
     }
@@ -478,6 +511,44 @@ struct FlavorDetailView: View {
                 selectionConflict = current
                 selectionProblem = "The machine is now using \(ble.flavorDisplayName(channel: current.byte ?? 0)). Choose whether to replace it."
             case .failure(let failure): selectionProblem = failure.message
+            }
+        }
+    }
+}
+
+private struct FlavorArtRegion: View {
+    @Environment(\.adaptiveSplitAxis) private var splitAxis
+    let art: Int
+    let onChangeImage: () -> Void
+
+    var body: some View {
+        Panel {
+            if splitAxis == .horizontal {
+                VStack(spacing: 16) {
+                    FlavorArtView(art: art, height: 240)
+                    Button("Change image", action: onChangeImage)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.textPrimary)
+                        .buttonStyle(.glass)
+                        .buttonBorderShape(.capsule)
+                        .frame(minHeight: 44)
+                }
+                .frame(maxWidth: .infinity)
+            } else {
+                HStack(spacing: 20) {
+                    FlavorArtView(art: art, height: 132)
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Display image").font(.headline)
+                        Note("Shown on both machine displays.")
+                        Button("Change image", action: onChangeImage)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.textPrimary)
+                            .buttonStyle(.glass)
+                            .buttonBorderShape(.capsule)
+                            .frame(minHeight: 44)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
     }
@@ -528,7 +599,12 @@ struct FlavorNameView: View {
             TextField("Name", text: text, prompt: Text("Flavor \(channel + 1) (optional)"))
                 .textInputAutocapitalization(.words).autocorrectionDisabled()
                 .submitLabel(.done).focused($focused).onSubmit(save)
-                .padding(16).background(Theme.surface, in: RoundedRectangle(cornerRadius: 12))
+                .padding(16)
+                .background(Theme.fieldSurface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .strokeBorder(Theme.cardStroke, lineWidth: 1)
+                )
                 .disabled(waiting || snapshot == nil || ble.flavorNamesUnavailable)
             Note("Optional. Leave blank to show Flavor \(channel + 1).")
             if trimmed.utf8.count > 20 { Note("This name is too long. Try a shorter name.") }
@@ -552,7 +628,11 @@ struct FlavorNameView: View {
                         .disabled(snapshot == nil || trimmed.utf8.count > 20 || trimmed == standing)
                 }
                 if !conflict && key.flatMap({ edits.draft($0, as: String.self) }) != nil {
-                    Button("Discard changes") { if let key { edits.discard(key) } }.frame(minHeight: 44)
+                    Button("Discard changes") { if let key { edits.discard(key) } }
+                        .buttonStyle(.glass)
+                        .buttonBorderShape(.capsule)
+                        .foregroundStyle(Theme.textPrimary)
+                        .frame(minHeight: 44)
                 }
             }
         }
@@ -590,10 +670,19 @@ struct MixOutcome: View {
                     Label(pending.conflictFromUncertainty == true ? "Save not confirmed" : "Changed from another device", systemImage: "exclamationmark.triangle.fill").font(.headline)
                     Text("Machine: 1:\(ble.settingSnapshot(.ratio(channel: channel))?.byte ?? pending.elsewhere?.byte ?? 0) · Yours: 1:\(pending.desired)")
                         .font(.subheadline.monospacedDigit())
-                    HStack(spacing: 24) {
-                        Button("Use mine") { mix.useMine(channel: channel) }
-                        Button("Keep machine’s mix") { mix.keepTheirs(channel: channel) }
-                    }.frame(minHeight: 44)
+                    GlassEffectContainer(spacing: 12) {
+                        HStack(spacing: 12) {
+                            Button("Use mine") { mix.useMine(channel: channel) }
+                                .buttonStyle(.glassProminent)
+                                .tint(Theme.accent)
+                                .foregroundStyle(Theme.onAccent)
+                            Button("Keep machine’s mix") { mix.keepTheirs(channel: channel) }
+                                .buttonStyle(.glass)
+                                .foregroundStyle(Theme.textPrimary)
+                        }
+                        .buttonBorderShape(.capsule)
+                        .frame(minHeight: 44)
+                    }
                 } else if ble.reconnectingGrace && (!ble.canChange || pending.phase == .held) {
                     HStack { ProgressView(); Text("Reconnecting…").font(.subheadline.weight(.semibold)) }
                     Note("Your mix is kept here. It sends automatically when the machine reconnects.")
@@ -607,11 +696,20 @@ struct MixOutcome: View {
                 } else if pending.phase == .waitingForTrust {
                     Label("Trust needed to save", systemImage: "exclamationmark.triangle.fill").font(.headline)
                     Note("Your mix is kept here. Ask the machine to trust this \(BLEManager.deviceWord).")
-                    Button("Ask for Trust") { mix.retry(channel: channel) }.frame(minHeight: 44)
+                    Button("Ask for Trust") { mix.retry(channel: channel) }
+                        .buttonStyle(.glassProminent)
+                        .tint(Theme.accent)
+                        .foregroundStyle(Theme.onAccent)
+                        .buttonBorderShape(.capsule)
+                        .frame(minHeight: 44)
                 } else if pending.phase == .uncertain || pending.phase == .failed || pending.phase == .unsupported {
                     Label(pending.phase == .uncertain ? "Save not confirmed" : "Couldn’t save mix", systemImage: "exclamationmark.triangle.fill").font(.headline)
                     Note(pending.problem ?? mix.status(channel: channel))
-                    Button("Try again") { mix.retry(channel: channel) }.frame(minHeight: 44)
+                    Button("Try again") { mix.retry(channel: channel) }
+                        .buttonStyle(.glass)
+                        .foregroundStyle(Theme.textPrimary)
+                        .buttonBorderShape(.capsule)
+                        .frame(minHeight: 44)
                 } else {
                     HStack { ProgressView(); Text("Saving…").font(.subheadline.weight(.semibold)) }
                     Note(ble.settingSnapshot(.ratio(channel: channel))?.byte.map { "The machine currently pours 1:\($0)." } ?? "Waiting for the machine.")
@@ -620,7 +718,10 @@ struct MixOutcome: View {
                     Button(pending.phase == .uncertain ? "Stop retrying" : "Discard changes") {
                         if ble.trustAsk?.reason == .ratio { ble.withdrawTrustAsk() }
                         mix.discard(channel: channel)
-                    }.font(.subheadline.weight(.medium)).frame(minHeight: 44)
+                    }
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Theme.textSecondary)
+                    .frame(minHeight: 44)
                 }
             } else if ble.current?.settingStorageProblem == true {
                 Notice(title: "The machine couldn’t keep its settings", message: "Its current settings still apply, but may not survive a restart. The machine will try saving them again.", icon: "exclamationmark.triangle.fill")

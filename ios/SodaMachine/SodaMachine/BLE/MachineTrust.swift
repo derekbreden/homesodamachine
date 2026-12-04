@@ -136,6 +136,8 @@ extension BLEManager {
         withdrawTrustAsk()
         trustAskSeq += 1
         trustAskOnLink = false
+        trustGrantedClearTask?.cancel()
+        trustGrantedClearTask = nil
         trustGrantedAt = nil
     }
 
@@ -213,8 +215,12 @@ extension BLEManager {
     private func sayTrusted() {
         let at = Date()
         trustGrantedAt = at
-        DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [weak self] in
-            if self?.trustGrantedAt == at { self?.trustGrantedAt = nil }
+        trustGrantedClearTask?.cancel()
+        trustGrantedClearTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(6))
+            guard !Task.isCancelled, let self, self.trustGrantedAt == at else { return }
+            self.trustGrantedClearTask = nil
+            self.trustGrantedAt = nil
         }
     }
 }

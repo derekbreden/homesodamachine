@@ -642,6 +642,11 @@ test("urgent vs lowFlavor filtering, machine subtitle handling, cooldown dedup, 
         assert.equal(req.payload.aps.alert.body, body);
         assert.equal(req.payload.aps.alert.subtitle, "Garage Tap");
         assert.equal(req.payload.aps["interruption-level"], "time-sensitive");
+        if (code === "water_leak") {
+          assert.equal(req.payload.aps.category, "LEAK_ALERT");
+        } else {
+          assert.equal("category" in req.payload.aps, false);
+        }
         const expectedOrigin = req.deviceToken === tokWithLowFlavor
           ? "https://api.sandbox.push.apple.com"
           : "https://api.push.apple.com";

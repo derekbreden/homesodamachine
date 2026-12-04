@@ -11,7 +11,7 @@ import Observation
 // gone once the machine changes.
 // ────────────────────────────────────────────────────────────
 
-enum AppTab: String, CaseIterable {
+nonisolated enum AppTab: String, CaseIterable, Sendable {
     case machine, care, settings
 
     var title: String {
@@ -31,7 +31,7 @@ enum AppTab: String, CaseIterable {
     }
 }
 
-enum AppRoute: Hashable {
+nonisolated enum AppRoute: Hashable, Sendable {
     case flavor(Int)
     case flavorName(Int)
     case images(Int)

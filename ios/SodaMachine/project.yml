@@ -2,15 +2,22 @@ name: SodaMachine
 options:
   bundleIdPrefix: com.derekbreden
   deploymentTarget:
-    iOS: "18.0"
-  xcodeVersion: "16.0"
+    iOS: "27.1"
 
 targets:
   SodaMachine:
     type: application
     platform: iOS
     sources:
-      - SodaMachine
+      - path: SodaMachine
+        excludes:
+          - SodaMachineDebug.entitlements
+          - SodaMachineRelease.entitlements
+          - SodaMachine.entitlements
+          - LaunchScreen.storyboard
+    dependencies:
+      - target: SodaMachineWidgets
+        embed: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.derekbreden.SodaMachine
@@ -24,10 +31,11 @@ targets:
         SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
         SWIFT_APPROACHABLE_CONCURRENCY: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-    entitlements:
-      path: SodaMachine/SodaMachine.entitlements
-      properties:
-        aps-environment: development
+      configs:
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: SodaMachine/SodaMachineDebug.entitlements
+        Release:
+          CODE_SIGN_ENTITLEMENTS: SodaMachine/SodaMachineRelease.entitlements
     # Written rather than generated from build settings: GENERATE_INFOPLIST_FILE
     # carries only the keys Xcode has an INFOPLIST_KEY_ for, and UIBackgroundModes
     # is not one of them — it is accepted as a setting and dropped from the plist.
@@ -55,7 +63,17 @@ targets:
         NSLocalNetworkUsageDescription: "Soda Machine uses your local network to stay connected to your machine over Wi-Fi across your home."
         NSBonjourServices:
           - "_sodamachine._tcp"
-        UILaunchStoryboardName: LaunchScreen
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIUserInterfaceStyle: Dark
+        NSSupportsLiveActivities: true
+        NSSupportsLiveActivitiesFrequentUpdates: true
+        BGTaskSchedulerPermittedIdentifiers:
+          - "com.derekbreden.SodaMachine.transfer.*"
+        CFBundleURLTypes:
+          - CFBundleURLName: com.derekbreden.SodaMachine
+            CFBundleURLSchemes:
+              - sodamachine
         # An update is minutes of pulling one chunk at a time, and a phone whose
         # screen has gone off is a suspended app with a stalled transfer behind
         # it. The machine is told to keep its panel down and not be unplugged
@@ -71,3 +89,72 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
+
+  SodaMachineWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: SodaMachineWidgets
+        excludes:
+          - SodaMachineWidgets.entitlements
+          - Info.plist
+      - path: SodaMachine/Theme.swift
+      - path: SodaMachine/Core/SettingsSync.swift
+      - path: SodaMachine/Core/Navigation.swift
+      - path: SodaMachine/Core/SharedSnapshot.swift
+      - path: SodaMachine/Shared/SodaMachineActivityAttributes.swift
+      - path: SodaMachine/Shared/WidgetControlIntents.swift
+    info:
+      path: SodaMachineWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Soda Machine Widgets
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: SodaMachineWidgets/SodaMachineWidgets.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.derekbreden.SodaMachine
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.derekbreden.SodaMachine.Widgets
+        DEVELOPMENT_TEAM: T5WDQ2QJCS
+        CODE_SIGN_STYLE: Automatic
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: 1
+        SWIFT_VERSION: "6.0"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        SKIP_INSTALL: YES
+        INFOPLIST_FILE: SodaMachineWidgets/Info.plist
+        CODE_SIGN_ENTITLEMENTS: SodaMachineWidgets/SodaMachineWidgets.entitlements
+
+  SodaMachineTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: SodaMachineTests
+    dependencies:
+      - target: SodaMachine
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.derekbreden.SodaMachineTests
+        DEVELOPMENT_TEAM: T5WDQ2QJCS
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_VERSION: "6.0"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/SodaMachine.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SodaMachine"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  SodaMachine:
+    build:
+      targets:
+        SodaMachine: all
+        SodaMachineWidgets: all
+        SodaMachineTests: [test]
+    test:
+      targets:
+        - SodaMachineTests

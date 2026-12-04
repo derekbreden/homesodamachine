@@ -225,6 +225,7 @@ struct HistoryRow: View {
                     .font(.subheadline.monospacedDigit()).foregroundStyle(Theme.textSecondary)
             }
         }
+        .padding(.horizontal, 6)
         .padding(.vertical, 12)
         .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
         .accessibilityElement(children: .combine)

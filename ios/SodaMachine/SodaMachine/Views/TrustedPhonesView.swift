@@ -96,6 +96,9 @@ struct TrustedPhonesView: View {
                         ble.requestTrustedPhones()
                     }
                     .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Theme.textPrimary)
+                    .buttonStyle(.glass)
+                    .buttonBorderShape(.capsule)
                     .frame(minHeight: 44)
                 }
             }
@@ -162,11 +165,12 @@ struct TrustedPhonesView: View {
                 Image(systemName: "trash")
                     .frame(width: 44, height: 44)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(BigBlueRowButtonStyle())
             .foregroundStyle(ble.isNearMachine ? Theme.error : Theme.textSecondary.opacity(0.4))
             .disabled(busy || !ble.isNearMachine)
             .accessibilityLabel("Remove \(phone.displayName)")
         }
+        .padding(.horizontal, 6)
         .padding(.vertical, 10)
     }
 
@@ -265,30 +269,42 @@ struct FactoryResetView: View {
                         .textInputAutocapitalization(.characters)
                         .autocorrectionDisabled()
                         .padding(14)
-                        .background(Theme.background.opacity(0.6), in: RoundedRectangle(cornerRadius: 10))
+                        .background(Theme.fieldSurface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .strokeBorder(Theme.cardStroke, lineWidth: 1)
+                        )
                         .disabled(resetting)
-                    Button {
-                        performReset()
-                    } label: {
-                        ZStack {
-                            Text("Factory reset machine").opacity(resetting ? 0 : 1)
-                            if resetting { ProgressView().tint(Theme.onAccent) }
+                    GlassEffectContainer(spacing: 12) {
+                        VStack(spacing: 12) {
+                            Button {
+                                performReset()
+                            } label: {
+                                ZStack {
+                                    Text("Factory reset machine").opacity(resetting ? 0 : 1)
+                                    if resetting { ProgressView().tint(Theme.onAccent) }
+                                }
+                                .font(.body.weight(.semibold))
+                                .frame(maxWidth: .infinity, minHeight: 30)
+                                .foregroundStyle(Theme.onAccent)
+                            }
+                            .buttonStyle(.glassProminent)
+                            .tint(Theme.error)
+                            .buttonBorderShape(.roundedRectangle(radius: 14))
+                            .controlSize(.large)
+                            .disabled(!phraseMatches || !ble.isNearMachine || resetting)
+                            Button("Cancel") {
+                                confirmingStep = false
+                                confirmationText = ""
+                            }
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(Theme.textPrimary)
+                            .buttonStyle(.glass)
+                            .buttonBorderShape(.capsule)
+                            .frame(minHeight: 44)
+                            .disabled(resetting)
                         }
-                        .font(.body.weight(.semibold))
-                        .frame(maxWidth: .infinity, minHeight: 48)
-                        .foregroundStyle(Theme.onAccent)
-                        .background(Theme.error.opacity(phraseMatches && ble.isNearMachine ? 1 : 0.35),
-                                    in: RoundedRectangle(cornerRadius: 12))
                     }
-                    .buttonStyle(.plain)
-                    .disabled(!phraseMatches || !ble.isNearMachine || resetting)
-                    Button("Cancel") {
-                        confirmingStep = false
-                        confirmationText = ""
-                    }
-                    .font(.subheadline.weight(.medium))
-                    .frame(minHeight: 44)
-                    .disabled(resetting)
                 }
             }
         }

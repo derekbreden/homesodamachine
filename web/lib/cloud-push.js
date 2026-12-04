@@ -38,6 +38,7 @@ export const ALERT_CATALOG = Object.freeze({
   }),
   water_leak: Object.freeze({
     category: "urgent",
+    apnsCategory: "LEAK_ALERT",
     title: "Water leak detected",
     body: "Water was detected under your soda machine. Check the machine right away.",
     interruptionLevel: "time-sensitive",
@@ -1132,6 +1133,7 @@ export function mountCloudPush(
           subtitle,
           body,
           sound: "default",
+          category: spec.apnsCategory,
           interruptionLevel: spec.interruptionLevel,
           critical,
           priority: 10,

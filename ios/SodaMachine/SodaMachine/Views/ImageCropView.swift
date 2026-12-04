@@ -23,11 +23,16 @@ import SwiftUI
 /// of colours along its length: a solid backdrop gives a flat one, a gradient
 /// keeps its gradient, and a subject touching an edge is outvoted by the median
 /// of the band it sits in rather than smeared into a streak.
-nonisolated struct EdgeBackground {
+nonisolated struct EdgeBackground: Sendable {
     var top: [Color] = [.black]
     var bottom: [Color] = [.black]
     var left: [Color] = [.black]
     var right: [Color] = [.black]
+
+    @concurrent
+    static func detectAsync(_ image: UIImage) async -> EdgeBackground {
+        detect(image)
+    }
 
     static func detect(_ image: UIImage) -> EdgeBackground {
         let n = 64, depth = 4, steps = 9
@@ -89,6 +94,7 @@ struct ImageCropView: View {
         var center = CGPoint(x: 0.5, y: 0.5)
     }
 
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var tall = Framing()
     @State private var edges = EdgeBackground()
     /// The framing a gesture started from, so pan and pinch of the same touch
@@ -100,53 +106,85 @@ struct ImageCropView: View {
     private let tallAspect: CGFloat = 172.0 / 320.0
 
     var body: some View {
-        GeometryReader { geo in
-            let wide = geo.size.width >= 600 || geo.size.height < 350
-            // The largest glass-shaped rectangle in the room the header and
-            // the instructions leave.
-            let window = fit(in: wide
-                ? CGSize(width: geo.size.width / 2 - 36, height: min(geo.size.height - 116, 460))
-                : CGSize(width: geo.size.width - 48, height: min(geo.size.height - 300, 460)))
-
-            VStack(spacing: 0) {
-                HStack {
-                    Text("Position your picture").font(.headline)
-                    Spacer()
-                    Button("Cancel", action: onCancel).frame(minHeight: 44)
-                }
-                .padding(.horizontal, 24)
-                .padding(.top, 10)
-
-                FlexibleColumns(wide: wide, spacing: 28) {
-                    view(size: window)
-                        .overlay(Rectangle().strokeBorder(Theme.ice.opacity(0.7), lineWidth: 2))
-                        .contentShape(Rectangle())
-                        .gesture(gesture(window))
-                        .frame(maxWidth: .infinity, maxHeight: wide ? .infinity : nil)
-                        .accessibilityLabel("Picture framing")
-                } right: {
-                    VStack(alignment: .leading, spacing: 20) {
-                        Text("Frame the faucet display").font(.title3.weight(.medium))
-                        Note("Drag to move. Pinch to zoom.")
-                        Note("This same framing is used on both machine displays.")
-                        ActionButton(title: "Use this picture") { onUse(crop()) }
+        NavigationStack {
+            Group {
+                if typeSize.isAccessibilitySize {
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: 24) {
+                            cropFrame(maxHeight: 280)
+                                .frame(height: 280)
+                            controls
+                        }
+                        .padding(.vertical, 20)
                     }
-                    .frame(maxWidth: wide ? 320 : 440).frame(maxWidth: .infinity)
+                    .contentMargins(for: .container, edges: .horizontal)
+                } else {
+                    ArrangementView {
+                        cropFrame(maxHeight: 460)
+                            .splitArrangementLayoutRatio(
+                                minHorizontal: 0.45,
+                                idealHorizontal: 0.55,
+                                maxHorizontal: 0.65,
+                                minVertical: 0.42,
+                                idealVertical: 0.56,
+                                maxVertical: 0.64
+                            )
+                    } secondary: {
+                        ScrollView {
+                            controls
+                                .frame(maxWidth: 420)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(.vertical, 16)
+                        }
+                        .scrollBounceBehavior(.basedOnSize)
+                    }
+                    .arrangementViewStyle(.split)
+                    .contentMargins(for: .container)
                 }
-                .padding(24)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+            .background(BigBlueBackdrop())
+            .navigationTitle("Position your picture")
+            .toolbarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel", action: onCancel)
+                }
             }
         }
-        .background(Theme.background.ignoresSafeArea())
         .foregroundStyle(Theme.textPrimary)
         .tint(Theme.accent)
         .task {
-            // Off the main thread: nothing on screen needs it until someone
-            // zooms past the picture's own edge.
-            let source = image
-            edges = await Task.detached(priority: .userInitiated) {
-                EdgeBackground.detect(source)
-            }.value
+            // Off the main actor via @concurrent: nothing on screen needs it
+            // until someone zooms past the picture's own edge.
+            edges = await EdgeBackground.detectAsync(image)
+        }
+    }
+
+    private func cropFrame(maxHeight: CGFloat) -> some View {
+        GeometryReader { box in
+            let window = fit(in: CGSize(
+                width: max(box.size.width - 16, 1),
+                height: min(max(box.size.height - 16, 1), maxHeight)
+            ))
+            view(size: window)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .strokeBorder(Theme.ice.opacity(0.75), lineWidth: 2)
+                )
+                .contentShape(Rectangle())
+                .gesture(gesture(window))
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .accessibilityLabel("Picture framing")
+        }
+    }
+
+    private var controls: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            Text("Frame the faucet display").font(.title3.weight(.medium))
+            Note("Drag to move. Pinch to zoom.")
+            Note("This same framing is used on both machine displays.")
+            ActionButton(title: "Use this picture") { onUse(crop()) }
         }
     }
 
@@ -201,7 +239,7 @@ struct ImageCropView: View {
     // rectangle sharing this one.
 
     private func gesture(_ window: CGSize) -> some Gesture {
-        SimultaneousGesture(DragGesture(minimumDistance: 0), MagnificationGesture())
+        SimultaneousGesture(DragGesture(minimumDistance: 0), MagnifyGesture())
             .onChanged { v in
                 let base = gestureBase ?? tall
                 if gestureBase == nil { gestureBase = base }
@@ -212,7 +250,7 @@ struct ImageCropView: View {
                     // Starting a pinch already there is the only way past it,
                     // which makes going past a second, deliberate ask.
                     let floor = base.scale <= 1.0001 ? minScale(tallAspect) : 1
-                    f.scale = min(max(base.scale * m, floor), maxScale())
+                    f.scale = min(max(base.scale * m.magnification, floor), maxScale())
                 }
                 if let d = v.first {
                     // Measured at the scale this frame is drawn at, so a pinch

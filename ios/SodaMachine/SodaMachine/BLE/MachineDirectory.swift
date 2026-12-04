@@ -376,7 +376,7 @@ final class MachineDirectory {
     /// the system's sheet like any other.
     @ObservationIgnored var carriedOver = false
 
-    @ObservationIgnored private var saveSoon: DispatchWorkItem?
+    @ObservationIgnored private var saveSoonTask: Task<Void, Never>?
 
     /// What the file on disk is written as. A file without the field is 1,
     /// whose demo is a prototype.
@@ -536,8 +536,8 @@ final class MachineDirectory {
 
     /// Written now. Cheap: a few records and no pictures.
     func save() {
-        saveSoon?.cancel()
-        saveSoon = nil
+        saveSoonTask?.cancel()
+        saveSoonTask = nil
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
@@ -553,10 +553,12 @@ final class MachineDirectory {
 
     /// Written soon. For readings that arrive many times a second.
     func touch() {
-        guard saveSoon == nil else { return }
-        let work = DispatchWorkItem { [weak self] in self?.save() }
-        saveSoon = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1, execute: work)
+        guard saveSoonTask == nil else { return }
+        saveSoonTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(1))
+            guard !Task.isCancelled else { return }
+            self?.save()
+        }
     }
 
     /// Pictures an earlier build of this app kept under Caches, where the

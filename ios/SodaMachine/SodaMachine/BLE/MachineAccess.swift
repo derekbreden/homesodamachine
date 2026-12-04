@@ -66,6 +66,11 @@ final class MachineAccess {
     }
 
     @ObservationIgnored private var session: ASAccessorySession?
+    @ObservationIgnored private var eventContinuation: AsyncStream<ASAccessoryEvent>.Continuation?
+    @ObservationIgnored private var eventTask: Task<Void, Never>?
+    @ObservationIgnored private var activationTimeoutTask: Task<Void, Never>?
+    @ObservationIgnored private var retryTask: Task<Void, Never>?
+    @ObservationIgnored private var sheetTimeoutTask: Task<Void, Never>?
     /// The session has said which machines the system lists.
     @ObservationIgnored private var ready = false
     @ObservationIgnored private var job: Job?
@@ -81,8 +86,6 @@ final class MachineAccess {
     /// Counts each ask for the sheet, so an answer that belongs to an earlier
     /// one lands nowhere.
     @ObservationIgnored private var request = 0
-    /// Counts the waits on a quiet sheet; only the newest may end it.
-    @ObservationIgnored private var wait = 0
 
     /// What a machine nobody has named is called, which is also what the
     /// sheet calls the machine it shows.
@@ -123,14 +126,32 @@ final class MachineAccess {
     private func start() {
         guard session == nil else { return }
         let session = ASAccessorySession()
+        let settings = ASPickerDisplaySettings.default
+        settings.discoveryTimeout = .short
+        session.pickerDisplaySettings = settings
+
         self.session = session
         ready = false
-        session.activate(on: .main) { [weak self] event in
-            MainActor.assumeIsolated { self?.handle(event) }
+
+        eventContinuation?.finish()
+        eventTask?.cancel()
+        let (events, continuation) = AsyncStream.makeStream(of: ASAccessoryEvent.self)
+        eventContinuation = continuation
+        eventTask = Task { [weak self] in
+            for await event in events {
+                guard let self, self.session === session else { break }
+                self.handle(event)
+            }
         }
-        Task { [weak self] in
+
+        session.activate(on: .main) { event in
+            continuation.yield(event)
+        }
+
+        activationTimeoutTask?.cancel()
+        activationTimeoutTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(5))
-            guard let self, self.session === session, !self.ready else { return }
+            guard !Task.isCancelled, let self, self.session === session, !self.ready else { return }
             log.error("the accessory session did not activate")
             self.unavailable()
         }
@@ -157,6 +178,8 @@ final class MachineAccess {
     private func handle(_ event: ASAccessoryEvent) {
         switch event.eventType {
         case .activated:
+            activationTimeoutTask?.cancel()
+            activationTimeoutTask = nil
             if let error = event.error {
                 log.error("the accessory session did not activate: \(error.localizedDescription)")
                 unavailable()
@@ -187,6 +210,8 @@ final class MachineAccess {
             carried()
         case .pickerDidPresent:
             presented = true
+            sheetTimeoutTask?.cancel()
+            sheetTimeoutTask = nil
         case .pickerSetupFailed:
             log.error("the sheet could not set the machine up: \(event.error?.localizedDescription ?? "no reason")")
             setupFailed = true
@@ -194,6 +219,12 @@ final class MachineAccess {
             if job != nil { end(failure: nil) } else { reconcile() }
         case .invalidated:
             log.error("the accessory session ended")
+            activationTimeoutTask?.cancel()
+            activationTimeoutTask = nil
+            eventContinuation?.finish()
+            eventContinuation = nil
+            eventTask?.cancel()
+            eventTask = nil
             session = nil
             ready = false
             end(failure: "The setup sheet closed. Try again.")
@@ -278,6 +309,8 @@ final class MachineAccess {
 
     private func show(_ items: [ASPickerDisplayItem], attempt: Int = 0) {
         guard let session else { end(failure: Self.didNotOpen); return }
+        retryTask?.cancel()
+        retryTask = nil
         request += 1
         let asked = request
         presented = false
@@ -296,7 +329,11 @@ final class MachineAccess {
     private func answered(_ error: Error?, to asked: Int, items: [ASPickerDisplayItem], attempt: Int) {
         guard asked == request, let job else { return }
         guard let error else {
-            if case .adding = job { presented = true }
+            if case .adding = job {
+                presented = true
+                sheetTimeoutTask?.cancel()
+                sheetTimeoutTask = nil
+            }
             return
         }
         switch (error as? ASError)?.code {
@@ -310,9 +347,10 @@ final class MachineAccess {
                 return
             }
             ble.holdRadio()
-            Task { [weak self] in
+            retryTask?.cancel()
+            retryTask = Task { [weak self] in
                 try? await Task.sleep(for: .seconds(1))
-                guard let self, asked == self.request, self.job != nil else { return }
+                guard !Task.isCancelled, let self, asked == self.request, self.job != nil else { return }
                 self.show(items, attempt: attempt + 1)
             }
         case .userCancelled?:
@@ -331,11 +369,10 @@ final class MachineAccess {
     /// asked for. A sign of the system still working starts the wait again; a
     /// sheet that is up is waited for until it is dismissed.
     private func waitOut(seconds: Double) {
-        wait += 1
-        let waiting = wait
-        Task { [weak self] in
+        sheetTimeoutTask?.cancel()
+        sheetTimeoutTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(seconds))
-            guard let self, waiting == self.wait, self.job != nil, !self.presented else { return }
+            guard !Task.isCancelled, let self, self.job != nil, !self.presented else { return }
             log.info("the setup sheet went quiet")
             self.end(failure: Self.didNotOpen)
         }
@@ -348,7 +385,10 @@ final class MachineAccess {
         guard let was = job else { return }
         job = nil
         request += 1
-        wait += 1
+        retryTask?.cancel()
+        retryTask = nil
+        sheetTimeoutTask?.cancel()
+        sheetTimeoutTask = nil
         presented = false
         opening = false
         let picked = handed.map { held in

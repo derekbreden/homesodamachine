@@ -172,6 +172,7 @@ export function createApnsClient({
     subtitle,
     body,
     sound = "default",
+    category,
     interruptionLevel,
     critical = false,
     priority = 10,
@@ -199,6 +200,7 @@ export function createApnsClient({
     if (subtitle) alert.subtitle = subtitle;
 
     const aps = { alert, sound };
+    if (category) aps.category = category;
     if (critical) {
       aps["interruption-level"] = "critical";
       aps.sound = {

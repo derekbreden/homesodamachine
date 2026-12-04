@@ -56,6 +56,7 @@ struct SettingsHomeView: View {
                         }
                     }
                     .tint(Theme.accent)
+                    .padding(.horizontal, 6)
                     .frame(minHeight: 52)
                 }
                 Note("Connect directly on your home Wi-Fi without homesodamachine.com. iOS will ask for Local Network permission.")
@@ -129,13 +130,22 @@ struct FormSaveOutcome: View {
                         .font(.headline)
                     Text("The machine now has \(describe(ble.settingSnapshot(setting)?.value ?? pending.current?.value)). Your change is kept here.")
                         .font(.subheadline).foregroundStyle(Theme.textSecondary)
-                    HStack(spacing: 24) {
-                        Button("Use mine") {
-                            writer.useMine(setting)
-                            if let id = writer.commit(setting)?.id { submitted(id) }
+                    GlassEffectContainer(spacing: 12) {
+                        HStack(spacing: 12) {
+                            Button("Use mine") {
+                                writer.useMine(setting)
+                                if let id = writer.commit(setting)?.id { submitted(id) }
+                            }
+                            .buttonStyle(.glassProminent)
+                            .tint(Theme.accent)
+                            .foregroundStyle(Theme.onAccent)
+                            Button("Keep machine’s setting") { writer.discard(setting); discard() }
+                                .buttonStyle(.glass)
+                                .foregroundStyle(Theme.textPrimary)
                         }
-                        Button("Keep machine’s setting") { writer.discard(setting); discard() }
-                    }.frame(minHeight: 44)
+                        .buttonBorderShape(.capsule)
+                        .frame(minHeight: 44)
+                    }
                 } else if ble.reconnectingGrace && !ble.canChange {
                     HStack { ProgressView(); Text("Reconnecting…") }
                     Note("Your change is kept on this device. It sends automatically when the machine reconnects.")
@@ -154,17 +164,28 @@ struct FormSaveOutcome: View {
                     Button("Try again") {
                         submitted(pending.id)
                         writer.retry(setting)
-                    }.frame(minHeight: 44)
+                    }
+                    .buttonStyle(.glass)
+                    .buttonBorderShape(.capsule)
+                    .foregroundStyle(Theme.textPrimary)
+                    .frame(minHeight: 44)
                 } else {
                     HStack { ProgressView(); Text(pending.phase == .trust ? "Trust needed to save" : "Saving…") }
                 }
                 if pending.phase != .conflict {
-                    Button(pending.phase == .uncertain ? "Stop retrying" : "Discard changes") { writer.discard(setting); discard() }.frame(minHeight: 44)
+                    Button(pending.phase == .uncertain ? "Stop retrying" : "Discard changes") { writer.discard(setting); discard() }
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(Theme.textSecondary)
+                        .frame(minHeight: 44)
                         .disabled(pending.phase == .sending)
                 }
             }
             .padding(16).frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14))
+            .background(Theme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .strokeBorder(Theme.cardStroke, lineWidth: 1)
+            )
             .accessibilityElement(children: .contain)
         }
     }
@@ -201,15 +222,28 @@ struct DraftSettingConflict: View {
             VStack(alignment: .leading, spacing: 12) {
                 Label("Changed from another device", systemImage: "exclamationmark.triangle.fill").font(.headline)
                 Note(conflictMessage(current: current))
-                HStack(spacing: 24) {
-                    Button("Use mine") {
-                        if let token = writer.submit(setting, base: current, desired: desired) { submitted(token) }
+                GlassEffectContainer(spacing: 12) {
+                    HStack(spacing: 12) {
+                        Button("Use mine") {
+                            if let token = writer.submit(setting, base: current, desired: desired) { submitted(token) }
+                        }
+                        .buttonStyle(.glassProminent)
+                        .tint(Theme.accent)
+                        .foregroundStyle(Theme.onAccent)
+                        Button("Keep machine’s setting", action: keepMachine)
+                            .buttonStyle(.glass)
+                            .foregroundStyle(Theme.textPrimary)
                     }
-                    Button("Keep machine’s setting", action: keepMachine)
-                }.frame(minHeight: 44)
+                    .buttonBorderShape(.capsule)
+                    .frame(minHeight: 44)
+                }
             }
             .padding(16).frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 14))
+            .background(Theme.cardSurface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .strokeBorder(Theme.cardStroke, lineWidth: 1)
+            )
         }
     }
 
@@ -298,7 +332,11 @@ struct SoundView: View {
                         .frame(maxWidth: 440).disabled(snapshot == nil || !changed)
                 }
                 if changed && !conflict {
-                    Button("Discard changes") { if let key { edits.discard(key) } }.frame(minHeight: 44)
+                    Button("Discard changes") { if let key { edits.discard(key) } }
+                        .buttonStyle(.glass)
+                        .buttonBorderShape(.capsule)
+                        .foregroundStyle(Theme.textPrimary)
+                        .frame(minHeight: 44)
                 }
             }
         }
@@ -372,7 +410,12 @@ struct RenameView: View {
             TextField("Name", text: text, prompt: Text(ble.current?.displayName ?? "Name"))
                 .textInputAutocapitalization(.words).autocorrectionDisabled()
                 .submitLabel(.done).focused($focused).onSubmit(save)
-                .padding(16).background(Theme.surface, in: RoundedRectangle(cornerRadius: 12))
+                .padding(16)
+                .background(Theme.fieldSurface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .strokeBorder(Theme.cardStroke, lineWidth: 1)
+                )
                 .disabled(waiting || snapshot == nil)
             Note("The machine keeps its name so every device sees the same one.")
             if trimmed.utf8.count > 20 { Note("This name is too long. Try a shorter name.") }
@@ -392,7 +435,11 @@ struct RenameView: View {
                         .disabled(snapshot == nil || trimmed.isEmpty || trimmed.utf8.count > 20 || trimmed == standing)
                 }
                 if !conflict && key.flatMap({ edits.draft($0, as: String.self) }) != nil {
-                    Button("Discard changes") { if let key { edits.discard(key) } }.frame(minHeight: 44)
+                    Button("Discard changes") { if let key { edits.discard(key) } }
+                        .buttonStyle(.glass)
+                        .buttonBorderShape(.capsule)
+                        .foregroundStyle(Theme.textPrimary)
+                        .frame(minHeight: 44)
                 }
             }
         }
@@ -426,29 +473,38 @@ struct UnsupportedMachineView: View {
     @State private var adding = false
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                Text(machine.displayName).font(.largeTitle.weight(.semibold))
-                Notice(title: "This app works with the soda machine appliance",
-                       message: "This machine runs the prototype’s software. Remove it from this device, or choose another machine.",
-                       icon: "exclamationmark.circle")
-                if directory.known.count > 1 {
-                    GroupedPanel {
-                        ForEach(directory.known.filter { $0.id != machine.id }) { other in
-                            SettingsRow(title: other.displayName, detail: other.isDemo ? "Demo" : nil) { ble.select(other) }
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 24) {
+                    Notice(title: "This app works with the soda machine appliance",
+                           message: "This machine runs the prototype’s software. Remove it from this device, or choose another machine.",
+                           icon: "exclamationmark.circle")
+                    if directory.known.count > 1 {
+                        GroupedPanel {
+                            ForEach(Array(directory.known.filter { $0.id != machine.id }.enumerated()), id: \.element.id) { index, other in
+                                if index > 0 { RowDivider(inset: 6) }
+                                SettingsRow(title: other.displayName, detail: other.isDemo ? "Demo" : nil) { ble.select(other) }
+                            }
+                        }
+                    }
+                    GlassEffectContainer(spacing: 12) {
+                        VStack(spacing: 12) {
+                            ActionButton(title: "Remove from this device", primary: false) {
+                                if machine.accessoryID != nil { access.forget(machine) } else { removing = true }
+                            }
+                            if let why = access.removalProblem { Note(why) }
+                            ActionButton(title: "Add a machine") { adding = true }
                         }
                     }
                 }
-                ActionButton(title: "Remove from this device", primary: false) {
-                    if machine.accessoryID != nil { access.forget(machine) } else { removing = true }
-                }
-                if let why = access.removalProblem { Note(why) }
-                ActionButton(title: "Add a machine") { adding = true }
+                .frame(maxWidth: 560).frame(maxWidth: .infinity)
+                .padding(.vertical, 20)
             }
-            .frame(maxWidth: 560).frame(maxWidth: .infinity)
-            .padding(24)
+            .contentMargins(for: .container, edges: .horizontal)
+            .background(BigBlueBackdrop())
+            .navigationTitle(machine.displayName)
+            .toolbarTitleDisplayMode(.large)
         }
-        .background(Theme.background.ignoresSafeArea())
         .foregroundStyle(Theme.textPrimary)
         .tint(Theme.accent)
         .sheet(isPresented: $adding) { AddMachineSheet() }
