@@ -1,0 +1,32 @@
+{
+  "purpose": "Print the redesigned weld-rotator bolt-on spring-loaded brush tower (weld-rotator-ground-tower, HSM-0120) and guided brush carriage (weld-rotator-ground-arm, HSM-0121) on Mark2 bare Textured PEI Plate with Full Coupon 8 separate-object heavy snap-off perimeter brims (10.0 mm wide x 3.08 mm tall, 2-layer discrete snap teeth) and +0.10 mm user Z trim (emitting G29.1 Z0.08).",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "printer_task_id": "1523359362",
+  "submitted_name": "2026-12-02-weld-rotator-ground-mark2-7cffa7b7.gcode.3mf",
+  "accepted_at": "2026-12-04T16:26:45+00:00",
+  "previous_job_id": "1515867059",
+  "firmware_state_at_launch": "RUNNING",
+  "firmware_total_layers": 167,
+  "mc_remaining_time_min": 250,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [],
+  "ai_monitoring_full_throttle": true,
+  "launch_receipt": ".cache/printer-control/Mark2-1523359362-launch.json",
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.1,
+  "emitted_z_trim_commands_mm": [
+    0.0,
+    0.08
+  ],
+  "archive_sha256": "faee4a54e4514c55de8656ca881af6a8450858a6a96473c156dc47073c9a034d",
+  "gcode_sha256": "7c1e5d7b1edd966d13fe1de48c132cb421da3a319836ff8bef4eb79fb290fb78"
+}
