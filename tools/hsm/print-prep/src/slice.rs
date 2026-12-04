@@ -254,7 +254,17 @@ fn attribute_value(block: &str, key: &str) -> Option<String> {
 /// The settings Bambu Studio hands a post-processing script, through SLIC3R_* variables.
 pub fn environment_settings() -> Value {
     let mut settings = serde_json::Map::new();
-    for key in ["filament_settings_id", "overhang_fan_speed", "filament_bridge_speed", "bridge_speed"] {
+    for key in [
+        "filament_settings_id",
+        "overhang_fan_speed",
+        "filament_bridge_speed",
+        "bridge_speed",
+        "bridge_flow",
+        "filament_flow_ratio",
+        "layer_height",
+        "nozzle_diameter",
+        "thick_bridges",
+    ] {
         let raw = std::env::var(format!("SLIC3R_{}", key.to_uppercase())).unwrap_or_default();
         let value = match serde_json::from_str::<Value>(&raw) {
             Ok(Value::Array(items)) => Value::Array(items),

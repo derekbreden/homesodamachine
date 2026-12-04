@@ -44,16 +44,18 @@ ordinary process speeds and temperatures retain their selected values.
 The shared output stage follows the model footprint of native-cooled external
 bridge and overhang paths into the immediately following courses. Within that
 footprint it retains underside cooling and limits deposition to the selected
-bridge speed. Internal top-shell bridges over sparse infill (whose interior lies
-inside the previous layer's closed outer-wall contour) keep part cooling off,
-restore internal-bridge speed up to 50 mm/s within a 12 mm³/s volumetric cap,
-and do not seed recovery cooling on the courses above them. The depth and
-footprint resolution belong to the shared
-[cooling catalog](../../../tools/hsm/shared-data/catalog/scalars.json).
-The rule follows each object's actual paths, including curved paths and
-filament changes. A floating-shell label alone does not request cooling.
-Travel speeds, extrusion amounts, supports and other device commands retain
-their native settings.
+bridge speed. Internal top-shell bridges over sparse infill (identified by
+Bambu Studio's round internal-bridge bead height when `thick_bridges = 0`, or
+by lying inside the previous model layer's closed outer-wall contour) keep part
+cooling off, restore internal-bridge speed up to 50 mm/s within a 12 mm³/s
+volumetric cap, normalize extrusion down to layer-height infill flow so
+`bridge_flow` applies only to external bridges, and do not seed recovery cooling
+on the courses above them. The depth and footprint resolution belong to the
+shared [cooling catalog](../../../tools/hsm/shared-data/catalog/scalars.json).
+The rule follows each object's actual paths, including curved paths,
+independent support Z-steps, and filament changes. A floating-shell label alone
+does not request cooling. External bridges, ordinary paths, travel speeds,
+supports and other device commands retain their native extrusion and settings.
 
 The [rail command reading](https://github.com/derekbreden/homesodamachine/blob/eca139d1b8d5b45c1e6e73a818144b5683fae003/hardware/printed-parts/enclosure/enclosure/prints/2026-11-05-back-top-smooth-corners-mark2/rail-cooling.json)
 records the photographed print's native cooling and the foundation correction.
