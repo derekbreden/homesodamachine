@@ -2,6 +2,7 @@
 
 #include "machine_policy.h"
 #include "leak_policy.h"
+#include "tube_care_policy.h"
 #include "proto_msg.h"
 #include "j9_query_policy.h"
 #include "ratio_session_policy.h"
@@ -62,6 +63,12 @@ void test_canonical_flavor_topology_plans_match_documented_states() {
                bit(Valve::B) | bit(Valve::C) | bit(Valve::G), kPumpA, false, false);
     expectPlan(Operation::AirPurgeThroughB,
                bit(Valve::B) | bit(Valve::D) | bit(Valve::J), kPumpB, false, false);
+    expectPlan(Operation::RecircA,
+               bit(Valve::E) | bit(Valve::F), kPumpA, false, false);
+    expectPlan(Operation::RecircB,
+               bit(Valve::H) | bit(Valve::I), kPumpB, false, false);
+    TEST_ASSERT_EQUAL(Operation::RecircA, recircOperation(0));
+    TEST_ASSERT_EQUAL(Operation::RecircB, recircOperation(1));
 }
 
 void test_carbonator_refill_uses_only_v_k_and_the_refill_pump() {
@@ -1053,6 +1060,164 @@ void test_protection_wire_contract_has_dedicated_ids_and_exact_layouts() {
     TEST_ASSERT_EQUAL_UINT32(26, sizeof(ProtectionPayload));
 }
 
+void test_leak_monitor_restore_latch_requires_live_dry_before_clear() {
+    LeakMonitor m;
+    m.restoreLatch(LeakState::Leak);
+    TEST_ASSERT_TRUE(m.tripped());
+    TEST_ASSERT_EQUAL(LeakState::Leak, m.state());
+    TEST_ASSERT_FALSE(m.liveDry());
+    TEST_ASSERT_FALSE(m.clear(false));
+
+    // Unplugged / fault readings never clear a restored latch.
+    for (int i = 0; i < 4; ++i) m.sample(0, 0);
+    TEST_ASSERT_TRUE(m.tripped());
+    TEST_ASSERT_EQUAL(LeakState::Leak, m.state());
+    TEST_ASSERT_FALSE(m.clear(false));
+
+    // Escalation from restored Leak to DeepFlood holds.
+    for (int i = 0; i < 3; ++i) m.sample(80000, 40000);
+    TEST_ASSERT_EQUAL(LeakState::DeepFlood, m.state());
+
+    // Three consecutive Dry readings allow normal clear(false).
+    m.sample(300000, 200000);
+    m.sample(300000, 200000);
+    TEST_ASSERT_FALSE(m.clear(false));
+    m.sample(300000, 200000);
+    TEST_ASSERT_TRUE(m.liveDry());
+    TEST_ASSERT_TRUE(m.tripped());
+    TEST_ASSERT_TRUE(m.clear(false));
+    TEST_ASSERT_FALSE(m.tripped());
+    TEST_ASSERT_EQUAL(LeakState::Dry, m.state());
+
+    // Restoring non-latched states is ignored.
+    LeakMonitor dry;
+    dry.restoreLatch(LeakState::Dry);
+    dry.restoreLatch(LeakState::SensorFault);
+    dry.restoreLatch(LeakState::Unknown);
+    TEST_ASSERT_FALSE(dry.tripped());
+}
+
+void test_tube_care_idle_timer_rotates_jitter_and_survives_wrap_and_rtc_offline() {
+    TubeCare tc;
+    const uint32_t start = UINT32_MAX - 10000UL;
+    tc.reset(start);
+    TEST_ASSERT_EQUAL_INT8(-1, tc.nextDueChannel());
+    TEST_ASSERT_EQUAL_UINT32(55, tc.nextPulseMs(0));
+    TEST_ASSERT_EQUAL_UINT32(55, tc.nextPulseMs(1));
+
+    // Advance across uint32_t wrap to 1 ms short of 48 h: not yet due.
+    tc.tick(start + kTubeCareIdlePeriodMs - 1UL);
+    TEST_ASSERT_FALSE(tc.due(0));
+    TEST_ASSERT_FALSE(tc.due(1));
+    TEST_ASSERT_EQUAL_INT8(-1, tc.nextDueChannel());
+
+    // 1 ms later both are due; channel 0 goes first.
+    tc.tick(start + kTubeCareIdlePeriodMs);
+    TEST_ASSERT_TRUE(tc.due(0));
+    TEST_ASSERT_TRUE(tc.due(1));
+    TEST_ASSERT_EQUAL_INT8(0, tc.nextDueChannel());
+
+    // Completing jogs cycles 55 -> 75 -> 95 -> 55 ms and resets idle time.
+    TEST_ASSERT_EQUAL_UINT32(55, tc.completeJog(0, 1000000UL));
+    TEST_ASSERT_FALSE(tc.due(0));
+    TEST_ASSERT_EQUAL_UINT32(75, tc.nextPulseMs(0));
+    TEST_ASSERT_EQUAL_INT8(1, tc.nextDueChannel());
+
+    TEST_ASSERT_EQUAL_UINT32(75, tc.completeJog(0, 1000000UL));
+    TEST_ASSERT_EQUAL_UINT32(95, tc.nextPulseMs(0));
+    TEST_ASSERT_EQUAL_UINT32(95, tc.completeJog(0, 1000000UL));
+    TEST_ASSERT_EQUAL_UINT32(55, tc.nextPulseMs(0));
+    TEST_ASSERT_EQUAL_UINT32(3, tc.jogCount(0));
+
+    // Normal pumping activity resets a channel's idle timer without advancing jog index.
+    tc.noteActivity(1, 1000000UL);
+    TEST_ASSERT_FALSE(tc.due(1));
+    TEST_ASSERT_EQUAL_UINT32(0, tc.idleMs(1));
+    TEST_ASSERT_EQUAL_UINT32(55, tc.nextPulseMs(1));
+
+    // Offline RTC gap carries across reboot, respecting boot grace period.
+    TubeRecircSnapshot snap;
+    tc.snapshotChannel(0, snap);
+    TubeCare rebooted;
+    rebooted.reset(0);
+    rebooted.loadChannel(0, snap);
+    rebooted.syncClock(1000000UL + kTubeCareIdlePeriodS);
+    TEST_ASSERT_FALSE(rebooted.due(0));  // inside kTubeCareBootGraceMs
+    rebooted.tick(kTubeCareBootGraceMs - 1UL);
+    TEST_ASSERT_FALSE(rebooted.due(0));
+    rebooted.tick(kTubeCareBootGraceMs);
+    TEST_ASSERT_TRUE(rebooted.due(0));
+}
+
+void test_tube_wear_watch_learns_baseline_flags_over_25_pct_drift_and_resets() {
+    TubeWearWatch w;
+    TEST_ASSERT_EQUAL(TubeWearStatus::Calibrating, w.status());
+    TEST_ASSERT_FALSE(w.worn());
+
+    // First 3 adjacent falling transitions (R4->R3->R2->R1) calibrate baseline at 40,000 ms.
+    TEST_ASSERT_FALSE(w.observeReeds(0x08, LevelMotion::Falling));  // anchor at R4
+    w.addPumpOnMs(39000, LevelMotion::Falling);
+    TEST_ASSERT_TRUE(w.observeReeds(0x04, LevelMotion::Falling));   // R4->R3: 39 s
+    TEST_ASSERT_EQUAL(TubeWearStatus::Calibrating, w.status());
+
+    w.addPumpOnMs(40000, LevelMotion::Falling);
+    TEST_ASSERT_TRUE(w.observeReeds(0x02, LevelMotion::Falling));   // R3->R2: 40 s
+    TEST_ASSERT_EQUAL(TubeWearStatus::Calibrating, w.status());
+
+    w.addPumpOnMs(41000, LevelMotion::Falling);
+    TEST_ASSERT_TRUE(w.observeReeds(0x01, LevelMotion::Falling));   // R2->R1: 41 s
+    TEST_ASSERT_EQUAL(TubeWearStatus::Healthy, w.status());
+    TEST_ASSERT_EQUAL_UINT32(40000, w.baselineMs());
+    TEST_ASSERT_EQUAL_UINT32(40000, w.smoothedMs());
+    TEST_ASSERT_EQUAL_UINT16(100, w.ratioX100());
+
+    // Exactly 1.25x (50,000 ms) does not trip (>25% required).
+    TEST_ASSERT_TRUE(w.recordSpan(50000));
+    TEST_ASSERT_TRUE(w.recordSpan(50000));
+    TEST_ASSERT_FALSE(w.worn());
+    TEST_ASSERT_EQUAL_UINT8(0, w.slowStreak());
+
+    // A single outlier >1.25x followed by healthy span does not trip.
+    TEST_ASSERT_TRUE(w.recordSpan(54000));
+    TEST_ASSERT_EQUAL_UINT8(1, w.slowStreak());
+    TEST_ASSERT_FALSE(w.worn());
+    TEST_ASSERT_TRUE(w.recordSpan(42000));
+    TEST_ASSERT_EQUAL_UINT8(0, w.slowStreak());
+    TEST_ASSERT_FALSE(w.worn());
+
+    // Two consecutive spans >1.25x (51,000 ms = 1.275x) flag non-blocking wear warning.
+    TEST_ASSERT_TRUE(w.recordSpan(51000));
+    TEST_ASSERT_FALSE(w.worn());
+    TEST_ASSERT_TRUE(w.recordSpan(52000));
+    TEST_ASSERT_TRUE(w.worn());
+    TEST_ASSERT_EQUAL(TubeWearStatus::Worn, w.status());
+
+    // Snapshot / load round-trip preserves baseline, smoothed duration and warning.
+    TubeWearSnapshot snap;
+    w.snapshot(snap);
+    TubeWearWatch restored;
+    restored.load(snap);
+    TEST_ASSERT_TRUE(restored.worn());
+    TEST_ASSERT_EQUAL_UINT32(40000, restored.baselineMs());
+    TEST_ASSERT_EQUAL_UINT32(w.smoothedMs(), restored.smoothedMs());
+
+    // Disturbance cancels an in-progress partial span without clearing baseline.
+    restored.observeReeds(0x01, LevelMotion::Rising);
+    restored.addPumpOnMs(25000, LevelMotion::Rising);
+    restored.onDisturbance();
+    TEST_ASSERT_EQUAL_UINT8(0xFF, restored.anchorReed());
+    TEST_ASSERT_EQUAL_UINT32(0, restored.accumPumpMs());
+    TEST_ASSERT_TRUE(restored.worn());
+
+    // Reset after tube replacement clears baseline and warning back to Calibrating.
+    restored.reset();
+    TEST_ASSERT_EQUAL(TubeWearStatus::Calibrating, restored.status());
+    TEST_ASSERT_FALSE(restored.worn());
+    TEST_ASSERT_EQUAL_UINT32(0, restored.baselineMs());
+    TEST_ASSERT_EQUAL_UINT16(0, restored.sampleCount());
+    TEST_ASSERT_TRUE(restored.dirty());
+}
+
 }  // namespace
 
 void setUp() {}
@@ -1173,9 +1338,10 @@ void test_clean_water_fill_ends_on_the_full_reed_before_the_clock() {
     TEST_ASSERT_EQUAL(CleanEnd::Reed, cleanWaterFillShouldEnd(0, kCleanWaterFillPlannedMs, kReservoirReedFull));
     TEST_ASSERT_EQUAL(CleanEnd::Reed,
                       cleanWaterFillShouldEnd(kCleanWaterFillPlannedMs, kCleanWaterFillPlannedMs, 0x0F));
-    TEST_ASSERT_EQUAL(CleanEnd::Planned,
+    // Missing the full reed at the 240 s safety limit is a fault Timeout, never Planned.
+    TEST_ASSERT_EQUAL(CleanEnd::Timeout,
                       cleanWaterFillShouldEnd(kCleanWaterFillPlannedMs, kCleanWaterFillPlannedMs, 0x00));
-    TEST_ASSERT_EQUAL(CleanEnd::Planned, cleanWaterFillShouldEnd(3000, 3000, 0x07));
+    TEST_ASSERT_EQUAL(CleanEnd::Timeout, cleanWaterFillShouldEnd(3000, 3000, 0x07));
 }
 
 void test_clean_flush_ends_a_tail_after_the_empty_reed_closes() {
@@ -1438,6 +1604,9 @@ int main(int, char **) {
     RUN_TEST(test_leak_sample_classification_covers_every_hsm0589_band);
     RUN_TEST(test_leak_monitor_debounces_latches_and_requires_dry_to_clear);
     RUN_TEST(test_leak_monitor_unplugged_reports_sensor_fault_without_tripping);
+    RUN_TEST(test_leak_monitor_restore_latch_requires_live_dry_before_clear);
     RUN_TEST(test_protection_wire_contract_has_dedicated_ids_and_exact_layouts);
+    RUN_TEST(test_tube_care_idle_timer_rotates_jitter_and_survives_wrap_and_rtc_offline);
+    RUN_TEST(test_tube_wear_watch_learns_baseline_flags_over_25_pct_drift_and_resets);
     return UNITY_END();
 }

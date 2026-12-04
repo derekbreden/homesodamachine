@@ -62,6 +62,10 @@ ActuatorPlan canonicalPlan(Operation operation) {
             return makePlan(operation, valves3(Valve::B, Valve::D, Valve::J), kPumpB, false, false);
         case Operation::CarbonatorRefill:
             return makePlan(operation, valveBit(Valve::K), kPumpNone, true, false);
+        case Operation::RecircA:
+            return makePlan(operation, valves2(Valve::E, Valve::F), kPumpA, false, false);
+        case Operation::RecircB:
+            return makePlan(operation, valves2(Valve::H, Valve::I), kPumpB, false, false);
         case Operation::Parked:
         default:
             return makePlan(Operation::Parked, 0, kPumpNone, false, false);
@@ -72,6 +76,10 @@ FillEnd fillShouldEnd(uint32_t elapsed_ms, uint32_t planned_ms, uint8_t reservoi
     if ((reservoir_closed_mask & kReservoirReedFull) != 0) return FillEnd::Full;
     if (elapsed_ms >= planned_ms) return FillEnd::Planned;
     return FillEnd::None;
+}
+
+Operation recircOperation(uint8_t channel) {
+    return channel == 0 ? Operation::RecircA : Operation::RecircB;
 }
 
 Operation fillOperation(uint8_t channel) {
@@ -102,7 +110,7 @@ Operation cleanOperation(uint8_t channel, CleanStep step) {
 CleanEnd cleanWaterFillShouldEnd(uint32_t elapsed_ms, uint32_t planned_ms,
                                  uint8_t reservoir_closed_mask) {
     if ((reservoir_closed_mask & kReservoirReedFull) != 0) return CleanEnd::Reed;
-    if (elapsed_ms >= planned_ms) return CleanEnd::Planned;
+    if (elapsed_ms >= planned_ms) return CleanEnd::Timeout;
     return CleanEnd::None;
 }
 

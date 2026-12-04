@@ -561,6 +561,27 @@ void test_an_entry_reads_as_one_line() {
     machine_log::format(foam, line, sizeof(line));
     TEST_ASSERT_EQUAL_STRING("51 4 0 - foam degraded cur=1.15 base=0.45 samples=12 off_s=6260", line);
 
+    Entry jog;
+    jog.seq    = 52;
+    jog.boot   = 4;
+    jog.kind   = Kind::TubeCare;
+    jog.detail = machine_log::detailOf(0, static_cast<uint8_t>(machine_log::TubeCareLogDetail::Jog));
+    jog.a      = 75;
+    jog.b      = 2;
+    machine_log::format(jog, line, sizeof(line));
+    TEST_ASSERT_EQUAL_STRING("52 4 0 - tube ch=A jog pulse_ms=75 count=2", line);
+
+    Entry wear;
+    wear.seq    = 53;
+    wear.boot   = 4;
+    wear.kind   = Kind::TubeCare;
+    wear.detail = machine_log::detailOf(1, static_cast<uint8_t>(machine_log::TubeCareLogDetail::Worn));
+    wear.a      = 52000;
+    wear.b      = 40000;
+    wear.d      = 130;
+    machine_log::format(wear, line, sizeof(line));
+    TEST_ASSERT_EQUAL_STRING("53 4 0 - tube ch=B worn cur_ms=52000 base_ms=40000 ratio=1.30x", line);
+
     // A line that does not fit is cut, and still ends.
     char small[12];
     const size_t wrote = machine_log::format(pour, small, sizeof(small));

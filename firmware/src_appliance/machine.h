@@ -28,6 +28,7 @@ enum MachineState : uint8_t {
     ST_SELFTEST,  // the commissioning walk: one load at a time, briefly
     ST_POURING,   // carbonated water is flowing: the selected channel's dispense path open, its pump on a duty cycle
     ST_REFILLING, // the carbonator is drawing: V-K open, relay #2 closed on the G Ganen
+    ST_RECIRC,    // closed-loop tube care jog: reservoir draw + return open, brief forward pulse
 };
 
 // Why the pump is turning, which is the same as what will stop it.
@@ -170,6 +171,45 @@ bool        machineSimUnexplainedRefill();
 bool        machineSimFoamCycle(float rateCPerHr, uint32_t offSeconds);
 void        machineSimFoamPreset(bool degraded);
 void        machineSimFoamOff();
+
+// ── Peristaltic tube care & reed-to-reed wear watch ──────────────────────
+struct MachineTubeChannel {
+    uint32_t idleMs;
+    uint32_t nextPulseMs;
+    uint8_t  jogIndex;
+    uint32_t jogCount;
+    uint32_t lastActivityClockS;
+    uint8_t  wearStatus;     // machine_policy::TubeWearStatus
+    bool     wearWarning;
+    bool     wearSimulated;
+    uint32_t baselineMs;
+    uint32_t smoothedMs;
+    uint32_t lastSpanMs;
+    uint16_t ratioX100;
+    uint16_t sampleCount;
+    uint8_t  slowStreak;
+    uint8_t  anchorReed;     // 0..3, or 0xFF when not anchored
+    uint32_t accumPumpMs;
+    bool     reservoirEmpty;
+};
+
+struct MachineTubeCare {
+    MachineTubeChannel channel[2];
+    bool               jogRunning;
+    uint8_t            jogChannel;
+};
+
+void        machineTubeCare(MachineTubeCare &out);
+bool        machineTubeJogBegin(uint8_t channel);
+bool        machineTubeWearWarning(uint8_t channel);
+bool        machineTubeWearAnyWarning();
+void        machineTubeWearReset(uint8_t channel);
+void        machineTubeSyncClock(uint32_t clockS);
+const char *machineTubeWearStatusName(uint8_t status);
+
+// Bench console simulation helpers for reed-to-reed wear drift (never persisted to NVS).
+bool        machineSimTubeWearSpan(uint8_t channel, uint32_t spanMs);
+void        machineSimTubeWearOff();
 
 // ── Intents ───────────────────────────────────────────────────────────────
 // Each answers whether the machine took it. A refusal is announced too, so a

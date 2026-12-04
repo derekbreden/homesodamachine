@@ -145,6 +145,17 @@ const char *foamDetailName(uint8_t detail) {
     return "?";
 }
 
+const char *tubeCareDetailName(uint8_t detail) {
+    switch (static_cast<TubeCareLogDetail>(detail)) {
+        case TubeCareLogDetail::Jog:        return "jog";
+        case TubeCareLogDetail::Calibrated: return "calibrated";
+        case TubeCareLogDetail::Worn:       return "worn";
+        case TubeCareLogDetail::Recovered:  return "recovered";
+        case TubeCareLogDetail::Reset:      return "reset";
+    }
+    return "?";
+}
+
 // Tenths of a degree as a person reads them, or "--" for a reading the entry does not have.
 void tempText(int16_t tenths, char *out, size_t n) {
     if (tenths == kNoTemp) { snprintf(out, n, "--"); return; }
@@ -420,6 +431,7 @@ const char *kindName(Kind kind) {
         case Kind::Sweep:      return "sweep";
         case Kind::Leak:       return "leak";
         case Kind::Foam:       return "foam";
+        case Kind::TubeCare:   return "tube";
         case Kind::None:
         case Kind::Count:      break;
     }
@@ -518,6 +530,19 @@ size_t format(const Entry &entry, char *out, size_t n) {
                      (int)(entry.e / 100), (int)(entry.e < 0 ? -(entry.e % 100) : entry.e % 100),
                      (unsigned long)entry.b, (unsigned long)entry.a);
             break;
+        case Kind::TubeCare: {
+            const auto d = static_cast<TubeCareLogDetail>(high);
+            if (d == TubeCareLogDetail::Jog) {
+                snprintf(body, sizeof(body), "ch=%c jog pulse_ms=%lu count=%lu",
+                         channelLetter(low), (unsigned long)entry.a, (unsigned long)entry.b);
+            } else {
+                snprintf(body, sizeof(body), "ch=%c %s cur_ms=%lu base_ms=%lu ratio=%d.%02dx",
+                         channelLetter(low), tubeCareDetailName(high),
+                         (unsigned long)entry.a, (unsigned long)entry.b,
+                         (int)(entry.d / 100), (int)(entry.d < 0 ? -(entry.d % 100) : entry.d % 100));
+            }
+            break;
+        }
         case Kind::None:
         case Kind::Count:
             snprintf(body, sizeof(body), "detail=%u a=%lu b=%lu",

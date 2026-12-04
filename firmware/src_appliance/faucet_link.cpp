@@ -575,6 +575,7 @@ void onMessage(ProtoLink *link, const uint8_t *frame, uint16_t len) {
                                   : (incoming >= current ? incoming - current : current - incoming);
         if (!valid || current == 0 || diff > 60u) {
             if (rtcSet(p.year, p.month, p.day, p.hour, p.minute, p.second)) {
+                machineTubeSyncClock(incoming);
                 const uint32_t nowMs = millis();
                 lastRtcSyncMs = nowMs ? nowMs : 1;
                 Serial.printf("\nrtc: synced from cloud %04u-%02u-%02u %02u:%02u:%02u\n",

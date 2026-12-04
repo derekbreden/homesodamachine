@@ -409,6 +409,9 @@ void setUp() {
     host::attachSucceeds = true;
     host::pumpClosedAgainstDrive = false;
     host::refillOwedInFlash = false;
+    host::leakLatchInFlash = machine_policy::LeakState::Unknown;
+    host::tubeCareInFlash = machine_policy::TubeCareSnapshot();
+    host::clockS = 0;
     host::refillFilledInFlash = false;
     host::sweepMovingInFlash = false;
     host::refillSpentInFlash = 0;

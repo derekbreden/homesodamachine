@@ -5,6 +5,7 @@
 #include "foam_store.h"
 #include "leak_policy.h"
 #include "leak_sensor.h"
+#include "leak_store.h"
 #include "machine.h"
 #include "cold_policy.h"
 #include "machine_policy.h"
@@ -15,9 +16,12 @@
 #include "recorder.h"
 #include "refill_policy.h"
 #include "refill_store.h"
+#include "rtc.h"
 #include "move_policy.h"
 #include "sweep_policy.h"
 #include "sweep_store.h"
+#include "tube_care_policy.h"
+#include "tube_care_store.h"
 #include "proto_msg.h"
 #include "sound.h"
 
@@ -120,7 +124,8 @@ static const int kActuators[] = {
 static bool condenserFanOn = false;
 
 static bool applyOutputs(machine_policy::ValveMask valves) {
-    return pcba::expanders().apply(pcba::ExpanderOutputs(valves, condenserFanOn));
+    const bool fan = condenserFanOn && !machineLeakTripped();
+    return pcba::expanders().apply(pcba::ExpanderOutputs(valves, fan));
 }
 
 // Readings injected from the console. The loops below run for real against
@@ -141,6 +146,15 @@ static bool unexplainedOnRefillStart(bool cloTriggered, uint32_t now);
 static void unexplainedOnRefillComplete();
 static void unexplainedDisarm();
 static void leakService(uint32_t now);
+static void recircBeforeFaultPark();
+static void recircAbortImmediate(uint32_t now);
+static void tubeCareNoteActivity(uint8_t channel);
+static void tubeWearFlush(uint8_t channel, uint32_t now);
+static void tubeWearObserve(uint8_t channel, uint8_t closedMask, machine_policy::LevelMotion dir);
+static void tubeWearOnReeds(uint8_t channel, uint8_t closedMask, uint32_t now);
+static void tubeWearDisturb(uint8_t channel);
+static void tubeCarePersist();
+static void tubeCareService(uint32_t now);
 
 // ── Indicators ────────────────────────────────────────────────────────────
 // ERR hangs off 3V3, so LOW lights it; RUN and ACT run to GND and light HIGH.
@@ -352,6 +366,9 @@ static bool readReeds() {
     reedCacheMs    = millis();
     reservoirLevel[0].observe(reeds.reservoirAClosedMask, levelMotionFor(0));
     reservoirLevel[1].observe(reeds.reservoirBClosedMask, levelMotionFor(1));
+    for (uint8_t ch = 0; ch < machine_policy::kTubeCareChannels; ++ch) {
+        tubeWearOnReeds(ch, ch == 0 ? reeds.reservoirAClosedMask : reeds.reservoirBClosedMask, reedCacheMs);
+    }
     return true;
 }
 
@@ -382,34 +399,52 @@ void machineLevels(MachineLevels &l) {
 // A pour parks its pump between bursts and again as its path closes, so a park often finds
 // the pin already parked. LEDC is asked to let go only of a pin it holds.
 static bool pumpAttached[2] = {false, false};
+static machine_policy::LevelMotion pumpWearDir[2] = {
+    machine_policy::LevelMotion::Still,
+    machine_policy::LevelMotion::Still,
+};
+static uint32_t pumpWearStartMs[2] = {0, 0};
 
-static bool pumpDrive(uint8_t channel) {
-    if (!ledcAttach(kPump[channel].pin, PUMP_PWM_HZ, PUMP_PWM_BITS)) {
-        pumpAttached[channel & 1] = false;
-        pinMode(kPump[channel].pin, INPUT);   // back to the park
+static bool pumpDrive(uint8_t channel,
+                      machine_policy::LevelMotion wearDir = machine_policy::LevelMotion::Still) {
+    const uint8_t ch = channel & 1;
+    if (!ledcAttach(kPump[ch].pin, PUMP_PWM_HZ, PUMP_PWM_BITS)) {
+        pumpAttached[ch] = false;
+        pumpWearDir[ch]  = machine_policy::LevelMotion::Still;
+        pinMode(kPump[ch].pin, INPUT);   // back to the park
         return false;
     }
-    pumpAttached[channel & 1] = true;
-    ledcWrite(kPump[channel].pin, 255);       // full duty
+    pumpAttached[ch]    = true;
+    pumpWearDir[ch]     = wearDir;
+    pumpWearStartMs[ch] = millis();
+    ledcWrite(kPump[ch].pin, 255);       // full duty
+    if (state != ST_RECIRC) tubeCareNoteActivity(ch);
+    if (wearDir != machine_policy::LevelMotion::Still && reedCacheValid) {
+        tubeWearObserve(ch, reedMaskFor(ch), wearDir);
+    }
     return true;
 }
 
 static void pumpPark(uint8_t channel) {
-    if (pumpAttached[channel & 1]) {
-        ledcWrite(kPump[channel].pin, 0);
-        ledcDetach(kPump[channel].pin);
-        pumpAttached[channel & 1] = false;
+    const uint8_t ch = channel & 1;
+    tubeWearFlush(ch, millis());
+    pumpWearDir[ch] = machine_policy::LevelMotion::Still;
+    if (pumpAttached[ch]) {
+        ledcWrite(kPump[ch].pin, 0);
+        ledcDetach(kPump[ch].pin);
+        pumpAttached[ch] = false;
     }
-    pinMode(kPump[channel].pin, INPUT);       // back to the boot parking
+    pinMode(kPump[ch].pin, INPUT);       // back to the boot parking
 }
 
 static void cleanBeforeFaultPark();
 
 // Expander faults park valves inside the driver, including faults discovered
-// by a console health read or the cold loop. Stop Prime and cleaning motors
-// first, without another bus call; machineService publishes the ending.
+// by a console health read or the cold loop. Stop Prime, cleaning, and
+// recirculation motors first, without another bus call; machineService publishes the ending.
 static void wetPumpBeforeFaultPark() {
     cleanBeforeFaultPark();
+    recircBeforeFaultPark();
     if (state != ST_PUMPING || hold != HOLD_PRIME) return;
     if (!primeIoFaulted) primeFaultElapsedMs = pumpTimer.elapsedMs(millis());
     primeIoFaulted = true;
@@ -638,6 +673,7 @@ static void fillService(uint32_t now) {
         return;
     }
     if (machineGasTripped()) { fillEnd(FILL_OUTCOME_GAS, now); return; }
+    if (machineLeakTripped()) { fillEnd(FILL_OUTCOME_FAULT, now); return; }
     if (now - fillLastReedMs >= machine_policy::kFillReedPeriodMs) {
         fillLastReedMs = now;
         if (!fillReadReeds()) { fillEnd(FILL_OUTCOME_FAULT, now); return; }
@@ -700,6 +736,7 @@ bool machineFillBegin(uint8_t channel, uint32_t plannedMs) {
     fillDrawing    = true;
     fillOutcome    = FILL_OUTCOME_NONE;
     state          = ST_FILLING;
+    tubeWearDisturb(fillChannel);
     foamNoteDisturbance();
     led(PIN_LED_ACT, true);
     char names[24];
@@ -758,6 +795,7 @@ static uint8_t  cleanEndAfterSettle = CLEAN_OUTCOME_NONE;   // NONE: the next st
 static bool     cleanStepRunning    = false;
 static bool     cleanPumpOn         = false;
 static bool     cleanIoFaulted      = false;
+static bool     cleanFillTimedOut   = false;
 static uint32_t cleanEmptyClosedAtMs = UINT32_MAX;   // elapsed when the empty reed was first seen closed
 
 static machine_policy::CleanStep cleanStepOf(uint8_t index) {
@@ -882,10 +920,13 @@ static void cleanParked(uint8_t outcome) {
     switch (outcome) {
         case CLEAN_OUTCOME_DONE:    end = machine_log::OpEnd::Done;    break;
         case CLEAN_OUTCOME_STOPPED: end = machine_log::OpEnd::Stopped; break;
-        case CLEAN_OUTCOME_FAULT:   end = machine_log::OpEnd::Fault;   break;
+        case CLEAN_OUTCOME_FAULT:
+            end = cleanFillTimedOut ? machine_log::OpEnd::Timeout : machine_log::OpEnd::Fault;
+            break;
         case CLEAN_OUTCOME_GAS:     end = machine_log::OpEnd::Gas;     break;
         default: break;
     }
+    cleanFillTimedOut = false;
     recorderNote(machine_log::Kind::Clean, machine_log::detailOf(cleanChannel & 1, opEnd(end)),
                  cleanStepIndex);
     switch (outcome) {
@@ -916,6 +957,10 @@ static bool cleanStepBegin(uint32_t now) {
         cleanParked(CLEAN_OUTCOME_GAS);
         return false;
     }
+    if (machineLeakTripped()) {
+        cleanParked(CLEAN_OUTCOME_FAULT);
+        return false;
+    }
     if (step == machine_policy::CleanStep::WaterFill) {
         if (!cleanReadReeds()) { cleanParked(CLEAN_OUTCOME_FAULT); return false; }
         if (cleanReeds & machine_policy::kReservoirReedFull) {
@@ -934,7 +979,11 @@ static bool cleanStepBegin(uint32_t now) {
         cleanParked(CLEAN_OUTCOME_FAULT);
         return false;
     }
-    if (plan.flavor_pumps && !pumpDrive(cleanChannel)) {
+    const machine_policy::LevelMotion wearDir =
+        step == machine_policy::CleanStep::WaterFill ? machine_policy::LevelMotion::Rising
+        : step == machine_policy::CleanStep::Flush   ? machine_policy::LevelMotion::Falling
+                                                     : machine_policy::LevelMotion::Still;
+    if (plan.flavor_pumps && !pumpDrive(cleanChannel, wearDir)) {
         Serial.printf("\n[machine] clean %s: pump %s would not start — parked\n",
                       kPump[cleanChannel].who, kPump[cleanChannel].who);
         cleanParked(CLEAN_OUTCOME_FAULT);
@@ -981,6 +1030,7 @@ static void cleanService(uint32_t now) {
         return;
     }
     if (machineGasTripped()) cleanStepEnd(CLEAN_OUTCOME_GAS, now);
+    else if (machineLeakTripped()) cleanStepEnd(CLEAN_OUTCOME_FAULT, now);
     if (cleanSettleAtMs) {
         if ((int32_t)(now - cleanSettleAtMs) >= 0) cleanSettled(now);
         return;
@@ -1003,11 +1053,19 @@ static void cleanService(uint32_t now) {
         end = machine_policy::CleanEnd::Planned;
     }
     if (end != machine_policy::CleanEnd::None) {
-        Serial.printf("\n[machine] clean %s: %s %s\n", kPump[cleanChannel].who,
-                      cleanStepName(cleanStepIndex),
-                      end == machine_policy::CleanEnd::Reed ? "ended on its reed"
-                                                            : "ran its planned time");
-        cleanStepEnd(CLEAN_OUTCOME_NONE, now);
+        if (end == machine_policy::CleanEnd::Timeout) {
+            cleanFillTimedOut = true;
+            Serial.printf("\n[machine] clean %s: %s timed out after %lu ms without full reed — aborting cycle\n",
+                          kPump[cleanChannel].who, cleanStepName(cleanStepIndex),
+                          (unsigned long)elapsed);
+            cleanStepEnd(CLEAN_OUTCOME_FAULT, now);
+        } else {
+            Serial.printf("\n[machine] clean %s: %s %s\n", kPump[cleanChannel].who,
+                          cleanStepName(cleanStepIndex),
+                          end == machine_policy::CleanEnd::Reed ? "ended on its reed"
+                                                                : "ran its planned time");
+            cleanStepEnd(CLEAN_OUTCOME_NONE, now);
+        }
     }
 }
 
@@ -1033,6 +1091,7 @@ bool machineCleanBegin(uint8_t channel, uint8_t rounds, uint32_t stepPlannedMs) 
     cleanStepRunning    = false;
     cleanPumpOn         = false;
     cleanIoFaulted      = false;
+    cleanFillTimedOut   = false;
     cleanSettleAtMs     = 0;
     cleanEndAfterSettle = CLEAN_OUTCOME_NONE;
     if (refusal == CLEAN_OUTCOME_NONE && !cleanReadReeds()) refusal = CLEAN_OUTCOME_FAULT;
@@ -1229,6 +1288,7 @@ static bool airStepBegin(uint32_t now) {
         airParked(AIR_OUTCOME_FAULT);
         return false;
     }
+    tubeWearDisturb(ch);
     airPumpOn          = true;
     airStepPlannedMs   = airPlannedFor(airStepIndex);
     airStepStartMs     = now;
@@ -1276,6 +1336,7 @@ static void airService(uint32_t now) {
     }
     if (!airStepRunning) return;
     if (machineGasTripped()) { airStepEnd(AIR_OUTCOME_GAS, now); return; }
+    if (machineLeakTripped()) { airStepEnd(AIR_OUTCOME_FAULT, now); return; }
     const uint32_t elapsed = airStepElapsedNow(now);
     if (now - airLastReedMs >= machine_policy::kCleanReedPeriodMs) {
         airLastReedMs = now;
@@ -1548,7 +1609,7 @@ static void pourService(uint32_t now) {
                                  : machine_policy::Operation::DispenseB);
             if (!machine_policy::isPlanSafe(plan, machine_policy::SafetyContext{false}) ||
                 !applyOutputs(plan.valves) ||
-                !pumpDrive(pourChannel)) {
+                !pumpDrive(pourChannel, machine_policy::LevelMotion::Falling)) {
                 applyOutputs(0);
                 pour.reset();
                 Serial.printf("\n[machine] pour %s: the path could not be opened — parked\n",
@@ -1573,7 +1634,7 @@ static void pourService(uint32_t now) {
         }
         case machine_policy::PourAction::PumpOn:
             if (state != ST_POURING) { pour.reset(); return; }
-            if (!pumpDrive(pourChannel)) {
+            if (!pumpDrive(pourChannel, machine_policy::LevelMotion::Falling)) {
                 pour.reset();
                 pourClose("the pump would not start", machine_log::PourEnd::PumpFault);
                 return;
@@ -1662,6 +1723,10 @@ static void relayDrive(int pin, bool on) {
 static bool compressorRelaySet(bool on) {
     const bool was = compressorRelay;
     if (on) {
+        if (machineLeakTripped()) {
+            condenserFanOn = false;
+            return false;
+        }
         condenserFanOn = true;
         if (state != ST_SELFTEST && !applyOutputs(machineValvesOpen())) {
             condenserFanOn = false;
@@ -1682,10 +1747,10 @@ static bool compressorRelaySet(bool on) {
         compressorOnMs = millis();
         coilMinTenths  = tenths(cold.coilC(), cold.coilValid());
     } else if (!on && was) {
-        // Stood down for the valve drivers or the gas alarm, the policy has not yet left On.
+        // Stood down for the valve drivers, the gas alarm, or a sump leak, the policy has not yet left On.
         const uint8_t into = !pcba::expanders().initialized()
                                  ? static_cast<uint8_t>(machine_log::ColdTo::Fault)
-                             : machineGasTripped()
+                             : (machineGasTripped() || machineLeakTripped())
                                  ? static_cast<uint8_t>(machine_log::ColdTo::Off)
                                  : coldTo(cold.state());
         recorderNote(machine_log::Kind::Compressor, into, (millis() - compressorOnMs) / 1000, 0,
@@ -1702,9 +1767,10 @@ static void coldService(uint32_t now) {
     lastMs = now;
 
     // U15 holds relay #1 open on a gas trip with no firmware in the path.
-    // Firmware stands down as well, and the minimum off-time runs from here.
-    if (machineGasTripped()) {
-        if (compressorRelay) compressorRelaySet(false);
+    // Firmware stands down on both a gas trip and a latched sump leak, cutting
+    // compressor and condenser fan together, and starts minimum off-time from here.
+    if (machineGasTripped() || machineLeakTripped()) {
+        if (compressorRelay || condenserFanOn) compressorRelaySet(false);
         cold.reset(now);
         foamNoteDisturbance();
         return;
@@ -1985,7 +2051,7 @@ void machineThermal(MachineThermal &t) {
     t.refillRelay      = refillRelay;
     t.probeCount       = oneWireDeviceCount();
     t.holdRemainingMs  = cold.holdRemainingMs(millis());
-    if (machineIoReady() && !machineGasTripped()) {
+    if (machineIoReady() && !machineGasTripped() && !machineLeakTripped()) {
         if (machineStartupCoolingHeld()) {
             // Keep the last second on screen until the relay has actually closed.
             t.startupCoolingS = t.holdRemainingMs ? (t.holdRemainingMs + 999) / 1000 : 1;
@@ -2041,6 +2107,7 @@ void machineSimClear() {
     simReedsOn = false;
     machineSimLeakClear();
     machineSimFoamOff();
+    machineSimTubeWearOff();
 }
 
 bool machineRefillRetry() { return refill.clear(millis()); }
@@ -2250,6 +2317,7 @@ static uint32_t selfTestOnMs(uint8_t step) {
 // Drives step's load. False when the expanders would not take it or the pump
 // would not start; the load is parked either way.
 static bool selfTestDrive(uint8_t step) {
+    if (machineLeakTripped() || machineGasTripped()) return false;
     if (step < machine_policy::kValveCount) {
         const machine_policy::ValveMask v = machine_policy::valveBit(static_cast<machine_policy::Valve>(step));
         return applyOutputs(v);
@@ -2276,9 +2344,9 @@ static void selfTestEnd(const char *how) {
 
 static void selfTestService(uint32_t now) {
     if (state != ST_SELFTEST) return;
-    if (machineGasTripped()) {
+    if (machineGasTripped() || machineLeakTripped()) {
         if (selfTestOn) selfTestParkStep(selfTestStep);
-        selfTestEnd("stopped by the gas alarm");
+        selfTestEnd(machineGasTripped() ? "stopped by the gas alarm" : "stopped by sump leak");
         return;
     }
     char name[16];
@@ -2348,6 +2416,7 @@ static machine_policy::FoamHealth             foamHealth;
 static bool     leakSilenced    = false;
 static bool     leakFaultSeen   = false;
 static NoteGate leakFaultGate   = {};
+static machine_policy::LeakState leakLatchKept = machine_policy::LeakState::Unknown;
 static bool     simLeakOn       = false;
 static uint32_t simLeakRefHz    = 0;
 static uint32_t simLeakSenseHz  = 0;
@@ -2444,6 +2513,16 @@ static void unexplainedDisarm() {
 }
 
 static void leakShutdownActuators(uint32_t now) {
+    // Cut compressor & condenser fan immediately; neither may run during NOTICE_LEAK.
+    if (compressorRelay || condenserFanOn) {
+        compressorRelaySet(false);
+    } else {
+        relayDrive(PIN_RELAY_COMPRESSOR, false);
+        condenserFanOn = false;
+    }
+    cold.reset(now);
+    foamNoteDisturbance();
+
     // Cut refill pump & V-K first, then halt any active liquid operation immediately.
     if (refillRelay) {
         relayDrive(PIN_RELAY_REFILL, false);
@@ -2467,6 +2546,8 @@ static void leakShutdownActuators(uint32_t now) {
         selfTestEnd("stopped by sump leak");
     } else if (state == ST_PUMPING) {
         endPumping(PRIME_REFUSED);
+    } else if (state == ST_RECIRC) {
+        recircAbortImmediate(now);
     }
     pumpPark(0);
     pumpPark(1);
@@ -2503,10 +2584,16 @@ static void leakService(uint32_t now) {
         if (nowTripped && (!wasTripped || curState != prevState)) {
             leakSilenced = false;
             const bool deep = curState == machine_policy::LeakState::DeepFlood;
-            Serial.printf("\n[machine] %s — closing V-K and parking all valves/pumps (ref=%lu Hz, sense=%lu Hz, ratio=%.3f)\n",
+            Serial.printf("\n[machine] %s — shutting down compressor/fan, closing V-K and parking all valves/pumps (ref=%lu Hz, sense=%lu Hz, ratio=%.3f)\n",
                           deep ? "SUMP DEEP FLOOD DETECTED" : "SUMP LEAK DETECTED",
                           (unsigned long)refHz, (unsigned long)senseHz, leakMonitor.ratio());
             leakShutdownActuators(now);
+            // Persist real hardware leak latch immediately before alarm loops so a
+            // power cycle before silencing cannot clear NOTICE_LEAK.
+            if (!simLeakOn && curState != leakLatchKept) {
+                leakLatchKept = curState;
+                leakLatchSave(leakLatchKept);
+            }
             recorderNote(machine_log::Kind::Leak,
                          static_cast<uint8_t>(deep ? machine_log::LeakLogDetail::DeepFloodTrip
                                                    : machine_log::LeakLogDetail::SumpTrip),
@@ -2551,6 +2638,8 @@ void machinePersistService(bool mayWrite) {
         refillLeakLockSave(unexplainedRefill.locked());
         unexplainedRefill.markSaved();
     }
+
+    tubeCarePersist();
 }
 
 void machineProtection(MachineProtection &out) {
@@ -2603,6 +2692,10 @@ bool machineLeakClear(bool force) {
     if (!leakMonitor.clear(force)) {
         soundPlay(SND_REFUSE);
         return false;
+    }
+    if (leakLatchKept != machine_policy::LeakState::Unknown) {
+        leakLatchKept = machine_policy::LeakState::Unknown;
+        leakLatchSave(leakLatchKept);
     }
     leakSilenced = false;
     if (soundPlaying() == SND_ALARM && !gasTrip) soundStop();
@@ -2718,6 +2811,360 @@ void machineSimFoamOff() {
     foamStatusSeen = foamHealth.status();
 }
 
+// ── Peristaltic tube care & reed-to-reed wear watch ───────────────────────
+enum class RecircPhase : uint8_t {
+    Idle = 0,
+    ValveLead,
+    Pumping,
+    ValveSettle,
+};
+
+static machine_policy::TubeCare       tubeCare;
+static machine_policy::TubeWearWatch  tubeWear[machine_policy::kTubeCareChannels];
+static machine_policy::TubeWearStatus tubeWearStatusSeen[machine_policy::kTubeCareChannels] = {
+    machine_policy::TubeWearStatus::Calibrating,
+    machine_policy::TubeWearStatus::Calibrating,
+};
+static bool                           simTubeWearOn = false;
+static machine_policy::TubeWearSnapshot tubeWearBackup[machine_policy::kTubeCareChannels];
+
+static uint32_t    tubeClockBaseS   = 0;
+static uint32_t    tubeClockBaseMs  = 0;
+static uint32_t    tubeClockPollMs  = 0;
+static RecircPhase recircPhase      = RecircPhase::Idle;
+static uint8_t     recircChannel    = 0;
+static uint32_t    recircPhaseMs    = 0;
+static uint32_t    recircPulseMs    = 0;
+static bool        recircIoFaulted  = false;
+static bool        recircManual     = false;
+
+static const uint32_t kTubeClockPollMs = 60000UL;
+
+static uint32_t tubeClockNow(uint32_t now) {
+    if (tubeClockBaseS == 0) return 0;
+    return tubeClockBaseS + (now - tubeClockBaseMs) / 1000UL;
+}
+
+static void tubeSyncClockInternal(uint32_t clockS, uint32_t now) {
+    if (clockS == 0) return;
+    tubeClockBaseS  = clockS;
+    tubeClockBaseMs = now;
+    tubeCare.syncClock(clockS);
+}
+
+void machineTubeSyncClock(uint32_t clockS) {
+    tubeSyncClockInternal(clockS, millis());
+}
+
+static void tubeCareNoteActivity(uint8_t channel) {
+    tubeCare.noteActivity(channel & 1, tubeClockNow(millis()));
+}
+
+static void tubeWearLogTransition(uint8_t ch, machine_policy::TubeWearStatus next) {
+    if (next == tubeWearStatusSeen[ch]) return;
+    const machine_policy::TubeWearStatus prev = tubeWearStatusSeen[ch];
+    tubeWearStatusSeen[ch] = next;
+    if (simTubeWearOn) return;
+    machine_log::TubeCareLogDetail detail = machine_log::TubeCareLogDetail::Calibrated;
+    if (next == machine_policy::TubeWearStatus::Worn) {
+        detail = machine_log::TubeCareLogDetail::Worn;
+        Serial.printf("\n[machine] tube %s: WEAR WARNING — reed span %lu ms vs %lu ms baseline (%.2fx, >25%% slower)\n",
+                      kPump[ch].who,
+                      (unsigned long)tubeWear[ch].smoothedMs(),
+                      (unsigned long)tubeWear[ch].baselineMs(),
+                      tubeWear[ch].ratio());
+    } else if (next == machine_policy::TubeWearStatus::Healthy &&
+               prev == machine_policy::TubeWearStatus::Worn) {
+        detail = machine_log::TubeCareLogDetail::Recovered;
+    } else if (next == machine_policy::TubeWearStatus::Healthy) {
+        detail = machine_log::TubeCareLogDetail::Calibrated;
+        Serial.printf("\n[machine] tube %s: baseline calibrated at %lu ms (%u spans)\n",
+                      kPump[ch].who,
+                      (unsigned long)tubeWear[ch].baselineMs(),
+                      (unsigned)tubeWear[ch].sampleCount());
+    } else {
+        return;
+    }
+    recorderNote(machine_log::Kind::TubeCare,
+                 machine_log::detailOf(ch, static_cast<uint8_t>(detail)),
+                 tubeWear[ch].smoothedMs(),
+                 tubeWear[ch].baselineMs(),
+                 static_cast<int16_t>(tubeWear[ch].ratioX100()));
+}
+
+static void tubeWearFlush(uint8_t channel, uint32_t now) {
+    const uint8_t ch = channel & 1;
+    if (!pumpAttached[ch] || pumpWearDir[ch] == machine_policy::LevelMotion::Still) return;
+    const uint32_t dt = now - pumpWearStartMs[ch];
+    pumpWearStartMs[ch] = now;
+    if (dt > 0 && !simTubeWearOn) {
+        tubeWear[ch].addPumpOnMs(dt, pumpWearDir[ch]);
+    }
+}
+
+static void tubeWearObserve(uint8_t channel, uint8_t closedMask, machine_policy::LevelMotion dir) {
+    const uint8_t ch = channel & 1;
+    if (simTubeWearOn) return;
+    if (tubeWear[ch].observeReeds(closedMask, dir)) {
+        tubeWearLogTransition(ch, tubeWear[ch].status());
+    }
+}
+
+static void tubeWearOnReeds(uint8_t channel, uint8_t closedMask, uint32_t now) {
+    const uint8_t ch = channel & 1;
+    tubeWearFlush(ch, now);
+    const machine_policy::LevelMotion dir = levelMotionFor(ch);
+    const bool trackDir =
+        (state == ST_POURING && pourChannel == ch) ||
+        (state == ST_PUMPING && hold == HOLD_PRIME && channelNow == ch && !primeIoFaulted) ||
+        (state == ST_CLEANING && cleanChannel == ch &&
+         (dir == machine_policy::LevelMotion::Rising ||
+          dir == machine_policy::LevelMotion::Falling));
+    if (trackDir) {
+        tubeWearObserve(ch, closedMask, dir);
+    }
+}
+
+static void tubeCarePersist() {
+    if (simTubeWearOn) return;
+    if (!tubeCare.dirty() && !tubeWear[0].dirty() && !tubeWear[1].dirty()) return;
+    machine_policy::TubeCareSnapshot snap;
+    for (uint8_t ch = 0; ch < machine_policy::kTubeCareChannels; ++ch) {
+        tubeCare.snapshotChannel(ch, snap.recirc[ch]);
+        tubeWear[ch].snapshot(snap.wear[ch]);
+    }
+    tubeCareStoreSave(snap);
+    tubeCare.markSaved();
+    tubeWear[0].markSaved();
+    tubeWear[1].markSaved();
+}
+
+static void tubeWearDisturb(uint8_t channel) {
+    const uint8_t ch = channel & 1;
+    if (!simTubeWearOn) tubeWear[ch].onDisturbance();
+}
+
+static void recircBeforeFaultPark() {
+    if (state != ST_RECIRC) return;
+    recircIoFaulted = true;
+    pumpPark(recircChannel);
+}
+
+static void recircAbortImmediate(uint32_t now) {
+    (void)now;
+    if (state != ST_RECIRC) return;
+    pumpPark(recircChannel);
+    if (recircIoFaulted || !pcba::expanders().initialized()) {
+        if (!pcba::expanders().outputsKnownParked()) pcba::expanders().parkAll();
+    } else if (!applyOutputs(0)) {
+        pcba::expanders().parkAll();
+    }
+    recircPhase     = RecircPhase::Idle;
+    recircIoFaulted = false;
+    recircManual    = false;
+    led(PIN_LED_ACT, false);
+    state = ST_IDLE;
+}
+
+static void recircStopRequest(uint32_t now) {
+    if (state != ST_RECIRC) return;
+    if (recircPhase == RecircPhase::Pumping) {
+        pumpPark(recircChannel);
+        recircPhase   = RecircPhase::ValveSettle;
+        recircPhaseMs = now;
+        recircManual  = false;
+        return;
+    }
+    recircAbortImmediate(now);
+}
+
+static bool recircSafeToStart(bool manual) {
+    if (state != ST_IDLE) return false;
+    if (!pcba::expanders().initialized()) return false;
+    if (machineGasTripped() || machineLeakTripped() || machineRefillLeakLocked()) return false;
+    if (movingNow()) return false;
+    if (!manual && (sweep.owed() || refill.owed())) return false;
+    return true;
+}
+
+static bool recircStart(uint8_t channel, uint32_t now, bool manual) {
+    if (channel >= machine_policy::kTubeCareChannels) return false;
+    if (!recircSafeToStart(manual)) return false;
+
+    const machine_policy::ActuatorPlan plan =
+        machine_policy::canonicalPlan(machine_policy::recircOperation(channel));
+    if (!machine_policy::isPlanSafe(plan, machine_policy::SafetyContext{false}) ||
+        !applyOutputs(plan.valves)) {
+        if (!pcba::expanders().outputsKnownParked()) pcba::expanders().parkAll();
+        return false;
+    }
+
+    recircChannel   = channel;
+    recircPulseMs   = tubeCare.nextPulseMs(channel);
+    recircPhase     = RecircPhase::ValveLead;
+    recircPhaseMs   = now;
+    recircIoFaulted = false;
+    recircManual    = manual;
+    state           = ST_RECIRC;
+    led(PIN_LED_ACT, true);
+    char names[24];
+    Serial.printf("\n[machine] tube %s: %s recirc jog — valves %s open, %lu ms pulse\n",
+                  kPump[channel].who, manual ? "manual" : "48h idle",
+                  valveNames(plan.valves, names, sizeof(names)),
+                  (unsigned long)recircPulseMs);
+    return true;
+}
+
+static void tubeCareService(uint32_t now) {
+    tubeCare.tick(now);
+
+    if (state == ST_IDLE && now - tubeClockPollMs >= kTubeClockPollMs) {
+        tubeClockPollMs = now;
+        const uint32_t clk = rtcClock();
+        if (clk != 0) tubeSyncClockInternal(clk, now);
+    }
+
+    if (state == ST_RECIRC) {
+        if (recircIoFaulted || machineGasTripped() || machineLeakTripped() ||
+            !pcba::expanders().initialized()) {
+            recircAbortImmediate(now);
+            return;
+        }
+        switch (recircPhase) {
+            case RecircPhase::ValveLead:
+                if (now - recircPhaseMs < machine_policy::kTubeCareValveLeadMs) return;
+                if (!pumpDrive(recircChannel)) {
+                    recircAbortImmediate(now);
+                    return;
+                }
+                recircPhase   = RecircPhase::Pumping;
+                recircPhaseMs = now;
+                return;
+
+            case RecircPhase::Pumping:
+                if (now - recircPhaseMs < recircPulseMs) return;
+                pumpPark(recircChannel);
+                recircPhase   = RecircPhase::ValveSettle;
+                recircPhaseMs = now;
+                return;
+
+            case RecircPhase::ValveSettle: {
+                if (now - recircPhaseMs < machine_policy::kTubeCareValveSettleMs) return;
+                const uint8_t ch = recircChannel;
+                const bool closed = applyOutputs(0);
+                if (!closed) pcba::expanders().parkAll();
+                recircPhase     = RecircPhase::Idle;
+                recircIoFaulted = false;
+                recircManual    = false;
+                led(PIN_LED_ACT, false);
+                state = ST_IDLE;
+                const uint32_t ranMs = tubeCare.completeJog(ch, tubeClockNow(now));
+                Serial.printf("\n[machine] tube %s: recirc jog done (%lu ms, #%lu, next %lu ms)\n",
+                              kPump[ch].who, (unsigned long)ranMs,
+                              (unsigned long)tubeCare.jogCount(ch),
+                              (unsigned long)tubeCare.nextPulseMs(ch));
+                recorderNote(machine_log::Kind::TubeCare,
+                             machine_log::detailOf(ch, static_cast<uint8_t>(machine_log::TubeCareLogDetail::Jog)),
+                             ranMs, tubeCare.jogCount(ch));
+                return;
+            }
+
+            case RecircPhase::Idle:
+                recircAbortImmediate(now);
+                return;
+        }
+        return;
+    }
+
+    if (!recircSafeToStart(false)) return;
+    const int8_t dueCh = tubeCare.nextDueChannel();
+    if (dueCh >= 0) {
+        recircStart(static_cast<uint8_t>(dueCh), now, false);
+    }
+}
+
+bool machineTubeJogBegin(uint8_t channel) {
+    if (!recircStart(channel, millis(), true)) {
+        soundPlay(SND_REFUSE);
+        return false;
+    }
+    return true;
+}
+
+void machineTubeCare(MachineTubeCare &out) {
+    out = {};
+    out.jogRunning = state == ST_RECIRC;
+    out.jogChannel = recircChannel;
+    for (uint8_t ch = 0; ch < machine_policy::kTubeCareChannels; ++ch) {
+        MachineTubeChannel &c = out.channel[ch];
+        c.idleMs             = tubeCare.idleMs(ch);
+        c.nextPulseMs        = tubeCare.nextPulseMs(ch);
+        c.jogIndex           = tubeCare.jogIndex(ch);
+        c.jogCount           = tubeCare.jogCount(ch);
+        c.lastActivityClockS = tubeCare.lastActivityClockS(ch);
+        c.wearStatus         = static_cast<uint8_t>(tubeWear[ch].status());
+        c.wearWarning        = tubeWear[ch].worn();
+        c.wearSimulated      = simTubeWearOn;
+        c.baselineMs         = tubeWear[ch].baselineMs();
+        c.smoothedMs         = tubeWear[ch].smoothedMs();
+        c.lastSpanMs         = tubeWear[ch].lastSpanMs();
+        c.ratioX100          = tubeWear[ch].ratioX100();
+        c.sampleCount        = tubeWear[ch].sampleCount();
+        c.slowStreak         = tubeWear[ch].slowStreak();
+        c.anchorReed         = tubeWear[ch].anchorReed();
+        c.accumPumpMs        = tubeWear[ch].accumPumpMs();
+        const bool reedEmpty = reedCacheValid && ((reedMaskFor(ch) & machine_policy::kReservoirReedEmpty) != 0);
+        const bool levelEmpty = reservoirLevel[ch].known() && reservoirLevel[ch].segments() == 0;
+        c.reservoirEmpty     = reedEmpty || levelEmpty;
+    }
+}
+
+bool machineTubeWearWarning(uint8_t channel) {
+    return channel < machine_policy::kTubeCareChannels && tubeWear[channel].worn();
+}
+
+bool machineTubeWearAnyWarning() {
+    return tubeWear[0].worn() || tubeWear[1].worn();
+}
+
+void machineTubeWearReset(uint8_t channel) {
+    if (channel >= machine_policy::kTubeCareChannels) return;
+    if (simTubeWearOn) machineSimTubeWearOff();
+    tubeWear[channel].reset();
+    tubeWearStatusSeen[channel] = tubeWear[channel].status();
+    recorderNote(machine_log::Kind::TubeCare,
+                 machine_log::detailOf(channel, static_cast<uint8_t>(machine_log::TubeCareLogDetail::Reset)),
+                 0, 0);
+    Serial.printf("\n[machine] tube %s: wear baseline reset — calibrating over next %u reed spans\n",
+                  kPump[channel].who, (unsigned)machine_policy::kTubeWearBaselineSamples);
+}
+
+const char *machineTubeWearStatusName(uint8_t status) {
+    return machine_policy::tubeWearStatusName(static_cast<machine_policy::TubeWearStatus>(status));
+}
+
+bool machineSimTubeWearSpan(uint8_t channel, uint32_t spanMs) {
+    if (channel >= machine_policy::kTubeCareChannels) return false;
+    if (!simTubeWearOn) {
+        for (uint8_t ch = 0; ch < machine_policy::kTubeCareChannels; ++ch) {
+            tubeWear[ch].snapshot(tubeWearBackup[ch]);
+        }
+        simTubeWearOn = true;
+    }
+    const bool ok = tubeWear[channel].recordSpan(spanMs);
+    if (ok) tubeWearStatusSeen[channel] = tubeWear[channel].status();
+    return ok;
+}
+
+void machineSimTubeWearOff() {
+    if (!simTubeWearOn) return;
+    simTubeWearOn = false;
+    for (uint8_t ch = 0; ch < machine_policy::kTubeCareChannels; ++ch) {
+        tubeWear[ch].load(tubeWearBackup[ch]);
+        tubeWearStatusSeen[ch] = tubeWear[ch].status();
+    }
+}
+
 // ── Setup and service ─────────────────────────────────────────────────────
 void machineBegin() {
     soundBegin(PIN_BUZZ);   // the coil is parked before anything else runs
@@ -2775,11 +3222,45 @@ void machineBegin() {
         simFoamOn = false;
     }
     leakMonitor.reset();
+    leakLatchKept = leakLatchLoad();
+    if (leakLatchKept == machine_policy::LeakState::Leak ||
+        leakLatchKept == machine_policy::LeakState::DeepFlood) {
+        leakMonitor.restoreLatch(leakLatchKept);
+        Serial.printf("\n[machine] persisted %s latch restored from NVS — outputs inhibited until dry and cleared\n",
+                      leakMonitor.stateName());
+    } else {
+        leakLatchKept = machine_policy::LeakState::Unknown;
+    }
     leakSilenced  = false;
     leakFaultSeen = false;
     leakFaultGate = {};
     simLeakOn     = false;
     leakSensorBegin();
+    {
+        const uint32_t bootNow = millis();
+        tubeCare.reset(bootNow);
+        machine_policy::TubeCareSnapshot tcSnap;
+        tubeCareStoreLoad(tcSnap);
+        for (uint8_t ch = 0; ch < machine_policy::kTubeCareChannels; ++ch) {
+            tubeCare.loadChannel(ch, tcSnap.recirc[ch]);
+            tubeWear[ch].load(tcSnap.wear[ch]);
+            tubeWearStatusSeen[ch] = tubeWear[ch].status();
+            pumpWearDir[ch]        = machine_policy::LevelMotion::Still;
+            pumpWearStartMs[ch]    = bootNow;
+        }
+        simTubeWearOn   = false;
+        tubeClockBaseS  = 0;
+        tubeClockBaseMs = bootNow;
+        tubeClockPollMs = bootNow;
+        recircPhase     = RecircPhase::Idle;
+        recircChannel   = 0;
+        recircPhaseMs   = 0;
+        recircPulseMs   = 0;
+        recircIoFaulted = false;
+        recircManual    = false;
+        const uint32_t clk = rtcClock();
+        if (clk != 0) tubeSyncClockInternal(clk, bootNow);
+    }
     // A bench's hold is the bench's to renew: a board that restarts starts with none.
     noticeHoldKinds = 0;
     compressorRelay = false;
@@ -2805,6 +3286,7 @@ void machineBegin() {
     cleanStepRunning = false;
     cleanPumpOn      = false;
     cleanIoFaulted   = false;
+    cleanFillTimedOut = false;
     cleanSettleAtMs  = 0;
     cleanOutcome     = CLEAN_OUTCOME_NONE;
     cleanReeds       = 0xFF;
@@ -2872,6 +3354,7 @@ void machineService() {
     coldService(now);
     refillService(now);
     reedIdleService(now);
+    tubeCareService(now);
     ioService(now);
     if (state != ST_PUMPING) return;
     // A cold-loop valve/fan write can discover a fault later in this pass.
@@ -2924,7 +3407,8 @@ static bool claimPump(uint8_t channel, PumpHold why, uint32_t requestedMs = 0,
         if (!machine_policy::isPlanSafe(plan, machine_policy::SafetyContext{false}) ||
             !applyOutputs(plan.valves)) return false;
     }
-    if (!pumpDrive(channel)) {
+    if (!pumpDrive(channel, why == HOLD_PRIME ? machine_policy::LevelMotion::Falling
+                                              : machine_policy::LevelMotion::Still)) {
         // A failed motor attachment must leave the wet path valve-locked.
         if (why == HOLD_PRIME && !applyOutputs(0)) pcba::expanders().parkAll();
         return false;
@@ -3104,6 +3588,7 @@ void machineStop() {
         pourClose("stopped on request", machine_log::PourEnd::Stopped);
     }
     else if (state == ST_REFILLING) refillStop("stopped on request", machine_log::RefillEnd::Stopped, millis());
+    else if (state == ST_RECIRC)   recircStopRequest(millis());
     else                           endPumping(PRIME_STOPPED);
 }
 
@@ -3117,6 +3602,7 @@ const char  *machineStateName() {
         case ST_SELFTEST: return "self-test";
         case ST_REFILLING: return "refilling";
         case ST_POURING:  return "pouring";
+        case ST_RECIRC:   return "recirculating";
         default:          return "idle";
     }
 }
@@ -3127,6 +3613,7 @@ uint8_t      machinePumpChannel()   {
         case ST_CLEANING: return cleanChannel;
         case ST_AIRING:   return airStepChannelNow();
         case ST_POURING:  return pourChannel;
+        case ST_RECIRC:   return recircChannel;
         default:          return channelNow;
     }
 }

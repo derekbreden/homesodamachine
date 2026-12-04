@@ -13,6 +13,7 @@
 #include "machine_policy.h"
 #include "onewire.h"
 #include "refill_policy.h"
+#include "tube_care_policy.h"
 #include "pins.h"
 #include "recorder.h"
 #include "rtc.h"
@@ -135,6 +136,7 @@ void setup() {
     // good — a machine that guessed the hour would go quiet at the wrong one.
     rtcBegin();
     soundSetClock(rtcHour);
+    machineTubeSyncClock(rtcClock());
     {
         char when[48];
         rtcStamp(when, sizeof(when));
@@ -164,7 +166,7 @@ void setup() {
     // sounds, so it says the main board reached the end of setup() and nothing
     // else — which on a line is how a unit is heard coming up without being
     // watched, and in a kitchen is just the machine saying hello.
-    soundPlay(machineIoReady() ? SND_WELCOME : SND_FAULT);
+    soundPlay(machineLeakTripped() ? SND_ALARM : machineIoReady() ? SND_WELCOME : SND_FAULT);
 
     // From here a loop that stops turning restarts the board. Every load is parked by a
     // boot, so a hang costs seconds with whatever was energised left on, and not the hours
@@ -501,6 +503,8 @@ static void help() {
     Serial.println("                    HSM-0589 sump leak stick (SIG-13 IO23/IO27) status & bench simulation");
     Serial.println("  foam [status|reset|sim <cycle <C/hr> [off_s]|healthy|degraded|off>]");
     Serial.println("                    passive cold-core idle warm-up foam health watch");
+    Serial.println("  tube [status|jog <a|b>|wear reset <a|b|all>|sim <span <a|b> <ms>|off>]");
+    Serial.println("                    48h idle closed-loop recirculation jog & reed-to-reed tube wear watch");
     Serial.println("  sweep             whether the carbonator owes a sweep of its air, and how far one has got");
     Serial.println("  sweep owe         the tank was drained and opened: hold its first fill until the lever at");
     Serial.println("                    the faucet has let CO2 carry the air out; drops any refill that is owed");
@@ -705,6 +709,31 @@ static void status() {
         if (p.foamSimulated) Serial.print(" [SIM]");
         Serial.println();
     }
+    {
+        MachineTubeCare tc;
+        machineTubeCare(tc);
+        for (uint8_t ch = 0; ch < 2; ++ch) {
+            const MachineTubeChannel &c = tc.channel[ch];
+            Serial.printf("  tube %s   idle %luh%02lum, jogs=%lu (next %lu ms), wear=%s",
+                          machinePumpName(ch),
+                          (unsigned long)(c.idleMs / 3600000UL),
+                          (unsigned long)((c.idleMs / 60000UL) % 60UL),
+                          (unsigned long)c.jogCount,
+                          (unsigned long)c.nextPulseMs,
+                          machineTubeWearStatusName(c.wearStatus));
+            if (c.sampleCount > 0) {
+                Serial.printf(" (%u spans, cur %lu ms, base %lu ms, %u.%02ux)",
+                              (unsigned)c.sampleCount,
+                              (unsigned long)c.smoothedMs,
+                              (unsigned long)c.baselineMs,
+                              (unsigned)(c.ratioX100 / 100u),
+                              (unsigned)(c.ratioX100 % 100u));
+            }
+            if (c.wearWarning) Serial.print(" [WEAR WARNING >25%]");
+            if (c.wearSimulated) Serial.print(" [SIM]");
+            Serial.println();
+        }
+    }
     noticeReport();
 
     char when[48];
@@ -817,7 +846,9 @@ static void cmdRtc(const String &line) {
             Serial.println("\nusage: rtc set <YYYY-MM-DD> <HH:MM:SS>");
             return;
         }
-        Serial.println(rtcSet(y, mo, d, h, mi, se)
+        const bool setOk = rtcSet(y, mo, d, h, mi, se);
+        if (setOk) machineTubeSyncClock(rtcClock());
+        Serial.println(setOk
                        ? "\nset — OSF cleared, EOSC cleared so it runs on BT1"
                        : "\nrefused — out of range, or the RTC did not answer");
     }
@@ -1485,6 +1516,122 @@ static void cmdFoam(const String &line) {
     Serial.println("\nusage: foam [status|reset|sim <cycle <C/hr> [off_s]|healthy|degraded|off>]");
 }
 
+static void printTubeStatus() {
+    MachineTubeCare tc;
+    machineTubeCare(tc);
+    Serial.printf("\n[tube] jog=%s%s\n",
+                  tc.jogRunning ? "running ch " : "idle",
+                  tc.jogRunning ? machinePumpName(tc.jogChannel) : "");
+    for (uint8_t ch = 0; ch < 2; ++ch) {
+        const MachineTubeChannel &c = tc.channel[ch];
+        Serial.printf("       %s: idle=%luh%02lum/%luh, jogs=%lu (idx=%u, next=%lu ms), res=%s\n",
+                      machinePumpName(ch),
+                      (unsigned long)(c.idleMs / 3600000UL),
+                      (unsigned long)((c.idleMs / 60000UL) % 60UL),
+                      (unsigned long)(machine_policy::kTubeCareIdlePeriodS / 3600UL),
+                      (unsigned long)c.jogCount,
+                      (unsigned)c.jogIndex,
+                      (unsigned long)c.nextPulseMs,
+                      c.reservoirEmpty ? "empty" : "ok/unknown");
+        Serial.printf("          wear=%s%s%s, spans=%u, base=%lu ms, cur=%lu ms, last=%lu ms, ratio=%u.%02ux, streak=%u\n",
+                      machineTubeWearStatusName(c.wearStatus),
+                      c.wearWarning ? " [WARN >25%]" : "",
+                      c.wearSimulated ? " [SIM]" : "",
+                      (unsigned)c.sampleCount,
+                      (unsigned long)c.baselineMs,
+                      (unsigned long)c.smoothedMs,
+                      (unsigned long)c.lastSpanMs,
+                      (unsigned)(c.ratioX100 / 100u),
+                      (unsigned)(c.ratioX100 % 100u),
+                      (unsigned)c.slowStreak);
+    }
+}
+
+static void cmdTube(const String &line) {
+    String rest = line.length() > 4 ? line.substring(4) : String("");
+    rest.trim();
+    if (!rest.length() || rest == "status") {
+        printTubeStatus();
+        return;
+    }
+    if (rest.startsWith("jog")) {
+        String arg = rest.substring(3);
+        arg.trim();
+        if (!arg.length()) {
+            Serial.println("\nusage: tube jog <a|b>");
+            return;
+        }
+        const char which = arg[0] | 0x20;
+        if (which != 'a' && which != 'b') {
+            Serial.println("\nusage: tube jog <a|b>");
+            return;
+        }
+        const uint8_t ch = which == 'a' ? PUMP_CHANNEL_A : PUMP_CHANNEL_B;
+        if (!machineTubeJogBegin(ch)) {
+            Serial.printf("\n[tube] jog %s refused — state=%s%s%s\n",
+                          machinePumpName(ch), machineStateName(),
+                          machineLeakTripped() ? ", leak latched" : "",
+                          machineIoReady() ? "" : ", expanders unverified");
+        }
+        return;
+    }
+    if (rest.startsWith("wear reset")) {
+        String arg = rest.substring(10);
+        arg.trim();
+        if (arg == "a" || arg == "A") {
+            machineTubeWearReset(PUMP_CHANNEL_A);
+            printTubeStatus();
+            return;
+        }
+        if (arg == "b" || arg == "B") {
+            machineTubeWearReset(PUMP_CHANNEL_B);
+            printTubeStatus();
+            return;
+        }
+        if (arg == "all") {
+            machineTubeWearReset(PUMP_CHANNEL_A);
+            machineTubeWearReset(PUMP_CHANNEL_B);
+            printTubeStatus();
+            return;
+        }
+        Serial.println("\nusage: tube wear reset <a|b|all>");
+        return;
+    }
+    if (rest.startsWith("sim")) {
+        String sub = rest.substring(3);
+        sub.trim();
+        if (sub == "off") {
+            machineSimTubeWearOff();
+            Serial.println("\n[tube] wear simulation off — restored live state");
+            printTubeStatus();
+            return;
+        }
+        if (sub.startsWith("span ")) {
+            String tail = sub.substring(5);
+            tail.trim();
+            char chChar = 0;
+            unsigned long ms = 0;
+            if (sscanf(tail.c_str(), "%c %lu", &chChar, &ms) == 2) {
+                const char which = chChar | 0x20;
+                if (which == 'a' || which == 'b') {
+                    const uint8_t ch = which == 'a' ? PUMP_CHANNEL_A : PUMP_CHANNEL_B;
+                    if (machineSimTubeWearSpan(ch, (uint32_t)ms)) {
+                        printTubeStatus();
+                        return;
+                    }
+                    Serial.printf("\n[tube] span refused — must be %lu..%lu ms\n",
+                                  (unsigned long)machine_policy::kTubeWearMinSpanMs,
+                                  (unsigned long)machine_policy::kTubeWearMaxSpanMs);
+                    return;
+                }
+            }
+        }
+        Serial.println("\nusage: tube sim <span <a|b> <ms>|off>");
+        return;
+    }
+    Serial.println("\nusage: tube [status|jog <a|b>|wear reset <a|b|all>|sim <span <a|b> <ms>|off>]");
+}
+
 static void console(const String &line) {
     if (line == "help")        { help(); return; }
     if (line == "status")      { status(); return; }
@@ -1493,6 +1640,7 @@ static void console(const String &line) {
     if (line == "notice" || line.startsWith("notice ")) { cmdNotice(line); return; }
     if (line == "leak" || line.startsWith("leak "))     { cmdLeak(line); return; }
     if (line == "foam" || line.startsWith("foam "))     { cmdFoam(line); return; }
+    if (line == "tube" || line.startsWith("tube "))     { cmdTube(line); return; }
     if (line == "refill" || line == "refill status") {
         MachineThermal t;
         machineThermal(t);

@@ -13,6 +13,7 @@
 #include "machine_log.h"
 #include "foam_health_policy.h"
 #include "leak_policy.h"
+#include "tube_care_policy.h"
 #include "sound_policy.h"
 #include "sound.h"
 
@@ -77,6 +78,17 @@ bool     refillLeakLockInFlash = false;
 // What foam_store keeps in flash.
 machine_policy::FoamSnapshot foamInFlash;
 uint32_t foamWrites = 0;
+
+// What leak_store keeps in flash.
+machine_policy::LeakState leakLatchInFlash = machine_policy::LeakState::Unknown;
+uint32_t leakLatchWrites = 0;
+
+// What tube_care_store keeps in flash.
+machine_policy::TubeCareSnapshot tubeCareInFlash;
+uint32_t tubeCareWrites = 0;
+
+// Optional host DS3231 clock seconds (0 = unset).
+uint32_t clockS = 0;
 
 // What the sump leak stick PCNT driver answers on the host.
 bool     leakSensorEnabled = false;
@@ -235,6 +247,24 @@ void foamStoreSave(const machine_policy::FoamSnapshot &snap) {
     host::foamInFlash = snap;
     host::foamWrites++;
 }
+
+machine_policy::LeakState leakLatchLoad() {
+    return host::flashForgets ? machine_policy::LeakState::Unknown : host::leakLatchInFlash;
+}
+void leakLatchSave(machine_policy::LeakState state) {
+    host::leakLatchInFlash = state;
+    host::leakLatchWrites++;
+}
+
+void tubeCareStoreLoad(machine_policy::TubeCareSnapshot &out) {
+    out = host::flashForgets ? machine_policy::TubeCareSnapshot() : host::tubeCareInFlash;
+}
+void tubeCareStoreSave(const machine_policy::TubeCareSnapshot &snap) {
+    host::tubeCareInFlash = snap;
+    host::tubeCareWrites++;
+}
+
+uint32_t rtcClock() { return host::clockS; }
 
 void leakSensorBegin() { host::leakLastSampleMs = host::now; }
 bool leakSensorReady() { return host::leakSensorEnabled; }

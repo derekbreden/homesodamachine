@@ -391,7 +391,9 @@ void linkFillCloudTelemetry(CloudTelemetryPayload &t) {
                       | (idleAsleep()          ? CLOUD_TEL_F_IDLE_ASLEEP   : 0)
                       | (machineFoamDegraded() ? CLOUD_TEL_F_FOAM_DEGRADED : 0)
                       | ((machineLeakTripped() || machineRefillLeakLocked())
-                             ? CLOUD_TEL_F_LEAK_FAULT : 0);
+                             ? CLOUD_TEL_F_LEAK_FAULT : 0)
+                      | (machineTubeWearWarning(0) ? CLOUD_TEL_F_TUBE_WEAR_A : 0)
+                      | (machineTubeWearWarning(1) ? CLOUD_TEL_F_TUBE_WEAR_B : 0);
 }
 
 void linkFillProtection(ProtectionPayload &p) {

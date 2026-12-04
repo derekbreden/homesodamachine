@@ -433,6 +433,11 @@ void fresh() {
     host::refillSpentInFlash = 0;
     host::refillOwedWrites   = 0;
     host::refillSpentWrites  = 0;
+    host::leakLatchInFlash   = machine_policy::LeakState::Unknown;
+    host::leakLatchWrites    = 0;
+    host::tubeCareInFlash    = machine_policy::TubeCareSnapshot();
+    host::tubeCareWrites     = 0;
+    host::clockS             = 0;
     host::flashForgets       = false;
     host::busMs             = 1;   // a bus that takes time, as the board's does
     host::gasMv             = 0;

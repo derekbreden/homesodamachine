@@ -113,37 +113,67 @@ void beginCleanWaterFill(uint8_t channel) {
     expectCleanPump(channel, CLEAN_STEP_WATER_FILL, valves);
 }
 
-void test_clean_water_fill_pumps_both_channels_until_full_or_deadline_then_flushes() {
+void test_clean_water_fill_pumps_both_channels_until_full_then_flushes() {
     for (uint8_t channel = 0; channel < 2; ++channel) {
-        for (uint8_t full = 0; full < 2; ++full) {
-            beginCleanWaterFill(channel);
-            const uint16_t fillValves = machineValvesOpen();
-            if (full) {
-                host::bus.at(channel == 0 ? pcba::MCP_RESERVOIR_A : pcba::MCP_RESERVOIR_B,
-                             host::kGpioB) &= static_cast<uint8_t>(~machine_policy::kReservoirReedFull);
-                runAt(host::now + machine_policy::kCleanReedPeriodMs);
-            } else {
-                runAt(host::now + 999);
-                expectCleanPump(channel, CLEAN_STEP_WATER_FILL, fillValves);
-                runAt(host::now + 1);
-            }
-            TEST_ASSERT_EQUAL_UINT32(0, host::duties[pumpPin(channel)]);
-            const uint16_t coastingValves = fillValves &
-                ~machine_policy::valveBit(machine_policy::Valve::A);
-            TEST_ASSERT_EQUAL_HEX16(coastingValves, machineValvesOpen());
-            runAt(host::now + machine_policy::kCleanSettleMs - 1);
-            TEST_ASSERT_EQUAL_UINT32(0, host::duties[pumpPin(channel)]);
-            TEST_ASSERT_EQUAL_HEX16(coastingValves, machineValvesOpen());
-            runAt(host::now + 1);
-            expectCleanPump(channel, CLEAN_STEP_FLUSH, dispensePair(channel));
-            runAt(host::now + 1000);
-            runAt(host::now + machine_policy::kCleanSettleMs);
-            MachineCleanState value;
-            machineReadCleanState(value);
-            TEST_ASSERT_FALSE(machineIsCleaning());
-            TEST_ASSERT_EQUAL_UINT8(CLEAN_OUTCOME_DONE, value.outcome);
-            expectParked();
-        }
+        beginCleanWaterFill(channel);
+        const uint16_t fillValves = machineValvesOpen();
+        host::bus.at(channel == 0 ? pcba::MCP_RESERVOIR_A : pcba::MCP_RESERVOIR_B,
+                     host::kGpioB) &= static_cast<uint8_t>(~machine_policy::kReservoirReedFull);
+        runAt(host::now + machine_policy::kCleanReedPeriodMs);
+        TEST_ASSERT_EQUAL_UINT32(0, host::duties[pumpPin(channel)]);
+        const uint16_t coastingValves = fillValves &
+            ~machine_policy::valveBit(machine_policy::Valve::A);
+        TEST_ASSERT_EQUAL_HEX16(coastingValves, machineValvesOpen());
+        runAt(host::now + machine_policy::kCleanSettleMs - 1);
+        TEST_ASSERT_EQUAL_UINT32(0, host::duties[pumpPin(channel)]);
+        TEST_ASSERT_EQUAL_HEX16(coastingValves, machineValvesOpen());
+        runAt(host::now + 1);
+        expectCleanPump(channel, CLEAN_STEP_FLUSH, dispensePair(channel));
+        runAt(host::now + 1000);
+        runAt(host::now + machine_policy::kCleanSettleMs);
+        MachineCleanState value;
+        machineReadCleanState(value);
+        TEST_ASSERT_FALSE(machineIsCleaning());
+        TEST_ASSERT_EQUAL_UINT8(CLEAN_OUTCOME_DONE, value.outcome);
+        expectParked();
+    }
+}
+
+void test_clean_water_fill_timeout_aborts_cycle_and_never_advances_rounds() {
+    for (uint8_t channel = 0; channel < 2; ++channel) {
+        host::noted.clear();
+        host::sounding = SND_NONE;
+        host::bus.at(channel == 0 ? pcba::MCP_RESERVOIR_A : pcba::MCP_RESERVOIR_B,
+                     host::kGpioB) = 0xff;
+        TEST_ASSERT_TRUE(machineCleanBegin(channel, 3, 1000));
+        runAt(host::now + 1000);  // opening funnel step ends
+        runAt(host::now + machine_policy::kCleanSettleMs);
+        const uint16_t fillValves = machineValvesOpen();
+        expectCleanPump(channel, CLEAN_STEP_WATER_FILL, fillValves);
+
+        // Full reed never closes: hitting the water-fill deadline must cut V-A
+        // and pump immediately, settle, then abort with CLEAN_OUTCOME_FAULT —
+        // never advancing to Flush or Rounds 2 & 3.
+        runAt(host::now + 999);
+        expectCleanPump(channel, CLEAN_STEP_WATER_FILL, fillValves);
+        runAt(host::now + 1);
+        TEST_ASSERT_EQUAL_UINT32(0, host::duties[pumpPin(channel)]);
+        TEST_ASSERT_EQUAL_HEX16(fillValves & ~machine_policy::valveBit(machine_policy::Valve::A),
+                                machineValvesOpen());
+        runAt(host::now + machine_policy::kCleanSettleMs);
+        MachineCleanState value;
+        machineReadCleanState(value);
+        TEST_ASSERT_FALSE(machineIsCleaning());
+        TEST_ASSERT_EQUAL_UINT8(CLEAN_OUTCOME_FAULT, value.outcome);
+        TEST_ASSERT_EQUAL_UINT8(CLEAN_STEP_WATER_FILL, value.step);
+        TEST_ASSERT_EQUAL_UINT8(1, value.round);
+        TEST_ASSERT_EQUAL(SND_FAULT, host::sounding);
+        expectParked();
+
+        // Staying idle for several seconds never starts Round 2 or Flush.
+        runAt(host::now + 5000);
+        TEST_ASSERT_FALSE(machineIsCleaning());
+        expectParked();
     }
 }
 
@@ -189,7 +219,9 @@ void test_clean_health_fault_stops_each_steps_motor_synchronously() {
             if (step == 0) TEST_ASSERT_TRUE(machineCleanBegin(channel, 1, 1000));
             else beginCleanWaterFill(channel);
             if (step == 2) {
-                runAt(host::now + 1000);
+                host::bus.at(channel == 0 ? pcba::MCP_RESERVOIR_A : pcba::MCP_RESERVOIR_B,
+                             host::kGpioB) &= static_cast<uint8_t>(~machine_policy::kReservoirReedFull);
+                runAt(host::now + machine_policy::kCleanReedPeriodMs);
                 runAt(host::now + machine_policy::kCleanSettleMs);
                 expectCleanPump(channel, CLEAN_STEP_FLUSH, dispensePair(channel));
             }
@@ -1340,6 +1372,384 @@ void test_a_fill_asked_for_at_the_console_runs_to_the_high_reed_and_can_be_forgo
     expectParked();
 }
 
+void feedLiveLeakSamples(uint32_t refHz, uint32_t senseHz, uint8_t count) {
+    host::leakSensorEnabled = true;
+    host::leakRefHz = refHz;
+    host::leakSenseHz = senseHz;
+    for (uint8_t i = 0; i < count; ++i) {
+        runAt(host::now + 500);
+    }
+}
+
+void test_leak_immediately_cuts_and_inhibits_compressor_and_condenser_fan() {
+    // Bring compressor and condenser fan ON via warm tank demand.
+    machineSimThermal(8.0f, true, 5.0f, true);
+    runAt(host::now + machine_policy::kMinOffMs);
+    MachineThermal thermal;
+    machineThermal(thermal);
+    TEST_ASSERT_TRUE(thermal.compressorRelay);
+    TEST_ASSERT_EQUAL(OUTPUT, host::modes[PIN_RELAY_COMPRESSOR]);
+    TEST_ASSERT_TRUE(pcba::expanders().currentOutputs().condenserFan);
+
+    // Three wet samples trip NOTICE_LEAK: compressor relay and condenser fan
+    // must BOTH drop immediately on the tripping service pass.
+    feedLiveLeakSamples(300000, 120000, machine_policy::kLeakConfirmSamples);
+    TEST_ASSERT_TRUE(machineLeakTripped());
+    TEST_ASSERT_EQUAL_UINT8(NOTICE_LEAK, machineNotice());
+    machineThermal(thermal);
+    TEST_ASSERT_FALSE(thermal.compressorRelay);
+    TEST_ASSERT_EQUAL(INPUT, host::modes[PIN_RELAY_COMPRESSOR]);
+    TEST_ASSERT_FALSE(pcba::expanders().currentOutputs().condenserFan);
+    TEST_ASSERT_EQUAL_UINT16(0, thermal.startupCoolingS);
+
+    // Staying warm past multiple minimum off-times keeps compressor and fan OFF.
+    for (uint32_t s = 0; s < 240; ++s) {
+        runAt(host::now + 1000);
+        machineThermal(thermal);
+        TEST_ASSERT_FALSE(thermal.compressorRelay);
+        TEST_ASSERT_EQUAL(INPUT, host::modes[PIN_RELAY_COMPRESSOR]);
+        TEST_ASSERT_FALSE(pcba::expanders().currentOutputs().condenserFan);
+    }
+    TEST_ASSERT_FALSE(machineSelfTestBegin());
+
+    // Once dry and explicitly cleared, cooling resumes after kMinOffMs.
+    feedLiveLeakSamples(300000, 200000, machine_policy::kLeakDryConfirmSamples);
+    TEST_ASSERT_TRUE(machineLeakClear(false));
+    TEST_ASSERT_FALSE(machineLeakTripped());
+    runAt(host::now + 1000);
+    runAt(host::now + machine_policy::kMinOffMs);
+    machineThermal(thermal);
+    TEST_ASSERT_TRUE(thermal.compressorRelay);
+    TEST_ASSERT_TRUE(pcba::expanders().currentOutputs().condenserFan);
+}
+
+void test_leak_latch_persists_across_power_cycle_until_explicitly_cleared() {
+    // Real hardware leak trip persists immediately (without machinePersistService
+    // needing !soundBusy(), because SND_ALARM loops forever).
+    feedLiveLeakSamples(300000, 120000, machine_policy::kLeakConfirmSamples);
+    TEST_ASSERT_TRUE(machineLeakTripped());
+    TEST_ASSERT_EQUAL(machine_policy::LeakState::Leak, host::leakLatchInFlash);
+    TEST_ASSERT_EQUAL_UINT32(1, host::leakLatchWrites);
+
+    // Escalation to DeepFlood updates NVS immediately.
+    feedLiveLeakSamples(80000, 40000, machine_policy::kLeakConfirmSamples);
+    TEST_ASSERT_EQUAL(machine_policy::LeakState::DeepFlood, host::leakLatchInFlash);
+
+    // Simulated power cycle: RAM wiped, sensor unplugged/reading nothing yet.
+    host::leakSensorEnabled = false;
+    restart();
+
+    // Immediately after boot, persisted DeepFlood latch is active and inhibits outputs.
+    TEST_ASSERT_TRUE(machineLeakTripped());
+    TEST_ASSERT_EQUAL_UINT8(NOTICE_LEAK, machineNotice());
+    MachineProtection prot;
+    machineProtection(prot);
+    TEST_ASSERT_EQUAL_UINT8(LEAK_ST_DEEP_FLOOD, prot.leakState);
+    TEST_ASSERT_TRUE(prot.leakLatched);
+    TEST_ASSERT_FALSE(prot.leakLiveDry);
+
+    machineSimThermal(10.0f, true, 6.0f, true);
+    runAt(host::now + machine_policy::kMinOffMs + 5000);
+    MachineThermal thermal;
+    machineThermal(thermal);
+    TEST_ASSERT_FALSE(thermal.compressorRelay);
+    TEST_ASSERT_FALSE(pcba::expanders().currentOutputs().condenserFan);
+    TEST_ASSERT_FALSE(machinePrimeBegin(0));
+    TEST_ASSERT_FALSE(machineFillBegin(0));
+    TEST_ASSERT_FALSE(machineCleanBegin(0));
+    TEST_ASSERT_FALSE(machineTubeJogBegin(0));
+    TEST_ASSERT_FALSE(machineLeakClear(false));  // not yet dry
+
+    // Confirming dry still holds latch until explicit clear, which erases NVS.
+    feedLiveLeakSamples(300000, 200000, machine_policy::kLeakDryConfirmSamples);
+    TEST_ASSERT_TRUE(machineLeakTripped());
+    TEST_ASSERT_TRUE(machineLeakClear(false));
+    TEST_ASSERT_FALSE(machineLeakTripped());
+    TEST_ASSERT_EQUAL(machine_policy::LeakState::Unknown, host::leakLatchInFlash);
+
+    // Next reboot comes up cleanly unlatched.
+    host::leakSensorEnabled = false;
+    restart();
+    TEST_ASSERT_FALSE(machineLeakTripped());
+    TEST_ASSERT_EQUAL_UINT8(NOTICE_NONE, machineNotice());
+
+    // Bench-simulated leak does NOT persist to NVS across reboot.
+    const uint32_t writesBeforeSim = host::leakLatchWrites;
+    machineSimLeakFreq(300000, 120000);
+    TEST_ASSERT_TRUE(machineLeakTripped());
+    TEST_ASSERT_EQUAL_UINT32(writesBeforeSim, host::leakLatchWrites);
+    TEST_ASSERT_EQUAL(machine_policy::LeakState::Unknown, host::leakLatchInFlash);
+    restart();
+    TEST_ASSERT_FALSE(machineLeakTripped());
+}
+
+void test_48h_recirc_jog_valve_map_jitter_rotation_and_leak_inhibit() {
+    using machine_policy::Valve;
+    using machine_policy::valveBit;
+    const uint16_t kRecircA = valveBit(Valve::E) | valveBit(Valve::F);
+    const uint16_t kRecircB = valveBit(Valve::H) | valveBit(Valve::I);
+
+    // Reset Channel B activity later so Channel A hits 48 h first.
+    runAt(host::now + 10000);
+    TEST_ASSERT_TRUE(machinePumpRun(1, 100));
+    runAt(host::now + 100);
+    expectParked();
+
+    // Advance Channel A to exact 48 h idle (10 s before Channel B).
+    const uint32_t expectedPulses[4] = {55, 75, 95, 55};
+    for (uint8_t cycle = 0; cycle < 4; ++cycle) {
+        const uint32_t wantMs = expectedPulses[cycle];
+        runAt(host::now + machine_policy::kTubeCareIdlePeriodMs - 10100UL);
+        // Channel A opens V-E + V-F first with pump OFF for valve lead time.
+        TEST_ASSERT_EQUAL(ST_RECIRC, machineState());
+        TEST_ASSERT_EQUAL_HEX16(kRecircA, machineValvesOpen());
+        TEST_ASSERT_EQUAL_UINT32(0, host::duties[PIN_PUMP_A]);
+        TEST_ASSERT_EQUAL_UINT32(0, host::duties[PIN_PUMP_B]);
+
+        runAt(host::now + machine_policy::kTubeCareValveLeadMs - 1);
+        TEST_ASSERT_EQUAL_UINT32(0, host::duties[PIN_PUMP_A]);
+        runAt(host::now + 1);
+        TEST_ASSERT_EQUAL_HEX16(kRecircA, machineValvesOpen());
+        TEST_ASSERT_EQUAL_UINT32(255, host::duties[PIN_PUMP_A]);
+
+        runAt(host::now + wantMs - 1);
+        TEST_ASSERT_EQUAL_UINT32(255, host::duties[PIN_PUMP_A]);
+        runAt(host::now + 1);
+        // Pump stops BEFORE valves close (valve settle dwell).
+        TEST_ASSERT_EQUAL_UINT32(0, host::duties[PIN_PUMP_A]);
+        TEST_ASSERT_EQUAL_HEX16(kRecircA, machineValvesOpen());
+        runAt(host::now + machine_policy::kTubeCareValveSettleMs - 1);
+        TEST_ASSERT_EQUAL_HEX16(kRecircA, machineValvesOpen());
+        runAt(host::now + 1);
+        TEST_ASSERT_EQUAL(ST_IDLE, machineState());
+        expectParked();
+
+        // Keep Channel B from hitting 48 h during Channel A's 4-cycle check,
+        // except let Channel B run once via manual console jog below.
+        TEST_ASSERT_TRUE(machinePumpRun(1, 100));
+        runAt(host::now + 100);
+        // Keep A's next cycle exact: bump by 10,000 ms so -10100 lands cleanly.
+        runAt(host::now + 10000);
+    }
+
+    MachineTubeCare tc;
+    machineTubeCare(tc);
+    TEST_ASSERT_EQUAL_UINT32(4, tc.channel[0].jogCount);
+    TEST_ASSERT_EQUAL_UINT32(75, tc.channel[0].nextPulseMs);
+
+    // Manual bench jog on Channel B uses V-H + V-I and rotates 55 -> 75 ms.
+    TEST_ASSERT_TRUE(machineTubeJogBegin(1));
+    TEST_ASSERT_EQUAL(ST_RECIRC, machineState());
+    TEST_ASSERT_EQUAL_HEX16(kRecircB, machineValvesOpen());
+    TEST_ASSERT_EQUAL_UINT32(0, host::duties[PIN_PUMP_B]);
+    runAt(host::now + machine_policy::kTubeCareValveLeadMs);
+    TEST_ASSERT_EQUAL_UINT32(255, host::duties[PIN_PUMP_B]);
+    runAt(host::now + 55);
+    TEST_ASSERT_EQUAL_UINT32(0, host::duties[PIN_PUMP_B]);
+    TEST_ASSERT_EQUAL_HEX16(kRecircB, machineValvesOpen());
+    runAt(host::now + machine_policy::kTubeCareValveSettleMs);
+    TEST_ASSERT_EQUAL(ST_IDLE, machineState());
+    expectParked();
+    machineTubeCare(tc);
+    TEST_ASSERT_EQUAL_UINT32(1, tc.channel[1].jogCount);
+    TEST_ASSERT_EQUAL_UINT32(75, tc.channel[1].nextPulseMs);
+
+    // Persisting and rebooting preserves jog rotation index.
+    machinePersistService(true);
+    restart();
+    machineTubeCare(tc);
+    TEST_ASSERT_EQUAL_UINT32(75, tc.channel[0].nextPulseMs);
+    TEST_ASSERT_EQUAL_UINT32(75, tc.channel[1].nextPulseMs);
+
+    // Leak inhibit: 48 h idle under NOTICE_LEAK must NOT start a jog.
+    feedLiveLeakSamples(300000, 120000, machine_policy::kLeakConfirmSamples);
+    TEST_ASSERT_TRUE(machineLeakTripped());
+    runAt(host::now + machine_policy::kTubeCareIdlePeriodMs);
+    TEST_ASSERT_EQUAL(ST_IDLE, machineState());
+    expectParked();
+    TEST_ASSERT_FALSE(machineTubeJogBegin(0));
+    TEST_ASSERT_FALSE(machineTubeJogBegin(1));
+}
+
+void setReservoirReeds(uint8_t channel, uint8_t closedMask) {
+    const uint8_t addr = channel == 0 ? pcba::MCP_RESERVOIR_A : pcba::MCP_RESERVOIR_B;
+    uint8_t &reg = host::bus.at(addr, host::kGpioB);
+    reg = static_cast<uint8_t>((reg & 0xF0u) | ((~closedMask) & 0x0Fu));
+}
+
+void drivePrimeSpan(uint8_t channel, uint8_t fromMask, uint8_t toMask, uint32_t pumpOnMs) {
+    setReservoirReeds(channel, fromMask);
+    TEST_ASSERT_TRUE(machinePrimeBegin(channel));
+    // Leave anchor reed midway so leading-edge transition is clean.
+    uint32_t elapsed = 0;
+    const uint32_t step = 250;
+    while (elapsed < pumpOnMs) {
+        const uint32_t dt = (pumpOnMs - elapsed) < step ? (pumpOnMs - elapsed) : step;
+        elapsed += dt;
+        if (elapsed >= pumpOnMs) setReservoirReeds(channel, toMask);
+        else if (elapsed >= 500) setReservoirReeds(channel, 0x00);
+        host::now += dt;
+        machinePrimeTick(channel);
+        machineService();
+    }
+    machinePrimeEnd();
+    expectParked();
+}
+
+void test_reed_to_reed_drift_detects_over_25_pct_slowdown_persists_and_resets() {
+    // Baseline 3 healthy falling spans (~10,000 ms each) on Channel A.
+    drivePrimeSpan(0, 0x08, 0x04, 10000);
+    drivePrimeSpan(0, 0x04, 0x02, 10000);
+    drivePrimeSpan(0, 0x02, 0x01, 10000);
+
+    MachineTubeCare tc;
+    machineTubeCare(tc);
+    TEST_ASSERT_EQUAL_UINT8(static_cast<uint8_t>(machine_policy::TubeWearStatus::Healthy),
+                            tc.channel[0].wearStatus);
+    TEST_ASSERT_FALSE(tc.channel[0].wearWarning);
+    TEST_ASSERT_EQUAL_UINT32(10000, tc.channel[0].baselineMs);
+    TEST_ASSERT_EQUAL_UINT16(3, tc.channel[0].sampleCount);
+    TEST_ASSERT_EQUAL_UINT8(NOTICE_NONE, machineNotice());
+
+    // Two consecutive >25% slower spans (13,000 ms = 1.30x) flag non-blocking wear warning.
+    drivePrimeSpan(0, 0x08, 0x04, 13000);
+    TEST_ASSERT_FALSE(machineTubeWearWarning(0));
+    drivePrimeSpan(0, 0x04, 0x02, 13000);
+    TEST_ASSERT_TRUE(machineTubeWearWarning(0));
+    TEST_ASSERT_FALSE(machineTubeWearWarning(1));
+    // Non-blocking: does NOT raise a blocking NOTICE_* or block pouring/priming.
+    TEST_ASSERT_EQUAL_UINT8(NOTICE_NONE, machineNotice());
+
+    // Persist to NVS and survive reboot.
+    machinePersistService(true);
+    restart();
+    TEST_ASSERT_TRUE(machineTubeWearWarning(0));
+    machineTubeCare(tc);
+    TEST_ASSERT_EQUAL_UINT32(10000, tc.channel[0].baselineMs);
+
+    // Tube replacement reset clears baseline and warning and persists on idle flush.
+    machineTubeWearReset(0);
+    TEST_ASSERT_FALSE(machineTubeWearWarning(0));
+    machineTubeCare(tc);
+    TEST_ASSERT_EQUAL_UINT8(static_cast<uint8_t>(machine_policy::TubeWearStatus::Calibrating),
+                            tc.channel[0].wearStatus);
+    TEST_ASSERT_EQUAL_UINT32(0, tc.channel[0].baselineMs);
+    machinePersistService(true);
+    restart();
+    TEST_ASSERT_FALSE(machineTubeWearWarning(0));
+    machineTubeCare(tc);
+    TEST_ASSERT_EQUAL_UINT32(0, tc.channel[0].baselineMs);
+}
+
+void test_reed_to_reed_drift_tracks_exact_pump_on_ms_across_pulsed_pours_and_clean_fill() {
+    // Channel B: pour two separate glasses with a 10-minute idle gap between them;
+    // only actual pump-on burst time should count toward the R4->R3 span.
+    host::flavor = 1;
+    host::ratio  = 20;
+    setReservoirReeds(1, 0x08);  // R4 closed
+    runAt(host::now + 1000);     // refresh reed cache
+
+    uint32_t expectedPumpOnMs = 0;
+    auto runPourGlass = [&](uint32_t flowMs, bool leaveR4Halfway, bool hitR3AtEnd) {
+        machineFlowSimulate(6, flowMs);
+        const uint32_t began = host::now;
+        bool wasPouring = false;
+        for (uint32_t t = 50; t <= flowMs + 3000; t += 50) {
+            const bool pumpWasOn = host::duties[PIN_PUMP_B] > 0;
+            if (leaveR4Halfway && t == 1000) setReservoirReeds(1, 0x00);
+            if (hitR3AtEnd && t == flowMs) setReservoirReeds(1, 0x04);
+            runAt(began + t);
+            if (pumpWasOn) expectedPumpOnMs += 50;
+            if (machineIsPouring()) wasPouring = true;
+            else if (wasPouring) break;
+        }
+        TEST_ASSERT_TRUE(wasPouring);
+        TEST_ASSERT_EQUAL(ST_IDLE, machineState());
+    };
+
+    // Glass 1 leaves R4; then 10 minutes pass idle (must NOT inflate span).
+    runPourGlass(5000, true, false);
+    runAt(host::now + 600000);  // 10 minutes idle
+    // Glass 2 reaches R3.
+    runPourGlass(5000, false, true);
+
+    MachineTubeCare tc;
+    machineTubeCare(tc);
+    TEST_ASSERT_EQUAL_UINT16(1, tc.channel[1].sampleCount);
+    // Span must reflect ~4 s of pump-on bursts, nowhere near the 600+ s wall time.
+    TEST_ASSERT_TRUE(tc.channel[1].lastSpanMs >= 2000 && tc.channel[1].lastSpanMs <= 6000);
+    TEST_ASSERT_TRUE(tc.channel[1].lastSpanMs + 400 >= expectedPumpOnMs &&
+                     expectedPumpOnMs + 400 >= tc.channel[1].lastSpanMs);
+
+    // CleanWaterFill rising spans (R1->R2->R3->R4) on Channel B also feed the watch.
+    setReservoirReeds(1, 0x01);  // R1 empty closed
+    TEST_ASSERT_TRUE(machineCleanBegin(1, 1, 20000));
+    runAt(host::now + 20000);    // funnel step
+    runAt(host::now + machine_policy::kCleanSettleMs);
+    // Now in CleanWaterFill (Rising), anchored at R1.
+    for (uint32_t t = 250; t <= 12000; t += 250) {
+        if (t == 500)  setReservoirReeds(1, 0x00);
+        if (t == 4000) setReservoirReeds(1, 0x02);  // R2 at 4 s
+        if (t == 4500) setReservoirReeds(1, 0x00);
+        if (t == 8000) setReservoirReeds(1, 0x04);  // R3 at +4 s
+        if (t == 8500) setReservoirReeds(1, 0x00);
+        if (t == 12000) setReservoirReeds(1, 0x08); // R4 at +4 s (ends fill)
+        runAt(host::now + 250);
+    }
+    machineStop();
+    runAt(host::now + machine_policy::kCleanSettleMs);
+    expectParked();
+
+    machineTubeCare(tc);
+    TEST_ASSERT_EQUAL_UINT16(4, tc.channel[1].sampleCount);
+    TEST_ASSERT_EQUAL_UINT8(static_cast<uint8_t>(machine_policy::TubeWearStatus::Healthy),
+                            tc.channel[1].wearStatus);
+    TEST_ASSERT_EQUAL_UINT32(4000, tc.channel[1].lastSpanMs);
+}
+
+void test_leak_during_recirc_and_selftest_fan_cuts_outputs_safely() {
+    // Leak tripping while recirc pump is actively running stops pump before closing valves.
+    TEST_ASSERT_TRUE(machineTubeJogBegin(0));
+    runAt(host::now + machine_policy::kTubeCareValveLeadMs);
+    TEST_ASSERT_EQUAL(ST_RECIRC, machineState());
+    TEST_ASSERT_EQUAL_UINT32(255, host::duties[PIN_PUMP_A]);
+    host::leakSensorEnabled = true;
+    host::leakRefHz = 300000;
+    host::leakSenseHz = 120000;
+    // Feed 2 wet samples first, then trip on 3rd while recirc is pumping.
+    // Re-trigger recirc if 1500 ms exceeded pulse; test directly with manual jog after 2 wet samples.
+    machineStop();
+    runAt(host::now + machine_policy::kTubeCareValveSettleMs);
+    expectParked();
+    feedLiveLeakSamples(300000, 120000, 2);
+    TEST_ASSERT_FALSE(machineLeakTripped());
+    TEST_ASSERT_TRUE(machineTubeJogBegin(0));
+    runAt(host::now + machine_policy::kTubeCareValveLeadMs);
+    TEST_ASSERT_EQUAL_UINT32(255, host::duties[PIN_PUMP_A]);
+    // 3rd wet sample arrives mid-pump (500 ms since 2nd sample -> advance just past lead).
+    runAt(host::now + 500 - machine_policy::kTubeCareValveLeadMs);
+    TEST_ASSERT_TRUE(machineLeakTripped());
+    TEST_ASSERT_EQUAL(ST_IDLE, machineState());
+    expectParked();
+    TEST_ASSERT_FALSE(pcba::expanders().currentOutputs().condenserFan);
+
+    // Force-clear, walk self-test to condenser fan step, and trip leak mid-fan step.
+    TEST_ASSERT_TRUE(machineLeakClear(true));
+    host::leakSensorEnabled = false;
+    TEST_ASSERT_TRUE(machineSelfTestBegin());
+    for (uint8_t step = 0; step < machine_policy::kValveCount; ++step) {
+        runAt(host::now + 250);
+        runAt(host::now + 250);
+    }
+    TEST_ASSERT_EQUAL(ST_SELFTEST, machineState());
+    TEST_ASSERT_TRUE(pcba::expanders().currentOutputs().condenserFan);
+    machineSimLeakFreq(300000, 120000);
+    TEST_ASSERT_TRUE(machineLeakTripped());
+    TEST_ASSERT_EQUAL(ST_IDLE, machineState());
+    TEST_ASSERT_FALSE(pcba::expanders().currentOutputs().condenserFan);
+    expectParked();
+}
+
 void setUp() {
     static uint32_t bootMs = 1000;
     host::now = bootMs;
@@ -1353,6 +1763,14 @@ void setUp() {
     host::refillSpentInFlash = 0;
     host::refillOwedWrites = 0;
     host::refillSpentWrites = 0;
+    host::leakLatchInFlash = machine_policy::LeakState::Unknown;
+    host::leakLatchWrites = 0;
+    host::leakSensorEnabled = false;
+    host::leakRefHz = 0;
+    host::leakSenseHz = 0;
+    host::tubeCareInFlash = machine_policy::TubeCareSnapshot();
+    host::tubeCareWrites = 0;
+    host::clockS = 0;
     host::flashForgets = false;
     host::sounding = SND_NONE;
     memset(host::duties, 0, sizeof(host::duties));
@@ -1436,12 +1854,19 @@ int main(int, char **) {
     RUN_TEST(test_gas_trip_stops_wet_hold_and_refuses_new_admission);
     RUN_TEST(test_console_motor_check_stays_bounded_without_valves_or_prime_fault_hook);
     RUN_TEST(test_selftest_motor_step_remains_an_individual_load);
-    RUN_TEST(test_clean_water_fill_pumps_both_channels_until_full_or_deadline_then_flushes);
+    RUN_TEST(test_clean_water_fill_pumps_both_channels_until_full_then_flushes);
+    RUN_TEST(test_clean_water_fill_timeout_aborts_cycle_and_never_advances_rounds);
     RUN_TEST(test_clean_stop_stops_water_fill_motor_before_closing_its_valves);
     RUN_TEST(test_clean_reed_failure_stops_motor_before_emergency_valve_park);
     RUN_TEST(test_clean_health_fault_stops_each_steps_motor_synchronously);
     RUN_TEST(test_clean_full_reservoir_skips_water_fill_without_opening_tap_or_starting_motor);
     RUN_TEST(test_clean_inlet_close_failure_reports_fault_instead_of_stopped);
     RUN_TEST(test_clean_gas_trip_cuts_tap_inlet_and_stops_motor);
+    RUN_TEST(test_leak_immediately_cuts_and_inhibits_compressor_and_condenser_fan);
+    RUN_TEST(test_leak_latch_persists_across_power_cycle_until_explicitly_cleared);
+    RUN_TEST(test_48h_recirc_jog_valve_map_jitter_rotation_and_leak_inhibit);
+    RUN_TEST(test_reed_to_reed_drift_detects_over_25_pct_slowdown_persists_and_resets);
+    RUN_TEST(test_reed_to_reed_drift_tracks_exact_pump_on_ms_across_pulsed_pours_and_clean_fill);
+    RUN_TEST(test_leak_during_recirc_and_selftest_fan_cuts_outputs_safely);
     return UNITY_END();
 }

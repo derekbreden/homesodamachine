@@ -1308,6 +1308,8 @@ constexpr uint8_t CLOUD_TEL_F_QUIET_NOW     = 1 << 1;
 constexpr uint8_t CLOUD_TEL_F_IDLE_ASLEEP   = 1 << 2;
 constexpr uint8_t CLOUD_TEL_F_FOAM_DEGRADED = 1 << 3;
 constexpr uint8_t CLOUD_TEL_F_LEAK_FAULT    = 1 << 4;
+constexpr uint8_t CLOUD_TEL_F_TUBE_WEAR_A   = 1 << 5;
+constexpr uint8_t CLOUD_TEL_F_TUBE_WEAR_B   = 1 << 6;
 
 struct __attribute__((packed)) CloudTelemetryPayload {
   uint8_t  statusFlags;      // STATUS_F_*

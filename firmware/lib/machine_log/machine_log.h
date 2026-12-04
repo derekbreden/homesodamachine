@@ -29,6 +29,7 @@ enum class Kind : uint8_t {
     Sweep,       // detail: SweepEnd; a: ms from the first gas to the end; b: meter pulses counted
     Leak,        // detail: LeakLogDetail; a: f_ref Hz (or unexplained count); b: f_sense Hz (or dispensed mL); d: ratio x1000
     Foam,        // detail: FoamLogDetail; a: last off s; b: sample count; d: current C/hr x100; e: baseline C/hr x100
+    TubeCare,    // detail: channel + TubeCareLogDetail; a: pulse/smoothed ms; b: jog count/baseline ms; d: ratio x100
     Count,
 };
 
@@ -44,6 +45,14 @@ enum class LeakLogDetail : uint8_t {
 enum class FoamLogDetail : uint8_t {
     Calibrated = 0,
     Degraded,
+    Recovered,
+    Reset,
+};
+
+enum class TubeCareLogDetail : uint8_t {
+    Jog = 0,
+    Calibrated,
+    Worn,
     Recovered,
     Reset,
 };

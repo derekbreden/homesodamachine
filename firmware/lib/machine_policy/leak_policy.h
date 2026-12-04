@@ -58,6 +58,10 @@ public:
     // confirmed dry (kLeakDryConfirmSamples consecutive Dry samples).
     bool clear(bool force = false);
 
+    // Restore a persisted Leak or DeepFlood latch at boot; live dry confirmation
+    // is still required before clear(false) succeeds.
+    void restoreLatch(LeakState latchedState);
+
     void reset();
 
     LeakState      state() const;

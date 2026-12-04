@@ -125,6 +125,17 @@ bool LeakMonitor::clear(bool force) {
     return true;
 }
 
+void LeakMonitor::restoreLatch(LeakState latchedState) {
+    if (latchedState != LeakState::Leak && latchedState != LeakState::DeepFlood) return;
+    state_        = latchedState;
+    latched_      = true;
+    live_dry_     = false;
+    live_wet_     = false;
+    wet_streak_   = 0;
+    dry_streak_   = 0;
+    fault_streak_ = 0;
+}
+
 void LeakMonitor::reset() {
     state_         = LeakState::Unknown;
     last_sample_   = LeakSampleKind::SensorFault;

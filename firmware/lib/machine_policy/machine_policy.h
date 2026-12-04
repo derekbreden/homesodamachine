@@ -57,6 +57,8 @@ enum class Operation : uint8_t {
     AirPurgeThroughA,
     AirPurgeThroughB,
     CarbonatorRefill,
+    RecircA,
+    RecircB,
 };
 
 struct ActuatorPlan {
@@ -127,6 +129,9 @@ enum class FillEnd : uint8_t {
 // over the clock when both are true on the same service call.
 FillEnd fillShouldEnd(uint32_t elapsed_ms, uint32_t planned_ms, uint8_t reservoir_closed_mask);
 
+// The channel's closed-loop recirculation path: reservoir draw -> pump -> reservoir return.
+Operation recircOperation(uint8_t channel);
+
 // The channel's funnel path.
 Operation fillOperation(uint8_t channel);
 
@@ -170,6 +175,7 @@ enum class CleanEnd : uint8_t {
     None = 0,
     Reed,     // the step's own reed said so
     Planned,  // the step's planned time elapsed
+    Timeout,  // a water fill reached its limit without closing the full reed
 };
 
 // A cycle of `rounds` rounds is 2 × rounds + 1 steps, counted from 0: the
@@ -182,7 +188,8 @@ uint8_t   cleanRoundAt(uint8_t step_index);
 // The topology state a step of the channel's clean cycle runs.
 Operation cleanOperation(uint8_t channel, CleanStep step);
 
-// A water fill ends when the full reed closes, or at its planned time.
+// A water fill ends normally when the full reed closes, or aborts with Timeout
+// if its safety time limit elapses without seeing the full reed.
 CleanEnd cleanWaterFillShouldEnd(uint32_t elapsed_ms, uint32_t planned_ms,
                                  uint8_t reservoir_closed_mask);
 
