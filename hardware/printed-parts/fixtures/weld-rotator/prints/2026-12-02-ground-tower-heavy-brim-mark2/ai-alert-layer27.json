@@ -1,0 +1,56 @@
+{
+  "purpose": "Record the Layer 27 nozzle-clumping AI pause on Mark2 task 1523359362 and the footage/G-code/photo diagnosis per tools/bambu-printers.md.",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "printer_task_id": "1523359362",
+  "alert_type": "nozzle_clumping",
+  "ai_sensitivity": "high",
+  "detector_mechanism": "visual nozzle camera (M993 A1 B1 C1); G39 probing is absent from plate_1.gcode",
+  "ipcam_segment": "ipcam-record.2026-12-05_01-31-30.371.mp4",
+  "halt_offset_seconds": 503.8,
+  "halt_local_time_approx": "2026-12-04T11:39:54-06:00",
+  "layer_num": 27,
+  "layer_z_mm": 6.44,
+  "mc_percent_at_halt": 30,
+  "gcode_feature_at_halt": {
+    "object": "weld-rotator-ground-tower (1901)",
+    "feature": "Top surface",
+    "gcode_lines": "L207259-L207724",
+    "region_mm": {
+      "x": [103.7, 124.1],
+      "y": [107.2, 150.8]
+    },
+    "halt_y_mm_approx": 132
+  },
+  "preceding_event": {
+    "window_seconds_in_seg371": [470.0, 486.0],
+    "object": "weld-rotator-ground-tower (1901)",
+    "feature": "Bridge (internal solid layer over 40% gyroid sparse infill)",
+    "gcode_lines": "L205651-L205939",
+    "bridge_flow": 1.25,
+    "emitted_layer_height_mm": 0.447214,
+    "emitted_line_width_mm": 0.45202,
+    "emitted_e_per_mm": 0.06375,
+    "volumetric_ratio_vs_normal_024": 1.53,
+    "fan_percent": 0,
+    "filament_mm": 72.3,
+    "volume_mm3": 175.8,
+    "cumulative_internal_bridge_volume_through_l27_mm3": 1745.0
+  },
+  "physical_observation": {
+    "plate_state": "Both parts and both Full Coupon 8 heavy snap-off perimeter brims remain completely flat and adhered with no detachment, curl, or blob.",
+    "nozzle_state": "Macro photos taken while paused show two distinct features on the left 0.4 mm nozzle: (1) a ~10 mm vertical ooze tail from halting hot at 280 C (trimmed by Derek before resume), and (2) an older dark glazed collar of PET-GF15 residue with small horizontal fibrous whiskers clinging around the upper nozzle cone and right lip of the silicone sock opening (compared with the clean bare steel right nozzle beside it).",
+    "operator_action": "Derek trimmed the hanging strand and resumed the print; Mark2 continued cleanly past Layer 27 without further alerts through Layer 41."
+  },
+  "upcoming_large_internal_bridge_layers": [
+    {"layer": 61, "volume_mm3": 77.7},
+    {"layer": 93, "volume_mm3": 91.9},
+    {"layer": 102, "volume_mm3": 178.1},
+    {"layer": 163, "volume_mm3": 628.9}
+  ],
+  "candidate_root_causes": [
+    "bridge_flow = 1.25 in hardware/printed-parts/petgf.profile.json (inherited from Support D for external ceilings over support roofs) applies to every internal solid bridge over sparse infill, emitting 0.447 mm-tall (1.86x layer height, 153% volume) beads at 0% fan across tight 40% gyroid infill ribs, scraping excess molten PET-GF15 onto the nozzle cone and silicone sock mouth.",
+    "Accumulated glazed PET-GF15 collar and spiky whiskers around the left nozzle cone and silicone sock opening (visible above the ooze strand in Derek's macro photos) give the high-sensitivity nozzle camera a persistent dark irregular silhouette around the steel cone during steady monotonic Top surface sweeps.",
+    "Nozzle camera lens haze/film: tools/bambu-maintenance.md has no nozzle-camera lens cleaning or nozzle-cone wipe recorded on Mark2."
+  ]
+}
