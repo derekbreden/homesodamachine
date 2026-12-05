@@ -83,7 +83,7 @@ await sharp({create: {width: boardWidth, height: boardHeight, channels: 3, backg
 if (inlineDirectory) {
   await fs.mkdir(inlineDirectory, {recursive: true});
   const template = await fs.readFile(path.join(here, 'review-template.html'), 'utf8');
-  const helper = await fs.readFile(path.join(here, '../../tools/viz/inline-mobile/assets/theme.js'), 'utf8');
+  const helper = await fs.readFile(path.join(here, '../../tools/viz/theme.js'), 'utf8');
   for (const group of focusedGroups) {
     const selected = images.filter(item => group.routes.includes(item.route) && group.sizes.includes(item.viewport));
     const encoded = selected.map(item => ({...item,

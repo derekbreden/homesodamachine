@@ -1,5 +1,5 @@
 ---
 trigger: always_on
-description: MEMORY.md, the index of this project's memory notes, read live from the shared memory folder
+description: MEMORY.md, the index of Home Soda Machine's public project memory in ~/Developer/harness
 ---
-@[Memory index](~/.claude/projects/-Users-derekbredensteiner-Developer-homesodamachine/memory/MEMORY.md)
+@[Memory index](~/Developer/harness/memory/projects/homesodamachine/MEMORY.md)

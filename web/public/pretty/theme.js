@@ -1,5 +1,5 @@
 // Shared Safari text and resolved-color helper from
-// tools/viz/inline-mobile/assets/theme.js, exposed here as an ES module.
+// tools/viz/theme.js, exposed here as an ES module.
 function createInlineMobileTheme(root) {
   if (!root?.id) throw new Error('The visualization needs a unique root ID');
   const probe = document.createElement('span');

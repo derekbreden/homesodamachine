@@ -25,6 +25,6 @@ An enclosure change keeps its before and after in [changes/](../../../changes/RE
 
 ## Inline explanations
 
-Use the host visualization workflow for timing, flow, wiring, parameter curves and screen mockups. Apply the [mobile compatibility skill](../../../tools/viz/inline-mobile/SKILL.md), including its shared theme helper for text, controls, legends and canvas or WebGL colours. Save the fragment in the current chat's visualization directory.
+Use the host visualization workflow for timing, flow, wiring, parameter curves and screen mockups. Apply the global `inline-mobile` skill (`~/.agents/skills/inline-mobile/SKILL.md`), including its shared theme helper for text, controls, legends and canvas or WebGL colours. Save the fragment in the current chat's visualization directory.
 
 Keep one dominant visual and controls that help answer the question. Label measured values with units. Review the layout at mobile and desktop widths when the host workflow supports it. [shot.mjs](../../../tools/viz/shot.mjs) remains available for a requested HTML capture.

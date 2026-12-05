@@ -19,5 +19,5 @@ to a wall. Preserve these annotations when editing the code that produces them.
 - **What clearance does the model show?** Measure the named parts or features
   in the current export with [`hsm gap`](../tools/hsm/README.md) when the question comes up.
 - **Why was this dimension chosen?** Put the reason and its evidence in the
-  commit that sets it. Read that commit from the setting’s line with
-  [`git why`](../tools/hsm/git-tools/README.md#following-a-line-past-a-rewrite).
+  commit that sets it. Read that commit from the setting’s line with `git why`
+  (`~/Developer/harness/rules/commits-and-provenance.md`).

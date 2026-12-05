@@ -19,7 +19,7 @@ use std::{
 mod inline;
 
 const TEMPLATE: &str = include_str!("../../../gcode/playback-page.html");
-const THEME: &str = include_str!("../../../viz/inline-mobile/assets/theme.js");
+const THEME: &str = include_str!("../../../viz/theme.js");
 const COORDINATE_SCALE: f64 = 100.;
 const HEIGHT_TOLERANCE_MM: f64 = 0.00001;
 

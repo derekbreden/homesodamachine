@@ -11,7 +11,7 @@ especially across a part rating.
 
 When writing or editing source code, follow the [source comment guidance](source-comments.md).
 Settings files hold values. A setting's commit, and an instruction's, records its
-purpose and evidence according to the [Git conventions](../tools/hsm/git-tools/README.md#commit-messages).
+purpose and evidence according to `~/Developer/harness/rules/commits-and-provenance.md`.
 
 ## Purpose
 

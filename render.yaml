@@ -52,7 +52,7 @@ services:
         - web/**
         # Shared player source ships with the site. The running site reads replay data from main.
         - tools/gcode/playback-page.html
-        - tools/viz/inline-mobile/assets/theme.js
+        - tools/viz/theme.js
         - updates/**
         # /why renders directly from this single-source markdown file.
         - marketing/why.md

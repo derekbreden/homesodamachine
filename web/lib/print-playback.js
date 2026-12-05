@@ -8,7 +8,7 @@ import { HSM_EVENTS } from "../contracts/client-events.js";
 const archive = new URL("../../print-playbacks/", import.meta.url);
 const published = new URL("https://raw.githubusercontent.com/derekbreden/homesodamachine/main/print-playbacks/");
 const player = new URL("../../tools/gcode/playback-page.html", import.meta.url);
-const theme = new URL("../../tools/viz/inline-mobile/assets/theme.js", import.meta.url);
+const theme = new URL("../../tools/viz/theme.js", import.meta.url);
 const materialId = /^HSM-\d+$/;
 const sha256 = /^[a-f0-9]{64}$/;
 export const maxReplayBytes = 8_000_000;
