@@ -55,6 +55,16 @@ Use [`tools/run`](tools/hsm/run-slots/README.md) for Cargo, slicing and renderin
 Look in the repo before asking Derek for information. Use only this Mac when
 you need his Chrome.
 
+Derek is a visual learner: prefer showing a visual whenever a picture, diagram,
+render, screenshot, or interactive view communicates the result better than prose
+alone (see [`.claude/skills/visualize/SKILL.md`](.claude/skills/visualize/SKILL.md)).
+Whenever a session captures or generates images to inspect or verify work (app or
+browser screenshots, `panelcam` display photos, CAD renders, drawing renders,
+camera frames, or illustrations), share the relevant ones in the reply rather than
+only listing or summarizing them in prose — ideally as inline thumbnails when the
+host supports inline embeds or images, and at minimum as a clickable gallery
+artifact or direct clickable `file://` image links.
+
 When a response links to the part(s) in question on `homesodamachine.com` (3D model, Print view,
 material page, or pick link), set those website links off in a visually distinct block (such as a
 standalone blockquote at the top of the reply, separated from prose and local file links) so Derek

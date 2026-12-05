@@ -15,7 +15,9 @@ The [firmware map](README.md) documents the main board, 4.3" enclosure display,
   so trigger it only when verifying leak or alarm paths and send `leak silence` immediately after.
 - For changes visible on the 4.3" enclosure display (`src_front/` or notices), photograph
   affected screens with [`tools/panelcam.sh shot front`](../tools/panelcam.sh), inspect
-  `.panelcam/front.panel.png`, clear any test simulations, and return the panel to `ui choose`.
+  `.panelcam/front.panel.png`, share the captured screen image(s) with Derek (inline
+  thumbnails or clickable gallery/links), clear any test simulations, and return the panel
+  to `ui choose`.
 
 ## Publishing
 

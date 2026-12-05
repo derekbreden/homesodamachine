@@ -1,11 +1,19 @@
 ---
 name: visualize
-description: Show geometry through the published model, existing native payload renders and kept enclosure changes. Use inline visualizations for timing, flow, wiring and interactive explanations.
+description: Show geometry through the published model, existing native payload renders and kept enclosure changes. Share captured screenshots, photos and renders as inline thumbnails or clickable galleries, and use inline visualizations for timing, flow, wiring and interactive explanations.
 ---
 
 # Visualize
 
-Use a picture when it answers the current question more clearly than prose. A repository change to the site, a drawing or a guide belongs in that deliverable.
+Derek is a visual learner: prefer showing a visual whenever a picture, render, screenshot, diagram or interactive view answers the current question more clearly than prose. A repository change to the site, a drawing or a guide belongs in that deliverable.
+
+## Captured verification images
+
+Whenever a session captures or generates images to inspect work — iOS/device screenshots, `panelcam` display photos, `hsm render` / `look.sh` CAD renders, `drawing-review` crops, printer camera frames or browser captures — share the relevant ones with Derek rather than only naming them in prose:
+
+- **Inline thumbnails first**: when the host supports inline embeds or inline images (for example a compact `<agent-embed>` thumbnail strip or inline widget), show a curated row of thumbnails directly in the reply with concise captions and click-to-preview.
+- **Clickable gallery and image links**: at minimum, link a clickable gallery artifact with the captured images embedded (for example a Markdown artifact with images copied into the artifact directory and grouped in `carousel` slides) and/or direct clickable `file://` links to the key image files.
+- **Curate large sets**: show the representative or changed screens rather than intermediate debug probes, and label each capture clearly.
 
 ## Machine geometry
 
