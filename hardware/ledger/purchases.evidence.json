@@ -10541,6 +10541,18 @@
         "src-94f632a4aac84e4f982e270096336265",
         "src-cc355c782e6b402ca57dbd6dc4b29860"
       ]
+    },
+    "pur-7f479fbd94c9422596be44e24a056ef3": {
+      "vendor": "Amazon",
+      "purpose": "equipment_tooling",
+      "amount_evidence": "estimate",
+      "order_ids": [
+        "amazon:112-9853061-0301830"
+      ],
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-9840c1b6c9074b6282939036f11b7415"
+      ]
     }
   },
   "orders": {
@@ -17147,6 +17159,18 @@
         "src-94f632a4aac84e4f982e270096336265",
         "src-cc355c782e6b402ca57dbd6dc4b29860"
       ]
+    },
+    "amazon:112-9853061-0301830": {
+      "vendor": "Amazon",
+      "reference": "112-9853061-0301830",
+      "order_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-9840c1b6c9074b6282939036f11b7415"
+      ]
     }
   },
   "events": [
@@ -21959,6 +21983,23 @@
       "order_ids": [
         "amazon:112-8158831-6624222"
       ]
+    },
+    {
+      "event_id": "evt-2ed0cb27692c4f4a84b30d10cbeabf3d",
+      "vendor": "Amazon",
+      "event_type": "charge",
+      "confirmation": "expected",
+      "event_date": null,
+      "amount_minor": 3538,
+      "currency": "USD",
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-9840c1b6c9074b6282939036f11b7415"
+      ],
+      "verified_at": "2026-12-04",
+      "order_ids": [
+        "amazon:112-9853061-0301830"
+      ]
     }
   ],
   "allocations": [
@@ -23976,6 +24017,14 @@
       "purchase_id": "pur-7d71bd7f8ed34fd7bb74ee73a8b58701",
       "order_id": "amazon:112-8158831-6624222",
       "amount_minor": 964,
+      "currency": "USD"
+    },
+    {
+      "allocation_id": "alloc-d84c3d631efa47ed8d0685db9795c4ea",
+      "event_id": "evt-2ed0cb27692c4f4a84b30d10cbeabf3d",
+      "purchase_id": "pur-7f479fbd94c9422596be44e24a056ef3",
+      "order_id": "amazon:112-9853061-0301830",
+      "amount_minor": 3538,
       "currency": "USD"
     }
   ],
@@ -37058,6 +37107,21 @@
       "proves": [],
       "verified_at": "2026-12-04",
       "note": "Amazon order confirmation email received 2026-12-04 corroborates order 112-8158831-6624222 (2 items: 1 Cleaning Supplies, 1 Electronics), Grand Total USD 17.14, arriving Sunday (2026-12-06). No completed payment or shipment proved."
+    },
+    "src-9840c1b6c9074b6282939036f11b7415": {
+      "vendor": "Amazon",
+      "document_type": "merchant_order_page",
+      "reference": "112-9853061-0301830",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "verified_at": "2026-12-04",
+      "note": "Signed-in Mac Chrome Amazon Order Details and printable Order Summary identify qty 1 pack (2 pcs) of 2PK MPVD Hotend 0.4mm for Bambu Lab X2D/P2S H2/A1 Series Nozzle Upgrade Nano-Coating Anti-Stick Filament High Hardness 2800HV (B0GVKG93VW), sold by Wefuit Store, ordered 2026-12-04 for USD 32.99 subtotal plus USD 0.00 shipping and USD 2.39 estimated tax (Grand Total USD 35.38). Status Arriving Sunday (2026-12-06). Order-scoped Your Payments transactions page reports no transactions yet; shipment, delivery, final tax and completed payment are pending."
     }
   },
   "coverage": [
@@ -39804,6 +39868,26 @@
         "amazon:112-8158831-6624222"
       ],
       "note": "Scoped to named Amazon order 112-8158831-6624222 verified in signed-in Mac Chrome Order Details, printable summary, order-scoped Your Payments transactions, and Amazon order confirmation email; no account-completeness claim."
+    },
+    {
+      "coverage_id": "coverage-d0b4f357e2f5431c8f4ee7a5c529003c",
+      "vendor": "Amazon",
+      "stream": "named 0.4 mm MPVD anti-stick hotend 2-pack order",
+      "evidence_type": "merchant_order_page",
+      "checked_at": "2026-12-04",
+      "examined_period": {
+        "start": "2026-12-04",
+        "end": "2026-12-04"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-9840c1b6c9074b6282939036f11b7415"
+      ],
+      "order_ids": [
+        "amazon:112-9853061-0301830"
+      ],
+      "note": "Scoped to named Amazon order 112-9853061-0301830 verified in signed-in Mac Chrome Order Details, printable summary, and order-scoped Your Payments transactions; no account-completeness claim."
     }
   ],
   "gaps": [
@@ -40558,6 +40642,26 @@
       "sources_checked": [
         "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-12-04",
         "Amazon order confirmation email received 2026-12-04"
+      ]
+    },
+    {
+      "gap_id": "gap-80401de5f2194a67a4301d803fbac7ab",
+      "vendor": "Amazon",
+      "purchase_ids": [
+        "pur-7f479fbd94c9422596be44e24a056ef3"
+      ],
+      "order_ids": [
+        "amazon:112-9853061-0301830"
+      ],
+      "event_ids": [
+        "evt-2ed0cb27692c4f4a84b30d10cbeabf3d"
+      ],
+      "source_ids": [
+        "src-9840c1b6c9074b6282939036f11b7415"
+      ],
+      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-12-04 with no merchant transactions posted yet.",
+      "sources_checked": [
+        "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-12-04"
       ]
     }
   ],

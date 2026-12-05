@@ -614,6 +614,7 @@ General shop equipment supporting fabrication, assembly, and teardown. Not proje
 | <!--purchase:pur-309471632e7349928ff68b62bc97314f--> DUROZZLE 0.6mm Tungsten Carbide Nozzle Hotend, L-side (H2D/H2S/P2S/A1 series) | [B0GWDDKG47](https://www.amazon.com/dp/B0GWDDKG47) | 1 | $37.43 | 112-7749428-2806629 | 2026-05-08 | 2026-05-09 | ACQUIRED (used on faucet-shell PET-CF attempt 7) |
 | <!--purchase:pur-5ceb76c50ae54fffba3b019d5d0f792a--> ENOMAKER high-flow hotends for Bambu Lab H2D / X2D / P2S, hardened-steel nozzle — 0.8 mm + 0.4 mm (one each; $111.98 item subtotal, −$5.60 promotion, $7.72 NE tax) | [0.8 mm B0FQPGLRQJ](https://www.amazon.com/dp/B0FQPGLRQJ) + [0.4 mm B0FQPGDD49](https://www.amazon.com/dp/B0FQPGDD49) | 1 bundle (2) | $114.10 | 112-7312343-0359412 | 2026-08-19 | 2026-08-20 | ACQUIRED |
 | <!--purchase:pur-0b426a7ded014916bd32dde66a3d3030--> Anti-clogging MPVD hotend, 0.2 mm, 2-pack — merchant title lists Bambu H2C/H2D/H2S/P2S/X2D/A1/A1 mini; side and installed compatibility unverified. $32.99 item + $2.39 tax | [B0H1D85QSD](https://www.amazon.com/dp/B0H1D85QSD) | 1 pk (2) | $35.38 | 114-1960396-3476246 | 2026-11-06 | 2026-11-06 | ACQUIRED |
+| <!--purchase:pur-7f479fbd94c9422596be44e24a056ef3--> Anti-stick MPVD nano-coated hotend, 0.4 mm, 2800HV, 2-pack — merchant title lists Bambu X2D/P2S/H2/A1/H2S (H2C left-side quick-swap style; installed compatibility unverified); sold by Wefuit Store; $32.99 item + $2.39 estimated tax, free shipping; estimated delivery Sunday, 2026-12-06 | [B0GVKG93VW](https://www.amazon.com/dp/B0GVKG93VW) | 1 pk (2) | $35.38 | 112-9853061-0301830 | 2026-12-04 | — | ON-ORDER |
 | <!--purchase:pur-518fc4b73a3948fa93dcdc27f709c625--> DUROZZLE 0.8mm Diamond PCD Nozzle Hotend, L-side (H2D/H2S/A1/A1 mini series). Ships with 2 silicone socks | [B0GWDL57FK](https://www.amazon.com/dp/B0GWDL57FK) | 1 | $42.79 | 112-1974343-4486643 | 2026-08-09 | 2026-08-11 | ACQUIRED |
 | <!--purchase:pur-6ddbe8dd308345b0bff911df778240e3--> DUROZZLE 0.8mm Diamond PCD Nozzle Hotend, L-side (H2D/H2S/A1/A1 mini series). Ships with 2 silicone socks. The first of the two 0.8 PCD tips | [B0GWDL57FK](https://www.amazon.com/dp/B0GWDL57FK) | 1 | $48.16 | 114-8935189-9054653 | 2026-07-03 | 2026-07-06 | ACQUIRED |
 | <!--purchase:pur-8bac7a7d575b4eb7b4611f2b0216cada--> DUROZZLE 0.4mm Diamond PCD Nozzle Hotend, L-side (H2D/H2S/X2D/P2S/A1 series; H2C Left). Ships with 2 silicone socks. The first of three 0.4 PCD tips, bought for the left extruder ; $59.90 + $4.34 NE tax | [B0H3KBD2DG](https://www.amazon.com/dp/B0H3KBD2DG) | 1 | $64.24 | 112-7339165-9617019 | 2026-09-11 | 2026-09-12 | ACQUIRED |
@@ -888,17 +889,17 @@ Printed copies of the [install guide](/hardware/install-guide/README.md). Lulu o
 | Acquired hardware valuation — includes replaced/returned originals | [$44,006.99](LEDGER_ACQUIRED_HW) |
 | Engineering services (§18) | [$7,120.94](LEDGER_LABOR) |
 | Acquired procurement valuation (combined) | [$51,127.93](LEDGER_ACQUIRED_COMBINED) |
-| ON-ORDER | [$586.19](LEDGER_ON_ORDER) |
+| ON-ORDER | [$621.57](LEDGER_ON_ORDER) |
 | MISSING — not in hand | [$53.07](LEDGER_MISSING) |
 | LIKELY-TO-BUY | $0.00 |
-| **Recorded procurement valuation — includes commitments** | [$51,767.19](LEDGER_GRAND_TOTAL) |
+| **Recorded procurement valuation — includes commitments** | [$51,802.57](LEDGER_GRAND_TOTAL) |
 
 Price evidence within the procurement valuation:
 
 | Amount basis | USD |
 |---|---|
 | Final vendor amounts | [$29,860.84](LEDGER_FINAL_VENDOR) |
-| Estimated amounts | [$2,923.27](LEDGER_ESTIMATES) |
+| Estimated amounts | [$2,958.65](LEDGER_ESTIMATES) |
 | Legacy / unverified amounts | [$18,983.08](LEDGER_LEGACY_UNVERIFIED) |
 
 Merchant-evidenced payments (project shares; includes the undated bucket):
