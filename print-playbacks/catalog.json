@@ -1507,16 +1507,16 @@
     "recipe_commit": "b4fe44fcb30706d9a768161ba9076fca900cdf1d"
   },
   "HSM-0372": {
-    "title": "Collet press back-edge repro · Mark2",
-    "sha256": "8282f2c58b104ddf4313173bed4d55e4db5d61ee1a2cc1701360a70d89070a88",
-    "slice": "hardware/printed-parts/collet-press/prints/2026-12-05-back-edge-repro-mark2/2026-12-05-collet-press-back-edge-repro-mark2-cbc6b995-textured-pei/2026-12-05-collet-press-back-edge-repro-mark2-cbc6b995-textured-pei.gcode.3mf",
+    "title": "Collet press back-edge 265/270 °C + ramp cooling · Mark2",
+    "sha256": "52e723acb96996525f76154eec6a2480dcfebcdb4337237fb73e516511ad57ea",
+    "slice": "hardware/printed-parts/collet-press/prints/2026-12-05-back-edge-265-270-cool-mark2/2026-12-05-collet-press-back-edge-265-270-cool-mark2-cbc6b995-textured-pei/2026-12-05-collet-press-back-edge-265-270-cool-mark2-cbc6b995-textured-pei.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
-    "recipe_target": "collet-press-back-edge-repro",
-    "recipe_sha256": "c9c4a46739754a0ce62afaa1c2ce131c3a17decba7f2a958e89295fb66d67e23",
-    "project_sha256": "df50381c0284d09497eca683b23b0369df6bf433550b90e10d2308da819b4535",
-    "archive_sha256": "fc172ca7dee956516377ea4e622131821d5af1ebabffcb7ea7081dffc2584257",
-    "gcode_sha256": "9c99ac92ddb6bf01eb6252886ec6d71aa09b96b53b514ac1357378531210c196",
+    "recipe_target": "collet-press-back-edge-265-270-cool",
+    "recipe_sha256": "f09930bc3f9e4d4bc4926ed9c5966ee9d4f8e32380c10dd584e4b079470f0a8d",
+    "project_sha256": "6a1c6e614cf8aae0d339b5bd603af08636a3dfb78850d4a60701268dabe11512",
+    "archive_sha256": "f6d256e6c1ceffe017f46b92da6d10885ca2d3bc2c5a30e446d41d35d1b49335",
+    "gcode_sha256": "e9eafe916af7c7599028a6d371590ae33ebe2543973c0ef5737e2aca6f692637",
     "kind": "plan",
     "layers": 74,
     "model_sha256": "c7844502e96123f02d6653b0a793f2dcd74964f7022f125d3b3929ebbd0c9141",
@@ -1524,6 +1524,9 @@
       "Material": "Polymaker Fiberon PET-GF15, black",
       "Printer": "Mark2",
       "Nozzle": "Left 0.4 mm Standard",
+      "Nozzle temperature": "265 °C (Layers 1–5) → 270 °C (Layers 6+)",
+      "Max volumetric flow": "12 mm³/s",
+      "Cooling": "0% ordinary walls · 100% overhang/recovery at 50% (25/20 mm/s) · 12 s min layer time",
       "Build plate": "Textured PEI Plate",
       "Z trim": "+0.10 mm user (G29.1 Z0.08)",
       "Layer heights": "0.2 mm first, 0.24 mm nominal",
@@ -1535,7 +1538,7 @@
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s"
     },
-    "recipe_commit": "43d9ce5df06d03babe9ecd39ff60f8ffe2c5e33c"
+    "recipe_commit": "420d76e28aacc7a98f88d6e18d6bd4de1ef47565"
   },
   "HSM-0390": {
     "title": "Funnel mold cavity · Mark1 print plan",

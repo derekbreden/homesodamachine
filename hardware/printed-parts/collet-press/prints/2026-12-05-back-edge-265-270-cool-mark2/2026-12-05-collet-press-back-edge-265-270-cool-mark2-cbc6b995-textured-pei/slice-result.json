@@ -1,0 +1,83 @@
+{
+  "error_string": "Success.",
+  "export_time": 610,
+  "layer_height": 0.23999999463558197,
+  "plate_index": 0,
+  "prepare_time": 27,
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "feature_type_times": {
+        "Bottom surface": 140.0977783203125,
+        "Bridge": 181.430908203125,
+        "Custom": 310.9803771972656,
+        "Flush": 15.0,
+        "Gap infill": 10.296402931213379,
+        "Inner wall": 672.1034545898438,
+        "Internal solid infill": 460.9100036621094,
+        "Outer wall": 316.1148376464844,
+        "Sparse infill": 584.4761352539062,
+        "Top surface": 85.57394409179688,
+        "Travel": 133.4064178466797,
+        "Undefined": 124.32646179199219
+      },
+      "filament_change_times": 0,
+      "filaments": [
+        {
+          "filament_id": "GFT01",
+          "id": 1,
+          "main_used_g": 20.786067962646484,
+          "total_used_g": 20.786067962646484
+        }
+      ],
+      "generate_support_material_time": 6,
+      "id": 1,
+      "infill_time": 42,
+      "layer_filament_change": 0,
+      "main_predication": 2569.601318359375,
+      "make_perimeters_time": 22,
+      "obj_cached_cnt": 0,
+      "objects": [
+        {
+          "bbox": {
+            "depth": 20.0,
+            "height": 17.86878776550293,
+            "width": 101.62615203857422,
+            "x": 97.68694305419922,
+            "y": 268.4856872558594,
+            "z": 2.4853541447100724e-10
+          },
+          "id": 5,
+          "name": "collet-press",
+          "triangle_count": 1060
+        },
+        {
+          "bbox": {
+            "depth": 40.0,
+            "height": 3.0799999237060547,
+            "width": 97.61309814453125,
+            "x": 87.68690490722656,
+            "y": 258.4856872558594,
+            "z": 2.4853541447100724e-10
+          },
+          "id": 9,
+          "name": "collet-press — Full Coupon 8 heavy snap-off perimeter brim",
+          "triangle_count": 2696
+        }
+      ],
+      "sliced_time": 216,
+      "sliced_time_with_cache": 131,
+      "total_predication": 2990.3715131637555,
+      "triangle_count": 3756,
+      "warning_message": ""
+    }
+  ],
+  "sparse_infill_density": 15.0,
+  "upward_compatible_machine": [
+    "Bambu Lab H2S 0.4 nozzle",
+    "Bambu Lab H2D 0.4 nozzle",
+    "Bambu Lab H2D Pro 0.4 nozzle",
+    "Bambu Lab A2L 0.4 nozzle"
+  ],
+  "wall_loops": 2
+}

@@ -1,0 +1,38 @@
+{
+  "job_id": "1528415824",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "outcome": "REPRODUCED",
+  "recorded_at": "2026-12-05",
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.1,
+  "emitted_z_trim_mm": 0.08,
+  "emitted_temperatures_c": {
+    "nozzle_initial_layer": 265,
+    "nozzle_other_layers": 280,
+    "bed_textured_pei": 80,
+    "chamber": 0
+  },
+  "video": {
+    "clip": "C052",
+    "filename": "A_0001C052A261205_172046DX_CANON.MP4",
+    "archive_path": "Canon-R50V/2026-12-05/A_0001C052A261205_172046DX_CANON.MP4",
+    "sha256": "12cf51753bd0bdda509ae4839c2e4a13e8c9965025349558e5620d15ade6783e",
+    "duration_s": 130.0
+  },
+  "photos": [
+    "photos/C052-00m15s-end-view-with-brim.jpg",
+    "photos/C052-00m35s-edge-lift-and-45deg-ramp.jpg",
+    "photos/C052-00m40s-brim-teeth-and-lifted-edge.jpg",
+    "photos/C052-01m15s-side-by-side-small-petgf-vs-repro.jpg",
+    "photos/C052-02m00s-bottom-flat-brim-vs-lifted-edges.jpg"
+  ],
+  "observation": "Standalone single-part collet-press reproduction on Mark2 (74 layers, ~36 min) successfully reproduced both defects from the 13-part small-petgf plate (job 1515867059) without needing the rest of the plate: (1) bilateral bottom-edge lifting along both long edges of the 6-wall / 100%-infill handle while the 5-segment Full Coupon 8 heavy perimeter brim itself stayed completely flat and matte-textured on the PEI (glossy smooth outer perimeter bands visible along both long edges inside the brim teeth in C052-02m00s, tactile lift felt by finger); (2) rough, bubbly overhang underside along the unsupported 45-degree rising fork ramp. G-code audit of task 1528415824 identified three concrete thermal contributors: Layer 2 jumps +15 C from 265 C to 280 C at up to 17.5 mm^3/s volumetric flow; the 45-degree ramp ran with 0% fan on Layers 2-4 (close_fan_the_first_x_layers=3), 0 s fan pre-start on a ~0.6 s edge pass, un-slowed overhang_2_4_speed=0 (up to 150-200 mm/s), and 1.2-4.6 s standalone upper fork layer times (slow_down_layer_time=1 s); and Mark2's start G-code sets M145 P0 cooling airduct mode with M106 P3 S127 (50% chamber exhaust fan) + M142 autocooling right behind the rear edge (Y 268.5..288.5 mm).",
+  "derek_quotes": [
+    "Good news, it did lift a little bit",
+    "I can feel it pretty clearly with my finger here and I can kind of see it when I look down this edge here",
+    "There's the previous one next to it and I think I would like to try this same print again with some cooling here and something to do something different with either temperature or cooling after the first layers on this guy himself, I don't know.",
+    "Something different, I'd like you to try it maybe 270 degrees instead of 280, maybe some fan on the first couple layers after or something, I don't know or maybe it's like instead of the first layer is a lower temperature, maybe like the first five layers are a lower temperature. I don't know, something that's significantly different enough that I might be able to see a difference here and start another print please."
+  ],
+  "follow_up": "../2026-12-05-back-edge-265-270-cool-mark2/print-plan.json"
+}

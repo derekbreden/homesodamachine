@@ -1,0 +1,14 @@
+[
+  "/Applications/BambuStudio.app/Contents/MacOS/BambuStudio",
+  "--slice",
+  "0",
+  "--arrange",
+  "0",
+  "--orient",
+  "0",
+  "--outputdir",
+  "/Users/derekbredensteiner/Developer/homesodamachine/hardware/printed-parts/collet-press/prints/2026-12-05-back-edge-265-270-cool-mark2/2026-12-05-collet-press-back-edge-265-270-cool-mark2-cbc6b995-textured-pei/native",
+  "--export-3mf",
+  "2026-12-05-collet-press-back-edge-265-270-cool-mark2-cbc6b995-textured-pei.gcode.3mf",
+  "/Users/derekbredensteiner/Developer/homesodamachine/hardware/printed-parts/collet-press/prints/2026-12-05-back-edge-265-270-cool-mark2/2026-12-05-collet-press-back-edge-265-270-cool-mark2-cbc6b995-textured-pei/native/2026-12-05-collet-press-back-edge-265-270-cool-mark2-cbc6b995-textured-pei.cli.3mf"
+]

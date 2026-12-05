@@ -1,0 +1,43 @@
+{
+  "purpose": "Single-part collet-press (HSM-0372) thermal and 45-degree overhang cooling trial on Mark2 bare Textured PEI Plate at the exact same rear-edge bed coordinates and Full Coupon 8 heavy snap-off perimeter brim as baseline task 1528415824, holding 265 C through Layers 1-5 and stepping to 270 C for Layers 6-74 (-10 C vs baseline 280 C, 12 mm^3/s volumetric cap) with 0% ordinary vertical-wall fan, 100% overhang/recovery cooling at 50% threshold (25/20 mm/s overhang speeds, close_fan_the_first_x_layers=1), and 12 s minimum layer time for the rising fork (Canon C052).",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "printer_task_id": "1529094540",
+  "submitted_name": "2026-12-05-collet-press-back-edge-265-270-cool-mark2-cbc6b995-textured-pei.gcode.3mf",
+  "accepted_at": "2026-12-05T22:45:37+00:00",
+  "previous_job_id": "1528415824",
+  "firmware_state_at_launch": "RUNNING",
+  "firmware_total_layers": 74,
+  "mc_remaining_time_min": 48,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [
+    {
+      "attr": 50370048,
+      "code": 196609
+    }
+  ],
+  "ai_monitoring_full_throttle": true,
+  "launch_receipt": ".cache/printer-control/Mark2-1529094540-launch.json",
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.1,
+  "emitted_z_trim_commands_mm": [
+    0.0,
+    0.08
+  ],
+  "emitted_temperatures_c": {
+    "nozzle_layers_1_to_5": 265,
+    "nozzle_layers_6_to_74": 270,
+    "bed_textured_pei": 80,
+    "chamber": 0
+  },
+  "archive_sha256": "f6d256e6c1ceffe017f46b92da6d10885ca2d3bc2c5a30e446d41d35d1b49335",
+  "gcode_sha256": "e9eafe916af7c7599028a6d371590ae33ebe2543973c0ef5737e2aca6f692637"
+}
