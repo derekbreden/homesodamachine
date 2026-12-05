@@ -709,6 +709,13 @@
       "said": "Tube fit verified good on that last print from mark 2.",
       "tried": "4 mm LLDPE tube fit in the Mark2 f2-flavor-a-corbel and f4-flavor-b-plinth cold-core lid clip coupons",
       "record": "hardware/print-tests/foam-cap-f2-f4-fit/prints/mark2/2026-12-01-foam-cap-f2-f4-fit-mark2-e85deeba/physical-result.json"
+    },
+    {
+      "material": "HSM-0455",
+      "date": "2026-12-05",
+      "said": "other than that, all of these turned out great and like this guy, for example, is going to fit into here pretty well.",
+      "tried": "the production Mark2 small-petgf pump-snap-cap (job 1515867059) slid into the printed foam-cap-lid-top receiver rails in hand",
+      "record": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-02-production-accessories-full-coupon8-mark2/physical-result.json"
     }
   ]
 }

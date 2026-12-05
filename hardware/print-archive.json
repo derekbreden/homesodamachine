@@ -3108,6 +3108,12 @@
       "bytes": 588147,
       "sha256": "77333f6d26b981ce5e9b504b33e6f6a4f5965db3fa8cfbfa46d62756ba341c3a"
     },
+    "555b2fdaee3233376880fb0c37b0c770b11100f3": {
+      "archive": "collet-press-back-edge-repro-mark2-853833c0001aa19f.zip",
+      "bytes": 56099,
+      "offset": 74,
+      "sha256": "df50381c0284d09497eca683b23b0369df6bf433550b90e10d2308da819b4535"
+    },
     "559432e6990f424816d5cf5741fce154e138d847": {
       "archive": "back-top-mark1-52c57ae3940c5454.zip",
       "bytes": 45145537,
@@ -7998,6 +8004,12 @@
       "bytes": 343736,
       "sha256": "a877a063d3e498a889a9c77603e6b584a4ba48e2ad5f32286b074404109b353a"
     },
+    "df18dec8f93ebc70312e60dae605ded6ec81365d": {
+      "archive": "collet-press-back-edge-repro-mark2-853833c0001aa19f.zip",
+      "bytes": 398629,
+      "offset": 56247,
+      "sha256": "fc172ca7dee956516377ea4e622131821d5af1ebabffcb7ea7081dffc2584257"
+    },
     "df3d50eb44b414e8e208c4b1759b2216409354eb": {
       "archive": "legacy-print-5-2deadf4a08b4b3fc.zip",
       "offset": 277720246,
@@ -9555,6 +9567,8 @@
     "hardware/printed-parts/cold-core/reed-bridge/prints/2026-11-28-small-petg-mark1/2026-11-28-small-petg-mark1-eb813a54.gcode.3mf": "258c2d731348435746cd01ca34d5fc01610ac616",
     "hardware/printed-parts/cold-core/reservoir/prints/2026-11-28-foiled-seats-mark1/reservoir.gcode.3mf": "4eaa006b2b4ca8fe7236162a9c986eb7fed0d6eb",
     "hardware/printed-parts/cold-core/reservoir/reservoir.3mf": "20a8edb381d841285dbd8187d27ebf94ba383a00",
+    "hardware/printed-parts/collet-press/prints/2026-12-05-back-edge-repro-mark2/2026-12-05-collet-press-back-edge-repro-mark2-cbc6b995-textured-pei/2026-12-05-collet-press-back-edge-repro-mark2-cbc6b995-textured-pei.3mf": "555b2fdaee3233376880fb0c37b0c770b11100f3",
+    "hardware/printed-parts/collet-press/prints/2026-12-05-back-edge-repro-mark2/2026-12-05-collet-press-back-edge-repro-mark2-cbc6b995-textured-pei/2026-12-05-collet-press-back-edge-repro-mark2-cbc6b995-textured-pei.gcode.3mf": "df18dec8f93ebc70312e60dae605ded6ec81365d",
     "hardware/printed-parts/drain-readiness/prints/2026-10-10-current-back-top-bridge50-mark1/2026-10-10-current-back-top-tree-bridge50-black-z018-mark1.3mf": "7d3ed9f3606774fcaf426b0579c134c62bf75069",
     "hardware/printed-parts/drain-readiness/prints/2026-10-11-back-top-groove-supports-mark1/2026-10-11-back-top-solid-hosts-local-groove-ribbons-black-z018-mark1.3mf": "a9413e96436e6ca2c13474318e68a78d3a9dd809",
     "hardware/printed-parts/drain-readiness/projects/labels-black-z004-mark2.3mf": "e335b12efd3f97ca1932fb223d39ba4dc1af20f4",

@@ -1,0 +1,66 @@
+{
+  "archive": "hardware/printed-parts/collet-press/prints/2026-12-05-back-edge-repro-mark2/2026-12-05-collet-press-back-edge-repro-mark2-cbc6b995-textured-pei/2026-12-05-collet-press-back-edge-repro-mark2-cbc6b995-textured-pei.gcode.3mf",
+  "archive_sha256": "fc172ca7dee956516377ea4e622131821d5af1ebabffcb7ea7081dffc2584257",
+  "bead_envelope_plate_mm": [
+    [
+      87.59148800000001,
+      258.390488
+    ],
+    [
+      199.261357,
+      298.58151200000003
+    ]
+  ],
+  "bed_border_mm": 20.0,
+  "bed_margins_mm": {
+    "back": 21.418487999999968,
+    "front": 258.390488,
+    "left": 87.59148800000001,
+    "right": 125.738643
+  },
+  "checks": {
+    "archive": true,
+    "bed_border": true,
+    "fine_and_transition_bands": true,
+    "show_faces_support_free": true,
+    "solid_hosts_sampled": true,
+    "z_trim": true
+  },
+  "emitted_z_trim_mm": [
+    0.0,
+    0.08
+  ],
+  "expected_emitted_textured_trim_mm": 0.08,
+  "fine_and_transition_bands": [],
+  "fine_band_unbacked_roads": [],
+  "fine_band_unbacked_statistics_requested": false,
+  "first_second_layer_stack": {
+    "1901": {
+      "fraction_over_first_layer": 0.9777151855144749,
+      "second_layer_centerline_outside_first_mm": 27.898789308287476,
+      "second_layer_model_bead_area_mm2": 1763.2302374823028
+    }
+  },
+  "gcode_md5_matches": true,
+  "layers": 74,
+  "minimum_bed_margin_mm": 21.418487999999968,
+  "pass": true,
+  "project_check": true,
+  "scope": "Commanded paths and bead envelopes from this archive. Support removal, surface finish, fit and strength are physical observations.",
+  "show_face_contacts": [],
+  "show_face_minimum_bead_clearance_mm": null,
+  "solid_host_deposition": [],
+  "support_roads": 0,
+  "support_topology": {
+    "1901": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    }
+  }
+}

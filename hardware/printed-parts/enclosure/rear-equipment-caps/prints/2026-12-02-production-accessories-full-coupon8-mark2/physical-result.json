@@ -1,0 +1,87 @@
+{
+  "job_id": "1515867059",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "outcome": "MIXED",
+  "recorded_at": "2026-12-05",
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.1,
+  "emitted_z_trim_mm": 0.08,
+  "emitted_temperatures_c": {
+    "nozzle_initial_layer": 265,
+    "nozzle_other_layers": 280,
+    "bed_textured_pei": 80,
+    "chamber": 0
+  },
+  "videos": [
+    {
+      "clip": "C050",
+      "filename": "A_0001C050A261205_141239GE_CANON.MP4",
+      "archive_path": "Canon-R50V/2026-12-05/A_0001C050A261205_141239GE_CANON.MP4",
+      "sha256": "a15a4086197c782fc49cdc64b3a75a95879b26e329f93d8b5805d6b02c5e9e34",
+      "duration_s": 149.85
+    },
+    {
+      "clip": "C051",
+      "filename": "A_0001C051A261205_141536NX_CANON.MP4",
+      "archive_path": "Canon-R50V/2026-12-05/A_0001C051A261205_141536NX_CANON.MP4",
+      "sha256": "ef9611a70188a04cb071deae76336e85526e5013199fb5a547a3a253ca072cd6",
+      "duration_s": 35.84
+    }
+  ],
+  "photos": [
+    "photos/C050-00m14s-asse-snap-cap-flat-edge.jpg",
+    "photos/C050-00m31s-collet-press-base-lift.jpg",
+    "photos/C050-00m48s-collet-press-45deg-underside.jpg",
+    "photos/C050-00m54s-collet-press-45deg-profile.jpg",
+    "photos/C050-01m35s-pump-retainer-edge-lift.jpg",
+    "photos/C050-01m42s-pump-retainer-bottom-edge.jpg",
+    "photos/C050-02m06s-pump-snap-cap-seated-fit.jpg"
+  ],
+  "observation": "Most pieces on the 13-part Mark2 full-Coupon-8 small-petgf plate (job 1515867059, 269 layers, bare Textured PEI with G29.1 Z0.08, 265 C initial / 280 C other layers, 80 C bed) printed cleanly with flat bottoms, including asse-snap-cap (HSM-0448, center of bed at 89.44 mm brim margin) and pump-snap-cap (HSM-0455), which seated smoothly into foam-cap-lid-top's receiver rails in hand. However, lifting still occurred despite the Full Coupon 8 heavy snap-off perimeter brims on two long, dense edge-placed pieces: (1) collet-press (HSM-0372, 6 walls, 100% zig-zag infill, rear edge at Y 268.5..288.5 mm / 21.51 mm brim margin) lifted along both long edges of its flat handle base (cupping upward along both sides) and showed a rough, bubbly overhang underside along its unsupported 45-degree rising fork ramp; (2) enclosure-pump-retainer (HSM-0082, front and left bed edges at 21.51 mm and 20.48 mm brim margins) lifted slightly along its bottom edge so that edge ended up slightly shorter than nominal. Derek noted the curved bilateral lift feels like print temperature may be a bit too hot, and in C051 asked to first run a single-part controlled reproduction of collet-press alone on Mark2 in the exact same back-edge plate position to test whether the lifting reproduces without the rest of the plate.",
+  "parts_observed": [
+    {
+      "name": "asse-snap-cap",
+      "material": "HSM-0448",
+      "brim_bed_margin_mm": 89.44,
+      "result": "clean_flat",
+      "photo": "photos/C050-00m14s-asse-snap-cap-flat-edge.jpg",
+      "quote": "a lot of them turned out beautifully, absolutely. No lifting there. This would be the lifting edge, very flat there"
+    },
+    {
+      "name": "collet-press",
+      "material": "HSM-0372",
+      "plate_bounds_mm": [[97.69, 268.49, 0.0], [199.31, 288.49, 17.87]],
+      "brim_bed_margin_mm": 21.51,
+      "result": "lifted_and_rough_45deg_underside",
+      "photos": [
+        "photos/C050-00m31s-collet-press-base-lift.jpg",
+        "photos/C050-00m48s-collet-press-45deg-underside.jpg",
+        "photos/C050-00m54s-collet-press-45deg-profile.jpg"
+      ],
+      "quote": "a few of them, like this one, experienced a bit of lifting ... on both of those sides of it. It's lifted just a bit and it's more in the center and you can maybe see it better on the bottom where the edges just kind of lift it up a bit and the worst part of this one is our 45 degree build up there, just, it's too steep, shallow, I guess, whatever direction of an angle there for it to get a very clean thing. So that one didn't turn out great"
+    },
+    {
+      "name": "enclosure-pump-retainer",
+      "material": "HSM-0082",
+      "brim_bed_margin_mm": [21.51, 20.48],
+      "result": "lifted_edge",
+      "photos": [
+        "photos/C050-01m35s-pump-retainer-edge-lift.jpg",
+        "photos/C050-01m42s-pump-retainer-bottom-edge.jpg"
+      ],
+      "quote": "there was also some lifting on some of these ... on this one, it lifted up just a bit on this edge, so this edge is a bit shorter than it should be. You can see it on both sides of it, I think, and if you get a good angle at the bottom of it there, you can see that it just, it lifted up on that edge of it."
+    },
+    {
+      "name": "pump-snap-cap",
+      "material": "HSM-0455",
+      "brim_bed_margin_mm": 22.6,
+      "result": "clean_and_fits_receiver",
+      "photo": "photos/C050-02m06s-pump-snap-cap-seated-fit.jpg",
+      "quote": "other than that, all of these turned out great and like this guy, for example, is going to fit into here pretty well."
+    }
+  ],
+  "derek_hypothesis": "my thought, just based on like this guy in particular, how it's just curved on both sides, it just, and even here, it just feels like maybe our temperature is a bit too hot.",
+  "follow_up_request_c051": "Thinking about it some more, I think what I'd really like to try first is just very simply printing one of these guys again by itself to see if it demonstrates the same lifting problem or if we need the rest of the plate for this lifting problem to present itself. So I'd like to try printing it in the same place on the plate that it was before so that it's on like I think it's a further edge or something, but not the rest of the plate because I just want to see if we can get a smaller reproduction of what happened with this one.",
+  "follow_up": "../../../../collet-press/prints/2026-12-05-back-edge-repro-mark2/print-plan.json"
+}

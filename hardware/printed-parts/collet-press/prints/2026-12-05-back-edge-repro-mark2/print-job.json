@@ -1,0 +1,32 @@
+{
+  "purpose": "Single-part controlled reproduction of collet-press (HSM-0372) on Mark2 bare Textured PEI Plate at its exact rear-edge bed coordinates from small-petgf job 1515867059 (model X 97.69..199.31, Y 268.49..288.49; Full Coupon 8 heavy snap-off perimeter brim X 87.69..185.30, Y 258.49..298.49; 21.42 mm full-bead rear margin) with identical +0.10 mm user Z trim (emitting G29.1 Z0.08), 6 walls, 100% zig-zag infill, and 265/280 C nozzle / 80 C bed temperatures, without the other 12 parts or prime tower, to test whether the bilateral base lifting reproduces standalone (Canon C051).",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "printer_task_id": "1528415824",
+  "submitted_name": "2026-12-05-collet-press-back-edge-repro-mark2-cbc6b995-textured-pei.gcode.3mf",
+  "accepted_at": "2026-12-05T19:37:47+00:00",
+  "previous_job_id": "1523359362",
+  "firmware_state_at_launch": "RUNNING",
+  "firmware_total_layers": 74,
+  "mc_remaining_time_min": 36,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [],
+  "ai_monitoring_full_throttle": true,
+  "launch_receipt": ".cache/printer-control/Mark2-1528415824-launch.json",
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.1,
+  "emitted_z_trim_commands_mm": [
+    0.0,
+    0.08
+  ],
+  "archive_sha256": "fc172ca7dee956516377ea4e622131821d5af1ebabffcb7ea7081dffc2584257",
+  "gcode_sha256": "9c99ac92ddb6bf01eb6252886ec6d71aa09b96b53b514ac1357378531210c196"
+}

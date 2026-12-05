@@ -1,0 +1,80 @@
+{
+  "purpose": "Bind the current collet-press-back-edge-repro mesh to its production project, native slice and published replay.",
+  "piece": "collet-press-back-edge-repro",
+  "material_id": "HSM-0372",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "status": "prepared",
+  "prepared_utc": "2026-12-05T19:34:10+00:00",
+  "source_revision": "43d9ce5df06d03babe9ecd39ff60f8ffe2c5e33c",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true,
+    "reason": "Match Mark2 job 1515867059 (small-petgf) on the fixed left hardened Standard nozzle while Mark1 is out of service.",
+    "side": "left",
+    "sliced_diameter_mm": 0.4,
+    "sliced_volume_type": "Standard"
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.1,
+  "emitted_z_trim_commands_mm": [
+    0,
+    0.08
+  ],
+  "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+  "recipe_sha256": "c9c4a46739754a0ce62afaa1c2ce131c3a17decba7f2a958e89295fb66d67e23",
+  "profile": "hardware/printed-parts/petgf.profile.json",
+  "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
+  "source_stl": "hardware/printed-parts/collet-press/collet-press.stl",
+  "source_stl_sha256": "c7844502e96123f02d6653b0a793f2dcd74964f7022f125d3b3929ebbd0c9141",
+  "source_fine_archive": "hardware/printed-parts/collet-press/collet-press.step.npz",
+  "source_fine_archive_sha256": "590d6b3e44e99824ee4368755355410c04fa471e0612ccb0c465b30f589f1f9c",
+  "archive": "2026-12-05-collet-press-back-edge-repro-mark2-cbc6b995-textured-pei/2026-12-05-collet-press-back-edge-repro-mark2-cbc6b995-textured-pei.gcode.3mf",
+  "archive_sha256": "fc172ca7dee956516377ea4e622131821d5af1ebabffcb7ea7081dffc2584257",
+  "gcode_sha256": "9c99ac92ddb6bf01eb6252886ec6d71aa09b96b53b514ac1357378531210c196",
+  "project": "2026-12-05-collet-press-back-edge-repro-mark2-cbc6b995-textured-pei/2026-12-05-collet-press-back-edge-repro-mark2-cbc6b995-textured-pei.3mf",
+  "project_sha256": "df50381c0284d09497eca683b23b0369df6bf433550b90e10d2308da819b4535",
+  "preparation": "2026-12-05-collet-press-back-edge-repro-mark2-cbc6b995-textured-pei/preparation.json",
+  "native_review": "2026-12-05-collet-press-back-edge-repro-mark2-cbc6b995-textured-pei/review.json",
+  "support_audits": [
+    "2026-12-05-collet-press-back-edge-repro-mark2-cbc6b995-textured-pei/support-audit-1901.json"
+  ],
+  "layers": 74,
+  "estimated_seconds": 2309.0439178277893,
+  "minimum_bead_bed_margin_mm": 21.418487999999968,
+  "native_slicer_warnings": [],
+  "project_source_mesh_checks": [
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 7.460947415438568e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "collet-press",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          97.68694293499999,
+          268.485687256,
+          0
+        ],
+        [
+          199.313092589,
+          288.485687256,
+          17.868787766
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 532
+    }
+  ],
+  "replay_sha256": "8282f2c58b104ddf4313173bed4d55e4db5d61ee1a2cc1701360a70d89070a88",
+  "replay": "print-playbacks/8282f2c58b104ddf4313173bed4d55e4db5d61ee1a2cc1701360a70d89070a88.json.gz"
+}

@@ -733,6 +733,128 @@
       ],
       "pose_reason": "Use the exported pose with the handle flat on the bed and the fork rising from it."
     },
+    "collet-press-back-edge-repro": {
+      "printer": "Mark2",
+      "nozzle": {
+        "side": "left",
+        "diameter_mm": 0.4,
+        "flow": "Standard",
+        "hardened": true,
+        "reason": "Match Mark2 job 1515867059 (small-petgf) on the fixed left hardened Standard nozzle while Mark1 is out of service."
+      },
+      "material": "Polymaker Fiberon PET-GF15, black",
+      "z_trim_mm": {
+        "value": 0.1,
+        "reason": "Match Mark2 job 1515867059 (+0.10 mm user Z trim, emitting G29.1 Z0.08 on bare Textured PEI Plate) for the single-part lifting reproduction requested in Canon C051."
+      },
+      "yaw_degrees": 0.0,
+      "plate_border_mm": 20.0,
+      "plate_offset_mm": {
+        "value": [
+          -19.0,
+          118.4856872558594
+        ],
+        "reason": "Place collet-press and its Full Coupon 8 heavy perimeter brim at the exact same rear-edge bed coordinates as Mark2 small-petgf job 1515867059 (model X 97.69..199.31, Y 268.49..288.49; brim X 87.69..185.30, Y 258.49..298.49; 21.51 mm rear margin) without the rest of the plate, per Canon C051."
+      },
+      "settings": {
+        "overhang_2_4_speed": {
+          "value": [
+            "35",
+            "35",
+            "35",
+            "35",
+            "35"
+          ],
+          "reason": "Match small-petgf plate process overhang speed."
+        },
+        "overhang_3_4_speed": {
+          "value": [
+            "35",
+            "35",
+            "35",
+            "35",
+            "35"
+          ],
+          "reason": "Match small-petgf plate process overhang speed."
+        },
+        "override_process_overhang_speed": {
+          "value": [
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "Match small-petgf plate overhang speed override so collet-press object settings apply identically."
+        }
+      },
+      "parts": [
+        {
+          "name": "collet-press",
+          "stl": "hardware/printed-parts/collet-press/collet-press.stl",
+          "features": [
+            {
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "width_mm": 10.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 3.08,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 40.0,
+              "corner_keep_mm": 18.0,
+              "exclude_boxes_print_mm": [
+                [
+                  36.8,
+                  -22.0,
+                  52.0,
+                  22.0
+                ]
+              ],
+              "reason": "Identical Full Coupon 8 separate-object heavy perimeter brim from Mark2 small-petgf job 1515867059 (excludes X>=36.8 mm so the rising fork ramp stays clear through Z=3.08 mm)."
+            }
+          ],
+          "object_settings": {
+            "wall_loops": {
+              "value": "6",
+              "reason": "Identical to small-petgf collet-press."
+            },
+            "sparse_infill_density": {
+              "value": "100%",
+              "reason": "Identical to small-petgf collet-press."
+            },
+            "sparse_infill_pattern": {
+              "value": "zig-zag",
+              "reason": "Identical to small-petgf collet-press."
+            },
+            "enable_support": {
+              "value": "0",
+              "reason": "Identical to small-petgf collet-press."
+            },
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by the separate-object Full Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by the separate-object Full Coupon 8 heavy perimeter brim."
+            },
+            "overhang_1_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Identical to small-petgf collet-press."
+            },
+            "overhang_2_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Identical to small-petgf collet-press."
+            }
+          }
+        }
+      ],
+      "pose_reason": "Identical to small-petgf job 1515867059: handle flat on the bed and fork rising from it at yaw 0 deg on the rear edge."
+    },
     "foam-shell": {
       "printer": "Mark2",
       "nozzle": {
