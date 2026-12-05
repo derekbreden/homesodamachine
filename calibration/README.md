@@ -1,8 +1,8 @@
 # calibration
 
 Project-specific working calibration for Home Soda Machine. Universal calibration
-rooms (`Principle.md`, `principle/{You,Framing,Memory,Provenance}.md`) and the
-global hooks that read them (`block-residue.sh`, `block-memory-write.sh`) live in
+rooms (`Principle.md`, `principle/{You,Framing,Provenance}.md`) and the global
+hook that reads them (`block-residue.sh`) live in
 `~/Developer/harness/calibration/` and `~/Developer/harness/hooks/`.
 
 - [`editing.md`](editing.md) covers Home Soda Machine-specific editing rules (costs
