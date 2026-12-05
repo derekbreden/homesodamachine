@@ -1,8 +1,6 @@
 # calibration
 
-Project-specific working calibration for Home Soda Machine. Universal calibration
-rooms (`Principle.md`, `principle/{You,Framing,Provenance}.md`) live in
-`~/Developer/harness/calibration/`.
+Project-specific working calibration for Home Soda Machine.
 
 - [`editing.md`](editing.md) covers Home Soda Machine-specific editing rules (costs
   ledger, measured vs. assumed Sim UI inputs, physics parameters, retirement).
