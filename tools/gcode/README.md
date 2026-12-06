@@ -72,11 +72,13 @@ hsm-gcode view playback SLICE.gcode.3mf --layers FIRST-LAST --title "Print motio
 hsm-gcode view playback SLICE.gcode.3mf --layers all --inline --title "Whole plate" --out PAGE.html
 ```
 
-Playback runs continuously across the selected layers, with a timeline, playback speed and
-print, nozzle-following and whole-printer cameras. The Print and Whole printer cameras stay
-fixed relative to the frame during playback and scrubbing. The head moves in XY at gantry
-height as the bed and deposited paths move opposite commanded Z. Follow nozzle tracks the
-head in XY. `--bed-model` accepts the binary build-plate STL from the printer's profile.
+Playback renders every deposited bead as GPU-instanced 3D extrusions with horizon ambient
+occlusion, a calibrated build plate, surface-aware Trackball navigation, a ViewCube, layer-by-layer
+scrubbing, color modes (`Type`, `Height`, `Filament`), active-layer slice focus, and clickable
+toolpath filters. The `Print` camera stays anchored to the build plate as layers stack upward so
+zoomed-in inspection holds steady while scrubbing. `Whole printer` keeps the camera fixed to the
+H2C frame while the bed descends opposite commanded Z under the fixed gantry, and `Follow nozzle`
+tracks the head in XY. `--bed-model` accepts the binary build-plate STL from the printer's profile.
 The remaining H2C hardware is a simplified reference model. Start at the first layer when
 the view needs all previously deposited material.
 

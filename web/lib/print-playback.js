@@ -65,36 +65,21 @@ function printSettings(processSettings) {
 }
 
 const styles = `
-:root { color-scheme: dark; font: 16px system-ui, sans-serif; background: #10319c; color: white;
-  --foreground: white; --muted-foreground: #dce6ff; --secondary: #1941a9;
-  --viz-series-1: #ff9152; --viz-series-2: #94b8ff; --viz-series-3: #95e8be; --viz-series-4: #ffc1eb;
+:root { color-scheme: dark; font: 16px "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  background: #0b1636; color: #f4f7ff;
+  --background: #0b1636; --foreground: #f4f7ff; --muted-foreground: #bfd2fb; --secondary: #153388;
+  --viz-series-1: #f47a38; --viz-series-2: #5fa4fa; --viz-series-3: #3ad9a0; --viz-series-4: #f26bc6;
   --input: #6b8fe9;
-  --primary: #ff9152; --primary-foreground: #10319c; }
+  --primary: #ff8442; --primary-foreground: #0b1840; }
 * { box-sizing: border-box; }
-body { --playback-padding: clamp(.75rem, 2vw, 1.5rem); margin: 0; padding: var(--playback-padding); }
-body #hsm-motion-playback { max-width: 80rem; margin: auto; height: calc(100dvh - 2 * var(--playback-padding));
-  grid-template-rows: auto auto minmax(11rem, 1fr) auto auto auto; }
-body #hsm-motion-playback h2 { max-width: 100%; margin: 0; font-size: clamp(1rem, 2.5vw, 1.35rem); }
-body #hsm-motion-playback .motion-stage { height: 100%; min-height: 0; max-height: none;
-  aspect-ratio: auto; background: #0d2982; border-radius: .5rem; }
-.motion-controls { position: relative; }
-.motion-controls button, .motion-controls select, .print-settings summary { min-height: 44px; padding: .375rem .625rem; border: 1px solid var(--input);
-  border-radius: .375rem; background: var(--secondary); color: var(--secondary-foreground); font: inherit; }
-.motion-controls .btn-primary { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
-.print-settings { margin-inline-start: auto; }
-.print-settings summary { cursor: pointer; padding-block: .625rem; }
-.print-settings dl { position: absolute; inset-inline-end: 0; inset-block-end: calc(100% + .5rem); z-index: 1;
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1rem; margin: 0; padding: .875rem;
-  width: min(25rem, 100%); max-height: min(18rem, 45dvh); overflow: auto; overflow-wrap: anywhere;
-  border: 1px solid var(--input); border-radius: .375rem; background: var(--secondary); color: var(--secondary-foreground);
-  font-size: .875rem; }
-.print-settings dt { color: var(--muted-foreground); }
-.print-settings dd { margin: 0; }
-.motion-scrubber input { min-height: 36px; margin: 0; accent-color: var(--primary); }
-.text-small { font-size: .875rem; }
-.text-muted { color: var(--muted-foreground); }
-.tabular-nums { font-variant-numeric: tabular-nums; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html, body { margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden; background: #0b1636; }
+body #hsm-motion-playback {
+  width: 100%; height: 100dvh; max-width: none; border: 0; border-radius: 0;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+body #hsm-motion-playback .motion-stage {
+  height: 100%; min-height: 0; max-height: none; aspect-ratio: auto;
+}
 `;
 
 export function mountPrintPlayback(app) {
@@ -121,7 +106,7 @@ export function mountPrintPlayback(app) {
 <title>${title}</title><style>${styles}</style></head><body>${body}
 <script>addEventListener("keydown", event => {
   if (event.key === "Escape" && parent !== window) {
-    parent.postMessage({ type: ${JSON.stringify(HSM_EVENTS.DOCUMENT_ESCAPE)} }, location.origin);
+    parent.postMessage({ type: ${JSON.stringify(HSM_EVENTS.DOCUMENT_ESCAPE)} }, "*");
   }
 });</script></body></html>`);
     } catch (error) {

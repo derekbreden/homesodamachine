@@ -1,55 +1,366 @@
 <style>
-#hsm-motion-playback { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--font-size-base, 14px) * .75); min-width: 0; }
-#hsm-motion-playback h2 { max-width: calc(100% - 90px); }
-#hsm-motion-playback .motion-stage { position: relative; width: 100%; aspect-ratio: 1.6; min-height: 280px; max-height: 520px; touch-action: none; }
-#hsm-motion-playback .motion-stage canvas { display: block; width: 100%; height: 100%; }
-#hsm-motion-playback .motion-status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5em 1em; }
-#hsm-motion-playback .motion-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; }
-#hsm-motion-playback .motion-controls label { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; }
-#hsm-motion-playback .motion-scrubber { display: grid; gap: .25em; }
-#hsm-motion-playback .motion-legend { display: flex; flex-wrap: wrap; gap: .5em 1.25em; }
-#hsm-motion-playback .motion-legend span:not([hidden]) { display: inline-flex; align-items: center; gap: .4em; }
-#hsm-motion-playback .motion-swatch { width: 1em; height: .3em; }
-#hsm-motion-playback .motion-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted-foreground); }
-#hsm-motion-playback input[type="range"] { width: 100%; }
-@media(max-width: 420px) { #hsm-motion-playback .motion-stage { aspect-ratio: 1.1; } }
+#hsm-motion-playback {
+  --pb-bg: #0b1636;
+  --pb-surface: rgba(11, 25, 66, 0.86);
+  --pb-surface-solid: #102561;
+  --pb-border: rgba(124, 162, 245, 0.32);
+  --pb-border-strong: rgba(152, 186, 255, 0.55);
+  --pb-text: #f4f7ff;
+  --pb-muted: #bfd2fb;
+  --pb-accent: #ff8442;
+  --pb-accent-fg: #0b1840;
+  color-scheme: dark;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(280px, 1fr) auto;
+  min-width: 0;
+  color: var(--pb-text);
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  background: #09132e;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--pb-border);
+}
+#hsm-motion-playback *, #hsm-motion-playback *::before, #hsm-motion-playback *::after { box-sizing: border-box; }
+#hsm-motion-playback .motion-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.55;
+  min-height: 340px;
+  max-height: 620px;
+  overflow: hidden;
+  touch-action: none;
+  background: radial-gradient(ellipse at 50% 44%, #152b63 0%, #0b173a 58%, #070e24 100%);
+  cursor: grab;
+}
+#hsm-motion-playback .motion-stage:active { cursor: grabbing; }
+#hsm-motion-playback .motion-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#hsm-motion-playback .motion-loading {
+  position: absolute; inset: 0; z-index: 20; display: grid; place-items: center;
+  background: rgba(7, 14, 36, 0.72); color: var(--pb-muted); font-size: 0.9rem; font-weight: 500;
+}
+
+/* Top-left floating header + live telemetry */
+#hsm-motion-playback .motion-hud-top {
+  position: absolute; top: 12px; left: 12px; right: 152px; z-index: 6;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+  pointer-events: none;
+}
+#hsm-motion-playback .motion-title-card {
+  display: inline-flex; flex-direction: column; gap: 3px; max-width: 100%;
+  padding: 8px 12px; border-radius: 9px;
+  background: rgba(8, 18, 48, 0.78);
+  border: 1px solid var(--pb-border);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(2, 6, 20, 0.34);
+}
+#hsm-motion-playback h2 {
+  margin: 0; font-size: clamp(0.86rem, 1.5vw, 1.04rem); font-weight: 700; line-height: 1.25;
+  letter-spacing: -0.01em; color: #ffffff;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+}
+#hsm-motion-playback .motion-status {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35em 0.85em;
+  font-size: 0.76rem; line-height: 1.3; color: var(--pb-muted);
+}
+#hsm-motion-playback #motion-layer { color: #ffffff; font-weight: 600; }
+#hsm-motion-playback .motion-hint {
+  position: absolute; left: 12px; bottom: 10px; z-index: 5;
+  padding: 4px 9px; border-radius: 6px;
+  background: rgba(8, 18, 48, 0.62); border: 1px solid rgba(124, 162, 245, 0.2);
+  color: rgba(203, 220, 255, 0.72); font-size: 0.68rem; line-height: 1.3;
+  pointer-events: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: opacity 0.45s ease;
+}
+#hsm-motion-playback .motion-hint.is-faded { opacity: 0; }
+
+/* Right-edge vertical layer rail (desktop & tablet) */
+#hsm-motion-playback .layer-rail[hidden],
+#hsm-motion-playback .mobile-layer-step[hidden] { display: none; }
+#hsm-motion-playback .layer-rail {
+  position: absolute; top: 156px; right: 14px; bottom: 14px; z-index: 7;
+  width: 46px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 7px 5px; border-radius: 10px;
+  background: rgba(8, 18, 48, 0.82); border: 1px solid var(--pb-border);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(2, 6, 20, 0.36);
+}
+#hsm-motion-playback .layer-rail-btn {
+  width: 34px; height: 28px; padding: 0; border-radius: 6px;
+  border: 1px solid var(--pb-border); background: rgba(25, 53, 128, 0.72);
+  color: #eef4ff; font: 700 0.72rem/1 system-ui, sans-serif; cursor: pointer;
+  display: grid; place-items: center; flex: none;
+  transition: background 0.12s, border-color 0.12s;
+}
+#hsm-motion-playback .layer-rail-btn:hover { background: rgba(39, 76, 176, 0.92); border-color: var(--pb-border-strong); }
+#hsm-motion-playback .layer-rail-btn:active { background: var(--pb-accent); color: var(--pb-accent-fg); }
+#hsm-motion-playback .layer-rail-val {
+  width: 38px; padding: 3px 2px; border: 1px solid rgba(124, 162, 245, 0.25); border-radius: 5px;
+  background: rgba(6, 14, 38, 0.85); color: #ffffff;
+  font: 700 0.72rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-align: center; font-variant-numeric: tabular-nums; flex: none;
+  -moz-appearance: textfield;
+}
+#hsm-motion-playback .layer-rail-val::-webkit-outer-spin-button,
+#hsm-motion-playback .layer-rail-val::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+#hsm-motion-playback .layer-rail-val:focus { outline: 2px solid var(--pb-accent); outline-offset: 1px; }
+#hsm-motion-playback .layer-rail-track {
+  position: relative; flex: 1 1 auto; min-height: 70px; width: 32px;
+  display: flex; align-items: center; justify-content: center;
+}
+#hsm-motion-playback .layer-rail-range {
+  writing-mode: vertical-lr; direction: rtl;
+  width: 24px; height: 100%; margin: 0; accent-color: var(--pb-accent); cursor: ns-resize;
+}
+#hsm-motion-playback .layer-rail-max,
+#hsm-motion-playback .layer-rail-min {
+  font: 600 0.62rem/1 ui-monospace, monospace; color: rgba(191, 210, 251, 0.72);
+  font-variant-numeric: tabular-nums; user-select: none;
+}
+
+/* Bottom control dock */
+#hsm-motion-playback .motion-dock {
+  position: relative; z-index: 9;
+  display: grid; gap: 8px;
+  padding: 10px 14px 10px;
+  background: linear-gradient(180deg, #0d1f59 0%, #0b1949 100%);
+  border-top: 1px solid var(--pb-border);
+}
+#hsm-motion-playback .motion-timeline-row {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px;
+}
+#hsm-motion-playback .motion-scrubber { display: flex; align-items: center; gap: 8px; min-width: 0; }
+#hsm-motion-playback input[type="range"]#motion-scrub {
+  width: 100%; min-height: 28px; margin: 0; accent-color: var(--pb-accent); cursor: pointer;
+}
+#hsm-motion-playback .motion-time-box {
+  display: flex; align-items: center; gap: 6px;
+  font: 600 0.78rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #e4ecff; white-space: nowrap;
+}
+#hsm-motion-playback .mobile-layer-step { display: none; align-items: center; gap: 4px; }
+
+#hsm-motion-playback .motion-controls {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+}
+#hsm-motion-playback .motion-group {
+  display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+#hsm-motion-playback .motion-controls label.ctrl-label {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 0.74rem; font-weight: 600; color: var(--pb-muted);
+}
+#hsm-motion-playback .pb-btn,
+#hsm-motion-playback .motion-controls select,
+#hsm-motion-playback .print-settings summary {
+  min-height: 34px; padding: 5px 10px;
+  border: 1px solid var(--pb-border); border-radius: 7px;
+  background: rgba(20, 46, 118, 0.88); color: #eef4ff;
+  font: 600 0.76rem/1.2 inherit; cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+#hsm-motion-playback .pb-btn:hover,
+#hsm-motion-playback .motion-controls select:hover,
+#hsm-motion-playback .print-settings summary:hover {
+  background: rgba(31, 66, 160, 0.95); border-color: var(--pb-border-strong);
+}
+#hsm-motion-playback .pb-btn:focus-visible,
+#hsm-motion-playback .motion-controls select:focus-visible,
+#hsm-motion-playback .print-settings summary:focus-visible {
+  outline: 2px solid #ffffff; outline-offset: 2px;
+}
+#hsm-motion-playback .pb-btn.btn-primary {
+  min-width: 72px; border-color: var(--pb-accent); background: var(--pb-accent); color: var(--pb-accent-fg);
+  font-weight: 700;
+}
+#hsm-motion-playback .pb-btn.btn-primary:hover { filter: brightness(1.08); }
+#hsm-motion-playback .pb-btn[aria-pressed="true"] {
+  border-color: var(--pb-accent);
+  background: rgba(255, 132, 66, 0.22);
+  color: #ffffff;
+}
+
+/* Segmented control for color mode */
+#hsm-motion-playback .pb-seg {
+  display: inline-flex; border: 1px solid var(--pb-border); border-radius: 7px; overflow: hidden;
+  background: rgba(9, 22, 60, 0.85);
+}
+#hsm-motion-playback .pb-seg button {
+  min-height: 32px; padding: 4px 9px; border: 0; background: transparent; color: var(--pb-muted);
+  font: 600 0.73rem/1.2 inherit; cursor: pointer; white-space: nowrap;
+}
+#hsm-motion-playback .pb-seg button + button { border-left: 1px solid rgba(124, 162, 245, 0.22); }
+#hsm-motion-playback .pb-seg button:hover:not([aria-pressed="true"]) { background: rgba(29, 60, 145, 0.65); color: #fff; }
+#hsm-motion-playback .pb-seg button[aria-pressed="true"] { background: var(--pb-accent); color: var(--pb-accent-fg); font-weight: 700; }
+
+/* Interactive legend filter chips */
+#hsm-motion-playback .motion-legend {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px;
+}
+#hsm-motion-playback .legend-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 32px; padding: 4px 9px; border-radius: 999px;
+  border: 1px solid var(--pb-border); background: rgba(15, 36, 94, 0.8);
+  color: #edf3ff; font: 600 0.72rem/1.2 inherit; cursor: pointer;
+  transition: opacity 0.14s, background 0.14s, border-color 0.14s;
+}
+#hsm-motion-playback .legend-chip[hidden] { display: none; }
+#hsm-motion-playback .legend-chip:hover { border-color: var(--pb-border-strong); background: rgba(27, 58, 140, 0.92); }
+#hsm-motion-playback .legend-chip[aria-pressed="false"] { opacity: 0.42; text-decoration: line-through; }
+#hsm-motion-playback .motion-swatch {
+  display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+
+/* Print settings popover */
+#hsm-motion-playback .print-settings { position: relative; margin-inline-start: auto; }
+#hsm-motion-playback .print-settings summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+#hsm-motion-playback .print-settings summary::-webkit-details-marker { display: none; }
+#hsm-motion-playback .print-settings summary::before { content: "⚙"; font-size: 0.82rem; opacity: 0.85; }
+#hsm-motion-playback .print-settings[open] summary { border-color: var(--pb-accent); background: rgba(255, 132, 66, 0.18); }
+#hsm-motion-playback .print-settings dl {
+  position: absolute; inset-inline-end: 0; inset-block-end: calc(100% + 10px); z-index: 40;
+  display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.35fr); gap: 8px 14px;
+  margin: 0; padding: 14px 16px 18px;
+  width: min(30rem, calc(100vw - 28px)); max-height: min(26rem, calc(100dvh - 135px));
+  overflow: auto; overscroll-behavior: contain; overflow-wrap: anywhere;
+  border: 1px solid var(--pb-border-strong); border-radius: 11px;
+  background: rgba(10, 22, 58, 0.96); color: #f2f6ff;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 14px 40px rgba(2, 6, 20, 0.68);
+  font-size: 0.78rem; line-height: 1.45;
+}
+#hsm-motion-playback .print-settings dt { color: var(--pb-muted); font-weight: 600; }
+#hsm-motion-playback .print-settings dd { margin: 0; color: #ffffff; }
+
+#hsm-motion-playback .motion-footnote {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px;
+  font-size: 0.68rem; color: rgba(191, 210, 251, 0.68); line-height: 1.3;
+}
+#hsm-motion-playback .tabular-nums { font-variant-numeric: tabular-nums; }
+#hsm-motion-playback .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 720px), (max-height: 480px) {
+  #hsm-motion-playback .motion-hud-top { top: 8px; left: 8px; right: 118px; }
+  #hsm-motion-playback .motion-title-card { padding: 6px 9px; }
+  #hsm-motion-playback .motion-hint { display: none; }
+  #hsm-motion-playback .layer-rail { display: none; }
+  #hsm-motion-playback .mobile-layer-step { display: inline-flex; }
+  #hsm-motion-playback .motion-dock { padding: 8px 10px 9px; gap: 6px; }
+  #hsm-motion-playback .motion-timeline-row {
+    grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px;
+  }
+  #hsm-motion-playback .motion-time-box { gap: 4px; font-size: 0.72rem; }
+  #hsm-motion-playback #motion-time-total { display: none; }
+  #hsm-motion-playback .motion-controls {
+    position: static;
+    flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
+    scrollbar-width: none; padding-bottom: 2px; gap: 6px;
+    mask-image: linear-gradient(90deg, #000 0%, #000 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 94%, transparent 100%);
+  }
+  #hsm-motion-playback .motion-controls::-webkit-scrollbar { display: none; }
+  #hsm-motion-playback .motion-group,
+  #hsm-motion-playback .pb-seg,
+  #hsm-motion-playback .motion-legend,
+  #hsm-motion-playback .print-settings { flex: none; flex-wrap: nowrap; }
+  #hsm-motion-playback .print-settings { position: static; margin-inline-start: 0; }
+  #hsm-motion-playback .print-settings dl { inset-inline: 10px; width: auto; inset-block-end: calc(100% + 6px); }
+  #hsm-motion-playback .pb-btn,
+  #hsm-motion-playback .motion-controls select,
+  #hsm-motion-playback .print-settings summary { min-height: 36px; padding: 5px 8px; font-size: 0.74rem; }
+  #hsm-motion-playback .motion-footnote { display: none; }
+}
+@media (max-width: 420px) {
+  #hsm-motion-playback .motion-stage { aspect-ratio: 1.05; min-height: 240px; }
+  #hsm-motion-playback .motion-controls label.ctrl-label span.lbl-text { display: none; }
+  #hsm-motion-playback .pb-btn.btn-primary { min-width: 56px; padding-inline: 8px; }
+}
 </style>
 
 <div id="hsm-motion-playback">
-  <h2>{{TITLE}}</h2>
-  <div class="motion-status text-small tabular-nums">
-    <span id="motion-layer"></span>
-    <span id="motion-readout"></span>
+  <div class="motion-stage" id="motion-stage" role="img" aria-label="H2C print playback. Drag to orbit freely, right-drag or Shift-drag to pan, scroll to zoom to cursor.">
+    <div class="motion-hud-top">
+      <div class="motion-title-card">
+        <h2>{{TITLE}}</h2>
+        <div class="motion-status tabular-nums">
+          <span id="motion-layer"></span>
+          <span id="motion-readout"></span>
+        </div>
+      </div>
+    </div>
+    <aside class="layer-rail" id="layer-rail" aria-label="Layer inspection">
+      <button type="button" class="layer-rail-btn" id="layer-up" title="Next layer (→)" aria-label="Next layer">▲</button>
+      <span class="layer-rail-max tabular-nums" id="layer-max-label"></span>
+      <div class="layer-rail-track">
+        <input type="range" class="layer-rail-range" id="layer-scrub" min="1" max="1" value="1" step="1" aria-label="Inspect layer">
+      </div>
+      <span class="layer-rail-min tabular-nums" id="layer-min-label"></span>
+      <input type="number" class="layer-rail-val" id="layer-input" min="1" max="1" value="1" inputmode="numeric" aria-label="Jump to layer number">
+      <button type="button" class="layer-rail-btn" id="layer-down" title="Previous layer (←)" aria-label="Previous layer">▼</button>
+    </aside>
+    <div class="motion-hint" id="motion-hint">Drag orbit · Shift/Right-drag pan · Scroll zoom · Double-click focus · ←/→ layer</div>
+    <div class="motion-loading" id="motion-loading">Preparing 3D print toolpaths…</div>
   </div>
-  <div class="motion-stage" id="motion-stage" role="img" aria-label="H2C print playback. The nozzle moves in XY at a fixed height. The bed moves vertically with the deposited material.">
-    <div class="motion-loading" id="motion-loading">Preparing print motion…</div>
-  </div>
-  <div class="motion-controls">
-    <button type="button" class="btn btn-primary" id="motion-play">Play</button>
-    <label class="form-label">Speed
-      <select class="form-select" id="motion-speed" aria-label="Playback speed">
-        <option value="1">1×</option><option value="5">5×</option><option value="10">10×</option><option value="30">30×</option><option value="60">60×</option>
-        <option value="120">120×</option><option value="240">240×</option><option value="480">480×</option><option value="960">960×</option>
-      </select>
-    </label>
-    <label class="form-label">Camera
-      <select class="form-select" id="motion-camera" aria-label="Camera view">
-        <option value="print">Print</option><option value="follow">Follow nozzle</option><option value="machine">Whole printer</option>
-      </select>
-    </label>
-    <!--PRINT_SETTINGS-->
-  </div>
-  <label class="form-label motion-scrubber">
-    <span class="motion-status tabular-nums"><span>Estimated motion time</span><span id="motion-time"></span></span>
-    <input type="range" class="form-range" id="motion-scrub" min="0" max="1000" value="0" step="1" aria-label="Print motion timeline">
-  </label>
-  <div class="motion-legend text-small text-muted">
-    <span data-road-kind="0" hidden><i class="motion-swatch" aria-hidden="true"></i>Model</span>
-    <span data-road-kind="1" hidden><i class="motion-swatch" aria-hidden="true"></i>Support</span>
-    <span data-road-kind="2" hidden><i class="motion-swatch" aria-hidden="true"></i>Support interface</span>
-    <span data-road-kind="3" hidden><i class="motion-swatch" aria-hidden="true"></i>Bridge</span>
-    <span id="motion-timing-method">Acceleration + braking estimate · simplified H2C hardware</span>
-    <span>Firmware actions and waits excluded</span>
+
+  <div class="motion-dock">
+    <div class="motion-timeline-row">
+      <button type="button" class="pb-btn btn-primary" id="motion-play">Play</button>
+      <label class="motion-scrubber">
+        <span class="sr-only">Estimated motion time</span>
+        <input type="range" class="form-range" id="motion-scrub" min="0" max="1000" value="0" step="1" aria-label="Print motion timeline">
+      </label>
+      <div class="motion-time-box tabular-nums">
+        <div class="mobile-layer-step">
+          <button type="button" class="pb-btn" id="layer-down-mobile" aria-label="Previous layer" title="Previous layer">−L</button>
+          <button type="button" class="pb-btn" id="layer-up-mobile" aria-label="Next layer" title="Next layer">+L</button>
+        </div>
+        <span id="motion-time"><span id="motion-time-cur"></span><span id="motion-time-total"></span></span>
+      </div>
+    </div>
+
+    <div class="motion-controls">
+      <div class="motion-group">
+        <label class="ctrl-label"><span class="lbl-text">Speed</span>
+          <select id="motion-speed" aria-label="Playback speed">
+            <option value="1">1×</option><option value="5">5×</option><option value="10">10×</option><option value="30">30×</option><option value="60">60×</option>
+            <option value="120">120×</option><option value="240">240×</option><option value="480">480×</option><option value="960">960×</option>
+          </select>
+        </label>
+        <label class="ctrl-label"><span class="lbl-text">View</span>
+          <select id="motion-camera" aria-label="Camera view">
+            <option value="print">Print</option><option value="follow">Follow nozzle</option><option value="machine">Whole printer</option>
+          </select>
+        </label>
+        <button type="button" class="pb-btn" id="motion-reset" title="Reset camera (R)">Reset</button>
+      </div>
+
+      <div class="pb-seg" role="group" aria-label="Color mode" id="color-mode-group">
+        <button type="button" data-color-mode="0" aria-pressed="true" title="Color by toolpath type">Type</button>
+        <button type="button" data-color-mode="1" aria-pressed="false" title="Color by print elevation">Height</button>
+        <button type="button" data-color-mode="2" aria-pressed="false" title="Matte dark filament with colored supports and bridges">Filament</button>
+      </div>
+
+      <div class="motion-group">
+        <button type="button" class="pb-btn" id="toggle-slice" aria-pressed="false" title="Dim lower layers to inspect the active layer">Slice</button>
+        <button type="button" class="pb-btn" id="toggle-hardware" aria-pressed="false" title="Show or hide H2C gantry and frame">Printer</button>
+      </div>
+
+      <div class="motion-legend" role="group" aria-label="Toggle toolpath types">
+        <button type="button" class="legend-chip" data-road-kind="0" aria-pressed="true" hidden><i class="motion-swatch" aria-hidden="true"></i>Model</button>
+        <button type="button" class="legend-chip" data-road-kind="1" aria-pressed="true" hidden><i class="motion-swatch" aria-hidden="true"></i>Support</button>
+        <button type="button" class="legend-chip" data-road-kind="2" aria-pressed="true" hidden><i class="motion-swatch" aria-hidden="true"></i>Interface</button>
+        <button type="button" class="legend-chip" data-road-kind="3" aria-pressed="true" hidden><i class="motion-swatch" aria-hidden="true"></i>Bridge</button>
+      </div>
+
+      <!--PRINT_SETTINGS-->
+    </div>
+
+    <div class="motion-footnote">
+      <span id="motion-timing-method">Acceleration + braking estimate · simplified H2C hardware</span>
+      <span>Estimated motion time · firmware actions and waits excluded</span>
+    </div>
   </div>
   <div class="sr-only" id="motion-announcement" aria-live="polite"></div>
 </div>
@@ -60,19 +371,22 @@
 </script>
 <script type="module">
 import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-/*THEME*/
+import { TrackballControls } from "three/addons/controls/TrackballControls.js";
 
-// Playback draws emitted beads and inverse bed motion under a fixed-height gantry.
+// GPU-instanced 3D extrusion playback with surface-aware Trackball navigation and ViewCube.
 const root = document.getElementById("hsm-motion-playback");
-const theme = createInlineMobileTheme(root);
 const data = JSON.parse(document.getElementById("motion-data").textContent);
 const $ = (id) => root.querySelector(`#${id}`);
-const bytes = (text) => { const raw = atob(text), out = new Uint8Array(raw.length); for (let i=0;i<raw.length;i++) out[i]=raw.charCodeAt(i); return out.buffer; };
+const bytes = (text) => {
+  const raw = atob(text), out = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+  return out.buffer;
+};
 async function decompress(text) {
   const stream = new Blob([bytes(text)]).stream().pipeThrough(new DecompressionStream("gzip"));
   return new DataView(await new Response(stream).arrayBuffer());
 }
+
 const sampleStride = 15;
 const roadStride = 15;
 let track, roads, packedRoadKinds;
@@ -87,14 +401,17 @@ if (data.sampled) {
     if (packedRoadKinds && packedRoadKinds.byteLength * roadStride !== roads.byteLength) {
       throw new Error("Print road categories do not match the deposited paths");
     }
+    // Release compressed base64 strings once decoded into binary buffers.
+    data.sampled.track = data.sampled.roads = data.sampled.road_kinds = "";
   } catch (error) {
     $("motion-loading").textContent = "Unable to decode print motion";
     throw error;
   }
   $("motion-timing-method").textContent = surfacePaths
-    ? "Sampled motion · sparse infill hidden · simplified H2C hardware"
-    : "Sampled motion · simplified bead paths and H2C hardware";
+    ? "Sampled 3D toolpaths · sparse infill hidden · simplified H2C hardware"
+    : "Sampled 3D toolpaths · simplified bead paths and H2C hardware";
 }
+
 const detail = data.detail;
 const coordinates = detail && new Int16Array(bytes(detail.positions));
 const profiles = detail && new Float32Array(bytes(detail.kinematics));
@@ -103,316 +420,1859 @@ const flags = detail && new Uint8Array(bytes(detail.flags));
 const dimensions = detail && new Uint8Array(bytes(detail.dimensions));
 const featureIds = detail && new Uint8Array(bytes(detail.feature_ids));
 const count = track ? track.byteLength / sampleStride : flags.length;
-const point = (i, target = new THREE.Vector3()) => target.set(coordinates[3*i]/100,coordinates[3*i+1]/100,coordinates[3*i+2]/100);
-const endTime = (i) => profiles[6*i];
-const duration = track ? data.seconds : endTime(count-1);
-const palette = (token) => { const p=theme.rgba(token); return new THREE.Color(p[0]/255,p[1]/255,p[2]/255).convertSRGBToLinear(); };
+const point = (i, target = new THREE.Vector3()) =>
+  target.set(coordinates[3 * i] / 100, coordinates[3 * i + 1] / 100, coordinates[3 * i + 2] / 100);
+const endTime = (i) => profiles[6 * i];
+const duration = Math.max(track ? data.seconds : endTime(count - 1), 1e-4);
 
-const stage = $("motion-stage");
-const renderer = new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.setClearColor(0,0);
-stage.prepend(renderer.domElement);
-const scene = new THREE.Scene();
-scene.add(new THREE.HemisphereLight(0xffffff,0x808080,2));
-const key = new THREE.DirectionalLight(0xffffff,2.5);
-key.position.set(-100,-200,400); scene.add(key);
-const camera = new THREE.PerspectiveCamera(35,1,.05,2500);
-camera.up.set(0,0,1);
-const controls = new OrbitControls(camera,renderer.domElement);
-controls.enableDamping=false;
-controls.minDistance=8; controls.maxDistance=1400;
-
-const hardware = new THREE.MeshStandardMaterial({color:palette("muted-foreground"),metalness:.3,roughness:.7});
-const frameMaterial = new THREE.MeshStandardMaterial({color:palette("foreground"),transparent:true,opacity:.2,roughness:.7});
-const tipMaterial = new THREE.MeshStandardMaterial({color:palette("viz-series-1"),metalness:.55,roughness:.3});
-const plateMaterial = new THREE.MeshStandardMaterial({color:palette("secondary"),roughness:.9,metalness:.2,side:THREE.DoubleSide});
-const modelMaterial = new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7,metalness:.06});
-const bed = new THREE.Group(); scene.add(bed);
-function box(parent,size,position,material) {
-  const mesh=new THREE.Mesh(new THREE.BoxGeometry(...size),material);
-  mesh.position.set(...position);parent.add(mesh);return mesh;
-}
-if (data.bed_mesh) {
-  const source=new Int16Array(bytes(data.bed_mesh)), positions=new Float32Array(source.length);
-  for(let i=0;i<source.length;i++) positions[i]=source[i]/100;
-  const geometry=new THREE.BufferGeometry();geometry.setAttribute("position",new THREE.BufferAttribute(positions,3));geometry.computeVertexNormals();
-  bed.add(new THREE.Mesh(geometry,plateMaterial));
-} else box(bed,[...data.bed,1],[0,0,-.5],plateMaterial);
-box(bed,[data.bed[0]-6,data.bed[1]-6,8],[0,0,-5],hardware);
-
-const machine = new THREE.Group(); scene.add(machine);
-for(const x of [-data.bed[0]/2-14,data.bed[0]/2+14]) {
-  for(const y of [-data.bed[1]/2-14,data.bed[1]/2+14]) box(machine,[10,10,390],[x,y,-135],frameMaterial);
-  box(machine,[8,data.bed[1]+32,8],[x,0,48],hardware);
-}
-const gantry = new THREE.Group();scene.add(gantry);
-box(gantry,[data.bed[0]+26,8,12],[0,0,42],hardware);
-const head = new THREE.Group();scene.add(head);
-box(head,[40,24,32],[7,4,29],hardware);
-box(head,[26,8,20],[7,-12,28],frameMaterial);
-box(head,[9,9,7],[0,0,8],hardware);
-const coneGeometry = new THREE.CylinderGeometry(1.7,.25,4,18);coneGeometry.rotateX(Math.PI/2);
-const cone=new THREE.Mesh(coneGeometry,tipMaterial);cone.position.z=2;head.add(cone);
-
-const extrusionMoves=[];
+// --- Decode roads into compact GPU instance buffers --------------------------
+const extrusionMoves = [];
 if (flags) for (let i = 0; i < count; i++) if (flags[i]) extrusionMoves.push(i);
 const roadCount = roads ? roads.byteLength / roadStride : extrusionMoves.length;
-const roadKinds = new Uint8Array(roadCount);
+const roadStarts = new Float32Array(Math.max(roadCount, 1) * 3);
+const roadEnds = new Float32Array(Math.max(roadCount, 1) * 3);
+const roadMeta = new Uint8Array(Math.max(roadCount, 1) * 4); // [width_100, height_100, kind, aoFull_255]
 const presentRoadKinds = new Set();
-const roadColorTokens = ["viz-series-1", "viz-series-2", "viz-series-3", "viz-series-4"];
-const roadLegend = root.querySelectorAll("[data-road-kind]");
+
 function detailedRoadKind(feature) {
   if (feature === "Support interface") return 2;
   if (feature.startsWith("Support")) return 1;
   return feature === "Bridge" ? 3 : 0;
 }
-const roadVertices = surfacePaths ? 2 : 8;
-const roadCoordinates = roadVertices * 3;
-const roadPositions = new Float32Array(roadCount * roadCoordinates);
-const roadColors = new Float32Array(roadPositions.length);
-const topology=[0,2,1,1,2,3,4,5,6,5,7,6,0,1,4,1,5,4,2,6,3,3,6,7,0,4,2,2,4,6,1,3,5,3,7,5];
-const roadIndices = surfacePaths ? null : new Uint32Array(roadCount * topology.length);
-const drawUnitsPerRoad = surfacePaths ? roadVertices : topology.length;
-function beadVertices(a,b,width,height,out,offset=0) {
-  const dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy)||1,nx=-dy/n*width/2,ny=dx/n*width/2;
-  out.set([a.x+nx,a.y+ny,a.z,a.x-nx,a.y-ny,a.z,b.x+nx,b.y+ny,b.z,b.x-nx,b.y-ny,b.z,
-    a.x+nx,a.y+ny,a.z-height,a.x-nx,a.y-ny,a.z-height,b.x+nx,b.y+ny,b.z-height,b.x-nx,b.y-ny,b.z-height],offset);
-}
-const a=new THREE.Vector3(),b=new THREE.Vector3();
+
+const a = new THREE.Vector3(), b = new THREE.Vector3();
 const bounds = new THREE.Box3();
-const previousPoint = new Int16Array(3);
-function roadPoint(offset, target) {
-  for (let axis = 0; axis < 3; axis++) previousPoint[axis] += roads.getInt16(offset + 2 * axis, true);
-  return target.set(previousPoint[0] / 100, previousPoint[1] / 100, previousPoint[2] / 100);
+const prevPt = new Int16Array(3);
+function readRoadPoint(offset, target) {
+  for (let axis = 0; axis < 3; axis++) prevPt[axis] += roads.getInt16(offset + 2 * axis, true);
+  return target.set(prevPt[0] / 100, prevPt[1] / 100, prevPt[2] / 100);
 }
-for (let road = 0; road < roadCount; road++) {
-  let width, height;
+
+for (let r = 0; r < roadCount; r++) {
+  let width, height, kind;
   if (roads) {
-    const offset = road * roadStride;
-    roadPoint(offset, a);
-    roadPoint(offset + 6, b);
-    width = roads.getUint8(offset + 12);
-    height = roads.getUint8(offset + 13);
-    roadKinds[road] = packedRoadKinds ? packedRoadKinds.getUint8(road) : roads.getUint8(offset + 14);
+    const off = r * roadStride;
+    readRoadPoint(off, a);
+    readRoadPoint(off + 6, b);
+    width = Math.max(10, roads.getUint8(off + 12));
+    height = Math.max(8, roads.getUint8(off + 13));
+    kind = packedRoadKinds ? packedRoadKinds.getUint8(r) : roads.getUint8(off + 14);
   } else {
-    const movement = extrusionMoves[road];
-    point(movement, a);
-    point(movement + 1, b);
-    width = dimensions[2 * movement];
-    height = dimensions[2 * movement + 1];
-    roadKinds[road] = detailedRoadKind(data.features[featureIds[movement]]);
+    const move = extrusionMoves[r];
+    point(move, a);
+    point(move + 1, b);
+    width = Math.max(10, dimensions[2 * move]);
+    height = Math.max(8, dimensions[2 * move + 1]);
+    kind = detailedRoadKind(data.features[featureIds[move]]);
   }
-  presentRoadKinds.add(roadKinds[road]);
+  presentRoadKinds.add(kind);
   bounds.expandByPoint(a).expandByPoint(b);
-  const offset = road * roadCoordinates;
-  if (surfacePaths) {
-    a.toArray(roadPositions, offset);
-    b.toArray(roadPositions, offset + 3);
-  } else {
-    beadVertices(a, b, width / 100, height / 100, roadPositions, offset);
-    for (let corner = 0; corner < topology.length; corner++) {
-      roadIndices[road * topology.length + corner] = road * roadVertices + topology[corner];
-    }
-  }
-}
-for (const label of roadLegend) {
-  label.hidden = !presentRoadKinds.has(Number(label.dataset.roadKind));
-}
-const roadGeometry = new THREE.BufferGeometry();
-roadGeometry.setAttribute("position", new THREE.BufferAttribute(roadPositions, 3));
-roadGeometry.setAttribute("color", new THREE.BufferAttribute(roadColors, 3));
-roadGeometry.setDrawRange(0, 0);
-if (surfacePaths) {
-  bed.add(new THREE.LineSegments(roadGeometry, new THREE.LineBasicMaterial({ vertexColors: true })));
-} else {
-  roadGeometry.setIndex(new THREE.BufferAttribute(roadIndices, 1));
-  roadGeometry.computeVertexNormals();
-  bed.add(new THREE.Mesh(roadGeometry, modelMaterial));
-}
-const liveGeometry=new THREE.BufferGeometry();
-liveGeometry.setAttribute("position",new THREE.BufferAttribute(new Float32Array(24),3));
-liveGeometry.setAttribute("color",new THREE.BufferAttribute(new Float32Array(24),3));
-liveGeometry.setIndex(topology);
-const liveBead=new THREE.Mesh(liveGeometry,modelMaterial);bed.add(liveBead);
-liveBead.frustumCulled=false;
-let roadPalette;
-function recolor() {
-  hardware.color.copy(palette("muted-foreground"));
-  frameMaterial.color.copy(palette("foreground"));
-  plateMaterial.color.copy(palette("secondary"));
-  tipMaterial.color.copy(palette("viz-series-1"));
-  roadPalette = roadColorTokens.map(token => palette(token).toArray());
-  for (const label of roadLegend) {
-    const token = roadColorTokens[Number(label.dataset.roadKind)];
-    label.querySelector(".motion-swatch").style.backgroundColor = theme.cssColor(token);
-  }
-  for (let road = 0; road < roadCount; road++) {
-    const color = roadPalette[roadKinds[road]] ?? roadPalette[0];
-    for (let vertex = 0; vertex < roadVertices; vertex++) {
-      roadColors.set(color, road * roadCoordinates + vertex * 3);
-    }
-  }
-  roadGeometry.attributes.color.needsUpdate = true;
-  draw();
+  const p3 = r * 3, p4 = r * 4;
+  roadStarts[p3] = a.x; roadStarts[p3 + 1] = a.y; roadStarts[p3 + 2] = a.z;
+  roadEnds[p3] = b.x; roadEnds[p3 + 1] = b.y; roadEnds[p3 + 2] = b.z;
+  roadMeta[p4] = width;
+  roadMeta[p4 + 1] = height;
+  roadMeta[p4 + 2] = kind;
+  roadMeta[p4 + 3] = 255;
 }
 
 function samplePoint(index, target) {
-  const offset = index * sampleStride;
-  return target.set(track.getInt16(offset, true) / 100, track.getInt16(offset + 2, true) / 100,
-    track.getInt16(offset + 4, true) / 100);
+  const off = index * sampleStride;
+  return target.set(
+    track.getInt16(off, true) / 100,
+    track.getInt16(off + 2, true) / 100,
+    track.getInt16(off + 4, true) / 100,
+  );
 }
 const motionBounds = new THREE.Box3();
 if (track) for (let i = 0; i < count; i++) motionBounds.expandByPoint(samplePoint(i, a));
 else for (let i = 0; i <= count; i++) motionBounds.expandByPoint(point(i, a));
 
-// The Print camera frames the print footprint and the bed's entire travel in printer coordinates.
-const printBounds = bounds.isEmpty() ? motionBounds.clone() : bounds;
-printBounds.min.z = -motionBounds.max.z;
-printBounds.max.z = Math.max(-motionBounds.min.z, new THREE.Box3().setFromObject(machine).max.z);
-const printFrame = printBounds.getBoundingSphere(new THREE.Sphere());
-const printDirection = new THREE.Vector3(-.75, -1, .75).normalize();
-const printDistance = printFrame.radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.1;
+const firstLayer = data.selected_layers[0];
+const lastLayer = data.selected_layers[1];
+const printBox = bounds.isEmpty() ? motionBounds.clone() : bounds.clone();
+if (printBox.isEmpty()) printBox.set(new THREE.Vector3(-40, -40, 0), new THREE.Vector3(40, 40, 20));
+if (firstLayer <= 1) printBox.min.z = Math.min(printBox.min.z, 0);
+const minPrintZ = printBox.min.z;
+const maxPrintZ = Math.max(printBox.max.z, minPrintZ + 0.4);
+const printSpanZ = Math.max(maxPrintZ - minPrintZ, 0.4);
+
+// --- Fast horizon-based ambient occlusion + 3D DDA picking grid --------------
+const VX = 64, VY = 64, VZ = 48;
+const voxMinX = printBox.min.x - 1.5, voxMaxX = printBox.max.x + 1.5;
+const voxMinY = printBox.min.y - 1.5, voxMaxY = printBox.max.y + 1.5;
+const voxMinZ = Math.min(printBox.min.z - 0.5, -0.2), voxMaxZ = printBox.max.z + 1.0;
+const voxSpanX = Math.max(voxMaxX - voxMinX, 1);
+const voxSpanY = Math.max(voxMaxY - voxMinY, 1);
+const voxSpanZ = Math.max(voxMaxZ - voxMinZ, 1);
+const voxInvX = VX / voxSpanX, voxInvY = VY / voxSpanY, voxInvZ = VZ / voxSpanZ;
+const voxCellMM = Math.min(voxSpanX / VX, voxSpanY / VY);
+const INF_ROAD = 0x7fffffff;
+const voxModel = new Int32Array(VX * VY * VZ).fill(INF_ROAD);
+const voxSupport = new Int32Array(VX * VY * VZ).fill(INF_ROAD);
+
+{
+  // Scope heightMap & aoTable inside a block so GC frees temporary startup buffers immediately.
+  const HM_N = 128;
+  const hmMinX = printBox.min.x - 4, hmMaxX = printBox.max.x + 4;
+  const hmMinY = printBox.min.y - 4, hmMaxY = printBox.max.y + 4;
+  const hmSpanX = Math.max(hmMaxX - hmMinX, 1), hmSpanY = Math.max(hmMaxY - hmMinY, 1);
+  const hmCellMM = Math.max(hmSpanX, hmSpanY) / HM_N;
+  const heightMap = new Float32Array(HM_N * HM_N);
+
+  for (let r = 0; r < roadCount; r++) {
+    const p3 = r * 3;
+    const ax = roadStarts[p3], ay = roadStarts[p3 + 1], az = roadStarts[p3 + 2];
+    const bx = roadEnds[p3], by = roadEnds[p3 + 1], bz = roadEnds[p3 + 2];
+    const kind = roadMeta[r * 4 + 2];
+    const isSup = kind === 1 || kind === 2;
+    const voxArr = isSup ? voxSupport : voxModel;
+    const dx = bx - ax, dy = by - ay, dz = bz - az;
+    const len = Math.hypot(dx, dy, dz);
+    const steps = Math.max(1, Math.min(128, Math.ceil(len / Math.max(hmCellMM * 0.9, 1.5))));
+    for (let s = 0; s <= steps; s++) {
+      const t = s / steps;
+      const x = ax + dx * t, y = ay + dy * t, z = az + dz * t;
+      const hx = Math.max(0, Math.min(HM_N - 1, ((x - hmMinX) / hmSpanX * HM_N) | 0));
+      const hy = Math.max(0, Math.min(HM_N - 1, ((y - hmMinY) / hmSpanY * HM_N) | 0));
+      const hIdx = hy * HM_N + hx;
+      if (z > heightMap[hIdx]) heightMap[hIdx] = z;
+
+      const ix = Math.max(0, Math.min(VX - 1, ((x - voxMinX) * voxInvX) | 0));
+      const iy = Math.max(0, Math.min(VY - 1, ((y - voxMinY) * voxInvY) | 0));
+      const iz = Math.max(0, Math.min(VZ - 1, ((z - voxMinZ) * voxInvZ) | 0));
+      const vIdx = (iz * VY + iy) * VX + ix;
+      if (r < voxArr[vIdx]) voxArr[vIdx] = r;
+    }
+  }
+
+  const AO_XY = 96, AO_Z = 16;
+  const aoTable = new Float32Array(AO_XY * AO_XY * AO_Z);
+  const aoDirs = [
+    [1, 0], [0.707, 0.707], [0, 1], [-0.707, 0.707],
+    [-1, 0], [-0.707, -0.707], [0, -1], [0.707, -0.707],
+  ];
+  const aoRadii = [2, 5, 11];
+  for (let iy = 0; iy < AO_XY; iy++) {
+    const hy0 = (iy + 0.5) * (HM_N / AO_XY);
+    for (let ix = 0; ix < AO_XY; ix++) {
+      const hx0 = (ix + 0.5) * (HM_N / AO_XY);
+      for (let iz = 0; iz < AO_Z; iz++) {
+        const z = minPrintZ + (iz / (AO_Z - 1)) * printSpanZ;
+        let occSum = 0;
+        for (let d = 0; d < 8; d++) {
+          const ddx = aoDirs[d][0], ddy = aoDirs[d][1];
+          let best = 0;
+          for (let k = 0; k < 3; k++) {
+            const rad = aoRadii[k];
+            const sx = Math.round(hx0 + ddx * rad);
+            const sy = Math.round(hy0 + ddy * rad);
+            if (sx < 0 || sx >= HM_N || sy < 0 || sy >= HM_N) continue;
+            const dh = heightMap[sy * HM_N + sx] - z;
+            if (dh > 0.25) {
+              const dist = rad * hmCellMM;
+              const sinA = dh / Math.hypot(dh, dist);
+              if (sinA > best) best = sinA;
+            }
+          }
+          occSum += best;
+        }
+        aoTable[(iz * AO_XY + iy) * AO_XY + ix] = Math.max(0.24, Math.min(1.0, 1.0 - (occSum / 8) * 0.76));
+      }
+    }
+  }
+
+  const sampleAo = (mx, my, mz) => {
+    const fx = Math.max(0, Math.min(AO_XY - 1.001, ((mx - hmMinX) / hmSpanX) * (AO_XY - 1)));
+    const fy = Math.max(0, Math.min(AO_XY - 1.001, ((my - hmMinY) / hmSpanY) * (AO_XY - 1)));
+    const fz = Math.max(0, Math.min(AO_Z - 1.001, ((mz - minPrintZ) / printSpanZ) * (AO_Z - 1)));
+    const x0 = fx | 0, y0 = fy | 0, z0 = fz | 0;
+    const tx = fx - x0, ty = fy - y0, tz = fz - z0;
+    const s0 = z0 * AO_XY * AO_XY, s1 = (z0 + 1) * AO_XY * AO_XY;
+    const r00 = y0 * AO_XY + x0, r10 = (y0 + 1) * AO_XY + x0;
+    const c00 = aoTable[s0 + r00] * (1 - tx) + aoTable[s0 + r00 + 1] * tx;
+    const c10 = aoTable[s0 + r10] * (1 - tx) + aoTable[s0 + r10 + 1] * tx;
+    const c01 = aoTable[s1 + r00] * (1 - tx) + aoTable[s1 + r00 + 1] * tx;
+    const c11 = aoTable[s1 + r10] * (1 - tx) + aoTable[s1 + r10 + 1] * tx;
+    return (c00 * (1 - ty) + c10 * ty) * (1 - tz) + (c01 * (1 - ty) + c11 * ty) * tz;
+  };
+
+  for (let r = 0; r < roadCount; r++) {
+    const p3 = r * 3;
+    const mx = (roadStarts[p3] + roadEnds[p3]) * 0.5;
+    const my = (roadStarts[p3 + 1] + roadEnds[p3 + 1]) * 0.5;
+    const mz = (roadStarts[p3 + 2] + roadEnds[p3 + 2]) * 0.5;
+    roadMeta[r * 4 + 3] = Math.round(sampleAo(mx, my, mz) * 255);
+  }
+}
+// Release decoded gzip source buffers now that instance attributes are built.
+roads = null;
+packedRoadKinds = null;
+
+// --- Build layer-to-time index for exact 1-layer scrubbing -------------------
+const layerEndTimes = new Map();
+if (track) {
+  const interval = data.sampled.interval;
+  for (let i = 0; i < count; i++) {
+    const ly = track.getUint16(i * sampleStride + 8, true);
+    const t = i === count - 1 ? duration : i * interval;
+    layerEndTimes.set(ly, t);
+  }
+} else {
+  for (let i = 0; i < count; i++) layerEndTimes.set(layers[i], endTime(i));
+}
+const presentLayers = [...layerEndTimes.keys()].sort((x, y) => x - y);
+function timeForLayer(targetLayer, direction = 0) {
+  const clamped = Math.max(firstLayer, Math.min(lastLayer, Math.round(targetLayer)));
+  if (clamped >= lastLayer) return duration;
+  if (layerEndTimes.has(clamped)) return layerEndTimes.get(clamped);
+  if (presentLayers.length) {
+    // Thin layers omitted between coarse samples resolve cleanly in the requested step direction.
+    let lo = 0, hi = presentLayers.length - 1;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (presentLayers[mid] < clamped) lo = mid + 1;
+      else hi = mid;
+    }
+    const upper = presentLayers[lo];
+    const lower = lo > 0 ? presentLayers[lo - 1] : upper;
+    if (direction < 0) return layerEndTimes.get(lower);
+    if (direction > 0) return layerEndTimes.get(upper);
+    return layerEndTimes.get(Math.abs(upper - clamped) < Math.abs(clamped - lower) ? upper : lower);
+  }
+  return ((clamped - firstLayer) / Math.max(1, lastLayer - firstLayer)) * duration;
+}
+
+// --- Scene, Renderer, Camera & Studio Lighting -------------------------------
+const stage = $("motion-stage");
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+} catch (error) {
+  $("motion-loading").textContent = "WebGL 3D view is unavailable in this browser";
+  throw error;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.setClearColor(0x000000, 0);
+renderer.autoClear = false;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+stage.prepend(renderer.domElement);
+const canvas = renderer.domElement;
+canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); });
+canvas.addEventListener("webglcontextrestored", () => { renderNow(); });
+
+const scene = new THREE.Scene();
+const FOG_COLOR = new THREE.Color(0x0c193d);
+scene.fog = new THREE.Fog(FOG_COLOR, 400, 2200);
+
+// Studio lights for build plate, nozzle, and printer hardware.
+const hemiLight = new THREE.HemisphereLight(0xdbe8ff, 0x1a2748, 1.35);
+hemiLight.position.set(0, 0, 1);
+scene.add(hemiLight);
+const keyLight = new THREE.DirectionalLight(0xfff8f0, 1.85);
+keyLight.position.set(180, -220, 340);
+scene.add(keyLight);
+const rimLight = new THREE.DirectionalLight(0x9bc0ff, 0.9);
+rimLight.position.set(-240, 220, 160);
+scene.add(rimLight);
+
+const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 3000);
+camera.up.set(0, 0, 1);
+
+// --- Textured PEI Build Plate with 10 mm / 50 mm Calibration Grid ------------
+function createBuildPlateTexture(bedW, bedH) {
+  const size = 1024;
+  const c = document.createElement("canvas");
+  c.width = size; c.height = size;
+  const ctx = c.getContext("2d");
+
+  // Dark charcoal textured PEI base.
+  const grad = ctx.createRadialGradient(size * 0.5, size * 0.5, size * 0.05, size * 0.5, size * 0.5, size * 0.72);
+  grad.addColorStop(0, "#232c3d");
+  grad.addColorStop(1, "#171e2b");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+
+  // Fine PEI powder-coat micro-grain.
+  ctx.fillStyle = "rgba(255,255,255,0.032)";
+  let seed = 1337;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  for (let i = 0; i < 6500; i++) {
+    const x = rnd() * size, y = rnd() * size, r = 0.6 + rnd() * 1.1;
+    ctx.fillRect(x, y, r, r);
+  }
+
+  // Calibrated metric grid (10 mm minor, 50 mm major), origin at plate center.
+  const pxPerMMX = size / bedW;
+  const pxPerMMY = size / bedH;
+  const halfX = bedW / 2, halfY = bedH / 2;
+
+  for (let mm = -Math.floor(halfX / 10) * 10; mm <= halfX; mm += 10) {
+    const x = Math.round((mm + halfX) * pxPerMMX) + 0.5;
+    const major = mm % 50 === 0;
+    ctx.strokeStyle = mm === 0 ? "rgba(155, 192, 255, 0.30)" : major ? "rgba(145, 182, 255, 0.17)" : "rgba(135, 170, 245, 0.065)";
+    ctx.lineWidth = mm === 0 ? 1.5 : major ? 1.2 : 1;
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, size); ctx.stroke();
+  }
+  for (let mm = -Math.floor(halfY / 10) * 10; mm <= halfY; mm += 10) {
+    // Canvas Y=0 is top (+Y back of plate); Canvas Y=size is bottom (-Y front of plate).
+    const y = Math.round((halfY - mm) * pxPerMMY) + 0.5;
+    const major = mm % 50 === 0;
+    ctx.strokeStyle = mm === 0 ? "rgba(155, 192, 255, 0.30)" : major ? "rgba(145, 182, 255, 0.17)" : "rgba(135, 170, 245, 0.065)";
+    ctx.lineWidth = mm === 0 ? 1.5 : major ? 1.2 : 1;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(size, y); ctx.stroke();
+  }
+
+  // Subtle perimeter border line.
+  ctx.strokeStyle = "rgba(165, 198, 255, 0.34)";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(5, 5, size - 10, size - 10);
+
+  // Front edge & plate dimensions markings (readable right-side-up from default front view).
+  ctx.font = "600 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+  ctx.fillStyle = "rgba(180, 206, 255, 0.48)";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "bottom";
+  ctx.fillText(`FRONT · ${Math.round(bedW)} × ${Math.round(bedH)} mm · 10 mm grid`, size * 0.5, size - 14);
+
+  // Subtle axis cues near front-left corner.
+  ctx.font = "700 18px ui-monospace, SFMono-Regular, Menlo, monospace";
+  ctx.textAlign = "left";
+  ctx.fillStyle = "rgba(240, 128, 114, 0.65)";
+  ctx.fillText("+X →", 22, size - 16);
+  ctx.fillStyle = "rgba(104, 218, 152, 0.65)";
+  ctx.fillText("↑ +Y", 22, size - 42);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  return tex;
+}
+
+const bed = new THREE.Group();
+scene.add(bed);
+const bedW = data.bed[0], bedH = data.bed[1];
+const plateSideMaterial = new THREE.MeshStandardMaterial({
+  color: 0x3b4860, roughness: 0.45, metalness: 0.55,
+});
+const heatbedMaterial = new THREE.MeshStandardMaterial({
+  color: 0x161f33, roughness: 0.72, metalness: 0.35,
+});
+
+function box(parent, size, pos, mat) {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), mat);
+  mesh.position.set(...pos);
+  parent.add(mesh);
+  return mesh;
+}
+
+if (data.bed_mesh) {
+  const source = new Int16Array(bytes(data.bed_mesh));
+  const positions = new Float32Array(source.length);
+  for (let i = 0; i < source.length; i++) positions[i] = source[i] / 100;
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  geom.computeVertexNormals();
+  bed.add(new THREE.Mesh(geom, new THREE.MeshStandardMaterial({
+    color: 0x1e2738, roughness: 0.82, metalness: 0.2, side: THREE.DoubleSide,
+    polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+  })));
+} else {
+  // Spring steel PEI plate: textured top plane flush at z = -0.02 so Layer 1 never Z-fights.
+  const plateTopMaterial = new THREE.MeshStandardMaterial({
+    map: createBuildPlateTexture(bedW, bedH), roughness: 0.78, metalness: 0.16,
+  });
+  const topPlane = new THREE.Mesh(new THREE.PlaneGeometry(bedW, bedH), plateTopMaterial);
+  topPlane.position.set(0, 0, -0.02);
+  bed.add(topPlane);
+  const plateBody = box(bed, [bedW, bedH, 1.4], [0, 0, -0.74], plateSideMaterial);
+  plateBody.renderOrder = 0;
+}
+box(bed, [bedW - 10, bedH - 10, 6.5], [0, 0, -4.7], heatbedMaterial);
+
+// --- Simplified H2C Hardware & Translucent Auto-Fading Nozzle/Toolhead -------
+const railMaterial = new THREE.MeshStandardMaterial({ color: 0x7e94bc, metalness: 0.52, roughness: 0.42 });
+const frameMaterial = new THREE.MeshStandardMaterial({
+  color: 0x9ab5e8, transparent: true, opacity: 0.16, roughness: 0.6, metalness: 0.25, depthWrite: false,
+});
+const headBodyMaterial = new THREE.MeshStandardMaterial({
+  color: 0x7d95c4, transparent: true, opacity: 0.34, roughness: 0.45, metalness: 0.35, depthWrite: false,
+});
+const heaterMaterial = new THREE.MeshStandardMaterial({ color: 0x3a465c, metalness: 0.72, roughness: 0.34 });
+const brassMaterial = new THREE.MeshStandardMaterial({ color: 0xebb058, metalness: 0.82, roughness: 0.26 });
+const emberMaterial = new THREE.MeshBasicMaterial({ color: 0xffb36b, transparent: true, opacity: 0.85 });
+
+const machine = new THREE.Group();
+scene.add(machine);
+for (const x of [-bedW / 2 - 14, bedW / 2 + 14]) {
+  for (const y of [-bedH / 2 - 14, bedH / 2 + 14]) box(machine, [8, 8, 390], [x, y, -135], frameMaterial);
+  box(machine, [7, bedH + 32, 7], [x, 0, 48], railMaterial);
+}
+const gantry = new THREE.Group();
+scene.add(gantry);
+box(gantry, [bedW + 26, 7, 11], [0, 0, 42], railMaterial);
+
+const head = new THREE.Group();
+scene.add(head);
+const headHousing = new THREE.Group();
+head.add(headHousing);
+box(headHousing, [38, 22, 30], [7, 4, 29], headBodyMaterial);
+box(headHousing, [24, 7, 18], [7, -11, 28], frameMaterial);
+const nozzleGroup = new THREE.Group();
+head.add(nozzleGroup);
+box(nozzleGroup, [8.5, 8.5, 6.5], [0, 0, 7.6], heaterMaterial);
+const coneGeo = new THREE.CylinderGeometry(1.75, 0.24, 4.4, 18);
+coneGeo.rotateX(Math.PI / 2);
+const cone = new THREE.Mesh(coneGeo, brassMaterial);
+cone.position.z = 2.2;
+nozzleGroup.add(cone);
+const ember = new THREE.Mesh(new THREE.SphereGeometry(0.45, 10, 10), emberMaterial);
+ember.position.z = 0.2;
+nozzleGroup.add(ember);
+
+// --- GPU-Instanced 3D Rounded-Stadium Extrusion Shader -----------------------
+function buildUnitBeadGeometry() {
+  // 6-vertex rounded-stadium profile: flat top (v=0), bulging flanks (v=-0.5), flat bottom (v=-1).
+  // Clockwise in (R, U) gives strictly outward CCW triangle winding for THREE.FrontSide.
+  const profile = [
+    [-0.34,  0.00, -0.24,  0.97], // 0 top-left
+    [ 0.34,  0.00,  0.24,  0.97], // 1 top-right
+    [ 0.50, -0.50,  1.00,  0.00], // 2 mid-right
+    [ 0.34, -1.00,  0.24, -0.97], // 3 bot-right
+    [-0.34, -1.00, -0.24, -0.97], // 4 bot-left
+    [-0.50, -0.50, -1.00,  0.00], // 5 mid-left
+  ];
+  const n = profile.length;
+  const pos = new Float32Array(n * 2 * 3); // [t(0|1), s, v]
+  const nrm = new Float32Array(n * 2 * 2); // [ns, nv]
+  for (let end = 0; end < 2; end++) {
+    for (let i = 0; i < n; i++) {
+      const idx = end * n + i;
+      pos[idx * 3] = end;
+      pos[idx * 3 + 1] = profile[i][0];
+      pos[idx * 3 + 2] = profile[i][1];
+      nrm[idx * 2] = profile[i][2];
+      nrm[idx * 2 + 1] = profile[i][3];
+    }
+  }
+  const indices = [];
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n;
+    const s0 = i, s1 = j, e0 = n + i, e1 = n + j;
+    indices.push(s0, s1, e1, s0, e1, e0);
+  }
+  // Watertight rounded start & end caps sharing the 12 ring vertices (zero extra vertices).
+  indices.push(0, 5, 4, 0, 4, 3, 0, 3, 2, 0, 2, 1);
+  indices.push(n, n + 1, n + 2, n, n + 2, n + 3, n, n + 3, n + 4, n, n + 4, n + 5);
+  const geo = new THREE.InstancedBufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("aProfNorm", new THREE.BufferAttribute(nrm, 2));
+  geo.setIndex(indices);
+  return geo;
+}
+
+const beadUniforms = {
+  uKindColors: {
+    value: [
+      // THREE.Color(hex) converts sRGB hex directly to linear working space in Three r170.
+      new THREE.Color(0xee6c26), // 0 Model: warm sculptural HSM safety orange
+      new THREE.Color(0x4b94f5), // 1 Support: steel sky blue
+      new THREE.Color(0x2fd096), // 2 Support interface: crisp emerald mint
+      new THREE.Color(0xec5ec0), // 3 Bridge: vivid orchid pink
+    ],
+  },
+  uKindMask: { value: new THREE.Vector4(1, 1, 1, 1) },
+  uColorMode: { value: 0 },
+  uMinZ: { value: minPrintZ },
+  uMaxZ: { value: maxPrintZ },
+  uCurrentZ: { value: maxPrintZ },
+  uAtEnd: { value: 1.0 },
+  uSliceFocus: { value: 0.0 },
+  uFogColor: { value: FOG_COLOR.clone() },
+  uFogNear: { value: 500.0 },
+  uFogFar: { value: 2200.0 },
+};
+
+const beadVertexShader = `
+  in vec2 aProfNorm;
+  in vec3 aStart;
+  in vec3 aEnd;
+  in vec4 aMeta; // x=width*100, y=height*100, z=kind, w=aoFull*255
+
+  uniform vec4 uKindMask;
+  uniform float uMaxZ;
+
+  out vec3 vWorldPos;
+  out vec3 vWorldNorm;
+  out vec3 vMacroNorm;
+  out float vBeadZ;
+  out float vHeight;
+  out float vAoFull;
+  out float vProfV;
+  out float vKind;
+
+  void main() {
+    float kind = aMeta.z;
+    float vis = kind < 0.5 ? uKindMask.x
+      : kind < 1.5 ? uKindMask.y
+      : kind < 2.5 ? uKindMask.z
+      : uKindMask.w;
+    vec3 seg = aEnd - aStart;
+    float segLen = length(seg);
+    if (vis < 0.5 || segLen < 1e-4) {
+      gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+      return;
+    }
+
+    float w = aMeta.x * 0.01;
+    float h = aMeta.y * 0.01;
+    vec3 T = seg / segLen;
+    vec2 horiz = seg.xy;
+    float hLen = length(horiz);
+    vec3 R, U;
+    if (hLen > 1e-4) {
+      R = vec3(horiz.y / hLen, -horiz.x / hLen, 0.0);
+      U = normalize(cross(R, T));
+      if (U.z < 0.0) { U = -U; R = -R; }
+    } else {
+      R = vec3(1.0, 0.0, 0.0);
+      U = vec3(0.0, T.z >= 0.0 ? -1.0 : 1.0, 0.0);
+    }
+
+    // Gentle tangent overlap seals corner miters cleanly without poking past wall boundaries.
+    float ext = min(w * 0.14, segLen * 0.35);
+    vec3 spine = mix(aStart - T * ext, aEnd + T * ext, position.x);
+    vec3 localPos = spine + R * (position.y * w) + U * (position.z * h);
+    vec3 localNorm = normalize(R * aProfNorm.x + U * aProfNorm.y);
+    // Macro normal removes sub-pixel per-layer vertical ripple on tall walls when viewed from afar.
+    vec3 macroLocalNorm = abs(aProfNorm.x) > 0.5
+      ? normalize(R * sign(aProfNorm.x))
+      : normalize(R * (aProfNorm.x * 0.25) + U * aProfNorm.y);
+
+    vec4 worldPos4 = modelMatrix * vec4(localPos, 1.0);
+    vWorldPos = worldPos4.xyz;
+    vWorldNorm = normalize(mat3(modelMatrix) * localNorm);
+    vMacroNorm = normalize(mat3(modelMatrix) * macroLocalNorm);
+    vBeadZ = mix(aStart.z, aEnd.z, position.x);
+    vHeight = h;
+    vAoFull = aMeta.w / 255.0;
+    vProfV = position.z;
+    vKind = kind;
+
+    gl_Position = projectionMatrix * viewMatrix * worldPos4;
+  }
+`;
+
+const beadFragmentShader = `
+  uniform vec3 uKindColors[4];
+  uniform int uColorMode;
+  uniform float uMinZ;
+  uniform float uMaxZ;
+  uniform float uCurrentZ;
+  uniform float uAtEnd;
+  uniform float uSliceFocus;
+  uniform vec3 uFogColor;
+  uniform float uFogNear;
+  uniform float uFogFar;
+
+  in vec3 vWorldPos;
+  in vec3 vWorldNorm;
+  in vec3 vMacroNorm;
+  in float vBeadZ;
+  in float vHeight;
+  in float vAoFull;
+  in float vProfV;
+  in float vKind;
+
+  out vec4 fragColor;
+
+  vec3 safeNorm(vec3 v) {
+    return v * inversesqrt(max(dot(v, v), 1e-8));
+  }
+
+  vec3 heightRamp(float t) {
+    // High-contrast Turbo-inspired elevation ramp (linear RGB) so step heights separate immediately.
+    vec3 c0 = vec3(0.04, 0.12, 0.48); // deep cobalt at base
+    vec3 c1 = vec3(0.03, 0.48, 0.68); // crisp cyan
+    vec3 c2 = vec3(0.14, 0.72, 0.34); // vivid emerald
+    vec3 c3 = vec3(0.95, 0.64, 0.08); // warm amber gold
+    vec3 c4 = vec3(0.96, 0.22, 0.14); // bright coral-red peak
+    if (t < 0.25) return mix(c0, c1, t * 4.0);
+    if (t < 0.50) return mix(c1, c2, (t - 0.25) * 4.0);
+    if (t < 0.75) return mix(c2, c3, (t - 0.50) * 4.0);
+    return mix(c3, c4, (t - 0.75) * 4.0);
+  }
+
+  vec3 acesToneMap(vec3 x) {
+    const float a = 2.51, b = 0.03, c = 2.43, d = 0.59, e = 0.14;
+    return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+  }
+
+  void main() {
+    float dist = length(cameraPosition - vWorldPos);
+    float closeFactor = 1.0 - smoothstep(35.0, 210.0, dist);
+    // Blend from rounded micro-bead normal up close to clean macro wall normal at overview distance.
+    vec3 N = safeNorm(mix(safeNorm(vMacroNorm), safeNorm(vWorldNorm), 0.32 + 0.68 * closeFactor));
+    vec3 V = safeNorm(cameraPosition - vWorldPos);
+    int kIdx = clamp(int(vKind + 0.5), 0, 3);
+
+    vec3 albedo;
+    if (uColorMode == 1) {
+      float zNorm = clamp((vBeadZ - uMinZ) / max(uMaxZ - uMinZ, 0.4), 0.0, 1.0);
+      albedo = kIdx == 0 ? heightRamp(zNorm) : mix(uKindColors[kIdx], vec3(0.32, 0.42, 0.60), 0.22);
+    } else if (uColorMode == 2) {
+      // Satin graphite PET-GF filament look; supports and bridges stay vividly color-coded.
+      albedo = kIdx == 0 ? vec3(0.145, 0.165, 0.205) : uKindColors[kIdx];
+    } else {
+      albedo = uKindColors[kIdx];
+    }
+
+    // Subtle alternating layer micro-rhythm up close so stacked courses are easy to count.
+    float layerIdx = floor(vBeadZ / max(vHeight, 0.12) + 0.5);
+    float layerAlt = mod(layerIdx, 2.0) * 2.0 - 1.0;
+    albedo *= 1.0 + layerAlt * 0.024 * closeFactor;
+
+    // Tactile crease shadow at the underside seam between stacked beads, fading cleanly with distance.
+    float crease = mix(1.0, 0.76, smoothstep(-0.62, -0.98, vProfV) * closeFactor);
+
+    // Progressive horizon AO: deepens smoothly as taller walls rise around a pocket.
+    float aoRamp = min(18.0, max((uMaxZ - uMinZ) * 0.35, 3.0));
+    float aoProgress = uAtEnd > 0.5 ? 1.0 : smoothstep(0.0, aoRamp, max(0.0, uCurrentZ - vBeadZ));
+    float ao = mix(1.0, mix(0.28, 1.0, vAoFull), aoProgress);
+    float groundAo = mix(0.84, 1.0, smoothstep(0.0, 1.2, vBeadZ));
+    float totalAo = ao * groundAo * crease;
+
+    // Three-point studio lighting + cool sky / deep navy ground hemisphere.
+    vec3 Lkey = normalize(vec3(0.55, -0.72, 1.05));
+    vec3 Lfill = normalize(vec3(-0.82, -0.35, 0.45));
+    vec3 Lrim = normalize(vec3(-0.62, 0.78, 0.48));
+
+    float ndlKey = max(dot(N, Lkey), 0.0);
+    float wrapKey = clamp((dot(N, Lkey) + 0.18) / 1.18, 0.0, 1.0);
+    float ndlFill = max(dot(N, Lfill), 0.0);
+    float ndlRim = max(dot(N, Lrim), 0.0);
+
+    vec3 hemi = mix(vec3(0.11, 0.16, 0.30), vec3(0.62, 0.73, 0.96), N.z * 0.5 + 0.5);
+    vec3 diffuse = albedo * (
+      vec3(1.12, 1.08, 1.02) * (ndlKey * 0.80 + wrapKey * 0.22) +
+      vec3(0.30, 0.38, 0.55) * ndlFill +
+      hemi * 0.48
+    ) * totalAo;
+
+    // Derivative-filtered specular (prevents distant sparkle/shimmer; avoids negative pow on Metal).
+    vec3 dNdx = dFdx(N);
+    vec3 dNdy = dFdy(N);
+    float normVar = max(dot(dNdx, dNdx), dot(dNdy, dNdy));
+    float rough = clamp((uColorMode == 2 ? 0.32 : 0.42) + sqrt(normVar) * 0.85, 0.26, 0.94);
+    float shininess = mix(76.0, 6.0, rough);
+    vec3 Hkey = safeNorm(Lkey + V);
+    float specKey = pow(max(dot(N, Hkey), 0.0), shininess) * (1.0 - rough * 0.78);
+    float fresnelBase = clamp(1.0 - max(dot(N, V), 0.0), 0.0, 1.0);
+    float fresnel = fresnelBase * fresnelBase * fresnelBase;
+    vec3 specColor = mix(vec3(0.10), vec3(0.52), uColorMode == 2 ? 0.65 : 0.30);
+    vec3 specular = specColor * specKey * (0.45 + 0.55 * totalAo)
+      + vec3(0.28, 0.46, 0.82) * ndlRim * (0.15 + 0.45 * fresnel) * totalAo;
+
+    vec3 col = diffuse + specular;
+
+    // Active top-layer emphasis when inspecting mid-print, plus crisp Slice focus mode.
+    float deltaZ = uCurrentZ - vBeadZ;
+    float layerBand = max(vHeight * 1.15, 0.26);
+    float isActiveLayer = 1.0 - smoothstep(layerBand * 0.5, layerBand * 1.7, abs(deltaZ));
+    if (uAtEnd < 0.5 || uSliceFocus > 0.5) {
+      vec3 activeLift = uColorMode == 2 && kIdx == 0
+        ? vec3(0.75, 0.42, 0.14) * (0.6 + 0.4 * ndlKey)
+        : col * 0.30 + albedo * 0.18;
+      col = mix(col, col + activeLift, isActiveLayer * (uSliceFocus > 0.5 ? 1.0 : 0.72));
+    }
+    if (uSliceFocus > 0.5) {
+      float belowFade = smoothstep(layerBand * 0.75, layerBand * 4.5, deltaZ);
+      vec3 ghost = vec3(0.016, 0.032, 0.082) * (0.52 + 0.48 * wrapKey) * totalAo;
+      col = mix(col, ghost, belowFade * 0.90);
+    }
+
+    // Subtle aerial perspective fog separates foreground detail from distant plate clutter.
+    float fogFactor = smoothstep(uFogNear, uFogFar, dist) * 0.52;
+    col = mix(col, uFogColor, fogFactor);
+
+    col = acesToneMap(col * 1.02);
+    col = pow(col, vec3(1.0 / 2.2));
+    fragColor = vec4(col, 1.0);
+  }
+`;
+
+const beadMaterial = new THREE.ShaderMaterial({
+  glslVersion: THREE.GLSL3,
+  uniforms: beadUniforms,
+  vertexShader: beadVertexShader,
+  fragmentShader: beadFragmentShader,
+  side: THREE.FrontSide,
+});
+
+const roadGeometry = buildUnitBeadGeometry();
+const releaseAfterUpload = function () { this.array = null; };
+const startAttr = new THREE.InstancedBufferAttribute(roadStarts, 3).onUpload(releaseAfterUpload);
+const endAttr = new THREE.InstancedBufferAttribute(roadEnds, 3).onUpload(releaseAfterUpload);
+const metaAttr = new THREE.InstancedBufferAttribute(roadMeta, 4, false).onUpload(releaseAfterUpload);
+roadGeometry.setAttribute("aStart", startAttr);
+roadGeometry.setAttribute("aEnd", endAttr);
+roadGeometry.setAttribute("aMeta", metaAttr);
+roadGeometry.instanceCount = 0;
+
+const roadMesh = new THREE.Mesh(roadGeometry, beadMaterial);
+roadMesh.frustumCulled = false;
+bed.add(roadMesh);
+
+// Live partially-extruded bead for detailed (non-sampled) mode.
+const liveStartBuf = new Float32Array(3);
+const liveEndBuf = new Float32Array(3);
+const liveMetaBuf = new Uint8Array([42, 24, 0, 255]);
+const liveGeometry = buildUnitBeadGeometry();
+liveGeometry.setAttribute("aStart", new THREE.InstancedBufferAttribute(liveStartBuf, 3));
+liveGeometry.setAttribute("aEnd", new THREE.InstancedBufferAttribute(liveEndBuf, 3));
+liveGeometry.setAttribute("aMeta", new THREE.InstancedBufferAttribute(liveMetaBuf, 4, false));
+liveGeometry.instanceCount = 1;
+const liveBead = new THREE.Mesh(liveGeometry, beadMaterial);
+liveBead.frustumCulled = false;
+liveBead.visible = false;
+bed.add(liveBead);
+
+// Legend chips setup.
+const kindHex = ["#ff8933", "#5fa4fa", "#3ad9a0", "#f26bc6"];
+const roadLegend = root.querySelectorAll("[data-road-kind]");
+for (const chip of roadLegend) {
+  const k = Number(chip.dataset.roadKind);
+  chip.hidden = !presentRoadKinds.has(k);
+  chip.querySelector(".motion-swatch").style.backgroundColor = kindHex[k];
+}
+
+// --- TrackballControls + Surface-Aware Zoom & Pan + Integrated ViewCube ------
+const controls = new TrackballControls(camera, canvas);
+controls.rotateSpeed = 3.0;
+controls.panSpeed = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+controls.staticMoving = true;
+controls.minDistance = 0;
+controls.maxDistance = Infinity;
+
+// Fast 3D DDA voxel + build plate ray picker (< 0.05 ms even on 581k roads).
+const _pickRay = new THREE.Raycaster();
+const _pickPtr = new THREE.Vector2();
+const _pickLocalOrigin = new THREE.Vector3();
+const _pickLocalDir = new THREE.Vector3();
+const _pickHit = new THREE.Vector3();
+const _pickPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+let currentDeposited = roadCount;
+
+function pickSurfaceFromNDC(ndcX, ndcY, outPoint) {
+  _pickPtr.set(ndcX, ndcY);
+  _pickRay.setFromCamera(_pickPtr, camera);
+  const ray = _pickRay.ray;
+  const bedZ = bed.position.z;
+
+  // Transform ray into bed-local coordinates.
+  _pickLocalOrigin.set(ray.origin.x, ray.origin.y, ray.origin.z - bedZ);
+  _pickLocalDir.copy(ray.direction);
+
+  const mask = beadUniforms.uKindMask.value;
+  const showMod = mask.x > 0.5 || mask.w > 0.5;
+  const showSup = mask.y > 0.5 || mask.z > 0.5;
+  const minT = Math.max(camera.near * 1.2, voxCellMM * 0.35);
+
+  // Intersect voxel AABB.
+  let tMin = minT, tMax = 4000;
+  const boundsMin = [voxMinX, voxMinY, voxMinZ];
+  const boundsMax = [voxMaxX, voxMaxY, voxMaxZ];
+  const orig = [_pickLocalOrigin.x, _pickLocalOrigin.y, _pickLocalOrigin.z];
+  const dir = [_pickLocalDir.x, _pickLocalDir.y, _pickLocalDir.z];
+  let hitBox = (showMod || showSup) && currentDeposited > 0;
+  for (let axis = 0; axis < 3 && hitBox; axis++) {
+    if (Math.abs(dir[axis]) < 1e-8) {
+      if (orig[axis] < boundsMin[axis] || orig[axis] > boundsMax[axis]) hitBox = false;
+    } else {
+      let t1 = (boundsMin[axis] - orig[axis]) / dir[axis];
+      let t2 = (boundsMax[axis] - orig[axis]) / dir[axis];
+      if (t1 > t2) { const tmp = t1; t1 = t2; t2 = tmp; }
+      tMin = Math.max(tMin, t1);
+      tMax = Math.min(tMax, t2);
+      if (tMin > tMax) hitBox = false;
+    }
+  }
+
+  let bestT = Infinity;
+  if (hitBox) {
+    const startT = tMin + 1e-4;
+    let px = orig[0] + dir[0] * startT;
+    let py = orig[1] + dir[1] * startT;
+    let pz = orig[2] + dir[2] * startT;
+    let ix = Math.max(0, Math.min(VX - 1, ((px - voxMinX) * voxInvX) | 0));
+    let iy = Math.max(0, Math.min(VY - 1, ((py - voxMinY) * voxInvY) | 0));
+    let iz = Math.max(0, Math.min(VZ - 1, ((pz - voxMinZ) * voxInvZ) | 0));
+
+    const stepX = dir[0] >= 0 ? 1 : -1;
+    const stepY = dir[1] >= 0 ? 1 : -1;
+    const stepZ = dir[2] >= 0 ? 1 : -1;
+    const cellX = voxSpanX / VX, cellY = voxSpanY / VY, cellZ = voxSpanZ / VZ;
+    const tDeltaX = Math.abs(dir[0]) > 1e-8 ? Math.abs(cellX / dir[0]) : 1e9;
+    const tDeltaY = Math.abs(dir[1]) > 1e-8 ? Math.abs(cellY / dir[1]) : 1e9;
+    const tDeltaZ = Math.abs(dir[2]) > 1e-8 ? Math.abs(cellZ / dir[2]) : 1e9;
+    let tNextX = Math.abs(dir[0]) > 1e-8 ? startT + ((voxMinX + (ix + (stepX > 0 ? 1 : 0)) * cellX) - px) / dir[0] : 1e9;
+    let tNextY = Math.abs(dir[1]) > 1e-8 ? startT + ((voxMinY + (iy + (stepY > 0 ? 1 : 0)) * cellY) - py) / dir[1] : 1e9;
+    let tNextZ = Math.abs(dir[2]) > 1e-8 ? startT + ((voxMinZ + (iz + (stepZ > 0 ? 1 : 0)) * cellZ) - pz) / dir[2] : 1e9;
+    let curT = startT;
+
+    for (let iter = 0; iter < 220; iter++) {
+      const vIdx = (iz * VY + iy) * VX + ix;
+      const occupied = (showMod && voxModel[vIdx] < currentDeposited)
+        || (showSup && voxSupport[vIdx] < currentDeposited);
+      if (occupied && curT >= minT) {
+        bestT = curT;
+        break;
+      }
+      if (tNextX < tNextY) {
+        if (tNextX < tNextZ) { curT = tNextX; tNextX += tDeltaX; ix += stepX; if (ix < 0 || ix >= VX) break; }
+        else { curT = tNextZ; tNextZ += tDeltaZ; iz += stepZ; if (iz < 0 || iz >= VZ) break; }
+      } else {
+        if (tNextY < tNextZ) { curT = tNextY; tNextY += tDeltaY; iy += stepY; if (iy < 0 || iy >= VY) break; }
+        else { curT = tNextZ; tNextZ += tDeltaZ; iz += stepZ; if (iz < 0 || iz >= VZ) break; }
+      }
+      if (curT > tMax) break;
+    }
+  }
+
+  // Also test the build plate plane (z = bedZ) within plate bounds.
+  _pickPlane.constant = -bedZ;
+  if (ray.intersectPlane(_pickPlane, _pickHit)) {
+    const planeT = _pickHit.distanceTo(ray.origin);
+    if (planeT >= minT && planeT < bestT && Math.abs(_pickHit.x) <= bedW * 0.55 && Math.abs(_pickHit.y) <= bedH * 0.55) {
+      bestT = planeT;
+    }
+  }
+
+  if (!Number.isFinite(bestT)) return false;
+  outPoint.copy(ray.origin).addScaledVector(ray.direction, bestT);
+  return true;
+}
+
+function pickSurfaceAtClient(clientX, clientY, outPoint) {
+  const rect = canvas.getBoundingClientRect();
+  if (!(rect.width > 0) || !(rect.height > 0)) return false;
+  const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+  const ny = -((clientY - rect.top) / rect.height) * 2 + 1;
+  return pickSurfaceFromNDC(nx, ny, outPoint);
+}
+
+// --- Surface-aware zoom, surface-depth pan & release coasting (navigation.js parity) ---
+const printSphere = printBox.getBoundingSphere(new THREE.Sphere());
+const modelRadius = Math.max(printSphere.radius, 25);
+const _surfAnchor = new THREE.Vector3();
+const _surfForward = new THREE.Vector3();
+const _surfOffset = new THREE.Vector3();
+const _surfTargetBefore = new THREE.Vector3();
+const anchorPixel = new THREE.Vector2();
+const samplePixel = new THREE.Vector2();
+let hasAnchor = false, pendingSample = false, invalidateAnchor = false;
+let pendingZoom = 0, wheelTimer = 0, nativeGesture = null;
+const activeTouches = new Map();
+const ZOOM_FLOOR_RATIO = 0.055;
+
+function updateZoomAnchor() {
+  if (!pendingSample) return;
+  pendingSample = false;
+  camera.getWorldDirection(_surfForward);
+  if (hasAnchor && !invalidateAnchor && anchorPixel.distanceToSquared(samplePixel) < 64 &&
+      _surfOffset.copy(_surfAnchor).sub(camera.position).dot(_surfForward) > Math.max(camera.near, 0.5)) {
+    return;
+  }
+  invalidateAnchor = false;
+  hasAnchor = false;
+  if (!controls.enabled || controls.noZoom) return;
+  if (!pickSurfaceAtClient(samplePixel.x, samplePixel.y, _surfAnchor)) return;
+  const depth = _surfOffset.copy(_surfAnchor).sub(camera.position).dot(_surfForward);
+  if (!(depth > 0.15)) return;
+  controls.target.copy(camera.position).addScaledVector(_surfForward, depth);
+  hasAnchor = true;
+  anchorPixel.copy(samplePixel);
+}
+
+function sampleSurface(x, y, fresh = false) {
+  samplePixel.set(x, y);
+  pendingSample = true;
+  invalidateAnchor ||= fresh;
+}
+
+function accumulateZoom(delta, x, y, wheel = false) {
+  if (wheel && delta * pendingZoom < 0) pendingZoom = 0;
+  pendingZoom += delta;
+  sampleSurface(x, y);
+  requestFrame();
+}
+
+const origZoomCamera = controls._zoomCamera.bind(controls);
+controls._zoomCamera = function surfaceAwareZoomCamera() {
+  const distanceBefore = this._eye.length();
+  _surfTargetBefore.copy(this.target);
+  if (this.state === 4 && !(this._touchZoomDistanceStart > 0 && this._touchZoomDistanceEnd > 0)) {
+    this._touchZoomDistanceStart = this._touchZoomDistanceEnd;
+  } else origZoomCamera();
+  if (pendingZoom) {
+    this._eye.multiplyScalar(Math.exp(THREE.MathUtils.clamp(pendingZoom, -4, 4)));
+    pendingZoom = 0;
+  }
+  if (!(distanceBefore > 0)) return;
+  const distanceAfter = this._eye.length();
+  const scale = distanceAfter / distanceBefore;
+  if (!Number.isFinite(scale) || Math.abs(scale - 1) < 1e-12) return;
+
+  if (hasAnchor) {
+    _surfOffset.copy(_surfAnchor).sub(_surfTargetBefore).multiplyScalar(1 - scale);
+    this.target.add(_surfOffset);
+  }
+
+  // Floor dolly smoothly crosses surfaces instead of stalling at a global center wall.
+  const floorStep = ZOOM_FLOOR_RATIO * modelRadius * (1 - scale);
+  _surfForward.copy(this._eye).divideScalar(-Math.max(distanceAfter, 1e-6));
+  if (hasAnchor) {
+    _surfOffset.copy(_surfAnchor).sub(this.target).sub(this._eye);
+    if (_surfOffset.dot(_surfForward) > Math.abs(floorStep)) {
+      this.target.addScaledVector(_surfOffset, floorStep / Math.max(_surfOffset.length(), 1e-6));
+      return;
+    }
+  }
+  this.target.addScaledVector(_surfForward, floorStep);
+};
+
+// Re-anchor target depth along the view ray on pan/rotate start so panning stays 1:1
+// even after zooming super close or zooming past walls.
+function anchorTargetForGesture(clientX, clientY, isPan) {
+  camera.getWorldDirection(_surfForward);
+  const eyeLen = camera.position.distanceTo(controls.target);
+  if (isPan) {
+    if (pickSurfaceAtClient(clientX, clientY, _surfAnchor) || pickSurfaceFromNDC(0, 0, _surfAnchor)) {
+      const depth = _surfOffset.copy(_surfAnchor).sub(camera.position).dot(_surfForward);
+      if (depth > 0.5) {
+        controls.target.copy(camera.position).addScaledVector(_surfForward, Math.max(depth, 3.0));
+        return;
+      }
+    }
+    const minPanDepth = Math.max(eyeLen, modelRadius * 0.14);
+    controls.target.copy(camera.position).addScaledVector(_surfForward, minPanDepth);
+  } else if (eyeLen < 1.5 || _surfOffset.copy(controls.target).sub(camera.position).dot(_surfForward) <= 0.2) {
+    // If the user zoomed right past the previous target, place orbit pivot onto what they see.
+    if (pickSurfaceFromNDC(0, 0, _surfAnchor)) {
+      const depth = _surfOffset.copy(_surfAnchor).sub(camera.position).dot(_surfForward);
+      if (depth > 0.5) {
+        controls.target.copy(camera.position).addScaledVector(_surfForward, depth);
+        return;
+      }
+    }
+    controls.target.copy(camera.position).addScaledVector(_surfForward, modelRadius * 0.3);
+  }
+}
+
+// Trackball smooth rotation inertia coasting (matching navigation.js).
+const paintedPointer = controls._moveCurr.clone();
+const origRotate = controls._rotateCamera.bind(controls);
+const releaseRot = new THREE.Quaternion();
+let spinSpeed = 0, lastDragAt = 0, lastNavAt = 0, navFrameMs = 0;
+const COAST_MS = 75;
+controls._rotateCamera = function rotateWithCoast() {
+  this._movePrev.copy(paintedPointer);
+  if (!paintedPointer.equals(this._moveCurr)) {
+    paintedPointer.copy(this._moveCurr);
+    origRotate();
+    spinSpeed = this._lastAngle / Math.max(8, navFrameMs);
+    return;
+  }
+  if (!this._pointers.length && spinSpeed && navFrameMs > 0) {
+    const decay = Math.exp(-navFrameMs / COAST_MS);
+    releaseRot.setFromAxisAngle(this._lastAxis, spinSpeed * COAST_MS * (1 - decay));
+    this._eye.applyQuaternion(releaseRot);
+    this.object.up.applyQuaternion(releaseRot);
+    spinSpeed *= decay;
+    if (spinSpeed < 1e-5) spinSpeed = 0;
+  }
+};
+
+function dropStalledGesture() {
+  controls._movePrev.copy(controls._moveCurr);
+  paintedPointer.copy(controls._moveCurr);
+  controls._panStart.copy(controls._panEnd);
+  controls._zoomStart.copy(controls._zoomEnd);
+  controls._lastAngle = spinSpeed = pendingZoom = 0;
+  pendingSample = false;
+  hasAnchor = false;
+}
+
+// Replace TrackballControls' built-in wheel listener with surface-aware wheel + trackpad zoom.
+canvas.removeEventListener("wheel", controls._onMouseWheel);
+function finishWheel() {
+  if (!wheelTimer) return;
+  clearTimeout(wheelTimer);
+  wheelTimer = 0;
+  controls.dispatchEvent({ type: "end" });
+}
+canvas.addEventListener("wheel", (e) => {
+  if (!controls.enabled || controls.noZoom || !e.deltaY) return;
+  e.preventDefault();
+  interruptCameraAnim();
+  if (nativeGesture || activeTouches.size > 1) return;
+  if (!wheelTimer) {
+    invalidateAnchor = true;
+    controls.dispatchEvent({ type: "start" });
+  }
+  clearTimeout(wheelTimer);
+  wheelTimer = setTimeout(finishWheel, 100);
+  const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? canvas.clientHeight : 1;
+  // Pinch-to-zoom on macOS Chrome/Firefox arrives as ctrlKey wheel with larger sensitivity.
+  const mult = e.ctrlKey ? 0.0085 : 0.0024;
+  accumulateZoom(e.deltaY * unit * mult, e.clientX, e.clientY, true);
+}, { passive: false });
+
+// Safari trackpad native pinch events.
+canvas.addEventListener("gesturestart", (e) => {
+  if (!controls.enabled || controls.noZoom || activeTouches.size > 1) return;
+  e.preventDefault(); finishWheel(); dropStalledGesture(); interruptCameraAnim();
+  sampleSurface(e.clientX, e.clientY, true);
+  nativeGesture = { scale: 1 };
+  controls.dispatchEvent({ type: "start" });
+}, { passive: false });
+canvas.addEventListener("gesturechange", (e) => {
+  if (!nativeGesture || !Number.isFinite(e.scale) || e.scale <= 0) return;
+  e.preventDefault();
+  if (activeTouches.size > 1) return;
+  accumulateZoom(Math.log(nativeGesture.scale / e.scale), e.clientX, e.clientY);
+  nativeGesture.scale = e.scale;
+}, { passive: false });
+canvas.addEventListener("gestureend", (e) => {
+  if (!nativeGesture) return;
+  e.preventDefault(); nativeGesture = null;
+  controls.dispatchEvent({ type: "end" });
+}, { passive: false });
+
+// --- Integrated ViewCube Gizmo (rendered in the same WebGL context) ----------
+const gizmoScene = new THREE.Scene();
+const gizmoCam = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+const gizmoRaycaster = new THREE.Raycaster();
+const cubeFaces = [
+  { label: "Right",  normal: new THREE.Vector3( 1,  0,  0), rot: -Math.PI / 2 },
+  { label: "Left",   normal: new THREE.Vector3(-1,  0,  0), rot:  Math.PI / 2 },
+  { label: "Back",   normal: new THREE.Vector3( 0,  1,  0), rot:  Math.PI },
+  { label: "Front",  normal: new THREE.Vector3( 0, -1,  0), rot:  0 },
+  { label: "Top",    normal: new THREE.Vector3( 0,  0,  1), rot:  0 },
+  { label: "Bottom", normal: new THREE.Vector3( 0,  0, -1), rot:  Math.PI },
+];
+const faceTexCache = new Map();
+function makeFaceTexture(face, hot) {
+  const key = `${face.label}:${hot ? 1 : 0}`;
+  if (faceTexCache.has(key)) return faceTexCache.get(key);
+  const c = document.createElement("canvas");
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext("2d");
+  ctx.beginPath();
+  ctx.roundRect(4, 4, 248, 248, 22);
+  ctx.fillStyle = hot ? "#2357e0" : "#102e8c";
+  ctx.fill();
+  ctx.strokeStyle = hot ? "#a8c7ff" : "#6b8fe9";
+  ctx.lineWidth = 4;
+  ctx.stroke();
+  ctx.save();
+  ctx.translate(128, 128);
+  if (face.rot) ctx.rotate(face.rot);
+  ctx.font = "600 50px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = hot ? "#ffffff" : "#dce6ff";
+  ctx.fillText(face.label, 0, 0);
+  ctx.restore();
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  faceTexCache.set(key, tex);
+  return tex;
+}
+const cubeMaterials = cubeFaces.map((f) => new THREE.MeshBasicMaterial({ map: makeFaceTexture(f, false) }));
+const cubeMesh = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.56, 0.56), cubeMaterials);
+gizmoScene.add(cubeMesh);
+
+const axisOrigin = new THREE.Vector3(-0.28, -0.28, -0.28);
+const axisLen = 0.68;
+for (const [dir, hex, txt, css] of [
+  [[1, 0, 0], 0xe74c3c, "X", "#f26b5e"],
+  [[0, 1, 0], 0x2ecc71, "Y", "#4ee08e"],
+  [[0, 0, 1], 0x4ca3ff, "Z", "#66b2ff"],
+]) {
+  const d = new THREE.Vector3(...dir);
+  const end = axisOrigin.clone().addScaledVector(d, axisLen);
+  gizmoScene.add(new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints([axisOrigin, end]),
+    new THREE.LineBasicMaterial({ color: hex }),
+  ));
+  const c = document.createElement("canvas");
+  c.width = 64; c.height = 64;
+  const ctx = c.getContext("2d");
+  ctx.font = "bold 44px -apple-system, BlinkMacSystemFont, sans-serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillStyle = css; ctx.fillText(txt, 32, 32);
+  const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
+  spr.position.copy(axisOrigin).addScaledVector(d, axisLen + 0.19);
+  spr.scale.set(0.28, 0.28, 1);
+  gizmoScene.add(spr);
+}
+
+let hoveredFace = -1, gizmoArmed = false;
+function gizmoRect() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  const compact = w <= 720 || h <= 480;
+  const size = compact ? 104 : 136;
+  const pad = compact ? 6 : 10;
+  return { left: w - pad - size, top: pad, size, canvasW: w, canvasH: h };
+}
+function raycastGizmo(clientX, clientY) {
+  if (activeTouches.size > 1 || nativeGesture) return null;
+  const rect = canvas.getBoundingClientRect();
+  const g = gizmoRect();
+  const lx = clientX - rect.left - g.left;
+  const ly = clientY - rect.top - g.top;
+  if (lx < 0 || lx > g.size || ly < 0 || ly > g.size) return null;
+  gizmoRaycaster.setFromCamera(new THREE.Vector2((lx / g.size) * 2 - 1, -(ly / g.size) * 2 + 1), gizmoCam);
+  const hits = gizmoRaycaster.intersectObject(cubeMesh);
+  return hits.length ? hits[0] : null;
+}
+
+let camAnimRaf = 0, camAnimToken = null;
+function interruptCameraAnim() {
+  if (!camAnimToken) return;
+  if (camAnimRaf) cancelAnimationFrame(camAnimRaf);
+  camAnimRaf = 0; camAnimToken = null;
+}
+function animateCameraTo(destPos, destTarget, destUp) {
+  interruptCameraAnim();
+  finishWheel(); dropStalledGesture();
+  const token = {};
+  camAnimToken = token;
+  const startTarget = controls.target.clone();
+  const startDist = Math.max(camera.position.distanceTo(startTarget), 1e-3);
+  const destDist = Math.max(destPos.distanceTo(destTarget), 1e-3);
+  // Slerp orientation quaternion so 180-degree opposite-face snaps arc smoothly around the sphere.
+  const startQuat = camera.quaternion.clone();
+  const endCam = new THREE.PerspectiveCamera();
+  endCam.position.copy(destPos);
+  endCam.up.copy(destUp);
+  endCam.lookAt(destTarget);
+  const endQuat = endCam.quaternion.clone();
+  const curQuat = new THREE.Quaternion();
+  const curOffset = new THREE.Vector3();
+  const dur = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 280;
+  const t0 = performance.now();
+  function step() {
+    if (camAnimToken !== token) return;
+    const u = dur ? Math.min(1, (performance.now() - t0) / dur) : 1;
+    const ease = 1 - Math.pow(1 - u, 3);
+    controls.target.lerpVectors(startTarget, destTarget, ease);
+    curQuat.slerpQuaternions(startQuat, endQuat, ease);
+    const d = THREE.MathUtils.lerp(startDist, destDist, ease);
+    curOffset.set(0, 0, d).applyQuaternion(curQuat);
+    camera.position.copy(controls.target).add(curOffset);
+    camera.up.set(0, 1, 0).applyQuaternion(curQuat).normalize();
+    camera.lookAt(controls.target);
+    controls.update();
+    renderNow();
+    if (u < 1) camAnimRaf = requestAnimationFrame(step);
+    else camAnimToken = null;
+  }
+  step();
+}
+
+function snapToFace(normal) {
+  const target = controls.target.clone();
+  const dist = Math.max(camera.position.distanceTo(target), 8);
+  const dest = target.clone().addScaledVector(normal, dist);
+  const up = Math.abs(normal.z) > 0.9
+    ? new THREE.Vector3(0, normal.z > 0 ? 1 : -1, 0)
+    : new THREE.Vector3(0, 0, 1);
+  animateCameraTo(dest, target, up);
+}
+
+// Pointer handlers: ViewCube hit claim, Shift+Left pan, surface-depth pan & touch pinch.
+let shiftPanning = false;
+canvas.addEventListener("pointermove", (e) => {
+  const hit = !e.buttons ? raycastGizmo(e.clientX, e.clientY) : null;
+  const next = hit ? hit.face.materialIndex : -1;
+  if (next !== hoveredFace) {
+    if (hoveredFace >= 0) { cubeMaterials[hoveredFace].map = makeFaceTexture(cubeFaces[hoveredFace], false); cubeMaterials[hoveredFace].needsUpdate = true; }
+    if (next >= 0) { cubeMaterials[next].map = makeFaceTexture(cubeFaces[next], true); cubeMaterials[next].needsUpdate = true; }
+    hoveredFace = next;
+    canvas.style.cursor = next >= 0 ? "pointer" : "";
+    requestFrame();
+  }
+  if (e.pointerType !== "touch" && e.buttons && controls.state === 1) {
+    sampleSurface(e.clientX, e.clientY);
+  }
+  if (e.pointerType === "touch" && activeTouches.has(e.pointerId)) {
+    activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activeTouches.size >= 2) {
+      const [p1, p2] = [...activeTouches.values()];
+      sampleSurface((p1.x + p2.x) * 0.5, (p1.y + p2.y) * 0.5);
+    }
+  }
+  if (controls.enabled && (controls._pointers.length || e.buttons)) {
+    lastDragAt = performance.now();
+    requestFrame();
+  }
+});
+
+canvas.addEventListener("pointerdown", (e) => {
+  if (settingsDetails?.open) settingsDetails.open = false;
+  finishWheel();
+  interruptCameraAnim();
+  const hit = e.button === 0 && !activeTouches.size ? raycastGizmo(e.clientX, e.clientY) : null;
+  if (hit) {
+    gizmoArmed = true;
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    return;
+  }
+  gizmoArmed = false;
+  dropStalledGesture();
+  if (e.pointerType === "touch") {
+    activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activeTouches.size >= 2) {
+      nativeGesture = null;
+      const [p1, p2] = [...activeTouches.values()];
+      const mx = (p1.x + p2.x) * 0.5, my = (p1.y + p2.y) * 0.5;
+      sampleSurface(mx, my, true);
+      anchorTargetForGesture(mx, my, true);
+    } else {
+      anchorTargetForGesture(e.clientX, e.clientY, false);
+    }
+  } else {
+    const wantsPan = e.button === 2 || (e.button === 0 && e.shiftKey);
+    if (e.button === 0 && e.shiftKey) {
+      shiftPanning = true;
+      controls.mouseButtons.LEFT = THREE.MOUSE.PAN;
+    } else {
+      shiftPanning = false;
+      controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
+    }
+    if (e.button === 1) sampleSurface(e.clientX, e.clientY, true);
+    else anchorTargetForGesture(e.clientX, e.clientY, wantsPan);
+  }
+  requestFrame();
+}, true);
+
+window.addEventListener("pointerup", (e) => {
+  activeTouches.delete(e.pointerId);
+  if (shiftPanning) {
+    shiftPanning = false;
+    controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
+  }
+  if (gizmoArmed) {
+    gizmoArmed = false;
+    const hit = raycastGizmo(e.clientX, e.clientY);
+    if (hit) snapToFace(cubeFaces[hit.face.materialIndex].normal);
+    e.stopImmediatePropagation();
+    e.preventDefault();
+  }
+}, true);
+window.addEventListener("pointercancel", (e) => {
+  activeTouches.delete(e.pointerId);
+  gizmoArmed = false;
+  if (shiftPanning) { shiftPanning = false; controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE; }
+}, true);
+
+// Double-click any part on the plate to smoothly focus & pivot onto it.
+canvas.addEventListener("dblclick", (e) => {
+  if (raycastGizmo(e.clientX, e.clientY)) return;
+  const hit = new THREE.Vector3();
+  if (!pickSurfaceAtClient(e.clientX, e.clientY, hit)) return;
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  const curDist = camera.position.distanceTo(controls.target);
+  const newDist = Math.max(24, Math.min(curDist * 0.52, modelRadius * 0.72));
+  animateCameraTo(hit.clone().addScaledVector(dir, newDist), hit, camera.up.clone());
+});
+
+// Touch start/end handoff matching navigation.js so 2-finger pinch transitions smoothly.
+const origTouchStart = controls._onTouchStart;
+controls._onTouchStart = (event) => {
+  origTouchStart(event);
+  if (controls._pointers.length === 2) {
+    const [p1, p2] = controls._pointers.map((p) => controls._pointerPositions[p.pointerId]);
+    if (p1 && p2) {
+      controls._touchZoomDistanceStart = controls._touchZoomDistanceEnd = p1.distanceTo(p2);
+      controls._panStart.copy(controls._getMouseOnScreen((p1.x + p2.x) * 0.5, (p1.y + p2.y) * 0.5));
+      controls._panEnd.copy(controls._panStart);
+    }
+  }
+};
+const origTouchEnd = controls._onTouchEnd;
+controls._onTouchEnd = (event) => {
+  if (controls.state === 4 && controls._touchZoomDistanceEnd > 0 && controls._touchZoomDistanceStart > 0) {
+    pendingZoom += Math.log(controls._touchZoomDistanceStart / controls._touchZoomDistanceEnd);
+    controls._touchZoomDistanceStart = controls._touchZoomDistanceEnd;
+  }
+  origTouchEnd(event);
+  if (controls._pointers.length === 1) {
+    const pt = controls._pointerPositions[controls._pointers[0].pointerId];
+    if (pt) {
+      controls._moveCurr.copy(controls._getMouseOnCircle(pt.x, pt.y));
+      paintedPointer.copy(controls._moveCurr);
+    }
+  }
+};
+
+// --- Playback State, Camera Framing & Layer Stepping -------------------------
 let now = data.start_at_end ? duration : 0;
-let playing=false,speed=data.speed,mode="print",lastFrame=0,frameRequest=0;
-let currentLayer = data.selected_layers[0];
-let followOffset=new THREE.Vector3(-42,-65,48),followTarget=new THREE.Vector3();
+let playing = false, speed = data.speed, mode = "print", lastPlayTick = 0, playRaf = 0;
+let currentLayer = firstLayer;
+let showHardware = false;
+let sliceFocus = false;
+let colorMode = 0;
+let lastBedZ = null;
+let followOffset = new THREE.Vector3(-42, -62, 42);
+let followTarget = new THREE.Vector3();
+
 const speedSelect = $("motion-speed");
-const speedChoices = Array.from(speedSelect.options, (option) => Number(option.value));
+const speedChoices = Array.from(speedSelect.options, (opt) => Number(opt.value));
 if (!speedChoices.includes(data.speed)) {
   speedChoices.push(data.speed);
   speedSelect.add(new Option(`${data.speed}×`, String(data.speed)));
 }
 const sameSelection = (state) => state?.modelContent?.source === data.source
   && state.modelContent.layers?.join() === data.selected_layers.join();
-const remembered=window.openai?.widgetState;
-if(sameSelection(remembered)){
-  now=Math.max(0,Math.min(duration,Number(remembered.privateContent?.time)||0));
-  if(speedChoices.includes(remembered.modelContent.speed))speed=remembered.modelContent.speed;
-  if(["print","follow","machine"].includes(remembered.modelContent.camera))mode=remembered.modelContent.camera;
+const remembered = window.openai?.widgetState;
+if (sameSelection(remembered)) {
+  now = Math.max(0, Math.min(duration, Number(remembered.privateContent?.time) || 0));
+  if (speedChoices.includes(remembered.modelContent.speed)) speed = remembered.modelContent.speed;
+  if (["print", "follow", "machine"].includes(remembered.modelContent.camera)) mode = remembered.modelContent.camera;
 }
-$("motion-speed").value=String(speed);$("motion-camera").value=mode;
-function saveState(){window.openai?.setWidgetState({modelContent:{source:data.source,layers:data.selected_layers,speed,camera:mode},privateContent:{time:now}}).catch(()=>{});}
+speedSelect.value = String(speed);
+$("motion-camera").value = mode;
+function saveState() {
+  window.openai?.setWidgetState({
+    modelContent: { source: data.source, layers: data.selected_layers, speed, camera: mode },
+    privateContent: { time: now },
+  }).catch(() => {});
+}
+
+// Configure vertical layer rail range (hide on single-layer slices).
+const layerScrub = $("layer-scrub");
+const layerInput = $("layer-input");
+layerScrub.min = String(firstLayer); layerScrub.max = String(lastLayer);
+layerInput.min = String(firstLayer); layerInput.max = String(lastLayer);
+$("layer-min-label").textContent = String(firstLayer);
+$("layer-max-label").textContent = String(lastLayer);
+if (firstLayer >= lastLayer) {
+  $("layer-rail").hidden = true;
+  root.querySelector(".mobile-layer-step").hidden = true;
+}
+
 function clock(seconds) {
-  const minutes = Math.floor(seconds / 60);
-  const suffix = String(Math.floor(seconds % 60)).padStart(2, "0");
-  if (minutes < 60) return `${minutes}:${suffix}`;
-  return `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}:${suffix}`;
+  const m = Math.floor(seconds / 60);
+  const s = String(Math.floor(seconds % 60)).padStart(2, "0");
+  if (m < 60) return `${m}:${s}`;
+  return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}:${s}`;
 }
-function findMove(time){let low=0,high=count-1;while(low<high){const mid=(low+high)>>>1;if(endTime(mid)<time)low=mid+1;else high=mid;}return low;}
-function fraction(i,time){
-  const p=i*6,L=profiles[p+1],v0=profiles[p+2],peak=profiles[p+3],v1=profiles[p+4],accel=profiles[p+5];
-  const elapsed=Math.max(0,time-(i?endTime(i-1):0));
-  const up=(peak-v0)/accel,down=(peak-v1)/accel;
-  const dUp=(peak*peak-v0*v0)/(2*accel),dDown=(peak*peak-v1*v1)/(2*accel),flat=Math.max(0,(L-dUp-dDown)/peak);
-  let distance,velocity;
-  if(elapsed<up){distance=v0*elapsed+accel*elapsed*elapsed/2;velocity=v0+accel*elapsed;}
-  else if(elapsed<up+flat){distance=dUp+peak*(elapsed-up);velocity=peak;}
-  else{const t=Math.min(down,Math.max(0,elapsed-up-flat));distance=L-dDown+peak*t-accel*t*t/2;velocity=Math.max(v1,peak-accel*t);}
-  return [Math.max(0,Math.min(1,distance/L)),velocity];
-}
-function setView(value){
-  mode=value;
-  if(mode==="machine"){
-    controls.target.set(0,0,-70);camera.position.set(-450,-610,310);
-  }else if(mode==="follow"){
-    followTarget.copy(head.position);followOffset.set(-42,-65,48);controls.target.copy(followTarget);camera.position.copy(followTarget).add(followOffset);
-  }else{
-    controls.target.copy(printFrame.center);
-    camera.position.copy(controls.target).addScaledVector(printDirection, printDistance);
+
+function findMove(time) {
+  let lo = 0, hi = count - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (endTime(mid) < time) lo = mid + 1;
+    else hi = mid;
   }
-  controls.update();draw();
+  return lo;
 }
+function fraction(i, time) {
+  const p = i * 6, L = profiles[p + 1], v0 = profiles[p + 2], peak = profiles[p + 3], v1 = profiles[p + 4], accel = profiles[p + 5];
+  const elapsed = Math.max(0, time - (i ? endTime(i - 1) : 0));
+  const up = (peak - v0) / accel, down = (peak - v1) / accel;
+  const dUp = (peak * peak - v0 * v0) / (2 * accel), dDown = (peak * peak - v1 * v1) / (2 * accel);
+  const flat = Math.max(0, (L - dUp - dDown) / peak);
+  let dist, vel;
+  if (elapsed < up) { dist = v0 * elapsed + accel * elapsed * elapsed / 2; vel = v0 + accel * elapsed; }
+  else if (elapsed < up + flat) { dist = dUp + peak * (elapsed - up); vel = peak; }
+  else { const t = Math.min(down, Math.max(0, elapsed - up - flat)); dist = L - dDown + peak * t - accel * t * t / 2; vel = Math.max(v1, peak - accel * t); }
+  return [Math.max(0, Math.min(1, dist / L)), vel];
+}
+
 function detailedPose(time, current) {
-  const movement = findMove(time);
-  const [part, velocity] = fraction(movement, time);
-  current.copy(point(movement, a)).lerp(point(movement + 1, b), part);
-  const headSpeed = velocity * a.distanceTo(b) / profiles[movement * 6 + 1];
-  let low=0,high=extrusionMoves.length;
-  while(low<high){const mid=(low+high)>>>1;if(extrusionMoves[mid]<movement)low=mid+1;else high=mid;}
-  liveBead.visible = Boolean(flags[movement]) && part > 0 && time < duration;
-  if(liveBead.visible){
-    beadVertices(a,current,dimensions[2*movement]/100,dimensions[2*movement+1]/100,liveGeometry.attributes.position.array);
-    liveGeometry.attributes.position.needsUpdate=true;liveGeometry.computeVertexNormals();
-    const color = roadPalette[roadKinds[low]] ?? roadPalette[0];
-    for(let k=0;k<8;k++)liveGeometry.attributes.color.array.set(color,k*3);
-    liveGeometry.attributes.color.needsUpdate=true;
+  const move = findMove(time);
+  const [part, velocity] = fraction(move, time);
+  current.copy(point(move, a)).lerp(point(move + 1, b), part);
+  const headSpeed = velocity * a.distanceTo(b) / profiles[move * 6 + 1];
+  let lo = 0, hi = extrusionMoves.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    if (extrusionMoves[mid] < move) lo = mid + 1;
+    else hi = mid;
   }
-  return { layer: layers[movement], speed: headSpeed, feature: flags[movement] ? featureIds[movement] : 0,
-    deposited: time >= duration ? roadCount : low };
+  liveBead.visible = Boolean(flags[move]) && part > 0 && time < duration;
+  if (liveBead.visible) {
+    liveStartBuf[0] = a.x; liveStartBuf[1] = a.y; liveStartBuf[2] = a.z;
+    liveEndBuf[0] = current.x; liveEndBuf[1] = current.y; liveEndBuf[2] = current.z;
+    liveMetaBuf[0] = Math.max(10, dimensions[2 * move]);
+    liveMetaBuf[1] = Math.max(8, dimensions[2 * move + 1]);
+    liveMetaBuf[2] = detailedRoadKind(data.features[featureIds[move]]);
+    liveMetaBuf[3] = 255;
+    liveGeometry.attributes.aStart.needsUpdate = true;
+    liveGeometry.attributes.aEnd.needsUpdate = true;
+    liveGeometry.attributes.aMeta.needsUpdate = true;
+  }
+  return {
+    layer: layers[move], speed: headSpeed,
+    feature: flags[move] ? featureIds[move] : 0,
+    deposited: time >= duration ? roadCount : lo,
+    extruding: Boolean(flags[move]) && time < duration,
+  };
 }
+
 function sampledPose(time, current) {
   const interval = data.sampled.interval;
-  const first = time >= duration ? count - 1 : Math.floor(time / interval);
+  // Tiny epsilon prevents IEEE-754 truncation (i * interval) / interval -> i - 1.
+  const first = time >= duration ? count - 1 : Math.min(count - 1, Math.floor(time / interval + 1e-9));
   samplePoint(first, current);
   if (first + 1 < count) {
     const start = first * interval;
     const end = Math.min(start + interval, duration);
-    current.lerp(samplePoint(first + 1, b), (time - start) / (end - start));
+    const frac = Math.max(0, Math.min(1, (time - start) / Math.max(end - start, 1e-6)));
+    current.lerp(samplePoint(first + 1, b), frac);
   }
-  const offset = first * sampleStride;
-  return { speed: track.getUint16(offset + 6, true), layer: track.getUint16(offset + 8, true),
-    feature: track.getUint8(offset + 10), deposited: track.getUint32(offset + 11, true) };
+  const off = first * sampleStride;
+  const feat = track.getUint8(off + 10);
+  return {
+    speed: track.getUint16(off + 6, true),
+    layer: track.getUint16(off + 8, true),
+    feature: feat,
+    deposited: time >= duration ? roadCount : track.getUint32(off + 11, true),
+    extruding: feat > 0 && time < duration,
+  };
 }
+
 const pose = track ? sampledPose : detailedPose;
 const current = new THREE.Vector3();
-if (track) liveBead.visible = false;
-function draw(){
+
+// Tightly frame the actual printed parts (not the 390 mm gantry cage!) on initial view.
+function computePrintFraming() {
+  const center = printBox.getCenter(new THREE.Vector3());
+  center.z += bed.position.z;
+  const size = printBox.getSize(new THREE.Vector3());
+  const dir = new THREE.Vector3(-0.58, -0.94, 0.72).normalize();
+  const vFov = THREE.MathUtils.degToRad(camera.fov);
+  const aspect = Math.max(camera.aspect || 1.5, 0.6);
+  const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
+  // Project box extents onto camera basis for tight, balanced framing at any aspect ratio.
+  const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 0, 1), dir).normalize();
+  const up = new THREE.Vector3().crossVectors(dir, right).normalize();
+  const projW = Math.abs(right.x) * size.x + Math.abs(right.y) * size.y + Math.abs(right.z) * size.z;
+  const projH = Math.abs(up.x) * size.x + Math.abs(up.y) * size.y + Math.abs(up.z) * size.z;
+  const projD = Math.abs(dir.x) * size.x + Math.abs(dir.y) * size.y + Math.abs(dir.z) * size.z;
+  const fill = aspect < 0.9 ? 0.56 : 0.55;
+  const distV = (projH * fill) / Math.tan(vFov / 2);
+  const distH = (projW * fill) / Math.tan(hFov / 2);
+  const dist = Math.max(distV, distH, 32) + projD * 0.42;
+  return { center, pos: center.clone().addScaledVector(dir, dist), up: new THREE.Vector3(0, 0, 1) };
+}
+
+function syncHardwareVisibility() {
+  machine.visible = showHardware;
+  gantry.visible = showHardware;
+  $("toggle-hardware").setAttribute("aria-pressed", String(showHardware));
+}
+
+function setView(value, animate = false) {
+  mode = value;
+  $("motion-camera").value = mode;
+  if (mode === "machine") {
+    showHardware = true;
+    syncHardwareVisibility();
+    const target = new THREE.Vector3(0, 0, -55);
+    const pos = new THREE.Vector3(-420, -560, 290);
+    const up = new THREE.Vector3(0, 0, 1);
+    if (animate) animateCameraTo(pos, target, up);
+    else { controls.target.copy(target); camera.position.copy(pos); camera.up.copy(up); controls.update(); }
+  } else if (mode === "follow") {
+    followTarget.copy(head.position);
+    followOffset.set(-42, -62, 42);
+    const pos = followTarget.clone().add(followOffset);
+    const up = new THREE.Vector3(0, 0, 1);
+    if (animate) animateCameraTo(pos, followTarget.clone(), up);
+    else { controls.target.copy(followTarget); camera.position.copy(pos); camera.up.copy(up); controls.update(); }
+  } else {
+    const f = computePrintFraming();
+    if (animate) animateCameraTo(f.pos, f.center, f.up);
+    else { controls.target.copy(f.center); camera.position.copy(f.pos); camera.up.copy(f.up); controls.update(); }
+  }
+  dropStalledGesture();
+  requestFrame();
+}
+
+function fitDepthAndFog() {
+  const worldCenter = printSphere.center.clone();
+  worldCenter.z += bed.position.z;
+  const dist = camera.position.distanceTo(worldCenter);
+  const eye = camera.position.distanceTo(controls.target);
+  const near = Math.max(0.05, Math.min(dist - modelRadius * 1.25, eye * 0.02, 8));
+  const far = Math.max(dist + modelRadius * 3.5, 2500);
+  if (Math.abs(near - camera.near) > 1e-3 || Math.abs(far - camera.far) > 1) {
+    camera.near = near;
+    camera.far = far;
+    camera.updateProjectionMatrix();
+  }
+  const fogNear = Math.max(dist + modelRadius * 0.25, eye * 1.4, 90);
+  const fogFar = Math.max(dist + modelRadius * 4.2, fogNear + 450);
+  scene.fog.near = fogNear;
+  scene.fog.far = fogFar;
+  beadUniforms.uFogNear.value = fogNear;
+  beadUniforms.uFogFar.value = fogFar;
+}
+
+// Update toolhead opacity dynamically so it fades out cleanly when inspecting close-up or at end.
+function updateToolheadAppearance(atEnd, extruding) {
+  const camDist = camera.position.distanceTo(head.position);
+  const closeFade = THREE.MathUtils.clamp((camDist - 14) / 36, 0.04, 1.0);
+  const activePrint = !atEnd || showHardware || mode === "follow" || mode === "machine";
+  head.visible = activePrint;
+  if (!activePrint) return;
+  headHousing.visible = !atEnd || showHardware || mode === "machine";
+  headBodyMaterial.opacity = 0.34 * closeFade;
+  frameMaterial.opacity = 0.16 * (0.4 + 0.6 * closeFade);
+  ember.visible = extruding;
+}
+
+// Sync pose & UI for current `now`.
+let lastFrameData = null;
+function applyPose() {
   const frame = pose(now, current);
-  const feature = data.features[frame.feature];
+  lastFrameData = frame;
+  const feature = data.features[frame.feature] || "Travel";
   currentLayer = frame.layer;
-  roadGeometry.setDrawRange(0, frame.deposited * drawUnitsPerRoad);
-  bed.position.z = -current.z;
+  currentDeposited = frame.deposited;
+  roadGeometry.instanceCount = currentDeposited;
+
+  const nextBedZ = -current.z;
+  // In Print mode, keep the build plate anchored on screen as layers stack upward
+  // so zoomed-in inspection never drifts out of frame while scrubbing.
+  if (mode === "print" && lastBedZ !== null && nextBedZ !== lastBedZ) {
+    const dz = nextBedZ - lastBedZ;
+    camera.position.z += dz;
+    controls.target.z += dz;
+    hasAnchor = false;
+    invalidateAnchor = true;
+  }
+  lastBedZ = nextBedZ;
+  bed.position.z = nextBedZ;
   head.position.set(current.x, current.y, 0);
   gantry.position.y = current.y;
-  if(mode==="follow"){
-    const delta=head.position.clone().sub(followTarget);camera.position.add(delta);controls.target.add(delta);followTarget.copy(head.position);
+
+  if (mode === "follow") {
+    const delta = head.position.clone().sub(followTarget);
+    camera.position.add(delta);
+    controls.target.add(delta);
+    followTarget.copy(head.position);
   }
-  $("motion-layer").textContent=`Layer ${currentLayer} · ${data.selected_layers[0]}–${data.selected_layers[1]}`;
-  $("motion-readout").textContent=`${feature === "Internal Bridge" ? "Infill" : feature} · ${frame.speed.toFixed(0)} mm/s · G-code Z ${current.z.toFixed(2)} mm`;
-  $("motion-time").textContent=`${clock(now)} / ${clock(duration)}`;
-  $("motion-scrub").value=String(now/duration*1000);
-  renderer.render(scene,camera);
+
+  const atEnd = now >= duration - 1e-4;
+  beadUniforms.uCurrentZ.value = current.z;
+  beadUniforms.uAtEnd.value = atEnd ? 1.0 : 0.0;
+  updateToolheadAppearance(atEnd, frame.extruding);
+
+  $("motion-layer").textContent = firstLayer > 1
+    ? `Layer ${currentLayer} (${firstLayer}–${lastLayer})`
+    : `Layer ${currentLayer} / ${lastLayer}`;
+  const cleanFeature = feature === "Internal Bridge" ? "Infill" : feature;
+  $("motion-readout").textContent = `${cleanFeature} · ${frame.speed.toFixed(0)} mm/s · Z ${current.z.toFixed(2)} mm`;
+  $("motion-time-cur").textContent = clock(now);
+  $("motion-time-total").textContent = ` / ${clock(duration)}`;
+  $("motion-scrub").value = String(Math.round((now / duration) * 1000));
+  layerScrub.value = String(currentLayer);
+  if (document.activeElement !== layerInput) layerInput.value = String(currentLayer);
+  if (!playing && !atEnd) $("motion-play").textContent = "Play";
 }
-function tick(time){
-  frameRequest=0;
-  if(!playing||document.hidden)return;
-  if(lastFrame)now=Math.min(duration,now+(time-lastFrame)/1000*speed);
-  lastFrame=time;draw();
-  if(now>=duration){playing=false;$("motion-play").textContent="Replay";saveState();}
-  else frameRequest=requestAnimationFrame(tick);
+
+// Render main scene + top-right ViewCube into the single WebGL context.
+let renderRaf = 0, lastRenderMs = 0;
+function renderNow() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  if (!w || !h) return;
+  const t0 = performance.now();
+  fitDepthAndFog();
+  if (lastFrameData) updateToolheadAppearance(now >= duration - 1e-4, lastFrameData.extruding);
+
+  renderer.setScissorTest(false);
+  renderer.setViewport(0, 0, w, h);
+  renderer.clear();
+  renderer.render(scene, camera);
+
+  // ViewCube pass (top-right corner, transparent over main canvas).
+  const g = gizmoRect();
+  camera.getWorldDirection(gizmoCam.position).multiplyScalar(-3.35);
+  gizmoCam.up.copy(camera.up);
+  gizmoCam.lookAt(0, 0, 0);
+  renderer.setScissorTest(true);
+  const vy = Math.max(0, h - g.top - g.size);
+  renderer.setViewport(g.left, vy, g.size, g.size);
+  renderer.setScissor(g.left, vy, g.size, g.size);
+  renderer.clearDepth();
+  renderer.render(gizmoScene, gizmoCam);
+  renderer.setScissorTest(false);
+
+  lastRenderMs = performance.now() - t0;
 }
+
+function navStep(ts) {
+  renderRaf = 0;
+  navFrameMs = lastNavAt ? ts - lastNavAt : 16.6;
+  lastNavAt = ts;
+  if (navFrameMs > 150) spinSpeed = 0;
+  updateZoomAnchor();
+  controls.update();
+  if (mode === "follow") followOffset.copy(camera.position).sub(controls.target);
+  renderNow();
+  navFrameMs = 0;
+  const stillMoving = !controls._pointers.length && spinSpeed > 0;
+  if (stillMoving || pendingZoom || pendingSample) requestFrame();
+}
+
+let initialized = false;
+function requestFrame() {
+  if (!initialized) return;
+  if (!renderRaf) renderRaf = requestAnimationFrame(navStep);
+}
+
+function draw() {
+  applyPose();
+  renderNow();
+}
+
+function playTick(ts) {
+  playRaf = 0;
+  if (!playing || document.hidden) return;
+  if (lastPlayTick) now = Math.min(duration, now + ((ts - lastPlayTick) / 1000) * speed);
+  lastPlayTick = ts;
+  applyPose();
+  renderNow();
+  if (now >= duration) {
+    playing = false;
+    $("motion-play").textContent = "Replay";
+    saveState();
+  } else {
+    playRaf = requestAnimationFrame(playTick);
+  }
+}
+
 function setPlaying(value) {
   if (value && now >= duration) now = 0;
   playing = value;
-  lastFrame = 0;
-  $("motion-play").textContent = playing ? "Pause" : now >= duration ? "Replay" : "Play";
-  if (playing && !frameRequest) frameRequest = requestAnimationFrame(tick);
+  lastPlayTick = 0;
+  $("motion-play").textContent = playing ? "Pause" : "Play";
+  if (playing && !playRaf) playRaf = requestAnimationFrame(playTick);
 }
-$("motion-play").addEventListener("click",()=>{setPlaying(!playing);saveState();});
-$("motion-speed").addEventListener("change",()=>{speed=Number($("motion-speed").value);saveState();});
-$("motion-camera").addEventListener("change",()=>{setView($("motion-camera").value);saveState();});
-$("motion-scrub").addEventListener("input",()=>{now=Number($("motion-scrub").value)/1000*duration;draw();});
-$("motion-scrub").addEventListener("change",()=>{saveState();$("motion-announcement").textContent=`Layer ${currentLayer}, ${clock(now)} of estimated motion.`;});
-controls.addEventListener("change",()=>{if(mode==="follow")followOffset.copy(camera.position).sub(controls.target);renderer.render(scene,camera);});
-new ResizeObserver(() => {
-  const { clientWidth: width, clientHeight: height } = stage;
-  if (!width || !height) return;
-  renderer.setSize(width, height, false);
-  camera.aspect = width / height;
-  // Keep the horizontal field of view on narrow screens without moving the camera.
-  camera.zoom = Math.min(1, camera.aspect);
-  camera.updateProjectionMatrix();
+
+function jumpToLayer(targetLayer, announce = false, direction = 0) {
+  now = Math.max(0, Math.min(duration, timeForLayer(targetLayer, direction)));
+  setPlaying(false);
   draw();
-}).observe(stage);
-document.addEventListener("visibilitychange",()=>{lastFrame=0;if(!document.hidden&&playing&&!frameRequest)frameRequest=requestAnimationFrame(tick);});
-window.addEventListener("openai:set_globals",(event)=>{
-  const state=event.detail?.globals?.widgetState;if(!sameSelection(state))return;
-  now=Math.max(0,Math.min(duration,Number(state.privateContent?.time)||0));draw();
+  saveState();
+  if (announce) $("motion-announcement").textContent = `Layer ${currentLayer} of ${lastLayer}.`;
+}
+
+// --- UI Event Wiring ---------------------------------------------------------
+$("motion-play").addEventListener("click", () => { setPlaying(!playing); saveState(); });
+speedSelect.addEventListener("change", () => { speed = Number(speedSelect.value); saveState(); });
+$("motion-camera").addEventListener("change", () => { setView($("motion-camera").value, true); saveState(); });
+$("motion-reset").addEventListener("click", () => setView(mode, true));
+
+$("motion-scrub").addEventListener("input", () => {
+  lastPlayTick = 0;
+  now = (Number($("motion-scrub").value) / 1000) * duration;
+  draw();
 });
-theme.observe(recolor);
+$("motion-scrub").addEventListener("change", () => {
+  saveState();
+  $("motion-announcement").textContent = `Layer ${currentLayer}, ${clock(now)} of estimated motion.`;
+});
+
+layerScrub.addEventListener("input", () => jumpToLayer(Number(layerScrub.value)));
+const parseLayerInput = () => {
+  const n = Number(layerInput.value);
+  return Number.isFinite(n) && layerInput.value.trim() !== "" ? n : currentLayer;
+};
+layerInput.addEventListener("change", () => jumpToLayer(parseLayerInput(), true));
+layerInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { jumpToLayer(parseLayerInput(), true); layerInput.blur(); }
+});
+for (const [id, delta] of [["layer-up", 1], ["layer-down", -1], ["layer-up-mobile", 1], ["layer-down-mobile", -1]]) {
+  $(id)?.addEventListener("click", () => jumpToLayer(currentLayer + delta, true, delta));
+}
+
+// Color mode switcher.
+const colorBtns = root.querySelectorAll("[data-color-mode]");
+function setColorMode(next) {
+  colorMode = Math.max(0, Math.min(2, Number(next) || 0));
+  beadUniforms.uColorMode.value = colorMode;
+  for (const btn of colorBtns) btn.setAttribute("aria-pressed", String(Number(btn.dataset.colorMode) === colorMode));
+  requestFrame();
+}
+for (const btn of colorBtns) btn.addEventListener("click", () => setColorMode(btn.dataset.colorMode));
+
+// Slice focus & Printer hardware toggles.
+$("toggle-slice").addEventListener("click", () => {
+  sliceFocus = !sliceFocus;
+  beadUniforms.uSliceFocus.value = sliceFocus ? 1.0 : 0.0;
+  $("toggle-slice").setAttribute("aria-pressed", String(sliceFocus));
+  requestFrame();
+});
+$("toggle-hardware").addEventListener("click", () => {
+  showHardware = !showHardware;
+  syncHardwareVisibility();
+  requestFrame();
+});
+
+// Interactive toolpath kind toggles.
+function setKindVisible(kind, visible) {
+  const m = beadUniforms.uKindMask.value;
+  const v = visible ? 1.0 : 0.0;
+  if (kind === 0) m.x = v;
+  else if (kind === 1) m.y = v;
+  else if (kind === 2) m.z = v;
+  else if (kind === 3) m.w = v;
+  const chip = root.querySelector(`[data-road-kind="${kind}"]`);
+  if (chip) chip.setAttribute("aria-pressed", String(visible));
+  requestFrame();
+}
+for (const chip of roadLegend) {
+  chip.addEventListener("click", () => {
+    const k = Number(chip.dataset.roadKind);
+    const next = chip.getAttribute("aria-pressed") !== "true";
+    setKindVisible(k, next);
+  });
+}
+
+// Close Print settings popover on outside click or Escape.
+const settingsDetails = root.querySelector(".print-settings");
+if (settingsDetails) {
+  document.addEventListener("pointerdown", (e) => {
+    if (settingsDetails.open && !settingsDetails.contains(e.target)) settingsDetails.open = false;
+  });
+}
+
+// Keyboard shortcuts (Escape closes Print settings even when an input/select has focus).
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && settingsDetails?.open) {
+    settingsDetails.open = false;
+    e.stopPropagation();
+    return;
+  }
+  const tag = document.activeElement?.tagName;
+  if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+  if (e.key === " ") { e.preventDefault(); setPlaying(!playing); saveState(); }
+  else if (e.key === "ArrowRight" || e.key === ".") { e.preventDefault(); jumpToLayer(currentLayer + (e.shiftKey ? 10 : 1), true, 1); }
+  else if (e.key === "ArrowLeft" || e.key === ",") { e.preventDefault(); jumpToLayer(currentLayer - (e.shiftKey ? 10 : 1), true, -1); }
+  else if (e.key === "r" || e.key === "R" || e.key === "Home") { e.preventDefault(); setView(mode, true); }
+  else if (e.key === "1") setView("print", true);
+  else if (e.key === "2") setView("follow", true);
+  else if (e.key === "3") setView("machine", true);
+});
+
+const hintEl = $("motion-hint");
+controls.addEventListener("start", () => {
+  hintEl?.classList.add("is-faded");
+  interruptCameraAnim();
+  spinSpeed = 0;
+  paintedPointer.copy(controls._moveCurr);
+  lastNavAt = performance.now();
+  requestFrame();
+});
+controls.addEventListener("change", () => requestFrame());
+controls.addEventListener("end", () => {
+  if (performance.now() - lastDragAt > 70) spinSpeed = 0;
+  requestFrame();
+});
+
+function syncControlsScreen() {
+  controls.handleResize();
+  // Match CAD viewer height-based trackball travel and symmetric 1:1 pan,
+  // centered horizontally so drags down the canvas middle have zero roll bias.
+  const origW = controls.screen.width, origH = controls.screen.height;
+  controls.screen.left += (origW - origH) * 0.5;
+  controls.screen.width = origH;
+}
+
+let lastStageW = 0, lastStageH = 0;
+new ResizeObserver(() => {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  if (!w || !h || (w === lastStageW && h === lastStageH)) return;
+  lastStageW = w; lastStageH = h;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  syncControlsScreen();
+  if (initialized) renderNow();
+}).observe(stage);
+
+function clearStuckInput() {
+  activeTouches.clear();
+  nativeGesture = null;
+  gizmoArmed = false;
+  if (shiftPanning) { shiftPanning = false; controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE; }
+  finishWheel();
+  dropStalledGesture();
+  for (const pointer of controls._pointers) {
+    if (canvas.hasPointerCapture?.(pointer.pointerId)) canvas.releasePointerCapture(pointer.pointerId);
+  }
+  controls._pointers.length = 0;
+  controls._pointerPositions = {};
+  controls.state = controls.keyState = -1;
+  canvas.removeEventListener("pointermove", controls._onPointerMove);
+  canvas.removeEventListener("pointerup", controls._onPointerUp);
+}
+window.addEventListener("blur", clearStuckInput);
+document.addEventListener("visibilitychange", () => {
+  lastPlayTick = 0;
+  if (document.hidden) clearStuckInput();
+  else if (playing && !playRaf) playRaf = requestAnimationFrame(playTick);
+});
+window.addEventListener("openai:set_globals", (event) => {
+  const st = event.detail?.globals?.widgetState;
+  if (!sameSelection(st)) return;
+  now = Math.max(0, Math.min(duration, Number(st.privateContent?.time) || 0));
+  draw();
+});
+
+// Initial render & framing.
 $("motion-loading").remove();
-recolor();draw();setView(mode);
-window.__vizReady=true;
-window.__hsmPlayback={get time(){return now},get duration(){return duration},get playing(){return playing},get layer(){return currentLayer},get bedZ(){return bed.position.z},get head(){return head.position.toArray()},seek:(time)=>{now=Math.max(0,Math.min(duration,time));draw();},play:()=>setPlaying(true),pause:()=>setPlaying(false)};
+syncHardwareVisibility();
+applyPose();
+const initW = stage.clientWidth || 800, initH = stage.clientHeight || 500;
+lastStageW = initW; lastStageH = initH;
+renderer.setSize(initW, initH, false);
+camera.aspect = initW / initH;
+camera.updateProjectionMatrix();
+syncControlsScreen();
+setView(mode, false);
+initialized = true;
+renderNow();
+
+window.__vizReady = true;
+window.__hsmPlayback = {
+  get time() { return now; },
+  get duration() { return duration; },
+  get playing() { return playing; },
+  get layer() { return currentLayer; },
+  get bedZ() { return bed.position.z; },
+  get head() { return head.position.toArray(); },
+  get roadCount() { return roadCount; },
+  get lastRenderMs() { return lastRenderMs; },
+  get cameraPose() { return { pos: camera.position.toArray(), target: controls.target.toArray(), up: camera.up.toArray() }; },
+  seek: (time) => { now = Math.max(0, Math.min(duration, time)); draw(); },
+  setLayer: (ly) => jumpToLayer(ly),
+  play: () => setPlaying(true),
+  pause: () => setPlaying(false),
+  setView: (v) => setView(v, false),
+  setColorMode,
+  setKindVisible,
+  setHardware: (v) => { showHardware = Boolean(v); syncHardwareVisibility(); renderNow(); },
+  setSliceFocus: (v) => { sliceFocus = Boolean(v); beadUniforms.uSliceFocus.value = sliceFocus ? 1 : 0; $("toggle-slice").setAttribute("aria-pressed", String(sliceFocus)); renderNow(); },
+  snapFace: (label) => { const f = cubeFaces.find((c) => c.label.toLowerCase() === String(label).toLowerCase()); if (f) snapToFace(f.normal); },
+};
 </script>
