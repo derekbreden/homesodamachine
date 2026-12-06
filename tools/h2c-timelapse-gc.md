@@ -79,8 +79,16 @@ Each run expires independently, so a new run does not keep old snapshots alive.
 Agents remove completed runs immediately; the scheduled cleanup handles leftovers.
 Finished deliverables and physical print records live outside `.cache`.
 
-`~/Bambu-timelapses` links to `Bambu-timelapses` in iCloud Drive. macOS manages
-uploading and local storage optimization for that folder.
+`~/Bambu-timelapses` links to `Bambu-timelapses` in iCloud Drive. When
+`--apply` targets an iCloud Drive path (including symlinks such as
+`~/Bambu-timelapses`), `hsm-printer gc` waits up to `--evict-timeout` seconds
+(default in [`gc.rs`](hsm/printer-tools/src/gc.rs)) for `brctl evict` to turn
+each newly archived clip and its `.sha256` sidecar dataless once iCloud finishes
+uploading. Each `--apply` run also performs a metadata-only sweep of previously
+archived clips with `.sha256` sidecars (even if no clips need deletion or the
+printer is offline) so pending uploads evict on the next tick, while clips
+manually re-downloaded for viewing stay local for 24 hours (`ctime` grace
+period). Pass `--no-evict` to retain local copies.
 
 - Runner: `~/.config/h2c-gc/run.sh` (mode `700`). It stores printer credentials,
   `KEEP_COUNT`, and `ARCHIVE_ROOT` outside Git.

@@ -6,6 +6,7 @@ mod camera;
 mod config;
 mod ftp;
 mod gc;
+mod icloud;
 mod mqtt;
 mod picker;
 mod purge;
@@ -41,7 +42,7 @@ fn run() -> Result<()> {
         errors: Vec::new(),
     };
     if args.flag("--help") || args.flag("-h") {
-        println!("hsm-printer [--root CHECKOUT] COMMAND [OPTIONS]\nCommands: status [all|PRINTER], ai [all|PRINTER] [high], camera [all|PRINTER] [on|off], recordings [all|PRINTER] [--archive-dir DIR] [--limit COUNT], light PRINTER on|off [--node NODE], print ARCHIVE PRINTER, send ARCHIVE PRINTER, archive SOURCE DESTINATION, purge-archive [--output PATH], gc, picker-check\nprint holds Bambu Connect in front; send uses background accessibility with the visible external-spool picker. Both accept --dry-run, --attempts, --accept-timeout and --timelapse. ai reads decoded AI monitoring settings or sets every supported monitor to on/high. camera reads or sets automatic print-process recording; recordings archives compact elapsed-time camera playback. gc preserves the timelapse retention flags. No command runs on the normal build path.");
+        println!("hsm-printer [--root CHECKOUT] COMMAND [OPTIONS]\nCommands: status [all|PRINTER], ai [all|PRINTER] [high], camera [all|PRINTER] [on|off], recordings [all|PRINTER] [--archive-dir DIR] [--limit COUNT] [--evict-timeout SECONDS] [--no-evict], light PRINTER on|off [--node NODE], print ARCHIVE PRINTER, send ARCHIVE PRINTER, archive SOURCE DESTINATION, purge-archive [--output PATH], gc [--evict-timeout SECONDS] [--no-evict], picker-check\nprint holds Bambu Connect in front; send uses background accessibility with the visible external-spool picker. Both accept --dry-run, --attempts, --accept-timeout and --timelapse. ai reads decoded AI monitoring settings or sets every supported monitor to on/high. camera reads or sets automatic print-process recording; recordings archives compact elapsed-time camera playback and evicts uploaded iCloud Drive copies. gc preserves the timelapse retention flags and evicts uploaded iCloud Drive copies when applying. No command runs on the normal build path.");
         return Ok(());
     }
     let requested_root = args.option("--root").map(PathBuf::from);

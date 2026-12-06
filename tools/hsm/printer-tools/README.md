@@ -14,10 +14,13 @@ and verifies the reported bitmask from a fresh `pushall` report. `print` and
 
 `camera` reads or explicitly sets automatic print-process recording and verifies
 the reported setting. `recordings` makes compact, elapsed-time chamber-camera
-playback in iCloud Drive from completed native recordings. It keeps local receipts
-so cloud-offloaded footage stays offloaded and does not remove native footage
-from the printer. [Print-process recordings](../../bambu-recordings.md) describes
-the archive and installed schedule.
+playback in iCloud Drive from completed native recordings, evicts uploaded local
+copies with `brctl evict` (`--evict-timeout`, `--no-evict`), and sweeps pending
+uploads on every run while giving manually re-downloaded clips a 24-hour local
+grace window. It keeps local receipts so cloud-offloaded footage stays offloaded
+and does not remove native footage from the printer.
+[Print-process recordings](../../bambu-recordings.md) describes the archive and
+installed schedule.
 
 `print ARCHIVE PRINTER` holds Bambu Connect in the foreground through the native
 Swift input process. `send ARCHIVE PRINTER` uses the existing background
@@ -33,9 +36,13 @@ verifies its preparation, extrusion and shutdown commands, and writes a local
 archive and preflight record. It sends no printer commands.
 `gc` retains the existing command's options and defaults. Applying a retention
 plan requires a local archive, a stable remote file, a durable byte-verified copy
-and a final metadata check before deletion. Curl supplies the implicit FTPS
-transport with its TLS session cache enabled. Access codes pass through a private
-stdin configuration, never process arguments.
+and a final metadata check before deletion. When `--apply` archives into iCloud
+Drive (including symlinks such as `~/Bambu-timelapses`), it also evicts uploaded
+clips and `.sha256` sidecars via `brctl evict` (`--evict-timeout`, `--no-evict`)
+and sweeps pending uploads while respecting the 24-hour grace period for
+manually re-downloaded clips. Curl supplies the implicit FTPS transport with its
+TLS session cache enabled. Access codes pass through a private stdin
+configuration, never process arguments.
 Directory flushes open metadata only so cloud-offloaded archives stay offloaded.
 
 Printer names and credentials come from the existing Bambu Studio configuration

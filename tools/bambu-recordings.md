@@ -27,13 +27,17 @@ also describes the touchscreen and Bambu Studio Auto-record Monitoring controls.
 ```sh
 hsm-printer recordings all
 hsm-printer recordings H2C --archive-dir ~/Bambu-recordings
+hsm-printer recordings all --evict-timeout 30
+hsm-printer recordings all --no-evict
 ```
 
 The default destination is
 `~/Library/Mobile Documents/com~apple~CloudDocs/Bambu-recordings`, with separate
-Mark1 and Mark2 folders. This is an ordinary iCloud Drive folder; macOS manages
-uploading and local storage optimization. The archive does not require a
-separate cloud account or upload service.
+Mark1 and Mark2 folders. This is an ordinary iCloud Drive folder, so the archive
+does not require a separate cloud account or upload service. When writing into
+iCloud Drive (without `--no-evict`), `hsm-printer recordings` actively evicts
+local copies with `brctl evict` once iCloud finishes uploading them, bounding
+local SSD usage instead of waiting on macOS Optimize Mac Storage.
 
 The command downloads closed `/ipcam` video segments, samples them at a fixed
 cadence, and encodes accelerated playback. Sampling, playback, and image-size
@@ -54,11 +58,20 @@ after processing. Native recordings on the printer are untouched.
 The newest segment is protected while a print is active. Recent, empty, temporary,
 and undated files are also protected. A changing remote file is retried on a
 later run. Local receipts under `~/.config/h2c-recordings` prevent archived videos
-from being downloaded again after iCloud offloads them. A lock prevents
-overlapping archive runs. An unavailable printer is reported without stopping
-archiving for the other printer.
-Directory durability checks open metadata only, so flushing an iCloud folder does
-not recall its offloaded videos.
+from being downloaded again after iCloud offloads them and record `icloud_evicted`
+and `evicted_at` once `brctl evict` sets macOS's `SF_DATALESS` flag (`0` local
+blocks). After archiving each clip into iCloud Drive, the command polls
+`brctl evict` up to `--evict-timeout` seconds (default in
+[`recordings.rs`](hsm/printer-tools/src/recordings.rs)) and also evicts the
+cloud JSON sidecar; clips whose upload is still in flight are retried by a
+metadata-only sweep on subsequent runs even if the printer is offline or the
+segment has rotated off the printer. Previously evicted recordings that are
+manually re-downloaded for local viewing stay local for 24 hours (`ctime` grace
+period) before a later sweep re-evicts them. Pass `--no-evict` to keep local
+copies. A lock prevents overlapping archive runs. An unavailable printer is
+reported without stopping archiving for the other printer. Directory durability
+checks open metadata only, so flushing an iCloud folder does not recall its
+offloaded videos.
 
 ## Installed schedule
 

@@ -1,5 +1,10 @@
 //! Retain recent timelapses and durably archive each stable clip before explicit removal.
-use crate::{digest, ftp::Ftp, Args};
+use crate::{
+    digest,
+    ftp::Ftp,
+    icloud::{self, Evictor, LiveEvictor},
+    Args,
+};
 use anyhow::{bail, Context, Result};
 use sha2::{Digest, Sha256};
 use std::{
@@ -11,6 +16,8 @@ use std::{
 };
 #[cfg(target_os = "macos")]
 use std::os::unix::fs::OpenOptionsExt;
+
+const DEFAULT_EVICT_TIMEOUT_SECONDS: f64 = 60.0;
 
 /// Flush directory metadata without asking iCloud to materialize its contents.
 pub fn sync_directory(directory: &Path) -> Result<()> {
@@ -202,6 +209,66 @@ pub fn archive_and_delete(
     remote.delete(&clip.path)?;
     Ok(result)
 }
+
+#[derive(Debug, Default, PartialEq, Eq)]
+struct SweepSummary {
+    evicted: usize,
+    pending: usize,
+}
+
+/// Evict verified archived clips in an iCloud archive directory while preserving freshly re-downloaded files for 24 h.
+fn sweep_archive_evictions(
+    directory: &Path,
+    evictor: &dyn Evictor,
+    now: i64,
+) -> Result<SweepSummary> {
+    let mut summary = SweepSummary::default();
+    if !directory.is_dir() {
+        return Ok(summary);
+    }
+    for entry in fs::read_dir(directory)? {
+        let entry = entry?;
+        let path = entry.path();
+        let Some(name) = path.file_name().and_then(|n| n.to_str()) else {
+            continue;
+        };
+        if name.starts_with('.') {
+            continue;
+        }
+        let Ok(meta) = fs::symlink_metadata(&path) else {
+            continue;
+        };
+        if !meta.is_file() || icloud::is_dataless(&path) {
+            continue;
+        }
+        if let Some(media_name) = name.strip_suffix(".sha256") {
+            if icloud::is_dataless(&directory.join(media_name)) {
+                evictor.try_evict_once(&path);
+            }
+            continue;
+        }
+        let sidecar = directory.join(format!("{name}.sha256"));
+        if !icloud::resident_or_cloud_placeholder(&sidecar) {
+            continue;
+        }
+        if let Some((mtime, ctime)) = icloud::timestamps(&path) {
+            if icloud::looks_manually_rehydrated(mtime, ctime)
+                && !icloud::past_re_evict_grace(ctime, now)
+            {
+                continue;
+            }
+        }
+        if evictor.try_evict_once(&path) {
+            summary.evicted += 1;
+            if sidecar.is_file() {
+                evictor.try_evict_once(&sidecar);
+            }
+        } else {
+            summary.pending += 1;
+        }
+    }
+    Ok(summary)
+}
 fn human(bytes: u64) -> String {
     let mut value = bytes as f64;
     for unit in ["B", "KB", "MB", "GB", "TB"] {
@@ -239,6 +306,8 @@ pub fn run(args: &mut Args) -> Result<()> {
         .map(|s| s.parse::<f64>())
         .transpose()?;
     let directory = args.option("--archive-dir").map(|p| crate::expand(&p));
+    let evict_timeout_secs = args.number("--evict-timeout", DEFAULT_EVICT_TIMEOUT_SECONDS)?;
+    let no_evict = args.flag("--no-evict");
     let apply = args.flag("--apply");
     let list = args.flag("--list");
     let prune = args.flag("--prune-thumbnails");
@@ -251,13 +320,15 @@ pub fn run(args: &mut Args) -> Result<()> {
     }
     if !timeout.is_finite()
         || timeout <= 0.
+        || !evict_timeout_secs.is_finite()
+        || evict_timeout_secs < 0.
         || !keep_gb.is_finite()
         || keep_gb < 0.
         || !min_age.is_finite()
         || min_age < 0.
         || max_age.is_some_and(|n| !n.is_finite() || n < 0.)
     {
-        bail!("Timeout must be positive and retention limits nonnegative")
+        bail!("Timeout must be positive and retention/eviction limits nonnegative")
     }
     let _lock = if apply {
         Some(ArchiveLock::open(directory.as_ref().unwrap())?)
@@ -265,6 +336,22 @@ pub fn run(args: &mut Args) -> Result<()> {
         None
     };
     let now = SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs() as i64;
+    let evict_local = apply
+        && !no_evict
+        && directory
+            .as_deref()
+            .is_some_and(icloud::is_in_icloud_drive);
+    let evict_timeout = Duration::from_secs_f64(evict_timeout_secs);
+    let evictor = LiveEvictor;
+    if evict_local {
+        let swept = sweep_archive_evictions(directory.as_ref().unwrap(), &evictor, now)?;
+        if swept.evicted > 0 || swept.pending > 0 {
+            println!(
+                "iCloud archive sweep: evicted {}, pending {}.",
+                swept.evicted, swept.pending
+            );
+        }
+    }
     let mut ftp = Ftp::new(host, port, user, code, Duration::from_secs_f64(timeout))?;
     let clips = ftp.list(&folder, &pattern)?;
     println!(
@@ -313,9 +400,21 @@ pub fn run(args: &mut Args) -> Result<()> {
             );
             continue;
         }
-        let (destination, sha) = archive_and_delete(&mut ftp, &clip, directory.as_ref().unwrap())?;
+        let archive_dir = directory.as_ref().unwrap();
+        let (destination, sha) = archive_and_delete(&mut ftp, &clip, archive_dir)?;
+        let evict_note = if evict_local {
+            let sidecar = archive_dir.join(format!("{}.sha256", clip.name));
+            if evictor.evict(&destination, evict_timeout)? {
+                evictor.try_evict_once(&sidecar);
+                " (evicted to iCloud)"
+            } else {
+                " (pending iCloud eviction)"
+            }
+        } else {
+            ""
+        };
         println!(
-            "  archived      {} -> {}  sha256={sha}\n  deleted       {}  {:>9}  {}",
+            "  archived      {} -> {}  sha256={sha}{evict_note}\n  deleted       {}  {:>9}  {}",
             clip.name,
             destination.display(),
             crate::timestamp(clip.mtime),
@@ -469,5 +568,82 @@ mod tests {
             ["old.mp4"]
         );
         assert_eq!(keep.len(), 3);
+    }
+
+    struct FakeEvictor {
+        deny: std::collections::BTreeSet<String>,
+    }
+
+    impl Evictor for FakeEvictor {
+        fn evict(&self, path: &Path, _timeout: Duration) -> Result<bool> {
+            Ok(self.try_evict_once(path))
+        }
+
+        fn try_evict_once(&self, path: &Path) -> bool {
+            if icloud::is_dataless(path) {
+                return true;
+            }
+            let Some(name) = path.file_name().and_then(|n| n.to_str()) else {
+                return false;
+            };
+            if self.deny.contains(name) {
+                return false;
+            }
+            let placeholder = icloud::placeholder_path(path).unwrap();
+            fs::rename(path, placeholder).is_ok()
+        }
+    }
+
+    #[test]
+    fn sweep_evicts_verified_timelapses_with_sidecars_and_skips_unverified_files() {
+        let root = std::env::temp_dir().join(format!(
+            "hsm-printer-gc-sweep-{}-{}",
+            std::process::id(),
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        fs::create_dir_all(&root).unwrap();
+
+        let verified = root.join("clip1.mp4");
+        let verified_sha = root.join("clip1.mp4.sha256");
+        fs::write(&verified, b"mp4").unwrap();
+        fs::write(&verified_sha, b"abc  clip1.mp4\n").unwrap();
+
+        let uploading = root.join("clip2.mp4");
+        let uploading_sha = root.join("clip2.mp4.sha256");
+        fs::write(&uploading, b"mp4").unwrap();
+        fs::write(&uploading_sha, b"def  clip2.mp4\n").unwrap();
+
+        let unverified = root.join("manual.mp4");
+        fs::write(&unverified, b"mp4").unwrap();
+
+        let orphan_clip = root.join("clip3.mp4");
+        let orphan_sha = root.join("clip3.mp4.sha256");
+        fs::write(icloud::placeholder_path(&orphan_clip).unwrap(), b"ph").unwrap();
+        fs::write(&orphan_sha, b"ghi  clip3.mp4\n").unwrap();
+
+        let evictor = FakeEvictor {
+            deny: ["clip2.mp4".to_owned()].into_iter().collect(),
+        };
+        let now = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_secs() as i64;
+        let summary = sweep_archive_evictions(&root, &evictor, now).unwrap();
+        assert_eq!(
+            summary,
+            SweepSummary {
+                evicted: 1,
+                pending: 1
+            }
+        );
+        assert!(icloud::is_dataless(&verified));
+        assert!(icloud::is_dataless(&verified_sha));
+        assert!(!icloud::is_dataless(&uploading));
+        assert!(!icloud::is_dataless(&unverified));
+        assert!(icloud::is_dataless(&orphan_sha));
+        fs::remove_dir_all(root).unwrap();
     }
 }
