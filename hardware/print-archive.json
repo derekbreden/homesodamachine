@@ -2616,6 +2616,12 @@
       "bytes": 596026,
       "sha256": "3f890ae5fdf1ec05e08080b1bf767ca7b25fb8dbec8c1eb67fca1568fe4ebc19"
     },
+    "47d2603419920a13d020268e999de1dcfbb8d566": {
+      "archive": "collet-press-mark2-f37ab03df770d9d9.zip",
+      "bytes": 383461,
+      "offset": 56038,
+      "sha256": "fd2b8c7dd8d7ffe1ae76817ab5d595d37b4dd8501e7d40c4231f8cfab9deac44"
+    },
     "47e2ed70e8a299f2b5a463f1d5037053fc6b8f11": {
       "archive": "legacy-print-2-85eb212155f93ace.zip",
       "offset": 180566380,
@@ -3239,6 +3245,12 @@
       "offset": 438650744,
       "bytes": 2732135,
       "sha256": "8dbea85592cd1c0db72fb0e9cce9dac9ad64c4cd9b1ac02c2a3f3c729db6eb9e"
+    },
+    "57976220a5e38b9e4dc7533d2ace6935bf647ce0": {
+      "archive": "collet-press-mark2-f37ab03df770d9d9.zip",
+      "bytes": 55890,
+      "offset": 74,
+      "sha256": "d323e27e67747daf43ca88a79c236a75e26f494ed3f652a6c2c4f10eac588122"
     },
     "579e23710025659916260efb7504b3d09e916f5a": {
       "archive": "legacy-print-2-85eb212155f93ace.zip",
@@ -9593,6 +9605,8 @@
     "hardware/printed-parts/cold-core/reed-bridge/prints/2026-11-28-small-petg-mark1/2026-11-28-small-petg-mark1-eb813a54.gcode.3mf": "258c2d731348435746cd01ca34d5fc01610ac616",
     "hardware/printed-parts/cold-core/reservoir/prints/2026-11-28-foiled-seats-mark1/reservoir.gcode.3mf": "4eaa006b2b4ca8fe7236162a9c986eb7fed0d6eb",
     "hardware/printed-parts/cold-core/reservoir/reservoir.3mf": "20a8edb381d841285dbd8187d27ebf94ba383a00",
+    "hardware/printed-parts/collet-press/prints/2026-12-05-63deg-mark2/2026-12-05-collet-press-mark2-6c2fcdb9-textured-pei/2026-12-05-collet-press-mark2-6c2fcdb9-textured-pei.3mf": "57976220a5e38b9e4dc7533d2ace6935bf647ce0",
+    "hardware/printed-parts/collet-press/prints/2026-12-05-63deg-mark2/2026-12-05-collet-press-mark2-6c2fcdb9-textured-pei/2026-12-05-collet-press-mark2-6c2fcdb9-textured-pei.gcode.3mf": "47d2603419920a13d020268e999de1dcfbb8d566",
     "hardware/printed-parts/collet-press/prints/2026-12-05-back-edge-265-270-cool-mark2/2026-12-05-collet-press-back-edge-265-270-cool-mark2-cbc6b995-textured-pei/2026-12-05-collet-press-back-edge-265-270-cool-mark2-cbc6b995-textured-pei.3mf": "783216716277be806707e056cc7b632740f94bbe",
     "hardware/printed-parts/collet-press/prints/2026-12-05-back-edge-265-270-cool-mark2/2026-12-05-collet-press-back-edge-265-270-cool-mark2-cbc6b995-textured-pei/2026-12-05-collet-press-back-edge-265-270-cool-mark2-cbc6b995-textured-pei.gcode.3mf": "be58acb6d94e922c828297fc3a2c0ccdd06496d2",
     "hardware/printed-parts/collet-press/prints/2026-12-05-back-edge-repro-mark2/2026-12-05-collet-press-back-edge-repro-mark2-cbc6b995-textured-pei/2026-12-05-collet-press-back-edge-repro-mark2-cbc6b995-textured-pei.3mf": "555b2fdaee3233376880fb0c37b0c770b11100f3",

@@ -14,8 +14,9 @@ pub const COLLET_WALL: f64 = 1.44;
 pub const JAW_GAP: f64 = 6.55;
 /// The slot's closed root along U.
 pub const JAW_ROOT: f64 = 0.;
-/// The head's tilt off the bed.
-pub const HEAD_ANGLE: f64 = 45.;
+/// The head's tilt off the bed: the 0.5:1 (horizontal:vertical, atan(2)) PET-GF overhang rule,
+/// halving 0.24 mm outer-wall step-out from 57.1% (45 deg) to 28.6% without supports.
+pub const HEAD_ANGLE: f64 = 63.43494882292201;
 /// The head and the handle: one slab thickness and width.
 pub const HEAD_THICKNESS: f64 = 6.;
 pub const HEAD_WIDTH: f64 = 20.;

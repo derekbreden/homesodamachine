@@ -10,28 +10,28 @@
       0.0,
       0.0,
       1.0,
-      -213.515373111,
-      -115.065606117,
+      -213.048063874,
+      -160.0,
       0.0
     ],
     "plate_to_cad_translation_mm": [
-      -213.515373,
-      -115.065606,
+      -213.048064,
+      -160.0,
       0.0
     ]
   },
   "first_layer_z_mm": 0.2,
   "inputs": {
-    "gcode": "hardware/print-tests/collet-press-ramp-comparison/prints/2026-12-05-mark2/2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei/2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei.gcode.3mf plate_1.gcode, object 1901",
-    "gcode_sha256": "477bcfc0b13a51adcc8396e069cf7f306870e886dc0bdf7785235aca82966b6c",
+    "gcode": "hardware/printed-parts/collet-press/prints/2026-12-05-63deg-mark2/2026-12-05-collet-press-mark2-6c2fcdb9-textured-pei/2026-12-05-collet-press-mark2-6c2fcdb9-textured-pei.gcode.3mf plate_1.gcode, object 1901",
+    "gcode_sha256": "ff37b8761ada8c10e3c4370d7067c48c47417143518af75a4ff1763bebd1c183",
     "model": "hardware/printed-parts/collet-press/collet-press.stl",
-    "model_sha256": "c7844502e96123f02d6653b0a793f2dcd74964f7022f125d3b3929ebbd0c9141",
-    "profile": "hardware/print-tests/collet-press-ramp-comparison/prints/2026-12-05-mark2/2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei/2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei.3mf",
-    "profile_sha256": "2fa4e679f42f4240817b18d045d9dee57b486dd043ad5ca04b2ebf4eac9d155d"
+    "model_sha256": "cfbb0dabc74fe0eb571a1ee27f45c10a55b07fd27c4e29b0a6cdbd7166973515",
+    "profile": "hardware/printed-parts/collet-press/prints/2026-12-05-63deg-mark2/2026-12-05-collet-press-mark2-6c2fcdb9-textured-pei/2026-12-05-collet-press-mark2-6c2fcdb9-textured-pei.3mf",
+    "profile_sha256": "d323e27e67747daf43ca88a79c236a75e26f494ed3f652a6c2c4f10eac588122"
   },
   "interface_feature_policy": "All support bodies are retained; unlabelled interfaces have unknown contact count and build-up.",
   "interfaces": [],
-  "piece": "collet-press-faucet-stretch",
+  "piece": "collet-press",
   "schema": 1,
   "slicer": "BambuStudio 02.08.02.61",
   "slicer_settings": {
@@ -40,7 +40,7 @@
     "support_interface_bottom_layers": "2",
     "support_interface_spacing": "0",
     "support_interface_top_layers": "3",
-    "support_object_xy_distance": "0.5",
+    "support_object_xy_distance": "0.4",
     "support_on_build_plate_only": "0",
     "support_style": "default",
     "support_threshold_angle": "35",

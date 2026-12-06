@@ -716,6 +716,13 @@
       "said": "other than that, all of these turned out great and like this guy, for example, is going to fit into here pretty well.",
       "tried": "the production Mark2 small-petgf pump-snap-cap (job 1515867059) slid into the printed foam-cap-lid-top receiver rails in hand",
       "record": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-02-production-accessories-full-coupon8-mark2/physical-result.json"
+    },
+    {
+      "material": "HSM-0372",
+      "date": "2026-12-05",
+      "said": "This one turned out beautifully... So that is the best we've seen for that, and I'm quite excited... Those come off so easy, and I'm so glad that they help even just a little bit. And then, let's test them on this thing. Oh yeah, that's great, beautiful.",
+      "tried": "the 63.4-degree (0.5:1 PET-GF rule) collet-press printed on Mark2 at 265->270 C with Full Coupon 8 heavy snap-off perimeter brim (job 1529536007), brim snapped off and fork pressed onto a 1/4-inch John Guest push-to-connect elbow fitting",
+      "record": "https://github.com/derekbreden/homesodamachine/blob/66ab4f655093aba85e9345e6c205258256015611/hardware/print-tests/collet-press-ramp-comparison/prints/2026-12-05-mark2/physical-result.json"
     }
   ]
 }

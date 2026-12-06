@@ -1,0 +1,66 @@
+{
+  "archive": "hardware/printed-parts/collet-press/prints/2026-12-05-63deg-mark2/2026-12-05-collet-press-mark2-6c2fcdb9-textured-pei/2026-12-05-collet-press-mark2-6c2fcdb9-textured-pei.gcode.3mf",
+  "archive_sha256": "fd2b8c7dd8d7ffe1ae76817ab5d595d37b4dd8501e7d40c4231f8cfab9deac44",
+  "bead_envelope_plate_mm": [
+    [
+      108.825858,
+      139.907858
+    ],
+    [
+      216.151942,
+      180.092142
+    ]
+  ],
+  "bed_border_mm": 20.0,
+  "bed_margins_mm": {
+    "back": 139.907858,
+    "front": 139.907858,
+    "left": 108.825858,
+    "right": 108.84805800000001
+  },
+  "checks": {
+    "archive": true,
+    "bed_border": true,
+    "fine_and_transition_bands": true,
+    "show_faces_support_free": true,
+    "solid_hosts_sampled": true,
+    "z_trim": true
+  },
+  "emitted_z_trim_mm": [
+    0.0,
+    0.08
+  ],
+  "expected_emitted_textured_trim_mm": 0.08,
+  "fine_and_transition_bands": [],
+  "fine_band_unbacked_roads": [],
+  "fine_band_unbacked_statistics_requested": false,
+  "first_second_layer_stack": {
+    "1901": {
+      "fraction_over_first_layer": 0.9789312091664414,
+      "second_layer_centerline_outside_first_mm": 27.601242664365742,
+      "second_layer_model_bead_area_mm2": 1760.0534993358285
+    }
+  },
+  "gcode_md5_matches": true,
+  "layers": 87,
+  "minimum_bed_margin_mm": 108.825858,
+  "pass": true,
+  "project_check": true,
+  "scope": "Commanded paths and bead envelopes from this archive. Support removal, surface finish, fit and strength are physical observations.",
+  "show_face_contacts": [],
+  "show_face_minimum_bead_clearance_mm": null,
+  "solid_host_deposition": [],
+  "support_roads": 0,
+  "support_topology": {
+    "1901": {
+      "bed_rooted_bodies": 0,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 0,
+      "interface_islands": 0,
+      "model_rooted_bodies": 0,
+      "shortest_build_up_mm": null,
+      "shortest_labelled_build_up_mm": null,
+      "support_bodies": 0
+    }
+  }
+}
