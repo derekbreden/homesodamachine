@@ -203,9 +203,11 @@ pub fn main(mut args: Args) -> Result<()> {
     fs::create_dir_all(&out)?;
     let align_only = args.flag("--align-only");
     let no_align = args.flag("--no-align");
-    let model = args
-        .take(&["--whisper-model"])
-        .unwrap_or_else(|| "mlx-community/whisper-base.en-mlx".into());
+    let local_whisper = args.flag("--local")
+        || env::var("HARNESS_WHISPER_BACKEND")
+            .or_else(|_| env::var("HSM_WHISPER_BACKEND"))
+            .is_ok_and(|v| v.eq_ignore_ascii_case("local"));
+    let explicit_model = args.take(&["--whisper-model"]);
     let source = args
         .take(&["--output"])
         .map(PathBuf::from)
@@ -292,23 +294,35 @@ pub fn main(mut args: Args) -> Result<()> {
             out.clone()
         };
         fs::create_dir_all(&alignment_out)?;
-        let mlx_whisper = std::env::var_os("HOME")
-            .map(PathBuf::from)
-            .and_then(|home| {
-                [
-                    home.join(".local/bin/mlx_whisper"),
-                    home.join(".local/share/harness/video-venv/bin/mlx_whisper"),
-                ]
-                .into_iter()
-                .find(|p| p.is_file())
-            })
-            .or_else(|| {
-                let legacy = root().join("tools/video-venv/bin/mlx_whisper");
-                legacy.is_file().then_some(legacy)
-            })
-            .unwrap_or_else(|| PathBuf::from("mlx_whisper"));
+        let modal_whisper = (!local_whisper)
+            .then(|| env::var_os("HOME").map(|h| PathBuf::from(h).join(".local/bin/modal-whisper")))
+            .flatten()
+            .filter(|p| p.is_file());
+        let (whisper_bin, model) = if let Some(bin) = modal_whisper {
+            (bin, explicit_model.unwrap_or_else(|| "turbo".into()))
+        } else {
+            let mlx_whisper = env::var_os("HOME")
+                .map(PathBuf::from)
+                .and_then(|home| {
+                    [
+                        home.join(".local/bin/mlx_whisper"),
+                        home.join(".local/share/harness/video-venv/bin/mlx_whisper"),
+                    ]
+                    .into_iter()
+                    .find(|p| p.is_file())
+                })
+                .or_else(|| {
+                    let legacy = root().join("tools/video-venv/bin/mlx_whisper");
+                    legacy.is_file().then_some(legacy)
+                })
+                .unwrap_or_else(|| PathBuf::from("mlx_whisper"));
+            (
+                mlx_whisper,
+                explicit_model.unwrap_or_else(|| "mlx-community/whisper-base.en-mlx".into()),
+            )
+        };
         run(
-            Command::new(&mlx_whisper)
+            Command::new(&whisper_bin)
                 .arg(&source)
                 .args([
                     "--model",

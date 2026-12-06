@@ -10,11 +10,35 @@ import {gunzipSync} from 'node:zlib';
 import {spawn,execFileSync} from 'node:child_process';
 import {once} from 'node:events';
 import {createHash} from 'node:crypto';
+import os from 'node:os';
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 const repo=path.resolve(HERE,'../../..');
+const args=process.argv.slice(2),has=s=>args.includes(s),arg=(s,d)=>{const i=args.indexOf(s);return i>=0?args[i+1]:d;};
+
+// Default to parallel NVIDIA L4 cloud rendering on Modal (`hsm-explainer-render`) unless
+// `--local`, `--serve`, or `HSM_EXPLAINER_BACKEND=local` is requested.
+const useLocal=has('--local')||has('--serve')||(process.env.HSM_EXPLAINER_BACKEND||'').toLowerCase()==='local';
+if(!useLocal&&(has('--stills')||has('--render'))){
+ const modalPy=[process.env.HSM_MODAL_PYTHON,path.join(os.homedir(),'.local/bin/modal-python'),path.join(os.homedir(),'.local/share/harness/modal-venv/bin/python'),path.join(os.homedir(),'.local/share/hsm/modal-venv/bin/python')].find(p=>p&&fss.existsSync(p));
+ const modalScript=path.join(HERE,'modal_render.py');
+ if(modalPy&&fss.existsSync(modalScript)){
+  if(has('--stills')){
+   const cmd=[modalScript,'stills'];
+   if(args.includes('--times'))cmd.push('--times',arg('--times',''));
+   execFileSync(modalPy,cmd,{stdio:'inherit'});
+  }
+  if(has('--render')){
+   const cmd=[modalScript,'render'];
+   if(has('--fresh'))cmd.push('--fresh');
+   if(args.includes('--shots'))cmd.push('--shots',arg('--shots',''));
+   execFileSync(modalPy,cmd,{stdio:'inherit'});
+  }
+  process.exit(0);
+ }
+}
+
 const require=createRequire(path.join(repo,'tools/render/package.json'));
 const {default:puppeteer}=await import(require.resolve('puppeteer'));
-const args=process.argv.slice(2),has=s=>args.includes(s),arg=(s,d)=>{const i=args.indexOf(s);return i>=0?args[i+1]:d;};
 const out=path.join(HERE,'out');await fs.mkdir(path.join(out,'vendor'),{recursive:true});
 for(const n of ['enclosure-cad','cold-core-cad','faucet-cad','carbonator-hardware-full','carbonator-hardware-section','magnetic-float-cad']){
  const target=path.join(HERE,`assets/${n}.json`);

@@ -49,25 +49,31 @@ path, datums, fonts and provenance.
 
 ## Render
 
-Use the [native marketing tools](../../../tools/hsm/marketing/README.md), Node,
-FFmpeg, the existing `tools/render` Node dependencies and Chrome. The renderer restores local JSON working copies from the
-committed gzip assets and caches pinned Three.js 0.160.1 in the ignored output
-directory. It does not rebuild the hardware.
+By default, `render.mjs --stills` and `--render` dispatch all 10 WebGL scenes in
+parallel to Modal NVIDIA L4 GPUs (`hsm-explainer-render` via `modal_render.py`)
+and stream-copy mux locally with `audio/mix-master.wav`. Pass `--local` (or set
+`HSM_EXPLAINER_BACKEND=local`) to render locally with Chrome, or `--serve` for
+interactive preview. It does not rebuild the hardware.
 
 From the repository root:
 
 ```sh
 tools/run -- hsm-marketing explainer-edit
 tools/run -- hsm-marketing explainer-audio
-tools/run -- node marketing/video/how-carbonation-works/render.mjs --stills
-tools/run -- node marketing/video/how-carbonation-works/render.mjs --render
+node marketing/video/how-carbonation-works/render.mjs --stills
+node marketing/video/how-carbonation-works/render.mjs --render
 ```
 
-The full render creates resumable H.264 scene clips in `out/segments`, joins
-them, and muxes the stereo AAC sound master. A matching scene signature reuses
-an existing clip. `--shots gas,jet` selects scenes and `--fresh` replaces selected
-clips. `--stills` writes the review frames and thumbnail source. Render outputs,
-intermediate audio, and local CAD working copies are ignored.
+The full render creates resumable bt709 H.264 scene clips in `out/segments`,
+joins them, and stream-copy muxes the stereo AAC sound master. A matching scene
+signature reuses an existing clip. `--shots gas,jet` selects scenes and
+`--fresh` replaces selected clips. `--stills` writes the review frames and
+thumbnail source. Render outputs, intermediate audio, and local CAD working
+copies are ignored. Redeploy after editing `modal_render.py`:
+
+```sh
+modal-python marketing/video/how-carbonation-works/modal_render.py deploy
+```
 
 `--stills --times 4.2,20.2,36.7,65.1` selects specific review frames. The
 fixed hardware and closed half-section sources are exported from current
@@ -87,8 +93,8 @@ has no sound. `studio.html?t=47.2` selects an explicit picture time.
 To record a new ElevenLabs performance, edit `narration.json` and run
 `tools/run -- hsm-marketing film-narration --film explainer`. It reads the
 ElevenLabs key from `ELEVENLABS_API_KEY` or the harness `lockbox`, records the
-source WAV, and aligns the words with local Whisper. Recording is separate from
-a normal render.
+source WAV, and aligns the words with Modal GPU Whisper (`modal-whisper`, or
+`--local` for local `mlx_whisper`). Recording is separate from a normal render.
 The original WAV, script, alignment and audio recipes are sufficient to rebuild
 this film without another voice-generation request.
 

@@ -128,7 +128,7 @@ fn main() -> Result<()> {
                 "[--out DIR] [--bundle all|enclosure|cold-core|faucet|coil|carbonator]"
             }
             "film-narration" => {
-                "[--film studio|explainer] [--config JSON] [--key-file PATH] [--output-dir DIR] [--output WAV] [--voice NAME] [--align-only] [--no-align] [--whisper-model NAME]"
+                "[--film studio|explainer] [--config JSON] [--key-file PATH] [--output-dir DIR] [--output WAV] [--voice NAME] [--align-only] [--no-align] [--whisper-model NAME] [--local]"
             }
             "offload" => {
                 "[--config JSON] [--host IP] [--port PORT] [--archive-dir DIR] [--state-dir DIR] [--list] [--diagnose] [--newest-first] [--file PATTERN] [--limit COUNT] [--min-age-minutes MINUTES] [--evict-timeout SECONDS] [--timeout SECONDS] [--no-evict] [--delete] [--allow-local-delete] [--include-protected] [--ignore-offline]"

@@ -75,8 +75,6 @@ applies those descriptors through the application API (selecting OptiX, CUDA, or
 Metal automatically). `--describe-only` on the scene commands writes descriptors
 for inspection without starting Blender.
 
-The explainer's browser picture renderer remains
-[`render.mjs`](../../../marketing/video/how-carbonation-works/render.mjs);
-its saved sound and manual CAD exports use the native commands above.
-Optional narration recording and local Whisper alignment are separate manual steps.
+The explainer's picture renderer [`render.mjs`](../../../marketing/video/how-carbonation-works/render.mjs) dispatches to Modal NVIDIA L4 cloud GPUs (`hsm-explainer-render`) by default via [`modal_render.py`](../../../marketing/video/how-carbonation-works/modal_render.py) (with `--local` and `--serve` fallbacks); its saved sound and manual CAD exports use the native commands above.
+Optional narration alignment defaults to `~/.local/bin/modal-whisper` (`harness-whisper` GPU `turbo` on Modal L4; pass `--local` or `HARNESS_WHISPER_BACKEND=local` for local `mlx_whisper`).
 
