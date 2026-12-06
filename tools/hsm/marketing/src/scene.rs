@@ -561,10 +561,10 @@ impl Scene {
         sides: usize,
         rings: usize,
     ) -> usize {
-        let mut vertices = Vec::new();
-        let mut normals = Vec::new();
+        let mut vertices = vec![[0., 0., radius]];
+        let mut normals = vec![[0., 0., 1.]];
         let mut faces = Vec::new();
-        for j in 0..=rings {
+        for j in 1..rings {
             let a = j as f64 * std::f64::consts::PI / rings as f64;
             for i in 0..sides {
                 let b = i as f64 * std::f64::consts::TAU / sides as f64;
@@ -573,15 +573,27 @@ impl Scene {
                 normals.push(p);
             }
         }
-        for j in 0..rings {
+        let south = vertices.len();
+        vertices.push([0., 0., -radius]);
+        normals.push([0., 0., -1.]);
+        for i in 0..sides {
+            faces.push(vec![0, 1 + i, 1 + (i + 1) % sides]);
+        }
+        for j in 0..rings.saturating_sub(2) {
+            let top = 1 + j * sides;
+            let bot = 1 + (j + 1) * sides;
             for i in 0..sides {
                 faces.push(vec![
-                    j * sides + i,
-                    j * sides + (i + 1) % sides,
-                    (j + 1) * sides + (i + 1) % sides,
-                    (j + 1) * sides + i,
+                    top + i,
+                    bot + i,
+                    bot + (i + 1) % sides,
+                    top + (i + 1) % sides,
                 ]);
             }
+        }
+        let last = 1 + (rings.saturating_sub(2)) * sides;
+        for i in 0..sides {
+            faces.push(vec![last + i, south, last + (i + 1) % sides]);
         }
         let mesh = self.mesh(vertices, faces, Some(normals), None, true);
         self.object(name, mesh, Some(material), at)
@@ -620,6 +632,7 @@ impl Scene {
             at,
         );
         self.objects[i].rotation = track(sub(target, at));
+        self.objects[i].camera = false;
         i
     }
     pub fn load(
@@ -710,5 +723,42 @@ impl Random {
         self.0 ^= self.0 >> 27;
         let value = self.0.wrapping_mul(2685821657736338717);
         lo + (hi - lo) * ((value >> 11) as f64 / (1_u64 << 53) as f64)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn area_light_hidden_from_camera_by_default() {
+        let mut scene = Scene::new();
+        let i = scene.light("key", [0., -1., 1.], [0., 0., 0.], 5., 0.5, "#FFFFFF");
+        assert!(!scene.objects[i].camera);
+    }
+
+    #[test]
+    fn sphere_triangles_wind_outward() {
+        let mut scene = Scene::new();
+        let i = scene.sphere("drop", 1.0, [0., 0., 0.], "glass", 12, 8);
+        let verts = scene.mesh_vertices(i).unwrap();
+        let Geometry::Mesh(mesh) = &scene.objects[i].geometry else {
+            panic!("sphere mesh");
+        };
+        let tris: Vec<usize> = scene.binary
+            [mesh.triangles.offset..mesh.triangles.offset + mesh.triangles.count * 4]
+            .chunks_exact(4)
+            .map(|b| u32::from_le_bytes(b.try_into().unwrap()) as usize)
+            .collect();
+        assert!(!tris.is_empty());
+        for tri in tris.chunks_exact(3) {
+            let (a, b, c) = (verts[tri[0]], verts[tri[1]], verts[tri[2]]);
+            let n = cross(sub(b, a), sub(c, a));
+            let center = mul(add(add(a, b), c), 1. / 3.);
+            assert!(
+                dot(n, center) > 0.,
+                "inward triangle: {a:?}, {b:?}, {c:?}, n={n:?}"
+            );
+        }
     }
 }
