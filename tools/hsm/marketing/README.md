@@ -53,13 +53,27 @@ Kitchen renders print their output directory. `--out DIR` selects one;
 [website instructions](../../../web/README.md#refreshing-the-illustrations)
 cover final PNG-to-WebP publication.
 
-FFmpeg supplies media decoding and encoding. Blender supplies the kitchen and
-studio renderer. The native [scene descriptors](src/scene.rs),
+FFmpeg supplies media decoding and encoding. Blender 5.1.2 Cycles supplies the
+kitchen and studio renderer, dispatching to Modal NVIDIA L40S cloud GPUs by
+default via [Modal Blender](../../render/modal_blender.py) (with parallel chunk
+fan-out on `studio-render`, GPU memory snapshots, and credentials from `lockbox`
+keys `modal-token-id` and `modal`). Pass `--local` (or `--blender PATH` /
+`HSM_BLENDER_BACKEND=local`) to render locally on this Mac, or `--gpu TYPE` to
+override the Modal GPU. Redeploy the Modal app after editing
+`blender_adapter.py` or `modal_blender.py`:
+
+```sh
+~/.local/share/hsm/modal-venv/bin/python tools/render/modal_blender.py deploy
+```
+
+The native [scene descriptors](src/scene.rs),
 [kitchen scene](src/kitchen.rs) and [film modules](src/film) own geometry,
-materials, cameras, motion and orchestration. They launch the generic
+materials, cameras, motion and orchestration. They pass self-contained
+`.scene.json` + `.bin` bundles to the generic
 [Blender adapter](../../render/blender_adapter.py), whose Python boundary
-applies those descriptors through the application API. `--describe-only` on
-the scene commands writes descriptors for inspection without starting Blender.
+applies those descriptors through the application API (selecting OptiX, CUDA, or
+Metal automatically). `--describe-only` on the scene commands writes descriptors
+for inspection without starting Blender.
 
 The explainer's browser picture renderer remains
 [`render.mjs`](../../../marketing/video/how-carbonation-works/render.mjs);

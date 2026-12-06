@@ -1,5 +1,6 @@
 //! On-demand marketing commands prepare display artwork, brand exports and edited media.
 mod art;
+mod blender;
 mod brand;
 mod draw;
 mod film;
@@ -110,13 +111,13 @@ fn main() -> Result<()> {
                 "SOURCE SIDECAR OUTPUT [--captions ASS] [--preset NAME] [--crf NUMBER] [--dry-run]"
             }
             "kitchen-scene" => {
-                "[--preview] [--out DIR] [--width PIXELS] [--samples COUNT] [--scene-only] [--describe-only] [--shots kitchen faucet cabinet]"
+                "[--preview] [--out DIR] [--width PIXELS] [--samples COUNT] [--scene-only] [--describe-only] [--backend modal|local] [--local] [--gpu GPU] [--blender PATH] [--shots kitchen faucet cabinet]"
             }
             "studio-stage" => {
-                "[--stills] [--time SECONDS] [--fps RATE] [--width PIXELS] [--samples COUNT] [--timing JSON] [--out DIR] [--frames-root DIR] [--start-frame FRAME] [--end-frame FRAME] [--describe-only] [--shots SHOT ...]"
+                "[--stills] [--time SECONDS] [--fps RATE] [--width PIXELS] [--samples COUNT] [--timing JSON] [--out DIR] [--frames-root DIR] [--start-frame FRAME] [--end-frame FRAME] [--describe-only] [--backend modal|local] [--local] [--gpu GPU] [--blender PATH] [--shots SHOT ...]"
             }
             "studio-render" => {
-                "[--timing JSON] [--profile NAME] [--chunk-frames COUNT] [--out DIR] [--fps RATE] [--pour-fps RATE] [--width PIXELS] [--samples COUNT] [--fresh] [--picture-only] [--finish-only] [--draft] [--shots SHOT ...]"
+                "[--timing JSON] [--profile NAME] [--chunk-frames COUNT] [--out DIR] [--fps RATE] [--pour-fps RATE] [--width PIXELS] [--samples COUNT] [--fresh] [--picture-only] [--finish-only] [--draft] [--backend modal|local] [--local] [--gpu GPU] [--blender PATH] [--shots SHOT ...]"
             }
             "studio-finish" => {
                 "[--frames DIR] [--audio WAV] [--out DIR] [--timing JSON] [--fps RATE] [--source-fps SHOT=RATE] [--animatic] [--draft] [--force]"

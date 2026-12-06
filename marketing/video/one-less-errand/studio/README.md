@@ -113,15 +113,16 @@ The current local faucet payload is
 After rendering, `node marketing/video/one-less-errand/serve.mjs`
 serves the output tree; open `/connected-benefits-review/` for the player.
 
-The renderer uses Cycles denoising. Moving CG shots retain the source cadence,
-preserving the can contacts, fine carbonation and moving liquid. Command help
-and the native source define render defaults.
+The renderer uses Cycles denoising on Modal NVIDIA L40S cloud GPUs by default
+(`--local` or `--blender PATH` falls back to local Blender). Moving CG shots
+retain the source cadence, preserving the can contacts, fine carbonation and
+moving liquid. Command help and the native source define render defaults.
 `--fps` and `--pour-fps` can select lower source cadences for draft work; the
-finisher confines any interpolation to its individual shot. Each Blender process
-renders a bounded source-frame batch of one shot; `--chunk-frames` selects its
-size. Existing frames make the render resumable. `--fresh --shots pour` replaces
-one source sequence. `--picture-only` and `--finish-only`
-select rendering or finishing.
+finisher confines any interpolation to its individual shot. `studio-render`
+stages bounded `--chunk-frames` scene descriptors and fans them out in parallel
+across Modal GPUs. Existing frames make the render resumable. `--fresh --shots pour`
+replaces one source sequence. `--picture-only` and `--finish-only` select
+rendering or finishing.
 
 For art review, select stills from the repository root:
 

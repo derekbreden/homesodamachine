@@ -1,5 +1,6 @@
 """Apply native scene descriptors to Blender and render their explicit frame poses."""
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -11,6 +12,28 @@ def socket(sockets, key):
     return sockets[int(key)] if key.isdigit() else sockets[key]
 
 
+def configure_cycles_device(scene):
+    """Enable the highest-priority Cycles GPU backend available on this host (OptiX, CUDA, or Metal)."""
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    override = os.environ.get("HSM_CYCLES_DEVICE")
+    backends = (override.upper(),) if override else ("OPTIX", "CUDA", "METAL")
+    for backend in backends:
+        try:
+            prefs.compute_device_type = backend
+            prefs.get_devices()
+            matched = False
+            for device in prefs.devices:
+                use = device.type == backend
+                device.use = use
+                matched = matched or use
+            if matched:
+                scene.cycles.device = "GPU"
+                return backend
+        except (TypeError, RuntimeError):
+            continue
+    return "CPU"
+
+
 def apply(path):
     spec = json.loads(Path(path).read_text())
     binary = Path(spec["buffer"]).read_bytes()
@@ -18,8 +41,7 @@ def apply(path):
     def values(span, code="f"):
         return memoryview(binary)[span["offset"]:span["offset"] + span["count"] * 4].cast(code)
 
-    bpy.ops.object.select_all(action="SELECT")
-    bpy.ops.object.delete(use_global=False)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     settings = spec["settings"]
     scene.render.engine = "CYCLES"
@@ -36,16 +58,7 @@ def apply(path):
     scene.view_settings.view_transform = "AgX"
     scene.view_settings.look = settings["look"]
     scene.view_settings.exposure = 0
-    prefs = bpy.context.preferences.addons["cycles"].preferences
-    try:
-        prefs.compute_device_type = "METAL"
-        prefs.get_devices()
-        for device in prefs.devices:
-            device.use = device.type == "METAL"
-        if any(device.use for device in prefs.devices):
-            scene.cycles.device = "GPU"
-    except (TypeError, RuntimeError):
-        pass
+    backend = configure_cycles_device(scene)
     world = bpy.data.worlds.new("Native studio environment")
     world.use_nodes = True
     world.node_tree.nodes["Background"].inputs["Color"].default_value = (*settings["world"], 1)
@@ -230,6 +243,8 @@ def apply(path):
         bpy.ops.render.render(write_still=True)
     if spec["save"]:
         bpy.ops.wm.save_as_mainfile(filepath=spec["save"])
+    return backend
 
 
-apply(sys.argv[sys.argv.index("--") + 1])
+if __name__ == "__main__":
+    apply(sys.argv[sys.argv.index("--") + 1])

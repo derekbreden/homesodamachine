@@ -8,7 +8,6 @@ use std::{
     collections::BTreeMap,
     fs,
     path::{Path, PathBuf},
-    process::Command,
 };
 
 pub fn texture(index: usize, out: &Path) -> Result<String> {
@@ -767,9 +766,7 @@ pub fn main(mut args: Args) -> Result<()> {
         .unwrap_or_else(|| root().join(format!(".cache/runs/homepage-art-{}", std::process::id())));
     fs::create_dir_all(&out)?;
     let out = fs::canonicalize(out)?;
-    let blender = args
-        .take(&["--blender"])
-        .unwrap_or_else(|| "/Applications/Blender.app/Contents/MacOS/Blender".into());
+    let backend = crate::blender::Backend::from_args(&mut args)?;
     let selected = if args.flag("--shots") {
         args.0.clone()
     } else {
@@ -845,19 +842,7 @@ pub fn main(mut args: Args) -> Result<()> {
     let descriptor = out.join("kitchen.scene.json");
     scene.write(&descriptor)?;
     if !describe {
-        crate::run(
-            Command::new(blender)
-                .args([
-                    "--background",
-                    "--factory-startup",
-                    "--python-exit-code",
-                    "1",
-                    "--python",
-                ])
-                .arg(root().join("tools/render/blender_adapter.py"))
-                .arg("--")
-                .arg(&descriptor),
-        )?;
+        crate::blender::render_scenes(&[descriptor], &backend)?;
     }
     println!("{}", out.display());
     Ok(())

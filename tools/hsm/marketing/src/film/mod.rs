@@ -8,13 +8,12 @@ mod narration;
 mod routine;
 mod sound;
 
-use crate::{Args, json, root, run, write};
+use crate::{Args, blender::Backend, json, write};
 use anyhow::{Result, ensure};
 use serde_json::json;
 use std::{
     fs,
     path::{Path, PathBuf},
-    process::Command,
 };
 
 pub fn main(command: &str, args: Args) -> Result<()> {
@@ -42,25 +41,15 @@ fn print_clock(mut args: Args) -> Result<()> {
     }
     Ok(())
 }
-fn blender(
+fn write_and_render(
     scene: &mut crate::scene::Scene,
     path: &Path,
-    executable: &str,
+    backend: &Backend,
     describe: bool,
 ) -> Result<()> {
     scene.write(path)?;
     if !describe {
-        run(Command::new(executable)
-            .args([
-                "--background",
-                "--factory-startup",
-                "--python-exit-code",
-                "1",
-                "--python",
-            ])
-            .arg(root().join("tools/render/blender_adapter.py"))
-            .arg("--")
-            .arg(path))?;
+        crate::blender::render_scenes(&[path.to_path_buf()], backend)?;
     }
     Ok(())
 }
@@ -96,14 +85,13 @@ fn stage(mut args: Args) -> Result<()> {
         clock::Story::read(timing.as_deref())?
     };
     let describe = args.flag("--describe-only");
-    let executable = args
-        .take(&["--blender"])
-        .unwrap_or_else(|| "/Applications/Blender.app/Contents/MacOS/Blender".into());
+    let backend = Backend::from_args(&mut args)?;
     let selected = if args.flag("--shots") {
         args.0
     } else {
         vec!["hero".into(), "pour".into(), "serve".into()]
     };
+    let mut staged_descriptors = Vec::new();
     for shot in selected {
         let shot = story.shot(&shot)?;
         ensure!(
@@ -151,19 +139,37 @@ fn stage(mut args: Args) -> Result<()> {
             for (i, t, file) in sequence {
                 model.frame(shot, i, t, width, &file)?;
             }
-            blender(&mut model.scene, &path, &executable, describe)?;
+            if backend.is_modal() || describe {
+                model.scene.write(&path)?;
+                staged_descriptors.push(path);
+            } else {
+                write_and_render(&mut model.scene, &path, &backend, false)?;
+                let _ = fs::remove_file(path.with_extension("bin"));
+                let _ = fs::remove_file(path);
+            }
         } else {
             let mut model = beverage::Beverage::new(&out, samples)?;
             for (i, t, file) in sequence {
                 model.frame(shot, i, t, width, &file)?;
             }
-            blender(&mut model.scene, &path, &executable, describe)?;
+            if backend.is_modal() || describe {
+                model.scene.write(&path)?;
+                staged_descriptors.push(path);
+            } else {
+                write_and_render(&mut model.scene, &path, &backend, false)?;
+                let _ = fs::remove_file(path.with_extension("bin"));
+                let _ = fs::remove_file(path);
+            }
         }
-        if !describe {
+        println!("{}", folder.display());
+    }
+    if backend.is_modal() && !describe && !staged_descriptors.is_empty() {
+        let render_result = crate::blender::render_scenes(&staged_descriptors, &backend);
+        for path in staged_descriptors {
             let _ = fs::remove_file(path.with_extension("bin"));
             let _ = fs::remove_file(path);
         }
-        println!("{}", folder.display());
+        render_result?;
     }
     Ok(())
 }
@@ -186,9 +192,7 @@ fn render(mut args: Args) -> Result<()> {
     let finish_only = args.flag("--finish-only");
     let draft = args.flag("--draft");
     let describe = args.flag("--describe-only");
-    let executable = args
-        .take(&["--blender"])
-        .unwrap_or_else(|| "/Applications/Blender.app/Contents/MacOS/Blender".into());
+    let backend = Backend::from_args(&mut args)?;
     let selected = if args.flag("--shots") {
         Some(args.0)
     } else {
@@ -216,6 +220,7 @@ fn render(mut args: Args) -> Result<()> {
         )?,
     )?;
     if !finish_only {
+        let mut pending_modal_descriptors = Vec::new();
         for shot in source.scenes.iter().filter(|s| rates.contains_key(&s.id)) {
             if selected
                 .as_ref()
@@ -256,15 +261,30 @@ fn render(mut args: Args) -> Result<()> {
                     start.to_string(),
                     "--end-frame".into(),
                     end.to_string(),
-                    "--blender".into(),
-                    executable.clone(),
                 ];
-                if describe {
+                if describe || backend.is_modal() {
                     next.push("--describe-only".into());
+                } else if let Backend::Local(ref executable) = backend {
+                    next.extend(["--blender".into(), executable.clone()]);
                 }
                 next.extend(["--shots".into(), shot.id.clone()]);
                 stage(Args(next))?;
+                if backend.is_modal() && !describe {
+                    let descriptor = out.join(format!("{}-{start}.scene.json", shot.id));
+                    if descriptor.is_file() {
+                        pending_modal_descriptors.push(descriptor);
+                    }
+                }
             }
+        }
+        if backend.is_modal() && !describe && !pending_modal_descriptors.is_empty() {
+            let render_result =
+                crate::blender::render_scenes(&pending_modal_descriptors, &backend);
+            for descriptor in pending_modal_descriptors {
+                let _ = fs::remove_file(descriptor.with_extension("bin"));
+                let _ = fs::remove_file(descriptor);
+            }
+            render_result?;
         }
     }
     if !picture_only && !describe {
