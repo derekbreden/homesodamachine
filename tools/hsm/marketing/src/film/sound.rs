@@ -549,11 +549,204 @@ fn speech_rms(samples: &[f64], rate: usize) -> Result<f64> {
     ensure!(!active.is_empty(), "active pickup speech");
     Ok(rms(active.into_iter()))
 }
+fn find_quiet_cut(samples: &[f64], rate: usize, end_s: f64, next_s: f64, keep_breath: bool) -> usize {
+    let win = ((rate as f64 * 0.012).round() as usize).max(1);
+    let step = ((rate as f64 * 0.003).round() as usize).max(1);
+    let loc_lo = ((end_s - 0.15).max(0.) * rate as f64).round() as usize;
+    let loc_hi = (((next_s + 0.05) * rate as f64).round() as usize).min(samples.len());
+    let loc_peak = samples[loc_lo.min(samples.len())..loc_hi]
+        .iter()
+        .fold(1e-9_f64, |acc, &v| acc.max(v.abs()));
+    let quiet_thresh = loc_peak * 10_f64.powf(-34. / 20.);
+    let mut p = (end_s * rate as f64).round().max(0.) as usize;
+    let lim = (((next_s - 0.020) * rate as f64).round().max(0.) as usize)
+        .min(samples.len().saturating_sub(win));
+    while p < lim {
+        let rms = (samples[p..p + win].iter().map(|v| v * v).sum::<f64>() / win as f64).sqrt();
+        if rms < quiet_thresh {
+            break;
+        }
+        p += step;
+    }
+    let lo = p.min(lim);
+    let hi = if keep_breath {
+        (lo + (0.18 * rate as f64).round() as usize).min(lim)
+    } else {
+        lim
+    };
+    if lo + win >= hi {
+        return lo.min(samples.len());
+    }
+    (lo..hi)
+        .step_by(step)
+        .min_by(|&a, &b| {
+            let e = |x: usize| {
+                samples[x..(x + win).min(samples.len())]
+                    .iter()
+                    .map(|v| v * v)
+                    .sum::<f64>()
+            };
+            e(a).total_cmp(&e(b))
+        })
+        .unwrap_or(lo)
+        + win / 2
+}
 fn voice(out: &Path, story: &Story, count: usize) -> Result<(Stereo, Vec<Caption>, Value)> {
     let here = clock::here();
     let source = here.join("audio/narration.wav");
     let rate = sample_rate(&source)?;
     let original = read_mono(&source, rate)?;
+    let words: Vec<Aligned> = serde_json::from_value(json(here.join("narration-words.json"))?)?;
+    let config = json(here.join("narration.json"))?;
+    let mut phrases: Vec<String> = config["caption_phrases"]
+        .as_array()
+        .context("caption phrases")?
+        .iter()
+        .map(|p| p.as_str().unwrap().into())
+        .collect();
+    if story.separate_benefit_captions {
+        phrases = phrases
+            .into_iter()
+            .flat_map(|p| {
+                if tokens(&p) == ["cold", "fully", "carbonated"] {
+                    vec!["Cold.".into(), "Fully carbonated.".into()]
+                } else {
+                    vec![p]
+                }
+            })
+            .collect();
+    }
+
+    // Modern phrase-target mode: place every untouched spoken phrase from audio/narration.wav
+    // directly onto its authored pacing-review beat with RMS-valley cuts (zero speed change).
+    if !story.phrase_targets.is_empty() {
+        let expected: Vec<_> = config["text"]
+            .as_str()
+            .context("narration text")?
+            .split_whitespace()
+            .map(str::to_owned)
+            .collect();
+        let mapping = super::explainer::match_words(&expected, &words)?;
+        let mut p_spans: Vec<(usize, usize)> = Vec::new();
+        let mut cur_w = 0;
+        for ph in &phrases {
+            let cnt = ph.split_whitespace().count();
+            let lo = mapping[cur_w].0;
+            let hi = mapping[cur_w + cnt - 1].1;
+            p_spans.push((lo, hi));
+            cur_w += cnt;
+        }
+        let keep_set: std::collections::BTreeSet<usize> = story
+            .phrase_targets
+            .iter()
+            .filter(|t| t.keep_breath)
+            .map(|t| t.phrase_index)
+            .collect();
+        let mut cuts = Vec::with_capacity(p_spans.len() + 1);
+        cuts.push(((words[p_spans[0].0].start - 0.20).max(0.) * rate as f64).round() as usize);
+        for i in 0..p_spans.len() - 1 {
+            cuts.push(find_quiet_cut(
+                &original,
+                rate,
+                words[p_spans[i].1].end,
+                words[p_spans[i + 1].0].start,
+                keep_set.contains(&(i + 1)),
+            ));
+        }
+        cuts.push(
+            (((words[p_spans.last().unwrap().1].end + 0.55) * rate as f64).round() as usize)
+                .min(original.len()),
+        );
+
+        let mut voice_mono = vec![0_f64; count];
+        let mut caps = Vec::new();
+        let mut placements = Vec::new();
+        let mut cursor_end = 0_f64;
+        for (i, ((ws, we), ph)) in p_spans.iter().zip(&phrases).enumerate() {
+            let c0 = cuts[i];
+            let c1 = cuts[i + 1].max(c0);
+            let mut seg = original[c0..c1].to_vec();
+            let peak = seg.iter().fold(1e-9_f64, |a, &v| a.max(v.abs()));
+            let th_s = peak * 10_f64.powf((if keep_set.contains(&i) { -54. } else { -50. }) / 20.);
+            let th_e = peak * 10_f64.powf(-56. / 20.);
+            let first_nz = seg.iter().position(|v| v.abs() > th_s).unwrap_or(0);
+            let last_nz = seg
+                .iter()
+                .rposition(|v| v.abs() > th_e)
+                .unwrap_or(seg.len().saturating_sub(1));
+            let trim_s = first_nz.saturating_sub((0.045 * rate as f64).round() as usize);
+            let trim_e = (last_nz + (0.120 * rate as f64).round() as usize).min(seg.len());
+            let mut src_start = (c0 + trim_s) as f64 / rate as f64;
+            seg = seg[trim_s..trim_e].to_vec();
+            if keep_set.contains(&i) {
+                let w_samp = (words[*ws].start * rate as f64).round() as usize;
+                let cur_c0 = (src_start * rate as f64).round() as usize;
+                let max_lead = (0.95 * rate as f64).round() as usize;
+                if w_samp > cur_c0 + max_lead {
+                    let drop = w_samp - (cur_c0 + max_lead);
+                    if drop < seg.len() {
+                        seg = seg[drop..].to_vec();
+                        src_start += drop as f64 / rate as f64;
+                    }
+                }
+            }
+            taper(&mut seg, 0.012, 0.028, rate);
+            let target_word_start = story
+                .phrase_targets
+                .iter()
+                .find(|t| t.phrase_index == i)
+                .map(|t| t.start)
+                .unwrap_or(cursor_end + 0.12);
+            let word_off = (words[*ws].start - src_start).max(0.);
+            let clip_start = (target_word_start - word_off)
+                .max(if i > 0 { cursor_end + 0.025 } else { 0.0 });
+            let edited_tmp = out.join("voice-clip-tmp.wav");
+            wav_mono(&edited_tmp, &seg, rate)?;
+            let seg48 = read_mono(&edited_tmp, RATE)?;
+            let _ = fs::remove_file(&edited_tmp);
+            let s_idx = (clip_start * RATE as f64).round() as usize;
+            let copy_len = seg48.len().min(count.saturating_sub(s_idx));
+            for k in 0..copy_len {
+                voice_mono[s_idx + k] += seg48[k];
+            }
+            let actual_word_start = clip_start + word_off;
+            let actual_word_end = actual_word_start + (words[*we].end - words[*ws].start);
+            cursor_end = (s_idx + copy_len) as f64 / RATE as f64;
+            caps.push(Caption {
+                start: (actual_word_start * 1000.).round() / 1000.,
+                spoken_end: (actual_word_end * 1000.).round() / 1000.,
+                end: 0.,
+                text: ph.clone(),
+            });
+            placements.push(json!({"phrase":ph,"target":target_word_start,"placed":(actual_word_start*1000.).round()/1000.,"end":(cursor_end*1000.).round()/1000.}));
+        }
+        for i in 0..caps.len() {
+            let next = caps.get(i + 1).map_or(story.duration - 0.2, |c| c.start);
+            caps[i].end = ((next - 0.08).min((caps[i].spoken_end + 0.24).max(caps[i].start + 1.15))
+                * 1000.)
+                .round()
+                / 1000.;
+        }
+        let voice: Stereo = voice_mono.iter().map(|&v| [v, v]).collect();
+        wav(&out.join("voice-edited.wav"), &voice)?;
+        run(Command::new("ffmpeg")
+            .args(["-v", "error", "-y", "-i"])
+            .arg(out.join("voice-edited.wav"))
+            .args([
+                "-af",
+                "highpass=f=68:poles=2,equalizer=f=165:t=q:w=0.9:g=1.0,equalizer=f=340:t=q:w=1.4:g=-1.2,equalizer=f=5200:t=q:w=1.0:g=0.9,equalizer=f=7300:t=q:w=2.4:g=-1.5,loudnorm=I=-18.5:TP=-3:LRA=14",
+                "-ar",
+                "48000",
+                "-c:a",
+                "pcm_s16le",
+            ])
+            .arg(out.join("voice-master.wav")))?;
+        captions(out, &caps)?;
+        let last_word_at = caps.last().map_or(0., |c| c.spoken_end);
+        let report = json!({"source":"audio/narration.wav","source_sha256":hash(&source)?,"start":story.narration_offset,"last_word_at":last_word_at,"phrase_placements":placements,"recorded_word_speed_changed":false});
+        return Ok((read_stereo(&out.join("voice-master.wav"))?, caps, report));
+    }
+
     let mut samples = original.clone();
     let mut pauses = story.narration_pauses.clone();
     pauses.sort_by_key(|p| p.source_sample);

@@ -10,4 +10,4 @@ https://homesodamachine.com
 1:09 The copper cooling coil
 1:23 Back to the faucet
 
-Engineering visualization of a design in development. Fluid motion, bubble populations, and thermal graphics are illustrative. Narration generated with Gemini voice (Charon).
+Engineering visualization of a design in development. Fluid motion, bubble populations, and thermal graphics are illustrative. Narration generated with ElevenLabs Eleven v4 (Roger).

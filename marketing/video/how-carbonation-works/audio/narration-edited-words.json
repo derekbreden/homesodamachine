@@ -1,1222 +1,1222 @@
 [
   {
-    "word": "A",
-    "start": 1.25,
-    "end": 1.49
+    "end": 1.267,
+    "start": 1.207,
+    "word": "A"
   },
   {
-    "word": "turn",
-    "start": 1.49,
-    "end": 1.67
+    "end": 1.467,
+    "start": 1.267,
+    "word": "turn"
   },
   {
-    "word": "of",
-    "start": 1.67,
-    "end": 1.77
+    "end": 1.607,
+    "start": 1.467,
+    "word": "of"
   },
   {
-    "word": "the",
-    "start": 1.77,
-    "end": 1.87
+    "end": 1.687,
+    "start": 1.607,
+    "word": "the"
   },
   {
-    "word": "handle",
-    "start": 1.87,
-    "end": 2.09
+    "end": 1.927,
+    "start": 1.687,
+    "word": "handle"
   },
   {
-    "word": "looks",
-    "start": 2.09,
-    "end": 2.45
+    "end": 2.207,
+    "start": 1.927,
+    "word": "looks"
   },
   {
-    "word": "simple.",
-    "start": 2.45,
-    "end": 2.79
+    "end": 2.567,
+    "start": 2.207,
+    "word": "simple."
   },
   {
-    "word": "Inside",
-    "start": 3.65,
-    "end": 3.93
+    "end": 3.307,
+    "start": 3.167,
+    "word": "Inside"
   },
   {
-    "word": "Home",
-    "start": 3.93,
-    "end": 4.19
+    "end": 3.667,
+    "start": 3.307,
+    "word": "Home"
   },
   {
-    "word": "Soda",
-    "start": 4.19,
-    "end": 4.45
+    "end": 3.947,
+    "start": 3.667,
+    "word": "Soda"
   },
   {
-    "word": "Machine,",
-    "start": 4.45,
-    "end": 4.79
+    "end": 4.327,
+    "start": 3.947,
+    "word": "Machine,"
   },
   {
-    "word": "three",
-    "start": 5.01,
-    "end": 5.11
+    "end": 4.787,
+    "start": 4.587,
+    "word": "three"
   },
   {
-    "word": "things",
-    "start": 5.11,
-    "end": 5.37
+    "end": 5.107,
+    "start": 4.787,
+    "word": "things"
   },
   {
-    "word": "make",
-    "start": 5.37,
-    "end": 5.63
+    "end": 5.387,
+    "start": 5.107,
+    "word": "make"
   },
   {
-    "word": "it",
-    "start": 5.63,
-    "end": 5.75
+    "end": 5.487,
+    "start": 5.387,
+    "word": "it"
   },
   {
-    "word": "possible:",
-    "start": 5.75,
-    "end": 5.95
+    "end": 5.707,
+    "start": 5.487,
+    "word": "possible:"
   },
   {
-    "word": "pressure,",
-    "start": 6.71,
-    "end": 6.93
+    "end": 6.547,
+    "start": 6.347,
+    "word": "pressure,"
   },
   {
-    "word": "mixing,",
-    "start": 7.53,
-    "end": 7.71
+    "end": 7.287,
+    "start": 7.167,
+    "word": "mixing,"
   },
   {
-    "word": "and",
-    "start": 8.33,
-    "end": 8.53
+    "end": 7.867,
+    "start": 7.787,
+    "word": "and"
   },
   {
-    "word": "cold.",
-    "start": 8.53,
-    "end": 8.75
+    "end": 8.067,
+    "start": 7.867,
+    "word": "cold."
   },
   {
-    "word": "Pull",
-    "start": 10.93,
-    "end": 11.29
+    "end": 10.634,
+    "start": 10.474,
+    "word": "Pull"
   },
   {
-    "word": "away",
-    "start": 11.29,
-    "end": 11.45
+    "end": 10.854,
+    "start": 10.634,
+    "word": "away"
   },
   {
-    "word": "the",
-    "start": 11.45,
-    "end": 11.55
+    "end": 10.994,
+    "start": 10.854,
+    "word": "the"
   },
   {
-    "word": "enclosure,",
-    "start": 11.55,
-    "end": 11.89
+    "end": 11.274,
+    "start": 10.994,
+    "word": "enclosure,"
   },
   {
-    "word": "and",
-    "start": 11.89,
-    "end": 12.23
+    "end": 11.834,
+    "start": 11.694,
+    "word": "and"
   },
   {
-    "word": "this",
-    "start": 12.23,
-    "end": 12.51
+    "end": 12.114,
+    "start": 11.834,
+    "word": "this"
   },
   {
-    "word": "is",
-    "start": 12.51,
-    "end": 12.65
+    "end": 12.354,
+    "start": 12.114,
+    "word": "is"
   },
   {
-    "word": "the",
-    "start": 12.65,
-    "end": 12.77
+    "end": 12.494,
+    "start": 12.354,
+    "word": "the"
   },
   {
-    "word": "cold",
-    "start": 12.77,
-    "end": 12.95
+    "end": 12.654,
+    "start": 12.494,
+    "word": "cold"
   },
   {
-    "word": "core.",
-    "start": 12.95,
-    "end": 13.27
+    "end": 13.034,
+    "start": 12.654,
+    "word": "core."
   },
   {
-    "word": "At",
-    "start": 13.97,
-    "end": 14.13
+    "end": 13.674,
+    "start": 13.574,
+    "word": "At"
   },
   {
-    "word": "its",
-    "start": 14.13,
-    "end": 14.21
+    "end": 13.754,
+    "start": 13.674,
+    "word": "its"
   },
   {
-    "word": "center",
-    "start": 14.21,
-    "end": 14.47
+    "end": 14.074,
+    "start": 13.754,
+    "word": "center"
   },
   {
-    "word": "is",
-    "start": 14.47,
-    "end": 14.65
+    "end": 14.374,
+    "start": 14.074,
+    "word": "is"
   },
   {
-    "word": "a",
-    "start": 14.65,
-    "end": 14.73
+    "end": 14.454,
+    "start": 14.374,
+    "word": "a"
   },
   {
-    "word": "stainless",
-    "start": 14.73,
-    "end": 14.93
+    "end": 14.714,
+    "start": 14.454,
+    "word": "stainless"
   },
   {
-    "word": "steel",
-    "start": 14.93,
-    "end": 15.25
+    "end": 15.174,
+    "start": 14.714,
+    "word": "steel"
   },
   {
-    "word": "carbonator:",
-    "start": 15.25,
-    "end": 15.81
+    "end": 15.754,
+    "start": 15.174,
+    "word": "carbonator:"
   },
   {
-    "word": "a",
-    "start": 16.15,
-    "end": 16.43
+    "end": 16.234,
+    "start": 16.094,
+    "word": "a"
   },
   {
-    "word": "sealed",
-    "start": 16.43,
-    "end": 16.61
+    "end": 16.454,
+    "start": 16.234,
+    "word": "sealed"
   },
   {
-    "word": "tank",
-    "start": 16.61,
-    "end": 16.99
+    "end": 16.794,
+    "start": 16.454,
+    "word": "tank"
   },
   {
-    "word": "that",
-    "start": 16.99,
-    "end": 17.21
+    "end": 17.014,
+    "start": 16.794,
+    "word": "that"
   },
   {
-    "word": "keeps",
-    "start": 17.21,
-    "end": 17.39
+    "end": 17.174,
+    "start": 17.014,
+    "word": "keeps"
   },
   {
-    "word": "water",
-    "start": 17.39,
-    "end": 17.67
+    "end": 17.494,
+    "start": 17.174,
+    "word": "water"
   },
   {
-    "word": "in",
-    "start": 17.67,
-    "end": 17.89
+    "end": 17.714,
+    "start": 17.494,
+    "word": "in"
   },
   {
-    "word": "contact",
-    "start": 17.89,
-    "end": 18.27
+    "end": 18.014,
+    "start": 17.714,
+    "word": "contact"
   },
   {
-    "word": "with",
-    "start": 18.27,
-    "end": 18.55
+    "end": 18.274,
+    "start": 18.014,
+    "word": "with"
   },
   {
-    "word": "carbon",
-    "start": 18.55,
-    "end": 18.73
+    "end": 18.454,
+    "start": 18.274,
+    "word": "carbon"
   },
   {
-    "word": "dioxide.",
-    "start": 18.73,
-    "end": 18.95
+    "end": 18.754,
+    "start": 18.454,
+    "word": "dioxide."
   },
   {
-    "word": "Carbon",
-    "start": 21.39,
-    "end": 21.79
+    "end": 21.015,
+    "start": 20.855,
+    "word": "Carbon"
   },
   {
-    "word": "dioxide",
-    "start": 21.79,
-    "end": 22.07
+    "end": 21.395,
+    "start": 21.015,
+    "word": "dioxide"
   },
   {
-    "word": "enters",
-    "start": 22.07,
-    "end": 22.55
+    "end": 21.995,
+    "start": 21.395,
+    "word": "enters"
   },
   {
-    "word": "through",
-    "start": 22.55,
-    "end": 22.75
+    "end": 22.275,
+    "start": 21.995,
+    "word": "through"
   },
   {
-    "word": "a",
-    "start": 22.75,
-    "end": 22.81
+    "end": 22.355,
+    "start": 22.275,
+    "word": "a"
   },
   {
-    "word": "port",
-    "start": 22.81,
-    "end": 22.99
+    "end": 22.595,
+    "start": 22.355,
+    "word": "port"
   },
   {
-    "word": "at",
-    "start": 22.99,
-    "end": 23.11
+    "end": 22.815,
+    "start": 22.595,
+    "word": "at"
   },
   {
-    "word": "the",
-    "start": 23.11,
-    "end": 23.19
+    "end": 22.895,
+    "start": 22.815,
+    "word": "the"
   },
   {
-    "word": "bottom.",
-    "start": 23.19,
-    "end": 23.45
+    "end": 23.175,
+    "start": 22.895,
+    "word": "bottom."
   },
   {
-    "word": "While",
-    "start": 24.11,
-    "end": 24.23
+    "end": 23.835,
+    "start": 23.675,
+    "word": "While"
   },
   {
-    "word": "gas",
-    "start": 24.23,
-    "end": 24.41
+    "end": 24.055,
+    "start": 23.835,
+    "word": "gas"
   },
   {
-    "word": "is",
-    "start": 24.41,
-    "end": 24.57
+    "end": 24.235,
+    "start": 24.055,
+    "word": "is"
   },
   {
-    "word": "entering,",
-    "start": 24.57,
-    "end": 24.95
+    "end": 24.575,
+    "start": 24.235,
+    "word": "entering,"
   },
   {
-    "word": "bubbles",
-    "start": 25.21,
-    "end": 25.39
+    "end": 25.015,
+    "start": 24.875,
+    "word": "bubbles"
   },
   {
-    "word": "rise",
-    "start": 25.39,
-    "end": 25.65
+    "end": 25.395,
+    "start": 25.015,
+    "word": "rise"
   },
   {
-    "word": "through",
-    "start": 25.65,
-    "end": 25.91
+    "end": 25.715,
+    "start": 25.395,
+    "word": "through"
   },
   {
-    "word": "the",
-    "start": 25.91,
-    "end": 26.01
+    "end": 25.815,
+    "start": 25.715,
+    "word": "the"
   },
   {
-    "word": "water",
-    "start": 26.01,
-    "end": 26.21
+    "end": 26.035,
+    "start": 25.815,
+    "word": "water"
   },
   {
-    "word": "and",
-    "start": 26.21,
-    "end": 26.43
+    "end": 26.275,
+    "start": 26.035,
+    "word": "and"
   },
   {
-    "word": "collect",
-    "start": 26.43,
-    "end": 26.67
+    "end": 26.555,
+    "start": 26.275,
+    "word": "collect"
   },
   {
-    "word": "in",
-    "start": 26.67,
-    "end": 26.85
+    "end": 26.775,
+    "start": 26.555,
+    "word": "in"
   },
   {
-    "word": "the",
-    "start": 26.85,
-    "end": 26.93
+    "end": 26.855,
+    "start": 26.775,
+    "word": "the"
   },
   {
-    "word": "space",
-    "start": 26.93,
-    "end": 27.13
+    "end": 27.055,
+    "start": 26.855,
+    "word": "space"
   },
   {
-    "word": "above",
-    "start": 27.13,
-    "end": 27.37
+    "end": 27.335,
+    "start": 27.055,
+    "word": "above"
   },
   {
-    "word": "it.",
-    "start": 27.37,
-    "end": 27.53
+    "end": 27.555,
+    "start": 27.335,
+    "word": "it."
   },
   {
-    "word": "As",
-    "start": 28.21,
-    "end": 28.35
+    "end": 28.075,
+    "start": 27.915,
+    "word": "As"
   },
   {
-    "word": "the",
-    "start": 28.35,
-    "end": 28.47
+    "end": 28.175,
+    "start": 28.075,
+    "word": "the"
   },
   {
-    "word": "pressures",
-    "start": 28.47,
-    "end": 28.65
+    "end": 28.375,
+    "start": 28.175,
+    "word": "pressures"
   },
   {
-    "word": "balance,",
-    "start": 28.65,
-    "end": 29.07
+    "end": 28.835,
+    "start": 28.375,
+    "word": "balance,"
   },
   {
-    "word": "gas",
-    "start": 29.41,
-    "end": 29.63
+    "end": 29.415,
+    "start": 29.195,
+    "word": "gas"
   },
   {
-    "word": "admission",
-    "start": 29.63,
-    "end": 29.85
+    "end": 29.635,
+    "start": 29.415,
+    "word": "admission"
   },
   {
-    "word": "stops.",
-    "start": 29.85,
-    "end": 30.27
+    "end": 30.175,
+    "start": 29.635,
+    "word": "stops."
   },
   {
-    "word": "Fresh",
-    "start": 32.62,
-    "end": 33.02
+    "end": 32.331,
+    "start": 32.331,
+    "word": "Fresh"
   },
   {
-    "word": "water",
-    "start": 33.02,
-    "end": 33.24
+    "end": 32.591,
+    "start": 32.331,
+    "word": "water"
   },
   {
-    "word": "comes",
-    "start": 33.24,
-    "end": 33.5
+    "end": 32.871,
+    "start": 32.591,
+    "word": "comes"
   },
   {
-    "word": "in",
-    "start": 33.5,
-    "end": 33.62
+    "end": 33.051,
+    "start": 32.871,
+    "word": "in"
   },
   {
-    "word": "from",
-    "start": 33.62,
-    "end": 33.76
+    "end": 33.191,
+    "start": 33.051,
+    "word": "from"
   },
   {
-    "word": "the",
-    "start": 33.76,
-    "end": 33.88
+    "end": 33.311,
+    "start": 33.191,
+    "word": "the"
   },
   {
-    "word": "top.",
-    "start": 33.88,
-    "end": 34.08
+    "end": 33.511,
+    "start": 33.311,
+    "word": "top."
   },
   {
-    "word": "Look",
-    "start": 34.58,
-    "end": 34.88
+    "end": 34.131,
+    "start": 33.511,
+    "word": "Look"
   },
   {
-    "word": "closely",
-    "start": 34.88,
-    "end": 35.14
+    "end": 34.451,
+    "start": 34.131,
+    "word": "closely"
   },
   {
-    "word": "at",
-    "start": 35.14,
-    "end": 35.46
+    "end": 34.751,
+    "start": 34.451,
+    "word": "at"
   },
   {
-    "word": "the",
-    "start": 35.46,
-    "end": 35.54
+    "end": 34.851,
+    "start": 34.751,
+    "word": "the"
   },
   {
-    "word": "inlet:",
-    "start": 35.54,
-    "end": 35.78
+    "end": 35.151,
+    "start": 34.851,
+    "word": "inlet:"
   },
   {
-    "word": "a",
-    "start": 35.8,
-    "end": 36.3
+    "end": 35.611,
+    "start": 35.591,
+    "word": "a"
   },
   {
-    "word": "tiny,",
-    "start": 36.3,
-    "end": 36.84
+    "end": 35.931,
+    "start": 35.611,
+    "word": "tiny,"
   },
   {
-    "word": "one-sixteenth-inch",
-    "start": 36.84,
-    "end": 38.26
+    "end": 37.251,
+    "start": 35.931,
+    "word": "one-sixteenth-inch"
   },
   {
-    "word": "hole",
-    "start": 38.26,
-    "end": 38.5
+    "end": 37.511,
+    "start": 37.251,
+    "word": "hole"
   },
   {
-    "word": "turns",
-    "start": 38.5,
-    "end": 38.88
+    "end": 37.931,
+    "start": 37.511,
+    "word": "turns"
   },
   {
-    "word": "the",
-    "start": 38.88,
-    "end": 39.02
+    "end": 38.071,
+    "start": 37.931,
+    "word": "the"
   },
   {
-    "word": "incoming",
-    "start": 39.02,
-    "end": 39.16
+    "end": 38.251,
+    "start": 38.071,
+    "word": "incoming"
   },
   {
-    "word": "flow",
-    "start": 39.16,
-    "end": 39.62
+    "end": 38.771,
+    "start": 38.251,
+    "word": "flow"
   },
   {
-    "word": "into",
-    "start": 39.62,
-    "end": 39.86
+    "end": 39.151,
+    "start": 38.771,
+    "word": "into"
   },
   {
-    "word": "a",
-    "start": 39.86,
-    "end": 40.0
+    "end": 39.271,
+    "start": 39.151,
+    "word": "a"
   },
   {
-    "word": "narrow",
-    "start": 40.0,
-    "end": 40.16
+    "end": 39.571,
+    "start": 39.271,
+    "word": "narrow"
   },
   {
-    "word": "jet.",
-    "start": 40.16,
-    "end": 40.46
+    "end": 39.911,
+    "start": 39.571,
+    "word": "jet."
   },
   {
-    "word": "The",
+    "end": 42.57,
+    "start": 42.49,
+    "word": "The"
+  },
+  {
+    "end": 42.83,
     "start": 42.57,
-    "end": 42.67
+    "word": "stream"
   },
   {
-    "word": "stream",
-    "start": 42.67,
-    "end": 42.85
+    "end": 43.25,
+    "start": 42.83,
+    "word": "crosses"
   },
   {
-    "word": "crosses",
-    "start": 42.85,
-    "end": 43.21
+    "end": 43.51,
+    "start": 43.25,
+    "word": "the"
   },
   {
-    "word": "the",
-    "start": 43.21,
-    "end": 43.43
+    "end": 43.71,
+    "start": 43.51,
+    "word": "carbon"
   },
   {
-    "word": "carbon",
-    "start": 43.43,
-    "end": 43.59
+    "end": 43.95,
+    "start": 43.71,
+    "word": "dioxide"
   },
   {
-    "word": "dioxide",
-    "start": 43.59,
-    "end": 43.81
+    "end": 44.67,
+    "start": 43.95,
+    "word": "headspace"
   },
   {
-    "word": "headspace",
-    "start": 43.81,
-    "end": 44.45
+    "end": 45.01,
+    "start": 44.67,
+    "word": "and"
   },
   {
-    "word": "and",
-    "start": 44.45,
-    "end": 44.77
+    "end": 45.59,
+    "start": 45.01,
+    "word": "plunges"
   },
   {
-    "word": "plunges",
-    "start": 44.77,
-    "end": 45.21
+    "end": 45.71,
+    "start": 45.59,
+    "word": "into"
   },
   {
-    "word": "into",
-    "start": 45.21,
-    "end": 45.33
+    "end": 45.87,
+    "start": 45.71,
+    "word": "the"
   },
   {
-    "word": "the",
-    "start": 45.33,
-    "end": 45.49
+    "end": 46.05,
+    "start": 45.87,
+    "word": "water"
   },
   {
-    "word": "water",
-    "start": 45.49,
-    "end": 45.67
+    "end": 46.31,
+    "start": 46.05,
+    "word": "below."
   },
   {
-    "word": "below.",
-    "start": 45.67,
-    "end": 45.91
+    "end": 47.05,
+    "start": 46.91,
+    "word": "Its"
   },
   {
-    "word": "Its",
-    "start": 46.59,
-    "end": 46.87
+    "end": 47.39,
+    "start": 47.05,
+    "word": "impact"
   },
   {
-    "word": "impact",
-    "start": 46.87,
-    "end": 47.23
+    "end": 47.73,
+    "start": 47.39,
+    "word": "draws"
   },
   {
-    "word": "draws",
-    "start": 47.23,
-    "end": 47.51
+    "end": 48.07,
+    "start": 47.73,
+    "word": "gas"
   },
   {
-    "word": "gas",
-    "start": 47.51,
-    "end": 47.79
-  },
-  {
-    "word": "into",
-    "start": 47.79,
-    "end": 48.07
-  },
-  {
-    "word": "the",
+    "end": 48.33,
     "start": 48.07,
-    "end": 48.23
+    "word": "into"
   },
   {
-    "word": "pool",
-    "start": 48.23,
-    "end": 48.45
+    "end": 48.47,
+    "start": 48.33,
+    "word": "the"
   },
   {
-    "word": "and",
-    "start": 48.45,
-    "end": 48.73
+    "end": 48.69,
+    "start": 48.47,
+    "word": "pool"
   },
   {
-    "word": "drives",
-    "start": 48.73,
-    "end": 49.03
+    "end": 48.95,
+    "start": 48.69,
+    "word": "and"
   },
   {
-    "word": "circulation.",
-    "start": 49.03,
-    "end": 49.41
+    "end": 49.15,
+    "start": 48.95,
+    "word": "drives"
   },
   {
-    "word": "Those",
-    "start": 50.39,
-    "end": 50.65
+    "end": 49.59,
+    "start": 49.15,
+    "word": "circulation."
   },
   {
-    "word": "moving",
-    "start": 50.65,
-    "end": 50.95
+    "end": 50.51,
+    "start": 50.37,
+    "word": "Those"
   },
   {
-    "word": "interfaces",
-    "start": 50.95,
-    "end": 51.47
+    "end": 50.73,
+    "start": 50.51,
+    "word": "moving"
   },
   {
-    "word": "give",
-    "start": 51.47,
-    "end": 51.91
+    "end": 51.25,
+    "start": 50.73,
+    "word": "interfaces"
   },
   {
-    "word": "carbon",
-    "start": 51.91,
-    "end": 52.25
+    "end": 51.61,
+    "start": 51.25,
+    "word": "give"
   },
   {
-    "word": "dioxide",
-    "start": 52.25,
-    "end": 52.59
+    "end": 51.87,
+    "start": 51.61,
+    "word": "carbon"
   },
   {
-    "word": "more",
-    "start": 52.59,
-    "end": 52.91
+    "end": 52.35,
+    "start": 51.87,
+    "word": "dioxide"
   },
   {
-    "word": "opportunities",
-    "start": 52.91,
-    "end": 53.33
+    "end": 52.73,
+    "start": 52.35,
+    "word": "more"
   },
   {
-    "word": "to",
-    "start": 53.33,
-    "end": 53.79
+    "end": 53.13,
+    "start": 52.73,
+    "word": "opportunities"
   },
   {
-    "word": "dissolve.",
-    "start": 53.79,
-    "end": 54.03
+    "end": 53.57,
+    "start": 53.13,
+    "word": "to"
   },
   {
-    "word": "The",
-    "start": 56.61,
-    "end": 56.69
+    "end": 53.75,
+    "start": 53.57,
+    "word": "dissolve."
   },
   {
-    "word": "bubbles",
-    "start": 56.69,
-    "end": 56.87
+    "end": 56.376,
+    "start": 56.296,
+    "word": "The"
   },
   {
-    "word": "are",
-    "start": 56.87,
-    "end": 57.03
+    "end": 56.616,
+    "start": 56.376,
+    "word": "bubbles"
   },
   {
-    "word": "the",
-    "start": 57.03,
-    "end": 57.13
+    "end": 56.916,
+    "start": 56.616,
+    "word": "are"
   },
   {
-    "word": "process",
-    "start": 57.13,
-    "end": 57.43
+    "end": 57.016,
+    "start": 56.916,
+    "word": "the"
   },
   {
-    "word": "you",
-    "start": 57.43,
-    "end": 57.61
+    "end": 57.316,
+    "start": 57.016,
+    "word": "process"
   },
   {
-    "word": "can",
-    "start": 57.61,
-    "end": 57.73
+    "end": 57.536,
+    "start": 57.316,
+    "word": "you"
   },
   {
-    "word": "see.",
-    "start": 57.73,
-    "end": 57.97
+    "end": 57.656,
+    "start": 57.536,
+    "word": "can"
   },
   {
-    "word": "The",
-    "start": 59.24,
-    "end": 59.26
+    "end": 57.876,
+    "start": 57.656,
+    "word": "see."
   },
   {
-    "word": "carbonation",
-    "start": 59.26,
-    "end": 59.68
+    "end": 58.476,
+    "start": 58.416,
+    "word": "The"
   },
   {
-    "word": "you",
-    "start": 59.68,
-    "end": 59.88
+    "end": 58.936,
+    "start": 58.476,
+    "word": "carbonation"
   },
   {
-    "word": "drink",
-    "start": 59.88,
-    "end": 60.08
+    "end": 59.156,
+    "start": 58.936,
+    "word": "you"
   },
   {
-    "word": "is",
-    "start": 60.08,
-    "end": 60.32
+    "end": 59.376,
+    "start": 59.156,
+    "word": "drink"
   },
   {
-    "word": "gas",
-    "start": 60.32,
-    "end": 60.5
+    "end": 59.756,
+    "start": 59.376,
+    "word": "is"
   },
   {
-    "word": "dissolved",
-    "start": 60.5,
-    "end": 60.74
+    "end": 60.076,
+    "start": 59.756,
+    "word": "gas"
   },
   {
-    "word": "in",
-    "start": 60.74,
-    "end": 61.06
+    "end": 60.376,
+    "start": 60.076,
+    "word": "dissolved"
   },
   {
-    "word": "the",
-    "start": 61.06,
-    "end": 61.14
+    "end": 60.776,
+    "start": 60.376,
+    "word": "in"
   },
   {
-    "word": "water.",
-    "start": 61.14,
-    "end": 61.38
+    "end": 60.856,
+    "start": 60.776,
+    "word": "the"
   },
   {
-    "word": "As",
-    "start": 63.63,
-    "end": 63.85
+    "end": 61.116,
+    "start": 60.856,
+    "word": "water."
   },
   {
-    "word": "the",
-    "start": 63.85,
-    "end": 63.95
+    "end": 63.247,
+    "start": 63.007,
+    "word": "As"
   },
   {
-    "word": "level",
-    "start": 63.95,
-    "end": 64.11
+    "end": 63.367,
+    "start": 63.247,
+    "word": "the"
   },
   {
-    "word": "rises,",
-    "start": 64.11,
-    "end": 64.41
+    "end": 63.607,
+    "start": 63.367,
+    "word": "level"
   },
   {
-    "word": "a",
-    "start": 64.67,
-    "end": 64.77
+    "end": 63.967,
+    "start": 63.607,
+    "word": "rises,"
   },
   {
-    "word": "magnetic",
-    "start": 64.77,
-    "end": 65.05
+    "end": 64.487,
+    "start": 64.407,
+    "word": "a"
   },
   {
-    "word": "float",
-    "start": 65.05,
-    "end": 65.39
+    "end": 64.767,
+    "start": 64.487,
+    "word": "magnetic"
   },
   {
-    "word": "follows",
-    "start": 65.39,
-    "end": 65.83
+    "end": 65.167,
+    "start": 64.767,
+    "word": "float"
   },
   {
-    "word": "it.",
-    "start": 65.83,
-    "end": 65.99
+    "end": 65.647,
+    "start": 65.167,
+    "word": "follows"
   },
   {
-    "word": "At",
-    "start": 66.63,
-    "end": 66.81
+    "end": 65.867,
+    "start": 65.647,
+    "word": "it."
   },
   {
-    "word": "the",
-    "start": 66.81,
-    "end": 66.91
+    "end": 66.427,
+    "start": 65.867,
+    "word": "At"
   },
   {
-    "word": "high-level",
-    "start": 66.91,
-    "end": 67.21
+    "end": 66.567,
+    "start": 66.427,
+    "word": "the"
   },
   {
-    "word": "signal,",
-    "start": 67.21,
-    "end": 67.47
+    "end": 66.967,
+    "start": 66.567,
+    "word": "high-level"
   },
   {
-    "word": "the",
-    "start": 67.81,
-    "end": 67.85
+    "end": 67.287,
+    "start": 66.967,
+    "word": "signal,"
   },
   {
-    "word": "refill",
-    "start": 67.85,
-    "end": 67.99
+    "end": 67.767,
+    "start": 67.707,
+    "word": "the"
   },
   {
-    "word": "pump",
-    "start": 67.99,
-    "end": 68.23
+    "end": 67.947,
+    "start": 67.767,
+    "word": "refill"
   },
   {
-    "word": "stops.",
-    "start": 68.23,
-    "end": 68.49
+    "end": 68.267,
+    "start": 67.947,
+    "word": "pump"
   },
   {
-    "word": "Now",
-    "start": 71.02,
-    "end": 71.22
+    "end": 68.627,
+    "start": 68.267,
+    "word": "stops."
   },
   {
-    "word": "look",
-    "start": 71.22,
-    "end": 71.4
+    "end": 71.257,
+    "start": 71.077,
+    "word": "Now"
   },
   {
-    "word": "outside",
-    "start": 71.4,
-    "end": 71.56
+    "end": 71.417,
+    "start": 71.257,
+    "word": "look"
   },
   {
-    "word": "the",
-    "start": 71.56,
-    "end": 71.82
+    "end": 71.577,
+    "start": 71.417,
+    "word": "outside"
   },
   {
-    "word": "tank.",
-    "start": 71.82,
-    "end": 71.96
+    "end": 71.937,
+    "start": 71.577,
+    "word": "the"
   },
   {
-    "word": "This",
-    "start": 72.96,
-    "end": 72.96
+    "end": 72.137,
+    "start": 71.937,
+    "word": "tank."
   },
   {
-    "word": "copper",
-    "start": 72.96,
-    "end": 73.16
+    "end": 72.817,
+    "start": 72.737,
+    "word": "This"
   },
   {
-    "word": "coil",
-    "start": 73.16,
-    "end": 73.56
+    "end": 73.037,
+    "start": 72.817,
+    "word": "copper"
   },
   {
-    "word": "carries",
-    "start": 73.56,
-    "end": 73.88
+    "end": 73.537,
+    "start": 73.037,
+    "word": "coil"
   },
   {
-    "word": "refrigerant.",
-    "start": 73.88,
-    "end": 74.44
+    "end": 73.957,
+    "start": 73.537,
+    "word": "carries"
   },
   {
-    "word": "As",
-    "start": 75.31,
-    "end": 75.71
+    "end": 74.637,
+    "start": 73.957,
+    "word": "refrigerant."
   },
   {
-    "word": "it",
-    "start": 75.71,
-    "end": 75.79
+    "end": 75.177,
+    "start": 74.977,
+    "word": "As"
   },
   {
-    "word": "evaporates,",
-    "start": 75.79,
-    "end": 76.33
+    "end": 75.257,
+    "start": 75.177,
+    "word": "it"
   },
   {
-    "word": "it",
-    "start": 76.45,
-    "end": 76.51
+    "end": 75.837,
+    "start": 75.257,
+    "word": "evaporates,"
   },
   {
-    "word": "absorbs",
-    "start": 76.51,
-    "end": 76.69
+    "end": 76.157,
+    "start": 75.837,
+    "word": "it"
   },
   {
-    "word": "heat",
-    "start": 76.69,
-    "end": 77.05
+    "end": 76.397,
+    "start": 76.157,
+    "word": "absorbs"
   },
   {
-    "word": "through",
-    "start": 77.05,
-    "end": 77.23
+    "end": 76.777,
+    "start": 76.397,
+    "word": "heat"
   },
   {
-    "word": "the",
-    "start": 77.23,
-    "end": 77.33
+    "end": 77.017,
+    "start": 76.777,
+    "word": "through"
   },
   {
-    "word": "coil",
-    "start": 77.33,
-    "end": 77.57
+    "end": 77.137,
+    "start": 77.017,
+    "word": "the"
   },
   {
-    "word": "and",
-    "start": 77.57,
-    "end": 77.87
+    "end": 77.397,
+    "start": 77.137,
+    "word": "coil"
   },
   {
-    "word": "the",
-    "start": 77.87,
-    "end": 78.05
+    "end": 77.677,
+    "start": 77.397,
+    "word": "and"
   },
   {
-    "word": "stainless",
-    "start": 78.05,
-    "end": 78.23
+    "end": 77.757,
+    "start": 77.677,
+    "word": "the"
   },
   {
-    "word": "steel",
-    "start": 78.23,
-    "end": 78.53
+    "end": 77.917,
+    "start": 77.757,
+    "word": "stainless"
   },
   {
-    "word": "wall.",
-    "start": 78.53,
-    "end": 78.75
+    "end": 78.317,
+    "start": 77.917,
+    "word": "steel"
   },
   {
-    "word": "The",
-    "start": 80.33,
-    "end": 80.41
+    "end": 78.657,
+    "start": 78.317,
+    "word": "wall."
   },
   {
-    "word": "refrigeration",
-    "start": 80.41,
-    "end": 80.99
+    "end": 79.257,
+    "start": 79.237,
+    "word": "The"
   },
   {
-    "word": "loop",
-    "start": 80.99,
-    "end": 81.13
+    "end": 79.897,
+    "start": 79.257,
+    "word": "refrigeration"
   },
   {
-    "word": "carries",
-    "start": 81.13,
-    "end": 81.45
+    "end": 80.057,
+    "start": 79.897,
+    "word": "loop"
   },
   {
-    "word": "that",
-    "start": 81.45,
-    "end": 81.57
+    "end": 80.437,
+    "start": 80.057,
+    "word": "carries"
   },
   {
-    "word": "heat",
-    "start": 81.57,
-    "end": 81.75
+    "end": 80.637,
+    "start": 80.437,
+    "word": "that"
   },
   {
-    "word": "away.",
-    "start": 81.75,
-    "end": 82.05
+    "end": 80.837,
+    "start": 80.637,
+    "word": "heat"
   },
   {
-    "word": "Cold",
-    "start": 84.19,
-    "end": 84.45
+    "end": 81.097,
+    "start": 80.837,
+    "word": "away."
   },
   {
-    "word": "water",
-    "start": 84.45,
-    "end": 84.65
+    "end": 84.273,
+    "start": 84.113,
+    "word": "Cold"
   },
   {
-    "word": "can",
-    "start": 84.65,
-    "end": 84.85
+    "end": 84.593,
+    "start": 84.273,
+    "word": "water"
   },
   {
-    "word": "hold",
-    "start": 84.85,
-    "end": 85.01
+    "end": 84.833,
+    "start": 84.593,
+    "word": "can"
   },
   {
-    "word": "more",
-    "start": 85.01,
-    "end": 85.25
+    "end": 85.033,
+    "start": 84.833,
+    "word": "hold"
   },
   {
-    "word": "dissolved",
-    "start": 85.25,
-    "end": 85.53
+    "end": 85.293,
+    "start": 85.033,
+    "word": "more"
   },
   {
-    "word": "carbon",
-    "start": 85.53,
-    "end": 85.89
+    "end": 85.653,
+    "start": 85.293,
+    "word": "dissolved"
   },
   {
-    "word": "dioxide.",
-    "start": 85.89,
-    "end": 86.11
+    "end": 85.973,
+    "start": 85.653,
+    "word": "carbon"
   },
   {
-    "word": "Pressure,",
-    "start": 87.93,
-    "end": 88.25
+    "end": 86.333,
+    "start": 85.973,
+    "word": "dioxide."
   },
   {
-    "word": "mixing,",
-    "start": 88.63,
-    "end": 88.83
+    "end": 87.393,
+    "start": 87.073,
+    "word": "Pressure,"
   },
   {
-    "word": "and",
-    "start": 88.83,
-    "end": 89.23
+    "end": 87.933,
+    "start": 87.753,
+    "word": "mixing,"
   },
   {
-    "word": "cooling",
-    "start": 89.23,
-    "end": 89.53
+    "end": 88.433,
+    "start": 88.373,
+    "word": "and"
   },
   {
-    "word": "work",
-    "start": 89.53,
-    "end": 89.83
+    "end": 88.713,
+    "start": 88.433,
+    "word": "cooling"
   },
   {
-    "word": "together,",
-    "start": 89.83,
-    "end": 90.11
+    "end": 89.113,
+    "start": 88.713,
+    "word": "work"
   },
   {
-    "word": "so",
-    "start": 90.61,
-    "end": 90.73
+    "end": 89.453,
+    "start": 89.113,
+    "word": "together,"
   },
   {
-    "word": "the",
-    "start": 90.73,
-    "end": 90.83
+    "end": 90.053,
+    "start": 90.013,
+    "word": "so"
   },
   {
-    "word": "next",
-    "start": 90.83,
-    "end": 90.97
+    "end": 90.153,
+    "start": 90.053,
+    "word": "the"
   },
   {
-    "word": "pour",
-    "start": 90.97,
-    "end": 91.21
+    "end": 90.313,
+    "start": 90.153,
+    "word": "next"
   },
   {
-    "word": "starts",
-    "start": 91.21,
-    "end": 91.55
+    "end": 90.613,
+    "start": 90.313,
+    "word": "pour"
   },
   {
-    "word": "with",
-    "start": 91.55,
-    "end": 91.69
+    "end": 90.973,
+    "start": 90.613,
+    "word": "starts"
   },
   {
-    "word": "chilled,",
-    "start": 91.69,
-    "end": 91.97
+    "end": 91.153,
+    "start": 90.973,
+    "word": "with"
   },
   {
-    "word": "carbonated",
-    "start": 91.97,
-    "end": 92.69
+    "end": 91.473,
+    "start": 91.153,
+    "word": "chilled,"
   },
   {
-    "word": "water,",
-    "start": 92.69,
-    "end": 92.99
+    "end": 92.273,
+    "start": 91.473,
+    "word": "carbonated"
   },
   {
-    "word": "ready",
-    "start": 92.99,
-    "end": 93.51
+    "end": 92.613,
+    "start": 92.273,
+    "word": "water,"
   },
   {
-    "word": "for",
-    "start": 93.51,
-    "end": 93.73
+    "end": 93.053,
+    "start": 92.613,
+    "word": "ready"
   },
   {
-    "word": "a",
-    "start": 93.73,
-    "end": 93.79
+    "end": 93.293,
+    "start": 93.053,
+    "word": "for"
   },
   {
-    "word": "separate",
-    "start": 93.79,
-    "end": 94.07
+    "end": 93.413,
+    "start": 93.293,
+    "word": "a"
   },
   {
-    "word": "stream",
-    "start": 94.07,
-    "end": 94.41
+    "end": 93.713,
+    "start": 93.413,
+    "word": "separate"
   },
   {
-    "word": "of",
-    "start": 94.41,
-    "end": 94.57
+    "end": 93.973,
+    "start": 93.713,
+    "word": "stream"
   },
   {
-    "word": "flavor",
-    "start": 94.57,
-    "end": 94.85
+    "end": 94.153,
+    "start": 93.973,
+    "word": "of"
   },
   {
-    "word": "at",
-    "start": 94.85,
-    "end": 95.13
+    "end": 94.373,
+    "start": 94.153,
+    "word": "flavor"
   },
   {
-    "word": "the",
-    "start": 95.13,
-    "end": 95.21
+    "end": 94.653,
+    "start": 94.373,
+    "word": "at"
   },
   {
-    "word": "faucet.",
-    "start": 95.21,
-    "end": 95.55
+    "end": 94.753,
+    "start": 94.653,
+    "word": "the"
   },
   {
-    "word": "Home",
-    "start": 97.42,
-    "end": 97.56
+    "end": 95.153,
+    "start": 94.753,
+    "word": "faucet."
   },
   {
-    "word": "Soda",
-    "start": 97.56,
-    "end": 97.78
+    "end": 97.81,
+    "start": 97.67,
+    "word": "Home"
   },
   {
-    "word": "Machine.",
-    "start": 97.78,
-    "end": 98.02
+    "end": 98.09,
+    "start": 97.81,
+    "word": "Soda"
   },
   {
-    "word": "Cold",
-    "start": 98.88,
-    "end": 98.9
+    "end": 98.43,
+    "start": 98.09,
+    "word": "Machine."
   },
   {
-    "word": "soda,",
-    "start": 98.9,
-    "end": 99.14
+    "end": 99.21,
+    "start": 99.15,
+    "word": "Cold"
   },
   {
-    "word": "on",
-    "start": 99.84,
-    "end": 99.84
+    "end": 99.53,
+    "start": 99.21,
+    "word": "soda,"
   },
   {
-    "word": "tap.",
-    "start": 99.84,
-    "end": 99.98
+    "end": 100.11,
+    "start": 99.53,
+    "word": "on"
+  },
+  {
+    "end": 100.31,
+    "start": 100.11,
+    "word": "tap."
   }
 ]

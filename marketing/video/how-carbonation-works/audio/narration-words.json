@@ -1,1496 +1,1484 @@
 [
   {
-    "word": "A",
+    "end": 0.06,
+    "probability": 0.74267578125,
     "start": 0.0,
-    "end": 0.24,
-    "probability": 0.8696
+    "word": "The"
   },
   {
-    "word": "turn",
-    "start": 0.24,
-    "end": 0.42,
-    "probability": 0.9883
+    "end": 0.26,
+    "probability": 0.9931640625,
+    "start": 0.06,
+    "word": "turn"
   },
   {
-    "word": "of",
-    "start": 0.42,
-    "end": 0.52,
-    "probability": 0.9292
+    "end": 0.4,
+    "probability": 0.9892578125,
+    "start": 0.26,
+    "word": "of"
   },
   {
-    "word": "the",
-    "start": 0.52,
-    "end": 0.62,
-    "probability": 0.9858
+    "end": 0.48,
+    "probability": 0.99658203125,
+    "start": 0.4,
+    "word": "the"
   },
   {
-    "word": "handle",
-    "start": 0.62,
-    "end": 0.84,
-    "probability": 0.9946
+    "end": 0.72,
+    "probability": 0.9951171875,
+    "start": 0.48,
+    "word": "handle"
   },
   {
-    "word": "looks",
-    "start": 0.84,
-    "end": 1.2,
-    "probability": 0.9849
+    "end": 1.0,
+    "probability": 0.98876953125,
+    "start": 0.72,
+    "word": "looks"
   },
   {
-    "word": "simple.",
-    "start": 1.2,
-    "end": 1.54,
-    "probability": 0.9927
+    "end": 1.36,
+    "probability": 0.99853515625,
+    "start": 1.0,
+    "word": "simple."
   },
   {
-    "word": "Inside",
-    "start": 2.4,
-    "end": 2.68,
-    "probability": 0.9878
+    "end": 2.1,
+    "probability": 0.84228515625,
+    "start": 1.96,
+    "word": "Inside"
   },
   {
-    "word": "home",
-    "start": 2.68,
-    "end": 2.94,
-    "probability": 0.6782
+    "end": 2.46,
+    "probability": 0.63232421875,
+    "start": 2.1,
+    "word": "home"
   },
   {
-    "word": "soda",
-    "start": 2.94,
-    "end": 3.2,
-    "probability": 0.9854
+    "end": 2.74,
+    "probability": 0.98486328125,
+    "start": 2.46,
+    "word": "soda"
   },
   {
-    "word": "machine,",
-    "start": 3.2,
-    "end": 3.54,
-    "probability": 0.9785
+    "end": 3.12,
+    "probability": 0.9931640625,
+    "start": 2.74,
+    "word": "machine,"
   },
   {
-    "word": "three",
-    "start": 3.76,
-    "end": 3.86,
-    "probability": 0.9419
+    "end": 3.58,
+    "probability": 0.9794921875,
+    "start": 3.38,
+    "word": "three"
   },
   {
-    "word": "things",
-    "start": 3.86,
-    "end": 4.12,
-    "probability": 0.9985
+    "end": 3.9,
+    "probability": 0.99951171875,
+    "start": 3.58,
+    "word": "things"
   },
   {
-    "word": "make",
-    "start": 4.12,
-    "end": 4.38,
-    "probability": 0.9941
+    "end": 4.18,
+    "probability": 0.99853515625,
+    "start": 3.9,
+    "word": "make"
   },
   {
-    "word": "it",
-    "start": 4.38,
+    "end": 4.28,
+    "probability": 0.99951171875,
+    "start": 4.18,
+    "word": "it"
+  },
+  {
     "end": 4.5,
-    "probability": 0.9976
+    "probability": 0.99951171875,
+    "start": 4.28,
+    "word": "possible."
   },
   {
-    "word": "possible.",
-    "start": 4.5,
-    "end": 4.7,
-    "probability": 0.999
+    "end": 5.34,
+    "probability": 0.99072265625,
+    "start": 5.14,
+    "word": "Pressure,"
   },
   {
-    "word": "Pressure,",
-    "start": 5.46,
-    "end": 5.68,
-    "probability": 0.981
+    "end": 6.08,
+    "probability": 0.98681640625,
+    "start": 5.96,
+    "word": "mixing,"
   },
   {
-    "word": "mixing,",
-    "start": 6.28,
-    "end": 6.46,
-    "probability": 0.9849
+    "end": 6.66,
+    "probability": 0.99951171875,
+    "start": 6.58,
+    "word": "and"
   },
   {
-    "word": "and",
-    "start": 7.08,
-    "end": 7.28,
-    "probability": 0.9956
+    "end": 6.86,
+    "probability": 0.9990234375,
+    "start": 6.66,
+    "word": "cold."
   },
   {
-    "word": "cold.",
-    "start": 7.28,
-    "end": 7.5,
-    "probability": 0.998
+    "end": 7.72,
+    "probability": 0.9736328125,
+    "start": 7.56,
+    "word": "Pull"
   },
   {
-    "word": "Pull",
-    "start": 8.28,
-    "end": 8.64,
-    "probability": 0.9727
+    "end": 7.94,
+    "probability": 0.986328125,
+    "start": 7.72,
+    "word": "away"
   },
   {
-    "word": "away",
-    "start": 8.64,
-    "end": 8.8,
-    "probability": 0.9917
+    "end": 8.08,
+    "probability": 0.9990234375,
+    "start": 7.94,
+    "word": "the"
   },
   {
-    "word": "the",
-    "start": 8.8,
-    "end": 8.9,
-    "probability": 0.9951
+    "end": 8.36,
+    "probability": 0.99658203125,
+    "start": 8.08,
+    "word": "enclosure,"
   },
   {
-    "word": "enclosure",
-    "start": 8.9,
-    "end": 9.24,
-    "probability": 0.9937
+    "end": 8.92,
+    "probability": 0.9990234375,
+    "start": 8.78,
+    "word": "and"
   },
   {
-    "word": "and",
-    "start": 9.24,
+    "end": 9.2,
+    "probability": 0.99609375,
+    "start": 8.92,
+    "word": "this"
+  },
+  {
+    "end": 9.44,
+    "probability": 0.99609375,
+    "start": 9.2,
+    "word": "is"
+  },
+  {
     "end": 9.58,
-    "probability": 0.6304
+    "probability": 0.9970703125,
+    "start": 9.44,
+    "word": "the"
   },
   {
-    "word": "this",
+    "end": 9.74,
+    "probability": 0.99072265625,
     "start": 9.58,
-    "end": 9.86,
-    "probability": 0.979
+    "word": "cold"
   },
   {
-    "word": "is",
-    "start": 9.86,
-    "end": 10.0,
-    "probability": 0.9941
-  },
-  {
-    "word": "the",
-    "start": 10.0,
     "end": 10.12,
-    "probability": 0.9858
+    "probability": 0.998046875,
+    "start": 9.74,
+    "word": "core."
   },
   {
-    "word": "cold",
-    "start": 10.12,
-    "end": 10.3,
-    "probability": 0.9897
+    "end": 10.76,
+    "probability": 0.99462890625,
+    "start": 10.66,
+    "word": "At"
   },
   {
-    "word": "core.",
-    "start": 10.3,
-    "end": 10.62,
-    "probability": 0.9951
+    "end": 10.84,
+    "probability": 0.970703125,
+    "start": 10.76,
+    "word": "its"
   },
   {
-    "word": "At",
-    "start": 11.32,
-    "end": 11.48,
-    "probability": 0.9902
+    "end": 11.16,
+    "probability": 0.94189453125,
+    "start": 10.84,
+    "word": "center"
   },
   {
-    "word": "its",
-    "start": 11.48,
-    "end": 11.56,
-    "probability": 0.9561
+    "end": 11.46,
+    "probability": 0.94921875,
+    "start": 11.16,
+    "word": "is"
   },
   {
-    "word": "center",
-    "start": 11.56,
-    "end": 11.82,
-    "probability": 0.896
+    "end": 11.54,
+    "probability": 0.99658203125,
+    "start": 11.46,
+    "word": "a"
   },
   {
-    "word": "is",
-    "start": 11.82,
-    "end": 12.0,
-    "probability": 0.8643
+    "end": 11.8,
+    "probability": 0.98828125,
+    "start": 11.54,
+    "word": "stainless"
   },
   {
-    "word": "a",
-    "start": 12.0,
-    "end": 12.08,
-    "probability": 0.9727
+    "end": 12.26,
+    "probability": 0.96484375,
+    "start": 11.8,
+    "word": "steel"
   },
   {
-    "word": "stainless",
-    "start": 12.08,
-    "end": 12.28,
-    "probability": 0.998
+    "end": 12.84,
+    "probability": 0.9736328125,
+    "start": 12.26,
+    "word": "carbonator,"
   },
   {
-    "word": "steel",
-    "start": 12.28,
-    "end": 12.6,
-    "probability": 0.9912
+    "end": 13.32,
+    "probability": 0.9970703125,
+    "start": 13.18,
+    "word": "a"
   },
   {
-    "word": "carbonator,",
-    "start": 12.6,
-    "end": 13.16,
-    "probability": 0.9663
+    "end": 13.54,
+    "probability": 0.998046875,
+    "start": 13.32,
+    "word": "sealed"
   },
   {
-    "word": "a",
-    "start": 13.5,
-    "end": 13.78,
-    "probability": 0.9951
+    "end": 13.88,
+    "probability": 0.99951171875,
+    "start": 13.54,
+    "word": "tank"
   },
   {
-    "word": "sealed",
-    "start": 13.78,
-    "end": 13.96,
-    "probability": 0.9912
+    "end": 14.1,
+    "probability": 0.99365234375,
+    "start": 13.88,
+    "word": "that"
   },
   {
-    "word": "tank",
-    "start": 13.96,
-    "end": 14.34,
-    "probability": 0.999
+    "end": 14.26,
+    "probability": 0.9990234375,
+    "start": 14.1,
+    "word": "keeps"
   },
   {
-    "word": "that",
-    "start": 14.34,
-    "end": 14.56,
-    "probability": 0.9893
+    "end": 14.58,
+    "probability": 0.986328125,
+    "start": 14.26,
+    "word": "water"
   },
   {
-    "word": "keeps",
-    "start": 14.56,
-    "end": 14.74,
-    "probability": 0.998
+    "end": 14.8,
+    "probability": 0.99951171875,
+    "start": 14.58,
+    "word": "in"
   },
   {
-    "word": "water",
-    "start": 14.74,
-    "end": 15.02,
-    "probability": 0.7661
+    "end": 15.1,
+    "probability": 0.99951171875,
+    "start": 14.8,
+    "word": "contact"
   },
   {
-    "word": "in",
-    "start": 15.02,
-    "end": 15.24,
-    "probability": 0.9917
+    "end": 15.36,
+    "probability": 0.99951171875,
+    "start": 15.1,
+    "word": "with"
   },
   {
-    "word": "contact",
-    "start": 15.24,
-    "end": 15.62,
-    "probability": 0.9995
+    "end": 15.54,
+    "probability": 0.9931640625,
+    "start": 15.36,
+    "word": "carbon"
   },
   {
-    "word": "with",
-    "start": 15.62,
-    "end": 15.9,
-    "probability": 0.9985
+    "end": 15.84,
+    "probability": 0.9970703125,
+    "start": 15.54,
+    "word": "dioxide."
   },
   {
-    "word": "carbon",
-    "start": 15.9,
-    "end": 16.08,
-    "probability": 0.9829
+    "end": 16.8,
+    "probability": 0.97705078125,
+    "start": 16.64,
+    "word": "Carbon"
   },
   {
-    "word": "dioxide.",
-    "start": 16.08,
-    "end": 16.3,
-    "probability": 0.9995
+    "end": 17.18,
+    "probability": 0.994140625,
+    "start": 16.8,
+    "word": "dioxide"
   },
   {
-    "word": "Carbon",
-    "start": 17.14,
-    "end": 17.54,
-    "probability": 0.9321
+    "end": 17.78,
+    "probability": 0.99951171875,
+    "start": 17.18,
+    "word": "enters"
   },
   {
-    "word": "dioxide",
-    "start": 17.54,
-    "end": 17.82,
-    "probability": 0.9937
+    "end": 18.06,
+    "probability": 0.9970703125,
+    "start": 17.78,
+    "word": "through"
   },
   {
-    "word": "enters",
-    "start": 17.82,
-    "end": 18.3,
-    "probability": 1.0
+    "end": 18.14,
+    "probability": 0.998046875,
+    "start": 18.06,
+    "word": "a"
   },
   {
-    "word": "through",
-    "start": 18.3,
-    "end": 18.5,
-    "probability": 0.9951
+    "end": 18.38,
+    "probability": 0.9541015625,
+    "start": 18.14,
+    "word": "port"
   },
   {
-    "word": "a",
-    "start": 18.5,
-    "end": 18.56,
-    "probability": 0.9922
+    "end": 18.6,
+    "probability": 0.99853515625,
+    "start": 18.38,
+    "word": "at"
   },
   {
-    "word": "port",
-    "start": 18.56,
-    "end": 18.74,
-    "probability": 0.9922
+    "end": 18.68,
+    "probability": 0.99951171875,
+    "start": 18.6,
+    "word": "the"
   },
   {
-    "word": "at",
-    "start": 18.74,
-    "end": 18.86,
-    "probability": 0.9961
+    "end": 18.96,
+    "probability": 1.0,
+    "start": 18.68,
+    "word": "bottom."
   },
   {
-    "word": "the",
-    "start": 18.86,
-    "end": 18.94,
-    "probability": 0.9985
+    "end": 19.62,
+    "probability": 0.9990234375,
+    "start": 19.46,
+    "word": "While"
   },
   {
-    "word": "bottom.",
-    "start": 18.94,
-    "end": 19.2,
-    "probability": 1.0
+    "end": 19.84,
+    "probability": 0.73974609375,
+    "start": 19.62,
+    "word": "gas"
   },
   {
-    "word": "While",
-    "start": 19.86,
-    "end": 19.98,
-    "probability": 0.9829
+    "end": 20.02,
+    "probability": 0.982421875,
+    "start": 19.84,
+    "word": "is"
   },
   {
-    "word": "gas",
-    "start": 19.98,
-    "end": 20.16,
-    "probability": 0.9395
+    "end": 20.36,
+    "probability": 0.99951171875,
+    "start": 20.02,
+    "word": "entering,"
   },
   {
-    "word": "is",
-    "start": 20.16,
-    "end": 20.32,
-    "probability": 0.9917
+    "end": 20.8,
+    "probability": 0.9970703125,
+    "start": 20.66,
+    "word": "bubbles"
   },
   {
-    "word": "entering,",
-    "start": 20.32,
-    "end": 20.7,
-    "probability": 0.999
+    "end": 21.18,
+    "probability": 0.99853515625,
+    "start": 20.8,
+    "word": "rise"
   },
   {
-    "word": "bubbles",
-    "start": 20.96,
-    "end": 21.14,
-    "probability": 0.9966
+    "end": 21.5,
+    "probability": 0.99560546875,
+    "start": 21.18,
+    "word": "through"
   },
   {
-    "word": "rise",
-    "start": 21.14,
-    "end": 21.4,
-    "probability": 0.9917
+    "end": 21.6,
+    "probability": 0.9951171875,
+    "start": 21.5,
+    "word": "the"
   },
   {
-    "word": "through",
-    "start": 21.4,
-    "end": 21.66,
-    "probability": 0.9756
+    "end": 21.82,
+    "probability": 1.0,
+    "start": 21.6,
+    "word": "water"
   },
   {
-    "word": "the",
-    "start": 21.66,
-    "end": 21.76,
-    "probability": 0.9854
+    "end": 22.06,
+    "probability": 0.962890625,
+    "start": 21.82,
+    "word": "and"
   },
   {
-    "word": "water",
-    "start": 21.76,
-    "end": 21.96,
-    "probability": 0.9995
+    "end": 22.34,
+    "probability": 0.99462890625,
+    "start": 22.06,
+    "word": "collect"
   },
   {
-    "word": "and",
-    "start": 21.96,
-    "end": 22.18,
-    "probability": 0.9604
+    "end": 22.56,
+    "probability": 0.994140625,
+    "start": 22.34,
+    "word": "in"
   },
   {
-    "word": "collect",
-    "start": 22.18,
-    "end": 22.42,
-    "probability": 0.625
+    "end": 22.64,
+    "probability": 0.998046875,
+    "start": 22.56,
+    "word": "the"
   },
   {
-    "word": "in",
-    "start": 22.42,
-    "end": 22.6,
-    "probability": 0.9761
+    "end": 22.84,
+    "probability": 0.99951171875,
+    "start": 22.64,
+    "word": "space"
   },
   {
-    "word": "the",
-    "start": 22.6,
-    "end": 22.68,
-    "probability": 0.9888
-  },
-  {
-    "word": "space",
-    "start": 22.68,
-    "end": 22.88,
-    "probability": 0.999
-  },
-  {
-    "word": "above",
-    "start": 22.88,
     "end": 23.12,
-    "probability": 0.9917
+    "probability": 0.99951171875,
+    "start": 22.84,
+    "word": "above"
   },
   {
-    "word": "it.",
+    "end": 23.34,
+    "probability": 0.99853515625,
     "start": 23.12,
-    "end": 23.28,
-    "probability": 0.9951
+    "word": "it."
   },
   {
-    "word": "As",
+    "end": 23.86,
+    "probability": 0.99853515625,
+    "start": 23.7,
+    "word": "As"
+  },
+  {
+    "end": 23.96,
+    "probability": 0.99951171875,
+    "start": 23.86,
+    "word": "the"
+  },
+  {
+    "end": 24.16,
+    "probability": 0.58740234375,
     "start": 23.96,
-    "end": 24.1,
-    "probability": 0.9966
+    "word": "pressures"
   },
   {
-    "word": "the",
-    "start": 24.1,
-    "end": 24.22,
-    "probability": 0.9961
+    "end": 24.62,
+    "probability": 0.99365234375,
+    "start": 24.16,
+    "word": "balance,"
   },
   {
-    "word": "pressures",
-    "start": 24.22,
-    "end": 24.4,
-    "probability": 0.7529
+    "end": 25.2,
+    "probability": 0.99853515625,
+    "start": 24.98,
+    "word": "gas"
   },
   {
-    "word": "balance,",
-    "start": 24.4,
-    "end": 24.82,
-    "probability": 0.9927
+    "end": 25.42,
+    "probability": 0.787109375,
+    "start": 25.2,
+    "word": "admission"
   },
   {
-    "word": "gas",
-    "start": 25.16,
-    "end": 25.38,
-    "probability": 0.9961
+    "end": 25.96,
+    "probability": 0.998046875,
+    "start": 25.42,
+    "word": "stops."
   },
   {
-    "word": "admission",
-    "start": 25.38,
-    "end": 25.6,
-    "probability": 0.8809
+    "end": 26.78,
+    "probability": 0.99365234375,
+    "start": 26.78,
+    "word": "Fresh"
   },
   {
-    "word": "stops.",
-    "start": 25.6,
-    "end": 26.02,
-    "probability": 0.9941
+    "end": 27.04,
+    "probability": 0.91748046875,
+    "start": 26.78,
+    "word": "water"
   },
   {
-    "word": "Fresh",
-    "start": 26.82,
-    "end": 27.22,
-    "probability": 0.9917
+    "end": 27.32,
+    "probability": 0.99853515625,
+    "start": 27.04,
+    "word": "comes"
   },
   {
-    "word": "water",
-    "start": 27.22,
-    "end": 27.44,
-    "probability": 0.9634
+    "end": 27.5,
+    "probability": 0.99853515625,
+    "start": 27.32,
+    "word": "in"
   },
   {
-    "word": "comes",
-    "start": 27.44,
-    "end": 27.7,
-    "probability": 0.998
+    "end": 27.64,
+    "probability": 0.99853515625,
+    "start": 27.5,
+    "word": "from"
   },
   {
-    "word": "in",
-    "start": 27.7,
-    "end": 27.82,
-    "probability": 0.9946
+    "end": 27.76,
+    "probability": 0.998046875,
+    "start": 27.64,
+    "word": "the"
   },
   {
-    "word": "from",
-    "start": 27.82,
     "end": 27.96,
-    "probability": 0.9956
+    "probability": 0.99951171875,
+    "start": 27.76,
+    "word": "top."
   },
   {
-    "word": "the",
+    "end": 28.58,
+    "probability": 0.39306640625,
     "start": 27.96,
-    "end": 28.08,
-    "probability": 0.9961
+    "word": "Look"
   },
   {
-    "word": "top.",
-    "start": 28.08,
-    "end": 28.28,
-    "probability": 0.999
+    "end": 28.9,
+    "probability": 0.99755859375,
+    "start": 28.58,
+    "word": "closely"
   },
   {
-    "word": "Look",
-    "start": 28.78,
-    "end": 29.08,
-    "probability": 0.9976
+    "end": 29.2,
+    "probability": 0.99658203125,
+    "start": 28.9,
+    "word": "at"
   },
   {
-    "word": "closely",
-    "start": 29.08,
-    "end": 29.34,
-    "probability": 0.999
+    "end": 29.3,
+    "probability": 0.9970703125,
+    "start": 29.2,
+    "word": "the"
   },
   {
-    "word": "at",
-    "start": 29.34,
-    "end": 29.66,
-    "probability": 0.9971
+    "end": 29.6,
+    "probability": 0.822265625,
+    "start": 29.3,
+    "word": "inlet."
   },
   {
-    "word": "the",
-    "start": 29.66,
-    "end": 29.74,
-    "probability": 0.998
+    "end": 30.06,
+    "probability": 0.98681640625,
+    "start": 30.04,
+    "word": "A"
   },
   {
-    "word": "inlet.",
-    "start": 29.74,
-    "end": 29.98,
-    "probability": 0.7676
+    "end": 30.38,
+    "probability": 0.9970703125,
+    "start": 30.06,
+    "word": "tiny"
   },
   {
-    "word": "A",
-    "start": 30.0,
-    "end": 30.5,
-    "probability": 0.4346
+    "end": 30.9,
+    "probability": 0.56591796875,
+    "start": 30.38,
+    "word": "1"
   },
   {
-    "word": "tiny",
-    "start": 30.5,
-    "end": 31.04,
-    "probability": 0.9932
+    "end": 31.36,
+    "probability": 0.320556640625,
+    "start": 30.9,
+    "word": "-16"
   },
   {
-    "word": "1",
-    "start": 31.04,
-    "end": 31.54,
-    "probability": 0.5884
+    "end": 31.7,
+    "probability": 0.31982421875,
+    "start": 31.36,
+    "word": "inch"
   },
   {
-    "word": "-sixteenth",
-    "start": 31.54,
-    "end": 32.16,
-    "probability": 0.4983
+    "end": 31.96,
+    "probability": 0.9921875,
+    "start": 31.7,
+    "word": "hole"
   },
   {
-    "word": "inch",
-    "start": 32.16,
-    "end": 32.46,
-    "probability": 0.6748
+    "end": 32.38,
+    "probability": 0.99267578125,
+    "start": 31.96,
+    "word": "turns"
   },
   {
-    "word": "hole",
-    "start": 32.46,
+    "end": 32.52,
+    "probability": 0.99755859375,
+    "start": 32.38,
+    "word": "the"
+  },
+  {
     "end": 32.7,
-    "probability": 0.9888
+    "probability": 0.99267578125,
+    "start": 32.52,
+    "word": "incoming"
   },
   {
-    "word": "turns",
-    "start": 32.7,
-    "end": 33.08,
-    "probability": 0.9927
-  },
-  {
-    "word": "the",
-    "start": 33.08,
     "end": 33.22,
-    "probability": 0.9932
+    "probability": 0.99560546875,
+    "start": 32.7,
+    "word": "flow"
   },
   {
-    "word": "incoming",
+    "end": 33.6,
+    "probability": 0.99609375,
     "start": 33.22,
-    "end": 33.36,
-    "probability": 0.9648
+    "word": "into"
   },
   {
-    "word": "flow",
-    "start": 33.36,
-    "end": 33.82,
-    "probability": 0.9951
+    "end": 33.72,
+    "probability": 0.99365234375,
+    "start": 33.6,
+    "word": "a"
   },
   {
-    "word": "into",
-    "start": 33.82,
-    "end": 34.06,
-    "probability": 0.9922
+    "end": 34.02,
+    "probability": 0.998046875,
+    "start": 33.72,
+    "word": "narrow"
   },
   {
-    "word": "a",
-    "start": 34.06,
-    "end": 34.2,
-    "probability": 0.9321
-  },
-  {
-    "word": "narrow",
-    "start": 34.2,
     "end": 34.36,
-    "probability": 0.9937
+    "probability": 0.9970703125,
+    "start": 34.02,
+    "word": "jet."
   },
   {
-    "word": "jet.",
-    "start": 34.36,
-    "end": 34.66,
-    "probability": 0.9951
+    "end": 35.04,
+    "probability": 0.97705078125,
+    "start": 34.96,
+    "word": "The"
   },
   {
-    "word": "The",
-    "start": 35.52,
-    "end": 35.62,
-    "probability": 0.9712
+    "end": 35.3,
+    "probability": 0.99658203125,
+    "start": 35.04,
+    "word": "stream"
   },
   {
-    "word": "stream",
-    "start": 35.62,
-    "end": 35.8,
-    "probability": 0.9966
+    "end": 35.72,
+    "probability": 0.99853515625,
+    "start": 35.3,
+    "word": "crosses"
   },
   {
-    "word": "crosses",
-    "start": 35.8,
-    "end": 36.16,
-    "probability": 0.9966
+    "end": 35.98,
+    "probability": 0.99609375,
+    "start": 35.72,
+    "word": "the"
   },
   {
-    "word": "the",
-    "start": 36.16,
-    "end": 36.38,
-    "probability": 0.9888
+    "end": 36.18,
+    "probability": 0.982421875,
+    "start": 35.98,
+    "word": "carbon"
   },
   {
-    "word": "carbon",
-    "start": 36.38,
-    "end": 36.54,
-    "probability": 0.9639
+    "end": 36.42,
+    "probability": 0.99365234375,
+    "start": 36.18,
+    "word": "dioxide"
   },
   {
-    "word": "dioxide",
-    "start": 36.54,
-    "end": 36.76,
-    "probability": 0.999
+    "end": 37.14,
+    "probability": 0.943359375,
+    "start": 36.42,
+    "word": "headspace"
   },
   {
-    "word": "headspace",
-    "start": 36.76,
-    "end": 37.4,
-    "probability": 0.9263
+    "end": 37.48,
+    "probability": 0.9619140625,
+    "start": 37.14,
+    "word": "and"
   },
   {
-    "word": "and",
-    "start": 37.4,
-    "end": 37.72,
-    "probability": 0.9268
+    "end": 38.06,
+    "probability": 0.9912109375,
+    "start": 37.48,
+    "word": "plunges"
   },
   {
-    "word": "plunges",
-    "start": 37.72,
-    "end": 38.16,
-    "probability": 0.9956
+    "end": 38.18,
+    "probability": 0.9931640625,
+    "start": 38.06,
+    "word": "into"
   },
   {
-    "word": "into",
-    "start": 38.16,
-    "end": 38.28,
-    "probability": 0.9907
+    "end": 38.34,
+    "probability": 0.99462890625,
+    "start": 38.18,
+    "word": "the"
   },
   {
-    "word": "the",
-    "start": 38.28,
-    "end": 38.44,
-    "probability": 0.9844
+    "end": 38.52,
+    "probability": 0.99951171875,
+    "start": 38.34,
+    "word": "water"
   },
   {
-    "word": "water",
-    "start": 38.44,
-    "end": 38.62,
-    "probability": 0.999
+    "end": 38.78,
+    "probability": 0.9990234375,
+    "start": 38.52,
+    "word": "below."
   },
   {
-    "word": "below.",
-    "start": 38.62,
-    "end": 38.86,
-    "probability": 0.9971
+    "end": 39.52,
+    "probability": 0.9482421875,
+    "start": 39.38,
+    "word": "Its"
   },
   {
-    "word": "Its",
-    "start": 39.54,
-    "end": 39.82,
-    "probability": 0.9233
+    "end": 39.86,
+    "probability": 0.99853515625,
+    "start": 39.52,
+    "word": "impact"
   },
   {
-    "word": "impact",
-    "start": 39.82,
-    "end": 40.18,
-    "probability": 0.998
+    "end": 40.2,
+    "probability": 0.998046875,
+    "start": 39.86,
+    "word": "draws"
   },
   {
-    "word": "draws",
-    "start": 40.18,
-    "end": 40.46,
-    "probability": 0.998
+    "end": 40.54,
+    "probability": 0.9951171875,
+    "start": 40.2,
+    "word": "gas"
   },
   {
-    "word": "gas",
-    "start": 40.46,
-    "end": 40.74,
-    "probability": 0.9863
+    "end": 40.8,
+    "probability": 0.99609375,
+    "start": 40.54,
+    "word": "into"
   },
   {
-    "word": "into",
-    "start": 40.74,
-    "end": 41.02,
-    "probability": 0.9888
+    "end": 40.94,
+    "probability": 0.9970703125,
+    "start": 40.8,
+    "word": "the"
   },
   {
-    "word": "the",
-    "start": 41.02,
-    "end": 41.18,
-    "probability": 0.9922
+    "end": 41.16,
+    "probability": 0.99755859375,
+    "start": 40.94,
+    "word": "pool"
   },
   {
-    "word": "pool",
-    "start": 41.18,
-    "end": 41.4,
-    "probability": 0.9966
+    "end": 41.42,
+    "probability": 0.9873046875,
+    "start": 41.16,
+    "word": "and"
   },
   {
-    "word": "and",
-    "start": 41.4,
-    "end": 41.68,
-    "probability": 0.9238
+    "end": 41.62,
+    "probability": 0.8984375,
+    "start": 41.42,
+    "word": "drives"
   },
   {
-    "word": "drives",
-    "start": 41.68,
-    "end": 41.98,
-    "probability": 0.8154
+    "end": 42.06,
+    "probability": 0.9931640625,
+    "start": 41.62,
+    "word": "circulation."
   },
   {
-    "word": "circulation.",
-    "start": 41.98,
-    "end": 42.36,
-    "probability": 0.9868
+    "end": 42.98,
+    "probability": 0.99462890625,
+    "start": 42.84,
+    "word": "Those"
   },
   {
-    "word": "Those",
-    "start": 43.34,
-    "end": 43.6,
-    "probability": 0.9771
+    "end": 43.2,
+    "probability": 0.9990234375,
+    "start": 42.98,
+    "word": "moving"
   },
   {
-    "word": "moving",
-    "start": 43.6,
-    "end": 43.9,
-    "probability": 0.9961
+    "end": 43.72,
+    "probability": 0.99609375,
+    "start": 43.2,
+    "word": "interfaces"
   },
   {
-    "word": "interfaces",
-    "start": 43.9,
-    "end": 44.42,
-    "probability": 0.9937
+    "end": 44.08,
+    "probability": 0.990234375,
+    "start": 43.72,
+    "word": "give"
   },
   {
-    "word": "give",
-    "start": 44.42,
-    "end": 44.86,
-    "probability": 0.9878
+    "end": 44.34,
+    "probability": 0.98828125,
+    "start": 44.08,
+    "word": "carbon"
   },
   {
-    "word": "carbon",
-    "start": 44.86,
+    "end": 44.82,
+    "probability": 0.99755859375,
+    "start": 44.34,
+    "word": "dioxide"
+  },
+  {
     "end": 45.2,
-    "probability": 0.9355
+    "probability": 0.99951171875,
+    "start": 44.82,
+    "word": "more"
   },
   {
-    "word": "dioxide",
+    "end": 45.6,
+    "probability": 0.98828125,
     "start": 45.2,
-    "end": 45.54,
-    "probability": 0.9946
+    "word": "opportunities"
   },
   {
-    "word": "more",
-    "start": 45.54,
-    "end": 45.86,
-    "probability": 0.999
+    "end": 46.04,
+    "probability": 0.99951171875,
+    "start": 45.6,
+    "word": "to"
   },
   {
-    "word": "opportunities",
-    "start": 45.86,
-    "end": 46.28,
-    "probability": 0.9717
+    "end": 46.22,
+    "probability": 0.99853515625,
+    "start": 46.04,
+    "word": "dissolve."
   },
   {
-    "word": "to",
-    "start": 46.28,
-    "end": 46.74,
-    "probability": 0.999
+    "end": 46.94,
+    "probability": 0.9921875,
+    "start": 46.86,
+    "word": "The"
   },
   {
-    "word": "dissolve.",
-    "start": 46.74,
-    "end": 46.98,
-    "probability": 0.9976
+    "end": 47.18,
+    "probability": 0.99560546875,
+    "start": 46.94,
+    "word": "bubbles"
   },
   {
-    "word": "The",
-    "start": 48.06,
-    "end": 48.14,
-    "probability": 0.9888
+    "end": 47.48,
+    "probability": 0.9990234375,
+    "start": 47.18,
+    "word": "are"
   },
   {
-    "word": "bubbles",
-    "start": 48.14,
-    "end": 48.32,
-    "probability": 0.9961
+    "end": 47.58,
+    "probability": 0.99755859375,
+    "start": 47.48,
+    "word": "the"
   },
   {
-    "word": "are",
-    "start": 48.32,
-    "end": 48.48,
-    "probability": 0.7378
+    "end": 47.88,
+    "probability": 0.9970703125,
+    "start": 47.58,
+    "word": "process"
   },
   {
-    "word": "the",
-    "start": 48.48,
-    "end": 48.58,
-    "probability": 0.9937
+    "end": 48.1,
+    "probability": 0.994140625,
+    "start": 47.88,
+    "word": "you"
   },
   {
-    "word": "process",
-    "start": 48.58,
-    "end": 48.88,
-    "probability": 0.9912
+    "end": 48.22,
+    "probability": 0.99755859375,
+    "start": 48.1,
+    "word": "can"
   },
   {
-    "word": "you",
-    "start": 48.88,
-    "end": 49.06,
-    "probability": 0.9883
+    "end": 48.44,
+    "probability": 0.99951171875,
+    "start": 48.22,
+    "word": "see."
   },
   {
-    "word": "can",
-    "start": 49.06,
-    "end": 49.18,
-    "probability": 0.9922
+    "end": 49.04,
+    "probability": 0.994140625,
+    "start": 48.98,
+    "word": "The"
   },
   {
-    "word": "see.",
-    "start": 49.18,
-    "end": 49.42,
-    "probability": 0.9941
+    "end": 49.5,
+    "probability": 0.994140625,
+    "start": 49.04,
+    "word": "carbonation"
   },
   {
-    "word": "The",
-    "start": 50.14,
-    "end": 50.16,
-    "probability": 0.9941
+    "end": 49.72,
+    "probability": 0.99560546875,
+    "start": 49.5,
+    "word": "you"
   },
   {
-    "word": "carbonation",
-    "start": 50.16,
-    "end": 50.58,
-    "probability": 0.9961
+    "end": 49.94,
+    "probability": 0.99072265625,
+    "start": 49.72,
+    "word": "drink"
   },
   {
-    "word": "you",
-    "start": 50.58,
-    "end": 50.78,
-    "probability": 0.9941
+    "end": 50.32,
+    "probability": 0.9931640625,
+    "start": 49.94,
+    "word": "is"
   },
   {
-    "word": "drink",
-    "start": 50.78,
-    "end": 50.98,
-    "probability": 0.9971
+    "end": 50.64,
+    "probability": 0.98388671875,
+    "start": 50.32,
+    "word": "gas"
   },
   {
-    "word": "is",
-    "start": 50.98,
-    "end": 51.22,
-    "probability": 0.9932
+    "end": 50.94,
+    "probability": 0.98974609375,
+    "start": 50.64,
+    "word": "dissolved"
   },
   {
-    "word": "gas",
-    "start": 51.22,
-    "end": 51.4,
-    "probability": 0.9907
+    "end": 51.34,
+    "probability": 0.99609375,
+    "start": 50.94,
+    "word": "in"
   },
   {
-    "word": "dissolved",
-    "start": 51.4,
-    "end": 51.64,
-    "probability": 0.9468
+    "end": 51.42,
+    "probability": 0.9951171875,
+    "start": 51.34,
+    "word": "the"
   },
   {
-    "word": "in",
-    "start": 51.64,
-    "end": 51.96,
-    "probability": 0.9897
+    "end": 51.68,
+    "probability": 1.0,
+    "start": 51.42,
+    "word": "water."
   },
   {
-    "word": "the",
-    "start": 51.96,
-    "end": 52.04,
-    "probability": 0.9902
+    "end": 52.54,
+    "probability": 0.982421875,
+    "start": 52.3,
+    "word": "As"
   },
   {
-    "word": "water.",
-    "start": 52.04,
-    "end": 52.28,
-    "probability": 1.0
+    "end": 52.66,
+    "probability": 0.9990234375,
+    "start": 52.54,
+    "word": "the"
   },
   {
-    "word": "As",
-    "start": 53.28,
-    "end": 53.5,
-    "probability": 0.9956
+    "end": 52.9,
+    "probability": 0.99755859375,
+    "start": 52.66,
+    "word": "level"
   },
   {
-    "word": "the",
-    "start": 53.5,
-    "end": 53.6,
-    "probability": 0.9976
+    "end": 53.26,
+    "probability": 0.99658203125,
+    "start": 52.9,
+    "word": "rises,"
   },
   {
-    "word": "level",
-    "start": 53.6,
-    "end": 53.76,
-    "probability": 0.9956
+    "end": 53.78,
+    "probability": 0.99462890625,
+    "start": 53.7,
+    "word": "a"
   },
   {
-    "word": "rises,",
-    "start": 53.76,
     "end": 54.06,
-    "probability": 0.9966
+    "probability": 0.99951171875,
+    "start": 53.78,
+    "word": "magnetic"
   },
   {
-    "word": "a",
-    "start": 54.32,
-    "end": 54.42,
-    "probability": 0.9971
+    "end": 54.46,
+    "probability": 0.98291015625,
+    "start": 54.06,
+    "word": "float"
   },
   {
-    "word": "magnetic",
-    "start": 54.42,
-    "end": 54.7,
-    "probability": 0.999
+    "end": 54.94,
+    "probability": 0.9951171875,
+    "start": 54.46,
+    "word": "follows"
   },
   {
-    "word": "flow",
-    "start": 54.7,
-    "end": 55.04,
-    "probability": 0.3369
+    "end": 55.16,
+    "probability": 0.99853515625,
+    "start": 54.94,
+    "word": "it."
   },
   {
-    "word": "follows",
-    "start": 55.04,
-    "end": 55.48,
-    "probability": 0.9868
+    "end": 55.72,
+    "probability": 0.70556640625,
+    "start": 55.16,
+    "word": "At"
   },
   {
-    "word": "it.",
-    "start": 55.48,
-    "end": 55.64,
-    "probability": 0.9956
+    "end": 55.86,
+    "probability": 0.982421875,
+    "start": 55.72,
+    "word": "the"
   },
   {
-    "word": "At",
-    "start": 56.28,
-    "end": 56.46,
-    "probability": 0.9961
+    "end": 56.02,
+    "probability": 0.99365234375,
+    "start": 55.86,
+    "word": "high"
   },
   {
-    "word": "the",
-    "start": 56.46,
-    "end": 56.56,
-    "probability": 0.9834
+    "end": 56.26,
+    "probability": 0.6474609375,
+    "start": 56.02,
+    "word": "level"
   },
   {
-    "word": "high",
-    "start": 56.56,
-    "end": 56.66,
-    "probability": 0.9917
+    "end": 56.58,
+    "probability": 0.99560546875,
+    "start": 56.26,
+    "word": "signal,"
   },
   {
-    "word": "level",
-    "start": 56.66,
-    "end": 56.86,
-    "probability": 0.5327
+    "end": 57.06,
+    "probability": 0.99755859375,
+    "start": 57.0,
+    "word": "the"
   },
   {
-    "word": "signal,",
-    "start": 56.86,
-    "end": 57.12,
-    "probability": 0.9985
+    "end": 57.24,
+    "probability": 0.9267578125,
+    "start": 57.06,
+    "word": "refill"
   },
   {
-    "word": "the",
-    "start": 57.46,
-    "end": 57.5,
-    "probability": 0.9946
+    "end": 57.56,
+    "probability": 0.99267578125,
+    "start": 57.24,
+    "word": "pump"
   },
   {
-    "word": "refill",
-    "start": 57.5,
-    "end": 57.64,
-    "probability": 0.3313
+    "end": 57.92,
+    "probability": 0.99365234375,
+    "start": 57.56,
+    "word": "stops."
   },
   {
-    "word": "pump",
-    "start": 57.64,
-    "end": 57.88,
-    "probability": 0.9946
+    "end": 58.8,
+    "probability": 0.978515625,
+    "start": 58.62,
+    "word": "Now"
   },
   {
-    "word": "stops.",
-    "start": 57.88,
-    "end": 58.14,
-    "probability": 0.998
+    "end": 58.96,
+    "probability": 0.880859375,
+    "start": 58.8,
+    "word": "look"
   },
   {
-    "word": "tops.",
-    "start": 58.14,
-    "end": 58.24,
-    "probability": 0.2722
+    "end": 59.12,
+    "probability": 0.99560546875,
+    "start": 58.96,
+    "word": "outside"
   },
   {
-    "word": "Now",
-    "start": 59.02,
-    "end": 59.22,
-    "probability": 0.9766
+    "end": 59.48,
+    "probability": 0.99658203125,
+    "start": 59.12,
+    "word": "the"
   },
   {
-    "word": "look",
-    "start": 59.22,
-    "end": 59.4,
-    "probability": 0.9189
+    "end": 59.68,
+    "probability": 0.99951171875,
+    "start": 59.48,
+    "word": "tank."
   },
   {
-    "word": "outside",
-    "start": 59.4,
-    "end": 59.56,
-    "probability": 0.9888
+    "end": 60.36,
+    "probability": 0.9931640625,
+    "start": 60.28,
+    "word": "This"
   },
   {
-    "word": "the",
-    "start": 59.56,
-    "end": 59.82,
-    "probability": 0.981
+    "end": 60.58,
+    "probability": 0.99755859375,
+    "start": 60.36,
+    "word": "copper"
   },
   {
-    "word": "tank.",
-    "start": 59.82,
-    "end": 59.96,
-    "probability": 0.999
+    "end": 61.08,
+    "probability": 0.99609375,
+    "start": 60.58,
+    "word": "coil"
   },
   {
-    "word": "This",
-    "start": 60.96,
-    "end": 60.96,
-    "probability": 0.9741
+    "end": 61.5,
+    "probability": 0.99658203125,
+    "start": 61.08,
+    "word": "carries"
   },
   {
-    "word": "copper",
-    "start": 60.96,
-    "end": 61.16,
-    "probability": 0.9902
+    "end": 62.18,
+    "probability": 0.99365234375,
+    "start": 61.5,
+    "word": "refrigerant."
   },
   {
-    "word": "coil",
-    "start": 61.16,
-    "end": 61.56,
-    "probability": 0.9688
+    "end": 62.72,
+    "probability": 0.99658203125,
+    "start": 62.52,
+    "word": "As"
   },
   {
-    "word": "carries",
-    "start": 61.56,
-    "end": 61.88,
-    "probability": 0.9937
+    "end": 62.8,
+    "probability": 0.99853515625,
+    "start": 62.72,
+    "word": "it"
   },
   {
-    "word": "refrigerant.",
-    "start": 61.88,
-    "end": 62.44,
-    "probability": 0.8667
+    "end": 63.38,
+    "probability": 0.99609375,
+    "start": 62.8,
+    "word": "evaporates,"
   },
   {
-    "word": "As",
-    "start": 62.76,
-    "end": 63.16,
-    "probability": 0.9941
+    "end": 63.7,
+    "probability": 0.99658203125,
+    "start": 63.38,
+    "word": "it"
   },
   {
-    "word": "it",
-    "start": 63.16,
-    "end": 63.24,
-    "probability": 0.9956
+    "end": 63.94,
+    "probability": 0.99951171875,
+    "start": 63.7,
+    "word": "absorbs"
   },
   {
-    "word": "evaporates,",
-    "start": 63.24,
-    "end": 63.78,
-    "probability": 0.9941
+    "end": 64.32,
+    "probability": 0.99951171875,
+    "start": 63.94,
+    "word": "heat"
   },
   {
-    "word": "it",
-    "start": 63.9,
-    "end": 63.96,
-    "probability": 0.9941
+    "end": 64.56,
+    "probability": 0.99462890625,
+    "start": 64.32,
+    "word": "through"
   },
   {
-    "word": "absorbs",
-    "start": 63.96,
-    "end": 64.14,
-    "probability": 0.9985
-  },
-  {
-    "word": "heat",
-    "start": 64.14,
-    "end": 64.5,
-    "probability": 0.9956
-  },
-  {
-    "word": "through",
-    "start": 64.5,
     "end": 64.68,
-    "probability": 0.8052
+    "probability": 0.998046875,
+    "start": 64.56,
+    "word": "the"
   },
   {
-    "word": "the",
+    "end": 64.94,
+    "probability": 0.99853515625,
     "start": 64.68,
-    "end": 64.78,
-    "probability": 0.9946
+    "word": "coil"
   },
   {
-    "word": "coil",
-    "start": 64.78,
-    "end": 65.02,
-    "probability": 0.9917
+    "end": 65.22,
+    "probability": 0.94384765625,
+    "start": 64.94,
+    "word": "and"
   },
   {
-    "word": "and",
-    "start": 65.02,
-    "end": 65.32,
-    "probability": 0.9146
+    "end": 65.3,
+    "probability": 0.978515625,
+    "start": 65.22,
+    "word": "the"
   },
   {
-    "word": "the",
-    "start": 65.32,
-    "end": 65.5,
-    "probability": 0.9648
+    "end": 65.46,
+    "probability": 0.99365234375,
+    "start": 65.3,
+    "word": "stainless"
   },
   {
-    "word": "stainless",
-    "start": 65.5,
-    "end": 65.68,
-    "probability": 0.9971
+    "end": 65.86,
+    "probability": 0.98828125,
+    "start": 65.46,
+    "word": "steel"
   },
   {
-    "word": "steel",
-    "start": 65.68,
-    "end": 65.98,
-    "probability": 0.9951
-  },
-  {
-    "word": "wall.",
-    "start": 65.98,
     "end": 66.2,
-    "probability": 0.9771
+    "probability": 0.99365234375,
+    "start": 65.86,
+    "word": "wall."
   },
   {
-    "word": "The",
-    "start": 67.08,
-    "end": 67.16,
-    "probability": 0.9932
+    "end": 66.8,
+    "probability": 0.9970703125,
+    "start": 66.78,
+    "word": "The"
   },
   {
-    "word": "refrigeration",
-    "start": 67.16,
-    "end": 67.74,
-    "probability": 0.9976
+    "end": 67.44,
+    "probability": 0.9970703125,
+    "start": 66.8,
+    "word": "refrigeration"
   },
   {
-    "word": "loop",
-    "start": 67.74,
-    "end": 67.88,
-    "probability": 0.9497
+    "end": 67.6,
+    "probability": 0.9462890625,
+    "start": 67.44,
+    "word": "loop"
   },
   {
-    "word": "carries",
-    "start": 67.88,
-    "end": 68.2,
-    "probability": 0.9985
+    "end": 67.98,
+    "probability": 0.99853515625,
+    "start": 67.6,
+    "word": "carries"
   },
   {
-    "word": "that",
-    "start": 68.2,
-    "end": 68.32,
-    "probability": 0.979
+    "end": 68.18,
+    "probability": 0.99560546875,
+    "start": 67.98,
+    "word": "that"
   },
   {
-    "word": "heat",
-    "start": 68.32,
-    "end": 68.5,
-    "probability": 0.999
+    "end": 68.38,
+    "probability": 0.9990234375,
+    "start": 68.18,
+    "word": "heat"
   },
   {
-    "word": "away.",
-    "start": 68.5,
-    "end": 68.8,
-    "probability": 0.9961
+    "end": 68.64,
+    "probability": 0.9970703125,
+    "start": 68.38,
+    "word": "away."
   },
   {
-    "word": "Cold",
+    "end": 69.32,
+    "probability": 0.9873046875,
+    "start": 69.16,
+    "word": "Cold"
+  },
+  {
+    "end": 69.64,
+    "probability": 0.9912109375,
+    "start": 69.32,
+    "word": "water"
+  },
+  {
+    "end": 69.88,
+    "probability": 0.99853515625,
     "start": 69.64,
-    "end": 69.9,
-    "probability": 0.9683
+    "word": "can"
   },
   {
-    "word": "water",
-    "start": 69.9,
-    "end": 70.1,
-    "probability": 0.9253
+    "end": 70.08,
+    "probability": 0.9990234375,
+    "start": 69.88,
+    "word": "hold"
   },
   {
-    "word": "can",
-    "start": 70.1,
-    "end": 70.3,
-    "probability": 0.9985
+    "end": 70.34,
+    "probability": 0.99658203125,
+    "start": 70.08,
+    "word": "more"
   },
   {
-    "word": "hold",
-    "start": 70.3,
-    "end": 70.46,
-    "probability": 0.9956
-  },
-  {
-    "word": "more",
-    "start": 70.46,
     "end": 70.7,
-    "probability": 0.9951
+    "probability": 0.99755859375,
+    "start": 70.34,
+    "word": "dissolved"
   },
   {
-    "word": "dissolved",
+    "end": 71.02,
+    "probability": 0.99609375,
     "start": 70.7,
-    "end": 70.98,
-    "probability": 0.9751
+    "word": "carbon"
   },
   {
-    "word": "carbon",
-    "start": 70.98,
-    "end": 71.34,
-    "probability": 0.9971
+    "end": 71.38,
+    "probability": 0.9990234375,
+    "start": 71.02,
+    "word": "dioxide."
   },
   {
-    "word": "dioxide.",
-    "start": 71.34,
-    "end": 71.56,
-    "probability": 0.999
+    "end": 72.44,
+    "probability": 0.9912109375,
+    "start": 72.12,
+    "word": "Pressure,"
   },
   {
-    "word": "Pressure,",
-    "start": 72.68,
-    "end": 73.0,
-    "probability": 0.9829
+    "end": 72.98,
+    "probability": 0.994140625,
+    "start": 72.8,
+    "word": "mixing,"
   },
   {
-    "word": "mixing",
-    "start": 73.38,
-    "end": 73.58,
-    "probability": 0.9971
+    "end": 73.48,
+    "probability": 0.99755859375,
+    "start": 73.42,
+    "word": "and"
   },
   {
-    "word": "and",
-    "start": 73.58,
-    "end": 73.98,
-    "probability": 0.6616
+    "end": 73.76,
+    "probability": 0.99658203125,
+    "start": 73.48,
+    "word": "cooling"
   },
   {
-    "word": "cooling",
-    "start": 73.98,
-    "end": 74.28,
-    "probability": 0.9902
+    "end": 74.16,
+    "probability": 0.986328125,
+    "start": 73.76,
+    "word": "work"
   },
   {
-    "word": "work",
-    "start": 74.28,
-    "end": 74.58,
-    "probability": 0.9795
+    "end": 74.5,
+    "probability": 0.99951171875,
+    "start": 74.16,
+    "word": "together."
   },
   {
-    "word": "together,",
-    "start": 74.58,
-    "end": 74.86,
-    "probability": 0.999
+    "end": 75.1,
+    "probability": 0.9736328125,
+    "start": 75.06,
+    "word": "So"
   },
   {
-    "word": "so",
+    "end": 75.2,
+    "probability": 0.921875,
+    "start": 75.1,
+    "word": "the"
+  },
+  {
+    "end": 75.36,
+    "probability": 0.99755859375,
+    "start": 75.2,
+    "word": "next"
+  },
+  {
+    "end": 75.66,
+    "probability": 0.82080078125,
     "start": 75.36,
-    "end": 75.48,
-    "probability": 0.9976
+    "word": "pour"
   },
   {
-    "word": "the",
-    "start": 75.48,
-    "end": 75.58,
-    "probability": 0.9873
+    "end": 76.02,
+    "probability": 0.99560546875,
+    "start": 75.66,
+    "word": "starts"
   },
   {
-    "word": "next",
-    "start": 75.58,
-    "end": 75.72,
-    "probability": 0.9966
+    "end": 76.2,
+    "probability": 0.9990234375,
+    "start": 76.02,
+    "word": "with"
   },
   {
-    "word": "pour",
-    "start": 75.72,
-    "end": 75.96,
-    "probability": 0.8579
+    "end": 76.52,
+    "probability": 0.9990234375,
+    "start": 76.2,
+    "word": "chilled"
   },
   {
-    "word": "starts",
-    "start": 75.96,
-    "end": 76.3,
-    "probability": 0.9961
+    "end": 77.32,
+    "probability": 0.87109375,
+    "start": 76.52,
+    "word": "carbonated"
   },
   {
-    "word": "with",
-    "start": 76.3,
-    "end": 76.44,
-    "probability": 0.9985
+    "end": 77.66,
+    "probability": 0.99951171875,
+    "start": 77.32,
+    "word": "water"
   },
   {
-    "word": "chilled",
-    "start": 76.44,
-    "end": 76.72,
-    "probability": 0.998
+    "end": 78.1,
+    "probability": 0.7216796875,
+    "start": 77.66,
+    "word": "ready"
   },
   {
-    "word": "carbonated",
-    "start": 76.72,
-    "end": 77.44,
-    "probability": 0.8369
+    "end": 78.34,
+    "probability": 0.9990234375,
+    "start": 78.1,
+    "word": "for"
   },
   {
-    "word": "water",
-    "start": 77.44,
-    "end": 77.74,
-    "probability": 0.999
+    "end": 78.46,
+    "probability": 0.9921875,
+    "start": 78.34,
+    "word": "a"
   },
   {
-    "word": "ready",
-    "start": 77.74,
-    "end": 78.26,
-    "probability": 0.7285
+    "end": 78.76,
+    "probability": 0.9970703125,
+    "start": 78.46,
+    "word": "separate"
   },
   {
-    "word": "for",
-    "start": 78.26,
-    "end": 78.48,
-    "probability": 0.9985
+    "end": 79.02,
+    "probability": 0.99755859375,
+    "start": 78.76,
+    "word": "stream"
   },
   {
-    "word": "a",
-    "start": 78.48,
-    "end": 78.54,
-    "probability": 0.9868
+    "end": 79.2,
+    "probability": 0.99951171875,
+    "start": 79.02,
+    "word": "of"
   },
   {
-    "word": "separate",
-    "start": 78.54,
-    "end": 78.82,
-    "probability": 0.9956
+    "end": 79.42,
+    "probability": 0.94091796875,
+    "start": 79.2,
+    "word": "flavor"
   },
   {
-    "word": "stream",
-    "start": 78.82,
-    "end": 79.16,
-    "probability": 0.9951
+    "end": 79.7,
+    "probability": 0.99755859375,
+    "start": 79.42,
+    "word": "at"
   },
   {
-    "word": "of",
-    "start": 79.16,
-    "end": 79.32,
-    "probability": 0.9985
+    "end": 79.8,
+    "probability": 0.99658203125,
+    "start": 79.7,
+    "word": "the"
   },
   {
-    "word": "flavor",
-    "start": 79.32,
-    "end": 79.6,
-    "probability": 0.9136
+    "end": 80.2,
+    "probability": 0.9794921875,
+    "start": 79.8,
+    "word": "faucet."
   },
   {
-    "word": "at",
-    "start": 79.6,
-    "end": 79.88,
-    "probability": 0.9951
+    "end": 80.88,
+    "probability": 0.79345703125,
+    "start": 80.74,
+    "word": "Home"
   },
   {
-    "word": "the",
-    "start": 79.88,
-    "end": 79.96,
-    "probability": 0.9951
+    "end": 81.16,
+    "probability": 0.896484375,
+    "start": 80.88,
+    "word": "soda"
   },
   {
-    "word": "faucet.",
-    "start": 79.96,
-    "end": 80.3,
-    "probability": 0.9912
+    "end": 81.5,
+    "probability": 0.98779296875,
+    "start": 81.16,
+    "word": "machine."
   },
   {
-    "word": "Home",
-    "start": 81.12,
-    "end": 81.26,
-    "probability": 0.853
+    "end": 82.28,
+    "probability": 0.9833984375,
+    "start": 82.22,
+    "word": "Cold"
   },
   {
-    "word": "soda",
-    "start": 81.26,
-    "end": 81.48,
-    "probability": 0.8975
-  },
-  {
-    "word": "machine.",
-    "start": 81.48,
-    "end": 81.72,
-    "probability": 0.9819
-  },
-  {
-    "word": "Cold",
-    "start": 82.58,
     "end": 82.6,
-    "probability": 0.978
+    "probability": 0.97314453125,
+    "start": 82.28,
+    "word": "soda"
   },
   {
-    "word": "soda.",
+    "end": 83.18,
+    "probability": 0.72998046875,
     "start": 82.6,
-    "end": 82.84,
-    "probability": 0.9902
+    "word": "on"
   },
   {
-    "word": "On",
-    "start": 83.54,
-    "end": 83.54,
-    "probability": 0.8745
-  },
-  {
-    "word": "tap.",
-    "start": 83.54,
-    "end": 83.68,
-    "probability": 0.9404
-  },
-  {
-    "word": "up.",
-    "start": 83.68,
-    "end": 83.84,
-    "probability": 0.0796
+    "end": 83.38,
+    "probability": 0.9677734375,
+    "start": 83.18,
+    "word": "tap."
   }
 ]

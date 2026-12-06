@@ -48,10 +48,10 @@ moving bubbles to the beverage photographs, timed type and the sound master.
 
 ## Sound
 
-`narration.json` contains the script and recording direction.
-`audio/narration.wav` is a connected Charon performance, placed at 0.55 seconds.
-`narration-words.json` contains its word alignment. A contextual pickup supplies
-the car and kitchen clauses. The edit preserves recorded word speed.
+`narration.json` contains the script and ElevenLabs `eleven_v4` (`Roger - Calm,
+Clear and Neutral`) recording direction. `audio/narration.wav` is a connected
+48 kHz mono performance decoded from `mp3_44100_192`, and `narration-words.json`
+contains its Whisper word alignment. The edit preserves recorded word speed.
 
 [`hsm-marketing studio-audio`](../../../../tools/hsm/marketing/src/film/sound.rs) supplies
 an original repeating routine motif, an open harmony at the
@@ -59,7 +59,7 @@ reveal, pictured case contacts, fine carbonation and the close pour.
 `story.json` records source contact frames; the delivered `audio-plan.json`
 records the resulting sound clock. Water follows the established flow, then close fizz takes over at
 the sensory macro. The final master is stereo 48 kHz, with English WebVTT and
-SRT captions. The final spoken line ends at 32.952 seconds; the invitation and
+SRT captions. The final spoken line ends at 33.012 seconds; the invitation and
 musical decay complete the 860-frame edit.
 
 ## Timing and typography
@@ -81,13 +81,10 @@ holds preserve the can motion and contact poses; extended product shots use the
 source cadence. `hsm-marketing studio-finish` maps repeat type through the same
 holds. The sound contacts follow the resulting picture frames.
 
-The voice uses `audio/narration.wav` with added sentence-gap space and a
-contextual Charon pickup for “Into the car” and “Into the kitchen.” The benefit
-pair retains the original recorded cadence. The pickup recording and direction
-are `audio/handling.wav` and `audio/handling.json`;
-selected passages and placements are in the edit manifest. The words retain
-their recorded speed. Captions follow the edited phrases, with separate cues
-for “Cold” and “Fully carbonated.”
+The voice uses `audio/narration.wav` placed onto shot beats via `phrase_targets`
+in `pacing-review.json`, slicing at quiet RMS valleys so words retain their
+recorded speed and natural cadence. Captions follow the placed phrases, with
+separate cues for “Cold.” and “Fully carbonated.”
 
 The routine score moves at 96 BPM. Its last harmony decays through the question
 pause and into the answer. The benefit holds leave the revealed product in

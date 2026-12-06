@@ -139,7 +139,7 @@
     }
   ],
   "publication_notes": {
-    "description_disclosure": "Engineering animation of the Home Soda Machine design under development. Fluid motion, bubble populations and thermal graphics are illustrative; they are not measurements of actual operating performance. Narration generated with Gemini voice.",
+    "description_disclosure": "Engineering animation of the Home Soda Machine design under development. Fluid motion, bubble populations and thermal graphics are illustrative; they are not measurements of actual operating performance. Narration generated with ElevenLabs Eleven v4 (Roger).",
     "onscreen_disclosure": "Engineering visualization \u00b7 flow illustrated",
     "source_documents": [
       "hardware/README.md",

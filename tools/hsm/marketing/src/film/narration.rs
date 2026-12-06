@@ -4,7 +4,7 @@ use crate::{Args, json, output, root, run, write};
 use anyhow::{Context, Result, ensure};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
-use std::{env, fs, os::unix::fs::PermissionsExt, path::PathBuf, process::Command};
+use std::{env, fs, os::unix::fs::PermissionsExt, path::{Path, PathBuf}, process::Command};
 
 fn base64(data: &str) -> Result<Vec<u8>> {
     let mut out = Vec::new();
@@ -38,6 +38,147 @@ fn lockbox(name: &str) -> Result<String> {
         Command::new(PathBuf::from(home).join(".local/bin/lockbox")).args(["get", name]),
     )?;
     Ok(String::from_utf8(found.stdout)?)
+}
+fn resolve_key(env_vars: &[&str], key_file: Option<PathBuf>, lockbox_name: &str) -> Result<String> {
+    let mut key = env_vars
+        .iter()
+        .find_map(|name| env::var(name).ok())
+        .map(Ok)
+        .unwrap_or_else(|| match key_file {
+            Some(file) => {
+                fs::read_to_string(&file).with_context(|| format!("read {}", file.display()))
+            }
+            None => lockbox(lockbox_name),
+        })?
+        .trim()
+        .to_owned();
+    if key.starts_with("export ") || env_vars.iter().any(|v| key.starts_with(&format!("{v}="))) {
+        key = key
+            .split_once('=')
+            .context("credential assignment")?
+            .1
+            .trim()
+            .trim_matches(['\'', '"'])
+            .into();
+    }
+    ensure!(!key.is_empty(), "configured local narration credential");
+    Ok(key)
+}
+fn record_elevenlabs(config: &Value, key: &str, source: &Path, out: &Path, film: &str) -> Result<()> {
+    let model = config["model"].as_str().unwrap_or("eleven_v4");
+    let voice_id = config["voice_id"]
+        .as_str()
+        .unwrap_or("1L0ubPimgT4w6tFx3EmH");
+    let voice_name = config["voice"]
+        .as_str()
+        .unwrap_or("Roger - Calm, Clear and Neutral");
+    let output_format = config["output_format"]
+        .as_str()
+        .unwrap_or("mp3_44100_192");
+    let segments: Vec<String> = if let Some(arr) = config["segments"].as_array() {
+        arr.iter()
+            .map(|v| Ok(v.as_str().context("narration segment string")?.to_owned()))
+            .collect::<Result<Vec<_>>>()?
+    } else {
+        let spoken = config["directed_text"]
+            .as_str()
+            .or_else(|| config["text"].as_str())
+            .context("narration script text")?;
+        vec![spoken.to_owned()]
+    };
+    ensure!(!segments.is_empty(), "at least one narration segment");
+
+    let scratch = crate::video::Scratch::new("film-narration-el", false)?;
+    let header = scratch.0.join("headers");
+    write(
+        &header,
+        format!("Content-Type: application/json\nAccept: audio/mpeg\nxi-api-key: {key}\n"),
+    )?;
+    fs::set_permissions(&header, fs::Permissions::from_mode(0o600))?;
+
+    let url = format!(
+        "https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format={output_format}"
+    );
+    let mut wav_parts: Vec<PathBuf> = Vec::new();
+    for (idx, seg_text) in segments.iter().enumerate() {
+        let mut body = json!({
+            "text": seg_text,
+            "model_id": model,
+        });
+        if let Some(vs) = config.get("voice_settings") {
+            body["voice_settings"] = vs.clone();
+        }
+        let req_path = scratch.0.join(format!("req-{idx}.json"));
+        let mp3_path = scratch.0.join(format!("seg-{idx}.mp3"));
+        let wav_path = scratch.0.join(format!("seg-{idx}.wav"));
+        write(&req_path, serde_json::to_vec(&body)?)?;
+        let resp = output(
+            Command::new("curl")
+                .args([
+                    "--silent",
+                    "--show-error",
+                    "--fail-with-body",
+                    "--max-time",
+                    "300",
+                    "--header",
+                ])
+                .arg(format!("@{}", header.display()))
+                .arg("--data-binary")
+                .arg(format!("@{}", req_path.display()))
+                .arg(&url),
+        )?;
+        ensure!(resp.stdout.len() > 1024, "ElevenLabs returned empty audio");
+        write(&mp3_path, &resp.stdout)?;
+        // Decode 192 kbps 44.1 kHz MP3 cleanly to 48 kHz mono 24-bit WAV (or 16-bit for studio).
+        let codec = if film == "studio" { "pcm_s16le" } else { "pcm_s24le" };
+        run(Command::new("ffmpeg")
+            .args(["-v", "error", "-y", "-i"])
+            .arg(&mp3_path)
+            .args(["-ar", "48000", "-ac", "1", "-c:a", codec])
+            .arg(&wav_path))?;
+        wav_parts.push(wav_path);
+    }
+
+    if wav_parts.len() == 1 {
+        fs::copy(&wav_parts[0], source)?;
+    } else {
+        // Concatenate segments with a clean 0.35s breath pause between acts.
+        let mut combined: Vec<f64> = Vec::new();
+        let pause_len = (0.35 * 48000_f64).round() as usize;
+        for (idx, part) in wav_parts.iter().enumerate() {
+            let mut seg = sound::read_mono(part, 48000)?;
+            sound::taper(&mut seg, 0.004, 0.012, 48000);
+            if idx > 0 {
+                combined.resize(combined.len() + pause_len, 0.0);
+            }
+            combined.extend_from_slice(&seg);
+        }
+        sound::wav_mono(source, &combined, 48000)?;
+    }
+
+    let generated = output(Command::new("date").args(["-u", "+%Y-%m-%dT%H:%M:%SZ"]))?;
+    write(
+        out.join("provenance.json"),
+        serde_json::to_vec_pretty(&json!({
+            "service": "ElevenLabs",
+            "model": model,
+            "voice": voice_name,
+            "voice_id": voice_id,
+            "output_format": output_format,
+            "segments": segments.len(),
+            "generated_at": String::from_utf8(generated.stdout)?.trim(),
+            "script_sha256": format!("{:x}", Sha256::digest(config["text"].as_str().unwrap())),
+            "source_sha256": sound::hash(source)?,
+        }))?,
+    )?;
+    if film != "studio" {
+        run(Command::new("ffmpeg")
+            .args(["-v", "error", "-y", "-i"])
+            .arg(source)
+            .args(["-ar", "48000", "-ac", "1", "-c:a", "pcm_s24le"])
+            .arg(out.join("narration.wav")))?;
+    }
+    Ok(())
 }
 pub fn main(mut args: Args) -> Result<()> {
     let film = args.take(&["--film"]).unwrap_or_else(|| "explainer".into());
@@ -77,87 +218,71 @@ pub fn main(mut args: Args) -> Result<()> {
         });
     if !align_only {
         let key_file = args.take(&["--key-file"]).map(PathBuf::from);
-        let mut key = match env::var("GEMINI_API_KEY").or_else(|_| env::var("GOOGLE_API_KEY")) {
-            Ok(key) => key,
-            Err(_) => match key_file {
-                Some(file) => fs::read_to_string(&file)
-                    .with_context(|| format!("read {}", file.display()))?,
-                None => lockbox("gemini")?,
-            },
-        }
-        .trim()
-        .to_owned();
-        if key.starts_with("export ")
-            || key.starts_with("GEMINI_API_KEY=")
-            || key.starts_with("GOOGLE_API_KEY=")
-        {
-            key = key
-                .split_once('=')
-                .context("credential assignment")?
-                .1
-                .trim()
-                .trim_matches(['\'', '"'])
-                .into();
-        }
-        ensure!(!key.is_empty(), "configured local narration credential");
-        let scratch = crate::video::Scratch::new("film-narration", false)?;
-        let header = scratch.0.join("headers");
-        write(
-            &header,
-            format!("Content-Type: application/json\nx-goog-api-key: {key}\n"),
-        )?;
-        fs::set_permissions(&header, fs::Permissions::from_mode(0o600))?;
-        let request = scratch.0.join("request.json");
-        write(
-            &request,
-            serde_json::to_vec(
-                &json!({"model":config["model"],"input":[{"type":"user_input","content":[{"type":"text","text":config["text"],"annotations":[{"type":"speech_metadata","style":config["style"]}]}]}],"response_format":{"type":"audio","mime_type":"audio/wav","sample_rate":24000},"generation_config":{"speech_config":[{"voice":config["voice"]}]}}),
-            )?,
-        )?;
-        let response = output(
-            Command::new("curl")
-                .args([
-                    "--silent",
-                    "--show-error",
-                    "--fail-with-body",
-                    "--max-time",
-                    "600",
-                    "--header",
-                ])
-                .arg(format!("@{}", header.display()))
-                .arg("--data-binary")
-                .arg(format!("@{}", request.display()))
-                .arg("https://generativelanguage.googleapis.com/v1beta/interactions"),
-        )?;
-        let result: Value = serde_json::from_slice(&response.stdout)?;
-        let blocks: Vec<_> = result["steps"]
-            .as_array()
-            .context("narration response steps")?
-            .iter()
-            .filter(|s| s["type"] == "model_output")
-            .flat_map(|s| s["content"].as_array().into_iter().flatten())
-            .filter(|b| b["type"] == "audio")
-            .collect();
-        let block = blocks.last().context("service audio output")?;
-        let recording = base64(block["data"].as_str().context("encoded service audio")?)?;
-        ensure!(
-            recording.starts_with(b"RIFF"),
-            "service returns requested WAV audio"
-        );
-        write(&source, &recording)?;
-        let generated = output(Command::new("date").args(["-u", "+%Y-%m-%dT%H:%M:%SZ"]))?;
-        write(
-            out.join("provenance.json"),
-            serde_json::to_vec_pretty(
-                &json!({"service":"Google Gemini Interactions API","model":config["model"],"voice":config["voice"],"generated_at":String::from_utf8(generated.stdout)?.trim(),"script_sha256":format!("{:x}",Sha256::digest(config["text"].as_str().unwrap())),"source_sha256":sound::hash(&source)?}),
-            )?,
-        )?;
-        if film != "studio" {
-            run(Command::new("ffmpeg")
-                .args(["-v", "error", "-y", "-i"])
-                .arg(&source)
-                .args(["-ar", "48000", "-ac", "1", "-c:a", "pcm_s24le"])
-                .arg(out.join("narration.wav")))?;
+        let service = config["service"].as_str().unwrap_or("gemini");
+        if service.eq_ignore_ascii_case("elevenlabs") {
+            let key = resolve_key(&["ELEVENLABS_API_KEY"], key_file, "elevenlabs")?;
+            record_elevenlabs(&config, &key, &source, &out, &film)?;
+        } else {
+            let key = resolve_key(&["GEMINI_API_KEY", "GOOGLE_API_KEY"], key_file, "gemini")?;
+            let scratch = crate::video::Scratch::new("film-narration", false)?;
+            let header = scratch.0.join("headers");
+            write(
+                &header,
+                format!("Content-Type: application/json\nx-goog-api-key: {key}\n"),
+            )?;
+            fs::set_permissions(&header, fs::Permissions::from_mode(0o600))?;
+            let request = scratch.0.join("request.json");
+            write(
+                &request,
+                serde_json::to_vec(
+                    &json!({"model":config["model"],"input":[{"type":"user_input","content":[{"type":"text","text":config["text"],"annotations":[{"type":"speech_metadata","style":config["style"]}]}]}],"response_format":{"type":"audio","mime_type":"audio/wav","sample_rate":24000},"generation_config":{"speech_config":[{"voice":config["voice"]}]}}),
+                )?,
+            )?;
+            let response = output(
+                Command::new("curl")
+                    .args([
+                        "--silent",
+                        "--show-error",
+                        "--fail-with-body",
+                        "--max-time",
+                        "600",
+                        "--header",
+                    ])
+                    .arg(format!("@{}", header.display()))
+                    .arg("--data-binary")
+                    .arg(format!("@{}", request.display()))
+                    .arg("https://generativelanguage.googleapis.com/v1beta/interactions"),
+            )?;
+            let result: Value = serde_json::from_slice(&response.stdout)?;
+            let blocks: Vec<_> = result["steps"]
+                .as_array()
+                .context("narration response steps")?
+                .iter()
+                .filter(|s| s["type"] == "model_output")
+                .flat_map(|s| s["content"].as_array().into_iter().flatten())
+                .filter(|b| b["type"] == "audio")
+                .collect();
+            let block = blocks.last().context("service audio output")?;
+            let recording = base64(block["data"].as_str().context("encoded service audio")?)?;
+            ensure!(
+                recording.starts_with(b"RIFF"),
+                "service returns requested WAV audio"
+            );
+            write(&source, &recording)?;
+            let generated = output(Command::new("date").args(["-u", "+%Y-%m-%dT%H:%M:%SZ"]))?;
+            write(
+                out.join("provenance.json"),
+                serde_json::to_vec_pretty(
+                    &json!({"service":"Google Gemini Interactions API","model":config["model"],"voice":config["voice"],"generated_at":String::from_utf8(generated.stdout)?.trim(),"script_sha256":format!("{:x}",Sha256::digest(config["text"].as_str().unwrap())),"source_sha256":sound::hash(&source)?}),
+                )?,
+            )?;
+            if film != "studio" {
+                run(Command::new("ffmpeg")
+                    .args(["-v", "error", "-y", "-i"])
+                    .arg(&source)
+                    .args(["-ar", "48000", "-ac", "1", "-c:a", "pcm_s24le"])
+                    .arg(out.join("narration.wav")))?;
+            }
         }
     }
     if !no_align {
@@ -183,8 +308,6 @@ pub fn main(mut args: Args) -> Result<()> {
                     "False",
                     "--temperature",
                     "0",
-                    "--initial-prompt",
-                    config["text"].as_str().context("script")?,
                     "--output-format",
                     "json",
                     "--output-name",

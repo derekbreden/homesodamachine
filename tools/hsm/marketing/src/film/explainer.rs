@@ -156,77 +156,162 @@ pub fn edit(mut args: Args) -> Result<()> {
     let source = audio.join("narration-source.wav");
     let rate = sound::sample_rate(&source)?;
     let samples = sound::read_mono(&source, rate)?;
-    let mut inserts = vec![json!({"source_at":0.,"added":1.25,"purpose":"opening handle"})];
-    for (phrase, seconds) in [
-        (3, 1.40),
-        (8, 1.60),
-        (13, 1.55),
-        (17, 1.25),
-        (23, 1.50),
-        (24, 0.55),
-        (26, 1.25),
-        (28, 1.65),
-        (30, 0.55),
-        (32, 0.70),
-        (33, 1.30),
-        (34, 0.70),
-        (37, 1.05),
-    ] {
-        let a = captions[phrase]["spoken_end"].as_f64().unwrap() + 0.065;
-        let b = captions[phrase + 1]["start"].as_f64().unwrap() - 0.065;
-        let half = (rate as f64 * 0.008).round() as usize;
-        let start = (a * rate as f64).round().max(0.) as usize;
-        let end = (b * rate as f64).round().max(0.) as usize;
-        let step = ((rate as f64 * 0.005).round() as usize).max(1);
-        let cut = if start < end {
-            (start..end)
-                .step_by(step)
-                .min_by(|&a, &b| {
-                    let energy = |x: usize| {
-                        let values =
-                            &samples[x.saturating_sub(half)..(x + half).min(samples.len())];
-                        values.iter().map(|v| v.abs()).sum::<f64>() / values.len().max(1) as f64
-                    };
-                    energy(a).total_cmp(&energy(b))
-                })
-                .unwrap()
-        } else {
-            ((a + b) / 2. * rate as f64).round() as usize
-        };
-        inserts.push(json!({"source_at":round(cut as f64/rate as f64,6),"added":seconds,"after_caption":phrase,"after_text":captions[phrase]["text"],"purpose":"picture breath"}));
+    let fps = story["format"]["fps"].as_f64().unwrap();
+    let target_dur = story["target_duration_seconds"]
+        .as_f64()
+        .unwrap_or(102.033333);
+    let total_frames = (target_dur * fps).round() as usize;
+    let duration = total_frames as f64 / fps;
+    let total_samples = (duration * rate as f64).round() as usize;
+
+    // Resolve each scene's caption range & target window from story.json.
+    let story_scenes = story["scenes"].as_array().context("story scenes")?;
+    let mut scene_defs: Vec<(String, usize, usize, f64, f64)> = Vec::new();
+    for scene in story_scenes {
+        let id = scene["id"].as_str().context("scene id")?.to_owned();
+        let first = captions
+            .iter()
+            .position(|c| c["text"].as_str() == scene["narration_start"].as_str())
+            .with_context(|| format!("scene {id} opening caption"))?;
+        let last = captions
+            .iter()
+            .position(|c| c["text"].as_str() == scene["narration_end"].as_str())
+            .with_context(|| format!("scene {id} closing caption"))?;
+        let t0 = scene["target_start"].as_f64().context("target_start")?;
+        let t1 = scene["target_end"].as_f64().context("target_end")?;
+        scene_defs.push((id, first, last, t0, t1));
     }
-    inserts.push(json!({"source_at":samples.len() as f64/rate as f64,"added":1.40,"purpose":"closing handle"}));
-    let mut edited = Vec::new();
-    let mut cursor = 0;
-    let mut added = 0.;
-    for item in &mut inserts {
-        let frame = (item["source_at"].as_f64().unwrap() * rate as f64).round() as usize;
-        edited.extend_from_slice(&samples[cursor..frame]);
-        edited.resize(
-            edited.len() + (item["added"].as_f64().unwrap() * rate as f64).round() as usize,
-            0.,
-        );
-        item["edited_at"] = json!(round(item["source_at"].as_f64().unwrap() + added, 6));
-        added += item["added"].as_f64().unwrap();
-        cursor = frame;
-    }
-    edited.extend_from_slice(&samples[cursor..]);
-    let duration = edited.len() as f64 / rate as f64;
-    let shift = |t: f64| {
-        round(
-            t + inserts
-                .iter()
-                .filter(|p| p["source_at"].as_f64().unwrap() <= t + 1e-8)
-                .map(|p| p["added"].as_f64().unwrap())
-                .sum::<f64>(),
-            3,
-        )
+
+    // Find safe RMS-silence cut points between scenes (never clipping a trailing syllable).
+    let find_cut = |end_s: f64, next_s: f64| -> usize {
+        let win = ((rate as f64 * 0.012).round() as usize).max(1);
+        let step = ((rate as f64 * 0.003).round() as usize).max(1);
+        let loc_lo = ((end_s - 0.15).max(0.) * rate as f64).round() as usize;
+        let loc_hi = (((next_s + 0.05) * rate as f64).round() as usize).min(samples.len());
+        let loc_peak = samples[loc_lo.min(samples.len())..loc_hi]
+            .iter()
+            .fold(1e-9_f64, |acc, &v| acc.max(v.abs()));
+        let quiet_thresh = loc_peak * 10_f64.powf(-34. / 20.);
+        let mut p = (end_s * rate as f64).round().max(0.) as usize;
+        let lim = (((next_s - 0.025) * rate as f64).round().max(0.) as usize)
+            .min(samples.len().saturating_sub(win));
+        while p < lim {
+            let rms = (samples[p..p + win].iter().map(|v| v * v).sum::<f64>() / win as f64).sqrt();
+            if rms < quiet_thresh {
+                break;
+            }
+            p += step;
+        }
+        let search_lo = p.min(lim);
+        let search_hi = lim;
+        if search_lo + win >= search_hi {
+            return search_lo.min(samples.len());
+        }
+        (search_lo..search_hi)
+            .step_by(step)
+            .min_by(|&a, &b| {
+                let e = |x: usize| {
+                    samples[x..(x + win).min(samples.len())]
+                        .iter()
+                        .map(|v| v * v)
+                        .sum::<f64>()
+                };
+                e(a).total_cmp(&e(b))
+            })
+            .unwrap_or(search_lo)
+            + win / 2
     };
+
+    let mut cut_bounds: Vec<usize> = Vec::with_capacity(scene_defs.len() + 1);
+    let first_start = captions[scene_defs[0].1]["start"].as_f64().unwrap();
+    cut_bounds.push(((first_start - 0.22).max(0.) * rate as f64).round() as usize);
+    for i in 0..scene_defs.len() - 1 {
+        let end_s = captions[scene_defs[i].2]["spoken_end"].as_f64().unwrap();
+        let next_s = captions[scene_defs[i + 1].1]["start"].as_f64().unwrap();
+        cut_bounds.push(find_cut(end_s, next_s));
+    }
+    let last_end = captions[scene_defs.last().unwrap().2]["spoken_end"].as_f64().unwrap();
+    cut_bounds.push((((last_end + 0.55) * rate as f64).round() as usize).min(samples.len()));
+
+    // Place every scene's untouched natural audio strictly inside its story.json [target_start, target_end].
+    let mut edited = vec![0_f64; total_samples];
+    let mut scene_shifts: Vec<(usize, usize, f64)> = Vec::new(); // (first_cap, last_cap, offset_sec)
+    let mut inserts: Vec<serde_json::Value> = Vec::new();
+    let mut scenes = Vec::new();
+    let mut prev_end_sec = 0_f64;
+
+    for (idx, (id, first_c, last_c, t0, t1)) in scene_defs.iter().enumerate() {
+        let c0 = cut_bounds[idx];
+        let c1 = cut_bounds[idx + 1].max(c0);
+        let mut seg = samples[c0..c1].to_vec();
+        // Trim only silent padding below -52 dB at edges, preserving 45ms lead-in and 120ms tail!
+        let peak = seg.iter().fold(1e-9_f64, |acc, &v| acc.max(v.abs()));
+        let th_s = peak * 10_f64.powf(-50. / 20.);
+        let th_e = peak * 10_f64.powf(-56. / 20.);
+        let first_nz = seg.iter().position(|v| v.abs() > th_s).unwrap_or(0);
+        let last_nz = seg
+            .iter()
+            .rposition(|v| v.abs() > th_e)
+            .unwrap_or(seg.len().saturating_sub(1));
+        let trim_s = first_nz.saturating_sub((0.045 * rate as f64).round() as usize);
+        let trim_e = (last_nz + (0.120 * rate as f64).round() as usize).min(seg.len());
+        let src_start = (c0 + trim_s) as f64 / rate as f64;
+        seg = seg[trim_s..trim_e].to_vec();
+        sound::taper(&mut seg, 0.012, 0.028, rate);
+
+        let seg_dur = seg.len() as f64 / rate as f64;
+        let first_word_src = captions[*first_c]["start"].as_f64().unwrap();
+        let word_offset = (first_word_src - src_start).max(0.);
+        let win_dur = *t1 - *t0;
+        // Center naturally inside the scene window (around +1.05s from scene start, matching scene.js cadence).
+        let ideal_word_start = (*t0 + ((win_dur - seg_dur).max(0.5) * 0.48).clamp(0.45, 1.35))
+            .min(*t1 - 0.35 - (seg_dur - word_offset).max(0.1));
+        let mut clip_start = (ideal_word_start - word_offset).max(*t0 + 0.18);
+        if clip_start + seg_dur > *t1 - 0.12 {
+            clip_start = (*t1 - 0.12 - seg_dur).max(*t0 + 0.10);
+        }
+        if idx > 0 && clip_start < prev_end_sec + 0.08 {
+            clip_start = prev_end_sec + 0.08;
+        }
+        let dst_idx = (clip_start * rate as f64).round() as usize;
+        let copy_len = seg.len().min(edited.len().saturating_sub(dst_idx));
+        for k in 0..copy_len {
+            edited[dst_idx + k] += seg[k];
+        }
+        let shift_sec = clip_start - src_start;
+        scene_shifts.push((*first_c, *last_c, shift_sec));
+        let placed_end = (dst_idx + copy_len) as f64 / rate as f64;
+        prev_end_sec = placed_end;
+        let voice_start = round(first_word_src + shift_sec, 3);
+        let voice_end = round(captions[*last_c]["spoken_end"].as_f64().unwrap() + shift_sec, 3);
+        inserts.push(json!({
+            "scene": id,
+            "source_start": round(src_start, 4),
+            "source_end": round(src_start + seg_dur, 4),
+            "edited_start": round(clip_start, 4),
+            "edited_end": round(placed_end, 4),
+            "purpose": "scene-locked natural placement"
+        }));
+        scenes.push(json!({
+            "id": id,
+            "caption_range": [first_c, last_c],
+            "voice_start": voice_start,
+            "voice_end": voice_end,
+            "start": *t0,
+            "end": if idx + 1 == scene_defs.len() { duration } else { *t1 }
+        }));
+    }
+
     let mut edited_captions = Vec::new();
     let mut caps = Vec::new();
-    for c in captions {
-        let start = shift(c["start"].as_f64().unwrap());
-        let end = shift(c["spoken_end"].as_f64().unwrap());
+    for (ci, c) in captions.iter().enumerate() {
+        let (_, _, shift_sec) = scene_shifts
+            .iter()
+            .find(|(a, b, _)| ci >= *a && ci <= *b)
+            .copied()
+            .unwrap_or((0, 0, 0.));
+        let start = round(c["start"].as_f64().unwrap() + shift_sec, 3);
+        let end = round(c["spoken_end"].as_f64().unwrap() + shift_sec, 3);
         caps.push(Caption {
             start,
             spoken_end: end,
@@ -247,35 +332,27 @@ pub fn edit(mut args: Args) -> Result<()> {
         .map(str::to_owned)
         .collect();
     let mapping = match_words(&expected, &words)?;
-    let canonical:Vec<_>=expected.iter().zip(mapping).map(|(word,(lo,hi))|json!({"word":word,"start":shift(words[lo].start),"end":shift(words[hi].end)})).collect();
-    let mut scenes = Vec::new();
-    for scene in story["scenes"].as_array().unwrap() {
-        let first = caps
-            .iter()
-            .position(|c| c.text == scene["narration_start"])
-            .context("scene opening caption")?;
-        let last = caps
-            .iter()
-            .position(|c| c.text == scene["narration_end"])
-            .context("scene closing caption")?;
-        scenes.push(json!({"id":scene["id"],"caption_range":[first,last],"voice_start":caps[first].start,"voice_end":caps[last].spoken_end}));
-    }
-    let fps = story["format"]["fps"].as_f64().unwrap();
-    scenes[0]["start"] = json!(0.);
-    for i in 1..scenes.len() {
-        let at = round(
-            ((scenes[i - 1]["voice_end"].as_f64().unwrap()
-                + scenes[i]["voice_start"].as_f64().unwrap())
-                / 2.
-                * fps)
-                .round()
-                / fps,
-            6,
-        );
-        scenes[i]["start"] = json!(at);
-        scenes[i - 1]["end"] = json!(at);
-    }
-    scenes.last_mut().unwrap()["end"] = json!(duration);
+    // Map each word using the shift of the caption covering it.
+    let word_shift = |t: f64| -> f64 {
+        for (ci, c) in captions.iter().enumerate() {
+            if t <= c["spoken_end"].as_f64().unwrap() + 0.12 {
+                if let Some((_, _, sh)) = scene_shifts.iter().find(|(a, b, _)| ci >= *a && ci <= *b)
+                {
+                    return *sh;
+                }
+            }
+        }
+        scene_shifts.last().map_or(0., |x| x.2)
+    };
+    let canonical: Vec<_> = expected
+        .iter()
+        .zip(mapping)
+        .map(|(word, (lo, hi))| {
+            let sh = word_shift(words[lo].start);
+            json!({"word":word,"start":round(words[lo].start + sh, 3),"end":round(words[hi].end + sh, 3)})
+        })
+        .collect();
+    let added = round(duration - (samples.len() as f64 / rate as f64), 3);
     let raw = out.join("voice-edit-source.wav");
     sound::wav_mono(&raw, &edited, rate)?;
     let final_path = out.join("voice-master.wav");
@@ -284,7 +361,7 @@ pub fn edit(mut args: Args) -> Result<()> {
         .arg(&raw)
         .args([
             "-af",
-            "highpass=f=65,loudnorm=I=-17:TP=-2:LRA=8",
+            "highpass=f=68:poles=2,equalizer=f=165:t=q:w=0.9:g=1.0,equalizer=f=340:t=q:w=1.4:g=-1.2,equalizer=f=5200:t=q:w=1.0:g=0.9,equalizer=f=7300:t=q:w=2.4:g=-1.5,loudnorm=I=-17:TP=-2:LRA=8",
             "-ar",
             "48000",
             "-ac",

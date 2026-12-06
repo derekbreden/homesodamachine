@@ -9,7 +9,7 @@ faucet gives the next glass a different ending.
 
 The film is a product visualization. The integrated appliance is in development.
 The faucet uses current CAD; the drink imagery is illustrative. The script keeps
-connected narration with a contextual handling pickup, an original score and
+connected ElevenLabs Eleven v4 (Roger) narration, an original score and
 synchronized case contacts, pouring and carbonation.
 
 ## Source and rendering

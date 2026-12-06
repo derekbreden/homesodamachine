@@ -101,6 +101,13 @@ pub struct Pickup {
     pub phrases: Vec<PickupPhrase>,
 }
 #[derive(Deserialize, Serialize, Clone)]
+pub struct PhraseTarget {
+    pub phrase_index: usize,
+    pub start: f64,
+    #[serde(default)]
+    pub keep_breath: bool,
+}
+#[derive(Deserialize, Serialize, Clone)]
 pub struct Onset {
     pub text: String,
     pub source_time: f64,
@@ -127,6 +134,8 @@ pub struct Story {
     pub caption_source_onsets: Vec<Onset>,
     #[serde(default)]
     pub separate_benefit_captions: bool,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub phrase_targets: Vec<PhraseTarget>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
@@ -147,6 +156,8 @@ struct Edit {
     caption_source_onsets: Vec<Onset>,
     #[serde(default)]
     separate_benefit_captions: bool,
+    #[serde(default)]
+    phrase_targets: Vec<PhraseTarget>,
 }
 impl Story {
     pub fn read(timing: Option<&Path>) -> Result<Self> {
@@ -227,6 +238,7 @@ impl Story {
         story.narration_pickup = edit.narration_pickup;
         story.caption_source_onsets = edit.caption_source_onsets;
         story.separate_benefit_captions = edit.separate_benefit_captions;
+        story.phrase_targets = edit.phrase_targets;
         Ok(story)
     }
     pub fn shot(&self, id: &str) -> Result<&Shot> {

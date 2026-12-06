@@ -2,19 +2,20 @@
 
 The delivery master is `mix-master.wav`: 102.033333 seconds, stereo 48 kHz,
 24-bit PCM. Its measured integrated loudness is −16.00 LUFS, true peak
-−2.61 dBTP and loudness range 5.8 LU. Two-pass normalization remains linear.
+−3.25 dBTP and loudness range 5.4 LU.
 
-`narration-source.wav` is the original connected Gemini Charon performance,
-generated with `gemini-3.8-flash-tts`. `provenance.json` records its model,
-generation time, script hash and recording hash. The request uses Google's
-[Interactions TTS API](https://ai.google.dev/gemini-api/docs/speech-generation).
-Credentials come from the local environment or the harness `lockbox` keychain
-store; they are absent from production data.
+`narration-source.wav` is the connected ElevenLabs `eleven_v4` (`Roger - Calm,
+Clear and Neutral`) performance, recorded at `mp3_44100_192` and decoded to
+48 kHz mono WAV. `provenance.json` records its service, model, voice ID,
+generation time, script hash and recording hash. Credentials come from
+`ELEVENLABS_API_KEY` or the harness `lockbox` keychain store; they are absent
+from production data.
 
-The voice edit preserves recorded word speed. `edit-plan.json` records 17.700
-seconds of opening/closing handles and inserted picture breaths at quiet phrase
-gaps. `voice-master.wav` is the resulting 48 kHz mono voice, with a 65 Hz high-pass
-and foreground voice normalization. The last spoken word ends at 99.980 seconds.
+The voice edit preserves recorded word speed. `edit-plan.json` records 18.243
+seconds of opening/closing handles and scene-locked picture breaths at quiet
+phrase gaps. `voice-master.wav` is the resulting 48 kHz mono voice, with subtle
+vocal EQ and foreground voice normalization. The last spoken word ends at
+100.310 seconds.
 
 `score-stem.wav` is an original procedural ambient composition with slow open
 voicings and a sparse glass-like figure. `effects-stem.wav` supplies restrained
@@ -40,7 +41,8 @@ tools/run -- hsm-marketing explainer-audio
 
 `tools/run -- hsm-marketing film-narration --film explainer --align-only`
 regenerates raw word and phrase timing from the retained recording with the
-installed MLX Whisper model. Omitting `--align-only` requests a new Gemini performance.
+installed MLX Whisper model. Omitting `--align-only` requests a new performance
+from the service configured in `narration.json`.
 
 `audio-report.json` records the stereo master measurements, hashes, sound clock,
 stems and original composition parameters. `audio-review.txt` records an

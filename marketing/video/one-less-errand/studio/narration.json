@@ -1,7 +1,10 @@
 {
-  "model": "gemini-3.8-flash-tts",
-  "voice": "Charon",
-  "style": "An intimate, warm American voice telling a short everyday story to a friend. Keep the connected natural delivery and relaxed precision of a good conversation, about 150–160 words per minute within phrases. Give Somehow a little dry bemusement. Let the case-in-the-cart and into-the-car sequence accumulate with a clear easy rhythm. Another trip. And another. And another. is the familiar loop: lightly weary and knowing, never exasperated or theatrical. The question genuinely opens a different possibility. Take a small thoughtful breath, then let Cold. Fully carbonated. Straight from your faucet. feel like quiet relief and appetite. The final wish is satisfied, with a small smile on One less errand. Perform one connected story, with natural phrase breaths and no long paragraph pauses. Do not slow down to fill screen time. Clean dry studio voice only, no music or effects.",
+  "service": "elevenlabs",
+  "model": "eleven_v4",
+  "voice": "Roger - Calm, Clear and Neutral",
+  "voice_id": "1L0ubPimgT4w6tFx3EmH",
+  "output_format": "mp3_44100_192",
+  "directed_text": "[warm, conversational] You wanted a glass of soda. [wryly amused] Somehow, that turned into a trip to the store. A case in the cart. Into the car. Into the kitchen. Onto a shelf. And when the cans are gone? [soft sigh] Another trip. And another. And another. [warm, thoughtful] What if the next glass was already waiting? Cold. Fully carbonated. Straight from your faucet. [warm, satisfied] The soda you wanted. Whenever you want it. [quiet smile] Home Soda Machine. One less errand.",
   "text": "You wanted a glass of soda. Somehow, that turned into a trip to the store. A case in the cart. Into the car. Into the kitchen. Onto a shelf. And when the cans are gone? Another trip. And another. And another. What if the next glass was already waiting? Cold. Fully carbonated. Straight from your faucet. The soda you wanted. Whenever you want it. Home Soda Machine. One less errand.",
   "caption_phrases": [
     "You wanted a glass of soda.",

@@ -1,266 +1,301 @@
 {
-  "duration": 29.791666666666668,
-  "fps": 24.0,
-  "audio_master": "out/mix-master.wav",
-  "captions_file": "out/film.vtt",
-  "tempo_bpm": 106.66666666666667,
-  "tonal_arc": "A small D-add-nine pluck identity becomes a recurring B-minor, G and A-suspended errand cell. The pulse ends before the reveal; open D-six/nine struck harmony answers, leaving space for the pour and fine fizz. A resolved D chord and A-to-D answer decay through the final readout.",
-  "narration_edits": [
-    {
-      "id": "connected-performance",
-      "source": "audio/narration.wav",
-      "source_start": 0,
-      "source_end": 26.72,
-      "start": 0.55,
-      "end": 27.27,
-      "first_word_at": 0.55,
-      "last_word_at": 26.91,
-      "text": "You wanted a glass of soda. Somehow, that turned into a trip to the store. A case in the cart. Into the car. Into the kitchen. Onto a shelf. And when the cans are gone? Another trip. And another. And another. What if the next glass was already waiting? Cold. Fully carbonated. Straight from your faucet. The soda you wanted. Whenever you want it. Home Soda Machine. One less errand.",
-      "editing": "One complete performance; no cuts, time stretching, or rearrangement.",
-      "source_sha256": "8c7daa12daf92cc934bed92af823b1c5557c465dd04dbb14ab3cc497a0604cc7"
-    }
-  ],
+  "bits_per_sample": 16,
   "captions": [
     {
+      "end": 1.85,
+      "spoken_end": 1.61,
       "start": 0.55,
-      "spoken_end": 1.83,
-      "text": "You wanted a glass of soda.",
-      "end": 2.07
+      "text": "You wanted a glass of soda."
     },
     {
-      "start": 2.63,
-      "spoken_end": 4.87,
-      "text": "Somehow, that turned into a trip to the store.",
-      "end": 5.11
+      "end": 5.483,
+      "spoken_end": 5.243,
+      "start": 2.963,
+      "text": "Somehow, that turned into a trip to the store."
     },
     {
-      "start": 5.55,
-      "spoken_end": 6.53,
-      "text": "A case in the cart.",
-      "end": 6.77
+      "end": 7.038,
+      "spoken_end": 6.668,
+      "start": 5.888,
+      "text": "A case in the cart."
     },
     {
-      "start": 6.99,
-      "spoken_end": 7.65,
-      "text": "Into the car.",
-      "end": 7.83
+      "end": 8.51,
+      "spoken_end": 8.0,
+      "start": 7.36,
+      "text": "Into the car."
     },
     {
-      "start": 7.91,
-      "spoken_end": 8.49,
-      "text": "Into the kitchen.",
-      "end": 8.71
+      "end": 10.005,
+      "spoken_end": 9.555,
+      "start": 8.855,
+      "text": "Into the kitchen."
     },
     {
-      "start": 8.79,
-      "spoken_end": 9.23,
-      "text": "Onto a shelf.",
-      "end": 9.65
+      "end": 11.497,
+      "spoken_end": 10.987,
+      "start": 10.347,
+      "text": "Onto a shelf."
     },
     {
-      "start": 9.73,
-      "spoken_end": 10.75,
-      "text": "And when the cans are gone?",
-      "end": 10.99
+      "end": 13.097,
+      "spoken_end": 12.857,
+      "start": 11.897,
+      "text": "And when the cans are gone?"
     },
     {
-      "start": 11.55,
-      "spoken_end": 12.03,
-      "text": "Another trip.",
-      "end": 12.55
+      "end": 14.897,
+      "spoken_end": 14.657,
+      "start": 13.717,
+      "text": "Another trip."
     },
     {
-      "start": 12.63,
-      "spoken_end": 13.17,
-      "text": "And another.",
-      "end": 13.35
+      "end": 16.18,
+      "spoken_end": 15.782,
+      "start": 15.182,
+      "text": "And another."
     },
     {
-      "start": 13.43,
-      "spoken_end": 14.01,
-      "text": "And another.",
-      "end": 14.58
+      "end": 17.41,
+      "spoken_end": 16.96,
+      "start": 16.26,
+      "text": "And another."
     },
     {
-      "start": 14.89,
-      "spoken_end": 16.81,
-      "text": "What if the next glass was already waiting?",
-      "end": 17.05
+      "end": 19.957,
+      "spoken_end": 19.717,
+      "start": 18.057,
+      "text": "What if the next glass was already waiting?"
     },
     {
-      "start": 17.77,
-      "spoken_end": 19.25,
-      "text": "Cold. Fully carbonated.",
-      "end": 19.49
+      "end": 22.133,
+      "spoken_end": 21.523,
+      "start": 21.403,
+      "text": "Cold."
     },
     {
-      "start": 19.69,
-      "spoken_end": 20.67,
-      "text": "Straight from your faucet.",
-      "end": 20.91
+      "end": 23.373,
+      "spoken_end": 23.133,
+      "start": 22.213,
+      "text": "Fully carbonated."
     },
     {
-      "start": 21.43,
-      "spoken_end": 22.23,
-      "text": "The soda you wanted.",
-      "end": 22.58
+      "end": 25.722,
+      "spoken_end": 25.482,
+      "start": 24.482,
+      "text": "Straight from your faucet."
     },
     {
-      "start": 22.93,
-      "spoken_end": 23.75,
-      "text": "Whenever you want it.",
-      "end": 24.08
+      "end": 27.882,
+      "spoken_end": 27.642,
+      "start": 26.722,
+      "text": "The soda you wanted."
     },
     {
-      "start": 24.67,
-      "spoken_end": 25.29,
-      "text": "Home Soda Machine.",
-      "end": 25.82
+      "end": 29.705,
+      "spoken_end": 29.255,
+      "start": 28.555,
+      "text": "Whenever you want it."
     },
     {
-      "start": 26.27,
-      "spoken_end": 26.91,
-      "text": "One less errand.",
-      "end": 27.42
+      "end": 31.862,
+      "spoken_end": 31.352,
+      "start": 30.712,
+      "text": "Home Soda Machine."
+    },
+    {
+      "end": 33.462,
+      "spoken_end": 33.012,
+      "start": 32.312,
+      "text": "One less errand."
     }
   ],
+  "channels": 2,
+  "duration_seconds": 35.833333333333336,
   "events": [
     {
-      "start": 0,
-      "end": 2.5,
-      "stem": "effects",
-      "description": "Immediate fine carbonation for the close beverage photograph; no ice or can-opening effect."
-    },
-    {
-      "start": 0,
-      "end": 2.5,
-      "stem": "score",
-      "description": "A small double-course plucked figure introduces the wish for a drink."
-    },
-    {
-      "start": 2.5,
-      "end": 17.5,
-      "stem": "score",
-      "description": "The same eight-note pluck cell repeats with gently accumulating bass and rim pulse; a 220 ms fade leads to a 200 ms tonal breath before the reveal."
-    },
-    {
-      "start": 6.291666666666667,
-      "end": 6.541667,
-      "stem": "effects",
+      "end": 6.875,
       "id": "case_cart",
       "kind": "case_contact",
-      "picture_frame": 151,
-      "gain": 0.042,
-      "pan": -0.06,
-      "description": "Dry weighted carton contact with enclosed can resonance."
+      "picture_frame": 159,
+      "start": 6.625
     },
     {
-      "start": 7.458333333333333,
-      "end": 7.733333,
-      "stem": "effects",
+      "end": 8.066666666666666,
       "id": "case_car",
       "kind": "case_contact",
-      "picture_frame": 179,
-      "gain": 0.039,
-      "pan": 0.02,
-      "description": "Dry weighted carton contact with enclosed can resonance."
+      "picture_frame": 187,
+      "start": 7.791666666666667
     },
     {
-      "start": 8.291666666666666,
-      "end": 8.591667,
-      "stem": "effects",
+      "end": 9.466666666666667,
       "id": "case_kitchen",
       "kind": "case_contact",
-      "picture_frame": 199,
-      "gain": 0.041,
-      "pan": 0.04,
-      "description": "Dry weighted carton contact with enclosed can resonance."
+      "picture_frame": 220,
+      "start": 9.166666666666666
     },
     {
-      "start": 9.166666666666666,
-      "end": 9.416667,
-      "stem": "effects",
+      "end": 10.958333333333334,
       "id": "case_shelf",
       "kind": "case_contact",
-      "picture_frame": 220,
-      "gain": 0.035,
-      "pan": 0.0,
-      "description": "Dry weighted carton contact with enclosed can resonance."
+      "picture_frame": 257,
+      "start": 10.708333333333334
     },
     {
-      "start": 11.75,
-      "end": 12.025,
-      "stem": "effects",
+      "end": 14.191666666666666,
       "id": "another_trip",
       "kind": "case_contact",
-      "picture_frame": 282,
-      "gain": 0.043,
-      "pan": -0.04,
-      "description": "Dry weighted carton contact with enclosed can resonance."
+      "picture_frame": 334,
+      "start": 13.916666666666666
     },
     {
-      "start": 12.958333333333334,
-      "end": 13.258333,
-      "stem": "effects",
+      "end": 15.758333333333335,
       "id": "and_another_1",
       "kind": "case_contact",
-      "picture_frame": 311,
-      "gain": 0.049,
-      "pan": 0.0,
-      "description": "Dry weighted carton contact with enclosed can resonance."
+      "picture_frame": 371,
+      "start": 15.458333333333334
     },
     {
-      "start": 13.833333333333334,
-      "end": 14.083333,
-      "stem": "effects",
+      "end": 16.833333333333332,
       "id": "and_another_2",
       "kind": "case_contact",
-      "picture_frame": 332,
-      "gain": 0.056,
-      "pan": 0.04,
-      "description": "Dry weighted carton contact with enclosed can resonance."
-    },
-    {
-      "start": 17.5,
-      "end": 19.583333333333332,
-      "stem": "score",
-      "description": "The expected repetition gives way to open D-six/nine struck harmony at the faucet reveal."
-    },
-    {
-      "start": 19.583333333333332,
-      "end": 21.208333333333332,
-      "stem": "effects",
-      "description": "Established stream begins exactly with the pour cut and stops at the sensory macro cut; no lever stop or click."
-    },
-    {
-      "start": 19.583333333333332,
-      "end": 21.208333333333332,
-      "stem": "score",
-      "description": "Thin, rounded harmony leaves the close water in the foreground."
-    },
-    {
-      "start": 21.208333333333332,
-      "end": 24.5,
-      "stem": "effects",
-      "description": "Close fine carbonation across the sensory macro, easing back into the finished-drink perspective at the serve cut."
-    },
-    {
-      "start": 21.208333333333332,
-      "end": 24.5,
-      "stem": "score",
-      "description": "Spacious struck harmony supports the intimate beverage macro."
-    },
-    {
-      "start": 24.5,
-      "end": 29.791666666666668,
-      "stem": "effects",
-      "description": "Continuous residual carbonation on the completed drink; no invented glass set-down or lever click."
-    },
-    {
-      "start": 24.5,
-      "end": 29.791666666666668,
-      "stem": "score",
-      "description": "The completed drink receives a resolved D chord and descending A-to-D answer, followed by a natural closing decay."
+      "picture_frame": 398,
+      "start": 16.583333333333332
     }
-  ]
+  ],
+  "levels": {
+    "input_i": "-17.12",
+    "input_lra": "4.00",
+    "input_thresh": "-28.94",
+    "input_tp": "-1.50",
+    "normalization_type": "dynamic",
+    "output_i": "-17.13",
+    "output_lra": "3.40",
+    "output_thresh": "-28.74",
+    "output_tp": "-1.51",
+    "target_offset": "0.13"
+  },
+  "master_sha256": "44255082a2f10cb68ebf26d5b3d855c7e7436516188e21f061e2f079fd8f4fc4",
+  "narration_edits": [
+    {
+      "last_word_at": 33.012,
+      "phrase_placements": [
+        {
+          "end": 2.168,
+          "phrase": "You wanted a glass of soda.",
+          "placed": 0.55,
+          "target": 0.55
+        },
+        {
+          "end": 5.489,
+          "phrase": "Somehow, that turned into a trip to the store.",
+          "placed": 2.963,
+          "target": 2.963
+        },
+        {
+          "end": 7.061,
+          "phrase": "A case in the cart.",
+          "placed": 5.888,
+          "target": 5.883
+        },
+        {
+          "end": 8.384,
+          "phrase": "Into the car.",
+          "placed": 7.36,
+          "target": 7.36
+        },
+        {
+          "end": 10.014,
+          "phrase": "Into the kitchen.",
+          "placed": 8.855,
+          "target": 8.855
+        },
+        {
+          "end": 11.365,
+          "phrase": "Onto a shelf.",
+          "placed": 10.347,
+          "target": 10.347
+        },
+        {
+          "end": 13.217,
+          "phrase": "And when the cans are gone?",
+          "placed": 11.897,
+          "target": 11.897
+        },
+        {
+          "end": 15.14,
+          "phrase": "Another trip.",
+          "placed": 13.717,
+          "target": 13.717
+        },
+        {
+          "end": 16.136,
+          "phrase": "And another.",
+          "placed": 15.182,
+          "target": 15.13
+        },
+        {
+          "end": 17.32,
+          "phrase": "And another.",
+          "placed": 16.26,
+          "target": 16.26
+        },
+        {
+          "end": 20.335,
+          "phrase": "What if the next glass was already waiting?",
+          "placed": 18.057,
+          "target": 18.057
+        },
+        {
+          "end": 21.865,
+          "phrase": "Cold.",
+          "placed": 21.403,
+          "target": 21.403
+        },
+        {
+          "end": 23.346,
+          "phrase": "Fully carbonated.",
+          "placed": 22.213,
+          "target": 22.213
+        },
+        {
+          "end": 25.92,
+          "phrase": "Straight from your faucet.",
+          "placed": 24.482,
+          "target": 24.482
+        },
+        {
+          "end": 27.891,
+          "phrase": "The soda you wanted.",
+          "placed": 26.722,
+          "target": 26.722
+        },
+        {
+          "end": 29.687,
+          "phrase": "Whenever you want it.",
+          "placed": 28.555,
+          "target": 28.555
+        },
+        {
+          "end": 31.733,
+          "phrase": "Home Soda Machine.",
+          "placed": 30.712,
+          "target": 30.712
+        },
+        {
+          "end": 33.252,
+          "phrase": "One less errand.",
+          "placed": 32.312,
+          "target": 32.312
+        }
+      ],
+      "recorded_word_speed_changed": false,
+      "source": "audio/narration.wav",
+      "source_sha256": "2e93ce646c775bffe4a1a0bede4ec71e8a4c8ef9722a63c71e402f96fe12b3a3",
+      "start": 0.55
+    }
+  ],
+  "picture_fps": 24.0,
+  "picture_frames": 860.0,
+  "sample_rate": 48000
 }

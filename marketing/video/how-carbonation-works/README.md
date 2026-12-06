@@ -26,15 +26,15 @@ The output directory contains matching English SRT and WebVTT captions.
 
 [story.json](story.json) defines the ten scenes. The final picture clock is
 [audio/timing.json](audio/timing.json): 3,061 frames, 102.033 seconds. The sound
-master uses Gemini Charon narration, an original ambient score, and original
-scene-following sound effects. The saved source performance and its service,
-model, script hash and recording hash are recorded in
-[audio/provenance.json](audio/provenance.json).
+master uses ElevenLabs Eleven v4 (`Roger - Calm, Clear and Neutral`) narration,
+an original ambient score, and original scene-following sound effects. The saved
+source performance and its service, model, script hash and recording hash are
+recorded in [audio/provenance.json](audio/provenance.json).
 
 The connected voice retains its recorded word speed. Editorial breaths and
 picture handles are defined in [audio/edit-plan.json](audio/edit-plan.json).
 [audio/audio-report.json](audio/audio-report.json) records the 48 kHz stereo
-24-bit mix at −16.00 LUFS, with −2.61 dBTP peak and linear final normalization.
+24-bit mix at −16.00 LUFS, with −3.25 dBTP peak and linear final normalization.
 The picture includes readable captions; the sidecars carry the same spoken text.
 
 `carbonator.js` evaluates fluid behavior at the CAD inlet and outlet datums
@@ -84,10 +84,11 @@ Open `http://127.0.0.1:8794/watch.html` for the finished movie, or
 `http://127.0.0.1:8794/studio.html?play` for the source picture. The source preview
 has no sound. `studio.html?t=47.2` selects an explicit picture time.
 
-To record a new Gemini performance, edit `narration.json` and run
+To record a new ElevenLabs performance, edit `narration.json` and run
 `tools/run -- hsm-marketing film-narration --film explainer`. It reads the
-Gemini key from `GEMINI_API_KEY` or the harness `lockbox`, records the source
-WAV, and aligns the words with local Whisper. Recording is separate from a normal render.
+ElevenLabs key from `ELEVENLABS_API_KEY` or the harness `lockbox`, records the
+source WAV, and aligns the words with local Whisper. Recording is separate from
+a normal render.
 The original WAV, script, alignment and audio recipes are sufficient to rebuild
 this film without another voice-generation request.
 

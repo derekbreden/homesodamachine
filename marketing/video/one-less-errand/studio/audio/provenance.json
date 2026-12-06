@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-12-06T04:00:27Z",
+  "model": "eleven_v4",
+  "output_format": "mp3_44100_192",
+  "script_sha256": "a1b527d49e861a5847ac0beb542d40f7126f115e5edef5e560d5d90b651a5f8b",
+  "segments": 1,
+  "service": "ElevenLabs",
+  "source_sha256": "2e93ce646c775bffe4a1a0bede4ec71e8a4c8ef9722a63c71e402f96fe12b3a3",
+  "voice": "Roger - Calm, Clear and Neutral",
+  "voice_id": "1L0ubPimgT4w6tFx3EmH"
+}
