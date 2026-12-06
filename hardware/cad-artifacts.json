@@ -279,7 +279,7 @@
     "hardware/printed-parts/cold-core/reservoir/reservoir-tube-grip.stl": "0b7af9247334655bb4129277ad30d1b92f6e9f029f69dcb98700615befcb0cfb",
     "hardware/printed-parts/cold-core/reservoir/reservoir.3mf": "cad1fd530e4eeaf668feae19a1dac79a6bb1e80072e45aaabbd323a4d002c49f",
     "hardware/printed-parts/collet-press/collet-press.step": "d8dff38e519a01885464430d031d5b0df35f3c368adde3e4b13464aa0b9da52b",
-    "hardware/printed-parts/collet-press/collet-press.step.mesh": "ac07ea11318e6256e475072327ea048773739d95e67a6a82c4bbd494f665f623",
+    "hardware/printed-parts/collet-press/collet-press.step.mesh": "6f4c7574897eeb59b10702edab97a0b0f51ba1e0a299cd921b7cbf348c73b36e",
     "hardware/printed-parts/collet-press/collet-press.stl": "c7844502e96123f02d6653b0a793f2dcd74964f7022f125d3b3929ebbd0c9141",
     "hardware/printed-parts/electronics/pcba-tray/pcba-assembly.step": "a2959a35d0327f54ab5a4181037bb43b6bbe6d4959be2c307188c1c1ed870e08",
     "hardware/printed-parts/electronics/pcba-tray/pcba-assembly.step.mesh": "226f10b48056513eb4ad56696b2990d1488bf8b5976305af699c63df25728386",
@@ -1145,7 +1145,7 @@
       "hardware/printed-parts/cold-core/reservoir/reservoir-tube-grip.stl": "0b7af9247334655bb4129277ad30d1b92f6e9f029f69dcb98700615befcb0cfb",
       "hardware/printed-parts/cold-core/reservoir/reservoir.3mf": "cad1fd530e4eeaf668feae19a1dac79a6bb1e80072e45aaabbd323a4d002c49f",
       "hardware/printed-parts/collet-press/collet-press.step": "d8dff38e519a01885464430d031d5b0df35f3c368adde3e4b13464aa0b9da52b",
-      "hardware/printed-parts/collet-press/collet-press.step.mesh": "ac07ea11318e6256e475072327ea048773739d95e67a6a82c4bbd494f665f623",
+      "hardware/printed-parts/collet-press/collet-press.step.mesh": "6f4c7574897eeb59b10702edab97a0b0f51ba1e0a299cd921b7cbf348c73b36e",
       "hardware/printed-parts/collet-press/collet-press.stl": "c7844502e96123f02d6653b0a793f2dcd74964f7022f125d3b3929ebbd0c9141",
       "hardware/printed-parts/electronics/pcba-tray/pcba-board.step": "24d6357cae73a727fa3870f60b7630649f80e772a10bdce673632f6bfcd0e99e",
       "hardware/printed-parts/electronics/pcba-tray/pcba-board.step.mesh": "4ffc48d3849da295ad068f32cf1c8f11f559da08fd2ede2bf4f9655623211453",
@@ -3952,7 +3952,7 @@
     "hardware/printed-parts/cold-core/reservoir/reservoir-tube-grip.stl": 1793568839,
     "hardware/printed-parts/cold-core/reservoir/reservoir.3mf": 1796109903.167074,
     "hardware/printed-parts/collet-press/collet-press.step": 1793626644,
-    "hardware/printed-parts/collet-press/collet-press.step.mesh": 1794037810,
+    "hardware/printed-parts/collet-press/collet-press.step.mesh": 1796528239.546193,
     "hardware/printed-parts/collet-press/collet-press.stl": 1793712586,
     "hardware/printed-parts/electronics/pcba-tray/pcba-assembly.step": 1793938190,
     "hardware/printed-parts/electronics/pcba-tray/pcba-assembly.step.mesh": 1793938190,
@@ -5344,7 +5344,7 @@
       "unproven": true
     },
     "hardware/printed-parts/collet-press/collet-press.step.mesh": {
-      "commit": "bbf1f8c041f3a4d656026c86b31db4828fd324c1",
+      "commit": "66ab4f655093aba85e9345e6c205258256015611",
       "inputs": "d0201578673abd2183b3c44ae99ffc17fbf24f45d39a90fc4afec1958ef8b253",
       "unproven": true
     },
