@@ -170,7 +170,7 @@ fn host_recesses(envelope: &Solid, z: f64, depth: f64) -> Result<Vec<Solid>> {
     let r = core::HEAD_CBORE_RADIUS;
     let reach = core::BOSS_WALL_X;
     let mut cuts = vec![];
-    for host in nameplate_clearance::clearances(envelope, hsm_cold_core_layout::cap::world_to_cap)? {
+    for host in nameplate_clearance::clearances(envelope, hsm_cold_core_layout::cap::world_to_cap, 0.0)? {
         let b = host.pocket.bounds();
         for (station, wall) in core::lid_attachment_stations() {
             let p = xy(station);

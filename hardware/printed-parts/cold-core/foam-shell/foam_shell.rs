@@ -115,9 +115,10 @@ fn reservoir_stands(fits: &core::Fits) -> Result<Solid> {
     let side = core::BAG_POCKET_Y_INNER_MAX;
     let mut stock = Vec::new();
     for hand in [-1., 1.] {
-        // The flat end's stops straddle the foiled reed pad.
+        // The flat end's stops straddle the reed stick (|Y| <= 42.5) and stop short of the
+        // nearest M5 boss cylinder (|Y| >= 50.2) so the locating lips leave zero boss slivers.
         stock.push(box3((117.5, far + 3.2), (hand * 43., hand * 59.), (floor, seat)));
-        stock.push(box3((far, far + 3.2), (hand * 51., hand * 57.5), (seat, lip)));
+        stock.push(box3((far, far + 3.2), (hand * 43., hand * 49.5), (seat, lip)));
         stock.push(box3((60.8, 82.), (hand * 51.5, hand * (side + 3.2)), (floor, seat)));
         stock.push(box3((64., 82.), (hand * side, hand * (side + 3.2)), (seat, lip)));
     }
@@ -410,7 +411,7 @@ fn build() -> Result<Solid> {
     )?;
     let host_radius = core::SCREW_GUARD_DIAMETER / 2.0;
     let hosts = attachment_hosts(height - bottom, host_radius)?.translate(v3(0., 0., bottom));
-    let recesses = nameplate_clearance::clearances(&outside, cap::world_to_shell)?;
+    let recesses = nameplate_clearance::clearances(&outside, cap::world_to_shell, core::CASING_FOIL_ALLOWANCE)?;
     let mut outer = outside.cut(&inside)?.union(&hosts)?;
     for wall in closing_walls(&recesses, host_radius) {
         outer = outer.union(&wall)?;
@@ -462,7 +463,7 @@ fn build() -> Result<Solid> {
     shell = shell.cut(&b_fill_air()?)?;
 
     // Reservoir B's front-wall dovetailed potting collar and cable passage.
-    let (collar, passage) = reed_b_potting_outlet()?;
+    let (collar, passage) = reed_b_potting_outlet(height)?;
     shell = shell.union(&collar)?.cut(&passage)?;
 
     // The rear nameplate's insert recesses, inside their closing walls.
@@ -473,17 +474,18 @@ fn build() -> Result<Solid> {
 }
 
 /// Reservoir B's flush-front silicone potting boss and its self-energizing dovetailed cable
-/// passage: a 45-degree lower corbel and gable boss projecting 1.8 mm inward from the front wall
-/// (clearing reservoir-b-reed-foil by 0.40 mm on vertical drop-in), with an internal chamber wider
-/// than both the flush front mouth and inner throat so foam pressure wedges the cured silicone
-/// plug tighter while leaving the shell's outer face completely flat.
-fn reed_b_potting_outlet() -> Result<(Solid, Solid)> {
+/// passage: a 63.4-degree (0.5:1) lower corbel and pointed-gable passage projecting 1.8 mm inward
+/// from the front wall (clearing reed-stick-b J1 by 0.62 mm on vertical drop-in), with straight
+/// front and inner cheeks flanking a wider internal chamber so cured silicone locks against foam
+/// pour pressure and cable pull with zero knife-edges, zero flat ceiling ledges, and zero >0.5:1 overhangs.
+fn reed_b_potting_outlet(rim_z: f64) -> Result<(Solid, Solid)> {
     let front_x = -core::OUTER_SHELL_X_LENGTH / 2.0;
     let wall_in_x = front_x + core::OUTER_SHELL_WALL;
     let inward = numbers::REED_B_BOSS_INWARD;
     let boss_in_x = wall_in_x + inward;
     let yc = numbers::REED_B_OUTLET_AXIS[1];
     let wall = numbers::REED_B_COLLAR_WALL;
+    let slope = numbers::REED_B_OVERHANG_SLOPE;
     let overcut = numbers::REED_B_OUTLET_OVERCUT;
 
     let pentagon = |half_w: f64, bot: f64, shoulder: f64, peak: f64| {
@@ -497,16 +499,19 @@ fn reed_b_potting_outlet() -> Result<(Solid, Solid)> {
     };
     let yz = |x: f64| Plane::new(v3(x, 0.0, 0.0), V3::Y, V3::X);
 
-    // Inward potting boss rooted halfway into the front wall, with a 45-degree support-free lower
-    // corbel growing inward from the inside wall face.
+    // Inward potting boss rooted halfway into the front wall and carried flush to the shell rim,
+    // with a 0.5:1 (63.4 deg) support-free lower corbel growing inward from the inside wall face.
     let outer_hw = numbers::REED_B_OUTLET_CHAMBER_HALF_W + wall;
-    let outer_peak = numbers::REED_B_OUTLET_CHAMBER_PEAK_Z + wall * 2.0_f64.sqrt();
-    let outer_shoulder = outer_peak - outer_hw;
     let outer_bot_face = numbers::REED_B_OUTLET_CHAMBER_BOTTOM_Z - wall;
-    let outer_corbel_z = outer_bot_face - inward;
+    let outer_corbel_z = outer_bot_face - slope * inward;
     let root_x = front_x + core::OUTER_SHELL_WALL / 2.0;
     let boss_block = yz(root_x)?.extrude(
-        &pentagon(outer_hw, outer_corbel_z, outer_shoulder, outer_peak),
+        &Profile::polygon(&[
+            v2(yc - outer_hw, outer_corbel_z),
+            v2(yc + outer_hw, outer_corbel_z),
+            v2(yc + outer_hw, rim_z),
+            v2(yc - outer_hw, rim_z),
+        ]),
         boss_in_x - root_x,
     )?;
     let lower_corbel_cut = Plane::XZ.at(v3(0.0, yc + outer_hw + 1.0, 0.0)).extrude(
@@ -521,36 +526,38 @@ fn reed_b_potting_outlet() -> Result<(Solid, Solid)> {
     )?;
     let boss = boss_block.cut(&lower_corbel_cut)?;
 
-    // Internal dovetailed passage: flush mouth cheek -> 45-degree outward flare -> chamber ->
-    // 45-degree inward pinch -> inner boss face. Every roof facet stays at <= 45 degrees overhang.
+    // Internal dovetailed passage: flush mouth cheek -> outward flare -> chamber ->
+    // inward pinch -> straight inner cheek. Shared pointed 2:1 peak eliminates flat ceiling ledges
+    // and keeps every roof facet >= 63.4 deg, while the square inner cheek eliminates knife-edges.
     let cheek_x = front_x + numbers::REED_B_OUTLET_MOUTH_CHEEK;
     let flare_x = cheek_x + numbers::REED_B_OUTLET_OUTER_FLARE;
-    let pinch_x = boss_in_x - numbers::REED_B_OUTLET_INNER_PINCH;
+    let inner_cheek_x = boss_in_x - numbers::REED_B_OUTLET_INNER_CHEEK;
+    let pinch_x = inner_cheek_x - numbers::REED_B_OUTLET_INNER_PINCH;
 
     let mouth_prof = pentagon(
         numbers::REED_B_OUTLET_MOUTH_HALF_W,
         numbers::REED_B_OUTLET_MOUTH_BOTTOM_Z,
-        numbers::REED_B_OUTLET_SHOULDER_Z,
-        numbers::REED_B_OUTLET_MOUTH_PEAK_Z,
+        numbers::REED_B_OUTLET_MOUTH_SHOULDER_Z,
+        numbers::REED_B_OUTLET_PEAK_Z,
     );
     let chamb_prof = pentagon(
         numbers::REED_B_OUTLET_CHAMBER_HALF_W,
         numbers::REED_B_OUTLET_CHAMBER_BOTTOM_Z,
-        numbers::REED_B_OUTLET_SHOULDER_Z,
-        numbers::REED_B_OUTLET_CHAMBER_PEAK_Z,
+        numbers::REED_B_OUTLET_CHAMBER_SHOULDER_Z,
+        numbers::REED_B_OUTLET_PEAK_Z,
     );
     let inner_prof = pentagon(
         numbers::REED_B_OUTLET_INNER_HALF_W,
         numbers::REED_B_OUTLET_INNER_BOTTOM_Z,
         numbers::REED_B_OUTLET_INNER_SHOULDER_Z,
-        numbers::REED_B_OUTLET_CHAMBER_PEAK_Z,
+        numbers::REED_B_OUTLET_PEAK_Z,
     );
 
     let mouth = yz(front_x - overcut)?.extrude(&mouth_prof, cheek_x - (front_x - overcut))?;
     let outer_flare = Solid::loft(&[mouth_prof.place(&yz(cheek_x)?), chamb_prof.place(&yz(flare_x)?)])?;
     let chamber = yz(flare_x)?.extrude(&chamb_prof, pinch_x - flare_x)?;
-    let inner_pinch = Solid::loft(&[chamb_prof.place(&yz(pinch_x)?), inner_prof.place(&yz(boss_in_x)?)])?;
-    let inner_exit = yz(boss_in_x)?.extrude(&inner_prof, overcut)?;
+    let inner_pinch = Solid::loft(&[chamb_prof.place(&yz(pinch_x)?), inner_prof.place(&yz(inner_cheek_x)?)])?;
+    let inner_exit = yz(inner_cheek_x)?.extrude(&inner_prof, (boss_in_x - inner_cheek_x) + overcut)?;
     let passage = Solid::union_all(&[mouth, outer_flare, chamber, inner_pinch, inner_exit])?;
 
     Ok((boss, passage))

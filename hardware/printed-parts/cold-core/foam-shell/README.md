@@ -30,7 +30,8 @@ clearance depths. The casing wall remains continuous behind the host webs.
 The upper screws reach 97.6 mm beyond the insert mouth. The lower screws reach 96.75 mm in the nominal sliding position. Their heads seat at appliance Z−0.85 in printed Ø9 × 5.15 mm counterbores. Both enclosure floors are 8.05 mm across the footprint, with 2.90 mm of stock behind the heads. Seven screws pass through the rear quadrant and three through the front. All ten accept a 4 mm hex driver from below.
 
 The rear nameplate's two lower corbelled insert hosts dip into the shell's rear wall. Each takes a
-recess with a matching 45° roof from outside, and a corbelled wall closes it off from the foam
+recess with a matching 63.4° (`0.5:1`) gable roof and `0.55 mm` (`running + foil`) clearance from
+outside, and a `63.4°` corbelled closing wall seals it off from the foam
 ([`nameplate_clearance.rs`](../nameplate_clearance.rs)). The closing walls are casing
 stock that every passage is cut through. The west one ends beside the rear west screw
 host and runs on into it, so its inner face meets the host's round.
@@ -51,12 +52,13 @@ PRV vent, reservoir tubes and carbonator sensor/earth loom retain their endpoint
 
 Reservoir B's five level leads exit the front (−X) wall through a flush-front
 dovetailed silicone potting boss centered on the reed column (`Y32.5`,
-`Z211.6–219.9` at the mouth). The boss projects `1.8 mm` inward over a `45°`
-lower corbel—clearing Reservoir B's foiled reed pad by `0.40 mm` during
-vertical drop-in while keeping the exterior wall flat—and flares `1.1 mm` per
-side inside into an `8.8 mm` chamber before pinching to `7.2 mm` at the inner
-face so cured GE Advanced Silicone 2 locks against foam pour pressure and
-cable pull alike.
+`Z211.6–221.6` at the mouth). The boss projects `1.8 mm` inward over a `63.4°` (`0.5:1`)
+lower corbel and rises flush to the shell rim—clearing `reed-stick-b`'s `J1` header
+by `0.62 mm` during vertical drop-in while keeping the exterior wall flat—and flares
+`0.9 mm` per side inside into an `8.4 mm` chamber before pinching `0.6 mm` per side to
+a square `0.6 mm` inner cheek (`7.2 mm` throat) under a pointed `63.4°` gable so cured
+GE Advanced Silicone 2 locks against foam pour pressure and cable pull alike.
+
 ## Copper feed-throughs
 
 The two copper feed-throughs are round Ø7.5 mm holes at native Y±77.5,
@@ -78,8 +80,8 @@ Pour with the shell upright, the equipment lid removed, the two rails installed 
 ## Print settings
 
 Print the shell floor-down on the configured Mark2 left 0.4 mm hardened Standard-flow nozzle.
-Use the saved PET-GF recipe, three Classic walls and 15% gyroid. The
-[print plan](prints/2026-11-28-flat-floor-mark2/print-plan.json) binds the
+Use the saved PET-GF recipe, three Classic walls, 15% gyroid, 265 °C (Layers 1–5) → 270 °C (Layers 6+), 12 mm³/s flow cap, 15 mm/s overhangs, and the Full Coupon 8 heavy snap-off perimeter brim clearing the `+Y` seam channel. The
+[print plan](prints/2026-12-06-final-draft-265-270-mark2/print-plan.json) binds the
 shell's mesh to its project, native slice and review: the full-bead bed margin, local
 solid deposition and support bodies. The [kernel print review](kernel-print-review.json)
 and the [native print review](printability-review.json) hold the recipe's first

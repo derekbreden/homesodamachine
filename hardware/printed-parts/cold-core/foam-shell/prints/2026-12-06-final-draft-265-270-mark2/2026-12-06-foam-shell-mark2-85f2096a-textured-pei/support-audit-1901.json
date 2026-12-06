@@ -1,0 +1,61 @@
+{
+  "coordinate_frame": {
+    "plate_to_cad_transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -162.5,
+      -160.0,
+      -17.600000381
+    ],
+    "plate_to_cad_translation_mm": [
+      -162.5,
+      -160.0,
+      -17.6
+    ]
+  },
+  "first_layer_z_mm": 0.2,
+  "inputs": {
+    "gcode": "hardware/printed-parts/cold-core/foam-shell/prints/2026-12-06-final-draft-265-270-mark2/2026-12-06-foam-shell-mark2-85f2096a-textured-pei/2026-12-06-foam-shell-mark2-85f2096a-textured-pei.gcode.3mf plate_1.gcode, object 1901",
+    "gcode_sha256": "62455b77afcafcf42499158cff1f23e7f98c520af4b7836ce6383fc5fed57927",
+    "model": "hardware/printed-parts/cold-core/foam-shell/foam-shell.stl",
+    "model_sha256": "0ddcfd7eda7ac74ef9cbbd6f3f0bbe3b872a284e1bf94293b852aa2226070906",
+    "profile": "hardware/printed-parts/cold-core/foam-shell/prints/2026-12-06-final-draft-265-270-mark2/2026-12-06-foam-shell-mark2-85f2096a-textured-pei/2026-12-06-foam-shell-mark2-85f2096a-textured-pei.3mf",
+    "profile_sha256": "270a186a59ad160c4fff8ff3236c1f982a3891218c6a8e136ea68b08667cac23"
+  },
+  "interface_feature_policy": "All support bodies are retained; unlabelled interfaces have unknown contact count and build-up.",
+  "interfaces": [],
+  "piece": "foam-shell",
+  "schema": 1,
+  "slicer": "BambuStudio 02.08.02.61",
+  "slicer_settings": {
+    "layer_height": "0.24",
+    "support_bottom_z_distance": "0.3",
+    "support_interface_bottom_layers": "2",
+    "support_interface_spacing": "0",
+    "support_interface_top_layers": "3",
+    "support_object_xy_distance": "0.4",
+    "support_on_build_plate_only": "0",
+    "support_style": "default",
+    "support_threshold_angle": "35",
+    "support_top_z_distance": "0.24",
+    "support_type": "tree(auto)"
+  },
+  "summary": {
+    "bed_rooted_bodies": 0,
+    "bodies_without_interface_labels": 0,
+    "explicit_interface_islands": 0,
+    "interface_islands": 0,
+    "model_rooted_bodies": 0,
+    "shortest_build_up_mm": null,
+    "shortest_labelled_build_up_mm": null,
+    "support_bodies": 0
+  },
+  "trees": []
+}

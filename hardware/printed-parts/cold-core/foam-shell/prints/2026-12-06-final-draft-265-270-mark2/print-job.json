@@ -1,0 +1,51 @@
+{
+  "purpose": "Final-draft production print of the cold-core insulation shell (HSM-0018, foam-shell) on Mark2 bare Textured PEI Plate with all 3 CAD fixes (63.4-degree rear nameplate closing walls + 0.30 mm foil allowance, pointed 63.4-degree flush-rim Reservoir B potting boss with 0.6 mm square inner cheek, shifted reservoir stand locating lips clearing M5 boss cylinders), Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 x 3.08 mm, excluding +Y seam channel), 265 C (Layers 1-5) -> 270 C (Layers 6+), 12 mm^3/s volumetric flow cap (11.71 mm^3/s peak emitted), 15 mm/s overhang speeds, stock 0 C chamber, and +0.04 mm large-area Textured PEI Z trim (G29.1 Z0.02).",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "printer_task_id": "1530537890",
+  "submitted_name": "2026-12-06-foam-shell-mark2-85f2096a-textured-pei.gcode.3mf",
+  "accepted_at": "2026-12-06T08:58:49+00:00",
+  "running_confirmed_at": "2026-12-06T08:59:11+00:00",
+  "previous_job_id": "1529536007",
+  "firmware_state_at_launch": "RUNNING",
+  "firmware_total_layers": 1015,
+  "mc_remaining_time_min": 2206,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [
+    {
+      "attr": 83886592,
+      "code": 196618
+    }
+  ],
+  "ai_monitoring_full_throttle": true,
+  "launch_receipt": ".cache/printer-control/Mark2-1530537890-launch.json",
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "estimated_used_g": 1217.89,
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "bed_type": "Textured PEI Plate",
+  "chamber_temperature_c": 0,
+  "emitted_temperatures_c": {
+    "layers_1_to_5": 265,
+    "layers_6_to_1015": 270
+  },
+  "max_volumetric_speed_cap_mm3_s": 12,
+  "audited_peak_volumetric_speed_mm3_s": 11.709,
+  "overhang_speeds_mm_s": [
+    15,
+    15,
+    15
+  ],
+  "requested_z_trim_mm": 0.04,
+  "emitted_z_trim_commands_mm": [
+    0.0,
+    0.02
+  ],
+  "archive_sha256": "5cd44689f7398f4daea1ba514dc60863a026793bb15c4dc83addd8a2c461960b",
+  "gcode_sha256": "62455b77afcafcf42499158cff1f23e7f98c520af4b7836ce6383fc5fed57927"
+}

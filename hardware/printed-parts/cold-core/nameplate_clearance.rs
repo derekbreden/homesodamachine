@@ -12,8 +12,9 @@ pub struct Clearance {
     pub pocket: Solid,
 }
 
-/// The clearances of the hosts whose recess reaches `envelope`.
-pub fn clearances(envelope: &Solid, local: fn([f64; 3]) -> [f64; 3]) -> Result<Vec<Clearance>> {
+/// The clearances of the hosts whose recess reaches `envelope`. `foil` adds exterior vapor-barrier
+/// wrap allowance (`core::CASING_FOIL_ALLOWANCE` on `foam-shell`, `0.0` on unfoiled lid edges).
+pub fn clearances(envelope: &Solid, local: fn([f64; 3]) -> [f64; 3], foil: f64) -> Result<Vec<Clearance>> {
     let origin = V3::from(local([0., 0., 0.]));
     let axes = [V3::X, V3::Y, V3::Z].map(|p| V3::from(local([p.x, p.y, p.z])) - origin);
     let frame = Affine::from_columns(axes[0], axes[1], axes[2], origin);
@@ -24,27 +25,31 @@ pub fn clearances(envelope: &Solid, local: fn([f64; 3]) -> [f64; 3]) -> Result<V
     let rear = [-1., 1.].into_iter().flat_map(|sx| [-1., 1.].map(move |sy| {
         cap::cap_to_world([sx * core::OUTER_SHELL_X_LENGTH / 2., sy * core::OUTER_SHELL_Y_LENGTH / 2., 0.])[1]
     })).fold(f64::NEG_INFINITY, f64::max);
-    let floor = seat + n["insert_stock_rear"].as_f64().unwrap() - catalog::running();
-    let radius = n["insert_stock_radius"].as_f64().unwrap() + catalog::running();
+    let clear = catalog::running() + foil;
+    let floor = seat + n["insert_stock_rear"].as_f64().unwrap() - clear;
+    let radius = n["insert_stock_radius"].as_f64().unwrap() + clear;
     let wall = core::OUTER_SHELL_WALL;
     let depth = rear - (floor - wall);
     let rise = rear - floor;
     let span = rear + 1. - floor;
-    let peak = std::f64::consts::SQRT_2;
+    // 0.5:1 (63.4 deg) PET-GF chamfer rule on shell gable roofs and interior closing-wall lower corbels;
+    // unfoiled lid recesses (foil == 0) retain their existing profile below Z253.40.
+    let slope = if foil > 0.0 { 2.0_f64 } else { 1.0_f64 };
+    let peak = (1.0 + slope * slope).sqrt();
     let mut found = vec![];
     for station in n["stations"].as_array().unwrap() {
         let x = mount.center_x_mm + station[0].as_f64().unwrap();
         let z = mount.center_z_mm + station[1].as_f64().unwrap();
         let stock = Plane::YZ.at(v3(x - radius - wall, 0., 0.)).extrude(&Profile::polygon(&[
-            v2(rear + 0.1, z - radius - wall - depth),
+            v2(rear + 0.1, z - radius - wall - slope * depth),
             v2(floor - wall, z - radius - wall),
             v2(floor - wall, z + peak * (radius + wall) + rise),
             v2(rear + 0.1, z + peak * (radius + wall) + rise),
         ]), 2. * (radius + wall))?.transformed(&frame).intersect(envelope)?;
         let gable = Profile::polygon(&[
             v2(x - radius, z - radius), v2(x + radius, z - radius),
-            v2(x + radius, z + radius * (peak - 1.)), v2(x, z + peak * radius),
-            v2(x - radius, z + radius * (peak - 1.)),
+            v2(x + radius, z + radius * (peak - slope)), v2(x, z + peak * radius),
+            v2(x - radius, z + radius * (peak - slope)),
         ]);
         let straight = Plane::XZ.at(v3(0., rear + 1., 0.)).extrude(&gable, span)?;
         let plane = Plane::XZ.at(v3(0., floor, 0.));

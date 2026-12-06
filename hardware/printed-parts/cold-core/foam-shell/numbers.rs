@@ -37,29 +37,33 @@ pub fn slot_spans() -> [[f64; 2]; SLOT_COUNT] {
 /// before the pour. The boss projects inward clear of the reservoir's foiled reed pad during
 /// vertical drop-in, keeping the shell's outer front face flat and within its casing envelope.
 pub const REED_B_OUTLET_AXIS: [f64; 2] = [-core::REED_COLUMN_AXIS_X, core::LEVEL_ROD_Y];
-/// Inward boss projection past the front wall's inside face (clears reservoir-b-reed-foil by 0.40 mm).
+/// Inward boss projection past the front wall's inside face (clears reed-stick-b J1 by 0.62 mm).
 pub const REED_B_BOSS_INWARD: f64 = 1.8;
 /// Solid wall around the widest internal dovetail chamber and perpendicular roof thickness.
 pub const REED_B_COLLAR_WALL: f64 = 2.4;
-/// Straight outer mouth cheek at the flush front face before the 45-degree XY dovetail flare.
+/// Straight outer and inner mouth cheeks (square 90-degree ends eliminate acute knife-edges).
 pub const REED_B_OUTLET_MOUTH_CHEEK: f64 = 0.8;
+pub const REED_B_OUTLET_INNER_CHEEK: f64 = 0.6;
 /// Half-widths of the outer mouth, internal dovetail chamber, and inner wall throat.
 pub const REED_B_OUTLET_MOUTH_HALF_W: f64 = 3.3;
-pub const REED_B_OUTLET_CHAMBER_HALF_W: f64 = 4.4;
+pub const REED_B_OUTLET_CHAMBER_HALF_W: f64 = 4.2;
 pub const REED_B_OUTLET_INNER_HALF_W: f64 = 3.6;
-/// Axial run of the outer 45-degree flare and inner 45-degree retention pinch.
+/// Axial run of the outer dovetail flare and inner retention pinch.
 pub const REED_B_OUTLET_OUTER_FLARE: f64 = REED_B_OUTLET_CHAMBER_HALF_W - REED_B_OUTLET_MOUTH_HALF_W;
 pub const REED_B_OUTLET_INNER_PINCH: f64 = REED_B_OUTLET_CHAMBER_HALF_W - REED_B_OUTLET_INNER_HALF_W;
-/// Vertical datums of the mouth sill, recessed chamber floor, inner sill, and gable shoulder.
+/// 0.5:1 (63.4 deg) PET-GF roof/corbel slope and pointed gable peak (zero flat ceiling ledge).
+pub const REED_B_OVERHANG_SLOPE: f64 = 2.0;
+pub const REED_B_OUTLET_PEAK_Z: f64 = 221.6;
+/// Vertical datums of the mouth sill, recessed chamber floor, inner sill, and 2:1 gable shoulders.
 pub const REED_B_OUTLET_MOUTH_BOTTOM_Z: f64 = 211.6;
 pub const REED_B_OUTLET_CHAMBER_BOTTOM_Z: f64 = 210.6;
 pub const REED_B_OUTLET_INNER_BOTTOM_Z: f64 = 211.4;
-pub const REED_B_OUTLET_SHOULDER_Z: f64 = 216.6;
-pub const REED_B_OUTLET_MOUTH_PEAK_Z: f64 = REED_B_OUTLET_SHOULDER_Z + REED_B_OUTLET_MOUTH_HALF_W;
-pub const REED_B_OUTLET_CHAMBER_PEAK_Z: f64 =
-    REED_B_OUTLET_SHOULDER_Z + REED_B_OUTLET_CHAMBER_HALF_W;
+pub const REED_B_OUTLET_MOUTH_SHOULDER_Z: f64 =
+    REED_B_OUTLET_PEAK_Z - REED_B_OVERHANG_SLOPE * REED_B_OUTLET_MOUTH_HALF_W;
+pub const REED_B_OUTLET_CHAMBER_SHOULDER_Z: f64 =
+    REED_B_OUTLET_PEAK_Z - REED_B_OVERHANG_SLOPE * REED_B_OUTLET_CHAMBER_HALF_W;
 pub const REED_B_OUTLET_INNER_SHOULDER_Z: f64 =
-    REED_B_OUTLET_CHAMBER_PEAK_Z - REED_B_OUTLET_INNER_HALF_W;
+    REED_B_OUTLET_PEAK_Z - REED_B_OVERHANG_SLOPE * REED_B_OUTLET_INNER_HALF_W;
 /// The cutter extends this far past the front face and the boss's inner face.
 pub const REED_B_OUTLET_OVERCUT: f64 = 1.;
 

@@ -949,6 +949,72 @@
         "brim_width": {
           "value": "0",
           "reason": "No slicer auto-brim outside the Full Coupon 8 heavy snap-off perimeter brim."
+        },
+        "nozzle_temperature_initial_layer": {
+          "value": [
+            "265",
+            "265",
+            "270"
+          ],
+          "reason": "Hold 265 C through Layers 1-5 to keep the 282.4 x 180.4 mm flat floor low-stress on Textured PEI (validated in C053 and C055)."
+        },
+        "nozzle_temperature": {
+          "value": [
+            "265",
+            "265",
+            "270"
+          ],
+          "reason": "Hold 265 C through Layers 1-5, then step to 270 C at Layer 6 via layer_change_gcode (validated flatter base with zero drawbacks in C053 and C055)."
+        },
+        "layer_change_gcode": {
+          "value": "; layer num/total_layer_count: {layer_num+1}/[total_layer_count]\n; update layer progress\nM73 L{layer_num+1}\nM991 S0 P{layer_num} ;notify layer change\n{if layer_num == 5}\nM104 S270 ; step from 265 C (layers 1-5) to 270 C (layers 6+)\n{endif}",
+          "reason": "Step nozzle from 265 C (Layers 1-5) to 270 C (Layers 6+), proven flatter on Textured PEI in C053 and C055."
+        },
+        "filament_max_volumetric_speed": {
+          "value": [
+            "12",
+            "12",
+            "5"
+          ],
+          "reason": "Match 12 mm^3/s volumetric flow cap to 265-270 C PET-GF extrusion."
+        },
+        "overhang_1_4_speed": {
+          "value": [
+            "15",
+            "15",
+            "15",
+            "15",
+            "15"
+          ],
+          "reason": "Use 15 mm/s overhang speed proven clean on 63.4-degree (0.5:1) PET-GF features in C055."
+        },
+        "overhang_2_4_speed": {
+          "value": [
+            "15",
+            "15",
+            "15",
+            "15",
+            "15"
+          ],
+          "reason": "Use 15 mm/s overhang speed proven clean on 63.4-degree (0.5:1) PET-GF features in C055."
+        },
+        "overhang_3_4_speed": {
+          "value": [
+            "15",
+            "15",
+            "15",
+            "15",
+            "15"
+          ],
+          "reason": "Use 15 mm/s overhang speed proven clean on 63.4-degree (0.5:1) PET-GF features in C055."
+        },
+        "override_process_overhang_speed": {
+          "value": [
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "Honor the process 15 mm/s overhang speeds."
         }
       },
       "plate_border_mm": 10.0,

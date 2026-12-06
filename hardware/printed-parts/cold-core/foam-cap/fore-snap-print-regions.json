@@ -9,8 +9,8 @@
       ".stl": "8a02d7a372cdf39514a5070ff034f4fc5c040f1f4d81661a47511aa912b9916a"
     },
     "foam-shell": {
-      ".step": "344313cad502771a8f250eb0086857ae08b793d33eeb852fec0490a74c963659",
-      ".stl": "bafb38e6ced29c5a3dd8f5cb5a316c649d51b0b9d1b2fd6790eb2847956379af"
+      ".step": "130c0abfe5cba0aefaad7a9f66aebc6623641777e2e1260a49eeb65f3196ed32",
+      ".stl": "0ddcfd7eda7ac74ef9cbbd6f3f0bbe3b872a284e1bf94293b852aa2226070906"
     }
   },
   "part_process_overrides": {},
@@ -845,7 +845,7 @@
     "hardware/printed-parts/cold-core/interface/lib.rs": "bca1c72c4a4cf6d6ccc1c4c9cce5276acf036e47416b3b435de3b008d2639cf0",
     "hardware/printed-parts/enclosure/enclosure/numbers/equipment_snap.rs": "c98834c147f47899669d521844566721961f524ac445992d5b3474549ec1197c",
     "hardware/printed-parts/enclosure/enclosure/numbers/junctions.rs": "b1c2676852be02af669eefd47ae0cec56ed859c22aad50ea016993eea1149fdf",
-    "hardware/printed-parts/enclosure/enclosure/numbers/shell.rs": "f5804037646df7449563b038b7a17e49f050c95056e5100dcb300f8b2eeb0fa5",
+    "hardware/printed-parts/enclosure/enclosure/numbers/shell.rs": "ef37bad85a8ec09390964fca1d9abd361af3092cc4605168c247007f2058a4e0",
     "hardware/printed-parts/valve-seat/numbers.rs": "b9beaf21e5f4ca81fc087fd921e64ea87babc7d2ab634e8df4a33ddabd7937ca",
     "tools/hsm/assembly-docs/src/wiring/manifold-bank.json": "5455f94941ee29589328823a3d6a1ce8428ae2fa4f3eeff6ea34d88fec478e99",
     "tools/hsm/assembly-docs/src/wiring/rear-level-hook.json": "dfc792b6633368896ad9f77e5bd427f928a1ef055284e8bb5e40fe2fa1403d3c"
