@@ -206,13 +206,13 @@
     "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.stl": "b31fafc3973fe98d5b9cb92605014da1a89d28e8fd5525986ca90a3cf95c78f0",
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step": "344313cad502771a8f250eb0086857ae08b793d33eeb852fec0490a74c963659",
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.json": "4a3ba3a34ff8c70237f0bd33ae052c565b5030824476c43cc6a4b2e8075744f4",
-    "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.mesh": "e622dadf666d995f54e6b3f4dbaf1b9f98d4d76ea7d53b9ff85053ca167f0a57",
+    "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.mesh": "3131db119e46f3f0956a8ee357c2de688e43df842d3d70fc499a1a1d69605381",
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.stl": "bafb38e6ced29c5a3dd8f5cb5a316c649d51b0b9d1b2fd6790eb2847956379af",
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step": "4d126e9407cb6f02bfc5310ad5cd7cd2485ba388529a5c634c5cc6bd20b168b0",
-    "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step.mesh": "fd6b9c3063ef57ccfa835675d466c70193b45da770b0fd3526f6aad16824e4ea",
+    "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step.mesh": "7396a9fa2d546a2c0e9c47b95bde71ad99e6b182083b5dc06e173a308d17bde9",
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.stl": "53458602dbbf875aa81e0bdeb6ed6df8a0994ecbe6a79d5a24bae4fd57ab5f7f",
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.step": "e57747b58d202a81fb13401a2ffc64046a5b46ab33c60f8afc93bc59e74018ce",
-    "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.step.mesh": "a19a7581ace4dad2868e161fd3a0d9f442a1a99ec6752dcdd2ec1aeb67913f9d",
+    "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.step.mesh": "8fdf62d29f8af87b977b1210068be5a1f38b2696beb03e02e7f6ac0f64fa0944",
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.stl": "c863a6936e37e95af142e44a3912d52ae8eb784736755922f21eeca11e9e1c15",
     "hardware/printed-parts/cold-core/magnetic-float/all-aero/assembly.step": "a79901bdb093a8b59feb85690c7a3f79c58cf592f250e0b2b8310aeb01ef8fe8",
     "hardware/printed-parts/cold-core/magnetic-float/all-aero/assembly.step.mesh": "7ad9d83aa6c6ae3219236f2f0054d7d325e140da9cd640dd6c1497a12a280bee",
@@ -1094,13 +1094,13 @@
       "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.stl": "b31fafc3973fe98d5b9cb92605014da1a89d28e8fd5525986ca90a3cf95c78f0",
       "hardware/printed-parts/cold-core/foam-shell/foam-shell.step": "344313cad502771a8f250eb0086857ae08b793d33eeb852fec0490a74c963659",
       "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.json": "4a3ba3a34ff8c70237f0bd33ae052c565b5030824476c43cc6a4b2e8075744f4",
-      "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.mesh": "e622dadf666d995f54e6b3f4dbaf1b9f98d4d76ea7d53b9ff85053ca167f0a57",
+      "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.mesh": "3131db119e46f3f0956a8ee357c2de688e43df842d3d70fc499a1a1d69605381",
       "hardware/printed-parts/cold-core/foam-shell/foam-shell.stl": "bafb38e6ced29c5a3dd8f5cb5a316c649d51b0b9d1b2fd6790eb2847956379af",
       "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step": "4d126e9407cb6f02bfc5310ad5cd7cd2485ba388529a5c634c5cc6bd20b168b0",
-      "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step.mesh": "fd6b9c3063ef57ccfa835675d466c70193b45da770b0fd3526f6aad16824e4ea",
+      "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step.mesh": "7396a9fa2d546a2c0e9c47b95bde71ad99e6b182083b5dc06e173a308d17bde9",
       "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.stl": "53458602dbbf875aa81e0bdeb6ed6df8a0994ecbe6a79d5a24bae4fd57ab5f7f",
       "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.step": "e57747b58d202a81fb13401a2ffc64046a5b46ab33c60f8afc93bc59e74018ce",
-      "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.step.mesh": "a19a7581ace4dad2868e161fd3a0d9f442a1a99ec6752dcdd2ec1aeb67913f9d",
+      "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.step.mesh": "8fdf62d29f8af87b977b1210068be5a1f38b2696beb03e02e7f6ac0f64fa0944",
       "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.stl": "c863a6936e37e95af142e44a3912d52ae8eb784736755922f21eeca11e9e1c15",
       "hardware/printed-parts/cold-core/magnetic-float/all-aero/assembly.step": "a79901bdb093a8b59feb85690c7a3f79c58cf592f250e0b2b8310aeb01ef8fe8",
       "hardware/printed-parts/cold-core/magnetic-float/all-aero/assembly.step.mesh": "7ad9d83aa6c6ae3219236f2f0054d7d325e140da9cd640dd6c1497a12a280bee",
@@ -3879,13 +3879,13 @@
     "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.stl": 1796060457.189097,
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step": 1796060457.189097,
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.json": 1793750338,
-    "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.mesh": 1796060442.733038,
+    "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.mesh": 1796546920.421513,
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.stl": 1796060457.189097,
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step": 1796110204.440674,
-    "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step.mesh": 1796110198.498133,
+    "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step.mesh": 1796546920.421513,
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.stl": 1796110204.440674,
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.step": 1796110204.440674,
-    "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.step.mesh": 1796110198.498133,
+    "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.step.mesh": 1796546920.421513,
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.stl": 1796110204.440674,
     "hardware/printed-parts/cold-core/magnetic-float/all-aero/assembly.step": 1793568839,
     "hardware/printed-parts/cold-core/magnetic-float/all-aero/assembly.step.mesh": 1794020573,
@@ -5014,7 +5014,7 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.mesh": {
-      "commit": "8fd8de5c25a20821e17c44c427d25e3696dd35ab",
+      "commit": "56702377e9971daa155fadb881dcefa583c36af2",
       "inputs": "f2cbbe11899d48f79414b03ebdc0564d946f63e91706b51c1296ca64ffc2c7c9",
       "unproven": true
     },
@@ -5028,7 +5028,7 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step.mesh": {
-      "commit": "2b61731be764b260065055b0d2129dd360006331",
+      "commit": "56702377e9971daa155fadb881dcefa583c36af2",
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.stl": {
@@ -5042,7 +5042,7 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.step.mesh": {
-      "commit": "2b61731be764b260065055b0d2129dd360006331",
+      "commit": "56702377e9971daa155fadb881dcefa583c36af2",
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-right.stl": {
