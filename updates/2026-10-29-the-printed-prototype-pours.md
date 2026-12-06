@@ -70,7 +70,7 @@ The three printed 24-page install guides arrived on 25 September, the day of the
 
 ## Films, and the site
 
-[One Less Errand](https://youtu.be/pqmQbZIAzfQ) was made again, as a 36-second film rebuilt in Blender from the current models with an original score. It went up on 15 October and plays on the home page. [How Carbonation Works](https://youtu.be/fEWwkrJh5J4), 1 minute 42 seconds, went up on 27 October; it follows the water from the faucet into the cold core and spends most of its time inside the carbonator.
+[One Less Errand](https://youtu.be/S2fTCf1iXIs) was made again, as a 36-second film rebuilt in Blender from the current models with an original score. It went up on 15 October and plays on the home page. [How Carbonation Works](https://youtu.be/v2mAwbgqP5U), 1 minute 42 seconds, went up on 27 October; it follows the water from the faucet into the cold core and spends most of its time inside the carbonator.
 
 ![A frame from How Carbonation Works: the jet's stream striking the carbonator's pool and carrying gas down into it.](/update-images/2026-10-29-carbonation.png)
 
