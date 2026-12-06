@@ -85,9 +85,9 @@ Open `http://127.0.0.1:8794/watch.html` for the finished movie, or
 has no sound. `studio.html?t=47.2` selects an explicit picture time.
 
 To record a new Gemini performance, edit `narration.json` and run
-`tools/run -- hsm-marketing film-narration --film explainer`. It reads the local
-Gemini credential or its environment variable, records the source WAV, and
-aligns the words with local Whisper. Recording is separate from a normal render.
+`tools/run -- hsm-marketing film-narration --film explainer`. It reads the
+Gemini key from `GEMINI_API_KEY` or the harness `lockbox`, records the source
+WAV, and aligns the words with local Whisper. Recording is separate from a normal render.
 The original WAV, script, alignment and audio recipes are sufficient to rebuild
 this film without another voice-generation request.
 

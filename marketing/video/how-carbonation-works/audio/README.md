@@ -8,8 +8,8 @@ The delivery master is `mix-master.wav`: 102.033333 seconds, stereo 48 kHz,
 generated with `gemini-3.8-flash-tts`. `provenance.json` records its model,
 generation time, script hash and recording hash. The request uses Google's
 [Interactions TTS API](https://ai.google.dev/gemini-api/docs/speech-generation).
-Credentials come from the local environment or the existing user-owned key file;
-they are absent from production data.
+Credentials come from the local environment or the harness `lockbox` keychain
+store; they are absent from production data.
 
 The voice edit preserves recorded word speed. `edit-plan.json` records 17.700
 seconds of opening/closing handles and inserted picture breaths at quiet phrase

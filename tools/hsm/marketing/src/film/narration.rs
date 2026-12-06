@@ -31,6 +31,14 @@ fn base64(data: &str) -> Result<Vec<u8>> {
     }
     Ok(out)
 }
+/// The harness `lockbox` keychain store supplies a key that neither the environment nor `--key-file` provides.
+fn lockbox(name: &str) -> Result<String> {
+    let home = env::var_os("HOME").context("user home")?;
+    let found = output(
+        Command::new(PathBuf::from(home).join(".local/bin/lockbox")).args(["get", name]),
+    )?;
+    Ok(String::from_utf8(found.stdout)?)
+}
 pub fn main(mut args: Args) -> Result<()> {
     let film = args.take(&["--film"]).unwrap_or_else(|| "explainer".into());
     let here = if film == "studio" {
@@ -68,16 +76,17 @@ pub fn main(mut args: Args) -> Result<()> {
             })
         });
     if !align_only {
-        let home = env::var_os("HOME").context("user home")?;
-        let key_file = args
-            .take(&["--key-file"])
-            .map(PathBuf::from)
-            .unwrap_or_else(|| PathBuf::from(home).join("Developer/.gemini_key"));
-        let mut key = env::var("GEMINI_API_KEY")
-            .or_else(|_| env::var("GOOGLE_API_KEY"))
-            .or_else(|_| fs::read_to_string(key_file))?
-            .trim()
-            .to_owned();
+        let key_file = args.take(&["--key-file"]).map(PathBuf::from);
+        let mut key = match env::var("GEMINI_API_KEY").or_else(|_| env::var("GOOGLE_API_KEY")) {
+            Ok(key) => key,
+            Err(_) => match key_file {
+                Some(file) => fs::read_to_string(&file)
+                    .with_context(|| format!("read {}", file.display()))?,
+                None => lockbox("gemini")?,
+            },
+        }
+        .trim()
+        .to_owned();
         if key.starts_with("export ")
             || key.starts_with("GEMINI_API_KEY=")
             || key.starts_with("GOOGLE_API_KEY=")
