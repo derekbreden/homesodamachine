@@ -63,7 +63,7 @@ override the Modal GPU. Redeploy the Modal app after editing
 `blender_adapter.py` or `modal_blender.py`:
 
 ```sh
-~/.local/share/hsm/modal-venv/bin/python tools/render/modal_blender.py deploy
+modal-python tools/render/modal_blender.py deploy
 ```
 
 The native [scene descriptors](src/scene.rs),

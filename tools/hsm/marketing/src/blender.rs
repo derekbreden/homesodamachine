@@ -69,9 +69,15 @@ fn modal_python() -> Result<PathBuf> {
         return Ok(PathBuf::from(path));
     }
     if let Some(home) = std::env::var_os("HOME") {
-        let dedicated = PathBuf::from(home).join(".local/share/hsm/modal-venv/bin/python");
-        if dedicated.is_file() {
-            return Ok(dedicated);
+        let home = PathBuf::from(home);
+        for candidate in [
+            home.join(".local/bin/modal-python"),
+            home.join(".local/share/harness/modal-venv/bin/python"),
+            home.join(".local/share/hsm/modal-venv/bin/python"),
+        ] {
+            if candidate.is_file() {
+                return Ok(candidate);
+            }
         }
     }
     Ok(PathBuf::from("python3"))

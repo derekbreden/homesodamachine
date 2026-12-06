@@ -292,8 +292,23 @@ pub fn main(mut args: Args) -> Result<()> {
             out.clone()
         };
         fs::create_dir_all(&alignment_out)?;
+        let mlx_whisper = std::env::var_os("HOME")
+            .map(PathBuf::from)
+            .and_then(|home| {
+                [
+                    home.join(".local/bin/mlx_whisper"),
+                    home.join(".local/share/harness/video-venv/bin/mlx_whisper"),
+                ]
+                .into_iter()
+                .find(|p| p.is_file())
+            })
+            .or_else(|| {
+                let legacy = root().join("tools/video-venv/bin/mlx_whisper");
+                legacy.is_file().then_some(legacy)
+            })
+            .unwrap_or_else(|| PathBuf::from("mlx_whisper"));
         run(
-            Command::new(root().join("tools/video-venv/bin/mlx_whisper"))
+            Command::new(&mlx_whisper)
                 .arg(&source)
                 .args([
                     "--model",
