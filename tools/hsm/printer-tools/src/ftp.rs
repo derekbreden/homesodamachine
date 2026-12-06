@@ -169,6 +169,136 @@ impl Ftp {
         }
         Ok(clips)
     }
+
+    /// List matching files in one FTPS round-trip using MLSD, Unix LIST (names + exact sizes), or NLST fallback.
+    pub fn list_fast(&mut self, folder: &str, pattern: &str) -> Result<Vec<Clip>> {
+        let folder = format!("/{}/", folder.trim_matches('/'));
+        if let Ok(listing) = self.read(&folder, &[("request", "MLSD".into())]) {
+            let mut parsed = Vec::new();
+            let mut valid = true;
+            for line in listing.lines().filter(|line| !line.trim().is_empty()) {
+                let Some((facts, name)) = line.split_once(' ') else {
+                    valid = false;
+                    break;
+                };
+                let facts: std::collections::BTreeMap<_, _> = facts
+                    .split(';')
+                    .filter_map(|fact| fact.split_once('='))
+                    .map(|(key, value)| (key.to_ascii_lowercase(), value))
+                    .collect();
+                if facts.get("type") != Some(&"file")
+                    || matches!(name, "." | "..")
+                    || !glob(pattern, name)
+                {
+                    continue;
+                }
+                parsed.push(Clip {
+                    name: name.into(),
+                    path: format!("{folder}{name}"),
+                    size: facts.get("size").and_then(|s| s.parse().ok()).unwrap_or(0),
+                    mtime: facts.get("modify").and_then(|s| parse_ftp_time(s)),
+                });
+            }
+            if valid {
+                return Ok(parsed);
+            }
+        }
+        match self.read(&folder, &[]) {
+            Ok(listing) => {
+                let mut parsed = Vec::new();
+                let mut recognized = false;
+                for line in listing.lines().map(str::trim).filter(|line| !line.is_empty()) {
+                    if line.starts_with("total ") {
+                        recognized = true;
+                        continue;
+                    }
+                    if line.starts_with('d') || line.starts_with('l') {
+                        recognized = true;
+                        continue;
+                    }
+                    if let Some((size, name)) = parse_unix_list_line(line) {
+                        recognized = true;
+                        if matches!(name.as_str(), "" | "." | "..") || !glob(pattern, &name) {
+                            continue;
+                        }
+                        parsed.push(Clip {
+                            path: format!("{folder}{name}"),
+                            name,
+                            size,
+                            mtime: None,
+                        });
+                    }
+                }
+                if recognized || listing.trim().is_empty() {
+                    return Ok(parsed);
+                }
+            }
+            Err(error)
+                if error.to_string().contains("(78)")
+                    || error.to_string().contains("450")
+                    || error.to_string().contains("550") =>
+            {
+                return Ok(Vec::new())
+            }
+            Err(_) => {}
+        }
+        let listing = match self.read(&folder, &[("list-only", String::new())]) {
+            Ok(listing) => listing,
+            Err(error)
+                if error.to_string().contains("(78)")
+                    || error.to_string().contains("450")
+                    || error.to_string().contains("550") =>
+            {
+                return Ok(Vec::new())
+            }
+            Err(error) => return Err(error),
+        };
+        let mut clips = Vec::new();
+        for entry in listing.lines() {
+            let name = entry.rsplit('/').next().unwrap_or("");
+            if matches!(name, "" | "." | "..") || !glob(pattern, name) {
+                continue;
+            }
+            clips.push(Clip {
+                name: name.into(),
+                path: format!("{folder}{name}"),
+                size: 0,
+                mtime: None,
+            });
+        }
+        Ok(clips)
+    }
+}
+
+/// Extract `(byte_size, filename)` from a standard Unix FTP `LIST` regular-file line.
+fn parse_unix_list_line(line: &str) -> Option<(u64, String)> {
+    if !line.starts_with('-') {
+        return None;
+    }
+    let bytes = line.as_bytes();
+    let mut index = 0;
+    let mut fields = Vec::with_capacity(8);
+    while fields.len() < 8 {
+        while index < bytes.len() && bytes[index].is_ascii_whitespace() {
+            index += 1;
+        }
+        if index >= bytes.len() {
+            return None;
+        }
+        let start = index;
+        while index < bytes.len() && !bytes[index].is_ascii_whitespace() {
+            index += 1;
+        }
+        fields.push(&line[start..index]);
+    }
+    while index < bytes.len() && bytes[index].is_ascii_whitespace() {
+        index += 1;
+    }
+    if index >= bytes.len() {
+        return None;
+    }
+    let size = fields[4].parse::<u64>().ok()?;
+    Some((size, line[index..].to_owned()))
 }
 impl Remote for Ftp {
     fn metadata(&mut self, path: &str) -> Result<(u64, i64)> {
@@ -251,6 +381,25 @@ mod tests {
         assert_eq!(
             parse_ftp_time("20260102030405.123"),
             parse_time("Fri, 02 Jan 2026 03:04:05 GMT", "%a, %d %b %Y %H:%M:%S GMT")
+        );
+        assert_eq!(
+            parse_unix_list_line(
+                "-rwxr-xr-x    1 103      107      252013814 Nov 29 01:15 ipcam-record.2026-11-29_09-06-14.418.mp4"
+            ),
+            Some((
+                252_013_814,
+                "ipcam-record.2026-11-29_09-06-14.418.mp4".into()
+            ))
+        );
+        assert_eq!(
+            parse_unix_list_line(
+                "-rw-r--r-- 1 ftp ftp 12345 Dec 06 2026 clip with spaces.mp4"
+            ),
+            Some((12_345, "clip with spaces.mp4".into()))
+        );
+        assert_eq!(
+            parse_unix_list_line("drwxr-xr-x 2 103 107 4096 Dec 06 03:18 thumbnail"),
+            None
         );
     }
 }

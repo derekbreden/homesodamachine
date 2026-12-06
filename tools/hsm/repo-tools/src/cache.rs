@@ -844,10 +844,45 @@ pub fn installed(
     Ok(summary)
 }
 
+/// Removes expired visible print-staging copies under `dir` (`~/bambu-ax-staging`) whose newest write is before `cutoff`.
+pub fn staging(dir: &Path, cutoff: f64, apply: bool) -> Result<Summary> {
+    let mut summary = Summary::default();
+    let verb = if apply { "deleted" } else { "would delete" };
+    for entry in sorted(dir)? {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        if name == ".DS_Store" {
+            continue;
+        }
+        let path = entry.path();
+        let (newest, size) = newest_write(&path)?;
+        if newest >= cutoff {
+            summary.kept += 1;
+            continue;
+        }
+        let when = date(newest, "%Y-%m-%d %H:%M");
+        if apply {
+            if let Err(error) = remove(&path) {
+                println!(
+                    "  failed        {when}  {:9.1} MB  {name}: {error}",
+                    size as f64 / 1e6
+                );
+                summary.failed += 1;
+                continue;
+            }
+        }
+        println!("  {verb}  {when}  {:9.1} MB  {name}", size as f64 / 1e6);
+        summary.removed += 1;
+        summary.bytes += size;
+    }
+    Ok(summary)
+}
+
 pub fn cli(root: &Path, args: &[String]) -> Result<i32> {
     let mut cache = root.join(".cache");
     let mut target = root.join("tools/hsm/target");
     let mut prefix = std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".local"));
+    let mut staging_dir =
+        std::env::var_os("HOME").map(|home| PathBuf::from(home).join("bambu-ax-staging"));
     let mut days = DAYS;
     let mut apply = false;
     let mut args = args.iter();
@@ -858,11 +893,16 @@ pub fn cli(root: &Path, args: &[String]) -> Result<i32> {
             "--prefix" => {
                 prefix = Some(PathBuf::from(args.next().context("--prefix needs a path")?))
             }
+            "--staging" => {
+                staging_dir = Some(PathBuf::from(
+                    args.next().context("--staging needs a path")?,
+                ))
+            }
             "--days" => days = args.next().context("--days needs a duration")?.parse()?,
             "--apply" => apply = true,
             "--help" | "-h" => {
                 println!(
-                    "repo-tools cache-gc [--cache path] [--target path] [--prefix path] [--days duration] [--apply]\nThe default lists what Git can rebuild that nothing has used lately: expired scratch, memo entries and mesh objects nothing names, stages no build reused, cargo units no build has read and installed builds no launcher names. --apply deletes them and records the uses it saw. Installed runtimes remain."
+                    "repo-tools cache-gc [--cache path] [--target path] [--prefix path] [--staging path] [--days duration] [--apply]\nThe default lists what Git can rebuild that nothing has used lately: expired scratch, memo entries and mesh objects nothing names, stages no build reused, cargo units no build has read, installed builds no launcher names and old print staging copies. --apply deletes them and records the uses it saw. Installed runtimes remain."
                 );
                 return Ok(0);
             }
@@ -924,6 +964,22 @@ pub fn cli(root: &Path, args: &[String]) -> Result<i32> {
         println!(
             "{stamp} :: {} {verb} {:.2} GB in {} build(s); {} kept{}",
             prefix.join("lib/hsm").display(),
+            summary.bytes as f64 / 1e9,
+            summary.removed,
+            summary.kept,
+            if summary.failed > 0 {
+                format!("; {} failed", summary.failed)
+            } else {
+                String::new()
+            }
+        );
+        failed += summary.failed;
+    }
+    if let Some(dir) = staging_dir.filter(|dir| dir.is_dir()) {
+        let summary = staging(&dir, now - days * 86400., apply)?;
+        println!(
+            "{stamp} :: {} {verb} {:.2} GB in {} staged copy(s); {} kept{}",
+            dir.display(),
             summary.bytes as f64 / 1e9,
             summary.removed,
             summary.kept,
@@ -1230,5 +1286,18 @@ mod tests {
         assert_eq!(unit_hash("cafe-deadbeefdeadbeef-00844a35c28df087.d"), Some("00844a35c28df087"));
         assert_eq!(unit_hash("hsm_kernel-1x2y3z"), None);
         assert_eq!(unit_hash("hsm"), None);
+    }
+    #[test]
+    fn staging_drops_expired_copies_and_keeps_recent_ones() {
+        let root = temp();
+        let now = crate::now();
+        let old = now - 5. * DAY;
+        aged(&root.join("aaaa1111bbbb/old-plate.gcode.3mf"), old);
+        aged(&root.join("cccc2222dddd/fresh-plate.gcode.3mf"), now);
+        let summary = staging(&root, now - 2. * DAY, true).unwrap();
+        assert_eq!((summary.removed, summary.kept, summary.failed), (1, 1, 0));
+        assert!(!root.join("aaaa1111bbbb").exists());
+        assert!(root.join("cccc2222dddd/fresh-plate.gcode.3mf").is_file());
+        std::fs::remove_dir_all(root).unwrap();
     }
 }

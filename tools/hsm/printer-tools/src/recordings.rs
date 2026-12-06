@@ -2,7 +2,7 @@
 use crate::{
     config, digest,
     ftp::Ftp,
-    gc,
+    gc::{self, Remote},
     icloud::{self, Evictor, LiveEvictor},
     mqtt, Args,
 };
@@ -92,6 +92,21 @@ fn saved(clip: &gc::Clip, destination: &Path, receipt: &Path) -> Result<bool> {
     let previous: Value = serde_json::from_slice(&fs::read(receipt)?)?;
     Ok(previous["source"]["bytes"] == clip.size
         && previous["source"]["modified_unix"].as_i64() == clip.mtime
+        && previous["sample_fps"] == SAMPLE_FPS
+        && previous["playback_fps"] == PLAYBACK_FPS)
+}
+
+/// Skip per-file FTPS HEAD requests when a single LIST entry already matches a saved local receipt's exact byte size.
+fn saved_from_listing(clip: &gc::Clip, destination: &Path, receipt: &Path) -> Result<bool> {
+    if clip.size == 0 || !receipt.exists() || !icloud::resident_or_cloud_placeholder(destination) {
+        return Ok(false);
+    }
+    let previous: Value = serde_json::from_slice(&fs::read(receipt)?)?;
+    let mtime_matches = clip
+        .mtime
+        .is_none_or(|mtime| previous["source"]["modified_unix"].as_i64() == Some(mtime));
+    Ok(previous["source"]["bytes"] == clip.size
+        && mtime_matches
         && previous["sample_fps"] == SAMPLE_FPS
         && previous["playback_fps"] == PLAYBACK_FPS)
 }
@@ -277,17 +292,40 @@ fn archive_printer(
         printer.access_code.clone(),
         Duration::from_secs(30),
     )?;
-    let mut clips = remote.list("ipcam", "*.mp4")?;
-    clips.sort_by_key(|clip| clip.mtime);
-    let active = printing
-        .then(|| clips.last().map(|clip| clip.name.clone()))
-        .flatten();
+    let listed = remote.list_fast("ipcam", "*.mp4")?;
     let now = SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs() as i64;
     let mut archived = Vec::new();
     let mut unchanged = 0;
     let mut protected = 0;
     let mut evicted = prior_sweep.evicted;
     let mut pending_eviction = prior_sweep.pending;
+    let mut clips = Vec::new();
+    for mut clip in listed {
+        if clip.name.to_ascii_lowercase().starts_with("temp") {
+            protected += 1;
+            continue;
+        }
+        let name = playback_name(&clip)?;
+        let output = output_dir.join(&name);
+        let local_receipt = state_dir.join(format!("{name}.json"));
+        if saved_from_listing(&clip, &output, &local_receipt)? {
+            unchanged += 1;
+            continue;
+        }
+        if clip.mtime.is_none() {
+            if let Ok((size, mtime)) = remote.metadata(&clip.path) {
+                clip.size = size;
+                clip.mtime = Some(mtime);
+            } else {
+                clip.mtime = Some(now);
+            }
+        }
+        clips.push(clip);
+    }
+    clips.sort_by_key(|clip| clip.mtime);
+    let active = printing
+        .then(|| clips.last().map(|clip| clip.name.clone()))
+        .flatten();
     for clip in clips {
         if clip.size == 0
             || clip.name.to_ascii_lowercase().starts_with("temp")
@@ -486,6 +524,23 @@ mod tests {
         let mut changed = clip.clone();
         changed.size += 1;
         assert!(!saved(&changed, &output, &receipt).unwrap());
+        let list_clip = gc::Clip {
+            mtime: None,
+            ..clip.clone()
+        };
+        assert!(saved_from_listing(&list_clip, &output, &receipt).unwrap());
+        let zero_size = gc::Clip {
+            size: 0,
+            mtime: None,
+            ..clip.clone()
+        };
+        assert!(!saved_from_listing(&zero_size, &output, &receipt).unwrap());
+        let wrong_size = gc::Clip {
+            size: 121,
+            mtime: None,
+            ..clip
+        };
+        assert!(!saved_from_listing(&wrong_size, &output, &receipt).unwrap());
         fs::remove_dir_all(root).unwrap();
     }
 

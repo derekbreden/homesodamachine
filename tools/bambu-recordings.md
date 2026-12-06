@@ -39,9 +39,12 @@ iCloud Drive (without `--no-evict`), `hsm-printer recordings` actively evicts
 local copies with `brctl evict` once iCloud finishes uploading them, bounding
 local SSD usage instead of waiting on macOS Optimize Mac Storage.
 
-The command downloads closed `/ipcam` video segments, samples them at a fixed
-cadence, and encodes accelerated playback. Sampling, playback, and image-size
-defaults are constants in
+The command lists `/ipcam` in a single FTPS round-trip (`MLSD` or Unix `LIST`)
+and skips per-file `HEAD` checks whenever a clip's filename and byte size already
+match its local receipt, probing exact metadata only for newly closed or changed
+segments. For each unarchived segment, it downloads the closed `/ipcam` video,
+samples it at a fixed cadence, and encodes accelerated playback. Sampling,
+playback, and image-size defaults are constants in
 [`recordings.rs`](hsm/printer-tools/src/recordings.rs). Each frame labels its
 elapsed position in the original recording segment. The original filename is
 preserved in the playback name. Printer filenames use the printer's clock;

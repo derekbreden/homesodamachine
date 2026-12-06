@@ -449,7 +449,8 @@ for the calling shell, as [Print submission](#print-submission) describes.
    file and opens it. `state` then reads the summary: compatible printer, bed type,
    filament, nozzle diameter, time and weight. A path through a hidden directory is
    staged as a visible copy first, in a folder of `~/bambu-ax-staging` named for the
-   file's bytes, and a path inside the working tree walks fastest.
+   file's bytes (pruned automatically by `repo-tools cache-gc`), and a path inside
+   the working tree walks fastest.
 3. **Open the dialog.** `press "Print" --role AXButton`. In `tree`, the group labelled
    `<name> chevron_down` is the printer offered. When it is not the target, the selector's
    popover chooses it: `click <x+70> <y+32> <x+81> <y+91+36n>` from the selector's `@x,y`,
