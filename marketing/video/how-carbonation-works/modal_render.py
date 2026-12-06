@@ -40,8 +40,8 @@ APP_NAME = "hsm-explainer-render"
 CLASS_NAME = "ExplainerRenderer"
 VOLUME_NAME = "hsm-explainer-assets"
 ENCODER_TAG = "modal_bt709_v2"
-MAX_CONTAINERS = 10
-SCALEDOWN_WINDOW_SECS = 180
+MAX_CONTAINERS = 8
+SCALEDOWN_WINDOW_SECS = 45
 DEFAULT_GPU = os.environ.get("HSM_EXPLAINER_GPU", "L4")
 LOCKBOX_BIN = Path.home() / ".local/bin/lockbox"
 

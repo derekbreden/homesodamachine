@@ -19,8 +19,8 @@ APP_NAME = "hsm-blender"
 CLASS_NAME = "BlenderRenderer"
 BLENDER_VERSION = "5.1.2"
 DEFAULT_GPU = os.environ.get("HSM_MODAL_GPU", "L40S")
-SCALEDOWN_WINDOW_SECS = 180
-MAX_CONTAINERS = 16
+SCALEDOWN_WINDOW_SECS = 30
+MAX_CONTAINERS = 6
 LOCKBOX_BIN = Path.home() / ".local/bin/lockbox"
 ADAPTER_LOCAL = Path(__file__).resolve().with_name("blender_adapter.py")
 
