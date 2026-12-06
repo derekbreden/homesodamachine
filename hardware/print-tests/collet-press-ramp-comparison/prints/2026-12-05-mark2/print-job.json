@@ -1,0 +1,61 @@
+{
+  "purpose": "3-way collet-press (HSM-0372) overhang comparison on Mark2 bare Textured PEI Plate at 95 mm centered bed margin (Canon C053 follow-up), keeping the flatter 265 C (L1-5) -> 270 C (L6+) thermal schedule and 12 mm^3/s cap while testing: (1) existing 45-degree STL flat with faucet-style 70% continuous cooling stretch strictly across the rising fork, (2) existing 45-degree STL turned 90 degrees onto its side (zero 45-degree ramp overhang, 1 bed-rooted Support D tree under the flat horizontal U-slot ceiling), and (3) sandbox 63.435-degree (0.5:1 PET-GF chamfer rule) ramp flat with 0 supports and 0% stretch fan, all using faucet 15/15/15/10 mm/s overhang speeds and natural 18-34 s/layer multi-part pacing.",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "printer_task_id": "1529536007",
+  "submitted_name": "2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei.gcode.3mf",
+  "accepted_at": "2026-12-06T01:20:23+00:00",
+  "previous_job_id": "1529094540",
+  "firmware_state_at_launch": "RUNNING",
+  "firmware_total_layers": 87,
+  "mc_remaining_time_min": 107,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [],
+  "ai_monitoring_full_throttle": true,
+  "launch_receipt": ".cache/printer-control/Mark2-1529536007-launch.json",
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.1,
+  "emitted_z_trim_commands_mm": [
+    0.0,
+    0.08
+  ],
+  "emitted_temperatures_c": {
+    "nozzle_layers_1_to_5": 265,
+    "nozzle_layers_6_to_87": 270,
+    "bed_textured_pei": 80,
+    "chamber": 0
+  },
+  "candidates": [
+    {
+      "row": "front",
+      "object": "collet-press-faucet-stretch",
+      "plate_y_mm": [105.07, 125.07],
+      "height_mm": 17.87,
+      "strategy": "Existing 45-degree STL flat, Full Coupon 8 heavy brim, 0 supports, faucet-style 70% continuous cooling stretch strictly across rising fork (0% fan on L1 and flat handle)"
+    },
+    {
+      "row": "middle",
+      "object": "collet-press-side-support-d",
+      "plate_y_mm": [151.07, 168.93],
+      "height_mm": 20.0,
+      "strategy": "Existing 45-degree STL turned 90 degrees onto side (zero 45-degree overhang, continuous 6-wall bend fibers), 1 bed-rooted Support D tree under horizontal U-slot ceiling (0.24 mm Z gap, 3 interface layers), 8 mm outer brim"
+    },
+    {
+      "row": "back",
+      "object": "collet-press-63deg",
+      "plate_y_mm": [194.93, 214.93],
+      "height_mm": 21.01,
+      "strategy": "Sandbox 63.435-degree (0.5:1 PET-GF chamfer rule) ramp flat, Full Coupon 8 heavy brim, 0 supports, 0% stretch fan"
+    }
+  ],
+  "archive_sha256": "7f279debf13b9da4f8f59106193211ad30fa77b42b79fd89484a91db701b17a9",
+  "gcode_sha256": "477bcfc0b13a51adcc8396e069cf7f306870e886dc0bdf7785235aca82966b6c"
+}

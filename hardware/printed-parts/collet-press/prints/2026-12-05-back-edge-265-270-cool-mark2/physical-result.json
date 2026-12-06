@@ -1,0 +1,37 @@
+{
+  "job_id": "1529094540",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "outcome": "IMPROVED_BASE_ROUGH_RAMP",
+  "recorded_at": "2026-12-05",
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.1,
+  "emitted_z_trim_mm": 0.08,
+  "emitted_temperatures_c": {
+    "nozzle_layers_1_to_5": 265,
+    "nozzle_layers_6_to_74": 270,
+    "bed_textured_pei": 80,
+    "chamber": 0
+  },
+  "video": {
+    "clip": "C053",
+    "filename": "A_0001C053A261205_1940458C_CANON.MP4",
+    "archive_path": "Canon-R50V/2026-12-05/A_0001C053A261205_1940458C_CANON.MP4",
+    "sha256": "98658f9799390a1ba266aed97c836b63a1e32e219d627b5e85ffbb808b16b8c5",
+    "duration_s": 143.0
+  },
+  "photos": [
+    "photos/C053-00m05s-bottom-comparison-280c-vs-265-270c.jpg",
+    "photos/C053-00m10s-bottom-edges-comparison.jpg",
+    "photos/C053-00m40s-45deg-ramp-comparison.jpg",
+    "photos/C053-00m55s-265-270c-flat-bottom.jpg",
+    "photos/C053-02m05s-45deg-ramp-side-profile.jpg"
+  ],
+  "observation": "Holding 265 C through Layers 1-5 and stepping to 270 C for Layers 6-74 (12 mm^3/s cap, 0% handle-wall fan) produced a clearly flatter, more level bottom across the handle compared to baseline task 1528415824 (280 C), confirmed both by thumb feel and side-by-side bottom photos (C053-00m05s, C053-00m10s, C053-00m55s), with no negative side effects on the handle. However, the unsupported 45-degree rising fork ramp remained rough and bubbly above Z = 6 mm (where the handle ends and the small 20 x 8.5 mm fork prints alone) — in fact visibly rougher above Z = 6 mm than baseline (C053-00m40s), because slow_down_layer_time = 12 s kept the hot 270 C nozzle crawling directly on top of the small fork tip for 12-16 s without leaving it, while pre_start_fan_time = 0 s meant the 100% overhang fan could not spin up in time on the short 6.7 mm fork tines. Below Z = 6 mm (while the handle gave ~45-80 s/layer away from the ramp), the 45-degree underside lines were straight and uniform.",
+  "derek_quotes": [
+    "this one on my left is the previous one, and this one on my right is the newer one because it's just a lot more level as I run my thumb across it there, and my thumb across this one, and I can still feel the bump pretty clearly all along in there",
+    "this one, bump, newer one, definitely better, so we did work, and I'm not seeing any negative effect from that",
+    "we have the larger problem here of the 45 degree thing that we're doing, and it's just we don't have enough that we're building here for that to work, I think",
+    "I would like you to do some research, spawn all the help you need, consider what's worked so well for the faucet, because we don't have stuff like this on the faucet, and do something on mark two that should be available for you."
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "error_string": "Success.",
+  "export_time": 937,
+  "layer_height": 0.23999999463558197,
+  "plate_index": 0,
+  "prepare_time": 26,
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "feature_type_times": {
+        "Bottom surface": 279.34259033203125,
+        "Bridge": 362.0863342285156,
+        "Brim": 68.4367904663086,
+        "Custom": 310.7411193847656,
+        "Flush": 15.0,
+        "Gap infill": 16.38593864440918,
+        "Inner wall": 1607.0645751953125,
+        "Internal solid infill": 852.9009399414062,
+        "Outer wall": 630.8585815429688,
+        "Overhang wall": 9.733141899108887,
+        "Sparse infill": 1650.2872314453125,
+        "Support": 75.66595458984375,
+        "Support interface": 3.983412742614746,
+        "Top surface": 185.25729370117188,
+        "Travel": 364.3476257324219,
+        "Undefined": 355.42364501953125
+      },
+      "filament_change_times": 0,
+      "filaments": [
+        {
+          "filament_id": "GFT01",
+          "id": 1,
+          "main_used_g": 57.55309295654297,
+          "total_used_g": 57.55308532714844
+        }
+      ],
+      "generate_support_material_time": 38,
+      "id": 1,
+      "infill_time": 76,
+      "layer_filament_change": 0,
+      "main_predication": 6090.5400390625,
+      "make_perimeters_time": 44,
+      "obj_cached_cnt": 0,
+      "objects": [
+        {
+          "bbox": {
+            "depth": 20.0,
+            "height": 17.86878776550293,
+            "width": 101.62615203857422,
+            "x": 116.68694305419922,
+            "y": 105.06560516357422,
+            "z": 2.4853541447100724e-10
+          },
+          "id": 5,
+          "name": "collet-press-faucet-stretch",
+          "triangle_count": 1060
+        },
+        {
+          "bbox": {
+            "depth": 17.86878204345703,
+            "height": 20.0,
+            "width": 101.62615966796875,
+            "x": 111.68692016601562,
+            "y": 151.06561279296875,
+            "z": 0.0
+          },
+          "id": 9,
+          "name": "collet-press-side-support-d",
+          "triangle_count": 1060
+        },
+        {
+          "bbox": {
+            "depth": 20.00000762939453,
+            "height": 21.01296043395996,
+            "width": 97.16484069824219,
+            "x": 118.91757202148438,
+            "y": 194.93438720703125,
+            "z": 2.0019541580040823e-11
+          },
+          "id": 13,
+          "name": "collet-press-63deg",
+          "triangle_count": 1066
+        },
+        {
+          "bbox": {
+            "depth": 40.0,
+            "height": 3.0799999237060547,
+            "width": 97.61309814453125,
+            "x": 106.68690490722656,
+            "y": 95.06560516357422,
+            "z": 2.4853541447100724e-10
+          },
+          "id": 17,
+          "name": "collet-press-faucet-stretch — Full Coupon 8 heavy snap-off perimeter brim",
+          "triangle_count": 2734
+        },
+        {
+          "bbox": {
+            "depth": 40.00000762939453,
+            "height": 3.0799999237060547,
+            "width": 96.982421875,
+            "x": 108.91759490966797,
+            "y": 184.93438720703125,
+            "z": 2.0019541580040823e-11
+          },
+          "id": 21,
+          "name": "collet-press-63deg — Full Coupon 8 heavy snap-off perimeter brim",
+          "triangle_count": 2656
+        }
+      ],
+      "sliced_time": 537,
+      "sliced_time_with_cache": 349,
+      "total_predication": 6531.61209397881,
+      "triangle_count": 8576,
+      "warning_message": ""
+    }
+  ],
+  "sparse_infill_density": 15.0,
+  "upward_compatible_machine": [
+    "Bambu Lab H2S 0.4 nozzle",
+    "Bambu Lab H2D 0.4 nozzle",
+    "Bambu Lab H2D Pro 0.4 nozzle",
+    "Bambu Lab A2L 0.4 nozzle"
+  ],
+  "wall_loops": 2
+}

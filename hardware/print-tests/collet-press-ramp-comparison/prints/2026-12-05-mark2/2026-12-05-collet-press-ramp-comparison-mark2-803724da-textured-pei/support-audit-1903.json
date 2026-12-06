@@ -1,0 +1,61 @@
+{
+  "coordinate_frame": {
+    "plate_to_cad_transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -213.048063874,
+      -204.934393883,
+      0.0
+    ],
+    "plate_to_cad_translation_mm": [
+      -213.048064,
+      -204.934394,
+      0.0
+    ]
+  },
+  "first_layer_z_mm": 0.2,
+  "inputs": {
+    "gcode": "hardware/print-tests/collet-press-ramp-comparison/prints/2026-12-05-mark2/2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei/2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei.gcode.3mf plate_1.gcode, object 1903",
+    "gcode_sha256": "477bcfc0b13a51adcc8396e069cf7f306870e886dc0bdf7785235aca82966b6c",
+    "model": "hardware/print-tests/collet-press-ramp-comparison/parts/collet-press-63deg.stl",
+    "model_sha256": "cfbb0dabc74fe0eb571a1ee27f45c10a55b07fd27c4e29b0a6cdbd7166973515",
+    "profile": "hardware/print-tests/collet-press-ramp-comparison/prints/2026-12-05-mark2/2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei/2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei.3mf",
+    "profile_sha256": "2fa4e679f42f4240817b18d045d9dee57b486dd043ad5ca04b2ebf4eac9d155d"
+  },
+  "interface_feature_policy": "All support bodies are retained; unlabelled interfaces have unknown contact count and build-up.",
+  "interfaces": [],
+  "piece": "collet-press-63deg",
+  "schema": 1,
+  "slicer": "BambuStudio 02.08.02.61",
+  "slicer_settings": {
+    "layer_height": "0.24",
+    "support_bottom_z_distance": "0.3",
+    "support_interface_bottom_layers": "2",
+    "support_interface_spacing": "0",
+    "support_interface_top_layers": "3",
+    "support_object_xy_distance": "0.5",
+    "support_on_build_plate_only": "0",
+    "support_style": "default",
+    "support_threshold_angle": "35",
+    "support_top_z_distance": "0.24",
+    "support_type": "tree(auto)"
+  },
+  "summary": {
+    "bed_rooted_bodies": 0,
+    "bodies_without_interface_labels": 0,
+    "explicit_interface_islands": 0,
+    "interface_islands": 0,
+    "model_rooted_bodies": 0,
+    "shortest_build_up_mm": null,
+    "shortest_labelled_build_up_mm": null,
+    "support_bodies": 0
+  },
+  "trees": []
+}

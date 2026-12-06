@@ -42,6 +42,12 @@
       "bytes": 82023,
       "sha256": "6683ac5bbb10af32a4972ca3a5e8cfa37978ad16ea63b098d58724dbe30566cf"
     },
+    "0162b789d68a587c14a9c63aefba68c9286e619c": {
+      "archive": "collet-press-ramp-comparison-mark2-330e0f24836389c0.zip",
+      "bytes": 107717,
+      "offset": 74,
+      "sha256": "2fa4e679f42f4240817b18d045d9dee57b486dd043ad5ca04b2ebf4eac9d155d"
+    },
     "0185bd54adb390103aca9939e4911e64575a0fb9": {
       "archive": "legacy-print-1-96fff246bf8249b5.zip",
       "offset": 34491634,
@@ -6888,6 +6894,12 @@
       "offset": 510480,
       "sha256": "e635913d15509b5497b4d7871004e5c3b9f4c3bdedf50659571322adde1dd76c"
     },
+    "bcb70eb445c9593a673284cc66c82d9e76ca4ebc": {
+      "archive": "collet-press-ramp-comparison-mark2-330e0f24836389c0.zip",
+      "bytes": 1070539,
+      "offset": 107865,
+      "sha256": "7f279debf13b9da4f8f59106193211ad30fa77b42b79fd89484a91db701b17a9"
+    },
     "bcd0e2c9c3f4be6640aca8b0df5c7e910e59424e": {
       "archive": "legacy-print-4-5a0bc4e99ad5423d.zip",
       "offset": 780541981,
@@ -9284,6 +9296,8 @@
     "hardware/print-tests/asse-body-seating/prints/2026-11-03-asse-body-cap-mark1-55f9455e/2026-11-03-asse-body-cap-mark1-55f9455e.3mf": "e8e4cac2942788a205d0968508d23e34633bbb2d",
     "hardware/print-tests/asse-body-seating/prints/2026-11-03-asse-body-cap-mark1-55f9455e/2026-11-03-asse-body-cap-mark1-55f9455e.gcode.3mf": "f038534cd41e24236b1ab14ac5aa33a796a73e77",
     "hardware/print-tests/asse-body-seating/prints/2026-11-03-asse-body-cap-mark1-55f9455e/coordinates-1901.3mf": "7f17b4981374c5d6237cb0b7d159122d8f28c6e3",
+    "hardware/print-tests/collet-press-ramp-comparison/prints/2026-12-05-mark2/2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei/2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei.3mf": "0162b789d68a587c14a9c63aefba68c9286e619c",
+    "hardware/print-tests/collet-press-ramp-comparison/prints/2026-12-05-mark2/2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei/2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei.gcode.3mf": "bcb70eb445c9593a673284cc66c82d9e76ca4ebc",
     "hardware/print-tests/east-rear-rail-fit/prints/2026-11-18-mark1/2026-11-18-east-rear-rail-fit-mark1-c9baa82b-textured-pei.3mf": "9e265c5b2a5ee9747dfe6d6ad6f47c9d2a9769be",
     "hardware/print-tests/east-rear-rail-fit/prints/2026-11-18-mark1/2026-11-18-east-rear-rail-fit-mark1-c9baa82b-textured-pei.gcode.3mf": "265db89c671a53c716be4ca2a3c92fd44d7efaaf",
     "hardware/print-tests/enclosure-infill/mark2-v1/input.3mf": "b408ef995e0df01ac1c5231ca4a7fcf5af693a26",

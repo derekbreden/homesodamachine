@@ -1029,6 +1029,279 @@
       ],
       "pose_reason": "Identical to baseline task 1528415824: handle flat on the bed and fork rising from it at yaw 0 deg on the rear edge."
     },
+    "collet-press-ramp-comparison": {
+      "printer": "Mark2",
+      "nozzle": {
+        "side": "left",
+        "diameter_mm": 0.4,
+        "flow": "Standard",
+        "hardened": true,
+        "reason": "Mark2 left hardened 0.4 mm Standard nozzle for black PET-GF15 while Mark1 is out of service."
+      },
+      "material": "Polymaker Fiberon PET-GF15, black",
+      "z_trim_mm": {
+        "value": 0.1,
+        "reason": "Keep Mark2's verified +0.10 mm user Z trim (G29.1 Z0.08 on Textured PEI Plate)."
+      },
+      "yaw_degrees": 0.0,
+      "spacing_mm": 16,
+      "plate_border_mm": 20.0,
+      "settings": {
+        "nozzle_temperature_initial_layer": {
+          "value": [
+            "265",
+            "265",
+            "270"
+          ],
+          "reason": "Retain 265 C Layer 1 from task 1529094540 (C053 confirmed flatter base)."
+        },
+        "nozzle_temperature": {
+          "value": [
+            "265",
+            "265",
+            "270"
+          ],
+          "reason": "Hold 265 C through Layers 1-5, then step to 270 C at Layer 6 via layer_change_gcode (validated flatter base in C053)."
+        },
+        "layer_change_gcode": {
+          "value": "; layer num/total_layer_count: {layer_num+1}/[total_layer_count]\n; update layer progress\nM73 L{layer_num+1}\nM991 S0 P{layer_num} ;notify layer change\n{if layer_num == 5}\nM104 S270 ; step from 265 C (layers 1-5) to 270 C (layers 6+)\n{endif}",
+          "reason": "Step nozzle from 265 C (Layers 1-5) to 270 C (Layers 6+), proven flatter in C053."
+        },
+        "filament_max_volumetric_speed": {
+          "value": [
+            "12",
+            "12",
+            "5"
+          ],
+          "reason": "Keep 12 mm^3/s volumetric cap matched to 265-270 C extrusion."
+        },
+        "close_fan_the_first_x_layers": {
+          "value": [
+            "1"
+          ],
+          "reason": "Allow localized overhang cooling from Layer 2 onward."
+        },
+        "overhang_1_4_speed": {
+          "value": [
+            "15",
+            "15",
+            "15",
+            "15",
+            "15"
+          ],
+          "reason": "Faucet tip_end_splice overhang speed (15 mm/s) for clean overhang edges without nozzle dwelling."
+        },
+        "overhang_2_4_speed": {
+          "value": [
+            "15",
+            "15",
+            "15",
+            "15",
+            "15"
+          ],
+          "reason": "Faucet tip_end_splice overhang speed (15 mm/s)."
+        },
+        "overhang_3_4_speed": {
+          "value": [
+            "15",
+            "15",
+            "15",
+            "15",
+            "15"
+          ],
+          "reason": "Faucet tip_end_splice overhang speed (15 mm/s)."
+        },
+        "override_process_overhang_speed": {
+          "value": [
+            "0",
+            "0",
+            "0"
+          ],
+          "reason": "Use the process faucet overhang speeds."
+        },
+        "support_object_xy_distance": {
+          "value": "0.5",
+          "reason": "Clean lateral release gap for the side-lying candidate's open U-slot Support D tab (matches front-top and funnel-frame)."
+        }
+      },
+      "parts": [
+        {
+          "name": "collet-press-faucet-stretch",
+          "stl": "hardware/printed-parts/collet-press/collet-press.stl",
+          "features": [
+            {
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "width_mm": 10.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 3.08,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 40.0,
+              "corner_keep_mm": 18.0,
+              "exclude_boxes_print_mm": [
+                [
+                  36.8,
+                  -22.0,
+                  52.0,
+                  22.0
+                ]
+              ],
+              "reason": "Full Coupon 8 brim matching prior collet-press trials while clearing the rising 45-degree fork ramp."
+            },
+            {
+              "name": "Faucet-style fork stretch cooling",
+              "kind": "cooling_stretch",
+              "origin_source_mm": [
+                -8.828427,
+                0.0,
+                0.0
+              ],
+              "axis_source": [
+                0.70710678,
+                0.0,
+                0.70710678
+              ],
+              "span_mm": [
+                0.4,
+                25.0
+              ],
+              "fan_percent": 70.0,
+              "reason": "Apply the faucet's tip_end_cooling continuous 70% part fan across the rising 45-degree fork from Layer 2 (dot >= 0.40 mm skips all of Layer 1 and the flat handle) so the blower is already spun up before every short 6.7 mm fork tine."
+            }
+          ],
+          "object_settings": {
+            "wall_loops": {
+              "value": "6",
+              "reason": "Production collet-press structural perimeters."
+            },
+            "sparse_infill_density": {
+              "value": "100%",
+              "reason": "Production collet-press solid core."
+            },
+            "sparse_infill_pattern": {
+              "value": "zig-zag",
+              "reason": "Production collet-press continuous solid fill."
+            },
+            "enable_support": {
+              "value": "0",
+              "reason": "Candidate 1 tests faucet-style continuous 70% fork stretch cooling without supports."
+            },
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by separate-object Full Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by separate-object Full Coupon 8 heavy perimeter brim."
+            }
+          }
+        },
+        {
+          "name": "collet-press-side-support-d",
+          "stl": "hardware/printed-parts/collet-press/collet-press.stl",
+          "pose": {
+            "turns": [
+              [
+                "x",
+                90
+              ]
+            ]
+          },
+          "start_plate_row": true,
+          "object_settings": {
+            "wall_loops": {
+              "value": "6",
+              "reason": "Six continuous unbroken perimeter loops running from handle through the 45-degree bend to both fork tips."
+            },
+            "sparse_infill_density": {
+              "value": "100%",
+              "reason": "Production collet-press solid core."
+            },
+            "sparse_infill_pattern": {
+              "value": "zig-zag",
+              "reason": "Production collet-press continuous solid fill."
+            },
+            "enable_support": {
+              "value": "1",
+              "reason": "Candidate 2 prints the 45-degree bend flat in XY (zero ramp overhang) with one open-sided Support D tab under the horizontal U-slot ceiling at Z = 13.28 mm."
+            },
+            "brim_type": {
+              "value": "outer_only",
+              "reason": "Standard 8 mm single-layer outer brim stabilizes the narrow 6 mm side-lying handle while auto-merging cleanly around the Support D tree base."
+            },
+            "brim_width": {
+              "value": "8",
+              "reason": "8 mm outer brim stabilizes the 20 mm-tall, 6 mm-wide side-lying bar."
+            }
+          }
+        },
+        {
+          "name": "collet-press-63deg",
+          "stl": "hardware/print-tests/collet-press-ramp-comparison/parts/collet-press-63deg.stl",
+          "start_plate_row": true,
+          "features": [
+            {
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "width_mm": 10.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 3.08,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 40.0,
+              "corner_keep_mm": 18.0,
+              "exclude_boxes_print_mm": [
+                [
+                  38.4,
+                  -22.0,
+                  54.0,
+                  22.0
+                ]
+              ],
+              "reason": "Full Coupon 8 brim clearing the rising 63.4-degree (0.5:1) ramp crease at print X = +39.42 mm."
+            }
+          ],
+          "object_settings": {
+            "wall_loops": {
+              "value": "6",
+              "reason": "Production collet-press structural perimeters."
+            },
+            "sparse_infill_density": {
+              "value": "100%",
+              "reason": "Production collet-press solid core."
+            },
+            "sparse_infill_pattern": {
+              "value": "zig-zag",
+              "reason": "Production collet-press continuous solid fill."
+            },
+            "enable_support": {
+              "value": "0",
+              "reason": "Candidate 3 tests the proven 63.4-degree (0.5:1) PET-GF chamfer rule completely supportless with 0% ordinary wall fan."
+            },
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by separate-object Full Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by separate-object Full Coupon 8 heavy perimeter brim."
+            }
+          }
+        }
+      ],
+      "pose_reason": "Three-way collet-press overhang comparison at 265->270 C on Mark2: (1) flat 45-deg with faucet-style 70% fork stretch cooling, (2) side-lying 45-deg with continuous fibers and one open-sided Support D U-slot tab, and (3) flat 63.4-deg (0.5:1 rule) supportless."
+    },
     "foam-shell": {
       "printer": "Mark2",
       "nozzle": {

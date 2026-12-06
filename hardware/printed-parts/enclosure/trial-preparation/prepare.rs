@@ -23,9 +23,9 @@ use hsm_print_prep::faucet_contact::ContactBand;
 use hsm_print_prep::mesh::{closed_check, Mesh as RawMesh};
 use hsm_print_prep::profile::{self, first_text, relative};
 use hsm_print_prep::project::{Paint, Plate, Range};
-use hsm_print_prep::{faucet, npz, seam, sha256_hex, slice};
+use hsm_print_prep::{faucet, npz, seam, sha256_hex, slice, stretch_cooling};
 use serde_json::{json, Map, Value};
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
 
 const HERE: &str = "hardware/printed-parts/enclosure/trial-preparation";
@@ -265,6 +265,11 @@ fn derive_features(root: &Path, mesh: &Mesh, declared: &[Value]) -> Result<Vec<F
             "heavy_perimeter_brim" => {
                 let mut m = feature.as_object().cloned().context("heavy perimeter brim")?;
                 m.insert("kind".into(), json!("heavy_perimeter_brim"));
+                found.push(Feature { record: m, paint_faces: vec![], paint_codes: Default::default(), boundary_points: vec![] });
+            }
+            "cooling_stretch" => {
+                let mut m = feature.as_object().cloned().context("cooling stretch")?;
+                m.insert("kind".into(), json!("cooling_stretch"));
                 found.push(Feature { record: m, paint_faces: vec![], paint_codes: Default::default(), boundary_points: vec![] });
             }
             other => bail!("unknown feature kind {other}"),
@@ -851,6 +856,30 @@ fn prepare(root: &Path, name: &str, printer: Option<&str>, bed_override: Option<
             brim_record["reason"] = reason;
             record["heavy_perimeter_brim"] = brim_record;
         }
+        let mut stretches = Vec::new();
+        for f in inst.features.iter().filter(|f| f.kind() == "cooling_stretch" && f.enabled()) {
+            let origin_src: [f64; 3] = serde_json::from_value(f.record.get("origin_source_mm").cloned().context("cooling_stretch.origin_source_mm")?)?;
+            let axis_src: [f64; 3] = serde_json::from_value(f.record.get("axis_source").cloned().context("cooling_stretch.axis_source")?)?;
+            let span: [f64; 2] = serde_json::from_value(f.record.get("span_mm").cloned().context("cooling_stretch.span_mm")?)?;
+            let fan_percent = f.record.get("fan_percent").and_then(Value::as_f64).context("cooling_stretch.fan_percent")?;
+            let origin_plate = source_to_plate(origin_src);
+            let axis_raw = mat_vec(&build_rotation, axis_src);
+            let norm = (axis_raw[0].powi(2) + axis_raw[1].powi(2) + axis_raw[2].powi(2)).sqrt();
+            if norm < 1e-9 { bail!("{}: cooling_stretch axis_source is zero", inst.name); }
+            let axis_plate = [axis_raw[0] / norm, axis_raw[1] / norm, axis_raw[2] / norm];
+            stretches.push(json!({
+                "name": f.record.get("name").and_then(Value::as_str).unwrap_or("cooling-stretch"),
+                "identify_id": identify_id,
+                "origin_plate_mm": origin_plate,
+                "axis_plate": axis_plate,
+                "span_mm": span,
+                "fan_percent": fan_percent,
+                "reason": f.record.get("reason").cloned().unwrap_or(Value::Null),
+            }));
+        }
+        if !stretches.is_empty() {
+            record["cooling_stretches"] = json!(stretches);
+        }
         let ranges = derive::layer_ranges(&inst.features);
         plate.objects[index].ranges = ranges.iter().map(|r| Range {
             min_z: r["min_z"].as_f64().unwrap(), max_z: r["max_z"].as_f64().unwrap(),
@@ -943,6 +972,91 @@ fn prepare(root: &Path, name: &str, printer: Option<&str>, bed_override: Option<
 
 fn sub3(a: [f64; 3], b: [f64; 3]) -> [f64; 3] { [a[0] - b[0], a[1] - b[1], a[2] - b[2]] }
 
+fn apply_cooling_stretches(archive: &Path, work_dir: &Path, preparation: &Value) -> Result<Vec<Value>> {
+    let mut specs = Vec::new();
+    for obj in preparation["objects"].as_array().into_iter().flatten() {
+        for s in obj["cooling_stretches"].as_array().into_iter().flatten() {
+            specs.push(s.clone());
+        }
+    }
+    if specs.is_empty() {
+        return Ok(vec![]);
+    }
+    let mut gcode_bytes = Vec::new();
+    {
+        let mut zip = zip::ZipArchive::new(std::fs::File::open(archive)?)?;
+        std::io::Read::read_to_end(&mut zip.by_name("Metadata/plate_1.gcode")?, &mut gcode_bytes)?;
+    }
+    let mut reports = Vec::new();
+    for (idx, spec) in specs.iter().enumerate() {
+        let src = work_dir.join(format!("stretch-{idx}-in.gcode"));
+        let dst = work_dir.join(format!("stretch-{idx}-out.gcode"));
+        std::fs::write(&src, &gcode_bytes)?;
+        let stretch = stretch_cooling::Stretch {
+            object: spec["identify_id"].as_i64().context("cooling_stretch.identify_id")?,
+            origin: serde_json::from_value(spec["origin_plate_mm"].clone())?,
+            axis: serde_json::from_value(spec["axis_plate"].clone())?,
+            span: serde_json::from_value(spec["span_mm"].clone())?,
+            fan_percent: spec["fan_percent"].as_f64().context("cooling_stretch.fan_percent")?,
+        };
+        let reading = stretch_cooling::apply(&src, &dst, &stretch)?;
+        if reading.cooled_moves == 0 {
+            bail!("cooling_stretch {} matched zero model moves", spec["name"]);
+        }
+        let input_sha = sha256_hex(&gcode_bytes);
+        gcode_bytes = std::fs::read(&dst)?;
+        reports.push(json!({
+            "name": spec["name"],
+            "identify_id": stretch.object,
+            "origin_plate_mm": stretch.origin,
+            "axis_plate": stretch.axis,
+            "span_mm": stretch.span,
+            "fan_percent": stretch.fan_percent,
+            "gcode_input_sha256": input_sha,
+            "gcode_sha256": sha256_hex(&gcode_bytes),
+            "cooled_moves": reading.cooled_moves,
+            "cooled_path_mm": reading.cooled_mm,
+            "cooled_commanded_motion_seconds": reading.cooled_seconds,
+            "already_cooled_commanded_motion_seconds": reading.already_cooled_seconds,
+            "other_model_commanded_motion_seconds": reading.other_seconds,
+            "fan_commands_added": reading.fan_commands,
+            "cooled_z_mm": reading.z_mm,
+        }));
+    }
+    let md5_bytes = hsm_print_prep::ids::md5_hex(&gcode_bytes).into_bytes();
+    let replaced: BTreeMap<String, Vec<u8>> = BTreeMap::from([
+        ("Metadata/plate_1.gcode".into(), gcode_bytes),
+        ("Metadata/plate_1.gcode.md5".into(), md5_bytes),
+    ]);
+    let tmp = work_dir.join("stretched.gcode.3mf");
+    {
+        let mut src_zip = zip::ZipArchive::new(std::fs::File::open(archive)?)?;
+        let mut dst_zip = zip::ZipWriter::new(std::fs::File::create(&tmp)?);
+        let opts = zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated);
+        let mut written = BTreeSet::new();
+        for i in 0..src_zip.len() {
+            let mut entry = src_zip.by_index(i)?;
+            let name = entry.name()?.to_string();
+            dst_zip.start_file(&name, opts)?;
+            if let Some(bytes) = replaced.get(&name) {
+                std::io::Write::write_all(&mut dst_zip, bytes)?;
+            } else {
+                std::io::copy(&mut entry, &mut dst_zip)?;
+            }
+            written.insert(name);
+        }
+        for (name, bytes) in &replaced {
+            if !written.contains(name) {
+                dst_zip.start_file(name, opts)?;
+                std::io::Write::write_all(&mut dst_zip, bytes)?;
+            }
+        }
+        dst_zip.finish()?;
+    }
+    std::fs::rename(&tmp, archive)?;
+    Ok(reports)
+}
+
 fn prepare_contact(root: &Path, directory: &Path, piece: &Value, plate: &mut Plate) -> Result<Option<Value>> {
     let Some(recipe_name) = piece["nonplanar_contacts"].as_str() else { return Ok(None) };
     let recipe_path = root.join(recipe_name);
@@ -1018,6 +1132,10 @@ fn slice_project(root: &Path, directory: &Path, slicer: &Path) -> Result<PathBuf
         added_motion = restoration["added_commanded_motion_seconds"].as_f64().unwrap_or(0.);
         let object = contact["object"].as_str().context("contact object")?;
         preparation["nonplanar_contact"]["restoration"] = json!({object: restoration});
+    }
+    let stretch_reports = apply_cooling_stretches(&archive, &native, &preparation)?;
+    if !stretch_reports.is_empty() {
+        preparation["stretch_cooling"] = json!(stretch_reports);
     }
     let mut zip = zip::ZipArchive::new(std::fs::File::open(&archive)?)?;
     let mut gcode = Vec::new();

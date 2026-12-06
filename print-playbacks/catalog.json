@@ -1507,18 +1507,18 @@
     "recipe_commit": "b4fe44fcb30706d9a768161ba9076fca900cdf1d"
   },
   "HSM-0372": {
-    "title": "Collet press back-edge 265/270 °C + ramp cooling · Mark2",
-    "sha256": "52e723acb96996525f76154eec6a2480dcfebcdb4337237fb73e516511ad57ea",
-    "slice": "hardware/printed-parts/collet-press/prints/2026-12-05-back-edge-265-270-cool-mark2/2026-12-05-collet-press-back-edge-265-270-cool-mark2-cbc6b995-textured-pei/2026-12-05-collet-press-back-edge-265-270-cool-mark2-cbc6b995-textured-pei.gcode.3mf",
+    "title": "Collet press 3-way overhang comparison · Mark2",
+    "sha256": "af85675800e0c11d25548052522dc6688c84f2b87a1d95111ea1029c11b7cffb",
+    "slice": "hardware/print-tests/collet-press-ramp-comparison/prints/2026-12-05-mark2/2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei/2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
-    "recipe_target": "collet-press-back-edge-265-270-cool",
-    "recipe_sha256": "f09930bc3f9e4d4bc4926ed9c5966ee9d4f8e32380c10dd584e4b079470f0a8d",
-    "project_sha256": "6a1c6e614cf8aae0d339b5bd603af08636a3dfb78850d4a60701268dabe11512",
-    "archive_sha256": "f6d256e6c1ceffe017f46b92da6d10885ca2d3bc2c5a30e446d41d35d1b49335",
-    "gcode_sha256": "e9eafe916af7c7599028a6d371590ae33ebe2543973c0ef5737e2aca6f692637",
+    "recipe_target": "collet-press-ramp-comparison",
+    "recipe_sha256": "34e703efb4f36d2abfdc4cf667d3abae6492e462ded2d6a600231ca986a63504",
+    "project_sha256": "2fa4e679f42f4240817b18d045d9dee57b486dd043ad5ca04b2ebf4eac9d155d",
+    "archive_sha256": "7f279debf13b9da4f8f59106193211ad30fa77b42b79fd89484a91db701b17a9",
+    "gcode_sha256": "477bcfc0b13a51adcc8396e069cf7f306870e886dc0bdf7785235aca82966b6c",
     "kind": "plan",
-    "layers": 74,
+    "layers": 87,
     "model_sha256": "c7844502e96123f02d6653b0a793f2dcd74964f7022f125d3b3929ebbd0c9141",
     "process": {
       "Material": "Polymaker Fiberon PET-GF15, black",
@@ -1526,19 +1526,17 @@
       "Nozzle": "Left 0.4 mm Standard",
       "Nozzle temperature": "265 °C (Layers 1–5) → 270 °C (Layers 6+)",
       "Max volumetric flow": "12 mm³/s",
-      "Cooling": "0% ordinary walls · 100% overhang/recovery at 50% (25/20 mm/s) · 12 s min layer time",
-      "Build plate": "Textured PEI Plate",
+      "Candidates": "1: flat 45° + faucet 70% fork stretch · 2: side-lying 45° + 1 bed-rooted Support D U-slot tab · 3: flat 63.4° (0.5:1) supportless",
+      "Cooling": "0% ordinary handle walls · 70% continuous fork stretch on Candidate 1 · faucet 15/15/15/10 mm/s overhang speeds · natural 18–34 s/layer",
+      "Build plate": "Textured PEI Plate (95 mm centered bed margin)",
       "Z trim": "+0.10 mm user (G29.1 Z0.08)",
       "Layer heights": "0.2 mm first, 0.24 mm nominal",
       "Walls": "6",
       "Infill": "100% zig-zag",
-      "Supports": "None in emitted slice",
-      "Brim": "Full Coupon 8 heavy snap-off perimeter brim (10.0 × 3.08 mm)",
-      "Bridge flow": "1.25",
-      "Process bridge speed": "15 mm/s",
-      "Filament bridge speed": "15 mm/s"
+      "Supports": "None on Candidates 1 & 3 · 1 bed-rooted Support D tree under Candidate 2 horizontal U-slot ceiling (0.24 mm Z gap, 3 interface layers)",
+      "Brim": "Full Coupon 8 heavy snap-off perimeter brim (Candidates 1 & 3) · 8 mm outer brim (Candidate 2)"
     },
-    "recipe_commit": "420d76e28aacc7a98f88d6e18d6bd4de1ef47565"
+    "recipe_commit": "fdb7f10638a0332e2621a79e1af8a1270af80075"
   },
   "HSM-0390": {
     "title": "Funnel mold cavity · Mark1 print plan",

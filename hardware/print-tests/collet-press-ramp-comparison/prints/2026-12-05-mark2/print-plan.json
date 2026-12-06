@@ -1,0 +1,139 @@
+{
+  "purpose": "Bind the current collet-press-ramp-comparison mesh to its production project, native slice and published replay.",
+  "piece": "collet-press-ramp-comparison",
+  "material_id": "HSM-0372",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "status": "prepared",
+  "prepared_utc": "2026-12-06T01:15:16+00:00",
+  "source_revision": "fdb7f10638a0332e2621a79e1af8a1270af80075",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true,
+    "reason": "Mark2 left hardened 0.4 mm Standard nozzle for black PET-GF15 while Mark1 is out of service.",
+    "side": "left",
+    "sliced_diameter_mm": 0.4,
+    "sliced_volume_type": "Standard"
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.1,
+  "emitted_z_trim_commands_mm": [
+    0,
+    0.08
+  ],
+  "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+  "recipe_sha256": "34e703efb4f36d2abfdc4cf667d3abae6492e462ded2d6a600231ca986a63504",
+  "profile": "hardware/printed-parts/petgf.profile.json",
+  "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
+  "source_stl": "hardware/printed-parts/collet-press/collet-press.stl",
+  "source_stl_sha256": "c7844502e96123f02d6653b0a793f2dcd74964f7022f125d3b3929ebbd0c9141",
+  "source_fine_archive": "hardware/printed-parts/collet-press/collet-press.step.npz",
+  "source_fine_archive_sha256": "590d6b3e44e99824ee4368755355410c04fa471e0612ccb0c465b30f589f1f9c",
+  "archive": "2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei/2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei.gcode.3mf",
+  "archive_sha256": "7f279debf13b9da4f8f59106193211ad30fa77b42b79fd89484a91db701b17a9",
+  "gcode_sha256": "477bcfc0b13a51adcc8396e069cf7f306870e886dc0bdf7785235aca82966b6c",
+  "project": "2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei/2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei.3mf",
+  "project_sha256": "2fa4e679f42f4240817b18d045d9dee57b486dd043ad5ca04b2ebf4eac9d155d",
+  "preparation": "2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei/preparation.json",
+  "native_review": "2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei/review.json",
+  "support_audits": [
+    "2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei/support-audit-1901.json",
+    "2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei/support-audit-1902.json",
+    "2026-12-05-collet-press-ramp-comparison-mark2-803724da-textured-pei/support-audit-1903.json"
+  ],
+  "layers": 87,
+  "estimated_seconds": 6531.61209397881,
+  "minimum_bead_bed_margin_mm": 94.966,
+  "native_slicer_warnings": [],
+  "project_source_mesh_checks": [
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 7.460982942575356e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "collet-press-faucet-stretch",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          116.68694293499999,
+          105.065606117,
+          0
+        ],
+        [
+          218.313092589,
+          125.065606117,
+          17.868787766
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 532
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 4.975593270728496e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "collet-press-side-support-d",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          111.68692517299999,
+          151.065606117,
+          0
+        ],
+        [
+          213.313074827,
+          168.934393883,
+          20
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 532
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 8.675442586536519e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "collet-press-63deg",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          118.91757070999999,
+          194.934393883,
+          0
+        ],
+        [
+          216.08240806999999,
+          214.934393883,
+          21.012960434
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 535
+    }
+  ],
+  "replay_sha256": "af85675800e0c11d25548052522dc6688c84f2b87a1d95111ea1029c11b7cffb",
+  "replay": "print-playbacks/af85675800e0c11d25548052522dc6688c84f2b87a1d95111ea1029c11b7cffb.json.gz",
+  "replaced_replay_sha256": "52e723acb96996525f76154eec6a2480dcfebcdb4337237fb73e516511ad57ea"
+}
