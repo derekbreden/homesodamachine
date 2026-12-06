@@ -2914,12 +2914,12 @@
               "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
             },
             "overhang_1_4_speed": {
-              "value": "0,0,0,0,0",
-              "reason": "The accessory plate runs shallow overhang walls at their own speed."
+              "value": "15,15,15,15,15",
+              "reason": "Use the 15 mm/s shallow-overhang speed proven razor-clean on the 63.4-degree (0.5:1) collet-press fork in C055."
             },
             "overhang_2_4_speed": {
-              "value": "0,0,0,0,0",
-              "reason": "The accessory plate runs shallow overhang walls at their own speed."
+              "value": "15,15,15,15,15",
+              "reason": "Use the 15 mm/s overhang speed proven razor-clean on the 63.4-degree (0.5:1) collet-press fork in C055."
             }
           },
           "start_plate_row": true
@@ -3009,6 +3009,34 @@
             "268"
           ],
           "reason": "The tower stands at the back left beside Row 3 (collet-press + reservoir-b-fill-guide), clear of every part and full 10 mm heavy brim, inside the 20 mm bed border."
+        },
+        "nozzle_temperature_initial_layer": {
+          "value": [
+            "265",
+            "265",
+            "270"
+          ],
+          "reason": "Hold 265 C through Layers 1-5 to keep long PET-GF bases (collet-press, pump-retainer) flat on Textured PEI (validated in C053 and C055)."
+        },
+        "nozzle_temperature": {
+          "value": [
+            "265",
+            "265",
+            "270"
+          ],
+          "reason": "Hold 265 C through Layers 1-5, then step to 270 C at Layer 6 via layer_change_gcode (validated flatter base with zero drawbacks in C053 and C055)."
+        },
+        "layer_change_gcode": {
+          "value": "; layer num/total_layer_count: {layer_num+1}/[total_layer_count]\n; update layer progress\nM73 L{layer_num+1}\nM991 S0 P{layer_num} ;notify layer change\n{if layer_num == 5}\nM104 S270 ; step from 265 C (layers 1-5) to 270 C (layers 6+)\n{endif}",
+          "reason": "Step nozzle from 265 C (Layers 1-5) to 270 C (Layers 6+), proven flatter on Textured PEI in C053 and C055."
+        },
+        "filament_max_volumetric_speed": {
+          "value": [
+            "12",
+            "12",
+            "5"
+          ],
+          "reason": "Match 12 mm^3/s volumetric flow cap to 265-270 C PET-GF extrusion."
         }
       }
     },
