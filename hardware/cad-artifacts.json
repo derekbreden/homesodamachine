@@ -5339,9 +5339,8 @@
       "unproven": true
     },
     "hardware/printed-parts/collet-press/collet-press.step": {
-      "commit": "9a21d37d72e5d184f8606a240318ac93e54f76bc",
-      "inputs": "53949e387422dae8820f4c82a8d961e94d635f4d9158904980cca403ef774f07",
-      "unproven": true
+      "commit": "5ba217cecfff58c687c9a97578304b2becf9bfd0",
+      "inputs": "53949e387422dae8820f4c82a8d961e94d635f4d9158904980cca403ef774f07"
     },
     "hardware/printed-parts/collet-press/collet-press.step.mesh": {
       "commit": "66ab4f655093aba85e9345e6c205258256015611",
@@ -5349,9 +5348,8 @@
       "unproven": true
     },
     "hardware/printed-parts/collet-press/collet-press.stl": {
-      "commit": "9a21d37d72e5d184f8606a240318ac93e54f76bc",
-      "inputs": "53949e387422dae8820f4c82a8d961e94d635f4d9158904980cca403ef774f07",
-      "unproven": true
+      "commit": "5ba217cecfff58c687c9a97578304b2becf9bfd0",
+      "inputs": "53949e387422dae8820f4c82a8d961e94d635f4d9158904980cca403ef774f07"
     },
     "hardware/printed-parts/electronics/pcba-tray/pcba-assembly.step": {
       "commit": "11ac30fc34a05dd0259f74fd135d196f040aed5c",
