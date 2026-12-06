@@ -4973,9 +4973,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step": {
-      "commit": "40a788b1c85e382dd4ac43de4e0a0958c305f8e8",
-      "inputs": "0f5d55d024b3cc9910149877a45186413f7cf8368ae367a95f4c4fabc8e65f3a",
-      "unproven": true
+      "commit": "057687f9c4186cbbc49e6cdbfc2f01bd8b160ff2",
+      "inputs": "0f5d55d024b3cc9910149877a45186413f7cf8368ae367a95f4c4fabc8e65f3a"
     },
     "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.mesh": {
       "commit": "1aaf76344286e40a8ac39b4c9b7bd4ede85e03ab",
@@ -4983,9 +4982,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl": {
-      "commit": "40a788b1c85e382dd4ac43de4e0a0958c305f8e8",
-      "inputs": "0f5d55d024b3cc9910149877a45186413f7cf8368ae367a95f4c4fabc8e65f3a",
-      "unproven": true
+      "commit": "057687f9c4186cbbc49e6cdbfc2f01bd8b160ff2",
+      "inputs": "0f5d55d024b3cc9910149877a45186413f7cf8368ae367a95f4c4fabc8e65f3a"
     },
     "hardware/printed-parts/cold-core/foam-cap/pump-snap-cap.step": {
       "commit": "1160260bf46e571825d3b386d91bd7d2dc7cca68",
@@ -5017,9 +5015,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step": {
-      "commit": "40a788b1c85e382dd4ac43de4e0a0958c305f8e8",
-      "inputs": "429ef1a496498f8707143a78777dee613bd1968025d3cecf158ba96f143bedec",
-      "unproven": true
+      "commit": "057687f9c4186cbbc49e6cdbfc2f01bd8b160ff2",
+      "inputs": "429ef1a496498f8707143a78777dee613bd1968025d3cecf158ba96f143bedec"
     },
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.mesh": {
       "commit": "d729ff35e4e85b5436f3804ee3e9c3a5ee159acb",
@@ -5027,9 +5024,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.stl": {
-      "commit": "40a788b1c85e382dd4ac43de4e0a0958c305f8e8",
-      "inputs": "429ef1a496498f8707143a78777dee613bd1968025d3cecf158ba96f143bedec",
-      "unproven": true
+      "commit": "057687f9c4186cbbc49e6cdbfc2f01bd8b160ff2",
+      "inputs": "429ef1a496498f8707143a78777dee613bd1968025d3cecf158ba96f143bedec"
     },
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step": {
       "commit": "e9d64b91218dbf4432869f936591f7e3c00c35a6",
