@@ -123,7 +123,7 @@ The soda inlet bend holder is PET-GF with the accepted 2 mm wall, 3 mm legs and 
 
 | Part | Qty | Material | Mass (kg) | $ |
 |---|---:|---|---:|---:|
-| Cold-core inner shell (foam-shell) | 1 | PET-GF | 1.253 | $31.34 <!--@printed--><!--parts HSM-0018--> |
+| Cold-core inner shell (foam-shell) | 1 | PET-GF | 1.254 | $31.37 <!--@printed--><!--parts HSM-0018--> |
 | Cold-core foam cap lid — top | 1 | PET-GF | 0.339 | $8.48 <!--@printed--><!--parts HSM-0020--> |
 | Reservoir B fill bend holder | 1 | PET-GF | 0.003 | $0.07 <!--@printed--><!--parts HSM-0454--> |
 | PRV shroud | 1 | PETG | 0.008 | $0.09 <!--@printed--><!--parts HSM-0024--> |
@@ -160,9 +160,9 @@ The soda inlet bend holder is PET-GF with the accepted 2 mm wall, 3 mm legs and 
 | ASSE drain adapter | 1 | Siraya TPU 85A (clear) | 0.005709 | $0.19 <!--@printed--><!--parts HSM-0088--> |
 | Faucet tube sealing thimble | 1 | Bambu TPU 85A | 0.000449 | $0.02 <!--@printed--><!--parts HSM-0090--> |
 | Sculpted faucet mounting gasket | 1 | Bambu TPU 90A | 0.005959 | $0.27 <!--@printed--><!--parts HSM-0093--> |
-| **Printed parts total** | | | **~6.48** | **[$147.65](BOM_SEC7)** |
+| **Printed parts total** | | | **~6.48** | **[$147.68](BOM_SEC7)** |
 
-By material: PETG ≈ 1.09 kg / $12.17 — of which the four translucent reservoir parts are ≈ 0.88 kg / $9.82 — and PET-GF ≈ 5.37 kg / $134.34. Bambu TPU 85A ≈ 0.011551 kg / $0.56. Bambu TPU 90A ≈ 0.008301 kg / $0.37. Siraya TPU 85A ≈ 0.005709 kg / $0.19.
+By material: PETG ≈ 1.09 kg / $12.17 — of which the four translucent reservoir parts are ≈ 0.88 kg / $9.82 — and PET-GF ≈ 5.37 kg / $134.37. Bambu TPU 85A ≈ 0.011551 kg / $0.56. Bambu TPU 90A ≈ 0.008301 kg / $0.37. Siraya TPU 85A ≈ 0.005709 kg / $0.19.
 
 These geometry-based estimates use the shared wall and sparse-infill recipes.
 They exclude the additional material in the enclosure's
@@ -362,7 +362,7 @@ The papers packed with each machine ([`assembly/finish-pack-ship.md`](/hardware/
 | 4. CO2 subsystem | [$134.94](BOM_SEC4) |
 | 5. Refrigeration | [$124.40](BOM_SEC5) |
 | 6. Cold core insulation | [$25.46](BOM_SEC6) |
-| 7. Printed parts (PETG + PET-GF) | [$147.65](BOM_SEC7) |
+| 7. Printed parts (PETG + PET-GF) | [$147.68](BOM_SEC7) |
 | 8. Flavor subsystem | [$257.17](BOM_SEC8) |
 | 9. Dispensing | [$79.96](BOM_SEC9) |
 | 10. UI | [$0.00](BOM_SEC10) |
@@ -371,7 +371,7 @@ The papers packed with each machine ([`assembly/finish-pack-ship.md`](/hardware/
 | 13. Mechanical attach hardware | [$29.00](BOM_SEC13) |
 | 14. Cold kit | [$4.29](BOM_SEC14) |
 | 15. Customer documentation | [$25.14](BOM_SEC15) |
-| **Total** | **[$1,480.63](BOM_GRAND)** |
+| **Total** | **[$1,480.66](BOM_GRAND)** |
 
 ## External / user-supplied (not shipped)
 
