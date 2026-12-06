@@ -1,0 +1,56 @@
+{
+  "print_job": "print-job.json",
+  "printer": "Mark2",
+  "printer_task_id": "1529536007",
+  "reviewed_at": "2026-12-05T21:26:00-06:00",
+  "source_video": {
+    "clip": "A_0001C055A261205_222623QH_CANON.MP4",
+    "archive_path": "~/Canon-R50V/2026-12-05/A_0001C055A261205_222623QH_CANON.MP4",
+    "sha256": "319cd88233a24bbbb26a9e680479c2aea255b9ee3015308943da79217d98f463",
+    "duration_s": 104
+  },
+  "verdict": "accepted_candidate_3_63deg",
+  "summary": "Derek inspected all three candidates from Mark2 task 1529536007 side-by-side in Canon clip C055. Candidate 3 (back row, 63.435-degree 0.5:1 PET-GF chamfer-rule fork, 265->270 C, Full Coupon 8 heavy perimeter brim, zero supports, zero stretch fan) printed cleanly across the entire fork underside and flat base, snapped cleanly off its Full Coupon 8 brim, and worked great on a 1/4-inch John Guest push-to-connect elbow fitting. Candidate 1 (front row, 45-degree fork + faucet 70% cooling stretch) remained melty and wispy on the fork underside. Candidate 2 (middle row, side-lying 45-degree fork + Support D U-slot tree) left a fused zigzag filament strand inside the U-slot ceiling after tree removal and was rejected even aside from cleanup.",
+  "candidates": [
+    {
+      "row": "front",
+      "object": "collet-press-faucet-stretch",
+      "verdict": "rejected",
+      "observation": "45-degree fork underside stayed melty/rough near the tine edges with fine stringing across the U-slot despite continuous 70% fork stretch cooling, 15 mm/s overhang speeds, and natural 18-34 s/layer multi-part pacing.",
+      "derek_quotes": [
+        "The other one was quite melty, at the bottom of the plate.",
+        "It's rather poor there"
+      ]
+    },
+    {
+      "row": "middle",
+      "object": "collet-press-side-support-d",
+      "verdict": "rejected",
+      "observation": "Support D tree pried out of the U-slot with a flathead screwdriver but left a zigzag bridging/interface strand hanging across the horizontal U-slot ceiling; Derek disliked the orientation/cleanup even if the strand came off.",
+      "derek_quotes": [
+        "Well, yeah, there's the trees off, but then there's still this, whatever this is here.",
+        "Um, no, no, that's not great, but even if it did come off of there, I'm not a fan of this one."
+      ]
+    },
+    {
+      "row": "back",
+      "object": "collet-press-63deg",
+      "verdict": "accepted",
+      "observation": "63.435-degree (0.5:1) fork underside printed razor-clean with uniform matte 0.24 mm layer lines, zero sag, zero stringing, and flat base on 265->270 C + Full Coupon 8 heavy perimeter brim; brim bars snapped off effortlessly and the jaw pressed cleanly onto a real 1/4-inch John Guest push-to-connect elbow fitting.",
+      "derek_quotes": [
+        "This one turned out beautifully. This was the topmost one on there, and I think there's a couple shots there where I get the light on it correctly, you're really going to see it pop.",
+        "So that is the best we've seen for that, and I'm quite excited.",
+        "Those come off so easy, and I'm so glad that they help even just a little bit.",
+        "And then, let's test them on this thing. Oh yeah, that's great, beautiful."
+      ]
+    }
+  ],
+  "photos": [
+    "photos/C055-00m24s-63deg-ramp-underside-clean.jpg",
+    "photos/C055-00m26s-63deg-bottom-and-brim.jpg",
+    "photos/C055-00m38s-45deg-faucet-stretch-melty.jpg",
+    "photos/C055-01m10s-side-support-d-u-slot-strand.jpg",
+    "photos/C055-01m35s-63deg-john-guest-fitting-test.jpg",
+    "photos/C055-01m39s-63deg-clean-side-profile.jpg"
+  ]
+}
