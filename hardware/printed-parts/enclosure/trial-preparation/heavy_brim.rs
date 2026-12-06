@@ -24,7 +24,6 @@ use clipper2_rust::{EndType, FillRule, JoinType, PathD, PathsD, PointD};
 use hsm_kernel::{Plane, Profile, Solid, v2, v3};
 use serde::Deserialize;
 use serde_json::{Value, json};
-use std::collections::HashMap;
 
 const PREC: i32 = 4;
 const ARC_TOL: f64 = 0.025;
@@ -585,68 +584,39 @@ fn signed_area(pts: &[[f64; 2]]) -> f64 {
 }
 
 fn extract_bed_outer_loop(verts: &[[f64; 3]], faces: &[[usize; 3]]) -> Result<Vec<[f64; 2]>> {
-    let key = |p: [f64; 3]| -> (i64, i64) { ((p[0] * 1000.0).round() as i64, (p[1] * 1000.0).round() as i64) };
-    let mut counts: HashMap<((i64, i64), (i64, i64)), usize> = HashMap::new();
-    let mut directed: HashMap<((i64, i64), (i64, i64)), ((i64, i64), (i64, i64))> = HashMap::new();
-    let mut coords: HashMap<(i64, i64), [f64; 2]> = HashMap::new();
+    let mut tris: PathsD = Vec::new();
     for &[a, b, c] in faces {
         let (pa, pb, pc) = (verts[a], verts[b], verts[c]);
         if pa[2] <= 0.02 && pb[2] <= 0.02 && pc[2] <= 0.02 {
-            let ks = [key(pa), key(pb), key(pc)];
-            let ps = [[pa[0], pa[1]], [pb[0], pb[1]], [pc[0], pc[1]]];
-            for i in 0..3 {
-                coords.entry(ks[i]).or_insert(ps[i]);
-                let (u, v) = (ks[i], ks[(i + 1) % 3]);
-                if u == v { continue; }
-                let e = if u < v { (u, v) } else { (v, u) };
-                *counts.entry(e).or_insert(0) += 1;
-                directed.insert(e, (u, v));
+            let mut pts = [[pa[0], pa[1]], [pb[0], pb[1]], [pc[0], pc[1]]];
+            let area = signed_area(&pts);
+            if area.abs() < 1e-6 {
+                continue;
             }
+            if area < 0.0 {
+                pts.swap(1, 2);
+            }
+            tris.push(to_path(&pts));
         }
     }
-    let mut adj: HashMap<(i64, i64), Vec<(i64, i64)>> = HashMap::new();
-    for (e, &cnt) in &counts {
-        if cnt == 1 {
-            let (u, v) = directed[e];
-            adj.entry(u).or_default().push(v);
-            adj.entry(v).or_default().push(u);
-        }
-    }
-    if adj.is_empty() {
+    if tris.is_empty() {
         bail!("mesh has no Z=0 bed contact boundary");
     }
-    let mut visited: HashMap<(i64, i64), bool> = HashMap::new();
+    let merged = c_union_subjects(&tris);
     let mut best_loop: Vec<[f64; 2]> = Vec::new();
     let mut best_area = 0.0f64;
-    let keys: Vec<_> = adj.keys().copied().collect();
-    for start in keys {
-        if *visited.get(&start).unwrap_or(&false) { continue; }
-        let mut chain = vec![start];
-        visited.insert(start, true);
-        let mut cur = start;
-        loop {
-            let next = adj.get(&cur).and_then(|ns| ns.iter().copied().find(|n| !*visited.get(n).unwrap_or(&false)));
-            match next {
-                Some(nx) => {
-                    visited.insert(nx, true);
-                    chain.push(nx);
-                    cur = nx;
-                }
-                None => break,
-            }
+    for ring in &merged {
+        let pts = from_path(ring);
+        if pts.len() < 3 {
+            continue;
         }
-        if chain.len() < 3 { continue; }
-        let pts: Vec<[f64; 2]> = chain.iter().map(|k| coords[k]).collect();
-        let a = signed_area(&pts).abs();
+        let a = signed_area(&pts);
         if a > best_area {
             best_area = a;
             best_loop = pts;
         }
     }
-    ensure!(best_loop.len() >= 3, "could not trace closed Z=0 outer loop");
-    if signed_area(&best_loop) < 0.0 {
-        best_loop.reverse();
-    }
+    ensure!(best_loop.len() >= 3, "could not extract closed Z=0 outer loop");
     let mut clean = Vec::with_capacity(best_loop.len());
     let m = best_loop.len();
     for i in 0..m {

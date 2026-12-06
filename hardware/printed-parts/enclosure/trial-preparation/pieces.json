@@ -941,9 +941,17 @@
             "1.43"
           ],
           "reason": "Polymaker Fiberon PET-GF15 TDS density is 1.43 g/cm3; this corrects feed-mass and cost reporting without changing extrusion volume. https://fiberon.polymaker.com/wp-content/uploads/TDS_FIBERON-PET-GF15_V1.0_EN.pdf"
+        },
+        "brim_type": {
+          "value": "no_brim",
+          "reason": "Replaced by the separate-object Full Coupon 8 heavy snap-off perimeter brim."
+        },
+        "brim_width": {
+          "value": "0",
+          "reason": "No slicer auto-brim outside the Full Coupon 8 heavy snap-off perimeter brim."
         }
       },
-      "plate_border_mm": 20.0,
+      "plate_border_mm": 10.0,
       "parts": [
         {
           "stl": "hardware/printed-parts/cold-core/foam-shell/foam-shell.stl",
@@ -957,10 +965,44 @@
             "reason": "Seat the plain seam in the seam channel's +X inside corner: a strip of the channel's side wall along that corner, the full height of the shell, where it faces across the channel rather than out of it."
           },
           "regions": "foam-shell",
-          "regions_file": "hardware/printed-parts/cold-core/foam-cap/fore-snap-print-regions.json"
+          "regions_file": "hardware/printed-parts/cold-core/foam-cap/fore-snap-print-regions.json",
+          "features": [
+            {
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "width_mm": 10.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 3.08,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 40.0,
+              "corner_keep_mm": 20.0,
+              "exclude_boxes_print_mm": [
+                [
+                  -5.6,
+                  88.0,
+                  5.6,
+                  101.0
+                ]
+              ],
+              "reason": "Separate-object two-layer (0.44 mm) discrete snap-teeth heavy perimeter brim (Full Coupon 8, proven on identical 282.4 mm width foam-cap-lid-top C043) anchoring the 243.45 mm flat-floor cold-core shell on bare Textured PEI. Excludes X=[-5.6, +5.6], Y>=88.0 mm so the +Y 9.5 x 1.5 mm vertical seam channel and painted seam corner stay clear of brim teeth and collar."
+            }
+          ]
         }
       ],
-      "pose_reason": "Floor on the bed; the production shell retains its native upright pose. Tree(auto)/Default, localized PET-GF cooling and the plain seam painted into the seam channel's corner are saved in this entry."
+      "pose_reason": "Floor on the bed; the production shell retains its native upright pose. Tree(auto)/Default, localized PET-GF cooling and the plain seam painted into the seam channel's corner are saved in this entry.",
+      "plate_offset_mm": {
+        "value": [
+          0.0,
+          0.0
+        ],
+        "reason": "Center the 282.4 x 180.4 mm shell symmetrically on the 325 x 320 mm Mark2 bed (21.2 mm model margin and 11.2 mm Full Coupon 8 heavy snap-off brim margin on both X ends, matching foam-cap-lid-top)."
+      }
     },
     "cold-core-pour-rails": {
       "printer": "Mark2",
