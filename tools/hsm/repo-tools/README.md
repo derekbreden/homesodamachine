@@ -51,7 +51,7 @@ builds and keeps what active builds use.
 
 `model` predicts the Lillium-fed prototype from the measured bores, current authored tube lengths, firmware pour policy and the shared acceptance and pressure-vessel inputs in [calibration_inputs.rs](/hardware/assembly/calibration_inputs.rs). `--set` pins an input measured at the sink. `volumes` converts a carbonation-tester reading and its snifts.
 
-Drawing review uses the shared `drawing-review` CLI on `PATH`; see the [engineering drawing workflow](/.agents/skills/engineering-drawings/SKILL.md).
+Drawing review uses the shared `drawing-review` CLI that `~/Developer/harness/install.sh` links onto `PATH` (python3 and Poppler); see the [engineering drawing workflow](/.agents/skills/engineering-drawings/SKILL.md).
 
 The retained checks are an explicit list. Run one by name when its question applies:
 
