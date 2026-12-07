@@ -13,7 +13,7 @@ fn main() -> Result<()> {
     let root = hsm_repo_tools::root(root)?;
     let Some(command) = args.first().map(String::as_str) else {
         println!(
-            "repo-tools <cache-gc|time-to-site|missing-tools|model|checks|check|paths|drawing-review> [options] [--root path]"
+            "repo-tools <cache-gc|time-to-site|missing-tools|model|checks|check|paths> [options] [--root path]"
         );
         return Ok(());
     };
@@ -25,7 +25,6 @@ fn main() -> Result<()> {
         "checks" => hsm_repo_tools::checks::cli(&root, &args[1..])?,
         "check" => hsm_repo_tools::integrity::cli(&root, &args[1..])?,
         "paths" => hsm_repo_tools::paths::cli(&root, &args[1..])?,
-        "drawing-review" => hsm_repo_tools::drawing_review::cli(&root, &args[1..])?,
         "--help" | "-h" => {
             println!(
                 "repo-tools maintains repository scratch and reads requested timing, calibration and checks."

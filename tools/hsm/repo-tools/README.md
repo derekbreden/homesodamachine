@@ -51,11 +51,7 @@ builds and keeps what active builds use.
 
 `model` predicts the Lillium-fed prototype from the measured bores, current authored tube lengths, firmware pour policy and the shared acceptance and pressure-vessel inputs in [calibration_inputs.rs](/hardware/assembly/calibration_inputs.rs). `--set` pins an input measured at the sink. `volumes` converts a carbonation-tester reading and its snifts.
 
-`drawing-review` renders selected PDF overviews and named contextual crops with Poppler. It records the source PDF hash and image paths in `review-images.json`. Regions use points from the bottom-left of the displayed CropBox after rotation. Run it through `tools/run`; the [engineering drawing workflow](/tools/engineering-drawings/SKILL.md) describes the visual reviews.
-
-```sh
-tools/run -- repo-tools drawing-review part.pdf --output-dir /tmp/drawing-review --page 1
-```
+Drawing review uses the shared `drawing-review` CLI on `PATH`; see the [engineering drawing workflow](/.agents/skills/engineering-drawings/SKILL.md).
 
 The retained checks are an explicit list. Run one by name when its question applies:
 

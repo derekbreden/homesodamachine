@@ -36,7 +36,7 @@ Use [`tools/run`](tools/hsm/run-slots/README.md) for Cargo, slicing and renderin
 ## Working with Derek
 
 For CAD geometry renders, published model links, and machine visuals, follow
-[`.claude/skills/visualize/SKILL.md`](.claude/skills/visualize/SKILL.md).
+[`.agents/skills/visualize/SKILL.md`](.agents/skills/visualize/SKILL.md).
 
 When a response links to the part(s) in question on `homesodamachine.com` (3D model, Print view,
 material page, or pick link), set those website links off in a visually distinct block (such as a

@@ -16,7 +16,13 @@ The [hardware map](README.md) describes the machine by subsystem. Check the
 - For FDM design, fit coupons, supports, `geometry-lint`, plate preparation or print diagnosis, follow the
   [printed-parts rules](printed-parts/AGENTS.md) and start with
   [Printing the Machine](printing-the-machine/README.md), wherever the trial lives.
-  For a requested dimensioned part drawing, use the [engineering drawing workflow](../tools/engineering-drawings/SKILL.md).
+- For a requested dimensioned part drawing, follow the mounted
+  [engineering drawing workflow](../.agents/skills/engineering-drawings/SKILL.md) and render review crops
+  with `drawing-review` (on `PATH`). Use
+  [`endcap_circular_drawing.rs`](cut-parts/carbonation/endcaps-circular/endcap_circular_drawing.rs) and its
+  PDF as the worked example for drafting patterns and source linkage (not dimensions, tolerances, material,
+  sheet size, or approval status), keep each new drawing beside its part source, and publish on the
+  materials page using the engineering-drawing record in [`ledger/materials.md`](ledger/materials.md).
 
 ## Parts and bench work
 

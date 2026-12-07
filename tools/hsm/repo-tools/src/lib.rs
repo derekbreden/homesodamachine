@@ -2,7 +2,6 @@
 pub mod cache;
 pub mod checks;
 pub mod discovery;
-pub mod drawing_review;
 pub mod integrity;
 pub mod mating;
 pub mod model;

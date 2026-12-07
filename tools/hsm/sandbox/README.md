@@ -13,7 +13,7 @@ writes the viewer's files: `<name>.step`, `<name>.step.npz` and `<name>.step.mes
 prints the STEP's path. The native `hsm render` command draws its payload with the viewer's
 materials and lighting; [the render interface](../README.md#render) lists the camera and
 selection options. Run rendering through `tools/run`. Show completed parts through their
-published model links, as the [visualize skill](../../../.claude/skills/visualize/SKILL.md) describes.
+published model links, as the [visualize skill](../../../.agents/skills/visualize/SKILL.md) describes.
 
 ## What a concept has
 

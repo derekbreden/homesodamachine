@@ -4,7 +4,7 @@
 
 The [schema and external private reconciliation contract](/hardware/ledger/purchases.schema.md) defines authoritative fields, date precision, allocation rules and the public/private boundary.
 
-The [ledger-maintenance skill](/tools/ledger-maintenance/SKILL.md) carries the Gmail-to-ledger workflow, private processing checkpoint and publication handoff for the dot and local agents.
+The [hsm-ledger skill](/.agents/skills/hsm-ledger/SKILL.md) carries the Gmail-to-ledger workflow, private processing checkpoint and publication handoff for the dot and local agents.
 
 ## Preserved vendor records
 
