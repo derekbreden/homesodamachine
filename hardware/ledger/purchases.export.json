@@ -113,6 +113,14 @@
       "purchase_id": "pur-1ebc0172f7da4727b29b2c896ecec89d"
     },
     {
+      "allocation_id": "alloc-1070d22f231d4f789f917959892f0db2",
+      "amount_minor": 2761,
+      "currency": "USD",
+      "event_id": "evt-aff7783aa43c45159847411ab796e7ad",
+      "order_id": "bambu:us806707526379864064",
+      "purchase_id": "pur-8033cf732d774300acda17bf5df6f02d"
+    },
+    {
       "allocation_id": "alloc-108e68082a7c46cd9e5524cb83f24853",
       "amount_minor": 257293,
       "currency": "USD",
@@ -2025,7 +2033,7 @@
       "purchase_id": "pur-e09e5d28db894792aef087da03caea51"
     }
   ],
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-07",
   "coverage": [
     {
       "checked_at": "2026-10-04",
@@ -3611,6 +3619,27 @@
       ],
       "stream": "Claude subscription project lines",
       "vendor": "Apple"
+    },
+    {
+      "checked_at": "2026-12-07",
+      "complete_period": null,
+      "coverage": "partial",
+      "coverage_id": "coverage-98dc242e6c984683bfa6da08ddeeb42e",
+      "evidence_type": "merchant_order_page",
+      "examined_period": {
+        "end": "2026-12-07",
+        "start": "2026-12-07"
+      },
+      "note": "Scoped to named Bambu Lab US order us806707526379864064 verified in signed-in Mac Chrome Bambu Lab US Order Details and Gmail order confirmation email; no account-completeness claim.",
+      "order_ids": [
+        "bambu:us806707526379864064"
+      ],
+      "source_ids": [
+        "src-d4389fb1a35749558bd53b8dd9aef3f6",
+        "src-e5ab9846687843e2b6dd4d6b169ad22a"
+      ],
+      "stream": "named H2C part cooling fan replacement order",
+      "vendor": "Bambu Lab"
     },
     {
       "checked_at": "2026-10-13",
@@ -9175,6 +9204,31 @@
     },
     {
       "allocation_ids": [
+        "alloc-1070d22f231d4f789f917959892f0db2"
+      ],
+      "allocation_status": "all_project",
+      "amount_minor": 2761,
+      "confirmation": "expected",
+      "currency": "USD",
+      "event_date": null,
+      "event_id": "evt-aff7783aa43c45159847411ab796e7ad",
+      "event_type": "charge",
+      "order_ids": [
+        "bambu:us806707526379864064"
+      ],
+      "purchase_ids": [
+        "pur-8033cf732d774300acda17bf5df6f02d"
+      ],
+      "source_ids": [
+        "src-d4389fb1a35749558bd53b8dd9aef3f6",
+        "src-e5ab9846687843e2b6dd4d6b169ad22a"
+      ],
+      "unallocated_to_purchase_minor": 0,
+      "vendor": "Bambu Lab",
+      "verified_at": "2026-12-07"
+    },
+    {
+      "allocation_ids": [
         "alloc-3eead92a93d44483b5dc7aca8df97730"
       ],
       "allocation_status": "all_project",
@@ -11734,6 +11788,27 @@
     },
     {
       "event_ids": [
+        "evt-aff7783aa43c45159847411ab796e7ad"
+      ],
+      "gap_id": "gap-e70d179e203f474b969f23c8b2540b38",
+      "missing_fact": "Shipment, delivery date, paid invoice, and completed merchant charge/date remain pending; order us806707526379864064 placed 2026-12-07 is currently Processing with no invoice issued yet. Origin of the USD 1.23 applied store credit is not independently established on this order.",
+      "order_ids": [
+        "bambu:us806707526379864064"
+      ],
+      "purchase_ids": [
+        "pur-8033cf732d774300acda17bf5df6f02d"
+      ],
+      "source_ids": [
+        "src-d4389fb1a35749558bd53b8dd9aef3f6",
+        "src-e5ab9846687843e2b6dd4d6b169ad22a"
+      ],
+      "sources_checked": [
+        "Signed-in Bambu Lab US Order Details checked 2026-12-07",
+        "Bambu Lab US order confirmation email received 2026-12-07"
+      ]
+    },
+    {
+      "event_ids": [
         "evt-4d9d7f74034846c2920b6108430da533"
       ],
       "gap_id": "gap-e7936b1913404341a4044aa1120b8af4",
@@ -11886,7 +11961,7 @@
       ]
     }
   ],
-  "input_fingerprint": "sha256:2da5affee32e650b679b441d96e955d220d132eaece8e1e16c7db755d6e614ca",
+  "input_fingerprint": "sha256:ddb3dc0357ad9f6c56f4f8e886b53d7da02c7edc1b520149729152b2a077e5ee",
   "orders": [
     {
       "allocation_status": "all_project",
@@ -20788,6 +20863,26 @@
       "source_ids": [
         "src-d018cd8750194057b93bf2c5489204a8",
         "src-d44dbe7f91104476b840805aec9acabb"
+      ],
+      "vendor": "Bambu Lab"
+    },
+    {
+      "allocation_status": "all_project",
+      "event_ids": [
+        "evt-aff7783aa43c45159847411ab796e7ad"
+      ],
+      "order_date": {
+        "precision": "day",
+        "value": "2026-12-07"
+      },
+      "order_id": "bambu:us806707526379864064",
+      "purchase_ids": [
+        "pur-8033cf732d774300acda17bf5df6f02d"
+      ],
+      "reference": "us806707526379864064",
+      "source_ids": [
+        "src-d4389fb1a35749558bd53b8dd9aef3f6",
+        "src-e5ab9846687843e2b6dd4d6b169ad22a"
       ],
       "vendor": "Bambu Lab"
     },
@@ -40887,6 +40982,53 @@
       "stream": "purchase",
       "unit_amount_minor": null,
       "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
+      "amount_evidence": "final_vendor_amount",
+      "amount_minor": 2761,
+      "contributes": true,
+      "currency": "USD",
+      "delivery_date": null,
+      "description": "Part Cooling Fan - H2 Series (H2D and H2C) ×1 ($19.99) — Mark 1 replacement after fan cable was pinched during left hotend heating assembly install; less $1.23 credit + $6.99 shipping + $1.86 NE tax (5.5% state $1.41 + 1.75% Lincoln $0.45); net order amount",
+      "event_ids": [
+        "evt-aff7783aa43c45159847411ab796e7ad"
+      ],
+      "fulfillment": "ON-ORDER",
+      "invoice_date": null,
+      "ledger_purchase_id": "pur-8033cf732d774300acda17bf5df6f02d",
+      "merchant_charge_allocated_minor": 0,
+      "merchant_refund_allocated_minor": 0,
+      "order_date": {
+        "precision": "day",
+        "value": "2026-12-07"
+      },
+      "order_ids": [
+        "bambu:us806707526379864064"
+      ],
+      "payment_evidence": "unknown",
+      "price_basis": "row_total",
+      "purchase_id": "pur-8033cf732d774300acda17bf5df6f02d",
+      "purpose": "equipment_tooling",
+      "quantity": null,
+      "quantity_text": "",
+      "receipt_date": null,
+      "record_role": "purchase",
+      "row_date": {
+        "precision": "day",
+        "value": "2026-12-07"
+      },
+      "row_date_basis": "order_date",
+      "section": "15. 3D printing equipment and filaments (Bambu Lab direct)",
+      "service_period": null,
+      "source_ids": [
+        "src-d4389fb1a35749558bd53b8dd9aef3f6",
+        "src-e5ab9846687843e2b6dd4d6b169ad22a"
+      ],
+      "split_charge": false,
+      "stream": "purchase",
+      "unit_amount_minor": null,
+      "vendor": "Bambu Lab"
     },
     {
       "allocation_status": "all_project",
@@ -71694,6 +71836,22 @@
     {
       "document_date": {
         "precision": "day",
+        "value": "2026-12-07"
+      },
+      "document_type": "merchant_order_page",
+      "note": "Signed-in Bambu Lab US Order Details for us806707526379864064 (placed 2026-12-07, status Processing) itemizes Part Cooling Fan - H2 Series (H2D and H2C) x1 (USD 19.99). Subtotal USD 19.99, store credit applied -USD 1.23 (credit origin not independently established here), shipping USD 6.99, tax USD 1.86 (Lincoln 1.75% USD 0.45 + Nebraska 5.5% USD 1.41), Grand Total and Net Payment USD 27.61; no paid invoice issued yet. Future 19 loyalty credits shown on order details are not yet issued. Shipment, delivery, and completed merchant charge remain pending.",
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "reference": "us806707526379864064",
+      "source_id": "src-d4389fb1a35749558bd53b8dd9aef3f6",
+      "vendor": "Bambu Lab",
+      "verified_at": "2026-12-07"
+    },
+    {
+      "document_date": {
+        "precision": "day",
         "value": "2026-10-04"
       },
       "document_type": "pending_merchant_transaction",
@@ -72359,6 +72517,26 @@
       "source_id": "src-e566d9df694948ae96ee68ec724d8195",
       "vendor": "Amazon",
       "verified_at": "2026-10-13"
+    },
+    {
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-07"
+      },
+      "document_type": "email_order_confirmation",
+      "note": "Bambu Lab US order confirmation email received 2026-12-07 corroborates Part Cooling Fan - H2 Series (H2D and H2C) x1 at USD 19.99 subtotal, -USD 1.23 credit applied, USD 6.99 shipping (estimated 3-6 business days after shipping), USD 1.86 tax (Lincoln 1.75% USD 0.45 + Nebraska 5.5% USD 1.41), and USD 27.61 Grand Total / Net Payment for order us806707526379864064. Does not independently prove shipment, delivery, or completed merchant charge.",
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-07"
+      },
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "reference": "us806707526379864064",
+      "source_id": "src-e5ab9846687843e2b6dd4d6b169ad22a",
+      "vendor": "Bambu Lab",
+      "verified_at": "2026-12-07"
     },
     {
       "document_date": {
@@ -74158,7 +74336,7 @@
           "unknown_amount_ids": []
         },
         {
-          "amount_minor": 62157,
+          "amount_minor": 64918,
           "currency": "USD",
           "fulfillment": "ON-ORDER",
           "purchase_ids": [
@@ -74173,6 +74351,7 @@
             "pur-7d71bd7f8ed34fd7bb74ee73a8b58701",
             "pur-7f479fbd94c9422596be44e24a056ef3",
             "pur-7fc02e3fca324a099debe3009b2812ad",
+            "pur-8033cf732d774300acda17bf5df6f02d",
             "pur-a4e659860a344784ba61c1d69b3639e0",
             "pur-b9bafafdb5144a699d5736dc3fa62751",
             "pur-dbc71b375de04d3ea5faf605fd2d6f54",
@@ -74205,6 +74384,7 @@
         "pur-7d71bd7f8ed34fd7bb74ee73a8b58701",
         "pur-7f479fbd94c9422596be44e24a056ef3",
         "pur-7fc02e3fca324a099debe3009b2812ad",
+        "pur-8033cf732d774300acda17bf5df6f02d",
         "pur-a4e659860a344784ba61c1d69b3639e0",
         "pur-b6c01a5b012340fc888139c1070dc054",
         "pur-b9bafafdb5144a699d5736dc3fa62751",
@@ -74235,6 +74415,7 @@
         "evt-a3c8a2e1a259405e85d14c27817deb58",
         "evt-a606c39c74f54cbbb7510228d75b8d2a",
         "evt-afa937140f37458b8384ec75776d3b51",
+        "evt-aff7783aa43c45159847411ab796e7ad",
         "evt-dd0206f40969457c9efecbf842c1cdac"
       ],
       "monthly": [
@@ -74629,6 +74810,7 @@
             "evt-a44b7291eb25461f97cd8d045faebd4e",
             "evt-a606c39c74f54cbbb7510228d75b8d2a",
             "evt-afa937140f37458b8384ec75776d3b51",
+            "evt-aff7783aa43c45159847411ab796e7ad",
             "evt-c73bf4b9bbe14a74b8b42e94dabd00aa",
             "evt-dd0206f40969457c9efecbf842c1cdac",
             "evt-efe204a6e93f4a538e1f0a7d9274f382"
@@ -75416,7 +75598,7 @@
           "currency": "USD",
           "estimate_minor": 8983,
           "evidence_scope": "retrieved_records_only",
-          "final_vendor_amount_minor": 12319,
+          "final_vendor_amount_minor": 15080,
           "legacy_unverified_minor": 0,
           "month": "2026-12",
           "purchase_ids": [
@@ -75426,9 +75608,10 @@
             "pur-7d71bd7f8ed34fd7bb74ee73a8b58701",
             "pur-7f479fbd94c9422596be44e24a056ef3",
             "pur-7fc02e3fca324a099debe3009b2812ad",
+            "pur-8033cf732d774300acda17bf5df6f02d",
             "pur-a4e659860a344784ba61c1d69b3639e0"
           ],
-          "total_minor": 21302,
+          "total_minor": 24063,
           "unknown_amount_ids": []
         }
       ],
@@ -75454,7 +75637,7 @@
           "purpose": "engineering_software_services"
         },
         {
-          "amount_minor": 2429725,
+          "amount_minor": 2432486,
           "currency": "USD",
           "purpose": "equipment_tooling"
         },
@@ -75473,9 +75656,9 @@
         {
           "currency": "USD",
           "estimate_minor": 295865,
-          "final_vendor_amount_minor": 2986084,
+          "final_vendor_amount_minor": 2988845,
           "legacy_unverified_minor": 1898308,
-          "total_minor": 5180257
+          "total_minor": 5183018
         }
       ],
       "undated_unallocated": [
@@ -75646,6 +75829,7 @@
         "gap-d38f9a772d7a49e1ad42ab7e1d5f13f9",
         "gap-d7417370fcd74c91a67a61308fd257a0",
         "gap-db00dcee3cd44f43be7acdc9cf7ce3d8",
+        "gap-e70d179e203f474b969f23c8b2540b38",
         "gap-e7936b1913404341a4044aa1120b8af4",
         "gap-ea9234a1f7fe467ba032c78c31fe270e",
         "gap-ebca5652bd8a4445ad91bc4a22589838",
@@ -75662,7 +75846,7 @@
           "legacy_unverified_purchase_minor": 1898308,
           "order_only_charge_allocation_minor": 6561,
           "partial_charge_purchase_minor": 0,
-          "purchases_without_merchant_charge_minor": 2521611,
+          "purchases_without_merchant_charge_minor": 2524372,
           "undated_charge_minor": 563952,
           "undated_refund_minor": 0,
           "undated_unallocated_purchase_minor": 1015275,
@@ -75793,6 +75977,7 @@
         "coverage-947837cefc32427c95c20afaf9445371",
         "coverage-95a556db908742518999103cbf5f3da3",
         "coverage-96556d699c7b46f4978a3888d3d375db",
+        "coverage-98dc242e6c984683bfa6da08ddeeb42e",
         "coverage-9addde8548284bd9b7e2677f30b1c80a",
         "coverage-9d1de87f70a241d1ace3c918c49d2c65",
         "coverage-a0b187f69c724058a8917d8546193058",
@@ -76611,6 +76796,7 @@
         "pur-7fc02e3fca324a099debe3009b2812ad",
         "pur-7fdf05c1bdde4ed8bb23130334e10db1",
         "pur-7ff00d6c81e044de8b1322aa40adad89",
+        "pur-8033cf732d774300acda17bf5df6f02d",
         "pur-8108029584db4221867aed4085f839a3",
         "pur-816946cc33fd44bebd4ace386e09e760",
         "pur-8245a47fb9fe4d3f908565f84556d2d1",
@@ -76902,6 +77088,7 @@
         "evt-a44b7291eb25461f97cd8d045faebd4e",
         "evt-a606c39c74f54cbbb7510228d75b8d2a",
         "evt-afa937140f37458b8384ec75776d3b51",
+        "evt-aff7783aa43c45159847411ab796e7ad",
         "evt-c73bf4b9bbe14a74b8b42e94dabd00aa",
         "evt-dd0206f40969457c9efecbf842c1cdac",
         "evt-efe204a6e93f4a538e1f0a7d9274f382"
@@ -77045,7 +77232,7 @@
   "validation": {
     "errors": [],
     "warnings": [
-      "34 authored evidence gap(s) remain",
+      "35 authored evidence gap(s) remain",
       "coverage-008d521abab24498bf9db4a8c5993e38: evidence coverage is unknown",
       "coverage-013f6586dbf840c8836ae7289d9827b3: evidence coverage is partial",
       "coverage-07575d26f1b2453ba683076fe7b7fa9c: evidence coverage is partial",
@@ -77117,6 +77304,7 @@
       "coverage-947837cefc32427c95c20afaf9445371: evidence coverage is partial",
       "coverage-95a556db908742518999103cbf5f3da3: evidence coverage is partial",
       "coverage-96556d699c7b46f4978a3888d3d375db: evidence coverage is partial",
+      "coverage-98dc242e6c984683bfa6da08ddeeb42e: evidence coverage is partial",
       "coverage-9addde8548284bd9b7e2677f30b1c80a: evidence coverage is partial",
       "coverage-9d1de87f70a241d1ace3c918c49d2c65: evidence coverage is partial",
       "coverage-a0b187f69c724058a8917d8546193058: evidence coverage is partial",

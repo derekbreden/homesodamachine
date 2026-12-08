@@ -742,6 +742,7 @@ A confirmation carries no order date. The number after `us` is a snowflake ID: `
 | <!--purchase:pur-2fe2519378c241f8bda019d28e3c59ac--> 2026-12-04 | us805513784591437824 | Bambu Textured PEI Plate (H2C) ×1 ($54.99) + Nozzle Wiping Pad - H2 Series (H2D/H2C, 5 pads/pack) ×2 packs ($13.98) + Silicone Sock for Hotend — H2C Left Hotend (3/pack) ×4 packs ($11.96) + Silicone Sock for Hotend — H2C Right Hotend (3/pack) ×4 packs ($7.96) | $88.89 | ON-ORDER |
 | <!--purchase:pur-7fc02e3fca324a099debe3009b2812ad--> 2026-12-04 | us805513784591437824 | Liquid Glue — All Series / 4 pcs ×1 ($59.96 − $33.98 item discount) | $25.98 | ON-ORDER |
 | <!--purchase:pur-a4e659860a344784ba61c1d69b3639e0--> 2026-12-04 | us805513784591437824 | NE sales tax (5.5% state $6.32 + 1.75% Lincoln $2.00); shipping waived | $8.32 | ON-ORDER |
+| <!--purchase:pur-8033cf732d774300acda17bf5df6f02d--> 2026-12-07 | us806707526379864064 | Part Cooling Fan - H2 Series (H2D and H2C) ×1 ($19.99) — Mark 1 replacement after fan cable was pinched during left hotend heating assembly install; less $1.23 credit + $6.99 shipping + $1.86 NE tax (5.5% state $1.41 + 1.75% Lincoln $0.45); net order amount | $27.61 | ON-ORDER |
 | **§15 acquired valuation** | | | **[$9,766.80](LEDGER_SEC15)** | |
 
 ## 16. Laser welding / cleaning / cutting
@@ -889,16 +890,16 @@ Printed copies of the [install guide](/hardware/install-guide/README.md). Lulu o
 | Acquired hardware valuation — includes replaced/returned originals | [$44,006.99](LEDGER_ACQUIRED_HW) |
 | Engineering services (§18) | [$7,120.94](LEDGER_LABOR) |
 | Acquired procurement valuation (combined) | [$51,127.93](LEDGER_ACQUIRED_COMBINED) |
-| ON-ORDER | [$621.57](LEDGER_ON_ORDER) |
+| ON-ORDER | [$649.18](LEDGER_ON_ORDER) |
 | MISSING — not in hand | [$53.07](LEDGER_MISSING) |
 | LIKELY-TO-BUY | $0.00 |
-| **Recorded procurement valuation — includes commitments** | [$51,802.57](LEDGER_GRAND_TOTAL) |
+| **Recorded procurement valuation — includes commitments** | [$51,830.18](LEDGER_GRAND_TOTAL) |
 
 Price evidence within the procurement valuation:
 
 | Amount basis | USD |
 |---|---|
-| Final vendor amounts | [$29,860.84](LEDGER_FINAL_VENDOR) |
+| Final vendor amounts | [$29,888.45](LEDGER_FINAL_VENDOR) |
 | Estimated amounts | [$2,958.65](LEDGER_ESTIMATES) |
 | Legacy / unverified amounts | [$18,983.08](LEDGER_LEGACY_UNVERIFIED) |
 

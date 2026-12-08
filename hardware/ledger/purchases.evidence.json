@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-07",
   "reporting_period": {
     "start": "2026-01-01",
     "end": "2026-12-31"
@@ -10553,6 +10553,19 @@
       "source_ids": [
         "src-9840c1b6c9074b6282939036f11b7415"
       ]
+    },
+    "pur-8033cf732d774300acda17bf5df6f02d": {
+      "vendor": "Bambu Lab",
+      "purpose": "equipment_tooling",
+      "amount_evidence": "final_vendor_amount",
+      "order_ids": [
+        "bambu:us806707526379864064"
+      ],
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-d4389fb1a35749558bd53b8dd9aef3f6",
+        "src-e5ab9846687843e2b6dd4d6b169ad22a"
+      ]
     }
   },
   "orders": {
@@ -17171,6 +17184,19 @@
       "source_ids": [
         "src-9840c1b6c9074b6282939036f11b7415"
       ]
+    },
+    "bambu:us806707526379864064": {
+      "vendor": "Bambu Lab",
+      "reference": "us806707526379864064",
+      "order_date": {
+        "precision": "day",
+        "value": "2026-12-07"
+      },
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-d4389fb1a35749558bd53b8dd9aef3f6",
+        "src-e5ab9846687843e2b6dd4d6b169ad22a"
+      ]
     }
   },
   "events": [
@@ -22000,6 +22026,24 @@
       "order_ids": [
         "amazon:112-9853061-0301830"
       ]
+    },
+    {
+      "event_id": "evt-aff7783aa43c45159847411ab796e7ad",
+      "vendor": "Bambu Lab",
+      "event_type": "charge",
+      "confirmation": "expected",
+      "event_date": null,
+      "amount_minor": 2761,
+      "currency": "USD",
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-d4389fb1a35749558bd53b8dd9aef3f6",
+        "src-e5ab9846687843e2b6dd4d6b169ad22a"
+      ],
+      "verified_at": "2026-12-07",
+      "order_ids": [
+        "bambu:us806707526379864064"
+      ]
     }
   ],
   "allocations": [
@@ -24025,6 +24069,14 @@
       "purchase_id": "pur-7f479fbd94c9422596be44e24a056ef3",
       "order_id": "amazon:112-9853061-0301830",
       "amount_minor": 3538,
+      "currency": "USD"
+    },
+    {
+      "allocation_id": "alloc-1070d22f231d4f789f917959892f0db2",
+      "event_id": "evt-aff7783aa43c45159847411ab796e7ad",
+      "purchase_id": "pur-8033cf732d774300acda17bf5df6f02d",
+      "order_id": "bambu:us806707526379864064",
+      "amount_minor": 2761,
       "currency": "USD"
     }
   ],
@@ -37122,6 +37174,40 @@
       ],
       "verified_at": "2026-12-04",
       "note": "Signed-in Mac Chrome Amazon Order Details and printable Order Summary identify qty 1 pack (2 pcs) of 2PK MPVD Hotend 0.4mm for Bambu Lab X2D/P2S H2/A1 Series Nozzle Upgrade Nano-Coating Anti-Stick Filament High Hardness 2800HV (B0GVKG93VW), sold by Wefuit Store, ordered 2026-12-04 for USD 32.99 subtotal plus USD 0.00 shipping and USD 2.39 estimated tax (Grand Total USD 35.38). Status Arriving Sunday (2026-12-06). Order-scoped Your Payments transactions page reports no transactions yet; shipment, delivery, final tax and completed payment are pending."
+    },
+    "src-d4389fb1a35749558bd53b8dd9aef3f6": {
+      "vendor": "Bambu Lab",
+      "document_type": "merchant_order_page",
+      "reference": "us806707526379864064",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-07"
+      },
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "verified_at": "2026-12-07",
+      "note": "Signed-in Bambu Lab US Order Details for us806707526379864064 (placed 2026-12-07, status Processing) itemizes Part Cooling Fan - H2 Series (H2D and H2C) x1 (USD 19.99). Subtotal USD 19.99, store credit applied -USD 1.23 (credit origin not independently established here), shipping USD 6.99, tax USD 1.86 (Lincoln 1.75% USD 0.45 + Nebraska 5.5% USD 1.41), Grand Total and Net Payment USD 27.61; no paid invoice issued yet. Future 19 loyalty credits shown on order details are not yet issued. Shipment, delivery, and completed merchant charge remain pending."
+    },
+    "src-e5ab9846687843e2b6dd4d6b169ad22a": {
+      "vendor": "Bambu Lab",
+      "document_type": "email_order_confirmation",
+      "reference": "us806707526379864064",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-07"
+      },
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-07"
+      },
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "verified_at": "2026-12-07",
+      "note": "Bambu Lab US order confirmation email received 2026-12-07 corroborates Part Cooling Fan - H2 Series (H2D and H2C) x1 at USD 19.99 subtotal, -USD 1.23 credit applied, USD 6.99 shipping (estimated 3-6 business days after shipping), USD 1.86 tax (Lincoln 1.75% USD 0.45 + Nebraska 5.5% USD 1.41), and USD 27.61 Grand Total / Net Payment for order us806707526379864064. Does not independently prove shipment, delivery, or completed merchant charge."
     }
   },
   "coverage": [
@@ -39888,6 +39974,27 @@
         "amazon:112-9853061-0301830"
       ],
       "note": "Scoped to named Amazon order 112-9853061-0301830 verified in signed-in Mac Chrome Order Details, printable summary, and order-scoped Your Payments transactions; no account-completeness claim."
+    },
+    {
+      "coverage_id": "coverage-98dc242e6c984683bfa6da08ddeeb42e",
+      "vendor": "Bambu Lab",
+      "stream": "named H2C part cooling fan replacement order",
+      "evidence_type": "merchant_order_page",
+      "checked_at": "2026-12-07",
+      "examined_period": {
+        "start": "2026-12-07",
+        "end": "2026-12-07"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-d4389fb1a35749558bd53b8dd9aef3f6",
+        "src-e5ab9846687843e2b6dd4d6b169ad22a"
+      ],
+      "order_ids": [
+        "bambu:us806707526379864064"
+      ],
+      "note": "Scoped to named Bambu Lab US order us806707526379864064 verified in signed-in Mac Chrome Bambu Lab US Order Details and Gmail order confirmation email; no account-completeness claim."
     }
   ],
   "gaps": [
@@ -40662,6 +40769,28 @@
       "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-12-04 with no merchant transactions posted yet.",
       "sources_checked": [
         "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-12-04"
+      ]
+    },
+    {
+      "gap_id": "gap-e70d179e203f474b969f23c8b2540b38",
+      "vendor": "Bambu Lab",
+      "purchase_ids": [
+        "pur-8033cf732d774300acda17bf5df6f02d"
+      ],
+      "order_ids": [
+        "bambu:us806707526379864064"
+      ],
+      "event_ids": [
+        "evt-aff7783aa43c45159847411ab796e7ad"
+      ],
+      "source_ids": [
+        "src-d4389fb1a35749558bd53b8dd9aef3f6",
+        "src-e5ab9846687843e2b6dd4d6b169ad22a"
+      ],
+      "missing_fact": "Shipment, delivery date, paid invoice, and completed merchant charge/date remain pending; order us806707526379864064 placed 2026-12-07 is currently Processing with no invoice issued yet. Origin of the USD 1.23 applied store credit is not independently established on this order.",
+      "sources_checked": [
+        "Signed-in Bambu Lab US Order Details checked 2026-12-07",
+        "Bambu Lab US order confirmation email received 2026-12-07"
       ]
     }
   ],
