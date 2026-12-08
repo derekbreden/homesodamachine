@@ -29,7 +29,8 @@ The stitch pass and the floating-pad check both read a pad's net from the pad's 
 part with several pads on one rail has one port per pad even when they share a label, and a
 selector such as `.U1 > .GND` lands only the first. The others stay off the net: no stitch,
 and nothing for the check to hold. `pcba.tsx` ties each of the WROOM's twelve ground pads to
-`net.GND` by pin number for that reason.
+`net.GND` by pin number for that reason, and likewise the DS3231's eight N.C. pins, which its
+datasheet requires grounded.
 
 ## A stitch via must carry the net
 

@@ -611,6 +611,12 @@ export default () => (
     <trace from=".U3 > .GND" to="net.GND" />
     <trace from=".U2 > .GND" to="net.GND" />
     <trace from=".U6 > .GND" to="net.GND" />
+    {/* U6's eight N.C. pins (5-12) go to ground too: the DS3231 pin table reads "No Connection.
+        Must be connected to ground." Each is its own port, tied by pin number, and takes its
+        own stitch via to the bottom plane (plane-stitching.md). */}
+    {[5, 6, 7, 8, 9, 10, 11, 12].map((n) => (
+      <trace key={`U6-NC-${n}`} from={`.U6 > .pin${n}`} to="net.GND" />
+    ))}
     <trace from=".C6 > .pin2" to="net.GND" />
 
     {/* RTC backup: CR2032 + (pin1) -> VBAT; - (pin2) -> GND. VBAT exits its east-row pad and

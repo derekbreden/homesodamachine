@@ -294,11 +294,14 @@ export const Mcp23017 = ({ name, x, y, rot = 0 }: { name: string; x: number; y: 
 
 // ---- DS3231SN — SOIC-16 (300 mil) ------------------------------------------
 // I2C RTC with internal TCXO + crystal (±2 ppm). C9866 (ADI/Maxim DS3231SN#).
-// Pinout: 1 32KHZ, 2 VCC, 3 INT/SQW, 4 /RST, 5-12 NC, 13 GND, 14 VBAT, 15 SDA,
+// Pinout: 1 32KHZ, 2 VCC, 3 INT/SQW, 4 /RST, 5-12 N.C., 13 GND, 14 VBAT, 15 SDA,
 // 16 SCL. The breakout's AT24C32 EEPROM is dropped (firmware uses none). VCC
 // auto-stitches to the 3V3 inner plane, GND to the bottom plane; VBAT runs to the
-// coin cell (no charging path — trickle charger off by default). 32KHZ/SQW unused,
-// /RST has an internal pull-up (NC). NC pins are left off the map → unconnected.
+// coin cell (no charging path — trickle charger off by default). 32KHZ and SQW are
+// unused and left open, which the datasheet allows; /RST has an internal pull-up and
+// is left open. The eight N.C. pins take no label here and keep the import's
+// pin5..pin12 names. The datasheet's pin table (19-5170 Rev 10, page 9) reads "No
+// Connection. Must be connected to ground.", so pcba.tsx ties each one to net.GND.
 const ds3231PinLabels = {
   pin1: "T32K", pin2: "VCC", pin3: "SQW", pin4: "RST",
   pin13: "GND", pin14: "VBAT", pin15: "SDA", pin16: "SCL",
@@ -308,8 +311,9 @@ const ds3231PinLabels = {
 // VCC/GND auto-stitch to their planes, SDA/SCL ride the I2C routeInner edges (pcba.tsx),
 // and VBAT runs to the coin cell (BT1); rot 270 keeps the
 // long axis vertical. The import's built-in 32kHz/INTSQW labels are overridden with
-// ours (NC pins 5-12 dropped). Its {NAME} silk is stripped (sideways at rot 270); the ref-des
-// is drawn here upright, centred on the body — a pure function of (x,y).
+// ours (N.C. pins 5-12 keep their pin5..pin12 names). Its {NAME} silk is stripped
+// (sideways at rot 270); the ref-des is drawn here upright, centred on the body — a
+// pure function of (x,y).
 export const Ds3231Smd = ({ name, x, y, rot = 0 }: { name: string; x: number; y: number; rot?: number }) => (
   <>
     <DS3231SN_T_R name={name} pinLabels={ds3231PinLabels} pcbRotation={rot} {...at(x, y)} />
