@@ -257,8 +257,8 @@ putting the ADC/UART/sensor pins on the south row toward the bottom connector ro
 I²C/pump/boot lines on the north row (the buzzer's IO13 on the east column), keeping the
 driver and faucet route corridors clean. It is **3V3-only** — no onboard regulator, no V5 pin — drawing the WiFi-idle ~110 mA
 peak from the 3V3 plane through its single 3V3 stitch via, with C10 (0.1 µF) + C11
-(10 µF bulk) at the pin. The 3 castellated GND pads + the 9-pad centre thermal pad all share
-one `GND` port and each auto-stitches to the bottom plane. EN power-on RC: R7 (10 kΩ, `C98220`
+(10 µF bulk) at the pin. The 3 castellated GND pads + the 9-pad centre thermal pad are twelve
+`GND` ports; `pcba.tsx` ties each to `net.GND` and each auto-stitches to the bottom plane. EN power-on RC: R7 (10 kΩ, `C98220`
 Extended) up to 3V3, C12 (1 µF, `C15849` Basic) to GND. IO0 held high by R8 (10 kΩ). Programming
 is the on-board USB-C block — J14 + U13 (CH340B), auto-reset onto EN/IO0 (see
 [`esp32-scope.md`](esp32-scope.md)). The bare module's IO pins are SMD pads, single-layer

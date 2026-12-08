@@ -35,7 +35,7 @@ not a gate: the board still fabs while it converts.
 Gates 9 and 10 are split because JLCPCB's annular floors differ by hole type: a component (THT) pad
 wants ≥ 0.13 mm of ring, but a via is fine at the recommended 0.5 mm pad / 0.3 mm hole = 0.1 mm ring.
 Every via on this board sits at exactly 0.1 — intentional, not a defect. A single floor would paint
-all 152 of them red.
+all 163 of them red.
 
 ## Goals — hand-routed, and kept that way
 

@@ -3,9 +3,11 @@ import type { ChipProps } from "@tscircuit/props"
 // Relabeled from the JLCPCB import (C701341) to the functional ESP32 pin names the
 // board wires by. SENSOR_VP/VN -> IO36/IO39, RXD0/TXD0 -> IO3/IO1, the SD-flash pins
 // (17-22) -> IO9/10/11/6/7/8 (left unconnected — internal flash), pin32 NC. Every GND
-// pad (1, 15, 38) and the 9 centre thermal-pad pads (39-47) share the one "GND" port
-// so a single net.GND trace lands them all; each pad still auto-stitches to the bottom
-// plane individually (plane-stitching.md). 3V3 is the lone supply pin (no V5 — the bare
+// pad (1, 15, 38) and the 9 centre thermal-pad pads (39-47) carries the "GND" label but is
+// its own port, so the board ties each to net.GND by pin number (pcba.tsx) and each
+// auto-stitches to the bottom plane (plane-stitching.md). The centre pads are the 3x3 grid
+// of 0.9 mm squares on 1.4 mm pitch in Espressif's recommended land pattern (ESP32-WROOM-32E
+// datasheet v2.1, section 11.1, figure 13). 3V3 is the lone supply pin (no V5 — the bare
 // module runs on 3V3 from the step-8 LDO).
 const pinLabels = {
   pin1: ["GND"],

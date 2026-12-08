@@ -83,7 +83,7 @@ export type ScorecardInput = {
 const MIN_DRILL = 0.2
 const MIN_VIA_ANNULAR = 0.1
 const MIN_PAD_ANNULAR = 0.13
-// Copper clearance gate — the board runs 0.155; 0.14 is the permission-to-proceed floor.
+// Copper clearance gate — the board runs 0.15; 0.14 is the permission-to-proceed floor.
 const CLEARANCE_FLOOR = 0.14
 // Body-clearance advisory: a positive gap under this warns (tight), a negative gap is a real
 // overlap and already rides in the clearance errors as a courtyard fault.

@@ -576,7 +576,13 @@ export default () => (
         C12 (1uF) to GND. IO0 held high by R8 (10k). TX0 (IO1) / RX0 (IO3) / IO0 / EN run to
         the USB-C programming block (below). No V5 — the module is 3V3-only. */}
     <trace from=".U1 > .3V3" to="net.V3V3" />
-    <trace from=".U1 > .GND" to="net.GND" />
+    {/* Each of U1's twelve ground pads is its own port, and a ".GND" selector lands only the
+        first, so every pad is tied to net.GND by pin number: the castellated pads 1, 15 and 38
+        and the nine centre pads 39-47. The stitch pass then drops one via in each
+        (plane-stitching.md), and clearance.ts's floating-pad check holds all twelve to it. */}
+    {[1, 15, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47].map((n) => (
+      <trace key={`U1-GND-${n}`} from={`.U1 > .pin${n}`} to="net.GND" />
+    ))}
     <trace from=".C10 > .pin1" to="net.V3V3" />
     <trace from=".C10 > .pin2" to="net.GND" />
     <trace from=".C11 > .pin1" to="net.V3V3" />
@@ -1753,10 +1759,12 @@ export default () => (
         the walls, reaching J10's inlet barrel (x 16) and J9's display-feed barrel (x -16.5) alike.
         One dumb connected rectangle, 0.5 mm off the north/east/south edges; its west edge x -31.75
         clears the LED column, U6/C6/U8, and the nameplate, while the buck cluster's pins (U10's
-        column at x -30.8, C15's V12 pad) sit fully inside it — a pour boundary through a pad is a
+        column, C15's V12 pad) sit fully inside it — a pour boundary through a pad is a
         DRC fault, so the edge threads BETWEEN pad columns. Everything foreign inside it (the
         barrels, the MCPs, BT1, the signal fan-out, the SE mounting hole) is just a hole in
-        the sheet. */}
+        the sheet. A piece that foreign copper cuts off from the rest — the strip between the
+        west edge and the IO27 drop column — joins nothing, and the render drops it
+        (dropOrphanPours, pour-clearance.ts). */}
     <copperpour name="V12ISLAND" layer="top" connectsTo="net.V12" netClearance="0.5mm from V3V3, V5, SDA, SCL"
       outline={[{ x: -31.75, y: 36.0 }, { x: 16.5, y: 36.0 }, { x: 16.5, y: -35.8 },
                 { x: -31.75, y: -35.8 }]} />
