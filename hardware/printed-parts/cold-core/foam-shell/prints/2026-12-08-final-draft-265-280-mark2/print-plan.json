@@ -1,0 +1,84 @@
+{
+  "purpose": "Bind the current foam-shell mesh to its production project, native slice and published replay.",
+  "piece": "foam-shell",
+  "material_id": "HSM-0018",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "status": "prepared",
+  "prepared_utc": "2026-12-08T06:11:02+00:00",
+  "source_revision": "6177c79e3d495e1e245334ec647485b848476b06",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true,
+    "reason": "Smooth 2.38 mm cold-core casing: 0.42 mm outer and 0.45 mm inner lines at 0.24 mm layers, three loops from each boundary.",
+    "side": "left",
+    "sliced_diameter_mm": 0.4,
+    "sliced_volume_type": "Standard"
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.04,
+  "emitted_z_trim_commands_mm": [
+    0,
+    0.02
+  ],
+  "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+  "recipe_sha256": "abd7bf318c7583cc4774bc2f2b9b843ec9e3eb719269206b0d8c8973b4e8739d",
+  "profile": "hardware/printed-parts/petgf.profile.json",
+  "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
+  "source_stl": "hardware/printed-parts/cold-core/foam-shell/foam-shell.stl",
+  "source_stl_sha256": "0ddcfd7eda7ac74ef9cbbd6f3f0bbe3b872a284e1bf94293b852aa2226070906",
+  "source_fine_archive": "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.npz",
+  "source_fine_archive_sha256": "d7fd09b15878d9e36062d2e110d7bc26ccec3ec1e7ad8ce8eb296fe363473746",
+  "print_regions": "hardware/printed-parts/cold-core/foam-cap/fore-snap-print-regions.json",
+  "print_regions_sha256": "7a4bf05973db245b641b3fd49d6c0a39a6ccebf4ac8866dad33c2a30eb5745dd",
+  "archive": "2026-12-08-foam-shell-mark2-85f2096a-textured-pei/2026-12-08-foam-shell-mark2-85f2096a-textured-pei.gcode.3mf",
+  "archive_sha256": "9470e5899b44d8c7d77c7c4bb8281975a269947ae2880bc1679c978fd8a681bd",
+  "gcode_sha256": "063540b8934bb1d11d46aa4116cc6709e83ea09596704fc61d27b5b27e2907c1",
+  "project": "2026-12-08-foam-shell-mark2-85f2096a-textured-pei/2026-12-08-foam-shell-mark2-85f2096a-textured-pei.3mf",
+  "project_sha256": "8f2b25e254169700cb4ce28f1b485db415719717598128316ddbb14e489be03f",
+  "preparation": "2026-12-08-foam-shell-mark2-85f2096a-textured-pei/preparation.json",
+  "native_review": "2026-12-08-foam-shell-mark2-85f2096a-textured-pei/review.json",
+  "support_audits": [
+    "2026-12-08-foam-shell-mark2-85f2096a-textured-pei/support-audit-1901.json"
+  ],
+  "layers": 1015,
+  "estimated_seconds": 125505.02848527694,
+  "minimum_bead_bed_margin_mm": 11.204166499999985,
+  "native_slicer_warnings": [],
+  "project_source_mesh_checks": [
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 0.00006586256337493264,
+      "layer_ranges": [],
+      "modifiers_expected": 10,
+      "name": "foam-shell",
+      "partially_painted_facets": 0,
+      "parts": {
+        "modifier_part": 10,
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          21.300003051999994,
+          69.800003052,
+          0
+        ],
+        [
+          303.69999694800003,
+          250.199996948,
+          243.450006484
+        ]
+      ],
+      "seam_painted_facets": 5,
+      "source_comparison": "vertices and facet centroids against the source STL surface",
+      "source_sha256_matches": true,
+      "vertices": 15690
+    }
+  ],
+  "replay_sha256": "6bbeb89cc07d772211f6f50744dc8cf7d639133e14d995d518faba6bd86de073",
+  "replay": "print-playbacks/6bbeb89cc07d772211f6f50744dc8cf7d639133e14d995d518faba6bd86de073.json.gz",
+  "replaced_replay_sha256": "55bd110b10b1a5b6bb40b29798bc7e7618b25432fbf4f488b265ccdfbe690dae"
+}

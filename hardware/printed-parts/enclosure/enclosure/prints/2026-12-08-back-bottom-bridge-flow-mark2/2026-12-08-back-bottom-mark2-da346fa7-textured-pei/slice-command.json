@@ -1,0 +1,14 @@
+[
+  "/Applications/BambuStudio.app/Contents/MacOS/BambuStudio",
+  "--slice",
+  "0",
+  "--arrange",
+  "0",
+  "--orient",
+  "0",
+  "--outputdir",
+  "/Users/derekbredensteiner/Developer/homesodamachine/hardware/printed-parts/enclosure/enclosure/prints/2026-12-08-back-bottom-bridge-flow-mark2/2026-12-08-back-bottom-mark2-da346fa7-textured-pei/native",
+  "--export-3mf",
+  "2026-12-08-back-bottom-mark2-da346fa7-textured-pei.gcode.3mf",
+  "/Users/derekbredensteiner/Developer/homesodamachine/hardware/printed-parts/enclosure/enclosure/prints/2026-12-08-back-bottom-bridge-flow-mark2/2026-12-08-back-bottom-mark2-da346fa7-textured-pei/native/2026-12-08-back-bottom-mark2-da346fa7-textured-pei.cli.3mf"
+]

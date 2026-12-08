@@ -80,8 +80,8 @@ Pour with the shell upright, the equipment lid removed, the two rails installed 
 ## Print settings
 
 Print the shell floor-down on the configured Mark2 left 0.4 mm hardened Standard-flow nozzle.
-Use the saved PET-GF recipe, three Classic walls, 15% gyroid, 265 °C (Layers 1–5) → 270 °C (Layers 6+), 12 mm³/s flow cap, 15 mm/s overhangs, and the Full Coupon 8 heavy snap-off perimeter brim clearing the `+Y` seam channel. The
-[print plan](prints/2026-12-06-final-draft-265-270-mark2/print-plan.json) binds the
+Use the saved PET-GF recipe (`265 °C` Layer 1 → `280 °C` Layers 2+; keep the `265 °C` Layers 1–5 hold off large flat-floor prints per [C056](prints/2026-12-06-final-draft-265-270-mark2/physical-result.json)), three Classic walls, 15% gyroid, 15 mm/s overhangs, and the Full Coupon 8 heavy snap-off perimeter brim clearing the `+Y` seam channel. The
+[print plan](prints/2026-12-08-final-draft-265-280-mark2/print-plan.json) binds the
 shell's mesh to its project, native slice and review: the full-bead bed margin, local
 solid deposition and support bodies. The [kernel print review](kernel-print-review.json)
 and the [native print review](printability-review.json) hold the recipe's first

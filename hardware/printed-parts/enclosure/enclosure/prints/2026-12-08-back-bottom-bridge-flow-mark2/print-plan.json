@@ -1,0 +1,85 @@
+{
+  "purpose": "Bind the current back-bottom mesh to its production project, native slice and published replay.",
+  "piece": "back-bottom",
+  "material_id": "HSM-0080",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "status": "prepared",
+  "prepared_utc": "2026-12-08T06:05:42+00:00",
+  "source_revision": "6177c79e3d495e1e245334ec647485b848476b06",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true,
+    "reason": "Every abrasive stock runs on the left hotend (hardware/ledger/tools.md, Which hotends fit an H2C). Mark2's 2026-10-24 jobs ran black PET-GF on its fixed left hardened 0.4 mm Standard-flow hotend (faucet/industrial/prints/2026-10-24-buttons-sculpted-bands020-mark2/README.md, task 1372253517).",
+    "side": "left",
+    "sliced_diameter_mm": 0.4,
+    "sliced_volume_type": "Standard"
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.04,
+  "emitted_z_trim_commands_mm": [
+    0,
+    0.02
+  ],
+  "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+  "recipe_sha256": "d0e80d7b021daa0f3eb6bb50f11ec3837acc1df02e5c601d8104233b1658289d",
+  "profile": "hardware/printed-parts/petgf.profile.json",
+  "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
+  "source_stl": "hardware/printed-parts/enclosure/enclosure/enclosure-back-bottom.stl",
+  "source_stl_sha256": "64b09206f6137b027b2bde9317e1591dbb3c337beea16bead12d3365ed55bc8a",
+  "source_fine_archive": "hardware/printed-parts/enclosure/enclosure/enclosure-back-bottom.step.npz",
+  "source_fine_archive_sha256": "9869b0cc1c16c60846af35abac2de0dab14585b3353d6ef78e39e0f4922012e2",
+  "print_regions": "hardware/printed-parts/enclosure/enclosure/heat-set-review/print-regions.json",
+  "print_regions_sha256": "9b76d915faaf68efcdd8fdaf73545c031f5fca89bb8ab3f6319c79671d32519a",
+  "archive": "2026-12-08-back-bottom-mark2-da346fa7-textured-pei/2026-12-08-back-bottom-mark2-da346fa7-textured-pei.gcode.3mf",
+  "archive_sha256": "23f6c57a1c23e0b8b138292ff0e4cbdec4f20d9496c44efa8e3ba551aac05f9b",
+  "gcode_sha256": "23ef3b4059573422cc073dd982ea37aa7cd505871083a3c60e080f61deea15c8",
+  "project": "2026-12-08-back-bottom-mark2-da346fa7-textured-pei/2026-12-08-back-bottom-mark2-da346fa7-textured-pei.3mf",
+  "project_sha256": "398da915fb03aeae50f29790fa4625a4e35ee6267df8c0531370c6d353261479",
+  "preparation": "2026-12-08-back-bottom-mark2-da346fa7-textured-pei/preparation.json",
+  "native_review": "2026-12-08-back-bottom-mark2-da346fa7-textured-pei/review.json",
+  "support_audits": [
+    "2026-12-08-back-bottom-mark2-da346fa7-textured-pei/support-audit-1901.json"
+  ],
+  "layers": 765,
+  "estimated_seconds": 90566.61125452656,
+  "minimum_bead_bed_margin_mm": 20.493778000000002,
+  "native_slicer_warnings": [],
+  "project_source_mesh_checks": [
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 6.210925107552612e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 13,
+      "name": "enclosure-back-bottom",
+      "partially_painted_facets": 0,
+      "parts": {
+        "modifier_part": 13,
+        "normal_part": 1,
+        "support_enforcer": 4
+      },
+      "placed_bounds_mm": [
+        [
+          20.625003051999983,
+          67,
+          0
+        ],
+        [
+          294.77499694799997,
+          288,
+          183.800003052
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 259966
+    }
+  ],
+  "replay_sha256": "8fe09b1a1d38cb27a7b4b94ecafaae91b2f1dd6b909c379f610b8d36bc065e1b",
+  "replay": "print-playbacks/8fe09b1a1d38cb27a7b4b94ecafaae91b2f1dd6b909c379f610b8d36bc065e1b.json.gz",
+  "replaced_replay_sha256": "bb06debf7b9191561c9f9d3ae89764bc2c888106172c559042f8bf8b3096b8e5"
+}

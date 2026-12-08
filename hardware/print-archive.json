@@ -600,6 +600,12 @@
       "bytes": 321624,
       "sha256": "5d992d0be414bab04431727b1027809406b88544c56f8f38e415853bdaba920d"
     },
+    "0f8999126735371db63a756a749c73bc382ec04c": {
+      "archive": "back-bottom-mark2-9354dfad06e20913.zip",
+      "bytes": 47437990,
+      "offset": 74,
+      "sha256": "23f6c57a1c23e0b8b138292ff0e4cbdec4f20d9496c44efa8e3ba551aac05f9b"
+    },
     "0f93905b273d1528ac7bd9754355d424c6339d5e": {
       "archive": "legacy-print-1-96fff246bf8249b5.zip",
       "offset": 357403127,
@@ -3042,6 +3048,12 @@
       "bytes": 1521335,
       "sha256": "698bcff0cfb8e1fac60c8805669a8e08e2d495393793635e8f84c018caa7c258"
     },
+    "535312681587d5ebfdf7d17fa41e838f3110b410": {
+      "archive": "foam-shell-mark2-7356ca9c88966ed2.zip",
+      "bytes": 433460,
+      "offset": 74,
+      "sha256": "8f2b25e254169700cb4ce28f1b485db415719717598128316ddbb14e489be03f"
+    },
     "53737bab4633a64cf99c55d877d68cd2f508e93a": {
       "archive": "legacy-print-2-85eb212155f93ace.zip",
       "offset": 339239290,
@@ -5285,6 +5297,12 @@
       "offset": 827396290,
       "bytes": 2398426,
       "sha256": "7e79b599bb35db5aa0f831b278d8e48508bfbaef3c4436c6f2722666d96ee93a"
+    },
+    "91782f5fd29a7842e728c64dcaa4f5ec20556cd5": {
+      "archive": "foam-shell-mark2-7356ca9c88966ed2.zip",
+      "bytes": 39931999,
+      "offset": 433608,
+      "sha256": "9470e5899b44d8c7d77c7c4bb8281975a269947ae2880bc1679c978fd8a681bd"
     },
     "91ad3fd49fcb6203432b0c6b5971c36e493eb053": {
       "archive": "legacy-print-3-28ea610c134c407f.zip",
@@ -9636,6 +9654,8 @@
     "hardware/printed-parts/cold-core/foam-shell/prints/2026-12-06-coupon8-brim-mark2/2026-12-06-foam-shell-mark2-d40357f5-textured-pei/2026-12-06-foam-shell-mark2-d40357f5-textured-pei.gcode.3mf": "f941918bc5ef85c7d75679566695de377d39eb61",
     "hardware/printed-parts/cold-core/foam-shell/prints/2026-12-06-final-draft-265-270-mark2/2026-12-06-foam-shell-mark2-85f2096a-textured-pei/2026-12-06-foam-shell-mark2-85f2096a-textured-pei.3mf": "949e196580a717ab42eb1dcc7f038eae0e55bde0",
     "hardware/printed-parts/cold-core/foam-shell/prints/2026-12-06-final-draft-265-270-mark2/2026-12-06-foam-shell-mark2-85f2096a-textured-pei/2026-12-06-foam-shell-mark2-85f2096a-textured-pei.gcode.3mf": "202e4c9ed4963d3a06e5dcd7de4a87a0e05ca978",
+    "hardware/printed-parts/cold-core/foam-shell/prints/2026-12-08-final-draft-265-280-mark2/2026-12-08-foam-shell-mark2-85f2096a-textured-pei/2026-12-08-foam-shell-mark2-85f2096a-textured-pei.3mf": "535312681587d5ebfdf7d17fa41e838f3110b410",
+    "hardware/printed-parts/cold-core/foam-shell/prints/2026-12-08-final-draft-265-280-mark2/2026-12-08-foam-shell-mark2-85f2096a-textured-pei/2026-12-08-foam-shell-mark2-85f2096a-textured-pei.gcode.3mf": "91782f5fd29a7842e728c64dcaa4f5ec20556cd5",
     "hardware/printed-parts/cold-core/magnetic-float/all-aero/all-aero-float.3mf": "c14e30783c8fad9facaf7b2d8bf916309a759055",
     "hardware/printed-parts/cold-core/magnetic-float/all-aero/mark2-print/three-close-v1/2026-10-08-three-floats-close-asa-aero-right04-engineering-mark2.3mf": "8e03e56e3069f659862a673b8cdfd8931fe12595",
     "hardware/printed-parts/cold-core/magnetic-float/all-aero/mark2-print/v2/all-aero-float.3mf": "66954ac45836101d72d2c7d3964db54fd5da05ea",
@@ -9772,6 +9792,8 @@
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-front-bottom-buttressed-piers-mark1/2026-12-01-front-bottom-mark1-8b325e0e-textured-pei/2026-12-01-front-bottom-mark1-8b325e0e-textured-pei.gcode.3mf": "a360d27c34b4e54660c8c910d5565218191b08c8",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-front-bottom-buttressed-piers-mark1/2026-12-02-front-bottom-mark1-fd0c8121-textured-pei/2026-12-02-front-bottom-mark1-fd0c8121-textured-pei.3mf": "bba51f6df27035351ccc1f1de21992e07af9592b",
     "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-front-bottom-buttressed-piers-mark1/2026-12-02-front-bottom-mark1-fd0c8121-textured-pei/2026-12-02-front-bottom-mark1-fd0c8121-textured-pei.gcode.3mf": "774a23df6bfe7a407503e1d386c090d4e6152103",
+    "hardware/printed-parts/enclosure/enclosure/prints/2026-12-08-back-bottom-bridge-flow-mark2/2026-12-08-back-bottom-mark2-da346fa7-textured-pei/2026-12-08-back-bottom-mark2-da346fa7-textured-pei.3mf": "9d84224ef48b76109584810143aa1e0b75abf47f",
+    "hardware/printed-parts/enclosure/enclosure/prints/2026-12-08-back-bottom-bridge-flow-mark2/2026-12-08-back-bottom-mark2-da346fa7-textured-pei/2026-12-08-back-bottom-mark2-da346fa7-textured-pei.gcode.3mf": "0f8999126735371db63a756a749c73bc382ec04c",
     "hardware/printed-parts/enclosure/enclosure/support-bottom-gap/front-top-h2c-v18/2026-10-04-enclosure-front-top-flush-frame-h2c-v18-input.3mf": "7fdee04e0a1bcf37186cb0e630e3486c79d9707b",
     "hardware/printed-parts/enclosure/enclosure/support-bottom-gap/mark2-v2/2026-10-04-rc62-valve-frame-fit-mark2-v2-input.3mf": "61d9703060857159ef65d14852111ccefc55a1f2",
     "hardware/printed-parts/enclosure/floor-liner/prints/2026-11-29-floor-liner-production-mark2/2026-11-29-floor-liner-mark2-488b9c76/2026-11-29-floor-liner-mark2-488b9c76.3mf": "fc0cae189b259226e5068188b9d7d2f91a0b3ce2",

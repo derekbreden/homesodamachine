@@ -1,0 +1,50 @@
+{
+  "purpose": "Production print of enclosure-back-bottom (HSM-0080) on Mark2 bare Textured PEI Plate with stock 265 C (Layer 1) -> 280 C (Layers 2+) PET-GF15 schedule, stock 0 C chamber, +0.04 mm large-area Textured PEI Z trim (G29.1 Z0.02), single-strand model-rooted cavity rail trees (tree(auto)/default, branch_angle 15), 4 handhold/seam-lip support enforcers, and the Dec 4 global internal-bridge extrusion flow normalization (5,241 internal top-shell bridges normalized).",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "printer_task_id": "1539243921",
+  "submitted_name": "2026-12-08-back-bottom-mark2-da346fa7-textured-pei.gcode.3mf",
+  "accepted_at": "2026-12-08T06:12:03+00:00",
+  "running_confirmed_at": "2026-12-08T06:12:19+00:00",
+  "previous_job_id": "1530537890",
+  "firmware_state_at_launch": "RUNNING",
+  "firmware_total_layers": 765,
+  "mc_remaining_time_min": 1465,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [
+    {
+      "attr": 83886592,
+      "code": 196618
+    },
+    {
+      "attr": 50370048,
+      "code": 196609
+    }
+  ],
+  "ai_monitoring_full_throttle": true,
+  "launch_receipt": ".cache/printer-control/Mark2-1539243921-launch.json",
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "estimated_used_g": 733.09,
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "bed_type": "Textured PEI Plate",
+  "chamber_temperature_c": 0,
+  "emitted_temperatures_c": {
+    "layer_1": 265,
+    "layers_2_to_765": 280
+  },
+  "max_volumetric_speed_cap_mm3_s": 18,
+  "internal_bridges_normalized": 5241,
+  "requested_z_trim_mm": 0.04,
+  "emitted_z_trim_commands_mm": [
+    0.0,
+    0.02
+  ],
+  "archive_sha256": "23f6c57a1c23e0b8b138292ff0e4cbdec4f20d9496c44efa8e3ba551aac05f9b",
+  "gcode_sha256": "23ef3b4059573422cc073dd982ea37aa7cd505871083a3c60e080f61deea15c8"
+}

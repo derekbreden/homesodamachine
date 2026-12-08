@@ -1,0 +1,31 @@
+{
+  "reported_date": "2026-12-07",
+  "reported_by": "Derek",
+  "video": {
+    "filename": "A_0001C056A261208_0051458C_CANON.MP4",
+    "archive_path": "~/Canon-R50V/2026-12-08/A_0001C056A261208_0051458C_CANON.MP4",
+    "sha256": "695244d4ca7210967685f766ae22b39effd168208a6fea4b9caf9f48f998a95d",
+    "duration_seconds": 101.33
+  },
+  "printer": "Mark2",
+  "printer_task_id": "1530537890",
+  "launch_record": "print-job.json",
+  "print_plan": "print-plan.json",
+  "bed_type": "Textured PEI Plate",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "original_quote": "a lot of it did turn out amazing for a 30-hour print we're doing pretty great stuff especially above the first few layers there and about those first few layers we have some problems. It did not work very well at all... it's pretty obvious that there's something weird going on for the first few layers and then worst of all peeling between the first and second layers. Here a whole chunk of it came off there... in any case we need to undo the settings that we did that altered some stuff on the first layers and yeah, not do that on a large print like this again. Leave that on the accessory plate only, that change that we did there.",
+  "outcome": "mixed_first_layers_rejected",
+  "observations": [
+    "Above the first ~5 layers (~1.2 mm), the 36 h 46 m full-height shell printed very cleanly: smooth matte walls, crisp shifted reservoir stand lips clear of M5 bosses, clean pointed 63.4-degree potting boss, clean 63.4-degree rear nameplate corbels, and zero corner warp with the Full Coupon 8 heavy perimeter brim.",
+    "Across Layers 1-5 (~1.2 mm high, matching the 265 C Layers 1-5 hold before stepping to 270 C at Layer 6), the exterior base perimeter showed a visible rough/discolored horizontal band and edge weirdness.",
+    "Worst defect: on the 282.4 x 180.4 mm (50,483 mm^2) flat underside, a large ribbon of Layer 1 peeled cleanly off Layer 2 onto the Textured PEI bed during removal, exposing bare Layer 2 infill lines underneath.",
+    "Root cause: holding 265 C across Layers 1-5 (and capping flow at 12 mm^3/s) worked on small short-layer-time accessory parts (collet-press / small-petgf), where Layer 1 stays warm before Layer 2 lands, but on a 50,483 mm^2 large-footprint floor Layer 1 cools completely before Layer 2 arrives; depositing Layer 2 at 265 C instead of stock 280 C yielded weak Layer 1-to-Layer 2 fusion and a visible thermal/gloss step at Layer 6."
+  ],
+  "action_taken": "Removed the Layers 1-5 265 -> 270 C temperature hold and 12 mm^3/s volumetric flow override from foam-shell in hardware/printed-parts/enclosure/trial-preparation/pieces.json (restoring stock petgf.profile.json 265 C Layer 1 -> 280 C Layers 2+ and stock 18 mm^3/s flow, while keeping the Full Coupon 8 heavy perimeter brim and 15 mm/s overhangs). Retained 265 -> 270 C + 12 mm^3/s on the small-petgf accessory plate (and standalone collet-press) only.",
+  "photos": [
+    "physical-result/C056-interior-stands-walls.jpg",
+    "physical-result/C056-floor-layer1-layer2-peel.jpg",
+    "physical-result/C056-base-corner-5layer-band.jpg",
+    "physical-result/C056-base-edge-closeup.jpg"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "error_string": "Success.",
+  "export_time": 7657,
+  "layer_height": 0.23999999463558197,
+  "plate_index": 0,
+  "prepare_time": 69,
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "feature_type_times": {
+        "Bottom surface": 1558.3834228515625,
+        "Bridge": 7440.50146484375,
+        "Custom": 297.4049987792969,
+        "Flush": 15.0,
+        "Gap infill": 399.7851867675781,
+        "Inner wall": 38036.47265625,
+        "Internal solid infill": 6381.92919921875,
+        "Outer wall": 27642.888671875,
+        "Overhang wall": 4.1981377601623535,
+        "Sparse infill": 32272.626953125,
+        "Top surface": 1078.317138671875,
+        "Travel": 10680.328125,
+        "Undefined": 10678.759765625
+      },
+      "filament_change_times": 0,
+      "filaments": [
+        {
+          "filament_id": "GFT01",
+          "id": 1,
+          "main_used_g": 1217.8941650390625,
+          "total_used_g": 1217.8941650390625
+        }
+      ],
+      "generate_support_material_time": 2525,
+      "id": 1,
+      "infill_time": 4334,
+      "layer_filament_change": 0,
+      "main_predication": 125172.828125,
+      "make_perimeters_time": 7381,
+      "obj_cached_cnt": 0,
+      "objects": [
+        {
+          "bbox": {
+            "depth": 180.39999389648438,
+            "height": 243.45001220703125,
+            "width": 282.3999938964844,
+            "x": 21.300003051757812,
+            "y": 69.80000305175781,
+            "z": -2.8615156679734355e-6
+          },
+          "id": 5,
+          "name": "foam-shell",
+          "triangle_count": 31392
+        },
+        {
+          "bbox": {
+            "depth": 200.4000244140625,
+            "height": 3.0800018310546875,
+            "width": 302.4000244140625,
+            "x": 11.29998779296875,
+            "y": 59.79998779296875,
+            "z": -2.8615156679734355e-6
+          },
+          "id": 9,
+          "name": "foam-shell — Full Coupon 8 heavy snap-off perimeter brim",
+          "triangle_count": 11664
+        }
+      ],
+      "sliced_time": 28543,
+      "sliced_time_with_cache": 13540,
+      "total_predication": 125505.02848527694,
+      "triangle_count": 43056,
+      "warning_message": ""
+    }
+  ],
+  "sparse_infill_density": 15.0,
+  "upward_compatible_machine": [
+    "Bambu Lab H2S 0.4 nozzle",
+    "Bambu Lab H2D 0.4 nozzle",
+    "Bambu Lab H2D Pro 0.4 nozzle",
+    "Bambu Lab A2L 0.4 nozzle"
+  ],
+  "wall_loops": 3
+}
