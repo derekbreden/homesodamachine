@@ -304,12 +304,13 @@
         "reason": "Every abrasive stock runs on the left hotend (hardware/ledger/tools.md, Which hotends fit an H2C). Mark2's 2026-10-24 jobs ran black PET-GF on its fixed left hardened 0.4 mm Standard-flow hotend (faucet/industrial/prints/2026-10-24-buttons-sculpted-bands020-mark2/README.md, task 1372253517)."
       },
       "material": "Polymaker Fiberon PET-GF15, black",
+      "plate_border_mm": 10.0,
       "plate_offset_mm": {
         "value": [
-          -4.8,
-          17.5
+          0.0,
+          0.0
         ],
-        "reason": "Center the occupied span with room for the bed-rooted supports at the open entry end."
+        "reason": "Center back-bottom symmetrically on the 325 x 320 mm Mark2 bed (25.4 mm model margin and 15.4 mm Full Coupon 8 heavy snap-off brim margin on both X ends, 39.5 mm on both Y ends)."
       },
       "parts": [
         {
@@ -317,77 +318,68 @@
           "regions": "back-bottom",
           "features": [
             {
-              "name": "west handhold rounded crown",
-              "kind": "support_region",
-              "bounds_source_mm": [
-                [
-                  -107.6,
-                  238.0,
-                  19.5
-                ],
-                [
-                  -105.0,
-                  259.0,
-                  35.8
-                ]
-              ],
-              "reason": "Support the outer rounded mouth across its rising courses after the HD sagging result; retain D contact distance and leave the integral inclined gripping face unforced."
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "width_mm": 10.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 3.08,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 40.0,
+              "corner_keep_mm": 20.0,
+              "reason": "Separate-object two-layer (0.44 mm) discrete snap-teeth heavy perimeter brim (Full Coupon 8, proven on foam-cap-lid-top C043, collet-press C055, and foam-shell C056) anchoring back-bottom's entire floor footprint — including both solid bed-rooted front Y-seam piers and the handhold/floor-tongue corners — on bare Textured PEI without floor-peel tearing."
             },
             {
-              "name": "west handhold seam lip",
-              "kind": "support_region",
+              "name": "west lower Y-stack stepped counterbore",
+              "kind": "support_blocker",
               "bounds_source_mm": [
                 [
-                  -107.6,
-                  200.0,
-                  20.75
+                  -103.25,
+                  203.9,
+                  -6.2
                 ],
                 [
-                  -90.6,
-                  203.0,
-                  35.8
+                  -93.25,
+                  213.9,
+                  62.0
                 ]
               ],
-              "reason": "Spread support under the exposed seam lip and its immediately adjacent courses after the HD sagging result; retain D contact distance and keep the inclined grip interior unforced."
+              "reason": "The vertical Ø9.0 -> Ø5.4 mm M5 counterbore at X -98.25, Y 208.9 uses a self-supporting 2-layer stepped bridge at Z 60.8..61.36 mm; keep auto-trees out of the 67 mm deep blind bore."
             },
             {
-              "name": "east handhold rounded crown",
-              "kind": "support_region",
+              "name": "east lower Y-stack stepped counterbore",
+              "kind": "support_blocker",
               "bounds_source_mm": [
                 [
-                  105.0,
-                  238.0,
-                  19.5
+                  93.25,
+                  203.9,
+                  -6.2
                 ],
                 [
-                  107.6,
-                  259.0,
-                  35.8
+                  103.25,
+                  213.9,
+                  62.0
                 ]
               ],
-              "reason": "Support the outer rounded mouth across its rising courses after the HD sagging result; retain D contact distance and leave the integral inclined gripping face unforced."
-            },
-            {
-              "name": "east handhold seam lip",
-              "kind": "support_region",
-              "bounds_source_mm": [
-                [
-                  90.6,
-                  200.0,
-                  20.75
-                ],
-                [
-                  107.6,
-                  203.0,
-                  35.8
-                ]
-              ],
-              "reason": "Spread support under the exposed seam lip and its immediately adjacent courses after the HD sagging result; retain D contact distance and keep the inclined grip interior unforced."
+              "reason": "The vertical Ø9.0 -> Ø5.4 mm M5 counterbore at X +98.25, Y 208.9 uses a self-supporting 2-layer stepped bridge at Z 60.8..61.36 mm; keep auto-trees out of the 67 mm deep blind bore."
             }
           ]
         }
       ],
       "settings": {
+        "brim_type": {
+          "value": "no_brim",
+          "reason": "Replaced by the separate-object Full Coupon 8 heavy snap-off perimeter brim."
+        },
+        "brim_width": {
+          "value": "0",
+          "reason": "No slicer auto-brim outside the Full Coupon 8 heavy snap-off perimeter brim."
+        },
         "support_type": {
           "value": "tree(auto)",
           "reason": "Rail cavities use the same continuous single-strand cavity-rooted trees as front-bottom."
@@ -398,7 +390,7 @@
         },
         "support_style": {
           "value": "default",
-          "reason": "Match front-bottom's saved Bambu default tree style for single-strand rail cavity removal while local enforcers cover the accessible handhold mouths and seam lips."
+          "reason": "Match front-bottom's saved Bambu default tree style for single-strand rail cavity removal; the monolithic 45-degree mitered handholds and bed-rooted Y-seam piers print support-free."
         },
         "support_on_build_plate_only": {
           "value": "0",

@@ -27,7 +27,7 @@ pub fn y_stack_gap(down_supported: bool, up_supported: bool) -> f64 {
 
 /// The lower and upper stacks' knuckles, bottom to top.
 pub fn y_stack(inner: &Bounds) -> ([Row; 3], [Row; 3]) {
-    let [_, ceiling, crown] = handhold_levels(inner);
+    let [bed, _, crown] = handhold_levels(inner);
     let sloped = running() * 2f64.sqrt();
     let seated = y_stack_gap(false, false);
     let top = Z_SEAM;
@@ -36,7 +36,7 @@ pub fn y_stack(inner: &Bounds) -> ([Row; 3], [Row; 3]) {
     let bb0 = top - Y_STACK_LOWER_ANCHOR_FACE_DROP + sloped;
     let row = |piece, z0, z1, below, above| Row { piece, z0, z1, below, above };
     let lower = [
-        row(Quadrant::BACK_BOTTOM, ceiling, fb0 - sloped, 0.0, sloped),
+        row(Quadrant::BACK_BOTTOM, bed, fb0 - sloped, 0.0, sloped),
         row(Quadrant::FRONT_BOTTOM, fb0, bb0 - sloped, sloped, sloped),
         row(Quadrant::BACK_BOTTOM, bb0, top, sloped, 0.0),
     ];
@@ -172,7 +172,7 @@ fn knuckle(g: &mut Graph, inner: &Bounds, silhouette: Shape, f: Flank, row: &Row
         let mut body = if bottom == Face::Aft {
             let body = f.between(g, bottom, z0, top, z1, x, (y_joint - 0.01, aft), cap);
             let root_bottom = if head { Face::In } else { Face::Level };
-            let root_z = if head { y_stack(inner).1[0].z0 } else { handhold_levels(inner)[2] - 0.01 };
+            let root_z = if head { y_stack(inner).1[0].z0 } else { inner[4] };
             let root_body = f.between(g, root_bottom, root_z, top, z1, x, (root, y_joint), cap);
             g.union(body, &[root_body])
         } else {
@@ -230,7 +230,7 @@ fn knuckle_air(g: &mut Graph, f: Flank, row: &Row, depth: f64) -> Shape {
         };
         (x, (y_joint - 1.0, y_joint + LIP_LEN + running()))
     } else {
-        (f.xs(0.0, depth + 1.0), (y_joint, back_flank_start(y_joint) + 1.0))
+        (f.xs(0.0, depth + running()), (y_joint, back_flank_start(y_joint) + 1.0))
     };
     f.between(g, bottom, row.z0 - row.below, top, row.z1 + row.above, x, y, None)
 }
@@ -250,16 +250,23 @@ pub fn y_stack_bores(g: &mut Graph, x_in: f64, sx: f64, y_joint: f64, inner: &Bo
         let slot = g.box_([xa, xb, ay - rc, ay + rc, z0, z1]);
         g.union(bore, &[slot])
     };
-    let wall_face = x_in + sx * (y_stack_low_depth() - HANDHOLD_WALL);
     let mouth = x_in + sx * (x_in.abs() - funnel::COLLAR_W / 2.0);
     let upper_head = head_access(g, ux, uy, roof - Y_STACK_CBORE_DEPTH, roof + 1.0, mouth);
     let (xa, xb) = sorted(ux, mouth);
     let slot = g.box_([xa, xb, uy - rc, y_joint + LIP_LEN + running(), roof - Y_STACK_CBORE_DEPTH, roof + 1.0]);
     let upper_head = g.union(upper_head, &[slot]);
-    let lower_head = head_access(g, lx, ly, bed - 0.01, low.seat, wall_face);
+    // Bed-rooted vertical Ø9 mm M5 counterbore with a 2-layer stepped bridge transition to Ø5.4 mm
+    // so the M5 socket head seat prints support-free inside the solid front corner pier.
+    let step = 0.28;
+    let cbore = g.zcyl(rc, lx, ly, bed - 1.0, low.seat);
+    let bridge_chord = g.box_([lx - rp, lx + rp, ly - rc, ly + rc, low.seat - 0.01, low.seat + step]);
+    let bridge_cyl = g.zcyl(rc, lx, ly, low.seat - 0.02, low.seat + step + 0.01);
+    let bridge_step1 = g.intersect(bridge_chord, &[bridge_cyl]);
+    let bridge_step2 = g.box_([lx - rp, lx + rp, ly - rp, ly + rp, low.seat + step - 0.01, low.seat + 2.0 * step]);
+    let lower_head = g.union(cbore, &[bridge_step1, bridge_step2]);
     [
         lower_head,
-        g.zcyl(rp, lx, ly, low.seat - 0.01, low.insert[0] + 0.01),
+        g.zcyl(rp, lx, ly, low.seat + 2.0 * step - 0.01, low.insert[0] + 0.01),
         g.zcyl(ri, lx, ly, low.insert[0] - MOUNT_BORE_RELIEF, low.insert[1] + 1.0),
         upper_head,
         g.zcyl(rp, ux, uy, high.insert[1] - 0.01, roof - Y_STACK_CBORE_DEPTH + 0.01),

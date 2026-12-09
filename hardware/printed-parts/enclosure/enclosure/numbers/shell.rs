@@ -57,8 +57,8 @@ pub fn front_rail_start_y(inner_y: f64) -> f64 {
     inner_y + COLUMN_ROUND + WALL + FRONT_RAIL_CORNER_AIR
 }
 
-/// The handholds under each flank.
-pub const HANDHOLD_Y: f64 = 214.0;
+/// The handholds under each flank, wholly aft of the Y seam in back-bottom.
+pub const HANDHOLD_Y: f64 = 270.0;
 pub const HANDHOLD_LENGTH: f64 = 80.0;
 pub const HANDHOLD_HEIGHT: f64 = 35.0;
 pub const HANDHOLD_WALL: f64 = WALL;

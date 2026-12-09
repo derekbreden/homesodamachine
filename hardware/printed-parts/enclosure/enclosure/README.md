@@ -82,13 +82,9 @@ tongue is the wall continued one `wall` *into* the cavity, and on those faces th
 cavity is free; the floor's is not — the cold core rides on it — so a proud floor
 tongue would drive straight into the core. The floor runs on anyway, as a
 **full-thickness tongue inside the slab** (`_floor_tongue`): the front floor runs aft
-on the print bed and ends square; the back floor starts square one running fit aft of
-it. Both ends keep the slab's whole section, the assembled top stays flat under the
-core, and both printed bearing faces remain support-free. The handholds remove the slab
-at both flanks; the tongue continues across the middle under the cold core. Its square
-ends stand on the plane each handhold's inner wall ends on, the wall at its full 3 mm
-section, so the floor and both inner walls close on one pair of plumb faces with one
-running fit between them. The baseline slab is 5.65 mm thick. Across the core footprint the two quadrants carry the same raised plane, keeping 8.05 mm of stock at the square joint. The corner knuckle stacks and their M5 rods align
+on the print bed between the two bed-rooted lower Y-joint knuckle piers (`|X| <= 90.50`) and ends square at `Y 214.55`; the back floor starts square one running fit aft of
+it at `Y 214.80`. Both ends keep the slab's whole section, the assembled top stays flat under the
+core, and both printed bearing faces remain support-free. The baseline slab is 5.65 mm thick. Across the core footprint the two quadrants carry the same raised plane, keeping 8.05 mm of stock at the square joint. The corner knuckle stacks and their M5 rods align
 the halves.
 
 Each ±X corner of that seam is a **stack of knuckles**: blocks of one piece standing in the
@@ -99,8 +95,8 @@ that skin and on into the thickened flank. Every knuckle stands in the
 overlap and the side band, its screw mid-overlap in Y.
 
 - **The lower stack** is three knuckles inside the bottom pieces: back-bottom's
-  knuckle over the handhold, front-bottom's, and back-bottom's under the Z seam. An
-  drives up from the handhold ceiling at Z,
+  bed-rooted lower knuckle pier (`Z -6.0 .. 66`), front-bottom's middle knuckle, and back-bottom's upper knuckle under the Z seam. An M5×100 screw
+  drives straight up from the bottom face through a vertical Ø9 mm counterbore in back-bottom's solid front corner pier (with a 2-layer stepped-bridge transition to the Ø5.4 mm thread-pass bore so the counterbore prints support-free),
   its head seated at Z60.8 in the lower back knuckle, through front-bottom's knuckle into a ruthex RX-M5x9.5
   pressed into the top of the upper back knuckle, flush with the Z seam; its tip stands just
   past the insert's open top. Back-bottom holds the screw at both ends and front-bottom's
@@ -124,11 +120,10 @@ overlap and the side band, its screw mid-overlap in Y.
   Behind that block's running end, back-top's middle-knuckle wall root continues into its roof.
 
 The knuckle faces follow their pieces' print orientations: front-bottom's knuckle rises
-aft off its handhold roof, back-bottom's upper knuckle rises inboard off its skin and
+aft off its floor-rooted spine (`Y 197..200`), back-bottom's upper knuckle rises inboard off its skin and
 front-top's insert block rises inboard off its lip band. Front-top's head block has an
 aft-rising underside matched by back-top's middle block; back-top prints roof-down.
 Cavity recipes use branching trees with accessible removal lanes.
-Front-bottom's fore knuckle root stands directly on its handhold roof.
 The slopes run across the slide or close as the front half slides aft, and a top
 that rises toward a free face levels off one wall short of it. Every face between knuckles
 keeps a running fit, measured square to the face.
@@ -152,16 +147,14 @@ planes retain their stated datums. The [aggregate reading](m5-pass-fit-aggregate
 identifies the same four native parts in both assemblies and preserves every
 other native record and viewer body.
 
-**The lower opening and the handhold:** each screw's head passage opens through the
-handhold toward its inner wall. The lifting corbel keeps the driver passage accessible
-and retains the wall's clearance from the cold core.
+**The lower opening:** each lower screw's vertical Ø9 mm head passage opens straight through the
+bottom face of back-bottom's solid front corner pier (`|X| 98.25, Y 208.9`), completely clear of
+the aft lifting handholds and retaining the wall's clearance from the cold core.
 
 Remove the two upper screws to free front-top, which draws fore off its rails. Removing all
 four lets the halves part. The upper screws need about 110 mm of clear space above the roof,
 the lower screws about 110 mm below the enclosure with the flank supported over the bench
-edge. The handhold's inner wall over the seam is front-bottom's, standing on its own floor
-tongue to the joint with back-bottom's wall, one fit under the lowest knuckle
-(`_handhold_frame`).
+edge.
 
 A drop that opens the Y seam loads the screws in shear at the faces between knuckles: two
 per lower corner and two per upper corner. The floor tongue supplies no tensile interlock. Drop
@@ -212,36 +205,9 @@ Hardware openings follow their mating parts.
 
 ## Handholds
 
-One handhold in each ±X flank opens through the standing floor. Its continuous planar
-corbel runs from the exterior roof edge down to the lower inner edge. Complete end walls
-join the lifting roof to the floor and the corner stack above it. The exterior opening
-edge keeps its authored location.
-One complete handhold profile spans both Y halves and is mirrored onto the two
-flanks. It cuts the finished shell and seam blocks together, with a common gripping
-surface across the seam.
+One monolithic 80 mm lifting handhold in each ±X flank of `back-bottom` (`Y 230..310 mm`, wholly aft of the Y seam) opens through the standing floor. Its continuous 45° planar lifting corbel intersects two planar 45° end bevels along clean miter ridges so no surface inside the handhold exceeds 45° from vertical, printing completely support-free with the shared ordinary layer schedule. Solid end walls join the lifting roof to the bed-rooted floor and flush into the lower Y-joint knuckle pier ahead (`Y 200.15..230 mm`).
 
-The printed corbel is the exposed gripping surface and retains the shared ordinary
-layer schedule. Local native tree targets support the back-bottom's rounded mouth
-and seam lip after the [handhold coupon result](https://github.com/derekbreden/homesodamachine/blob/1cc889852188373f444f598b862383333729bf74/hardware/print-tests/petgf-dense-roofs/D-representative-mark2/physical-result.json).
-The inclined gripping interior remains outside those forced regions.
-The grip is integral with the quadrant. Surface finish and gripping comfort remain
-unqualified on the complete production handholds.
-
-The inner wall stands between |X|90.75 and |X|93.75,
-0.25 mm outboard of the cold core's |X|90.5 flank. The complete wall, including its
-rounded ends, uses that offset. Each opening
-is closed toward the interior and open outward and downward. Both bottom pieces form each
-handhold; its inner wall closes on square, full-thickness ends with one running
-fit between the faces.
-The floor tongue continues across the middle of the enclosure. The lower seam screws remain
-accessible through the handholds, with their head passages open toward the inner wall.
-
-`handholds` reads the upward entry space, full lifting sections, complete end posts and inner walls
-on the finished pair, including the inner-wall joint's running clearance. These are geometry
-checks; no physical lifting-load test is recorded.
-The [wall-end check](https://github.com/derekbreden/homesodamachine/blob/2fe626524a2af57d1b057789d2359bd71bab89c9/hardware/printed-parts/enclosure/enclosure/handhold-joint/geometry-check.json) measures the complete
-3 mm section through the wall's full height and verifies the floor overlap,
-lifting roof, screw passages and assembled fit.
+The inner wall stands between `|X| 90.75` and `|X| 93.75`, 0.25 mm outboard of the cold core's `|X| 90.5` flank. Each opening is closed toward the interior and open outward and downward. Both bottom halves meet along an unbroken vertical Y seam ahead of the handholds, and the lower Y-joint M5 screws drive straight up through the bed-rooted front corner piers. Surface finish and gripping comfort remain unqualified on the complete production handholds.
 
 ## The Z seams slide home
 

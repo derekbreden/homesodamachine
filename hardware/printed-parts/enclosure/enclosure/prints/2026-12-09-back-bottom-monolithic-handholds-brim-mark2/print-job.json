@@ -1,0 +1,54 @@
+{
+  "purpose": "Production print of redesigned enclosure-back-bottom (HSM-0080) on Mark2 bare Textured PEI Plate with monolithic 45-degree mitered support-free lifting handholds aft of the Y seam (Y 230..310 mm), bed-rooted lower Y-joint knuckle piers (Y 200.15..217.80) with support-free 2-layer stepped-bridge vertical Ø9.0 mm M5 counterbores, separate-object Full Coupon 8 heavy snap-off perimeter brim (10.0 x 3.08 mm collar, 2-layer discrete snap teeth), stock 265 C (L1) -> 280 C (L2+) PET-GF15 schedule, stock 0 C chamber, +0.04 mm Textured PEI Z trim (G29.1 Z0.02), and 8,330 normalized internal bridges.",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "printer_task_id": "1546664454",
+  "submitted_name": "2026-12-09-back-bottom-mark2-631c8df1-textured-pei.gcode.3mf",
+  "accepted_at": "2026-12-09T21:23:41+00:00",
+  "running_confirmed_at": "2026-12-09T21:24:02+00:00",
+  "previous_job_id": "1539243921",
+  "firmware_state_at_launch": "RUNNING",
+  "firmware_total_layers": 765,
+  "mc_remaining_time_min": 1531,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [
+    {
+      "attr": 83886592,
+      "code": 196618
+    }
+  ],
+  "ai_monitoring_full_throttle": true,
+  "launch_receipt": ".cache/printer-control/Mark2-1546664454-launch.json",
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "estimated_used_g": 775.19,
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "bed_type": "Textured PEI Plate",
+  "brim": "Separate-object Full Coupon 8 heavy snap-off perimeter brim (10.0 x 3.08 mm collar, 2-layer discrete snap teeth)",
+  "chamber_temperature_c": 0,
+  "emitted_temperatures_c": {
+    "layer_1": 265,
+    "layers_2_to_765": 280
+  },
+  "max_volumetric_speed_cap_mm3_s": 18,
+  "internal_bridges_normalized": 8330,
+  "requested_z_trim_mm": 0.04,
+  "emitted_z_trim_commands_mm": [
+    0.0,
+    0.02
+  ],
+  "support_summary": {
+    "bed_rooted_bodies": 7,
+    "model_rooted_bodies": 3,
+    "exterior_support_bodies": 0,
+    "handhold_support_bodies": 0,
+    "m5_counterbore_support_bodies": 0
+  },
+  "archive_sha256": "981a51a1314b1bddeee3fa591b579b0c6b036292997e27461f2b64c82474f2f7",
+  "gcode_sha256": "b3451b0981498050a06057e0791ab4d207d76cdb135e196976593f7e08221e25"
+}

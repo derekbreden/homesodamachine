@@ -408,6 +408,12 @@
       "bytes": 393263,
       "sha256": "7acddcf18ffad4868a90f29d413e7f02537f3b4aeca838f8372f6ae71ba38891"
     },
+    "0a7c248063864ad98b0b9bbc162672e77ac97d17": {
+      "archive": "back-bottom-mark2-4ce92fbd73c3041d.zip",
+      "bytes": 4771571,
+      "offset": 74,
+      "sha256": "f4ae098ba85dd766fdb8244814592cc9f6e1d7b1f3f81bdbfb1abb97bc07b227"
+    },
     "0a989fde140b91a7e38b70b686157777dc308fd5": {
       "archive": "legacy-print-1-96fff246bf8249b5.zip",
       "offset": 257004365,
@@ -6792,6 +6798,12 @@
       "bytes": 1400192,
       "sha256": "526a886bda8deea909af435614bed857ad61ec39d3cdbdac01318cd1a16bd8fb"
     },
+    "b772e9942c0fc68e77ac5eb05a660a1ed063e7c9": {
+      "archive": "back-bottom-mark2-4ce92fbd73c3041d.zip",
+      "bytes": 46653626,
+      "offset": 4771719,
+      "sha256": "981a51a1314b1bddeee3fa591b579b0c6b036292997e27461f2b64c82474f2f7"
+    },
     "b781d2c99ff158046318508b32ca10bc4b3b80db": {
       "archive": "foam-shell-mark2-871296b8174fd809.zip",
       "bytes": 320961,
@@ -9356,6 +9368,8 @@
     }
   },
   "checkout": {
+    ".cache/prints/trial/2026-12-09-back-bottom-mark2-631c8df1-textured-pei/2026-12-09-back-bottom-mark2-631c8df1-textured-pei.3mf": "0a7c248063864ad98b0b9bbc162672e77ac97d17",
+    ".cache/prints/trial/2026-12-09-back-bottom-mark2-631c8df1-textured-pei/2026-12-09-back-bottom-mark2-631c8df1-textured-pei.gcode.3mf": "b772e9942c0fc68e77ac5eb05a660a1ed063e7c9",
     "future/tube-bend-holder-exploration/prints/2026-10-23-legs-123-w2-petgf-left04-z018-mark1/2026-10-23-tube-bend-holders-w2-legs123-petgf-left04-z018-mark1.3mf": "ad9432bee12fd1add9d5bdc8ef7b1b70d54cdfba",
     "future/tube-bend-holder-exploration/prints/2026-10-23-walls-234-petgf-left04-z018-mark1/2026-10-23-tube-bend-holders-w234-petgf-left04-z018-mark1.3mf": "fff0d3ec11669082a7de410dd4a839dc5d040058",
     "hardware/print-tests/asse-body-seating/prints/2026-11-03-asse-body-cap-mark1-55f9455e/2026-11-03-asse-body-cap-mark1-55f9455e-print-only.gcode.3mf": "2880620f22120934bcb5be5c94972571eac990ad",

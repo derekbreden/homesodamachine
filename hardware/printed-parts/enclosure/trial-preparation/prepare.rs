@@ -203,6 +203,18 @@ fn derive_features(root: &Path, mesh: &Mesh, declared: &[Value]) -> Result<Vec<F
                 record.insert("selected_downward_area_mm2".into(), json!(selected.iter().map(|&i| geo.a[i]).sum::<f64>()));
                 found.push(Feature { record, paint_faces: vec![], paint_codes: Default::default(), boundary_points: vec![] });
             }
+            "support_blocker" => {
+                let (low, high) = pair(&feature["bounds_source_mm"])?;
+                let faces: Vec<usize> = mesh.faces.iter().enumerate().filter_map(|(i, face)| {
+                    let center = [0, 1, 2].map(|axis| face.iter().map(|&v| mesh.vertices[v][axis]).sum::<f64>() / 3.0);
+                    (geo.n[i][2] < -0.05 && (0..3).all(|axis| center[axis] >= low[axis] && center[axis] <= high[axis])).then_some(i)
+                }).collect();
+                let mut record = feature.as_object().cloned().context("support blocker")?;
+                record.insert("kind".into(), json!("support_free"));
+                record.insert("blocker_source_mm".into(), json!([low, high]));
+                record.insert("painted_faces".into(), json!(faces.len()));
+                found.push(Feature { record, paint_faces: faces, paint_codes: Default::default(), boundary_points: vec![] });
+            }
             "edge_fins" => {
                 let ceiling = found.iter().find(|f| f.kind() == "ceiling_inset").with_context(|| format!("{}: declare its ceiling first", feature["name"]))?;
                 let f = derive::edge_fins(&geo, feature, ceiling)?;

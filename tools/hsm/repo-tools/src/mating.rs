@@ -31,28 +31,28 @@ pub fn probes(b: &Box) -> Vec<Probe> {
             gap,
         })
     };
-    let [bed, roof, _] = handhold_levels(&b.inner);
+    let [bed, _, _] = handhold_levels(&b.inner);
+    let floor_mid_z = (bed + b.inner[4]) / 2.;
     for (xi, sx) in [(b.inner[0], 1.), (b.inner[1], -1.)] {
         let side = if sx > 0. { "west" } else { "east" };
         let [_, cap] = band_x(xi - sx * WALL, sx);
-        let gap = running() + supported();
-        let fore = b.y_joint + (LIP_LEN - Y_STACK_CBORE_DIA) / 4.;
+        let fore = (b.y_joint + handhold_backing_end(b.y_joint, Y::Front)) / 2.;
         add(
-            format!("{side} handhold inner wall/knuckle fore rib"),
+            format!("{side} floor tongue/lower knuckle pier side"),
             "front-bottom",
             "back-bottom",
-            [cap - sx * HANDHOLD_WALL / 2., fore, roof - gap],
-            [0., 0., 1.],
-            gap,
+            [cap + sx * running(), fore, floor_mid_z],
+            [-sx, 0., 0.],
+            running(),
         );
         add(
-            format!("{side} inner wall and floor square end"),
+            format!("{side} floor tongue square end"),
             "front-bottom",
             "back-bottom",
             [
-                cap - sx * HANDHOLD_WALL / 2.,
+                cap + sx * 10.,
                 handhold_backing_end(b.y_joint, Y::Front),
-                (bed + roof) / 2.,
+                floor_mid_z,
             ],
             [0., 1., 0.],
             running(),

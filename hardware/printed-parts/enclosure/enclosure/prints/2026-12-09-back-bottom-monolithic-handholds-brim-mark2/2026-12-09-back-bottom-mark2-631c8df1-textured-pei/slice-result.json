@@ -1,0 +1,86 @@
+{
+  "error_string": "Success.",
+  "export_time": 9218,
+  "layer_height": 0.23999999463558197,
+  "plate_index": 0,
+  "prepare_time": 523,
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "feature_type_times": {
+        "Bottom surface": 1737.302734375,
+        "Bridge": 8496.66796875,
+        "Custom": 296.8482666015625,
+        "Flush": 15.0,
+        "Gap infill": 862.9014892578125,
+        "Inner wall": 11815.22265625,
+        "Internal solid infill": 6516.99658203125,
+        "Outer wall": 13923.8271484375,
+        "Overhang wall": 128.66481018066406,
+        "Sparse infill": 38741.7265625,
+        "Support": 1350.6539306640625,
+        "Support interface": 197.39552307128906,
+        "Top surface": 1211.033447265625,
+        "Travel": 6725.59375,
+        "Undefined": 6724.4462890625
+      },
+      "filament_change_times": 0,
+      "filaments": [
+        {
+          "filament_id": "GFT01",
+          "id": 1,
+          "main_used_g": 775.1935424804688,
+          "total_used_g": 775.1935424804688
+        }
+      ],
+      "generate_support_material_time": 88759,
+      "id": 1,
+      "infill_time": 19121,
+      "layer_filament_change": 0,
+      "main_predication": 91549.59375,
+      "make_perimeters_time": 28649,
+      "obj_cached_cnt": 0,
+      "objects": [
+        {
+          "bbox": {
+            "depth": 221.0,
+            "height": 183.8000030517578,
+            "width": 274.1499938964844,
+            "x": 25.423507690429688,
+            "y": 49.5,
+            "z": 1.2109069302823627e-10
+          },
+          "id": 5,
+          "name": "enclosure-back-bottom",
+          "triangle_count": 467908
+        },
+        {
+          "bbox": {
+            "depth": 240.9940185546875,
+            "height": 3.0800018310546875,
+            "width": 294.14703369140625,
+            "x": 15.426483154296875,
+            "y": 39.50299072265625,
+            "z": 1.2109069302823627e-10
+          },
+          "id": 9,
+          "name": "enclosure-back-bottom — Full Coupon 8 heavy snap-off perimeter brim",
+          "triangle_count": 16934
+        }
+      ],
+      "sliced_time": 157150,
+      "sliced_time_with_cache": 17809,
+      "total_predication": 94516.67590402855,
+      "triangle_count": 484842,
+      "warning_message": ""
+    }
+  ],
+  "sparse_infill_density": 15.0,
+  "upward_compatible_machine": [
+    "Bambu Lab H2S 0.4 nozzle",
+    "Bambu Lab H2D 0.4 nozzle",
+    "Bambu Lab H2D Pro 0.4 nozzle",
+    "Bambu Lab A2L 0.4 nozzle"
+  ],
+  "wall_loops": 2
+}

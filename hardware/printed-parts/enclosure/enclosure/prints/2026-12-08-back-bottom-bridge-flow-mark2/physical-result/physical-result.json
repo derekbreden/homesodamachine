@@ -1,0 +1,41 @@
+{
+  "reported_date": "2026-12-09",
+  "reported_by": "Derek",
+  "source_video": "Canon-R50V/2026-12-09/A_0001C057A261209_1533285L_CANON.MP4",
+  "source_video_sha256": "cde8da9a79c5d9ba5c73c90d9e27cd186a5be6966167c88a1c95de6a16dc0514",
+  "printer": "Mark2",
+  "printer_task_id": "1539243921",
+  "launch_record": "../print-job.json",
+  "bed_type": "Textured PEI Plate",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "status": "rejected",
+  "original_quote": "all right so we got some problems here on this latest print which I hope you'll be able to see pretty clearly there that we had lifting back on this corner here pretty pretty clear I think in the in the video there that that corner right there is lifted and then the other very serious problem we have that we need to fix I think is going to require a geometry change is this so look at look at the other support over here and look at what the hell we're trying to do here we're trying to support a tiny little sliver that just like you can't have a point like that that you're trying to support you need something that you're trying to support there so uh i think we need to reconsider uh the geometry of these areas to avoid that problem with the supports and then as far as the lifting problem I think I'd just like to try our existing what do you call them brims our brims that we're we're doing now you can see that this is going to be the worst area here because if you look at the bottom of this thing we are doing this like cut in here and that's where we lifted and so these guys are going to be the the riskiest parts for what we're trying to do there. So please make some changes and start a new print, please.",
+  "findings": [
+    {
+      "issue": "West (-X) front cut-in corner bed lift",
+      "location_cad_mm": "X = -93.75, Y = 214.8, Z = -6.0 (C2 corner on Mark2 plate, occluded behind the west wall on the chamber camera)",
+      "observation": "The unbrimmed 90-degree step-in corner where the west handhold cutout meets the Y = 214.8 floor-tongue relief lifted visibly off the bare Textured PEI plate. The opposite east (+X, C3) corner and rear corners stayed flat on the bed."
+    },
+    {
+      "issue": "Un-supportable hanging knife-edge seam-lip fang on both flanks",
+      "location_cad_mm": "X = +/-94.0..107.5, Y = 200.15..204.4, Z = 21.75..35.25",
+      "observation": "Because the lifting handhold (Y = 174..254) straddled the Y = 200.0 seam and the floor-tongue / inner-wall relief removed back-bottom's standing wall across Y = 200.15..214.80, the 45-degree handhold corbel cantilevered 14.65 mm forward into mid-air down to a zero-width knife edge at Z = 21.75 mm, then was sliced in half by the vertical Ø9.0 mm lower Y-stack screw bore (Y = 204.4..213.4). On the west flank tree-13 failed to catch the hanging point and left loose spaghetti; on the east flank tree-14 remained attached trying to balance the razor-thin angled point."
+    },
+    {
+      "issue": "Rear handhold rounded arch and upper print surfaces",
+      "observation": "The solid rear handhold end wall, flat floor (internal bridges), raised disposal lettering, and top Z-rail cavities printed cleanly."
+    }
+  ],
+  "follow_up": [
+    "Move the lifting handholds completely aft of the Y-seam into back-bottom (Y = 230..310 mm) with 45-degree mitered support-free arches so neither quadrant splits the handhold across the Y-seam.",
+    "Extend back-bottom's lower Y-joint knuckle piers solid down to the bed (Z = -6.0 mm) across |X| = 90.75..107.50, Y = 200.15..217.80 with 2-layer stepped-bridge vertical Ø9.0 mm M5 counterbores, eliminating the hanging seam-lip fang, the front-corner cut-in, and both front-corner tree supports.",
+    "Add the separate-object Full Coupon 8 heavy snap-off perimeter brim (10.0 x 3.08 mm collar, 2-layer discrete snap teeth) to enclosure-back-bottom on bare Textured PEI and start a fresh Mark2 print."
+  ],
+  "photos": [
+    "C057-01-west-corner-lift.jpg",
+    "C057-02-west-sliver-failure.jpg",
+    "C057-03-east-sliver-support.jpg",
+    "C057-04-east-handhold-arch.jpg",
+    "C057-05-bottom-footprint.jpg"
+  ]
+}

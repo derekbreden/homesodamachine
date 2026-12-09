@@ -124,7 +124,7 @@ for fixed-width brim types.
 | `front-top` | Mark1, left 0.4 | PET-GF black | 0.08 mm band over the R6 roof side edges' level run and the R18 display-to-roof roll | One detachable tree in each manifold WAGO pocket, rooted on its floor. Support XY 0.50 mm. |
 | `front-bottom` | Mark1, left 0.4 | PET-GF black | Integral handhold corbels with the shared ordinary layer schedule | Tree(auto)/Default; short rail trees rooted on their cavity floors |
 | `back-top` | Mark1, left 0.4 | PET-GF black | Ceiling-down on textured PEI, rear flutes clear of the bed; additive roof-edge transition; local solid rail bands | Manual trees at accessible contacts, receiver catches, meter floors and inlet roofs; removable rail caps and tube-wing strips rooted on the part, one removable tree on each of the six WAGO floors; self-supporting nameplate ledges and protected corbelled catches, sockets and pilots |
-| `back-bottom` | Mark2, left 0.4 | PET-GF black | Integral handhold corbels with the shared ordinary layer schedule | Saved plate offset and automatic-tree branch angle |
+| `back-bottom` | Mark2, left 0.4 | PET-GF black | Monolithic 45°-mitered lifting handholds aft of the Y seam (`Y 230..310 mm`), bed-rooted front Y-seam piers with 2-layer stepped-bridge M5 counterbores, ordinary layer schedule | Separate-object Full Coupon 8 heavy snap-off perimeter brim (`10.0 × 3.08 mm` collar, 2-layer discrete snap teeth), support-free handholds and M5 counterbores, cavity-rooted rail trees |
 | `pump-retainer` | Mark1, left 0.4 | PET-GF black | Lower retainer on the Y-minus end | Classic perimeters, solid screw seats and bridged screw openings |
 | `rear-equipment-caps` | Mark2, left 0.4 | PET-GF black | ASSE, Pisco, regulator and meter caps as exported, mouths up; 15 mm spacing | Nonplanar regulator contact, bridged meter shoulder |
 | `single-regulator-cap` | Mark2, production cap hotend | PET-GF black | Approved regulator cap pose; combined cap and tower envelope centered | Nonplanar fitted contact, native smooth timelapse and constant-width prime tower; [layer-time record](https://github.com/derekbreden/homesodamachine/blob/eca139d1b8d5b45c1e6e73a818144b5683fae003/hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-11-07-single-regulator-mark2/job.json) |
@@ -156,9 +156,7 @@ Each feature selects faces by orientation and by place on the part's own bounds 
 print frame, and states an `expect` range. A feature whose faces are missing, or whose
 measured extent leaves its range, stops the preparation and reports what was found.
 
-Both bottom quadrants print their continuous planar handhold corbels with the shared
-ordinary layer schedule. The handholds use their integral geometry as the support-free
-gripping surface, with no local layer band or added support fins.
+`back-bottom` prints its monolithic 45°-mitered handholds (`Y 230..310 mm`, wholly aft of the Y seam) support-free with the shared ordinary layer schedule, with no local layer band, support enforcers or added support fins.
 
 - **`fine_band`** — a show surface. Its connected faces' print-Z extent is the
   span; the 0.08 mm layer range starts one ordinary layer below it and ends one fine layer

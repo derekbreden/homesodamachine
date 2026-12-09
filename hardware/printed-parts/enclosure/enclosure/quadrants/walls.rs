@@ -48,13 +48,16 @@ pub fn column_pillar(g: &mut Graph, inner: &Bounds, sx: f64, sy: f64, zj: f64) -
     g.union(post, &[wrap])
 }
 
-/// The front floor's tongue under the Y joint, and the relief the back floor takes for it.
+/// The front floor's tongue under the Y joint, and the relief the back floor takes for it,
+/// spanning between the two bed-rooted lower Y-joint knuckle piers.
 pub fn floor_tongue(g: &mut Graph, inner: &Bounds, y_joint: f64) -> (Shape, Shape) {
     let zbed = inner[4] - slab_t();
     let root = y_joint - 1.0;
-    let tongue = g.box_([inner[0] + running(), inner[1] - running(), root,
+    let x0 = inner[0] + y_stack_low_depth();
+    let x1 = inner[1] - y_stack_low_depth();
+    let tongue = g.box_([x0 + running(), x1 - running(), root,
                          handhold_backing_end(y_joint, Y::Front), zbed, inner[4]]);
-    let relief = g.box_([inner[0], inner[1], root, handhold_backing_end(y_joint, Y::Back), zbed - 1.0, inner[4]]);
+    let relief = g.box_([x0, x1, root, handhold_backing_end(y_joint, Y::Back), zbed - 1.0, inner[4]]);
     (tongue, relief)
 }
 

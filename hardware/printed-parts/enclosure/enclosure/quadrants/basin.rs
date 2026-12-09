@@ -105,9 +105,11 @@ fn bay_cut_mask(g: &mut Graph, b: &Box, z0: f64, z1: f64) -> Shape {
     let mut keep_parts = vec![
         corner_column(g, &b.inner, -1.0, -1.0, shell::WALL, cz),
         corner_column(g, &b.inner, 1.0, -1.0, shell::WALL, cz),
-        g.box_([fx0 - 1.0, west_hand_cap, hand_y0, core_y0 + 1.0, cz[0], cz[1]]),
-        g.box_([east_hand_cap, fx1 + 1.0, hand_y0, core_y0 + 1.0, cz[0], cz[1]]),
     ];
+    if hand_y0 < core_y0 {
+        keep_parts.push(g.box_([fx0 - 1.0, west_hand_cap, hand_y0, core_y0 + 1.0, cz[0], cz[1]]));
+        keep_parts.push(g.box_([east_hand_cap, fx1 + 1.0, hand_y0, core_y0 + 1.0, cz[0], cz[1]]));
+    }
 
     for &[cx, cy, r] in &b.pack.core_stops {
         let face = cy - r - press;
@@ -156,11 +158,12 @@ fn bay_add_mask(g: &mut Graph, b: &Box, z0: f64, z1: f64) -> Shape {
     let west_hand_cap = band_x(b.inner[0] - shell::WALL, 1.0)[1];
     let east_hand_cap = band_x(b.inner[1] + shell::WALL, -1.0)[1];
 
-    // Lap 0.5 mm into the 3.0 mm solid handhold walls (staying 2.5 mm off the cavities).
-    let mut keep_parts = vec![
-        g.box_([fx0 - 2.0, west_hand_cap - 0.5, hand_y0 + 0.5, core_y0 + 2.0, cz[0], cz[1]]),
-        g.box_([east_hand_cap + 0.5, fx1 + 2.0, hand_y0 + 0.5, core_y0 + 2.0, cz[0], cz[1]]),
-    ];
+    // Lap 0.5 mm into the 3.0 mm solid handhold walls when handholds reach the front bay.
+    let mut keep_parts = Vec::new();
+    if hand_y0 + 0.5 < core_y0 + 2.0 {
+        keep_parts.push(g.box_([fx0 - 2.0, west_hand_cap - 0.5, hand_y0 + 0.5, core_y0 + 2.0, cz[0], cz[1]]));
+        keep_parts.push(g.box_([east_hand_cap + 0.5, fx1 + 2.0, hand_y0 + 0.5, core_y0 + 2.0, cz[0], cz[1]]));
+    }
 
     // Stop flush with the core-stop inboard edge (`|X| = 66.5`) and fore web (`Y = 176.05`) so
     // the aft skirt never intrudes into the core-stop slots behind `Y = 182.05`.
@@ -332,9 +335,9 @@ pub fn front_bottom_drainage_basin(g: &mut Graph, mut piece: Shape, b: &Box) -> 
         ]);
         let post_pad = g.intersect(post_pad, &[clip_y]);
         let (tx0, tx1) = if side > 0.0 {
-            (b.pack.core_floor.bounds[1] - 0.5, east_hand_cap + 0.5)
+            (b.pack.core_floor.bounds[1] - 0.5, east_hand_cap - press)
         } else {
-            (west_hand_cap - 0.5, b.pack.core_floor.bounds[0] + 0.5)
+            (west_hand_cap + press, b.pack.core_floor.bounds[0] + 0.5)
         };
         let seam_pad = g.box_([tx0, tx1, cy - 1.0, tongue_end_y, anchor_z, core_top]);
         stop_pads.push(g.union(slot_pad, &[post_pad, seam_pad]));

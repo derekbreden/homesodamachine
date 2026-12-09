@@ -1,21 +1,220 @@
 {
-  "checked_patches": 49,
-  "failures": [],
-  "patches": [
+  "checked_patches": 62,
+  "failures": [
     {
-      "area_mm2": 984.3660326248182,
+      "area_mm2": 191.3430949894755,
       "bounds_mm": [
-        -104.25,
-        200.15000000037253,
-        61.60355339106172,
-        -104.25,
-        217.79999999981374,
-        126.20000000018626
+        100.49999999990689,
+        219.79999999981374,
+        176.2999999999069,
+        101.99999999990686,
+        310.0,
+        177.79999999990687
       ],
       "center_mm": [
-        -104.25,
-        208.50952510370934,
-        98.08153924729228
+        101.24999999990646,
+        264.8999999999085,
+        177.04999999990648
+      ],
+      "classification": "Assembly sliding clearance",
+      "gap_mm": 0.1767766952966383,
+      "minimum_mm": 0.25,
+      "normal_from_first": [
+        -0.7071067811865476,
+        0.0,
+        0.7071067811865476
+      ],
+      "parts": [
+        "back-bottom",
+        "back-top"
+      ],
+      "pass": false,
+      "rough_faces_counted": 0,
+      "sources": [
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ],
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ]
+      ]
+    },
+    {
+      "area_mm2": 191.3430949894755,
+      "bounds_mm": [
+        -103.50000000009317,
+        219.79999999981374,
+        176.2999999999069,
+        -102.00000000009317,
+        310.0,
+        177.7999999999069
+      ],
+      "center_mm": [
+        -102.75000000009314,
+        264.8999999999068,
+        177.04999999990693
+      ],
+      "classification": "Assembly sliding clearance",
+      "gap_mm": 0.1767766952966099,
+      "minimum_mm": 0.25,
+      "normal_from_first": [
+        -0.7071067811865476,
+        0.0,
+        0.7071067811865476
+      ],
+      "parts": [
+        "back-bottom",
+        "back-top"
+      ],
+      "pass": false,
+      "rough_faces_counted": 0,
+      "sources": [
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ],
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ]
+      ]
+    },
+    {
+      "area_mm2": 191.3430949894755,
+      "bounds_mm": [
+        -101.99999999990686,
+        219.79999999981374,
+        176.2999999999069,
+        -100.49999999990689,
+        310.0,
+        177.79999999990687
+      ],
+      "center_mm": [
+        -101.24999999990624,
+        264.8999999999085,
+        177.04999999990625
+      ],
+      "classification": "Assembly sliding clearance",
+      "gap_mm": 0.1767766952966383,
+      "minimum_mm": 0.25,
+      "normal_from_first": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476
+      ],
+      "parts": [
+        "back-bottom",
+        "back-top"
+      ],
+      "pass": false,
+      "rough_faces_counted": 0,
+      "sources": [
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ],
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ]
+      ]
+    },
+    {
+      "area_mm2": 191.3430949894755,
+      "bounds_mm": [
+        102.00000000009317,
+        219.79999999981374,
+        176.2999999999069,
+        103.50000000009317,
+        310.0,
+        177.7999999999069
+      ],
+      "center_mm": [
+        102.7500000000932,
+        264.8999999999066,
+        177.04999999990687
+      ],
+      "classification": "Assembly sliding clearance",
+      "gap_mm": 0.1767766952966099,
+      "minimum_mm": 0.25,
+      "normal_from_first": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476
+      ],
+      "parts": [
+        "back-bottom",
+        "back-top"
+      ],
+      "pass": false,
+      "rough_faces_counted": 0,
+      "sources": [
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ],
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ]
+      ]
+    },
+    {
+      "face_points_mm": [
+        [
+          -96.0,
+          98.586,
+          161.0
+        ],
+        [
+          -96.0,
+          98.336,
+          161.0
+        ]
+      ],
+      "feature": "west rail entrance/tee wall",
+      "gap_contains_air": false,
+      "gap_mm": 0.25,
+      "maximum_surface_error_mm": 21.78348872920948,
+      "parts": [
+        "front-bottom",
+        "front-top"
+      ],
+      "pass": false
+    },
+    {
+      "face_points_mm": [
+        [
+          96.0,
+          98.586,
+          161.0
+        ],
+        [
+          96.0,
+          98.336,
+          161.0
+        ]
+      ],
+      "feature": "east rail entrance/tee wall",
+      "gap_contains_air": false,
+      "gap_mm": 0.25,
+      "maximum_surface_error_mm": 21.78348872920948,
+      "parts": [
+        "front-bottom",
+        "front-top"
+      ],
+      "pass": false
+    }
+  ],
+  "patches": [
+    {
+      "area_mm2": 115.91999999281947,
+      "bounds_mm": [
+        -90.5,
+        200.15000000037253,
+        -6.0,
+        -90.5,
+        214.54999999981374,
+        2.0499999998137355
+      ],
+      "center_mm": [
+        -90.5,
+        207.35000000009316,
+        -1.9750000000931334
       ],
       "classification": "Assembly sliding clearance",
       "gap_mm": 0.25,
@@ -33,17 +232,57 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:563",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:61"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 184.87361038326526,
+      "area_mm2": 984.3660326248173,
+      "bounds_mm": [
+        -104.25,
+        200.15000000037253,
+        61.60355339106172,
+        -104.25,
+        217.79999999981374,
+        126.20000000018626
+      ],
+      "center_mm": [
+        -104.25,
+        208.5095251037094,
+        98.0815392472923
+      ],
+      "classification": "Assembly sliding clearance",
+      "gap_mm": 0.25,
+      "minimum_mm": 0.25,
+      "normal_from_first": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "parts": [
+        "front-bottom",
+        "back-bottom"
+      ],
+      "pass": true,
+      "rough_faces_counted": 0,
+      "sources": [
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ],
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:56"
+        ]
+      ]
+    },
+    {
+      "area_mm2": 184.8736103832689,
       "bounds_mm": [
         -104.24999999990688,
         200.15000000037253,
@@ -53,9 +292,9 @@
         136.70000000009315
       ],
       "center_mm": [
-        -98.9999975399215,
-        209.0063249894019,
-        131.45000246007857
+        -98.9999975399216,
+        209.00632498940055,
+        131.45000246007845
       ],
       "classification": "Assembly sliding clearance",
       "gap_mm": 0.25000000028757086,
@@ -73,93 +312,15 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:61"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 43.19999999832544,
-      "bounds_mm": [
-        -93.75,
-        200.15000000037244,
-        28.75,
-        -90.75,
-        214.54999999981374,
-        28.75
-      ],
-      "center_mm": [
-        -92.24999999999868,
-        207.3500000000902,
-        28.75
-      ],
-      "classification": "Assembly sliding clearance",
-      "gap_mm": 0.5,
-      "minimum_mm": 0.5,
-      "normal_from_first": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "parts": [
-        "front-bottom",
-        "back-bottom"
-      ],
-      "pass": true,
-      "rough_faces_counted": 1,
-      "sources": [
-        [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511"
-        ],
-        [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:557",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:74"
-        ]
-      ]
-    },
-    {
-      "area_mm2": 43.19999999832726,
-      "bounds_mm": [
-        90.75,
-        200.15000000037253,
-        28.75,
-        93.75,
-        214.54999999981374,
-        28.75
-      ],
-      "center_mm": [
-        92.24999999999746,
-        207.35000000008725,
-        28.75
-      ],
-      "classification": "Assembly sliding clearance",
-      "gap_mm": 0.5,
-      "minimum_mm": 0.5,
-      "normal_from_first": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "parts": [
-        "front-bottom",
-        "back-bottom"
-      ],
-      "pass": true,
-      "rough_faces_counted": 1,
-      "sources": [
-        [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511"
-        ],
-        [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:557",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:74"
-        ]
-      ]
-    },
-    {
-      "area_mm2": 198.43256382531217,
+      "area_mm2": 198.43256382533036,
       "bounds_mm": [
         -104.25000000000006,
         199.99999999984465,
@@ -169,9 +330,9 @@
         76.07677669567114
       ],
       "center_mm": [
-        -97.19478684201749,
-        206.86311969528532,
-        68.31667308628529
+        -97.19478684201498,
+        206.8631196952811,
+        68.31667308628111
       ],
       "classification": "Assembly sliding clearance",
       "gap_mm": 0.2500000002875993,
@@ -189,15 +350,15 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:61"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 198.4325638261107,
+      "area_mm2": 198.43256382609798,
       "bounds_mm": [
         90.75000000000003,
         199.99999999984465,
@@ -207,9 +368,9 @@
         76.07677669567259
       ],
       "center_mm": [
-        97.19478684200607,
-        206.8631196953108,
-        68.31667308631076
+        97.19478684200806,
+        206.86311969531351,
+        68.31667308631349
       ],
       "classification": "Assembly sliding clearance",
       "gap_mm": 0.2500000002875993,
@@ -227,27 +388,27 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:61"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 1011.0218986665725,
+      "area_mm2": 1622.9306184883678,
       "bounds_mm": [
-        -107.5,
+        -110.4990656837957,
         200.0,
-        29.25,
+        -6.0,
         -90.75,
         200.0,
         160.0
       ],
       "center_mm": [
-        -101.54917461555219,
+        -100.75542752909575,
         200.0,
-        82.58232955280528
+        57.33169633953325
       ],
       "classification": "Head-on closure clearance",
       "gap_mm": 0.15000000000000568,
@@ -265,28 +426,28 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:557"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ]
       ]
     },
     {
-      "area_mm2": 1011.021898666562,
+      "area_mm2": 1622.9306184883253,
       "bounds_mm": [
         90.75,
         200.0,
-        29.25,
-        107.5,
+        -6.0,
+        110.49906568379572,
         200.0,
         160.0
       ],
       "center_mm": [
-        101.54917461555232,
+        100.75542752909632,
         200.0,
-        82.58232955280528
+        57.331696339532094
       ],
       "classification": "Head-on closure clearance",
       "gap_mm": 0.15000000000000568,
@@ -304,28 +465,28 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:557"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ]
       ]
     },
     {
-      "area_mm2": 1233.975000067615,
+      "area_mm2": 1455.6099999675155,
       "bounds_mm": [
-        -93.75,
+        -90.5,
         214.55,
         -6.0,
-        93.75,
+        90.5,
         214.55,
-        28.75
+        2.0499999998137355
       ],
       "center_mm": [
-        1.1055670111506632e-15,
+        -2.4114159113589687e-15,
         214.55,
-        -0.7165425758019581
+        -1.977794704716545
       ],
       "classification": "Head-on closure clearance",
       "gap_mm": 0.25,
@@ -343,15 +504,15 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:557"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ]
       ]
     },
     {
-      "area_mm2": 184.87361038326435,
+      "area_mm2": 184.87361038326662,
       "bounds_mm": [
         93.74999999990689,
         200.15000000037253,
@@ -361,9 +522,9 @@
         136.70000000009315
       ],
       "center_mm": [
-        98.99999753992147,
-        209.00632498940237,
-        131.45000246007857
+        98.9999975399215,
+        209.00632498940124,
+        131.45000246007854
       ],
       "classification": "Assembly sliding clearance",
       "gap_mm": 0.2500000002875993,
@@ -381,27 +542,27 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:61"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 984.3660326248146,
+      "area_mm2": 115.91999999281947,
       "bounds_mm": [
-        104.25,
+        90.5,
         200.15000000037253,
-        61.60355339106172,
-        104.25,
-        217.79999999981374,
-        126.20000000018626
+        -6.0,
+        90.5,
+        214.54999999981374,
+        2.0499999998137355
       ],
       "center_mm": [
-        104.25,
-        208.50952510370928,
-        98.08153924729255
+        90.5,
+        207.35000000009313,
+        -1.9750000000931291
       ],
       "classification": "Assembly sliding clearance",
       "gap_mm": 0.25,
@@ -419,29 +580,69 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:563",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:61"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 133.86000000099557,
+      "area_mm2": 984.3660326248164,
+      "bounds_mm": [
+        104.25,
+        200.15000000037253,
+        61.60355339106172,
+        104.25,
+        217.79999999981374,
+        126.20000000018626
+      ],
+      "center_mm": [
+        104.25,
+        208.5095251037091,
+        98.08153924729234
+      ],
+      "classification": "Assembly sliding clearance",
+      "gap_mm": 0.25,
+      "minimum_mm": 0.25,
+      "normal_from_first": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "parts": [
+        "front-bottom",
+        "back-bottom"
+      ],
+      "pass": true,
+      "rough_faces_counted": 0,
+      "sources": [
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ],
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:56"
+        ]
+      ]
+    },
+    {
+      "area_mm2": 961.5512999895345,
       "bounds_mm": [
         93.75,
-        172.089999999851,
+        32.25,
         160.25,
         93.75,
-        181.29000000003725,
+        98.33600000012666,
         174.79999999981374
       ],
       "center_mm": [
         93.75,
-        176.68999999994443,
-        167.52499999990727
+        65.29300000006336,
+        167.5249999999068
       ],
       "classification": "Assembly sliding clearance",
       "gap_mm": 0.5,
@@ -459,19 +660,58 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 780.8983000161406,
+      "area_mm2": 133.86000000099375,
+      "bounds_mm": [
+        93.75,
+        172.089999999851,
+        160.25,
+        93.75,
+        181.29000000003725,
+        174.79999999981374
+      ],
+      "center_mm": [
+        93.75,
+        176.68999999994577,
+        167.52499999990806
+      ],
+      "classification": "Assembly sliding clearance",
+      "gap_mm": 0.5,
+      "minimum_mm": 0.25,
+      "normal_from_first": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "parts": [
+        "front-bottom",
+        "front-top"
+      ],
+      "pass": true,
+      "rough_faces_counted": 0,
+      "sources": [
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ],
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ]
+      ]
+    },
+    {
+      "area_mm2": 1341.4375000295704,
       "bounds_mm": [
         -98.25,
-        98.58600000012666,
+        32.25,
         160.25,
         -98.25,
         191.0,
@@ -479,8 +719,8 @@
       ],
       "center_mm": [
         -98.25,
-        144.79300000006342,
-        164.47500000009342
+        111.62500000000007,
+        164.4750000000933
       ],
       "classification": "Assembly sliding clearance",
       "gap_mm": 0.25,
@@ -498,19 +738,19 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 564.0728999647017,
+      "area_mm2": 935.5544999406916,
       "bounds_mm": [
         -103.5,
-        100.26600000012667,
+        33.93,
         160.25,
         -103.5,
         195.0,
@@ -518,8 +758,8 @@
       ],
       "center_mm": [
         -103.5,
-        150.33978710173943,
-        171.5671354048075
+        117.28688397385963,
+        171.73901340059064
       ],
       "classification": "Assembly sliding clearance",
       "gap_mm": 0.25,
@@ -537,11 +777,11 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
@@ -576,10 +816,10 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
@@ -614,27 +854,27 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 65.47499999916272,
+      "area_mm2": 65.47499999916363,
       "bounds_mm": [
         -98.25,
-        98.586,
+        32.25,
         160.25,
         -93.75,
-        98.586,
+        32.25,
         174.79999999981374
       ],
       "center_mm": [
-        -95.99999999999967,
-        98.586,
-        167.52499999990613
+        -95.99999999999919,
+        32.25,
+        167.52499999990516
       ],
       "classification": "Head-on closure clearance",
       "gap_mm": 0.25,
@@ -652,28 +892,27 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 65.47499999916272,
+      "area_mm2": 65.47499999916363,
       "bounds_mm": [
         93.75,
-        98.586,
+        32.25,
         160.25,
         98.25,
-        98.586,
+        32.25,
         174.79999999981374
       ],
       "center_mm": [
-        95.99999999999972,
-        98.586,
-        167.5249999999062
+        95.99999999999923,
+        32.25,
+        167.52499999990513
       ],
       "classification": "Head-on closure clearance",
       "gap_mm": 0.25,
@@ -691,27 +930,26 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 457.66999999936706,
+      "area_mm2": 789.349999999999,
       "bounds_mm": [
         -103.5,
-        98.66600000012666,
+        32.33,
         169.2,
         -98.5,
         191.0,
         169.2
       ],
       "center_mm": [
-        -100.99271673185184,
-        145.2318346771597,
+        -100.99577711619263,
+        112.06432433859077,
         169.2
       ],
       "classification": "Assembly sliding clearance",
@@ -730,27 +968,27 @@
       "rough_faces_counted": 1,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 457.669999999368,
+      "area_mm2": 789.3499999999965,
       "bounds_mm": [
         98.5,
-        98.66600000012666,
+        32.33,
         169.2,
         103.5,
         191.0,
         169.2
       ],
       "center_mm": [
-        100.99271673185184,
-        145.23183467715992,
+        100.99577711619268,
+        112.06432433859082,
         169.2
       ],
       "classification": "Assembly sliding clearance",
@@ -769,27 +1007,103 @@
       "rough_faces_counted": 1,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 5443.0238433080285,
+      "area_mm2": 103.88412500079767,
       "bounds_mm": [
-        -107.5,
-        5.0,
+        -93.25,
+        74.85250000003725,
+        159.75,
+        -88.5,
+        98.33600000012666,
+        159.75
+      ],
+      "center_mm": [
+        -91.01330012525173,
+        87.17772900852867,
+        159.75
+      ],
+      "classification": "Assembly sliding clearance",
+      "gap_mm": 0.5,
+      "minimum_mm": 0.25,
+      "normal_from_first": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parts": [
+        "front-bottom",
+        "front-top"
+      ],
+      "pass": true,
+      "rough_faces_counted": 0,
+      "sources": [
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ],
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
+        ]
+      ]
+    },
+    {
+      "area_mm2": 103.88412500079676,
+      "bounds_mm": [
+        88.5,
+        74.85250000003725,
+        159.75,
+        93.25,
+        98.33600000012666,
+        159.75
+      ],
+      "center_mm": [
+        91.01330012525213,
+        87.17772900852883,
+        159.75
+      ],
+      "classification": "Assembly sliding clearance",
+      "gap_mm": 0.5,
+      "minimum_mm": 0.25,
+      "normal_from_first": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parts": [
+        "front-bottom",
+        "front-top"
+      ],
+      "pass": true,
+      "rough_faces_counted": 0,
+      "sources": [
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ],
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
+        ]
+      ]
+    },
+    {
+      "area_mm2": 6758.319119435205,
+      "bounds_mm": [
+        -110.5,
+        2.0,
         160.0,
-        107.5,
+        110.5,
         200.0,
         160.0
       ],
       "center_mm": [
-        -5.27180454596293e-14,
-        70.96802383826444,
+        3.2563523732582793e-13,
+        70.65922124472866,
         160.0
       ],
       "classification": "Assembly sliding clearance",
@@ -808,29 +1122,29 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:517",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:56"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ]
       ]
     },
     {
-      "area_mm2": 133.86000000099375,
+      "area_mm2": 961.5512999895318,
       "bounds_mm": [
         -93.75,
-        172.089999999851,
+        32.25,
         160.25,
         -93.75,
-        181.29000000003725,
+        98.33600000012667,
         174.79999999981374
       ],
       "center_mm": [
         -93.75,
-        176.68999999994523,
-        167.5249999999078
+        65.29300000006334,
+        167.5249999999069
       ],
       "classification": "Assembly sliding clearance",
       "gap_mm": 0.5,
@@ -848,18 +1162,58 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 780.8983000161452,
+      "area_mm2": 133.86000000099193,
+      "bounds_mm": [
+        -93.75,
+        172.089999999851,
+        160.25,
+        -93.75,
+        181.29000000003725,
+        174.79999999981374
+      ],
+      "center_mm": [
+        -93.75,
+        176.68999999994617,
+        167.52499999990883
+      ],
+      "classification": "Assembly sliding clearance",
+      "gap_mm": 0.5,
+      "minimum_mm": 0.25,
+      "normal_from_first": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "parts": [
+        "front-bottom",
+        "front-top"
+      ],
+      "pass": true,
+      "rough_faces_counted": 0,
+      "sources": [
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ],
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ]
+      ]
+    },
+    {
+      "area_mm2": 1341.437500029569,
       "bounds_mm": [
         98.25,
-        98.58600000012666,
+        32.25,
         160.25,
         98.25,
         191.0,
@@ -867,8 +1221,8 @@
       ],
       "center_mm": [
         98.25,
-        144.79300000006336,
-        164.47500000009276
+        111.62500000000006,
+        164.47500000009305
       ],
       "classification": "Assembly sliding clearance",
       "gap_mm": 0.25,
@@ -886,19 +1240,19 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 564.0728999647017,
+      "area_mm2": 935.5544999406961,
       "bounds_mm": [
         103.5,
-        100.26600000012667,
+        33.93,
         160.25,
         103.5,
         195.0,
@@ -906,8 +1260,8 @@
       ],
       "center_mm": [
         103.5,
-        150.33978710173952,
-        171.56713540480771
+        117.28688397385973,
+        171.73901340059004
       ],
       "classification": "Assembly sliding clearance",
       "gap_mm": 0.25,
@@ -925,11 +1279,49 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ]
+      ]
+    },
+    {
+      "area_mm2": 112.75000000023283,
+      "bounds_mm": [
+        100.5,
+        219.79999999981374,
+        175.04999999981374,
+        100.5,
+        310.0,
+        176.29999999981374
+      ],
+      "center_mm": [
+        100.5,
+        264.8999999999076,
+        175.67499999981547
+      ],
+      "classification": "Assembly sliding clearance",
+      "gap_mm": 0.25,
+      "minimum_mm": 0.25,
+      "normal_from_first": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "parts": [
+        "back-bottom",
+        "back-top"
+      ],
+      "pass": true,
+      "rough_faces_counted": 0,
+      "sources": [
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ],
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
@@ -964,10 +1356,10 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:61"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:224"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ]
       ]
     },
@@ -1002,28 +1394,28 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:61"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:224",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:62"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 558.7999999641906,
+      "area_mm2": 694.09999996447,
       "bounds_mm": [
         -103.5,
         219.79999999981374,
         160.25,
         -103.5,
         317.79999999981374,
-        174.79999999981374
+        176.29999999981374
       ],
       "center_mm": [
         -103.5,
-        265.8905288113078,
-        171.67584556188658
+        265.6974463330048,
+        172.4310293905561
       ],
       "classification": "Assembly sliding clearance",
       "gap_mm": 0.25,
@@ -1041,11 +1433,11 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:557",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:61"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:62"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
@@ -1080,10 +1472,86 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:61"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:62"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ]
+      ]
+    },
+    {
+      "area_mm2": 191.3430949894755,
+      "bounds_mm": [
+        100.49999999990689,
+        219.79999999981374,
+        176.2999999999069,
+        101.99999999990686,
+        310.0,
+        177.79999999990687
+      ],
+      "center_mm": [
+        101.24999999990646,
+        264.8999999999085,
+        177.04999999990648
+      ],
+      "classification": "Assembly sliding clearance",
+      "gap_mm": 0.1767766952966383,
+      "minimum_mm": 0.25,
+      "normal_from_first": [
+        -0.7071067811865476,
+        0.0,
+        0.7071067811865476
+      ],
+      "parts": [
+        "back-bottom",
+        "back-top"
+      ],
+      "pass": false,
+      "rough_faces_counted": 0,
+      "sources": [
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ],
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ]
+      ]
+    },
+    {
+      "area_mm2": 191.3430949894755,
+      "bounds_mm": [
+        -103.50000000009317,
+        219.79999999981374,
+        176.2999999999069,
+        -102.00000000009317,
+        310.0,
+        177.7999999999069
+      ],
+      "center_mm": [
+        -102.75000000009314,
+        264.8999999999068,
+        177.04999999990693
+      ],
+      "classification": "Assembly sliding clearance",
+      "gap_mm": 0.1767766952966099,
+      "minimum_mm": 0.25,
+      "normal_from_first": [
+        -0.7071067811865476,
+        0.0,
+        0.7071067811865476
+      ],
+      "parts": [
+        "back-bottom",
+        "back-top"
+      ],
+      "pass": false,
+      "rough_faces_counted": 0,
+      "sources": [
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ],
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
@@ -1118,10 +1586,10 @@
       "rough_faces_counted": 2,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:61"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:62"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
@@ -1156,10 +1624,10 @@
       "rough_faces_counted": 2,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:61"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:62"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
@@ -1194,17 +1662,57 @@
       "rough_faces_counted": 2,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:61"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:62"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 919.9499999983236,
+      "area_mm2": 6623.4295794721065,
       "bounds_mm": [
-        -107.5,
+        -110.5,
+        200.15000000037253,
+        160.0,
+        110.5,
+        474.29999999981374,
+        160.0
+      ],
+      "center_mm": [
+        22.384123903048156,
+        391.5672013967508,
+        160.0
+      ],
+      "classification": "Assembly sliding clearance",
+      "gap_mm": 0.25,
+      "minimum_mm": 0.25,
+      "normal_from_first": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "parts": [
+        "back-bottom",
+        "back-top"
+      ],
+      "pass": true,
+      "rough_faces_counted": 0,
+      "sources": [
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:56"
+        ],
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
+        ]
+      ]
+    },
+    {
+      "area_mm2": 1272.790077695212,
+      "bounds_mm": [
+        -110.4990656837957,
         200.15000000037253,
         160.0,
         -98.5,
@@ -1212,8 +1720,8 @@
         160.0
       ],
       "center_mm": [
-        -103.23503994781822,
-        266.1034037175275,
+        -104.83306004262708,
+        264.12728325148083,
         160.0
       ],
       "classification": "Assembly sliding clearance",
@@ -1232,57 +1740,17 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:557",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:563",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:61"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:56"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:224"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ]
       ]
     },
     {
-      "area_mm2": 4727.316311779727,
-      "bounds_mm": [
-        -107.5,
-        200.15000000037253,
-        160.0,
-        107.5,
-        471.29999999981374,
-        160.0
-      ],
-      "center_mm": [
-        22.4429820224751,
-        389.08497116391175,
-        160.0
-      ],
-      "classification": "Assembly sliding clearance",
-      "gap_mm": 0.25,
-      "minimum_mm": 0.25,
-      "normal_from_first": [
-        0.0,
-        0.0,
-        1.0
-      ],
-      "parts": [
-        "back-bottom",
-        "back-top"
-      ],
-      "pass": true,
-      "rough_faces_counted": 0,
-      "sources": [
-        [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:557",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:563",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:61"
-        ],
-        [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:224"
-        ]
-      ]
-    },
-    {
-      "area_mm2": 1200.6000000000022,
+      "area_mm2": 1023.4499999996369,
       "bounds_mm": [
         -103.5,
         219.79999999981374,
@@ -1292,8 +1760,8 @@
         174.8
       ],
       "center_mm": [
-        -100.48794699872286,
-        337.35163612619493,
+        -99.7913165437146,
+        350.0419310500338,
         174.8
       ],
       "classification": "Assembly sliding clearance",
@@ -1312,19 +1780,19 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:557",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:61"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:224",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:62"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 1178.1000000000022,
+      "area_mm2": 1000.9499999996278,
       "bounds_mm": [
-        98.49999999999997,
+        97.25,
         219.79999999981374,
         174.8,
         103.5,
@@ -1332,8 +1800,8 @@
         174.8
       ],
       "center_mm": [
-        100.99717058540587,
-        337.61045270614943,
+        100.37500416271058,
+        350.6318141097588,
         174.8
       ],
       "classification": "Assembly sliding clearance",
@@ -1352,11 +1820,11 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:557",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:61"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:62"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
@@ -1391,10 +1859,10 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:557"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:62"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
@@ -1429,15 +1897,205 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:557"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:62"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 1964.6250000432956,
+      "area_mm2": 6.0,
+      "bounds_mm": [
+        100.5,
+        310.0,
+        175.04999999981374,
+        103.5,
+        310.0,
+        177.79999999981374
+      ],
+      "center_mm": [
+        101.99999999999939,
+        310.0,
+        176.09687499981453
+      ],
+      "classification": "Head-on closure clearance",
+      "gap_mm": 0.25,
+      "minimum_mm": 0.15,
+      "normal_from_first": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "parts": [
+        "back-bottom",
+        "back-top"
+      ],
+      "pass": true,
+      "rough_faces_counted": 0,
+      "sources": [
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ],
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ]
+      ]
+    },
+    {
+      "area_mm2": 6.0,
+      "bounds_mm": [
+        -103.5,
+        310.0,
+        175.04999999981374,
+        -100.5,
+        310.0,
+        177.79999999981374
+      ],
+      "center_mm": [
+        -102.00000000000018,
+        310.0,
+        176.09687499981416
+      ],
+      "classification": "Head-on closure clearance",
+      "gap_mm": 0.25,
+      "minimum_mm": 0.15,
+      "normal_from_first": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "parts": [
+        "back-bottom",
+        "back-top"
+      ],
+      "pass": true,
+      "rough_faces_counted": 0,
+      "sources": [
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ],
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ]
+      ]
+    },
+    {
+      "area_mm2": 191.3430949894755,
+      "bounds_mm": [
+        -101.99999999990686,
+        219.79999999981374,
+        176.2999999999069,
+        -100.49999999990689,
+        310.0,
+        177.79999999990687
+      ],
+      "center_mm": [
+        -101.24999999990624,
+        264.8999999999085,
+        177.04999999990625
+      ],
+      "classification": "Assembly sliding clearance",
+      "gap_mm": 0.1767766952966383,
+      "minimum_mm": 0.25,
+      "normal_from_first": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476
+      ],
+      "parts": [
+        "back-bottom",
+        "back-top"
+      ],
+      "pass": false,
+      "rough_faces_counted": 0,
+      "sources": [
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ],
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ]
+      ]
+    },
+    {
+      "area_mm2": 191.3430949894755,
+      "bounds_mm": [
+        102.00000000009317,
+        219.79999999981374,
+        176.2999999999069,
+        103.50000000009317,
+        310.0,
+        177.7999999999069
+      ],
+      "center_mm": [
+        102.7500000000932,
+        264.8999999999066,
+        177.04999999990687
+      ],
+      "classification": "Assembly sliding clearance",
+      "gap_mm": 0.1767766952966099,
+      "minimum_mm": 0.25,
+      "normal_from_first": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476
+      ],
+      "parts": [
+        "back-bottom",
+        "back-top"
+      ],
+      "pass": false,
+      "rough_faces_counted": 0,
+      "sources": [
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ],
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ]
+      ]
+    },
+    {
+      "area_mm2": 112.75000000022919,
+      "bounds_mm": [
+        -100.5,
+        219.79999999981374,
+        175.04999999981374,
+        -100.5,
+        310.0,
+        176.29999999981374
+      ],
+      "center_mm": [
+        -100.5,
+        264.8999999999127,
+        175.6749999998161
+      ],
+      "classification": "Assembly sliding clearance",
+      "gap_mm": 0.25,
+      "minimum_mm": 0.25,
+      "normal_from_first": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "parts": [
+        "back-bottom",
+        "back-top"
+      ],
+      "pass": true,
+      "rough_faces_counted": 0,
+      "sources": [
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ],
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ]
+      ]
+    },
+    {
+      "area_mm2": 1964.6250000432992,
       "bounds_mm": [
         98.25,
         223.79999999981374,
@@ -1448,8 +2106,8 @@
       ],
       "center_mm": [
         98.25,
-        340.0499999998142,
-        164.47500000009347
+        340.0499999998144,
+        164.47500000009344
       ],
       "classification": "Assembly sliding clearance",
       "gap_mm": 0.25,
@@ -1467,28 +2125,28 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:61"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:224",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:62"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 1290.7869999132236,
+      "area_mm2": 1426.0869999134957,
       "bounds_mm": [
         103.5,
         219.79999999981374,
         160.25,
         103.5,
         454.61999999981373,
-        174.79999999981374
+        176.29999999981374
       ],
       "center_mm": [
         103.5,
-        334.1219943874631,
-        171.9305546732197
+        327.5545578697598,
+        172.27394953813263
       ],
       "classification": "Assembly sliding clearance",
       "gap_mm": 0.25,
@@ -1506,19 +2164,19 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:557",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_panel.rs:61"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:62"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 1336.5462499593305,
+      "area_mm2": 1336.5462499593268,
       "bounds_mm": [
         -104.25,
-        200.15000000037202,
+        200.15000000037253,
         180.45000000018626,
         -104.25,
         217.79999999981374,
@@ -1526,8 +2184,8 @@
       ],
       "center_mm": [
         -104.25,
-        208.63217783658493,
-        226.96608891819938
+        208.63217783658502,
+        226.9660889181996
       ],
       "classification": "Assembly sliding clearance",
       "gap_mm": 0.25,
@@ -1545,16 +2203,16 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:224",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:230"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:56"
         ]
       ]
     },
     {
-      "area_mm2": 179.875508947689,
+      "area_mm2": 179.87550894772176,
       "bounds_mm": [
         -104.25,
         200.15000000037253,
@@ -1564,8 +2222,8 @@
         265.0
       ],
       "center_mm": [
-        -98.24428789701487,
-        208.47327049181715,
+        -98.24428789701484,
+        208.47327049181686,
         265.0
       ],
       "classification": "Assembly sliding clearance",
@@ -1584,15 +2242,15 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:224"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ]
       ]
     },
     {
-      "area_mm2": 192.88050894588196,
+      "area_mm2": 192.88050894587286,
       "bounds_mm": [
         91.5,
         200.15000000037253,
@@ -1602,8 +2260,8 @@
         265.0
       ],
       "center_mm": [
-        97.90417595696792,
-        208.98750398163835,
+        97.90417595696948,
+        208.98750398164162,
         265.0
       ],
       "classification": "Assembly sliding clearance",
@@ -1622,10 +2280,10 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:224"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ]
       ]
     },
@@ -1641,8 +2299,8 @@
       ],
       "center_mm": [
         -100.65694265602995,
-        207.8855008086735,
-        329.3855008086735
+        207.88550080867338,
+        329.3855008086734
       ],
       "classification": "Assembly sliding clearance",
       "gap_mm": 0.2500000002875993,
@@ -1660,10 +2318,48 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:62"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ]
+      ]
+    },
+    {
+      "area_mm2": 1.3624999982203008,
+      "bounds_mm": [
+        -98.50000000000006,
+        217.62322330474854,
+        339.12322330474854,
+        -93.05000000000003,
+        217.7999999998138,
+        339.2999999998138
+      ],
+      "center_mm": [
+        -95.77499999990977,
+        217.71161165202994,
+        339.21161165202994
+      ],
+      "classification": "Assembly sliding clearance",
+      "gap_mm": 0.2500000002875993,
+      "minimum_mm": 0.25,
+      "normal_from_first": [
+        0.0,
+        0.7071067811865476,
+        -0.7071067811865476
+      ],
+      "parts": [
+        "front-top",
+        "back-top"
+      ],
+      "pass": true,
+      "rough_faces_counted": 0,
+      "sources": [
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
+        ],
+        [
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
@@ -1678,7 +2374,7 @@
         339.2999999998138
       ],
       "center_mm": [
-        100.65694265604449,
+        100.65694265604448,
         207.8855008087113,
         329.3855008087113
       ],
@@ -1698,17 +2394,17 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:62"
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ]
       ]
     },
     {
-      "area_mm2": 1210.9631457619162,
+      "area_mm2": 1227.0275845914111,
       "bounds_mm": [
-        -107.5,
+        -110.49906568379572,
         200.0,
         160.25,
         -91.5,
@@ -1716,9 +2412,9 @@
         321.2964466102421
       ],
       "center_mm": [
-        -101.19196230882346,
+        -101.29034889438343,
         200.0,
-        272.309236874821
+        270.881429924771
       ],
       "classification": "Head-on closure clearance",
       "gap_mm": 0.15000000000000568,
@@ -1736,28 +2432,28 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:224"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ]
       ]
     },
     {
-      "area_mm2": 1210.9631457619107,
+      "area_mm2": 1227.0275845914002,
       "bounds_mm": [
         91.5,
         200.0,
         160.25,
-        107.5,
+        110.49906568379572,
         200.0,
         321.2964466102421
       ],
       "center_mm": [
-        101.1919623088236,
+        101.29034889438363,
         200.0,
-        272.30923687482095
+        270.8814299247712
       ],
       "classification": "Head-on closure clearance",
       "gap_mm": 0.15000000000000568,
@@ -1775,16 +2471,16 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:57"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:25"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:224"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ]
       ]
     },
     {
-      "area_mm2": 170.29165605098206,
+      "area_mm2": 190.45905230042626,
       "bounds_mm": [
         -107.5,
         217.8,
@@ -1794,9 +2490,9 @@
         355.0
       ],
       "center_mm": [
-        -101.38121868306578,
+        -100.78773048895692,
         217.8,
-        346.74322367727905
+        346.15108152270204
       ],
       "classification": "Head-on closure clearance",
       "gap_mm": 0.25,
@@ -1814,15 +2510,15 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:224"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ]
       ]
     },
     {
-      "area_mm2": 170.29165605841808,
+      "area_mm2": 170.29405230520388,
       "bounds_mm": [
         91.5,
         217.8,
@@ -1832,9 +2528,9 @@
         355.0
       ],
       "center_mm": [
-        101.38121868290725,
+        101.38130207251643,
         217.8,
-        346.7432236774751
+        346.7432737195414
       ],
       "classification": "Head-on closure clearance",
       "gap_mm": 0.25,
@@ -1852,15 +2548,15 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:224"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ]
       ]
     },
     {
-      "area_mm2": 1336.5462499593268,
+      "area_mm2": 1336.5462499593305,
       "bounds_mm": [
         104.25,
         200.15000000037253,
@@ -1871,8 +2567,8 @@
       ],
       "center_mm": [
         104.25,
-        208.632177836585,
-        226.9660889181996
+        208.63217783658482,
+        226.96608891819946
       ],
       "classification": "Assembly sliding clearance",
       "gap_mm": 0.25,
@@ -1890,11 +2586,11 @@
       "rough_faces_counted": 0,
       "sources": [
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_plan.rs:511"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185"
         ],
         [
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:224",
-          "hardware/printed-parts/enclosure/enclosure/enclosure_back_top.rs:230"
+          "hardware/printed-parts/enclosure/enclosure/solid/eval.rs:185",
+          "hardware/printed-parts/enclosure/enclosure/solid/ops.rs:56"
         ]
       ]
     }
@@ -1903,20 +2599,20 @@
     {
       "face_points_mm": [
         [
-          -92.25,
-          202.2,
-          28.75
+          -90.5,
+          207.275,
+          -3.175
         ],
         [
-          -92.25,
-          202.2,
-          29.25
+          -90.75,
+          207.275,
+          -3.175
         ]
       ],
-      "feature": "west handhold inner wall/knuckle fore rib",
+      "feature": "west floor tongue/lower knuckle pier side",
       "gap_contains_air": true,
-      "gap_mm": 0.5,
-      "maximum_surface_error_mm": 0.0,
+      "gap_mm": 0.25,
+      "maximum_surface_error_mm": 4.440892098500626e-16,
       "parts": [
         "front-bottom",
         "back-bottom"
@@ -1926,20 +2622,20 @@
     {
       "face_points_mm": [
         [
-          -92.25,
+          -80.75,
           214.55,
-          11.625
+          -3.175
         ],
         [
-          -92.25,
+          -80.75,
           214.8,
-          11.625
+          -3.175
         ]
       ],
-      "feature": "west inner wall and floor square end",
+      "feature": "west floor tongue square end",
       "gap_contains_air": true,
       "gap_mm": 0.25,
-      "maximum_surface_error_mm": 1.8627589072998006e-10,
+      "maximum_surface_error_mm": 1.8627588360739723e-10,
       "parts": [
         "front-bottom",
         "back-bottom"
@@ -1960,32 +2656,32 @@
         ]
       ],
       "feature": "west rail entrance/tee wall",
-      "gap_contains_air": true,
+      "gap_contains_air": false,
       "gap_mm": 0.25,
-      "maximum_surface_error_mm": 1.2666134807659546e-10,
+      "maximum_surface_error_mm": 21.78348872920948,
       "parts": [
         "front-bottom",
         "front-top"
       ],
-      "pass": true
+      "pass": false
     },
     {
       "face_points_mm": [
         [
-          92.25,
-          202.2,
-          28.75
+          90.5,
+          207.275,
+          -3.175
         ],
         [
-          92.25,
-          202.2,
-          29.25
+          90.75,
+          207.275,
+          -3.175
         ]
       ],
-      "feature": "east handhold inner wall/knuckle fore rib",
+      "feature": "east floor tongue/lower knuckle pier side",
       "gap_contains_air": true,
-      "gap_mm": 0.5,
-      "maximum_surface_error_mm": 0.0,
+      "gap_mm": 0.25,
+      "maximum_surface_error_mm": 4.440892098500626e-16,
       "parts": [
         "front-bottom",
         "back-bottom"
@@ -1995,20 +2691,20 @@
     {
       "face_points_mm": [
         [
-          92.25,
+          80.75,
           214.55,
-          11.625
+          -3.175
         ],
         [
-          92.25,
+          80.75,
           214.8,
-          11.625
+          -3.175
         ]
       ],
-      "feature": "east inner wall and floor square end",
+      "feature": "east floor tongue square end",
       "gap_contains_air": true,
       "gap_mm": 0.25,
-      "maximum_surface_error_mm": 1.8627588364074711e-10,
+      "maximum_surface_error_mm": 1.8627588598688517e-10,
       "parts": [
         "front-bottom",
         "back-bottom"
@@ -2029,14 +2725,14 @@
         ]
       ],
       "feature": "east rail entrance/tee wall",
-      "gap_contains_air": true,
+      "gap_contains_air": false,
       "gap_mm": 0.25,
-      "maximum_surface_error_mm": 1.2666134807659546e-10,
+      "maximum_surface_error_mm": 21.78348872920948,
       "parts": [
         "front-bottom",
         "front-top"
       ],
-      "pass": true
+      "pass": false
     },
     {
       "face_points_mm": [
@@ -2156,10 +2852,10 @@
   ],
   "scope": "Opposed parallel planar patches above 0.05 mm2, gaps up to 0.75 mm, on the 4 finished quadrants' fine models. Excludes curved/nonparallel contacts, insertion sweeps, accessories and physical support quality.",
   "source_sha256": {
-    "hardware/printed-parts/enclosure/enclosure/enclosure-back-bottom.step.npz": "563a3ea36a5b7460378c3742d077a1ecbb2ac53dbfba9d762a241f287b9daa60",
-    "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.step.npz": "bede52ea58abfe009655a7a6b480699d66cadcd9487b3a78087061d8022ad080",
-    "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.npz": "6622edc84d7aef71eaff1797fe41a1fe9e47214cd6fed11637d010141d24891c",
-    "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.step.npz": "0b13ea6807882b0cf6233c6cd7a06760fa7efc79d61e4bfcdc652da8eda19068"
+    "hardware/printed-parts/enclosure/enclosure/enclosure-back-bottom.step.npz": "8f4fd67bd8ce5ddb7e9de3f8c60bc16a31b1da8c36e3a99fddb37dd3993b4973",
+    "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.step.npz": "056d3e074cc36f200ae98ab1206a45a1afe71a938006e05a5df1cf4a09bf1024",
+    "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.step.npz": "bc302b41bb24341a45c759377a591c59c332c748ffe14b4f1934a55aff18bb9f",
+    "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.step.npz": "ce9e7544d40c034e6704ef40c96f409f001cc875621c924cad0a71ff7aefb980"
   },
-  "status": "pass"
+  "status": "fail"
 }

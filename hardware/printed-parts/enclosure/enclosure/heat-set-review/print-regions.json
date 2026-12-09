@@ -2,16 +2,16 @@
   "coordinate_frame": "Source STEP/STL coordinates in the appliance frame",
   "native_artifact_sha256": {
     "back-bottom": {
-      ".step.npz": "9869b0cc1c16c60846af35abac2de0dab14585b3353d6ef78e39e0f4922012e2",
-      ".stl": "64b09206f6137b027b2bde9317e1591dbb3c337beea16bead12d3365ed55bc8a"
+      ".step.npz": "8f4fd67bd8ce5ddb7e9de3f8c60bc16a31b1da8c36e3a99fddb37dd3993b4973",
+      ".stl": "4608e6dab0d1f296c172dc3655e7ee4bc09b2412cae6a8b2d10668466c41c2f4"
     },
     "back-top": {
-      ".step.npz": "5f07a4c20265d1b70e7d75002ee5aae237635f3bf7a37403e2c7d4ae3b852c1c",
+      ".step.npz": "056d3e074cc36f200ae98ab1206a45a1afe71a938006e05a5df1cf4a09bf1024",
       ".stl": "c131070974bec201d6af7a1e5602b671f13f7c686dba3e79653aa612b34e1f68"
     },
     "front-bottom": {
-      ".step.npz": "13205c63384e4f5e6316928b3b4425678705e0fc2bf446386a62f61c6b7bdaf9",
-      ".stl": "818af53ba5504126114178980fe1192c6b1270fcbd7a3179a833851850a9867a"
+      ".step.npz": "bc302b41bb24341a45c759377a591c59c332c748ffe14b4f1934a55aff18bb9f",
+      ".stl": "10a62290ad82a201f9258739e692e412560d652f90409ac62bb3e32998ffb2a2"
     },
     "front-top": {
       ".step.npz": "ce9e7544d40c034e6704ef40c96f409f001cc875621c924cad0a71ff7aefb980",
@@ -178,7 +178,7 @@
           -90.75,
           200.14999389648438,
           219.81,
-          28.25,
+          -6.0,
           75.9
         ],
         "machine_bounds_mm": [
@@ -186,10 +186,10 @@
           -90.75,
           200.0,
           219.81,
-          28.25,
+          -6.0,
           75.9
         ],
-        "name": "Y seam knuckle and its wall root +1/29.25",
+        "name": "Y seam knuckle and its wall root +1/-6",
         "sparse_infill_density": "100%",
         "sparse_infill_pattern": "zig-zag"
       },
@@ -220,7 +220,7 @@
           107.5,
           200.14999389648438,
           219.81,
-          28.25,
+          -6.0,
           75.9
         ],
         "machine_bounds_mm": [
@@ -228,10 +228,10 @@
           107.5,
           200.0,
           219.81,
-          28.25,
+          -6.0,
           75.9
         ],
-        "name": "Y seam knuckle and its wall root -1/29.25",
+        "name": "Y seam knuckle and its wall root -1/-6",
         "sparse_infill_density": "100%",
         "sparse_infill_pattern": "zig-zag"
       },
@@ -1211,7 +1211,7 @@
           -90.75,
           197.0,
           217.8,
-          40.24,
+          -1.35,
           136.7
         ],
         "machine_bounds_mm": [
@@ -1219,7 +1219,7 @@
           -90.75,
           197.0,
           217.8,
-          40.24,
+          -1.35,
           136.7
         ],
         "name": "Y seam knuckle and its wall root +1/61.4536",
@@ -1232,7 +1232,7 @@
           107.5,
           197.0,
           217.8,
-          40.24,
+          -1.35,
           136.7
         ],
         "machine_bounds_mm": [
@@ -1240,7 +1240,7 @@
           107.5,
           197.0,
           217.8,
-          40.24,
+          -1.35,
           136.7
         ],
         "name": "Y seam knuckle and its wall root -1/61.4536",
