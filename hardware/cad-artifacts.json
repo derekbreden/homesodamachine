@@ -337,7 +337,7 @@
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-retainer.stl": "9f2369510b934419be5f28e8fe18e6410962b840770b4f5d7dddf133fdf70582",
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-tube-setting-jig.step.mesh": "dd3c00a8529d368cbbc75c55032086674c5500ec528e039125d5a085b3a66a00",
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-tube-setting-jig.stl": "8cca75083a601ffa081cf3ef05e672c1f17bbc4e5e7f32cb4bb9e70298d6dcf9",
-    "hardware/printed-parts/enclosure/enclosure/enclosure.step.mesh": "ba4c3a1eb2e9f72925162bd5eb55666d36e461f4004816d721e5fcb2e7abe089",
+    "hardware/printed-parts/enclosure/enclosure/enclosure.step.mesh": "df9914f3991ec2817aace06cb31fff981079d3a51e59b29883d5e3a918535f38",
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step": "801b83049bee07937b20eb9f96be62e9c455ad20b6721d2be16a3f5383ba970a",
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": "554fa5d7046d7fbf5d97e7428d5d6b5f5872c133dab024dda0714c3905671afa",
     "hardware/printed-parts/enclosure/equipment-clamps/equipment-clamps-installed.step": "8bc611ff92d8e673c1538e62e2a0991a5230478cccdda3cb8aca0edaff66ba3f",
@@ -4020,7 +4020,7 @@
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-retainer.stl": 1795017184.805793,
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-tube-setting-jig.step.mesh": 1795772052.73662,
     "hardware/printed-parts/enclosure/enclosure/enclosure-pump-tube-setting-jig.stl": 1794162814,
-    "hardware/printed-parts/enclosure/enclosure/enclosure.step.mesh": 1796850292.263605,
+    "hardware/printed-parts/enclosure/enclosure/enclosure.step.mesh": 1796850301.247573,
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step": 1796001821.234322,
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step.mesh": 1796850292.263605,
     "hardware/printed-parts/enclosure/equipment-clamps/equipment-clamps-installed.step": 1795290093.565653,
@@ -5609,7 +5609,7 @@
       "unproven": true
     },
     "hardware/printed-parts/enclosure/enclosure/enclosure.step.mesh": {
-      "commit": "dbcab7d0cad85433493d0e15867e3e725e526a92",
+      "commit": "f3d438331883e195fc2adc0e3f98ed6b8bb792ef",
       "unproven": true
     },
     "hardware/printed-parts/enclosure/enclosure/leak-stick-board.step": {
