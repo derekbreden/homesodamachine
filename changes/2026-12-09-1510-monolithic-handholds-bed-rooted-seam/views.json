@@ -1,0 +1,129 @@
+{
+  "views": [
+    {
+      "name": "back-bottom-seam-pier",
+      "caption": "Back-bottom Y-seam pier rooted on the bed with a vertical Ø9 mm M5 bore and monolithic 45° mitered handhold aft at Y 230..310 mm, eliminating the hanging seam-lip point and front-corner cut-in",
+      "before": "back-bottom-seam-pier-before.webp",
+      "after": "back-bottom-seam-pier-after.webp",
+      "width": 1200,
+      "height": 900,
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          258.99037970620884,
+          132.1862707199809,
+          -39.53476142546495
+        ],
+        "target": [
+          99,
+          245,
+          22
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 105.08141616534331,
+        "far": 750.5596858726831,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [],
+      "ghost": [],
+      "only": [
+        "enclosure-back-bottom"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "065108c80c7860140cbcd8255f4be173c00ea8048e24cd03410d18cb726b36ed",
+          "commit": "1c96654570160ca12f24501456aad87e3ef94a66",
+          "taken": "2026-12-09T20:57:08.055Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "558686fafc40a8fbad36d86a0106cf8b56e42a8502aa537340fb53b833ec9d8b",
+          "commit": "402fb425f9d35e3283b371ca53815861ff7e11c8",
+          "published": true
+        }
+      },
+      "changed": [
+        "cold-core/float-a",
+        "cold-core/float-b",
+        "cold-core/float-carb",
+        "enclosure-back-bottom",
+        "enclosure-front-bottom"
+      ],
+      "withinMeshing": []
+    },
+    {
+      "name": "assembled-flank-handhold",
+      "caption": "Assembled bottom flank: unbroken Y-seam down to the bed and monolithic lifting handhold wholly inside back-bottom",
+      "before": "assembled-flank-handhold-before.webp",
+      "after": "assembled-flank-handhold-after.webp",
+      "width": 1200,
+      "height": 900,
+      "model": "manifold-layout/enclosure-assembly.step",
+      "camera": {
+        "projection": "perspective",
+        "position": [
+          343.5354472183853,
+          181.57931062021217,
+          -6.441930902298161
+        ],
+        "target": [
+          100,
+          245,
+          24
+        ],
+        "up": [
+          0,
+          0,
+          1
+        ],
+        "fov": 45,
+        "near": 14.64162204293956,
+        "far": 913.0928207288532,
+        "aspect": 1.3333333333333333
+      },
+      "highlight": [],
+      "ghost": [],
+      "only": [
+        "enclosure-back-bottom",
+        "enclosure-front-bottom"
+      ],
+      "xray": false,
+      "source": {
+        "before": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "snapshot",
+          "sha256": "065108c80c7860140cbcd8255f4be173c00ea8048e24cd03410d18cb726b36ed",
+          "commit": "1c96654570160ca12f24501456aad87e3ef94a66",
+          "taken": "2026-12-09T20:57:08.055Z",
+          "published": true
+        },
+        "after": {
+          "payload": "manifold-layout/enclosure-assembly.step.mesh",
+          "from": "tree",
+          "sha256": "558686fafc40a8fbad36d86a0106cf8b56e42a8502aa537340fb53b833ec9d8b",
+          "commit": "402fb425f9d35e3283b371ca53815861ff7e11c8",
+          "published": true
+        }
+      },
+      "changed": [
+        "cold-core/float-a",
+        "cold-core/float-b",
+        "cold-core/float-carb",
+        "enclosure-back-bottom",
+        "enclosure-front-bottom"
+      ],
+      "withinMeshing": []
+    }
+  ]
+}
