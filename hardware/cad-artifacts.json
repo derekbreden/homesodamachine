@@ -4977,7 +4977,8 @@
     },
     "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step": {
       "commit": "057687f9c4186cbbc49e6cdbfc2f01bd8b160ff2",
-      "inputs": "0f5d55d024b3cc9910149877a45186413f7cf8368ae367a95f4c4fabc8e65f3a"
+      "inputs": "0f5d55d024b3cc9910149877a45186413f7cf8368ae367a95f4c4fabc8e65f3a",
+      "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.step.mesh": {
       "commit": "1aaf76344286e40a8ac39b4c9b7bd4ede85e03ab",
@@ -4986,7 +4987,8 @@
     },
     "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl": {
       "commit": "057687f9c4186cbbc49e6cdbfc2f01bd8b160ff2",
-      "inputs": "0f5d55d024b3cc9910149877a45186413f7cf8368ae367a95f4c4fabc8e65f3a"
+      "inputs": "0f5d55d024b3cc9910149877a45186413f7cf8368ae367a95f4c4fabc8e65f3a",
+      "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-cap/pump-snap-cap.step": {
       "commit": "1160260bf46e571825d3b386d91bd7d2dc7cca68",
@@ -5019,7 +5021,8 @@
     },
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step": {
       "commit": "057687f9c4186cbbc49e6cdbfc2f01bd8b160ff2",
-      "inputs": "429ef1a496498f8707143a78777dee613bd1968025d3cecf158ba96f143bedec"
+      "inputs": "429ef1a496498f8707143a78777dee613bd1968025d3cecf158ba96f143bedec",
+      "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.step.mesh": {
       "commit": "d729ff35e4e85b5436f3804ee3e9c3a5ee159acb",
@@ -5028,7 +5031,8 @@
     },
     "hardware/printed-parts/cold-core/foam-shell/foam-shell.stl": {
       "commit": "057687f9c4186cbbc49e6cdbfc2f01bd8b160ff2",
-      "inputs": "429ef1a496498f8707143a78777dee613bd1968025d3cecf158ba96f143bedec"
+      "inputs": "429ef1a496498f8707143a78777dee613bd1968025d3cecf158ba96f143bedec",
+      "unproven": true
     },
     "hardware/printed-parts/cold-core/foam-shell/pour-rail-left.step": {
       "commit": "e9d64b91218dbf4432869f936591f7e3c00c35a6",
@@ -5561,9 +5565,8 @@
       "unproven": true
     },
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl": {
-      "commit": "d18e9ce19dfc887695b24e94575f25eb579382c1",
-      "inputs": "a5408bfe023e10323d2d464864d7e49233e1236499ad9ade210ca3450f882973",
-      "unproven": true
+      "commit": "2527c01ec5aa0df6ae3351b15b8f65526cc00010",
+      "inputs": "a5408bfe023e10323d2d464864d7e49233e1236499ad9ade210ca3450f882973"
     },
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.step.mesh": {
       "commit": "a084a7bcb4501e83ae840e28ab17e59f52a6f158",
