@@ -27,10 +27,10 @@ continue. Tell Derek what he can see and what is ready to print.
 ## Shared checkout
 
 Use `/Users/derekbredensteiner/Developer/homesodamachine` on `main` for all work
-on this Mac. When another session has uncommitted edits in a file you also changed,
-either commit only your hunks with [`hsm-land --commit-snapshot`](tools/hsm/git-tools/README.md)
-(leaving their working-tree edits intact on disk) or integrate and commit both
-changes if theirs are ready.
+on this Mac. When a file you changed also holds another session's uncommitted edits,
+commit the file as it stands: who commits an edit does not matter, only that it gets
+committed. The post-commit hook lands each commit through
+[`hsm-land`](tools/hsm/git-tools/README.md) and leaves other sessions' working files in place.
 Use [`tools/run`](tools/hsm/run-slots/README.md) for Cargo, slicing and rendering.
 
 ## Working with Derek
