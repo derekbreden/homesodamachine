@@ -1,0 +1,59 @@
+{
+  "ai_monitoring": {
+    "air_printing": {
+      "enabled": true,
+      "sensitivity": "high"
+    },
+    "buildplate_alignment": true,
+    "buildplate_marker": true,
+    "first_layer_inspection": true,
+    "full_throttle": true,
+    "not_at_full_throttle": [],
+    "nozzle_clumping": {
+      "enabled": true,
+      "sensitivity": "high"
+    },
+    "print_halt": true,
+    "purge_chute_pileup": {
+      "enabled": true,
+      "sensitivity": "high"
+    },
+    "spaghetti_detection": {
+      "enabled": true,
+      "sensitivity": "high"
+    }
+  },
+  "archive": {
+    "gcode_sha256": "3b34f15e909df2c96b03e4693902fb2dd77bb5d7cb2224525b3d71e7ca58816e",
+    "name": "2026-12-11-sculpted-faucet-textured-pei-mark2.gcode.3mf",
+    "objects": [
+      "faucet-shell-base",
+      "faucet-shell-tip",
+      "faucet-display-cover",
+      "above-counter-plate",
+      "lever-replica"
+    ],
+    "sha256": "70218ebaca9aafc129ac76a5954d79f5d01bf11de3fb94bad3919c72e2d35050",
+    "slots": {
+      "1": {
+        "colour": "161616",
+        "type": "PET-CF"
+      }
+    }
+  },
+  "gcode_state": "RUNNING",
+  "hms": [
+    {
+      "attr": 83886592,
+      "code": 196618
+    }
+  ],
+  "layer_num": 0,
+  "mc_remaining_time": 409,
+  "observed_at": "2026-12-11T07:39:50+00:00",
+  "print_error": 0,
+  "printer": "Mark2",
+  "printer_task_id": "1552729987",
+  "subtask_name": "2026-12-11-sculpted-faucet-textured-pei-mark2.gcode.3mf",
+  "total_layer_num": 1315
+}

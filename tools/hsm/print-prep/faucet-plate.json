@@ -1,7 +1,7 @@
 {
   "purpose": "The faucet plate's selections: faucet-plate prepares either style's plate from them, and faucet-cover-print-project takes the cover's own plate's layers from them.",
   "industrial_recipe": {
-    "source_commit": "c6dde0433932b77d843f3f7c4d4599b5d503e074",
+    "source_commit": "1340110cc736efc0167a5f06bcb2734945751228",
     "project": "hardware/printed-parts/faucet/industrial/faucet-industrial-petgf.3mf",
     "project_blob": "9af7b448ad1eee85973ce944caa1b8bcf278cad0",
     "report": "hardware/printed-parts/faucet/industrial/faucet-industrial-petgf.print.json"
@@ -61,7 +61,7 @@
   "shallow_overhang_wall_speed": {"parts": ["faucet-shell-base", "faucet-shell-tip"], "points": ["overhang_1_4_speed", "overhang_2_4_speed"]},
   "descent_lift": {"share": 0.5},
   "tip_end_splice": true,
-  "bed_type": "Engineering Plate",
+  "bed_type": "Textured PEI Plate",
   "first_bed_layer_height_mm": 0.2,
   "layer_height_mm": 0.24
 }

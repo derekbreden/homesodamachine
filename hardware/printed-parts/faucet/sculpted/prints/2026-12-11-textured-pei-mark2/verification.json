@@ -1,0 +1,84 @@
+{
+  "purpose": "The checks the plate passed before it was sent, read from its own archive.",
+  "archive": {
+    "name": "2026-12-11-sculpted-faucet-textured-pei-mark2.gcode.3mf",
+    "sha256": "70218ebaca9aafc129ac76a5954d79f5d01bf11de3fb94bad3919c72e2d35050",
+    "gcode_sha256": "3b34f15e909df2c96b03e4693902fb2dd77bb5d7cb2224525b3d71e7ca58816e",
+    "gcode_md5": "5de8737684b1f6a4c152f38b8fe29b89"
+  },
+  "project": {
+    "path": "hardware/printed-parts/faucet/faucet-petgf.3mf",
+    "sha256": "34c8b13dc2390a9a7ec00cbd6a6bbbfe31d7e25ecc2df268a3d79610971b8569",
+    "print_archive_blob": "e49a30bc0fa81c295a6088851bd3639e2147647a"
+  },
+  "archive_print_archive_blob": "2845f82dbf0e6e1586147ad05f8b231b53316272",
+  "prepared_from_commit": "75f22b107",
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.1,
+  "emitted_z_trim_commands_mm": [
+    0,
+    0.08
+  ],
+  "planner_motion_seconds": 24498.2,
+  "deposition_weight_g": 153.17,
+  "printer_layers": 1315,
+  "course_groups": 2261,
+  "source_meshes_sha256": {
+    "faucet-shell-base": "a103782e99cd561063dbe414c36cd2082c40fa3c3ace1ce42ff92de370c462d3",
+    "faucet-shell-tip": "3edf5831ed82965ebb6b9b24d5a6ca4975c42dc75179806f1c45773ffc132b84",
+    "faucet-display-cover": "0c6e9e140494d1c11a798607dbe503b5cfc4c645ac0eaafa185d89ffc4485293",
+    "above-counter-plate": "ac78eeecb66aef635b38148c7533ca35cb347bc2fd55e92befaf7b2a4257bfd6",
+    "lever-replica": "19d420b9193d0d691959aadb80095523164afe380189aae1af9eb0c13f8f2d21"
+  },
+  "head_replay": {
+    "read_from": "sculpted-trial replay on the plate G-code",
+    "minimum_shared_bed_edge_inset_mm": 54.189,
+    "initial_travel_anomalies": [],
+    "unknown_extrusion_samples": 0,
+    "unexpanded_machine_commands": {},
+    "modeled_cross_object_clearance_witness_while_depositing_mm": 3.424,
+    "phases": {
+      "tip shoulder scaffold": {
+        "head_body_mm": 3.4,
+        "nozzle_flank_mm": 0.20667,
+        "travelling_tip_mm": 0,
+        "travel_samples_below_a_prior_bead": 0
+      },
+      "tip shoulder roof": {
+        "head_body_mm": 1.50981,
+        "nozzle_flank_mm": -0.17731,
+        "travelling_tip_mm": 0.00519,
+        "travel_samples_below_a_prior_bead": 0
+      },
+      "tip shoulder entry": {
+        "head_body_mm": 1.3403,
+        "nozzle_flank_mm": -0.16952,
+        "travelling_tip_mm": -0.14267,
+        "travel_samples_below_a_prior_bead": 0
+      },
+      "tip yellow shoulder": {
+        "head_body_mm": 1.35271,
+        "nozzle_flank_mm": -0.17817,
+        "travelling_tip_mm": -0.143,
+        "travel_samples_below_a_prior_bead": 0
+      },
+      "underside roof course": {
+        "head_body_mm": 2.04421,
+        "nozzle_flank_mm": -0.07614,
+        "travelling_tip_mm": 0.00432,
+        "travel_samples_below_a_prior_bead": 0
+      },
+      "underside deck bedding": {
+        "head_body_mm": 2.049,
+        "nozzle_flank_mm": -0.07233,
+        "travelling_tip_mm": -0.1428,
+        "travel_samples_below_a_prior_bead": 0
+      }
+    }
+  },
+  "harm": {
+    "read_from": "hsm-gcode harm --object 1902 on the archive",
+    "travels_below_a_bead_top": 0,
+    "drops_of_5_mm_or_more_at_the_machine_z_feed": 93
+  }
+}

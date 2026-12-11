@@ -1,0 +1,10 @@
+{
+  "course_groups": 2261,
+  "deposition_filament_mm": 49365.81404399997,
+  "deposition_weight_g": 153.17292014217423,
+  "estimated_motion_seconds": 24498.16626557625,
+  "first_bed_course_deposition_span_seconds": 382.20347174792823,
+  "gcode_md5": "5de8737684b1f6a4c152f38b8fe29b89",
+  "gcode_sha256": "3b34f15e909df2c96b03e4693902fb2dd77bb5d7cb2224525b3d71e7ca58816e",
+  "printer_layers": 1315
+}

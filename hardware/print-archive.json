@@ -1506,6 +1506,12 @@
       "bytes": 108003,
       "sha256": "82918b53f842a78cccc1e913aefc683f41ee713d04c122255e54d3604dcae61c"
     },
+    "2845f82dbf0e6e1586147ad05f8b231b53316272": {
+      "archive": "sculpted-faucet-2026-12-11-687706a738a1edb8.zip",
+      "bytes": 15662502,
+      "offset": 5439308,
+      "sha256": "70218ebaca9aafc129ac76a5954d79f5d01bf11de3fb94bad3919c72e2d35050"
+    },
     "2880620f22120934bcb5be5c94972571eac990ad": {
       "archive": "legacy-print-1-96fff246bf8249b5.zip",
       "offset": 786457983,
@@ -8322,6 +8328,12 @@
       "bytes": 1863541,
       "sha256": "5d09c02ee20ad17476fea0079510dcebeedfe5a5e7b56bb110c56b78d78c5f73"
     },
+    "e49a30bc0fa81c295a6088851bd3639e2147647a": {
+      "archive": "sculpted-faucet-2026-12-11-687706a738a1edb8.zip",
+      "bytes": 5439160,
+      "offset": 74,
+      "sha256": "34c8b13dc2390a9a7ec00cbd6a6bbbfe31d7e25ecc2df268a3d79610971b8569"
+    },
     "e4a8786482706cc761247e34bb883b01a705b94f": {
       "archive": "legacy-print-5-2deadf4a08b4b3fc.zip",
       "offset": 421988878,
@@ -9878,7 +9890,7 @@
     "hardware/printed-parts/faucet/faucet-display-cover/prints/2026-11-12-black-fore-aft-fit-mark1/sculpted-display-cover-fore-aft-fit-black-mark1-ready.gcode.3mf": "eb28be6976cd83d7de6e0a3118f5e9621854a49c",
     "hardware/printed-parts/faucet/faucet-display-cover/prints/2026-11-12-black-fore-aft-fit-mark1/sculpted-display-cover-fore-aft-fit-black-mark1.3mf": "ba3f77f35c3505401c91874d7f1d5ef476a1b81b",
     "hardware/printed-parts/faucet/faucet-pet-cf.3mf": "d0bbfa01c6609eebd62eb9969dbd5bb1312dff1c",
-    "hardware/printed-parts/faucet/faucet-petgf.3mf": "e35fa8fbcddca686b10df0e355bad3074d38d833",
+    "hardware/printed-parts/faucet/faucet-petgf.3mf": "e49a30bc0fa81c295a6088851bd3639e2147647a",
     "hardware/printed-parts/faucet/finish-coupons/2026-10-10/2026-10-10-faucet-foot-cooling-neck-scarf-petgf-left04-z004-mark2.3mf": "d0261f8d90e133ed27ce8192fbf2e63e77b63f09",
     "hardware/printed-parts/faucet/finish-coupons/2026-10-14-bridge-transfer/mark1/2026-10-14-faucet-tip-bridge-transfer-petgf-left04-z018-mark1.3mf": "e816ec83f05e557e9f4bf3611c8519e1e217c8d6",
     "hardware/printed-parts/faucet/finish-coupons/2026-10-14-bridge-transfer/mark2/2026-10-14-faucet-foot-bridge-transfer-petgf-left04-z004-mark2.3mf": "f01aaf7204fb4b90504788a74a19baebf4f9c0c5",
@@ -9943,6 +9955,7 @@
     "hardware/printed-parts/faucet/sculpted/prints/2026-11-15-machine-z-engineering-mark2/sculpted-faucet-machine-z-engineering-black-mark2.gcode.3mf": "e5ab53e547d7e5e3a930e6d90b96805b52238f6d",
     "hardware/printed-parts/faucet/sculpted/prints/2026-11-16-tip-scaffold-mark2/sculpted-faucet-tip-scaffold-black-mark2.3mf": "e35fa8fbcddca686b10df0e355bad3074d38d833",
     "hardware/printed-parts/faucet/sculpted/prints/2026-11-16-tip-scaffold-mark2/sculpted-faucet-tip-scaffold-black-mark2.gcode.3mf": "c81565e3d74bea2b053d3e5bedb77762f8b861ca",
+    "hardware/printed-parts/faucet/sculpted/production/faucet-petgf.gcode.3mf": "2845f82dbf0e6e1586147ad05f8b231b53316272",
     "hardware/printed-parts/faucet/tpu-o-ring/prints/2026-10-13-tpu85a-right06-mark1/2026-10-13-tpu-o-ring-85a-right06-z018-mark1.3mf": "adbc7d5a397f1220dc6d554b613465b2c65cb8ce",
     "hardware/printed-parts/faucet/tpu-o-ring/prints/2026-10-23-black-tpu85a-right06-mark2/2026-10-23-touch-flo-sleeve-tpu85a-right06-z000-mark2.3mf": "4b0839478e41bd2b81173baca0332045f3f12fac",
     "hardware/printed-parts/faucet/tpu-o-ring/prints/2026-10-23-black-tpu85a-right06-mark2/cancelled-plate-mismatch/2026-10-23-touch-flo-sleeve-tpu85a-right06-z004-mark2.3mf": "94a98c3547d91e33fe05765687b83c6758d54794",

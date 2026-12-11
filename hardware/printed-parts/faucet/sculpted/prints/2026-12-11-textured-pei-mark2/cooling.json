@@ -1,0 +1,133 @@
+{
+  "bridge_foundation": {
+    "native.gcode.3mf": {
+      "added_commanded_motion_seconds": 1112.633811385242,
+      "archive_sha256": "f2a756b04683c462121bb60082faf840d46d7404264401be20460733580371d6",
+      "changed": true,
+      "estimate_scope": "Native estimate plus the added constant-feed motion time; acceleration and fan spin-up are not simulated.",
+      "input_archive_sha256": "24d8e1d09284e1147556b95b43df4fcb8add1c4ca6e1491e5089254439c74f61",
+      "members": [
+        {
+          "added_commanded_motion_seconds": 1112.633811385242,
+          "changed": true,
+          "input_gcode_sha256": "522c161d837f093da1226b66b287cec51c72b964f8d831e01ca6658255df02b5",
+          "internal_bridge_extrusion_normalized": [
+            754,
+            103.18318760617885
+          ],
+          "internal_bridges_suppressed": [
+            727,
+            4945.878717480981,
+            230.80767348244632
+          ],
+          "member": "Metadata/plate_1.gcode",
+          "native_cooled_seed_moves": 11929,
+          "ordinary_model_moves": 1379574,
+          "output_gcode_sha256": "36f0ecef41f965b04ca0b3a405ff7263dca375e5db1c1aac5e1e00873c341fac",
+          "petgf_slots": [
+            0
+          ],
+          "policy": {
+            "grid_mm": 0.2,
+            "height_mm": 0.8
+          },
+          "recovery_by_feature": {
+            "Bridge": [
+              1117.0,
+              1050.3870490361808,
+              0.0
+            ],
+            "Floating vertical shell": [
+              4605.0,
+              2691.8729151929424,
+              164.58951124491367
+            ],
+            "Gap infill": [
+              194.0,
+              61.98488511972785,
+              3.8554846581288964
+            ],
+            "Inner wall": [
+              11445.0,
+              7172.34520023513,
+              415.3955172533677
+            ],
+            "Internal solid infill": [
+              6008.0,
+              5953.447595197046,
+              365.19459944471265
+            ],
+            "Outer wall": [
+              10849.0,
+              5035.684432719013,
+              113.34391690580532
+            ],
+            "Overhang wall": [
+              3.0,
+              0.10683115402698837,
+              0.0
+            ],
+            "Sparse infill": [
+              1733.0,
+              819.1035485230655,
+              50.25478187833684
+            ]
+          },
+          "recovery_fan_percent": [
+            "70"
+          ],
+          "recovery_moves": 35954,
+          "recovery_speed_limit_mm_s": [
+            "15",
+            "15",
+            "15"
+          ],
+          "scope": "The complete centerline lies in a recent native-cooled external bridge or overhang footprint; internal bridges over sparse infill keep part cooling off, restore internal-bridge feed rates, and normalize extrusion to layer-height infill flow instead of applying external bridge_flow. External bridges retain native extrusion; motion coordinates are retained.",
+          "speed_limited_moves": 29023
+        }
+      ]
+    }
+  },
+  "tip_end": {
+    "already_cooled_commanded_motion_seconds": 68.43182132918788,
+    "archive_sha256": "cfae10e5a5d7a3e003006994e251e4e8bbe40fb9408dd7b4c6c2ebe2df8fb506",
+    "axis_plate": [
+      0.0,
+      0.7660444431189779,
+      -0.6427876096865395
+    ],
+    "cooled_commanded_motion_seconds": 252.87014507680556,
+    "cooled_moves": 19177,
+    "cooled_path_mm": 17399.316074965063,
+    "cooled_z_mm": [
+      107.48,
+      131.48
+    ],
+    "fan_commands_added": 869,
+    "fan_percent": 70.0,
+    "gcode_input_sha256": "36f0ecef41f965b04ca0b3a405ff7263dca375e5db1c1aac5e1e00873c341fac",
+    "gcode_sha256": "33a2c28b632a65f130e7972fd980d32080f15fd59ae7c49b82b19abebd5dd9e7",
+    "identify_id": 1902,
+    "origin_plate_mm": [
+      186.49975395202637,
+      178.8833570390829,
+      120.27872350012831
+    ],
+    "other_model_commanded_motion_seconds": 1885.7786897267958,
+    "purpose": "Part cooling on one stretch of one object's model paths.",
+    "scope": "Motion and extrusion words are retained; only part-fan commands are added.",
+    "span_mm": [
+      -1.0,
+      9.0
+    ]
+  },
+  "tip_end_splice": {
+    "from_layer_top_mm": 107.48,
+    "gcode_sha256": "522c161d837f093da1226b66b287cec51c72b964f8d831e01ca6658255df02b5",
+    "level_archive_sha256": "a2b9db0b146c2b1e7c91224b946a73e756000181a0442f41b1e2a27cdf9d2adf",
+    "plain_archive_sha256": "07f4c37a8a5909f0e09ae3b8509a3f38acb89837f4ad9e33a5210c356cbcd7b7",
+    "purpose": "The tip's layers from the lowest the tip-end cooling stage cools upward, from a second slice of the same plate.",
+    "tip_layers": 698,
+    "tip_layers_taken": 128
+  }
+}
