@@ -71,7 +71,7 @@ fn traces(circuit: &Circuit, source: &Path) -> Result<(Vec<Trace>, Vec<Obstacle>
         let Some(end) = rest.find("/>") else { break };
         let tag = &rest[..end];
         rest = &rest[end + 2..];
-        if ["pcbPath", "pcbComb", "pcbStraightLine"]
+        if ["pcbPath", "boardPath", "pcbStraightLine"]
             .iter()
             .any(|p| tag.contains(p))
         {

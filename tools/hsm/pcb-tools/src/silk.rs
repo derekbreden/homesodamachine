@@ -3,35 +3,45 @@ use crate::{
     circuit::{Circuit, Element, Point, SilkText},
     geometry::{self, Bounds, Segment, Shape},
 };
-use anyhow::{Context, Result, bail, ensure};
+use anyhow::{Context, Result, ensure};
 use serde::Deserialize;
-use std::{collections::BTreeMap, fs, path::Path};
+use std::{collections::BTreeMap, path::Path, process::Command};
 
 #[derive(Deserialize)]
-struct Glyph {
-    w: f64,
-    s: Vec<Vec<[f64; 2]>>,
+struct Line {
+    x1: f64,
+    y1: f64,
+    x2: f64,
+    y2: f64,
 }
-type Font = BTreeMap<String, Glyph>;
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct Font {
+    line_alphabet: BTreeMap<String, Vec<Line>>,
+    glyph_advance_ratio: BTreeMap<String, f64>,
+    glyph_width_ratio: f64,
+    letter_spacing_ratio: f64,
+    space_width_ratio: f64,
+    stroke_width_ratio: f64,
+}
+/// The stroke alphabet the installed Gerber writer draws silk text with: `@tscircuit/alphabet`,
+/// resolved from circuit-json-to-gerber's own package and read through its exports.
 fn font(root: &Path) -> Result<Font> {
-    let dir = root.join("hardware/pcb/pcba/node_modules/circuit-json-to-gerber/dist");
-    for entry in fs::read_dir(&dir)? {
-        let path = entry?.path();
-        if path.extension().is_none_or(|s| s != "js") {
-            continue;
-        }
-        let text = fs::read_to_string(path)?;
-        let Some(index) = text.find("const HERSHEY = {") else {
-            continue;
-        };
-        let rest = &text[index + "const HERSHEY = ".len()..];
-        let end = rest
-            .find("};")
-            .context("Gerber font literal is incomplete")?;
-        let literal = rest[..=end].replace("'\"':", "\"\\\"\":");
-        return Ok(serde_json::from_str(&literal)?);
-    }
-    bail!("could not find the HERSHEY font in circuit-json-to-gerber")
+    const READ: &str = "const a = require('node:module').createRequire(require.resolve('circuit-json-to-gerber'))('@tscircuit/alphabet'); \
+        process.stdout.write(JSON.stringify({ lineAlphabet: a.lineAlphabet, glyphAdvanceRatio: a.glyphAdvanceRatio, \
+        glyphWidthRatio: a.glyphWidthRatio, letterSpacingRatio: a.letterSpacingRatio, spaceWidthRatio: a.spaceWidthRatio, \
+        strokeWidthRatio: a.strokeWidthRatio }))";
+    let out = Command::new("bun")
+        .args(["-e", READ])
+        .current_dir(root.join("hardware/pcb/pcba"))
+        .output()
+        .context("could not run bun to read the Gerber font")?;
+    ensure!(
+        out.status.success(),
+        "could not read the Gerber font from circuit-json-to-gerber: {}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    Ok(serde_json::from_slice(&out.stdout)?)
 }
 struct Ink<'a> {
     text: &'a SilkText,
@@ -39,24 +49,26 @@ struct Ink<'a> {
     radius: f64,
     bounds: Bounds,
 }
+/// Lays out `text` as the writer's renderVectorText does: glyphs scaled by 0.7 of the size, each
+/// advancing by its alphabet ratio of the full size, rotated about the text box's centre and then
+/// mirrored for the bottom face.
 fn strokes<'a>(text: &'a SilkText, font: &Font, mirror: Option<bool>) -> Result<Ink<'a>> {
-    let fallback = font.get("?").context("Gerber font has no fallback glyph")?;
-    let space = font.get(" ").context("Gerber font has no space glyph")?;
-    let content = text.text.to_uppercase();
     let size = text.font_size * 0.7;
-    let spacing = size * 0.3;
-    let glyph = |c: char| font.get(&c.to_string()).unwrap_or(fallback);
-    let width = content
-        .chars()
-        .map(|c| {
-            if c == ' ' {
-                space.w * size + spacing
+    let spacing = text.font_size * font.letter_spacing_ratio;
+    let advance = |c: char| {
+        text.font_size
+            * if c == ' ' {
+                font.space_width_ratio
             } else {
-                glyph(c).w * size + spacing
+                font.glyph_advance_ratio
+                    .get(&c.to_string())
+                    .copied()
+                    .unwrap_or(font.glyph_width_ratio)
             }
-        })
-        .sum::<f64>()
-        - spacing;
+    };
+    let count = text.text.chars().count();
+    let width = text.text.chars().map(advance).sum::<f64>()
+        + count.saturating_sub(1) as f64 * spacing;
     let (mut x, mut y) = (text.anchor_position.x, text.anchor_position.y);
     match text.anchor_alignment.as_deref().unwrap_or("center") {
         "top_left" => {}
@@ -88,38 +100,25 @@ fn strokes<'a>(text: &'a SilkText, font: &Font, mirror: Option<bool>) -> Result<
     });
     let rotation = text.ccw_rotation.unwrap_or(0.0) * if mirror { -1.0 } else { 1.0 };
     let (sin, cos) = rotation.to_radians().sin_cos();
-    let transform = |mut px: f64, py: f64| {
-        if mirror {
-            px = 2.0 * cx - px;
-        }
+    let transform = |px: f64, py: f64| {
         let (dx, dy) = (px - cx, py - cy);
+        let rx = cx + dx * cos - dy * sin;
         Point {
-            x: cx + dx * cos - dy * sin,
+            x: if mirror { 2.0 * cx - rx } else { rx },
             y: cy + dx * sin + dy * cos,
         }
     };
     let mut segments = vec![];
-    for c in content.chars() {
-        if c == ' ' {
-            x += space.w * size + spacing;
-            continue;
+    for c in text.text.chars() {
+        for line in font.line_alphabet.get(&c.to_string()).into_iter().flatten() {
+            segments.push((
+                transform(x + line.x1 * size, y + line.y1 * size),
+                transform(x + line.x2 * size, y + line.y2 * size),
+            ));
         }
-        let glyph = glyph(c);
-        for stroke in &glyph.s {
-            let points = stroke
-                .iter()
-                .map(|[px, py]| transform(x + px * size, y + py * size))
-                .collect::<Vec<_>>();
-            for pair in points.windows(2) {
-                segments.push((pair[0], pair[1]));
-            }
-            if points.len() == 1 {
-                segments.push((points[0], points[0]));
-            }
-        }
-        x += glyph.w * size + spacing;
+        x += advance(c) + spacing;
     }
-    let radius = text.font_size / 16.0;
+    let radius = text.font_size * font.stroke_width_ratio / 2.0;
     let bounds = geometry::bounds(&segments, radius, text.anchor_position);
     Ok(Ink {
         text,
