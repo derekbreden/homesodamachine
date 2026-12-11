@@ -1,0 +1,56 @@
+{
+  "purpose": "Production print of current enclosure-front-bottom (HSM-0078, post-2527c01ec aft-handhold / floor-tongue redesign) on Mark2 bare Textured PEI Plate with monolithic PET-GF15 drainage basin (8 top shell layers / 1.92 mm solid skin), 100%-solid buttressed leak-stick piers, separate-object Full Coupon 8 heavy snap-off perimeter brim (10.0 x 3.08 mm collar, 2-layer discrete snap teeth), stock 265 C (L1) -> 280 C (L2+) PET-GF15 schedule, stock 0 C chamber, +0.04 mm Textured PEI Z trim (G29.1 Z0.02), and 25,482 normalized internal bridges.",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "printer_task_id": "1555732793",
+  "submitted_name": "2026-12-11-front-bottom-mark2-98a1a3c8-textured-pei.gcode.3mf",
+  "accepted_at": "2026-12-11T22:33:33+00:00",
+  "running_confirmed_at": "2026-12-11T22:34:15+00:00",
+  "previous_job_id": "1552729987",
+  "firmware_state_at_launch": "RUNNING",
+  "firmware_total_layers": 754,
+  "mc_remaining_time_min": 1548,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [
+    {
+      "attr": 83886592,
+      "code": 196618
+    }
+  ],
+  "ai_monitoring_full_throttle": true,
+  "launch_receipt": ".cache/printer-control/Mark2-1555732793-launch.json",
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "estimated_used_g": 748.05,
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "bed_type": "Textured PEI Plate",
+  "brim": "Separate-object Full Coupon 8 heavy snap-off perimeter brim (10.0 x 3.08 mm collar, 2-layer discrete snap teeth)",
+  "chamber_temperature_c": 0,
+  "emitted_temperatures_c": {
+    "layer_1": 265,
+    "layers_2_to_754": 280
+  },
+  "max_volumetric_speed_cap_mm3_s": 18,
+  "internal_bridges_normalized": 25482,
+  "requested_z_trim_mm": 0.04,
+  "emitted_z_trim_commands_mm": [
+    0.0,
+    0.02
+  ],
+  "minimum_bed_margin_mm": 41.903,
+  "support_summary": {
+    "bed_rooted_bodies": 3,
+    "model_rooted_bodies": 2,
+    "exterior_support_bodies": 0,
+    "brim_support_moves": 0
+  },
+  "project_print_archive_blob": "dc75193449e0648429496b42e08d613ffe629b6b",
+  "archive_print_archive_blob": "d5048c2f6966af4494c1473d643cf28d321928a5",
+  "archive_sha256": "fe621202d6ff691c3b7445793afe264b79730bfa9930f26390f0a3e764d15f93",
+  "gcode_sha256": "9a87421844be6452fa5839f251395ccb86ac97b5aa05e3228887c99958aa5cf9"
+}

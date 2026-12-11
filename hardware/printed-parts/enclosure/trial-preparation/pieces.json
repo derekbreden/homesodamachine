@@ -142,6 +142,14 @@
     "front-bottom": {
       "printer": "Mark1",
       "settings": {
+        "brim_type": {
+          "value": "no_brim",
+          "reason": "Replaced by the separate-object Full Coupon 8 heavy snap-off perimeter brim."
+        },
+        "brim_width": {
+          "value": "0",
+          "reason": "No slicer auto-brim outside the Full Coupon 8 heavy snap-off perimeter brim."
+        },
         "support_type": {
           "value": "tree(auto)",
           "reason": "Rail cavities retain the locally rooted trees Derek reports are easy to remove."
@@ -178,7 +186,26 @@
       "parts": [
         {
           "stl": "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl",
-          "regions": "front-bottom"
+          "regions": "front-bottom",
+          "features": [
+            {
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "width_mm": 10.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 3.08,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 40.0,
+              "corner_keep_mm": 20.0,
+              "reason": "Separate-object two-layer (0.44 mm) discrete snap-teeth heavy perimeter brim (Full Coupon 8, proven on foam-cap-lid-top C043, collet-press C055, foam-shell C056, and back-bottom job 1546664454) anchoring front-bottom's entire floor footprint — including the sharp 90-degree Y-seam floor-tongue step corners — on bare Textured PEI without floor-peel tearing."
+            }
+          ]
         }
       ]
     },

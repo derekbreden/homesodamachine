@@ -29,8 +29,8 @@
     "scope": "machine",
     "material": "HSM-0078",
     "filament": "PET-GF",
-    "detail": "Mark1 \u00b7 PET-GF \u00b7 monolithic front-bay drainage basin with thickened 1.92 mm top shell and 100%-solid buttressed leak-stick piers",
-    "download": "/print-archive/0c41881f5c5f8d67332f8a483a1a1a7347280e54/enclosure-front-bottom.3mf",
+    "detail": "Mark2 · PET-GF · monolithic front-bay drainage basin with thickened 1.92 mm top shell, 100%-solid buttressed leak-stick piers, and separate-object Full Coupon 8 heavy snap-off perimeter brim",
+    "download": "/print-archive/dc75193449e0648429496b42e08d613ffe629b6b/enclosure-front-bottom.3mf",
     "thumbnail": "/parts/plates/front-bottom.webp",
     "href": "/parts#material:HSM-0078?view=print",
     "parts": [

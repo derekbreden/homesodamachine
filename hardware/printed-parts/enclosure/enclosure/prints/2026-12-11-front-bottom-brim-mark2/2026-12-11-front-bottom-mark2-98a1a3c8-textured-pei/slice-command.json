@@ -1,0 +1,14 @@
+[
+  "/Applications/BambuStudio.app/Contents/MacOS/BambuStudio",
+  "--slice",
+  "0",
+  "--arrange",
+  "0",
+  "--orient",
+  "0",
+  "--outputdir",
+  "/Users/derekbredensteiner/Developer/homesodamachine/.cache/prints/trial/2026-12-11-front-bottom-mark2-98a1a3c8-textured-pei/native",
+  "--export-3mf",
+  "2026-12-11-front-bottom-mark2-98a1a3c8-textured-pei.gcode.3mf",
+  "/Users/derekbredensteiner/Developer/homesodamachine/.cache/prints/trial/2026-12-11-front-bottom-mark2-98a1a3c8-textured-pei/native/2026-12-11-front-bottom-mark2-98a1a3c8-textured-pei.cli.3mf"
+]
