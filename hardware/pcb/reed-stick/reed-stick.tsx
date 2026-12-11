@@ -32,7 +32,7 @@
  *     pinout [1:GND, 2:R4, 3:R3, 4:R2, 5:R1] mates uncrossed to both J6 and J7.
  */
 import { Reed59170, JstXh5Ra } from "./parts"
-import { frame, route } from "../pcba/routing"
+import { frame, route, boardPath, pathAnchor } from "../pcba/routing"
 import { boardVersionParts } from "../pcba/board-version"
 import type { AmpacityRule } from "../pcba/ampacity-audit"
 
@@ -46,6 +46,7 @@ const S4El = <Reed59170 name="S4" x={0} y={81.0} rot={90} />
 const J1El = <JstXh5Ra name="J1" x={0} y={44.0} rot={180} />
 
 const S1f = frame(S1El)
+pathAnchor(S1El)
 const S2f = frame(S2El)
 const S3f = frame(S3El)
 const S4f = frame(S4El)
@@ -75,7 +76,7 @@ export default () => (
     minViaHoleDiameter="0.3mm"
     minViaPadDiameter="0.6mm"
     pcbStyle={{ silkscreenFontSize: "0.9mm", viaPadDiameter: "0.6mm", viaHoleDiameter: "0.3mm" }}
-    autorouter={{ traceClearance: 0.25, viaMode: "through-hole", viaInPad: false, viaRingKeepout: false }}
+    routingDisabled
   >
     {/* Four overmolded 10–15 AT SMD reed switches on the float rod axis (54 mm pitch). */}
     {S1El}
@@ -104,29 +105,25 @@ export default () => (
       from="S1.pin2"
       to="J1.R1"
       thickness="0.35mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route("S1.pin2", { col: J1f.pin("R1").x }, "J1.R1")}
+      {...boardPath(route("S1.pin2", { col: J1f.pin("R1").x }, "J1.R1"))}
     />
     <trace
       from="S2.pin2"
       to="J1.R2"
       thickness="0.35mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route("S2.pin2", { col: J1f.pin("R2").x }, "J1.R2")}
+      {...boardPath(route("S2.pin2", { col: J1f.pin("R2").x }, "J1.R2"))}
     />
     <trace
       from="S3.pin2"
       to="J1.R3"
       thickness="0.35mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route("S3.pin2", "J1.R3")}
+      {...boardPath(route("S3.pin2", "J1.R3"))}
     />
     <trace
       from="S4.pin1"
       to="J1.R4"
       thickness="0.35mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route("S4.pin1", { col: J1f.pin("R4").x }, "J1.R4")}
+      {...boardPath(route("S4.pin1", { col: J1f.pin("R4").x }, "J1.R4"))}
     />
 
     {/* Ground network — top GND pour plus explicit bottom-layer GND spines stitched with
@@ -146,15 +143,13 @@ export default () => (
       from="J1.SH1"
       to="J1.SH2"
       thickness="0.8mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route("J1.SH1", { row: 50.8 }, { via: "bottom" }, { col: J1f.pin("SH2").x }, { via: "top" }, "J1.SH2")}
+      {...boardPath(route("J1.SH1", { row: 50.8 }, { via: "bottom" }, { col: J1f.pin("SH2").x }, { via: "top" }, "J1.SH2"))}
     />
     <trace
       from="J1.SH1"
       to="S1.pin1"
       thickness="0.8mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route(
+      {...boardPath(route(
         "J1.SH1",
         { row: 52.8 },
         { via: "bottom" },
@@ -164,14 +159,13 @@ export default () => (
         { row: S1f.pin("pin1").y },
         { via: "top" },
         "S1.pin1",
-      )}
+      ))}
     />
     <trace
       from="J1.GND"
       to="S4.pin2"
       thickness="0.8mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route(
+      {...boardPath(route(
         "J1.GND",
         { col: 6.8 },
         { via: "bottom" },
@@ -180,14 +174,13 @@ export default () => (
         { row: S4f.pin("pin2").y },
         { via: "top" },
         "S4.pin2",
-      )}
+      ))}
     />
     <trace
       from="J1.GND"
       to="S3.pin1"
       thickness="0.8mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route(
+      {...boardPath(route(
         "J1.GND",
         { row: 38.0 },
         { col: 6.8 },
@@ -196,14 +189,13 @@ export default () => (
         { col: 3.2 },
         { via: "top" },
         "S3.pin1",
-      )}
+      ))}
     />
     <trace
       from="S3.pin1"
       to="S2.pin1"
       thickness="0.8mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route(
+      {...boardPath(route(
         "S3.pin1",
         { col: 5.0 },
         { via: "bottom" },
@@ -212,14 +204,13 @@ export default () => (
         { col: 3.2 },
         { via: "top" },
         "S2.pin1",
-      )}
+      ))}
     />
     <trace
       from="S2.pin1"
       to="S1.pin1"
       thickness="0.8mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route(
+      {...boardPath(route(
         "S2.pin1",
         { col: 5.0 },
         { via: "bottom" },
@@ -229,7 +220,7 @@ export default () => (
         { row: S1f.pin("pin1").y },
         { via: "top" },
         "S1.pin1",
-      )}
+      ))}
     />
 
     {/* Top-layer GND copper pour (same layer as all SMD pads → zero auto-stitched via-in-pad). */}

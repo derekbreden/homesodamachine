@@ -46,7 +46,7 @@ import {
   Res220,
   Cap100n,
 } from "./parts"
-import { frame, route, type PathPt, type Layer } from "../pcba/routing"
+import { frame, route, boardPath, pathAnchor, type PathPt, type Layer } from "../pcba/routing"
 import { boardVersionParts } from "../pcba/board-version"
 import type { AmpacityRule } from "../pcba/ampacity-audit"
 import type { DecouplingRule } from "../pcba/cap-audit"
@@ -63,6 +63,7 @@ const via = (x: number, y: number, toLayer: Layer): PathPt[] => [
 
 // Placed components — every element owns its coordinates; routing reads pads via frame().
 const U1El = <Ic74Hc132 name="U1" x={0.5} y={13.5} rot={0} labelDx={-6.4} labelDy={0.4} />
+pathAnchor(U1El)
 const J1El = <JstXh4Ra name="J1" x={17.5} y={21.0} rot={180} />
 
 const R1El = <Res300k name="R1" x={-1.8} y={6.6} rot={0} labelDx={0} labelDy={-1.55} />
@@ -147,7 +148,7 @@ export default () => (
     minViaHoleDiameter="0.3mm"
     minViaPadDiameter="0.6mm"
     pcbStyle={{ silkscreenFontSize: "0.85mm", viaPadDiameter: "0.6mm", viaHoleDiameter: "0.3mm" }}
-    autorouter={{ traceClearance: 0.25, viaMode: "through-hole", viaInPad: false, viaRingKeepout: false }}
+    routingDisabled
   >
     {/* Active silicon, ESD clamps, passives, and 4-pin RA SMD JST-XH wafer. */}
     {U1El}
@@ -185,8 +186,7 @@ export default () => (
       from="R1.pin1"
       to="U1.pin2"
       thickness="0.45mm"
-      pcbPathRelativeTo="board"
-      pcbPath={[
+      {...boardPath([
         "R1.pin1",
         pt(-6.4, R1f.pin("pin1").y),
         pt(-6.4, -18.18),
@@ -200,7 +200,7 @@ export default () => (
         pt(-6.4, 8.9),
         pt(U1f.pin("pin2").x, 8.9),
         "U1.pin2",
-      ]}
+      ])}
     />
 
     {/* C_ref driven comb: R2.pin1 → top 4-finger comb → tented via (-4.8, -13.0) →
@@ -210,8 +210,7 @@ export default () => (
       from="R2.pin1"
       to="U1.pin5"
       thickness="0.45mm"
-      pcbPathRelativeTo="board"
-      pcbPath={[
+      {...boardPath([
         "R2.pin1",
         pt(R2f.pin("pin1").x, 1.2),
         pt(DRIVEN_SPINE_X, 1.2),
@@ -226,7 +225,7 @@ export default () => (
         pt(R2f.pin("pin1").x, 8.9),
         pt(U1f.pin("pin5").x, 8.9),
         "U1.pin5",
-      ]}
+      ])}
     />
 
     {/* Interleaved GND fingers for BOTH C_ref and C_sense on top + bottom layers,
@@ -235,8 +234,7 @@ export default () => (
       from="U1.pin7"
       to="D2.pin2"
       thickness="0.45mm"
-      pcbPathRelativeTo="board"
-      pcbPath={[
+      {...boardPath([
         "U1.pin7",
         pt(GND_SPINE_X, U1f.pin("pin7").y),
         pt(GND_SPINE_X, 0.4),
@@ -255,7 +253,7 @@ export default () => (
         pt(9.8, 12.2),
         pt(D2f.pin("pin2").x, 12.2),
         "D2.pin2",
-      ]}
+      ])}
     />
 
     {/* ── 2. OSCILLATOR FEEDBACK & COMBINER LOGIC (100% HAND-ROUTED) ── */}
@@ -265,16 +263,14 @@ export default () => (
       from="U1.pin3"
       to="R1.pin2"
       thickness="0.3mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route("U1.pin3", { row: 8.1 }, { col: R1f.pin("pin2").x }, "R1.pin2")}
+      {...boardPath(route("U1.pin3", { row: 8.1 }, { col: R1f.pin("pin2").x }, "R1.pin2"))}
     />
     {/* U1A output → combiner U1D input 4A (pin12): straight vertical hop under U1 body */}
     <trace
       from="U1.pin3"
       to="U1.pin12"
       thickness="0.3mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route("U1.pin3", "U1.pin12")}
+      {...boardPath(route("U1.pin3", "U1.pin12"))}
     />
 
     {/* U1B (C_ref oscillator) feedback: U1.pin6 (2Y) → R2.pin2 */}
@@ -282,16 +278,14 @@ export default () => (
       from="U1.pin6"
       to="R2.pin2"
       thickness="0.3mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route("U1.pin6", { row: 8.1 }, { col: R2f.pin("pin2").x }, "R2.pin2")}
+      {...boardPath(route("U1.pin6", { row: 8.1 }, { col: R2f.pin("pin2").x }, "R2.pin2"))}
     />
     {/* U1B output (pin6) → combiner U1D input 4B (pin13) via bottom under U1 body */}
     <trace
       from="U1.pin6"
       to="U1.pin13"
       thickness="0.3mm"
-      pcbPathRelativeTo="board"
-      pcbPath={[
+      {...boardPath([
         "U1.pin6",
         pt(U1f.pin("pin6").x, 12.6),
         ...via(U1f.pin("pin6").x, 12.6, "bottom"),
@@ -299,7 +293,7 @@ export default () => (
         pt(U1f.pin("pin13").x, 14.3),
         ...via(U1f.pin("pin13").x, 14.3, "top"),
         "U1.pin13",
-      ]}
+      ])}
     />
 
     {/* U1C (SEL inverter) output 3Y (pin8) → U1B enable 2A (pin4) cleanly inside U1 */}
@@ -307,13 +301,12 @@ export default () => (
       from="U1.pin8"
       to="U1.pin4"
       thickness="0.3mm"
-      pcbPathRelativeTo="board"
-      pcbPath={[
+      {...boardPath([
         "U1.pin8",
         pt(U1f.pin("pin8").x, 13.8),
         pt(U1f.pin("pin4").x, 13.8),
         "U1.pin4",
-      ]}
+      ])}
     />
 
     {/* ── 3. SEL (J4.IO23) INPUT, ESD CLAMP, SERIES 220 Ω, PULL-DOWN & GATING ── */}
@@ -322,15 +315,13 @@ export default () => (
       from="J1.SEL"
       to="D1.pin1"
       thickness="0.35mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route("J1.SEL", { row: 14.6 }, { col: D1f.pin("pin1").x }, "D1.pin1")}
+      {...boardPath(route("J1.SEL", { row: 14.6 }, { col: D1f.pin("pin1").x }, "D1.pin1"))}
     />
     <trace
       from="J1.SEL"
       to="R5.pin2"
       thickness="0.35mm"
-      pcbPathRelativeTo="board"
-      pcbPath={[
+      {...boardPath([
         "J1.SEL",
         pt(J1f.pin("SEL").x, 14.6),
         ...via(J1f.pin("SEL").x, 14.6, "bottom"),
@@ -339,45 +330,41 @@ export default () => (
         pt(8.6, R5f.pin("pin2").y),
         ...via(8.6, R5f.pin("pin2").y, "top"),
         "R5.pin2",
-      ]}
+      ])}
     />
     <trace
       from="R5.pin1"
       to="U1.pin9"
       thickness="0.3mm"
-      pcbPathRelativeTo="board"
-      pcbPath={[
+      {...boardPath([
         "R5.pin1",
         pt(R5f.pin("pin1").x, 18.2),
         pt(U1f.pin("pin9").x, 18.2),
         "U1.pin9",
-      ]}
+      ])}
     />
     <trace
       from="U1.pin9"
       to="U1.pin10"
       thickness="0.3mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route("U1.pin9", { row: 18.2 }, { col: U1f.pin("pin10").x }, "U1.pin10")}
+      {...boardPath(route("U1.pin9", { row: 18.2 }, { col: U1f.pin("pin10").x }, "U1.pin10"))}
     />
     <trace
       from="U1.pin10"
       to="R4.pin1"
       thickness="0.3mm"
-      pcbPathRelativeTo="board"
-      pcbPath={[
+      {...boardPath([
         "U1.pin10",
         pt(U1f.pin("pin10").x, 18.2),
         pt(R4f.pin("pin1").x, 18.2),
         "R4.pin1",
-      ]}
+      ])}
     />
     <trace
       from="U1.pin10"
       to="U1.pin1"
       thickness="0.3mm"
-      pcbPathRelativeTo="board"
-      pcbPath={[
+      {...boardPath([
         "U1.pin10",
         pt(U1f.pin("pin10").x, 18.2),
         ...via(U1f.pin("pin10").x, 18.2, "bottom"),
@@ -385,7 +372,7 @@ export default () => (
         pt(-5.2, 10.8),
         ...via(-5.2, 10.8, "top"),
         "U1.pin1",
-      ]}
+      ])}
     />
 
     {/* ── 4. FREQ (J4.IO27) COMBINER OUTPUT, SERIES 220 Ω & ESD CLAMP ── */}
@@ -394,28 +381,25 @@ export default () => (
       from="U1.pin11"
       to="R3.pin1"
       thickness="0.3mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route("U1.pin11", { row: 22.2 }, "R3.pin1")}
+      {...boardPath(route("U1.pin11", { row: 22.2 }, "R3.pin1"))}
     />
     <trace
       from="R3.pin2"
       to="J1.FREQ"
       thickness="0.35mm"
-      pcbPathRelativeTo="board"
-      pcbPath={[
+      {...boardPath([
         "R3.pin2",
         pt(10.4, R3f.pin("pin2").y),
         pt(10.4, 15.0),
         pt(J1f.pin("FREQ").x, 15.0),
         "J1.FREQ",
-      ]}
+      ])}
     />
     <trace
       from="J1.FREQ"
       to="D2.pin1"
       thickness="0.35mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route("J1.FREQ", { row: 14.6 }, { col: D2f.pin("pin1").x }, "D2.pin1")}
+      {...boardPath(route("J1.FREQ", { row: 14.6 }, { col: D2f.pin("pin1").x }, "D2.pin1"))}
     />
 
     {/* ── 5. 3.3 V SUPPLY FILTER (J1.V3V3 → R6 220 Ω → C1 100 nF → U1.VCC) ── */}
@@ -424,8 +408,7 @@ export default () => (
       from="J1.V3V3"
       to="R6.pin2"
       thickness="0.4mm"
-      pcbPathRelativeTo="board"
-      pcbPath={[
+      {...boardPath([
         "J1.V3V3",
         pt(J1f.pin("V3V3").x, 14.5),
         ...via(J1f.pin("V3V3").x, 14.5, "bottom"),
@@ -434,28 +417,26 @@ export default () => (
         pt(8.6, R6f.pin("pin2").y),
         ...via(8.6, R6f.pin("pin2").y, "top"),
         "R6.pin2",
-      ]}
+      ])}
     />
     <trace
       from="R6.pin1"
       to="C1.pin1"
       thickness="0.4mm"
-      pcbPathRelativeTo="board"
-      pcbPath={[
+      {...boardPath([
         "R6.pin1",
         pt(R6f.pin("pin1").x, 26.2),
         pt(-4.6, 26.2),
         pt(-4.6, 22.6),
         pt(C1f.pin("pin1").x, 22.6),
         "C1.pin1",
-      ]}
+      ])}
     />
     <trace
       from="C1.pin1"
       to="U1.pin14"
       thickness="0.4mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route("C1.pin1", { row: 18.0 }, { col: U1f.pin("pin14").x }, "U1.pin14")}
+      {...boardPath(route("C1.pin1", { row: 18.0 }, { col: U1f.pin("pin14").x }, "U1.pin14"))}
     />
 
     {/* ── 6. GROUND NETWORK & J1 MECHANICAL ANCHOR STITCHING (ZERO VIA-IN-PAD) ── */}
@@ -474,43 +455,38 @@ export default () => (
       from="J1.SH1"
       to="J1.SH2"
       thickness="0.7mm"
-      pcbPathRelativeTo="board"
-      pcbPath={[
+      {...boardPath([
         "J1.SH1",
         pt(24.23, 27.1),
         ...via(24.23, 27.1, "bottom"),
         pt(10.77, 27.1),
         ...via(10.77, 27.1, "top"),
         "J1.SH2",
-      ]}
+      ])}
     />
     <trace
       from="J1.GND"
       to="J1.SH1"
       thickness="0.7mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route("J1.GND", { col: 24.23 }, "J1.SH1")}
+      {...boardPath(route("J1.GND", { col: 24.23 }, "J1.SH1"))}
     />
     <trace
       from="J1.GND"
       to="D1.pin2"
       thickness="0.5mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route("J1.GND", { row: 13.4 }, "D1.pin2")}
+      {...boardPath(route("J1.GND", { row: 13.4 }, "D1.pin2"))}
     />
     <trace
       from="D1.pin2"
       to="D2.pin2"
       thickness="0.5mm"
-      pcbPathRelativeTo="board"
-      pcbPath={route("D1.pin2", { row: 12.2 }, { col: D2f.pin("pin2").x }, "D2.pin2")}
+      {...boardPath(route("D1.pin2", { row: 12.2 }, { col: D2f.pin("pin2").x }, "D2.pin2"))}
     />
     <trace
       from="C1.pin2"
       to="R4.pin2"
       thickness="0.45mm"
-      pcbPathRelativeTo="board"
-      pcbPath={[
+      {...boardPath([
         "C1.pin2",
         pt(-1.3, 20.2),
         ...via(-1.3, 20.2, "bottom"),
@@ -518,7 +494,7 @@ export default () => (
         pt(1.35, R4f.pin("pin2").y),
         ...via(1.35, R4f.pin("pin2").y, "top"),
         "R4.pin2",
-      ]}
+      ])}
     />
 
     {/* Top-layer upper-zone GND pour ONLY (y >= +19.0 on left, y >= +12.0 on connector tab):

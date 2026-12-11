@@ -107,7 +107,7 @@ const WATER_PATH = `
 // ── The solder-paste gap ─────────────────────────────────────────────────────
 // Jun 21 – Jul 18. 148 of 330 top-side SMD lead pads with no paste aperture,
 // read from `hardware/snapshots/pcba-audit-2026-07-13.md` — the audit that found
-// it. The `circuit-json-to-gerber` fork closed it behind a `paste-coverage`
+// it. Every part pad now carries paste, held by the board's `paste-coverage`
 // gate, so the count against today's tree is zero.
 //
 // 330 surface-mount lead pads, 30 across. A filled square has a paste opening;

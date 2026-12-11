@@ -88,7 +88,7 @@ async function loadBoardTables(file: string): Promise<{ decoupling: DecouplingRu
   }
 }
 
-function distill(circuit: any[], decoupling: DecouplingRule[] = [], ampacityRules: AmpacityRule[] = [], deferred: { from: string; to: string }[] = [], authored: { from: string; to: string | null; kind: "path" | "comb" }[] = []): PicksFile {
+function distill(circuit: any[], decoupling: DecouplingRule[] = [], ampacityRules: AmpacityRule[] = [], deferred: { from: string; to: string }[] = [], authored: { from: string; to: string | null }[] = []): PicksFile {
   const compName: Record<string, string> = {}
   const srcPort: Record<string, any> = {}
   const pcbPort: Record<string, any> = {}
@@ -166,13 +166,13 @@ function distill(circuit: any[], decoupling: DecouplingRule[] = [], ampacityRule
     })
   }
 
-  // Vias are points; their net comes from the trace they belong to.
+  // Vias are points; a hand-path via takes its trace's net, a plane stitch its own.
   const vias: Via[] = []
   for (const e of circuit) {
     if (e.type !== "pcb_via") continue
     vias.push({
       x: round(e.x), y: round(e.y),
-      net: traceNetByPcbId[e.pcb_trace_id] ?? null,
+      net: traceNetByPcbId[e.pcb_trace_id] ?? netByKey[e.subcircuit_connectivity_map_key] ?? null,
       fromLayer: e.from_layer ?? null,
       toLayer: e.to_layer ?? null,
       outer: e.outer_diameter ?? null,
@@ -255,23 +255,20 @@ function deferredTracesFromSource(src: string): { from: string; to: string }[] {
   return out
 }
 
-// Live <trace> elements carrying a manual routing prop are AUTHORED by hand — the circuit-json has
-// no manual flag, so authorship survives only in the source. `kind` splits the two authoring styles
-// (both weight 1 in the score — interchangeable forms of deliberate routing): `path` (pcbPath /
-// pcbStraightLine — explicit waypoints) vs `comb` (pcbComb — a nesting bundle strategy).
-// A pcbFan-style trace has a literal `from` but a dynamic `to={…}` (a .map), so `to` is null and the
-// scorecard matches it by `from` pin. Comment spans are stripped first so an evicted/deferred trace
-// never counts. Matched to rendered connections in scorecard.ts via source_trace.display_name.
-function authoredTracesFromSource(src: string): { from: string; to: string | null; kind: "path" | "comb" }[] {
+// Live <trace> elements carrying a hand path are AUTHORED by hand — the circuit-json has no manual
+// flag, so authorship survives only in the source. A trace whose `to` is computed (`to={…}`, a .map)
+// has `to` null, and the scorecard matches it by `from` pin. Comment spans are stripped first so an
+// evicted/deferred trace never counts. Matched to rendered connections in scorecard.ts via
+// source_trace.display_name.
+function authoredTracesFromSource(src: string): { from: string; to: string | null }[] {
   const live = src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "")
-  const out: { from: string; to: string | null; kind: "path" | "comb" }[] = []
+  const out: { from: string; to: string | null }[] = []
   for (const tag of live.matchAll(/<trace\b[\s\S]*?\/>/g)) {
     const t = tag[0]
-    const kind = /\bpcbComb\b/.test(t) ? "comb" : /\b(?:pcbPath|pcbStraightLine)\b/.test(t) ? "path" : null
-    if (!kind) continue
+    if (!/\b(?:pcbPath|boardPath|pcbStraightLine)\b/.test(t)) continue
     const from = t.match(/\bfrom="([^"]*)"/)?.[1]
     const to = t.match(/\bto="([^"]*)"/)?.[1] ?? null
-    if (from) out.push({ from, to, kind })
+    if (from) out.push({ from, to })
   }
   return out
 }
@@ -319,7 +316,7 @@ function fabStats(circuit: any[]): FabStats {
   }
 }
 
-// Regenerate F_Paste with the board's gerber converter and check each top-side SMD pad has a paste
+// Regenerate F_Paste with the board's gerber converter and check each top-side SMD lead has a paste
 // flash inside its copper. A pad with none is placed on bare solder mask and reflows dry. Uses the
 // same converter that writes the fab set, so the gate measures the stencil the fab actually cuts.
 function auditPasteCoverage(circuit: any[], identify: (id: string | undefined) => PadIdentity): { topPads: number; uncovered: string[] } {
@@ -332,7 +329,8 @@ function auditPasteCoverage(circuit: any[], identify: (id: string | undefined) =
   const uncovered: string[] = []
   let topPads = 0
   for (const e of circuit) {
-    if (e.type !== "pcb_smtpad" || e.layer !== "top") continue
+    // A fiducial is a bare-copper vision target with no port, and takes no paste.
+    if (e.type !== "pcb_smtpad" || e.layer !== "top" || !e.pcb_port_id) continue
     topPads++
     const bb = padAABB(e)
     if (!flashes.some((f) => f.x >= bb.minX && f.x <= bb.maxX && f.y >= bb.minY && f.y <= bb.maxY)) {

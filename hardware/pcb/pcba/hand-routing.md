@@ -1,10 +1,8 @@
 # Hand-routing manual traces (`pcbPath`)
 
 Every signal on this board is hand-authored copper — a `pcbPath` (`pcbStraightLine` for a bare
-pad-to-pad tie; `pcbComb` for a pin-line bundle, see [`FORKS.md`](FORKS.md)) — laid before the
-router and excluded from it, so the result is fixed and deterministic. This doc is about *placing
-that copper correctly*. (The `pcbRouteHints` prop is inert here — it reaches only tscircuit's
-opt-in sequential router, not the capacity router — so never reach for it.)
+pad-to-pad tie) — and the board turns the autorouter off (`routingDisabled`), so the result is
+fixed and deterministic. This doc is about *placing that copper correctly*.
 
 ## Routing principles — the bar this board is held to
 
@@ -54,22 +52,24 @@ derives from the pad (or corridor) that shapes it. The path rides any move of it
 as a group.
 
 ```tsx
-<trace from="U14.pin1" to="J14.pin10" pcbPathRelativeTo="board" pcbPath={route(
+<trace from="U14.pin1" to="J14.pin10" {...boardPath(route(
     "U14.pin1",
     U14f.row("pin1", 0.8),     // U14 sits at rot 270, so a local row lands board-east of pin1
     U14f.col("pin1", 2.45),    // a local col lands board-south, down past the body
     J14f.row("pin10", 1.08),   // up into pin10
     "J14.pin10",
-)} />
+))} />
 ```
 
-With no constraints, `route("R7.pin1", "C12.pin1")` is the straight pad-to-pad tie. The
-`pcbPathRelativeTo="board"` on the trace makes the numeric points board coordinates — exactly
-what the viewer and [`hsm-pcb plot-region`](../../../tools/hsm/pcb-tools/src/routing.rs) read. Every via is one full-stack
-through-hole **drill** (JLCPCB drills no blind/buried); the copper may enter and leave it on
-any layer — `route` stays on top, `routeBottom` pairs top pads through the bottom, and
-`routeInner` drops onto a plane layer (the barrel record spans the whole column, so pours
-antipad it on every plane it crosses).
+With no constraints, `route("R7.pin1", "C12.pin1")` is the straight pad-to-pad tie. The helpers
+work in board coordinates — exactly what the viewer and
+[`hsm-pcb plot-region`](../../../tools/hsm/pcb-tools/src/routing.rs) read — and `boardPath` hands
+the path to tscircuit, which reads numeric points in the frame of an anchor part's port: each board
+names that part once with `pathAnchor(el)`, and `boardPath` restates the points in its frame. Every
+via is one full-stack through-hole **drill** (JLCPCB drills no blind/buried); the copper may enter
+and leave it on any layer — `route` stays on top, `routeBottom` pairs top pads through the bottom,
+and `routeInner` drops onto a plane layer (render-board.ts restates its barrel as the whole column
+and clears it from every plane it crosses).
 
 `frame(el)` supplies the pads: centre, rotation, and pad geometry all derive from the placed
 element and its imported footprint, so the placement is the single source of truth. `.pin(p)` is
@@ -91,7 +91,7 @@ and the bottom corridor is clear; its lanes are board-absolute `{ row }`/`{ col 
 board-fixed obstacles (plated holes, stitch vias).
 
 **Pad shadows are walls on every layer.** A pad's footprint is reserved through the ENTIRE stack —
-the plane stitcher lands a via-in-pad on every poured-net pad, and pad-via-to-pad-via is how any
+plane-stitch.tsx lands a via-in-pad on every poured-net pad, and pad-via-to-pad-via is how any
 signal pad gets to the bottom — so a bottom (or inner) lane never crosses under a foreign pad's
 outline. A lane through a pad row spends every crossed pad's via column and walls those pins off
 the bottom for good. The `pad-shadow` rows in `errors` gate this ([`clearance.ts`](clearance.ts));

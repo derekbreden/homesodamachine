@@ -15,16 +15,14 @@
  * The split is by AUTHORSHIP, counted per rendered CONNECTION (a source_trace), not by geometry — the
  * circuit-json has no manual flag, so a clean-looking shape can't be trusted (the autorouter routes
  * most short nets clean by accident, and crediting that would count its work as progress toward
- * removing it). Authorship comes from source: a <trace> carrying pcbPath / pcbStraightLine (`path`)
- * or pcbComb (`comb`) is hand-authored (`authored`), matched to connections via source_trace.
+ * removing it). Authorship comes from source: a <trace> carrying a hand path (pcbPath, boardPath or
+ * pcbStraightLine) is hand-authored (`authored`), matched to connections via source_trace.
  * display_name. Connections to a net ("X to net.Y") are plane stitches — outside the routing universe.
  *
- *   score = 100·(pcbPath + pcbComb) / (pcbPath + pcbComb + deferred + auto)
+ *   score = 100·pcbPath / (pcbPath + deferred + auto)
  *
- * pcbComb counts full: a comb is deliberate hand-authored routing, same as an explicit path — the
- * two are interchangeable forms (use whichever reads nicer / packs denser). deferred (commented
- * out) and auto (still autorouted) are the work left. Canonical prose for these requirements —
- * the why behind each — is in requirements.md.
+ * deferred (commented out) and auto (still autorouted) are the work left. Canonical prose for these
+ * requirements — the why behind each — is in requirements.md.
  */
 import type { FootprintAudit } from "./footprint-audit"
 import type { ImportProvenanceAudit } from "./import-provenance-audit"
@@ -51,18 +49,17 @@ export type Scorecard = {
   gatesPass: boolean      // every gate check passes → fab-ready on the hard rules
   // The manual-routing conversion, counted by rendered connection (not net). The score is the
   // headline: done + half-done over everything still to do. See the `score` formula below.
-  pcbPath: number         // explicit-path traces (pcbPath / pcbStraightLine) — done, weight 1.0
-  pcbComb: number         // comb-strategy traces (pcbComb) — done, weight 1.0 (a comb is hand routing too)
+  pcbPath: number         // hand-path traces (pcbPath / boardPath / pcbStraightLine) — done
   deferred: number        // connections commented out of source — routing work set aside
   auto: number            // live signal connections still on the autorouter — the work remaining
-  score: number           // 100·(pcbPath + pcbComb) / (pcbPath + pcbComb + deferred + auto), 0..100
+  score: number           // 100·pcbPath / (pcbPath + deferred + auto), 0..100
 }
 
 /** Everything the scorecard reads. The gate inputs are what pick-data already computed; the goal
  *  metrics are derived here from the raw circuit + the hand-authored connections read from source. */
 export type ScorecardInput = {
   circuit: any[]
-  authored: { from: string; to: string | null; kind: "path" | "comb" }[]  // hand-authored <trace>s (to=null: dynamic pcbFan)
+  authored: { from: string; to: string | null }[]  // hand-authored <trace>s (to=null: a computed `to`)
   deferred: { from: string; to: string }[]  // connections commented out of source (deferred work)
   floor: number | null
   clearanceErrors: { kind: string; text: string }[]  // clearance.ts DRC findings (overlap/courtyard/sliver/shadow/antenna-keepout)
@@ -95,20 +92,20 @@ export function buildScorecard(inp: ScorecardInput): Scorecard {
 
   // ── Manual-routing conversion (the goal) — counted per rendered signal CONNECTION, by authorship ──
   // The circuit-json has no manual flag, so authorship is read from source: each hand-authored <trace>
-  // (`authored`, split into `path`/`comb`) and each rendered source_trace's endpoints (its
-  // display_name, "<from> to <to>") normalise to an unordered pin-pair key and match. A pcbFan trace
-  // has a dynamic `to`, so it's keyed by its `from` pin instead. Connections to a net (a plane stitch,
+  // (`authored`) and each rendered source_trace's endpoints (its display_name, "<from> to <to>")
+  // normalise to an unordered pin-pair key and match. A trace with a computed `to` is keyed by its
+  // `from` pin instead. Connections to a net (a plane stitch,
   // "X to net.Y") are outside the routing universe — planes carry power/ground, not signals.
   const norm = (s: string) => s.replace(/[\s.>]/g, "")
   const connKey = (a: string, b: string) => [norm(a), norm(b)].sort().join("|")
   const isNet = (s: string) => s.trim().startsWith("net.")
-  const pathKeys = new Set<string>(), combKeys = new Set<string>(), pathFromPins = new Set<string>()
+  const pathKeys = new Set<string>(), pathFromPins = new Set<string>()
   for (const a of inp.authored) {
-    if (a.to == null) { if (a.kind === "path") pathFromPins.add(norm(a.from)); continue }
-    ;(a.kind === "comb" ? combKeys : pathKeys).add(connKey(a.from, a.to))
+    if (a.to == null) pathFromPins.add(norm(a.from))
+    else pathKeys.add(connKey(a.from, a.to))
   }
 
-  let pcbPath = 0, pcbComb = 0, auto = 0
+  let pcbPath = 0, auto = 0
   const autoList: string[] = []
   for (const e of circuit) {
     if (e.type !== "source_trace" || !e.display_name) continue
@@ -116,15 +113,13 @@ export function buildScorecard(inp: ScorecardInput): Scorecard {
     if (!a || !b || rest.length) continue
     if (isNet(a) || isNet(b)) continue
     const k = connKey(a, b)
-    if (combKeys.has(k)) pcbComb++
-    else if (pathKeys.has(k) || pathFromPins.has(norm(a))) pcbPath++
+    if (pathKeys.has(k) || pathFromPins.has(norm(a))) pcbPath++
     else { auto++; autoList.push(e.display_name) }
   }
   const deferredN = inp.deferred.length
-  const routingTotal = pcbPath + pcbComb + deferredN + auto
-  // Score: every hand-authored connection counts full — an explicit path and a comb are both
-  // deliberate routing; deferred and auto both count as not-yet-done.
-  const score = routingTotal ? Math.round((100 * (pcbPath + pcbComb)) / routingTotal) : 100
+  const routingTotal = pcbPath + deferredN + auto
+  // Score: every hand-authored connection counts full; deferred and auto both count as not-yet-done.
+  const score = routingTotal ? Math.round((100 * pcbPath) / routingTotal) : 100
 
   const checks: Check[] = []
   const gate = (id: string, label: string, ok: boolean, value: string, target: string, detail?: string[]) =>
@@ -195,10 +190,10 @@ export function buildScorecard(inp: ScorecardInput): Scorecard {
        ...inp.capAudit.missing.map((m) => `${m.part}.${m.pin} has no decoupler`)])
 
   // ── GOALS — the manual-routing conversion, by connection. The score is the headline; auto and
-  // deferred are the actionable backlogs. pcbPath/pcbComb counts ride the score row's detail. ──
-  goal("routing-score", "Signal routing hand-authored (pcbPath + pcbComb)", score === 100,
+  // deferred are the actionable backlogs. The pcbPath count rides the score row's detail. ──
+  goal("routing-score", "Signal routing hand-authored (pcbPath)", score === 100,
     `${score}%`, "100%",
-    [`${pcbPath} pcbPath + ${pcbComb} pcbComb (both done) of ${routingTotal} — ${deferredN} deferred, ${auto} auto still to do`])
+    [`${pcbPath} pcbPath (done) of ${routingTotal} — ${deferredN} deferred, ${auto} auto still to do`])
 
   goal("auto", "Signal connections still on the autorouter", auto === 0, `${auto}`, "0", autoList)
 
@@ -206,7 +201,7 @@ export function buildScorecard(inp: ScorecardInput): Scorecard {
     `${deferredN}`, "0", inp.deferred.map((d) => `${d.from} → ${d.to}`))
 
   const gatesPass = checks.every((c) => c.kind !== "gate" || c.status === "pass")
-  return { checks, gatesPass, pcbPath, pcbComb, deferred: deferredN, auto, score }
+  return { checks, gatesPass, pcbPath, deferred: deferredN, auto, score }
 }
 
 /** Render the scorecard as an aligned terminal block — the build's closing verdict. */
@@ -226,7 +221,7 @@ export function formatScorecard(board: string, sc: Scorecard): string {
   rows.push(`── ${board} scorecard ${"─".repeat(Math.max(0, 44 - board.length))}`)
   rows.push(`GATES (fab-ready)      ${passed}/${gates.length} pass${sc.gatesPass ? "" : "   ✗ BOARD NOT FAB-READY"}`)
   gates.forEach(line)
-  rows.push(`GOAL (100% converted)   ${sc.score}% score · ${sc.pcbPath} pcbPath · ${sc.pcbComb} pcbComb · ${sc.deferred} deferred · ${sc.auto} auto`)
+  rows.push(`GOAL (100% converted)   ${sc.score}% score · ${sc.pcbPath} pcbPath · ${sc.deferred} deferred · ${sc.auto} auto`)
   goals.forEach(line)
   rows.push("─".repeat(48))
   return rows.join("\n")

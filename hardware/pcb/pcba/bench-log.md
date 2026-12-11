@@ -127,7 +127,8 @@ the others beeped."*
 via declares a partial span (`top→inner1`, `top→inner2`, `inner2→top`) and was dropped
 while its pads stayed on all four layers. JLCPCB drilled exactly what the file specified.
 The render scorecard read 13/13 with 0 opens throughout, computing from the model the
-emitter consumes. See [`FORKS.md`](FORKS.md) for the upstream/fork seam that produced it.
+emitter consumes. [`render-board.ts`](render-board.ts) now restates every via as top→bottom for the
+drill call (`throughDrilled`) and holds each via to its hit (`assertFullyDrilled`).
 
 ### Not exercised on batch 1
 

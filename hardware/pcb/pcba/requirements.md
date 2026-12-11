@@ -7,8 +7,8 @@ coverage** checks at the end read the emitted Excellon files. The scorecard verd
 places, from the same geometry, so neither audience can narrate around it:
 
 - **The terminal** — printed at the end of `bun render-board.ts pcba.tsx` (what an agent sees).
-- **The modal** — the top of the viewer's Board-checks panel, and the `pcbPath · pcbComb · % score`
-  on the board chip (what you see).
+- **The modal** — the top of the viewer's Board-checks panel, and the `pcbPath · % score` on the
+  board chip (what you see).
 
 Requirements come in two kinds. **Gates** must hold for the board to fab; a failing gate is a
 broken board. **Goals** are the manual-routing conversion this effort exists to drive — progress,
@@ -28,7 +28,7 @@ not a gate: the board still fabs while it converts.
 | 8 | Min drill | ≥ 0.2 mm | JLCPCB standard drill floor | fab stats |
 | 9 | THT-pad annular ring | ≥ 0.13 mm | JLCPCB component-pad ring floor | fab stats |
 | 10 | Via annular ring | ≥ 0.1 mm | JLCPCB's recommended via is 0.5/0.3 = 0.1 mm ring; split from #9 so it doesn't false-flag every via | fab stats |
-| 11 | Every top-side SMD pad has solder paste | all covered | A pad with no stencil aperture reflows its IC on bare copper (the gerber fork derives F_Paste from the copper) | fab stats |
+| 11 | Every top-side SMD lead has solder paste | all covered | A lead with no stencil aperture reflows its IC on bare copper (tscircuit pastes every part pad; fiducials take none) | fab stats |
 | 12 | Current-carrying traces wide enough | 0 narrow | A 0.2 mm logic trace melts under a motor's amps | [`ampacity-audit.ts`](ampacity-audit.ts) |
 | 13 | Support caps within budget of their part | 0 flagged | A decoupler far from its pin doesn't decouple | [`cap-audit.ts`](cap-audit.ts) |
 
@@ -41,35 +41,33 @@ all 171 of them red.
 
 The autorouter cannot deliver traces that meet these requirements, so the board is **100%
 hand-routed**. The poured planes carry power and ground (`<copperpour>`: V12, V3V3, V5, GND);
-every **signal** connection is hand-authored copper — a `<trace>` with `pcbPath`,
-`pcbStraightLine`, or `pcbComb` (the I2C bus rides the inner plane layers as `routeInner`
-paths). See [`hand-routing.md`](hand-routing.md) for how to place it.
+every **signal** connection is hand-authored copper — a `<trace>` with a hand path (`boardPath`,
+`pcbPath` or `pcbStraightLine`; the I2C bus rides the inner plane layers as `routeInner` paths),
+and the board turns the autorouter off. See [`hand-routing.md`](hand-routing.md) for how to place it.
 
 The headline is a single **score**, counted per rendered signal *connection* (a `source_trace`):
 
 ```
-score = 100 · (pcbPath + pcbComb) / (pcbPath + pcbComb + deferred + auto)
+score = 100 · pcbPath / (pcbPath + deferred + auto)
 ```
 
 | Bucket | Weight | Meaning |
 |---|---|---|
-| `pcbPath` | 1.0 | Connections on explicit hand paths (`pcbPath` / `pcbStraightLine`) — done |
-| `pcbComb` | 1.0 | Connections on a comb *strategy* (`pcbComb`) — done. A comb is deliberate hand routing, interchangeable with an explicit path: use whichever reads nicer and packs denser |
+| `pcbPath` | 1.0 | Connections on explicit hand paths (`boardPath` / `pcbPath` / `pcbStraightLine`) — done |
 | `deferred` | 0 | A connection commented out of source — drops the score; none on this board |
 | `auto` | 0 | A live signal left to the autorouter — drops the score; none on this board |
 
 `score` is 100 only when every connection is hand-authored — no `auto`, no `deferred` — which is
-where this board sits (`132 pcbPath · 0 pcbComb · 100% score`). The counts ride the chip and the
+where this board sits (`132 pcbPath · 100% score`). The counts ride the chip and the
 terminal; an `auto` or `deferred` reappearing is a regression to fix, not a backlog to burn down.
 The live work is **tightening** — pulling components into denser bundles, toward a smaller board:
 the real size floor is the board-edge parts (JSTs, screw terminal, USB-C, buttons, antenna) and
 the interior those edges enclose.
 
 **How the split is measured.** There is no "manual" flag in the circuit-json, so authorship is read
-from source. Each hand-authored `<trace>` (a `pcbPath`/`pcbStraightLine` is `path`; a `pcbComb` is
-`comb`) is matched to its rendered connection through `source_trace.display_name` (`"<from> to <to>"`),
-normalising both endpoints to an unordered pin-pair key. A `pcbFan`-style trace has a literal `from`
-but a dynamic `to={…}` (a `.map`), so it's matched by its `from` pin. Connections **to a net**
+from source. Each hand-authored `<trace>` is matched to its rendered connection through
+`source_trace.display_name` (`"<from> to <to>"`), normalising both endpoints to an unordered pin-pair
+key. A trace with a literal `from` but a computed `to={…}` (a `.map`) is matched by its `from` pin. Connections **to a net**
 (`"X to net.Y"`) are plane stitches — outside the routing universe. Everything not matched to an
 authored trace is `auto`. Giving a connection a hand path *automatically* moves the score — nothing
 to mark by hand — and crediting clean-looking autorouter copper (which the router produces by
@@ -82,22 +80,19 @@ board that fails one produces no fab set at all. Both name the features they are
 
 | Requirement | Floor | Audit |
 |---|---|---|
-| Every via + plated hole claims its own hit in `drill.drl`, on position and drilled diameter, and every hit is claimed | 0 undrilled, 0 mis-sized, 0 orphan | [`render-board.ts`](render-board.ts) `assertFullyDrilled` |
+| Every via + plated hole claims a hit in `drill.drl`, on position and drilled diameter, and every hit is claimed; features stacked at one point with one diameter share their hole | 0 undrilled, 0 mis-sized, 0 orphan | [`render-board.ts`](render-board.ts) `assertFullyDrilled` |
 | Every non-plated hole likewise in `drill_npth.drl` | 0 undrilled, 0 mis-sized, 0 orphan | [`render-board.ts`](render-board.ts) `assertFullyDrilled` |
 | Every plated hole an inner-layer trace terminates on carries a pad on that layer | 0 zero-ring | [`inner-rings.ts`](inner-rings.ts) `assertInnerRinged` |
 
 A `routeInner` via declares its span as the copper transition it makes (`top->inner1`), and the
 Excellon converter emits only the spans it is asked for — the default `top->bottom`.
 `throughDrilled` restates every via as the through-hole it physically gets, before the drill file
-is generated and after the copper layers are.
+is generated and after the copper layers are; `throughVias` (pour-clearance.ts) restates the same
+barrels for the pours.
 
 Three barrels — `J8.SDA`, `J8.SCL`, `J4.IO23` — take an inner-layer trace as the only path to
-their pin, and a THT pad is drawn on the top and bottom it declares. `innerRingGerber` flashes
-their rings into the plane copper, the splice [`led-knockout.ts`](led-knockout.ts) already makes
-into the front silk. Each plane voids around a barrel by its pad radius plus the pour's own
-`netClearance`, whatever layer the pad is drawn on, so a ring lands in clearance already cut for
-it. Neither the copper-clearance floor nor the DRC reads these rings, since both are computed
-from the circuit-json.
+their pin. The gerber writer draws every plated hole's pad on every copper layer, and
+`assertInnerRinged` holds the fab set to it for these three.
 
 ## The gate is permission; the goal is the work
 

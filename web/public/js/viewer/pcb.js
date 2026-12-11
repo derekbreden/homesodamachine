@@ -189,7 +189,7 @@ function clearanceText(picks) {
 function manualText(picks) {
   const sc = picks && picks.scorecard;
   if (!sc || typeof sc.score !== "number") return null;
-  return `${sc.pcbPath} pcbPath · ${sc.pcbComb} pcbComb · ${sc.score}% score`;
+  return `${sc.pcbPath} pcbPath · ${sc.score}% score`;
 }
 
 // Create or update the bottom-centre dimensions chip in `wrapper`. The chip carries the

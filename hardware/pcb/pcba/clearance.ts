@@ -45,16 +45,13 @@
  * (pour-clearance.ts carves it from the planes). Any trace or via whose copper enters that same
  * box (antennaKeepoutBox) is an error — a trace under the antenna detunes it.
  *
- * ERRORS — the above, plus the genuine DRC findings filtered out of the pour-blind noise the
- * board carries every render: the "missing a connection to smtpad" trace errors read only direct
- * trace copper, blind to the plane and via paths most nets take, so they drop here — net continuity
- * is judged in full by connectivity.ts. The "via outside the board boundary" placement errors are
- * false (the stitch vias land post-DRC, inside). A third: tscircuit's clearance DRC is rotation-blind
- * — it reads a rotated pill pad as axis-aligned, so a column of imported SOIC/SOP pads reads "0 mm
- * apart" (pad_pad) and a trace cleanly threading past them reads as a contact (pad_trace). Each such
- * error is refereed against this file's own rotation-aware geometry (padGap / padMinClearance) and
- * dropped only when the pad really clears its minimum. What survives is genuine copper overlaps /
- * too-close, courtyard overlaps, and any other placement error.
+ * ERRORS — the above, plus the genuine DRC findings filtered out of the noise tscircuit reports
+ * (each filter in genuineErrors names its reason): a trace-only reachability check blind to the
+ * plane and via paths most nets take — net continuity is judged in full by connectivity.ts — and
+ * every inner-layer via flagged as the blind via it is not. A pad-clearance finding is refereed
+ * against this file's own rotation-aware geometry (padGap / padMinClearance) and dropped only when
+ * the pad really clears its minimum. What survives is genuine copper overlaps / too-close,
+ * courtyard overlaps, and any other placement error.
  */
 
 import { antennaKeepoutBox } from "./pour-clearance"
@@ -161,13 +158,24 @@ export function analyzeClearance(circuit: any[]): ClearanceReport {
         push(seg(e.x - Math.cos(ang) * half, e.y - Math.sin(ang) * half, e.x + Math.cos(ang) * half, e.y + Math.sin(ang) * half), r, [e.layer], net, label, "pad")
       }
     } else if (e.type === "pcb_plated_hole") {
-      push(seg(e.x, e.y, e.x, e.y), (e.outer_diameter ?? e.hole_diameter) / 2, LAYERS, netOfPort(e.pcb_port_id), refPin(e.pcb_port_id), "pad")
+      // A plated hole's pad is copper on every layer: a circle, or a pill (a capsule along its long axis).
+      if (e.outer_diameter != null) push(seg(e.x, e.y, e.x, e.y), e.outer_diameter / 2, LAYERS, netOfPort(e.pcb_port_id), refPin(e.pcb_port_id), "pad")
+      else {
+        const w = e.outer_width, h = e.outer_height, r = Math.min(w, h) / 2
+        const half = Math.max(0, (Math.max(w, h) - 2 * r) / 2)
+        const ang = ((h >= w ? 90 : 0) + (e.ccw_rotation || 0)) * Math.PI / 180
+        push(seg(e.x - Math.cos(ang) * half, e.y - Math.sin(ang) * half, e.x + Math.cos(ang) * half, e.y + Math.sin(ang) * half), r, LAYERS, netOfPort(e.pcb_port_id), refPin(e.pcb_port_id), "pad")
+      }
     }
   }
   const traceNet: Record<string, string> = {}
   for (const e of circuit) if (e.type === "pcb_trace") traceNet[e.pcb_trace_id] = netOfTrace(e)
+  // A via on a hand path carries its trace's net; a plane stitch stands alone and carries its own.
+  for (const e of circuit) if (e.type === "pcb_via" && !e.pcb_trace_id && e.subcircuit_connectivity_map_key)
+    traceNet[e.pcb_via_id] = netByKey[e.subcircuit_connectivity_map_key] || e.subcircuit_connectivity_map_key
+  const viaNet = (e: any): string | undefined => traceNet[e.pcb_trace_id] || traceNet[e.pcb_via_id]
   for (const e of circuit) if (e.type === "pcb_via") {
-    const net = traceNet[e.pcb_trace_id] || `__v${uniq++}`
+    const net = viaNet(e) || `__v${uniq++}`
     push(seg(e.x, e.y, e.x, e.y), e.outer_diameter / 2, LAYERS, net, `via on ${netLabel(net)}`, "via")
   }
   for (const e of circuit) if (e.type === "pcb_trace") {
@@ -325,8 +333,9 @@ export function analyzeClearance(circuit: any[]): ClearanceReport {
 // silently floats — a dead VCC/GND/rail pin — and NO other check sees it (the pour is blind, the
 // gerbers look right, DRC passes). So verify the stitch: every poured-net SMD pad not already on
 // its plane's layer must have a same-net via landing within it. (A through via spans the whole
-// stack, so a via on the pad = a reach to the plane.) This is the referee for the core patch that
-// drops those vias — it catches a regression where a pad's stitch goes missing or loses its net.
+// stack, so a via on the pad = a reach to the plane.) This is the referee for plane-stitch.tsx,
+// which declares those vias — it catches a regression where a pad's stitch goes missing or loses
+// its net.
 function floatingPadErrors(
   circuit: any[], netById: Record<string, string>,
   netOfPort: (id?: string) => string, refPin: (id?: string) => string,
@@ -342,7 +351,7 @@ function floatingPadErrors(
   // every netted via, as a point (through vias reach every layer, so a via in the pad stitches it)
   const vias: { net: string; x: number; y: number }[] = []
   for (const e of circuit) if (e.type === "pcb_via") {
-    const net = traceNet[e.pcb_trace_id]
+    const net = traceNet[e.pcb_trace_id] || traceNet[e.pcb_via_id]
     if (net) vias.push({ net, x: e.x, y: e.y })
   }
   const bad: string[] = []
@@ -427,11 +436,13 @@ function pourShortErrors(
       const w = e.width ?? (e.radius ? e.radius * 2 : 0), h = e.height ?? (e.radius ? e.radius * 2 : 0)
       features.push({ layers: [e.layer], net: netOfPort(e.pcb_port_id), label: refPin(e.pcb_port_id), samples: spread(e.x, e.y, w / 2, h / 2) })
     } else if (e.type === "pcb_plated_hole") {
-      const w = e.outer_diameter ?? e.rect_pad_width ?? e.hole_width ?? e.hole_diameter ?? 0
-      const h = e.outer_height ?? e.rect_pad_height ?? e.hole_height ?? e.hole_diameter ?? w
+      const turned = Math.abs(Math.sin(((e.ccw_rotation || 0) * Math.PI) / 180)) > 0.5
+      const ow = e.outer_diameter ?? e.outer_width ?? e.rect_pad_width ?? e.hole_width ?? e.hole_diameter ?? 0
+      const oh = e.outer_diameter ?? e.outer_height ?? e.rect_pad_height ?? e.hole_height ?? e.hole_diameter ?? ow
+      const [w, h] = turned ? [oh, ow] : [ow, oh]
       features.push({ layers: LAYERS, net: netOfPort(e.pcb_port_id), label: refPin(e.pcb_port_id), samples: spread(e.x, e.y, w / 2, h / 2) })
     } else if (e.type === "pcb_via") {
-      const net = traceNet[e.pcb_trace_id] || "signal"
+      const net = traceNet[e.pcb_trace_id] || traceNet[e.pcb_via_id] || "signal"
       features.push({ layers: LAYERS, net, label: `via on ${net}`, samples: spread(e.x, e.y, e.outer_diameter / 2, e.outer_diameter / 2) })
     } else if (e.type === "pcb_trace") {
       const net = netOfTrace(e)
@@ -521,6 +532,9 @@ function genuineErrors(circuit: any[], pcbPort: Record<string, any>, padGap: (a:
       // "missing a connection to smtpad": tscircuit's trace-only reachability, blind to plane/via
       // paths — net continuity is judged in full by connectivity.ts.
       if (/missing a connection to smtpad/.test(msg)) continue
+      // A pcbPath via reads as blind when its copper ends on an inner layer; throughVias
+      // (pour-clearance.ts) restates every barrel as the through drill it gets, and VIA SPAN holds it.
+      if (/blind vias aren't allowed/.test(msg)) continue
       // "trace ... too close to / overlaps pcb_smtpad [.C > .P]": referee the pad against real geometry.
       const pm = /pcb_smtpad "?pcb_port\[\.(\w+) > \.(\w+)\]"?/.exec(msg)
       if (pm) { const c = padMinClearance(`${pm[1]}.${pm[2]}`); if (c != null && c >= 0.1 - 1e-6) continue }
@@ -543,7 +557,6 @@ function genuineErrors(circuit: any[], pcbPort: Record<string, any>, padGap: (a:
     } else if (e.type === "pcb_courtyard_overlap_error") {
       out.push({ kind: "courtyard", text: msg })
     } else if (e.type === "pcb_placement_error") {
-      if (/outside or crossing the board boundary/.test(msg) && /\bVia\b/.test(msg)) continue // stitch-via false positive
       out.push({ kind: "placement", text: msg })
     } else {
       out.push({ kind: "other", text: msg })

@@ -283,6 +283,53 @@ export function widenPourVoids(circuit: any[], rules: ClearanceRule[] = []): Wid
   return stats
 }
 
+/** The gap the copper-pour solver keeps between a through via's pad and a plane of another net. */
+export const VIA_POUR_CLEARANCE_MM = 0.2
+
+/**
+ * Every via on the board is one drill through the whole stack: JLCPCB standard assembly drills no
+ * blind or buried holes. tscircuit records a pcbPath via by the copper transition it makes — a
+ * routeInner via that enters on its pad and leaves on inner1 is `layers: ["top", "inner1"]` — and
+ * the pour solver clears a via only on the layers it lists, so the planes below flood over the drill.
+ * This restates each such via's barrel as the full stack and cuts into every other-net pour on a
+ * layer it did not list the clearance the solver gives a through via: its pad plus
+ * VIA_POUR_CLEARANCE_MM, as a polygon that holds the full radius everywhere. Mutates `circuit`;
+ * returns the number of vias restated.
+ */
+export function throughVias(circuit: any[]): number {
+  const n = circuit.find((e) => e.type === "pcb_board")?.num_layers ?? 2
+  const stack = ["top", ...Array.from({ length: n - 2 }, (_, i) => `inner${i + 1}`), "bottom"]
+  const netByKey: Record<string, string> = {}, netById: Record<string, string> = {}
+  for (const e of circuit) if (e.type === "source_net") {
+    netById[e.source_net_id] = e.name
+    if (e.subcircuit_connectivity_map_key) netByKey[e.subcircuit_connectivity_map_key] = e.name
+  }
+  const SIDES = 24, grow = 1 / Math.cos(Math.PI / SIDES)
+  let restated = 0
+  for (const via of circuit) {
+    if (via.type !== "pcb_via" || stack.every((l) => via.layers?.includes(l))) continue
+    const listed = new Set<string>(via.layers ?? [])
+    via.layers = [...stack]
+    restated++
+    const net = netByKey[via.subcircuit_connectivity_map_key]
+    const r = via.outer_diameter / 2 + VIA_POUR_CLEARANCE_MM
+    for (const pour of circuit) {
+      if (pour.type !== "pcb_copper_pour" || pour.shape !== "brep" || !pour.brep_shape) continue
+      if (listed.has(pour.layer) || netById[pour.source_net_id] === net) continue
+      const outer: Vert[] = pour.brep_shape.outer_ring?.vertices
+      if (!outer?.length) continue
+      const xs = outer.map((v) => v.x), ys = outer.map((v) => v.y)
+      if (via.x + r < Math.min(...xs) || via.x - r > Math.max(...xs) || via.y + r < Math.min(...ys) || via.y - r > Math.max(...ys)) continue
+      pour.brep_shape.inner_rings = pour.brep_shape.inner_rings || []
+      pour.brep_shape.inner_rings.push({ vertices: Array.from({ length: SIDES }, (_, i) => {
+        const a = (2 * Math.PI * i) / SIDES
+        return { x: via.x + r * grow * Math.cos(a), y: via.y + r * grow * Math.sin(a) }
+      }) })
+    }
+  }
+  return restated
+}
+
 /** The clearance every pour keeps from a non-plated hole's wall, on every layer the hole crosses. */
 export const NPTH_POUR_CLEARANCE_MM = 0.2
 // Carried on top of NPTH_POUR_CLEARANCE_MM so coordinate rounding in the gerbers cannot land under it.

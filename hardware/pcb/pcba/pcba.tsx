@@ -36,27 +36,27 @@
  *
  * Every via is ONE full-stack through-hole drill — JLCPCB standard assembly drills no
  * blind/buried vias. A routeBottom via transitions top<->bottom; a routeInner via enters on
- * its pad and leaves on an inner layer — the barrel still spans the whole column (the core
- * fork records `pcb_via.layers` as the full stack), the pours antipad it on every plane it
- * crosses, and the DRC (clearance.ts) flags any barrel that isn't full-column. Every pad-via
- * is via-in-pad, so order filled+capped vias.
+ * its pad and leaves on an inner layer — the barrel still spans the whole column (render-board.ts
+ * restates `pcb_via.layers` as the full stack and clears it from every plane it crosses), and the
+ * DRC (clearance.ts) flags any barrel that isn't full-column. Every pad-via is via-in-pad
+ * (`isViaInPadAllowed`), so order filled+capped vias.
  *
- * Every signal connection is an explicit hand path (pcbPath) — the autorouter owns nothing.
- * Its config on the board tag (`viaMode="through-hole"`, `viaInPad`, `viaRingKeepout`,
- * `traceClearance`) still governs the mesh should a connection ever be handed back to it;
- * keep `traceClearance` in the ~0.12-0.14 zone (the realized-floor peak) if that day comes.
+ * Every signal connection is an explicit hand path (pcbPath), and every plane pad reaches its
+ * plane through a stitch via (plane-stitch.tsx), so the board tag turns the autorouter off
+ * (`routingDisabled`).
  *
  * `schematicDisabled` on the board: this is a fab-only PCB (its canonical "schematic" is
- * esp32-pinout.mmd). tscircuit's schematic-trace-solver — NOT the PCB autorouter — hangs on
- * this dense layout whenever a net is added; the capacity-autorouter handles the PCB fine.
- * Disabling the schematic removes the hang and speeds every render; the gerbers are unaffected.
+ * esp32-pinout.mmd). tscircuit's schematic-trace-solver hangs on this dense layout whenever a
+ * net is added. Disabling the schematic removes the hang and speeds every render; the gerbers
+ * are unaffected.
  *
  * The clearance floor (0.15) is the signal/GND via pair at (-45.6, 14.66), SE of U13; the web
  * viewer's board chip reports it live (clearance.ts -> picks.json).
  */
 import { at, Cap, Res, Jst, jstPins, ulnOUT, Tbd62083, Mcp23017, Ds3231Smd, Cos13487, Sm712, Buck5, Buzzer, CoinHolder, BulkCap, Npn, Esp32, Ams1117, Ch340, Usblc6, UsbC, Drv8870, Tact, Diode, Pfet, Tvs, Zener, And2, EsdClamp } from "./parts"
 import { KF301_5_0_2P } from "./imports/KF301_5_0_2P"
-import { frame, route, routeBottom, routeInner, channel } from "./routing"
+import { frame, route, routeBottom, routeInner, channel, boardPath, pathAnchor } from "./routing"
+import { stitchPlanes } from "./plane-stitch"
 import { boardVersionParts } from "./board-version"
 import { logoRoutes } from "./logo"
 import { KT_0603R as LedRed } from "./imports/KT_0603R"
@@ -173,8 +173,9 @@ const R1f = frame(R1El), R2f = frame(R2El), R3f = frame(R3El), R4f = frame(R4El)
 const C10El = <Cap name="C10" capacitance="0.1uF" footprint="0805" jlcpcb="C49678" x={-56.5} y={-14} rot={180} side="N" />
 const C11El = <Cap name="C11" capacitance="10uF" footprint="0805" jlcpcb="C15850" x={-56.5} y={-16.5} rot={0} side="N" />
 const C10f = frame(C10El), C11f = frame(C11El)
-const U1El = <Esp32 name="U1" x={-57} y={0} rot={0} ly={4} />  // ref-des north of the centre GND thermal-pad array
+const U1El = <Esp32 name="U1" x={-57} y={0} rot={0} ly={4} allowOffBoard />  // ref-des north of the centre GND thermal-pad array; the antenna hangs off the west edge
 const U1f = frame(U1El)                               // ESP32; taps by label (EN/IO36/IO39)
+pathAnchor(U1El)
 const J11El = <Jst name="J11" x={-62} y={-23.85} count={4} labels={["GND", "V5", "DOUT", "AOUT"]} label="GAS" rot={90} />
 const J11f = frame("J11", J11El.props.x, J11El.props.y, 0, Object.fromEntries(jstPins(J11El.props).pins))
 // SENSORS connector + its 1-wire pull-up (R9), framed for the R9→IO26 tap below. R9 seats
@@ -386,8 +387,8 @@ export const ampacity: AmpacityRule[] = [
   { pin: "Q4.D", minWidthMm: 1.5, role: "12V inlet pass-FET series copper — J10.V12→Q4.D (~3.3A board peak)" },
 ]
 
-export default () => (
-  <board layers={4} schematicDisabled outline={[{ x: -68, y: -36.3 }, { x: 17, y: -36.3 }, { x: 17, y: 36.5 }, { x: -68, y: 36.5 }]} minTraceWidth="0.2mm" minViaHoleDiameter="0.3mm" minViaPadDiameter="0.5mm" pcbStyle={{ silkscreenFontSize: "0.8mm", viaPadDiameter: "0.5mm", viaHoleDiameter: "0.3mm" }} autorouter={{ traceClearance: 0.15, viaMode: "through-hole", viaInPad: true, viaRingKeepout: false }}>
+export default () => stitchPlanes(
+  <board layers={4} schematicDisabled outline={[{ x: -68, y: -36.3 }, { x: 17, y: -36.3 }, { x: 17, y: 36.5 }, { x: -68, y: 36.5 }]} minTraceWidth="0.2mm" minViaHoleDiameter="0.3mm" minViaPadDiameter="0.5mm" pcbStyle={{ silkscreenFontSize: "0.8mm", viaPadDiameter: "0.5mm", viaHoleDiameter: "0.3mm" }} routingDisabled isViaInPadAllowed>
     {/* DS3231SN RTC + CR2032 backup, east of the ESP. U6 (the SOIC) sits high with its
         0.1uF decoupler (C6) to its west and the buzzer column below it; the 20 mm THT coin
         base (BT1) is the bulk to U6's east. + is pin1 (the silk-marked post -> VBAT), - is
@@ -588,13 +589,13 @@ export default () => (
     <trace from=".C11 > .pin1" to="net.V3V3" />
     <trace from=".C11 > .pin2" to="net.GND" />
     <trace from="R7.pin1" to="C12.pin1" pcbPath={route("R7.pin1", "C12.pin1")} />
-    <trace from="C12.pin1" to="U1.EN" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="C12.pin1" to="U1.EN" {...boardPath(route(
         "C12.pin1",
         { col: channel(C12f.pin("pin1").x, R4f.pin("pin1").x) },   // lane between C12's (EN) and R4's (DOUT) columns
         U1f.below("EN", 0.45),
         U1f.col("EN", 0),
         "U1.EN",
-    )} />
+    ))} />
     <trace from=".R7 > .pin2" to="net.V3V3" />
     <trace from=".C12 > .pin2" to="net.GND" />
     <trace from=".R8 > .pin2" to="net.V3V3" />
@@ -621,11 +622,11 @@ export default () => (
 
     {/* RTC backup: CR2032 + (pin1) -> VBAT; - (pin2) -> GND. VBAT exits its east-row pad and
         runs its own row east under the holder body, dropping into the + post from the north. */}
-    <trace from="U6.VBAT" to="BT1.pin1" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="U6.VBAT" to="BT1.pin1" {...boardPath(route(
         "U6.VBAT",
         BT1f.col("pin1"),
         "BT1.pin1",
-    )} />
+    ))} />
     <trace from=".BT1 > .pin2" to="net.GND" />
 
 
@@ -668,25 +669,25 @@ export default () => (
         foreign run because every run starts east of it. U2's long arms cross the open band
         north of BT1; U3's stay short. U4/U5 sit rot 270, so F.col(pin) is the board ROW
         through the pad. */}
-    <trace from="U2.GPA0" to="U4.IN8" pcbPathRelativeTo="board" pcbPath={route("U2.GPA0", U4f.col("IN8"), "U4.IN8")} />
-    <trace from="U2.GPA1" to="U4.IN7" pcbPathRelativeTo="board" pcbPath={route("U2.GPA1", U4f.col("IN7"), "U4.IN7")} />
-    <trace from="U2.GPA2" to="U4.IN6" pcbPathRelativeTo="board" pcbPath={route("U2.GPA2", U4f.col("IN6"), "U4.IN6")} />
-    <trace from="U2.GPA3" to="U4.IN5" pcbPathRelativeTo="board" pcbPath={route("U2.GPA3", U4f.col("IN5"), "U4.IN5")} />
-    <trace from="U2.GPA4" to="U4.IN4" pcbPathRelativeTo="board" pcbPath={route("U2.GPA4", U4f.col("IN4"), "U4.IN4")} />
-    <trace from="U2.GPA5" to="U4.IN3" pcbPathRelativeTo="board" pcbPath={route("U2.GPA5", U4f.col("IN3"), "U4.IN3")} />
-    <trace from="U2.GPA6" to="U4.IN2" pcbPathRelativeTo="board" pcbPath={route("U2.GPA6", U4f.col("IN2"), "U4.IN2")} />
-    <trace from="U2.GPA7" to="U4.IN1" pcbPathRelativeTo="board" pcbPath={route("U2.GPA7", U4f.col("IN1"), "U4.IN1")} />
-    <trace from="U3.GPA0" to="U5.IN8" pcbPathRelativeTo="board" pcbPath={route("U3.GPA0", U5f.col("IN8"), "U5.IN8")} />
-    <trace from="U3.GPA1" to="U5.IN7" pcbPathRelativeTo="board" pcbPath={route("U3.GPA1", U5f.col("IN7"), "U5.IN7")} />
-    <trace from="U3.GPA2" to="U5.IN6" pcbPathRelativeTo="board" pcbPath={route("U3.GPA2", U5f.col("IN6"), "U5.IN6")} />
-    <trace from="U3.GPA3" to="U5.IN5" pcbPathRelativeTo="board" pcbPath={route("U3.GPA3", U5f.col("IN5"), "U5.IN5")} />
-    <trace from="U3.GPA4" to="U5.IN4" pcbPathRelativeTo="board" pcbPath={route("U3.GPA4", U5f.col("IN4"), "U5.IN4")} />
-    <trace from="U3.GPA5" to="U5.IN3" pcbPathRelativeTo="board" pcbPath={route("U3.GPA5", U5f.col("IN3"), "U5.IN3")} />
-    <trace from="U3.GPA6" to="U5.IN2" pcbPathRelativeTo="board" pcbPath={route("U3.GPA6", U5f.col("IN2"), "U5.IN2")} />
+    <trace from="U2.GPA0" to="U4.IN8" {...boardPath(route("U2.GPA0", U4f.col("IN8"), "U4.IN8"))} />
+    <trace from="U2.GPA1" to="U4.IN7" {...boardPath(route("U2.GPA1", U4f.col("IN7"), "U4.IN7"))} />
+    <trace from="U2.GPA2" to="U4.IN6" {...boardPath(route("U2.GPA2", U4f.col("IN6"), "U4.IN6"))} />
+    <trace from="U2.GPA3" to="U4.IN5" {...boardPath(route("U2.GPA3", U4f.col("IN5"), "U4.IN5"))} />
+    <trace from="U2.GPA4" to="U4.IN4" {...boardPath(route("U2.GPA4", U4f.col("IN4"), "U4.IN4"))} />
+    <trace from="U2.GPA5" to="U4.IN3" {...boardPath(route("U2.GPA5", U4f.col("IN3"), "U4.IN3"))} />
+    <trace from="U2.GPA6" to="U4.IN2" {...boardPath(route("U2.GPA6", U4f.col("IN2"), "U4.IN2"))} />
+    <trace from="U2.GPA7" to="U4.IN1" {...boardPath(route("U2.GPA7", U4f.col("IN1"), "U4.IN1"))} />
+    <trace from="U3.GPA0" to="U5.IN8" {...boardPath(route("U3.GPA0", U5f.col("IN8"), "U5.IN8"))} />
+    <trace from="U3.GPA1" to="U5.IN7" {...boardPath(route("U3.GPA1", U5f.col("IN7"), "U5.IN7"))} />
+    <trace from="U3.GPA2" to="U5.IN6" {...boardPath(route("U3.GPA2", U5f.col("IN6"), "U5.IN6"))} />
+    <trace from="U3.GPA3" to="U5.IN5" {...boardPath(route("U3.GPA3", U5f.col("IN5"), "U5.IN5"))} />
+    <trace from="U3.GPA4" to="U5.IN4" {...boardPath(route("U3.GPA4", U5f.col("IN4"), "U5.IN4"))} />
+    <trace from="U3.GPA5" to="U5.IN3" {...boardPath(route("U3.GPA5", U5f.col("IN3"), "U5.IN3"))} />
+    <trace from="U3.GPA6" to="U5.IN2" {...boardPath(route("U3.GPA6", U5f.col("IN2"), "U5.IN2"))} />
     {/* IN1 is the northmost run, in BT1.pin1's latitude: hold the east haul low at {row -2.8}
         (clearing the + post's south edge -2.25, riding a touch nearer its IN2 sibling), step
         north at {col -9} once east of the post, then close into the pad. */}
-    <trace from="U3.GPA7" to="U5.IN1" pcbPathRelativeTo="board" pcbPath={route("U3.GPA7", { row: BT1f.pin("pin1").y - 1.55 }, { col: BT1f.pin("pin1").x + 1.5 }, U5f.col("IN1"), "U5.IN1")} />
+    <trace from="U3.GPA7" to="U5.IN1" {...boardPath(route("U3.GPA7", { row: BT1f.pin("pin1").y - 1.55 }, { col: BT1f.pin("pin1").x + 1.5 }, U5f.col("IN1"), "U5.IN1"))} />
 
     {/* I2C bus — SDA rides inner1 (the 3V3 plane layer), SCL rides inner2 (the 5V plane
         layer) as routeInner traces: the plane layers carry no other trace copper, so each
@@ -709,15 +710,15 @@ export default () => (
         U6.SDA exits WEST (its own column is squatted by U6.SCL's pad shadow); U6.SCL rises
         its own clear column. R19/R20 pin1 edges drop from the pull-up pads into the same
         north corridor. */}
-    <trace from="U1.IO21" to="J8.SDA" pcbPathRelativeTo="board" pcbPath={routeInner("inner1",
+    <trace from="U1.IO21" to="J8.SDA" {...boardPath(routeInner("inner1",
         "U1.IO21",
         { row: U1f.pin("IO19").y + 1.95 },   // WROOM corridor: N of U1's north pads, S of J14's ears
         { col: U4f.pin("IN1").x - 15.99 },   // mid-board riser, W of U4's IN-pad wall
         { row: U2f.pin("SDA").y + 2.89 },    // N corridor, above U2's pad row, below the J6/J8 barrels
         J8f.col("SDA"),
         "J8.SDA",
-    )} />
-    <trace from="U6.SDA" to="J8.SDA" pcbPathRelativeTo="board" pcbPath={routeInner("inner1",
+    ))} />
+    <trace from="U6.SDA" to="J8.SDA" {...boardPath(routeInner("inner1",
         "U6.SDA",
         U6f.below("SDA", 0.35),     // board-WEST of the pad row (rot270: local -y), clear of U6.SCL's shadow
         { row: U1f.pin("IO19").y + 1.95 },   // WROOM corridor: N of U1's north pads, S of J14's ears
@@ -725,63 +726,63 @@ export default () => (
         { row: U2f.pin("SDA").y + 2.89 },    // N corridor, above U2's pad row, below the J6/J8 barrels
         J8f.col("SDA"),
         "J8.SDA",
-    )} />
-    <trace from="U2.SDA" to="J8.SDA" pcbPathRelativeTo="board" pcbPath={routeInner("inner1",
+    ))} />
+    <trace from="U2.SDA" to="J8.SDA" {...boardPath(routeInner("inner1",
         "U2.SDA",
         { row: U2f.pin("SDA").y + 2.89 },    // N corridor, above U2's pad row, below the J6/J8 barrels
         J8f.col("SDA"),
         "J8.SDA",
-    )} />
-    <trace from="U3.SDA" to="J8.SDA" pcbPathRelativeTo="board" pcbPath={routeInner("inner1",
+    ))} />
+    <trace from="U3.SDA" to="J8.SDA" {...boardPath(routeInner("inner1",
         "U3.SDA",
         U3f.below("SDA", 0.35),     // south exit under the pad row
         { col: U3f.pin("SDA").x + 2.16 },    // rise E of U3's pad rows, between C3's barrels
         { row: U2f.pin("SDA").y + 2.89 },    // N corridor, above U2's pad row, below the J6/J8 barrels
         J8f.col("SDA"),
         "J8.SDA",
-    )} />
-    <trace from="R19.pin1" to="J8.SDA" pcbPathRelativeTo="board" pcbPath={routeInner("inner1",
+    ))} />
+    <trace from="R19.pin1" to="J8.SDA" {...boardPath(routeInner("inner1",
         "R19.pin1",
         { row: U2f.pin("SDA").y + 2.89 },    // N corridor, above U2's pad row, below the J6/J8 barrels
         J8f.col("SDA"),
         "J8.SDA",
-    )} />
-    <trace from="U1.IO22" to="J8.SCL" pcbPathRelativeTo="board" pcbPath={routeInner("inner2",
+    ))} />
+    <trace from="U1.IO22" to="J8.SCL" {...boardPath(routeInner("inner2",
         "U1.IO22",
         { row: U1f.pin("IO19").y + 1.95 },   // WROOM corridor: N of U1's north pads, S of J14's ears
         { col: U4f.pin("IN1").x - 15.99 },   // mid-board riser, W of U4's IN-pad wall
         { row: U2f.pin("SDA").y + 2.89 },    // N corridor, above U2's pad row, below the J6/J8 barrels
         J8f.col("SCL"),
         "J8.SCL",
-    )} />
-    <trace from="U6.SCL" to="J8.SCL" pcbPathRelativeTo="board" pcbPath={routeInner("inner2",
+    ))} />
+    <trace from="U6.SCL" to="J8.SCL" {...boardPath(routeInner("inner2",
         "U6.SCL",
         { row: U1f.pin("IO19").y + 1.95 },   // WROOM corridor: N of U1's north pads, S of J14's ears
         { col: U4f.pin("IN1").x - 15.99 },   // mid-board riser, W of U4's IN-pad wall
         { row: U2f.pin("SDA").y + 2.89 },    // N corridor, above U2's pad row, below the J6/J8 barrels
         J8f.col("SCL"),
         "J8.SCL",
-    )} />
-    <trace from="U2.SCL" to="J8.SCL" pcbPathRelativeTo="board" pcbPath={routeInner("inner2",
+    ))} />
+    <trace from="U2.SCL" to="J8.SCL" {...boardPath(routeInner("inner2",
         "U2.SCL",
         { row: U2f.pin("SDA").y + 2.89 },    // N corridor, above U2's pad row, below the J6/J8 barrels
         J8f.col("SCL"),
         "J8.SCL",
-    )} />
-    <trace from="U3.SCL" to="J8.SCL" pcbPathRelativeTo="board" pcbPath={routeInner("inner2",
+    ))} />
+    <trace from="U3.SCL" to="J8.SCL" {...boardPath(routeInner("inner2",
         "U3.SCL",
         U3f.below("SCL", 0.35),     // south exit under the pad row
         { col: U3f.pin("SCL").x + 3.84 },    // rise E of U3's pad rows, between C3's barrels
         { row: U2f.pin("SDA").y + 2.89 },    // N corridor, above U2's pad row, below the J6/J8 barrels
         J8f.col("SCL"),
         "J8.SCL",
-    )} />
-    <trace from="R20.pin1" to="J8.SCL" pcbPathRelativeTo="board" pcbPath={routeInner("inner2",
+    ))} />
+    <trace from="R20.pin1" to="J8.SCL" {...boardPath(routeInner("inner2",
         "R20.pin1",
         { row: U2f.pin("SDA").y + 2.89 },    // N corridor, above U2's pad row, below the J6/J8 barrels
         J8f.col("SCL"),
         "J8.SCL",
-    )} />
+    ))} />
 
     {/* RS485 TTL side -> ESP UART. RO (the receiver output) lands on IO34 — the ESP
         UART RX, an input-only pin, all an RX needs; DI (the driver input) is fed by
@@ -799,7 +800,7 @@ export default () => (
         along the pad row's west flank; both close north into a pad-via on U7's north row from
         the lane between the pad rows. Lane pitch 0.6 everywhere; the C11/C10 stitch barrels
         flank the channel at 0.65. */}
-    <trace from="U1.IO34" to="U7.RO" pcbPathRelativeTo="board" pcbPath={routeBottom(
+    <trace from="U1.IO34" to="U7.RO" {...boardPath(routeBottom(
         "U1.IO34",
         { row: U1f.pin("IO34").y - 2 },            // clear the pad row, then step the drop column W
         { col: R27f.pin("pin1").x - 0.7 },         // drop nudged W of R27 (IO35 series-R) — opens the sliver
@@ -809,8 +810,8 @@ export default () => (
         { col: U7f.pin("VCC").x - 0.71 },          // rise through U7's VCC/B pad channel, west of the VCC via
         { row: U7f.pin("GND").y + 1.26 },          // between U7's pad rows, east into the RO pad-via
         "U7.RO",
-    )} />
-    <trace from="U1.IO32" to="U7.DI" pcbPathRelativeTo="board" pcbPath={routeBottom(
+    ))} />
+    <trace from="U1.IO32" to="U7.DI" {...boardPath(routeBottom(
         "U1.IO32",
         { row: U1f.pin("IO32").y - 2.5 },          // clear of the pad row before jogging east
         { col: channel(C10f.pin("pin2").x, C10f.pin("pin1").x) },  // the C10/C11 pin1-pin2 channel
@@ -820,7 +821,7 @@ export default () => (
         { col: U7f.pin("GND").x - 0.54 },          // rise along the pad row's west flank, clear of the GND via
         { row: U7f.pin("GND").y + 1.26 },          // between U7's pad rows, east into the DI pad-via
         "U7.DI",
-    )} />
+    ))} />
     <trace from=".U7 > .RE" to="net.GND" />
     <trace from=".U7 > .GND" to="net.GND" />
     <trace from=".C7 > .pin2" to="net.GND" />
@@ -833,25 +834,25 @@ export default () => (
         0.6) so every riser passes only landing rows above its own. OUT8 hooks up west of
         the riser wall; OUT7 runs its pad row east PAST the wall and hooks up at J1x-0.7,
         just west of its own ring — its pad row crosses no riser (all start north of it). */}
-    <trace from="U4.OUT1" to="J1.OUT1" thickness="0.3mm" pcbPathRelativeTo="board" pcbPath={route("U4.OUT1", J1f.col("OUT1", -4.4), J1f.row("OUT1"), "J1.OUT1")} />
-    <trace from="U4.OUT2" to="J1.OUT2" thickness="0.3mm" pcbPathRelativeTo="board" pcbPath={route("U4.OUT2", J1f.col("OUT2", -3.8), J1f.row("OUT2"), "J1.OUT2")} />
-    <trace from="U4.OUT3" to="J1.OUT3" thickness="0.3mm" pcbPathRelativeTo="board" pcbPath={route("U4.OUT3", J1f.col("OUT3", -3.2), J1f.row("OUT3"), "J1.OUT3")} />
-    <trace from="U4.OUT4" to="J1.OUT4" thickness="0.3mm" pcbPathRelativeTo="board" pcbPath={route("U4.OUT4", J1f.col("OUT4", -2.6), J1f.row("OUT4"), "J1.OUT4")} />
-    <trace from="U4.OUT5" to="J1.OUT5" thickness="0.3mm" pcbPathRelativeTo="board" pcbPath={route("U4.OUT5", J1f.col("OUT5", -2.0), J1f.row("OUT5"), "J1.OUT5")} />
-    <trace from="U4.OUT6" to="J1.OUT6" thickness="0.3mm" pcbPathRelativeTo="board" pcbPath={route("U4.OUT6", J1f.col("OUT6", -1.4), J1f.row("OUT6"), "J1.OUT6")} />
-    <trace from="U4.OUT7" to="J1.OUT7" thickness="0.3mm" pcbPathRelativeTo="board" pcbPath={route("U4.OUT7", J1f.col("OUT7", -0.7), J1f.row("OUT7"), "J1.OUT7")} />
-    <trace from="U4.OUT8" to="J1.OUT8" thickness="0.3mm" pcbPathRelativeTo="board" pcbPath={route("U4.OUT8", J1f.col("OUT8", -5.6), J1f.row("OUT8"), "J1.OUT8")} />
+    <trace from="U4.OUT1" to="J1.OUT1" thickness="0.3mm" {...boardPath(route("U4.OUT1", J1f.col("OUT1", -4.4), J1f.row("OUT1"), "J1.OUT1"))} />
+    <trace from="U4.OUT2" to="J1.OUT2" thickness="0.3mm" {...boardPath(route("U4.OUT2", J1f.col("OUT2", -3.8), J1f.row("OUT2"), "J1.OUT2"))} />
+    <trace from="U4.OUT3" to="J1.OUT3" thickness="0.3mm" {...boardPath(route("U4.OUT3", J1f.col("OUT3", -3.2), J1f.row("OUT3"), "J1.OUT3"))} />
+    <trace from="U4.OUT4" to="J1.OUT4" thickness="0.3mm" {...boardPath(route("U4.OUT4", J1f.col("OUT4", -2.6), J1f.row("OUT4"), "J1.OUT4"))} />
+    <trace from="U4.OUT5" to="J1.OUT5" thickness="0.3mm" {...boardPath(route("U4.OUT5", J1f.col("OUT5", -2.0), J1f.row("OUT5"), "J1.OUT5"))} />
+    <trace from="U4.OUT6" to="J1.OUT6" thickness="0.3mm" {...boardPath(route("U4.OUT6", J1f.col("OUT6", -1.4), J1f.row("OUT6"), "J1.OUT6"))} />
+    <trace from="U4.OUT7" to="J1.OUT7" thickness="0.3mm" {...boardPath(route("U4.OUT7", J1f.col("OUT7", -0.7), J1f.row("OUT7"), "J1.OUT7"))} />
+    <trace from="U4.OUT8" to="J1.OUT8" thickness="0.3mm" {...boardPath(route("U4.OUT8", J1f.col("OUT8", -5.6), J1f.row("OUT8"), "J1.OUT8"))} />
     <trace from=".J1 > .COM" to="net.V12" />
     {/* MANIFOLD B: 4 valves on U5 ch1-4, condenser FAN on U5 ch5, COM = 12V flyback.
         Same nested-Z pattern as J1: OUT1-3 rise, OUT4/FAN drop away with the doubled
         barrel pitch — deeper fallers turn earlier (west, pitch 0.8), so each landing row
         passes south of every foreign column. OUT2's barrel sits above OUT1's pad row, so
         it hooks up east of OUT1's riser (J2x-1.2), clear of the whole lane fan. */}
-    <trace from="U5.OUT1" to="J2.OUT1" thickness="0.3mm" pcbPathRelativeTo="board" pcbPath={route("U5.OUT1", J2f.col("OUT1", -2.0), J2f.row("OUT1"), "J2.OUT1")} />
-    <trace from="U5.OUT2" to="J2.OUT2" thickness="0.3mm" pcbPathRelativeTo="board" pcbPath={route("U5.OUT2", J2f.col("OUT2", -1.2), J2f.row("OUT2"), "J2.OUT2")} />
-    <trace from="U5.OUT3" to="J2.OUT3" thickness="0.3mm" pcbPathRelativeTo="board" pcbPath={route("U5.OUT3", J2f.col("OUT3", -3.6), J2f.row("OUT3"), "J2.OUT3")} />
-    <trace from="U5.OUT4" to="J2.OUT4" thickness="0.3mm" pcbPathRelativeTo="board" pcbPath={route("U5.OUT4", J2f.col("OUT4", -4.4), J2f.row("OUT4"), "J2.OUT4")} />
-    <trace from="U5.OUT5" to="J2.FAN" thickness="0.3mm" pcbPathRelativeTo="board" pcbPath={route("U5.OUT5", J2f.col("FAN", -5.2), J2f.row("FAN"), "J2.FAN")} />
+    <trace from="U5.OUT1" to="J2.OUT1" thickness="0.3mm" {...boardPath(route("U5.OUT1", J2f.col("OUT1", -2.0), J2f.row("OUT1"), "J2.OUT1"))} />
+    <trace from="U5.OUT2" to="J2.OUT2" thickness="0.3mm" {...boardPath(route("U5.OUT2", J2f.col("OUT2", -1.2), J2f.row("OUT2"), "J2.OUT2"))} />
+    <trace from="U5.OUT3" to="J2.OUT3" thickness="0.3mm" {...boardPath(route("U5.OUT3", J2f.col("OUT3", -3.6), J2f.row("OUT3"), "J2.OUT3"))} />
+    <trace from="U5.OUT4" to="J2.OUT4" thickness="0.3mm" {...boardPath(route("U5.OUT4", J2f.col("OUT4", -4.4), J2f.row("OUT4"), "J2.OUT4"))} />
+    <trace from="U5.OUT5" to="J2.FAN" thickness="0.3mm" {...boardPath(route("U5.OUT5", J2f.col("FAN", -5.2), J2f.row("FAN"), "J2.FAN"))} />
     <trace from=".J2 > .COM" to="net.V12" />
 
     {/* FAUCET UART — IO33 TX (output-capable) / IO35 RX (input-only), both S-edge pins, the J3
@@ -863,51 +864,51 @@ export default () => (
     {/* IO35 splits across R27 (220Ω series): U1.IO35 drops below its pad row, jogs W into the sliver
         (opened by the IO34-haul nudge) onto R27.pin1 (N); pin2 (S) carries the tail down its own
         clear column, then E along the east-run S of U9 into the barrel. */}
-    <trace from="U1.IO35" to="R27.pin1" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="U1.IO35" to="R27.pin1" {...boardPath(route(
         "U1.IO35",
         { row: U1f.pin("IO35").y - 2 },  // clear the U1 pad row before the jog west
         R27f.row("pin1"),           // W onto R27's column (rot 270 → its board col, x -59.65)
         "R27.pin1",
-    )} />
-    <trace from="R27.pin2" to="J3.IO35" pcbPathRelativeTo="board" pcbPath={route(
+    ))} />
+    <trace from="R27.pin2" to="J3.IO35" {...boardPath(route(
         "R27.pin2",
         J3f.row("IO35", 2),         // down the sliver column to the east-run, S of U9
         J3f.col("IO35"),            // E into the barrel column
         "J3.IO35",
-    )} />
+    ))} />
     {/* IO33 splits across R26 (220Ω series): U1.IO33 down the C10/C11 channel, then E below C11 into
         the open pocket at R26.pin1 (W); pin2 (E) drops under the U9 body to the low band, then E
         into the barrel (approached from the W, S of the U9 pin column). */}
-    <trace from="U1.IO33" to="R26.pin1" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="U1.IO33" to="R26.pin1" {...boardPath(route(
         "U1.IO33",
         { row: U1f.pin("IO33").y - 3 },  // clear of the pad row before the jog west
         { col: channel(C10f.pin("pin2").x, C10f.pin("pin1").x) },  // the C10/C11 pin1-pin2 channel (top)
         R26f.row("pin1"),           // drop to R26's row (y -18.7), then E straight into pin1
         "R26.pin1",
-    )} />
-    <trace from="R26.pin2" to="J3.IO33" pcbPathRelativeTo="board" pcbPath={route(
+    ))} />
+    <trace from="R26.pin2" to="J3.IO33" {...boardPath(route(
         "R26.pin2",
         { row: R26f.pin("pin2").y - 1.45 },   // exit S out of R26.pin2, below D10's row (clears D10)
         U9f.col("VOUT2", 2),                   // then E, below D10, clear of U9's tab
         { row: U9f.pin("GND").y - 1.4 },       // S under the U9 cluster to the low band
         J3f.col("IO33"),
         "J3.IO33",
-    )} />
+    ))} />
     {/* On-board faucet ESD clamps — each TVS shunts the U1-side of its series resistor to the GND
         plane with a via-in-pad (POFV), the shortest loop. D11 taps R27.pin1 (the IO35 U1-side node)
         from the east; D10 taps R26.pin1 (the IO33 U1-side node) from the north. The inner pad of
         each via-in-pads straight to GND. */}
-    <trace from="D11.pin1" to="R27.pin1" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="D11.pin1" to="R27.pin1" {...boardPath(route(
         "D11.pin1",
         { row: R27f.pin("pin1").y },  // down to R27.pin1's row, then W into the pad (east entry — clears the U1.IO35 north approach)
         "R27.pin1",
-    )} />
+    ))} />
     <trace from=".D11 > .pin2" to="net.GND" />
-    <trace from="D10.pin2" to="R26.pin1" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="D10.pin2" to="R26.pin1" {...boardPath(route(
         "D10.pin2",
         R26f.row("pin1", 1),
         "R26.pin1",
-    )} />
+    ))} />
     <trace from=".D10 > .pin1" to="net.GND" />
     <trace from=".J3 > .GND" to="net.GND" />
 
@@ -927,35 +928,35 @@ export default () => (
         the same net); IO27 drops under U10's standing body just west of its pin barrels and
         turns west into its own barrel above J4. IO25's haul now ends at R21 (1k series) instead of
         the barrel; R21.pin2 → J4.IO25, with R22 (4.7k) pulling that J4-side node to 3V3. */}
-    <trace from="U1.IO25" to="R21.pin1" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="U1.IO25" to="R21.pin1" {...boardPath(route(
         "U1.IO25",
         U1f.below("IO25", 1.65),                            // bottom lane
         { col: channel(J3f.pin("IO33").x, R10f.pin("pin1").x) },  // drop between J3.IO33's column and the R field
         J4f.row("IO25", 1.2),                               // low band east under the LED field
         R21f.col("pin1"),                                   // rise into R21.pin1's column
         "R21.pin1",
-    )} />
+    ))} />
     {/* R21 series output → J4.IO25 barrel; R22 pull-up taps that same node and stitches to 3V3. */}
-    <trace from="R21.pin2" to="J4.IO25" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="R21.pin2" to="J4.IO25" {...boardPath(route(
         "R21.pin2",
         J4f.col("IO25"),                                    // E onto the barrel column, then S into it
         "J4.IO25",
-    )} />
-    <trace from="R22.pin2" to="R21.pin2" pcbPathRelativeTo="board" pcbPath={route("R22.pin2", "R21.pin2")} />
+    ))} />
+    <trace from="R22.pin2" to="R21.pin2" {...boardPath(route("R22.pin2", "R21.pin2"))} />
     <trace from=".R22 > .pin1" to="net.V3V3" />
-    <trace from="U1.IO26" to="J4.IO26" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="U1.IO26" to="J4.IO26" {...boardPath(route(
         "U1.IO26",
         U1f.below("IO26", 1.05),                            // middle lane
         J4f.col("IO26"),                                    // straight down the barrel column
         "J4.IO26",
-    )} />
-    <trace from="U1.IO27" to="J4.IO27" pcbPathRelativeTo="board" pcbPath={route(
+    ))} />
+    <trace from="U1.IO27" to="J4.IO27" {...boardPath(route(
         "U1.IO27",
         U1f.below("IO27", 0.45),                            // top lane
         J4f.col("IO27", 0.25),                              // just east of U10's pin barrels (the 0.15 floor)
         J4f.row("IO27", 1.5),                               // west into the barrel above J4
         "J4.IO27",
-    )} />
+    ))} />
     <trace from=".J4 > .GND" to="net.GND" />
     {/* IO23 — the switched moisture VCC's haul to J4 pin 7. IO23 is a north-row pad, so its
         pad-via drops STRAIGHT INTO the module interior on the 3V3 plane (inner1) — the west
@@ -965,14 +966,14 @@ export default () => (
         rides inner1 down the east flank (clear of the IO15 feed, which is on the bottom) into
         the south lane and the barrel. One via, never the antenna keepout — the interior IS the
         crossing. (The nearer top/bottom escapes are fenced by the boot wall and the pump comb.) */}
-    <trace from="U1.IO23" to="J4.IO23" pcbPathRelativeTo="board" pcbPath={routeInner("inner1",
+    <trace from="U1.IO23" to="J4.IO23" {...boardPath(routeInner("inner1",
         "U1.IO23",
         { row: U1f.pin("IO25").y + 2.4 },  // S off the pad into the interior's south strip (below the E GND corner pad's latitude)
         { col: U1f.pin("IO0").x + 3.78 },  // E through the interior and clear past the module's east pad column
         { row: J4f.pin("IO23").y + 1.3 },  // S the east flank on inner1 — the IO15 feed rides the bottom, so this lane is clear
         J4f.col("IO23"),
         "J4.IO23",
-    )} />
+    ))} />
 
     {/* PUMP DRIVERS — the two DRV8870 H-bridges (U11 pump A, U12 pump B). Single-direction drive:
         IN2 -> GND plane (auto-stitched, no route), only IN1 carries PWM from a WROOM north pin.
@@ -983,34 +984,34 @@ export default () => (
     <trace from=".U11 > .IN2" to="net.GND" />
     {/* IO17 pump-A PWM — middle lane of the north-edge comb: exit IO17's pad NORTH on the bottom to
         y13 (above the pad-shadow band), east, then north into U11.IN1. */}
-    <trace from="U1.IO17" to="U11.IN1" pcbPathRelativeTo="board" pcbPath={routeBottom(
+    <trace from="U1.IO17" to="U11.IN1" {...boardPath(routeBottom(
         "U1.IO17",
         { row: U1f.pin("IO17").y + 2.5 },   // above the pad-shadow band
         U11f.col("IN1"),
         "U11.IN1",
-    )} />
+    ))} />
     <trace from=".U11 > .VM" to="net.V12" />
     <trace from=".U11 > .GND" to="net.GND" />
     <trace from=".U11 > .PAD" to="net.GND" />
-    <trace from="U11.ISEN" to="R28.pin1" thickness="0.5mm" pcbPathRelativeTo="board" pcbPath={route("U11.ISEN", "R28.pin1")} />
+    <trace from="U11.ISEN" to="R28.pin1" thickness="0.5mm" {...boardPath(route("U11.ISEN", "R28.pin1"))} />
     <trace from=".R28 > .pin2" to="net.GND" />
     <trace from=".U11 > .VREF" to="net.V3V3" />
     {/* Pump OUT comb — the four 0.4mm motor lines fan north-east into J13, whose label order
         already matches the pads' W→E order, so the rows just descend eastward (pitch 0.7) and
         every riser/drop pair stays y-disjoint. Each OUT1 riser passes under its driver's sense
         resistor, between the pads. */}
-    <trace from="U11.OUT2" to="J13.AM2" thickness="0.4mm" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="U11.OUT2" to="J13.AM2" thickness="0.4mm" {...boardPath(route(
         "U11.OUT2",
         J13f.row("AM2", -1.15),
         J13f.col("AM2"),
         "J13.AM2",
-    )} />
-    <trace from="U11.OUT1" to="J13.AM1" thickness="0.4mm" pcbPathRelativeTo="board" pcbPath={route(
+    ))} />
+    <trace from="U11.OUT1" to="J13.AM1" thickness="0.4mm" {...boardPath(route(
         "U11.OUT1",
         J13f.row("AM1", -1.85),
         J13f.col("AM1"),
         "J13.AM1",
-    )} />
+    ))} />
     <trace from=".C17 > .pin1" to="net.V12" />
     <trace from=".C17 > .pin2" to="net.GND" />
     <trace from=".C18 > .pin1" to="net.V12" />
@@ -1020,30 +1021,30 @@ export default () => (
         lane, so it exits its pad NORTH on the bottom to y12 (above the pad-shadow band, boot wall is
         top), runs east under the open corridor, then north into U12.IN1 (the VM caps are top-only, a
         stitch via 0.86 mm off). */}
-    <trace from="U1.IO4" to="U12.IN1" pcbPathRelativeTo="board" pcbPath={routeBottom(
+    <trace from="U1.IO4" to="U12.IN1" {...boardPath(routeBottom(
         "U1.IO4",
         { row: U1f.pin("IO4").y + 2 },      // above the pad-shadow band
         U12f.col("IN1"),
         "U12.IN1",
-    )} />
+    ))} />
     <trace from=".U12 > .VM" to="net.V12" />
     <trace from=".U12 > .GND" to="net.GND" />
     <trace from=".U12 > .PAD" to="net.GND" />
-    <trace from="U12.ISEN" to="R29.pin1" thickness="0.5mm" pcbPathRelativeTo="board" pcbPath={route("U12.ISEN", "R29.pin1")} />
+    <trace from="U12.ISEN" to="R29.pin1" thickness="0.5mm" {...boardPath(route("U12.ISEN", "R29.pin1"))} />
     <trace from=".R29 > .pin2" to="net.GND" />
     <trace from=".U12 > .VREF" to="net.V3V3" />
-    <trace from="U12.OUT2" to="J13.BM2" thickness="0.4mm" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="U12.OUT2" to="J13.BM2" thickness="0.4mm" {...boardPath(route(
         "U12.OUT2",
         J13f.row("BM2", -2.55),
         J13f.col("BM2"),
         "J13.BM2",
-    )} />
-    <trace from="U12.OUT1" to="J13.BM1" thickness="0.4mm" pcbPathRelativeTo="board" pcbPath={route(
+    ))} />
+    <trace from="U12.OUT1" to="J13.BM1" thickness="0.4mm" {...boardPath(route(
         "U12.OUT1",
         J13f.row("BM1", -3.25),
         J13f.col("BM1"),
         "J13.BM1",
-    )} />
+    ))} />
     <trace from=".C19 > .pin1" to="net.V12" />
     <trace from=".C19 > .pin2" to="net.GND" />
     <trace from=".C20 > .pin1" to="net.V12" />
@@ -1059,13 +1060,13 @@ export default () => (
             barrel (routeInner ends there — the barrel conducts every layer, no closing drill).
         VCC (pin5) / GND (pin3) auto-stitch to their planes; C23 decouples VCC just N of the gate. */}
     {U15El}{R24El}{C23El}
-    <trace from="U1.IO19" to="U15.A" pcbPathRelativeTo="board" pcbPath={routeBottom(
+    <trace from="U1.IO19" to="U15.A" {...boardPath(routeBottom(
         "U1.IO19",
         { row: U1f.pin("IO19").y + 3 },     // clear the pad-shadow band
         U15f.row("A"),              // rot270: row() lands on A's board column — the y12→A riser
         "U15.A",
-    )} />
-    <trace from="U15.Y" to="J5.IO19" pcbPathRelativeTo="board" pcbPath={routeInner("bottom",
+    ))} />
+    <trace from="U15.Y" to="J5.IO19" {...boardPath(routeInner("bottom",
         "U15.Y",
         U15f.above("Y", 0.4),       // rot270: above() lands E of Y's board edge — jog E off the north pad onto the bottom, clear of GND's pad-via
         { row: U1f.pin("IO19").y + 4.5 },  // the E-bound corridor: S of C4/U13, N of A's y12 haul + the Q2.C hop via
@@ -1073,18 +1074,18 @@ export default () => (
         { row: J5f.pin("IO19").y - 1.5 },  // jog under J5's barrel row, over to the IO19 column
         J5f.col("IO19"),
         "J5.IO19",
-    )} />
+    ))} />
     <trace from=".U15 > .VCC" to="net.V3V3" />
     <trace from=".U15 > .GND" to="net.GND" />
     <trace from=".C23 > .pin1" to="net.V3V3" />
     <trace from=".C23 > .pin2" to="net.GND" />
     <trace from=".R24 > .pin2" to="net.GND" />
-    <trace from="R24.pin1" to="U15.B" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="R24.pin1" to="U15.B" {...boardPath(route(
         "R24.pin1",
         { row: R24f.pin("pin1").y - 0.27 },  // S off pin1 into the flank lane
         { col: U15f.pin("B").x },   // E (over RXD on the bottom) to B's column, then N into B's S face
         "U15.B",
-    )} />
+    ))} />
     {/* IO2 relay — up the east corridor, split across layers: TOP from the pad through the
         module/U6 channel (the original col), jogging east at y9.3 (above U6's pads, below the
         IO0 lane) into the column just east of U13's pad rows, stopping short of the south row
@@ -1092,7 +1093,7 @@ export default () => (
         then up IO2's own barrel column — west of U2's pad block, east of IO19's y29.5 jog —
         entering the barrel from the south. Mixed-layer, so the path is assembled from the
         same frame-derived coordinates route() would use. */}
-    <trace from="U1.IO2" to="J5.IO2" pcbPathRelativeTo="board" pcbPath={(() => {
+    <trace from="U1.IO2" to="J5.IO2" {...boardPath((() => {
         const col1 = channel(U1f.pin("IO0").x + 2.725, U6f.pin("VCC").x - 1.265) // the module-east / U6-west pad channel
         const col2 = U13f.pin("pin8").x + 0.635 // just east of U13's pad rows, west of C4
         const y0 = U1f.pin("IO2").y            // exit the pad east on its own row
@@ -1109,7 +1110,7 @@ export default () => (
             { x: J5f.pin("IO2").x, y: dropY },  // bottom: east clear of U13's south-pad shadows
             "J5.IO2",
         ]
-    })()} />
+    })())} />
     <trace from=".J5 > .V5" to="net.V5" />
     <trace from=".J5 > .GND" to="net.GND" />
 
@@ -1120,10 +1121,10 @@ export default () => (
         pad row (J6y-3.4) and lanes step toward the barrels as the reach shortens (pitch 0.7).
         A west lane then passes only stubs east of its own start and only drops whose spans
         begin above it — no lane crosses a foreign stub or drop. */}
-    <trace from="U2.GPB0" to="J6.RA1" pcbPathRelativeTo="board" pcbPath={route("U2.GPB0", J6f.row("RA1", -1.3), J6f.col("RA1"), "J6.RA1")} />
-    <trace from="U2.GPB1" to="J6.RA2" pcbPathRelativeTo="board" pcbPath={route("U2.GPB1", J6f.row("RA2", -2.0), J6f.col("RA2"), "J6.RA2")} />
-    <trace from="U2.GPB2" to="J6.RA3" pcbPathRelativeTo="board" pcbPath={route("U2.GPB2", J6f.row("RA3", -2.7), J6f.col("RA3"), "J6.RA3")} />
-    <trace from="U2.GPB3" to="J6.RA4" pcbPathRelativeTo="board" pcbPath={route("U2.GPB3", J6f.row("RA4", -3.4), J6f.col("RA4"), "J6.RA4")} />
+    <trace from="U2.GPB0" to="J6.RA1" {...boardPath(route("U2.GPB0", J6f.row("RA1", -1.3), J6f.col("RA1"), "J6.RA1"))} />
+    <trace from="U2.GPB1" to="J6.RA2" {...boardPath(route("U2.GPB1", J6f.row("RA2", -2.0), J6f.col("RA2"), "J6.RA2"))} />
+    <trace from="U2.GPB2" to="J6.RA3" {...boardPath(route("U2.GPB2", J6f.row("RA3", -2.7), J6f.col("RA3"), "J6.RA3"))} />
+    <trace from="U2.GPB3" to="J6.RA4" {...boardPath(route("U2.GPB3", J6f.row("RA4", -3.4), J6f.col("RA4"), "J6.RA4"))} />
     <trace from=".J6 > .GND" to="net.GND" />
 
     {/* REEDS B (reservoir B + carbonator low/high) -> 0x21 GPB inputs; J7 sits below U3's
@@ -1134,12 +1135,12 @@ export default () => (
         a foreign drop. GPB0's descent jogs east to -14.6 — off its own pad column, which
         J9.B's escape channel now occupies — threading between that channel and GPB1's
         column, and passing under RB2's lane start. */}
-    <trace from="U3.GPB0" to="J7.RB1" pcbPathRelativeTo="board" pcbPath={route("U3.GPB0", U3f.below("GPB0", 0.35), { col: J7f.pin("RB1").x - 6.6 }, J7f.row("RB1", 1.24), J7f.col("RB1"), "J7.RB1")} />
-    <trace from="U3.GPB1" to="J7.RB2" pcbPathRelativeTo="board" pcbPath={route("U3.GPB1", J7f.row("RB2", 1.73), J7f.col("RB2"), "J7.RB2")} />
-    <trace from="U3.GPB2" to="J7.RB3" pcbPathRelativeTo="board" pcbPath={route("U3.GPB2", J7f.row("RB3", 2.22), J7f.col("RB3"), "J7.RB3")} />
-    <trace from="U3.GPB3" to="J7.RB4" pcbPathRelativeTo="board" pcbPath={route("U3.GPB3", J7f.row("RB4", 2.71), J7f.col("RB4"), "J7.RB4")} />
-    <trace from="U3.GPB4" to="J7.CLO" pcbPathRelativeTo="board" pcbPath={route("U3.GPB4", J7f.row("CLO", 3.20), J7f.col("CLO"), "J7.CLO")} />
-    <trace from="U3.GPB5" to="J7.CHI" pcbPathRelativeTo="board" pcbPath={route("U3.GPB5", J7f.row("CHI", 3.69), J7f.col("CHI"), "J7.CHI")} />
+    <trace from="U3.GPB0" to="J7.RB1" {...boardPath(route("U3.GPB0", U3f.below("GPB0", 0.35), { col: J7f.pin("RB1").x - 6.6 }, J7f.row("RB1", 1.24), J7f.col("RB1"), "J7.RB1"))} />
+    <trace from="U3.GPB1" to="J7.RB2" {...boardPath(route("U3.GPB1", J7f.row("RB2", 1.73), J7f.col("RB2"), "J7.RB2"))} />
+    <trace from="U3.GPB2" to="J7.RB3" {...boardPath(route("U3.GPB2", J7f.row("RB3", 2.22), J7f.col("RB3"), "J7.RB3"))} />
+    <trace from="U3.GPB3" to="J7.RB4" {...boardPath(route("U3.GPB3", J7f.row("RB4", 2.71), J7f.col("RB4"), "J7.RB4"))} />
+    <trace from="U3.GPB4" to="J7.CLO" {...boardPath(route("U3.GPB4", J7f.row("CLO", 3.20), J7f.col("CLO"), "J7.CLO"))} />
+    <trace from="U3.GPB5" to="J7.CHI" {...boardPath(route("U3.GPB5", J7f.row("CHI", 3.69), J7f.col("CHI"), "J7.CHI"))} />
     <trace from=".J7 > .GND" to="net.GND" />
 
     {/* DISPLAY: the front 4.3" config panel's whole loom lands on J9 — RS485 signal AND the panel's
@@ -1155,41 +1156,41 @@ export default () => (
         directly under the pair (each pin a straight drop off its transceiver pad's column); D1
         stands rot 90 in the bay west of R6 — A/B pads on its north row, GND south toward J9 —
         taps A in the lane south of U7's pad row and drops B straight into J9.B's barrel. */}
-    <trace from="U7.A" to="R6.pin1" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="U7.A" to="R6.pin1" {...boardPath(route(
         "U7.A",
         U7f.col("A"),               // straight down; the closing jog lands inside pin1
         "R6.pin1",
-    )} />
-    <trace from="U7.B" to="R6.pin2" pcbPathRelativeTo="board" pcbPath={route(
+    ))} />
+    <trace from="U7.B" to="R6.pin2" {...boardPath(route(
         "U7.B",
         U7f.col("B"),
         "R6.pin2",
-    )} />
-    <trace from="U7.A" to="D1.A" pcbPathRelativeTo="board" pcbPath={route(
+    ))} />
+    <trace from="U7.A" to="D1.A" {...boardPath(route(
         "U7.A",
         U7f.above("A", 0.305),      // U7 sits rot 180: its local "above" is board-south — the lane under the pad row
         D1f.row("A"),               // D1 sits rot 90: its local "row" is the board column into A
         "D1.A",
-    )} />
-    <trace from="R6.pin1" to="J9.A" pcbPathRelativeTo="board" pcbPath={route(
+    ))} />
+    <trace from="R6.pin1" to="J9.A" {...boardPath(route(
         "R6.pin1",
         J9f.row("A", 2),            // west over the barrel row
         J9f.col("A"),
         "J9.A",
-    )} />
-    <trace from="R6.pin2" to="J9.B" pcbPathRelativeTo="board" pcbPath={route(
+    ))} />
+    <trace from="R6.pin2" to="J9.B" {...boardPath(route(
         "R6.pin2",
         R6f.below("pin2", 0.97),    // clear of the pad before the east jog
         { col: channel(J9f.pin("GND").x, J9f.pin("V12").x) }, // the GND/V12 barrel channel
         J9f.row("B", -2.2),         // the strip south of the connector row
         J9f.col("B"),
         "J9.B",
-    )} />
-    <trace from="D1.B" to="J9.B" pcbPathRelativeTo="board" pcbPath={route(
+    ))} />
+    <trace from="D1.B" to="J9.B" {...boardPath(route(
         "D1.B",
         J9f.row("B", 1.5),          // straight drop off B's column, into the barrel's north face
         "J9.B",
-    )} />
+    ))} />
     <trace from=".D1 > .GND" to="net.GND" />
     <trace from=".J9 > .GND" to="net.GND" />
     <trace from=".J9 > .V12" to="net.V12" />
@@ -1206,10 +1207,10 @@ export default () => (
         GPIO) -> R5 (1k base) -> Q1 base; Q1 collector sinks U8 -, emitter to the GND plane;
         U8 + on the 5 V plane. IO13 is a plain GPIO (not a strapping pin), so it boots high-Z
         and the transducer stays silent until firmware drives it. */}
-    <trace from="Q1.C" to="U8._NEG" pcbPathRelativeTo="board" pcbPath={route("Q1.C", U8f.row("_NEG", 0), "U8._NEG")} />
+    <trace from="Q1.C" to="U8._NEG" {...boardPath(route("Q1.C", U8f.row("_NEG", 0), "U8._NEG"))} />
     <trace from=".Q1 > .E" to="net.GND" />
-    <trace from="R5.pin1" to="Q1.B" pcbPathRelativeTo="board" pcbPath={route("R5.pin1", "Q1.B")} />
-    <trace from="R5.pin2" to="U1.IO13" pcbPathRelativeTo="board" pcbPath={route("R5.pin2", "U1.IO13")} />
+    <trace from="R5.pin1" to="Q1.B" {...boardPath(route("R5.pin1", "Q1.B"))} />
+    <trace from="R5.pin2" to="U1.IO13" {...boardPath(route("R5.pin2", "U1.IO13"))} />
     {/* D7 flyback clamp across the coil. pin1 (cathode) commons to the 5V plane at its own stitch
         via — the same node as U8._POS (which stitches there too), so no top tap is needed and the
         freewheel loop closes through the plane. pin2 (anode) → U8._NEG (Q1.C): _NEG sits N of the
@@ -1218,10 +1219,10 @@ export default () => (
         under IO26, and climbs a via into _NEG. */}
     {D7El}
     <trace from=".D7 > .pin1" to="net.V5" />
-    <trace from="D7.pin2" to="U8._NEG" pcbPathRelativeTo="board" pcbPath={routeBottom(
+    <trace from="D7.pin2" to="U8._NEG" {...boardPath(routeBottom(
         "D7.pin2",
         "U8._NEG",
-    )} />
+    ))} />
 
     {/* GAS: ACEIRMC MQ-6 combustible / refrigerant-leak sensor, mounted low on the
         rear cabinet floor (catches dense R-600a pooling). 5 V heater supply. BOTH
@@ -1247,17 +1248,17 @@ export default () => (
     <trace from="R3.pin2" to="R4.pin1" pcbPath={route("R3.pin2", "R4.pin1")} />
     <trace from=".R2 > .pin2" to="net.GND" />
     <trace from=".R4 > .pin2" to="net.GND" />
-    <trace from="R2.pin1" to="U1.IO39" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="R2.pin1" to="U1.IO39" {...boardPath(route(
         "R2.pin1",
         R2f.row("pin1", -1.16),     // the lane between R2's pads and R1's north pad
         { col: R2f.pin("pin1").x + 0.7 },  // ascend east of the grid's east pad column
         U1f.below("IO39", 0.55),
         U1f.col("IO39", 0),
         "U1.IO39",
-    )} />
-    <trace from="R4.pin1" to="U1.IO36" pcbPathRelativeTo="board" pcbPath={route("R4.pin1", U1f.col("IO36", 0), "U1.IO36")} />
-    <trace from="R1.pin1" to="J11.AOUT" pcbPathRelativeTo="board" pcbPath={route("R1.pin1", J11f.row("AOUT", 0), "J11.AOUT")} />
-    <trace from="R3.pin1" to="J11.DOUT" pcbPathRelativeTo="board" pcbPath={route("R3.pin1", J11f.row("DOUT", 0), "J11.DOUT")} />
+    ))} />
+    <trace from="R4.pin1" to="U1.IO36" {...boardPath(route("R4.pin1", U1f.col("IO36", 0), "U1.IO36"))} />
+    <trace from="R1.pin1" to="J11.AOUT" {...boardPath(route("R1.pin1", J11f.row("AOUT", 0), "J11.AOUT"))} />
+    <trace from="R3.pin1" to="J11.DOUT" {...boardPath(route("R3.pin1", J11f.row("DOUT", 0), "J11.DOUT"))} />
     <trace from=".J11 > .GND" to="net.GND" />
     {/* Interlock B-side (truth table above): the divided-DOUT node → R25 (0Ω) → the B-haul → U15.B,
         with R24 pulling B low at the gate. R25 sits in the clear S band E of the divider. Its DOUT
@@ -1267,7 +1268,7 @@ export default () => (
     {R25El}
     {/* R25 sits just E of U15, so B (pin2) climbs straight up the flank into U15.B; DOUT (pin1)
         runs W under U1's south pads on the inner plane to the divider. */}
-    <trace from="R4.pin1" to="R25.pin1" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="R4.pin1" to="R25.pin1" {...boardPath(route(
         "R4.pin1",
         { via: "inner2" },                             // drop onto the inner plane at R4.pin1
         { col: R4f.pin("pin1").x + 1.2 },              // E off R4.pin1, clear of R4.pin2's GND-via column
@@ -1276,8 +1277,8 @@ export default () => (
         { row: R25f.pin("pin1").y },                   // N into R25.pin1's row
         { via: "top" },                                // back to top at the pad
         "R25.pin1",
-    )} />
-    <trace from="R25.pin2" to="U15.B" pcbPathRelativeTo="board" pcbPath={route(
+    ))} />
+    <trace from="R25.pin2" to="U15.B" {...boardPath(route(
         "R25.pin2",
         { via: "bottom" },                             // drop onto the bottom at R25.pin2
         { col: R10f.pin("pin1").x - 1.6 },             // W to the flank column, W of the IO15→R10 feed
@@ -1285,7 +1286,7 @@ export default () => (
         { via: "top" },                                // back to top, N of the wall
         { row: U15f.pin("B").y },                      // N to B's row, then W into the pad
         "U15.B",
-    )} />
+    ))} />
 
     {/* V12 decoupling. HF: two 0.1uF ceramics (C1/C2 aligned at y1.33) on the V12 island
         by the ULN/manifold block, snubbing the fast solenoid-turn-off edge. BULK: a
@@ -1334,11 +1335,11 @@ export default () => (
     {/* 1-wire pull-up tap: R9.pin2 drops onto IO26 at the SENSORS connector, sharing the pad with
         the IO26 run to U1 — the external 4.7k sits right where the DS18B20 probe loom leaves the
         board. Exit pin2's west face, a 0.75 mm jog onto the column, straight south into the pad. */}
-    <trace from="R9.pin2" to="J4.IO26" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="R9.pin2" to="J4.IO26" {...boardPath(route(
         "R9.pin2",
         J4f.col("IO26", 0),
         "J4.IO26",
-    )} />
+    ))} />
 
     {/* ── Indicator LEDs — one labelled column on the west edge ──────────────────────
         Five rows at 2.5 pitch (LEDs x -39.75, their 470R C23179 resistors x -43.2), each
@@ -1382,36 +1383,36 @@ export default () => (
         IO15 comes down U1's east flank (between the GND corner pad and R5.pin2) and takes the
         top row, entering R10.pin1 by its north face; IO12/IO14 drop south off the pad row and nest
         into R11/R12 by their west faces — east pin to upper row, so nothing crosses. */}
-    <trace from="U1.IO15" to="R10.pin1" pcbPathRelativeTo="board" pcbPath={routeBottom(
+    <trace from="U1.IO15" to="R10.pin1" {...boardPath(routeBottom(
         "U1.IO15",
         { col: U1f.pin("IO0").x + 2.79 },  // east-flank lane, hugging U1's east pads — leaves the U6 side for the interlock B-haul
         { row: R10f.pin("pin1").y + 0.15 },  // north of the R row, over to pin1's column
         R10f.col("pin1"),
         "R10.pin1",
-    )} />
-    <trace from="R10.pin2" to="D2.pin2" pcbPathRelativeTo="board" pcbPath={route("R10.pin2", "D2.pin2")} />{/* rot 0: pin2 is the west pad, the cathode */}
-    <trace from=".D2 > .anode" to="net.V3V3" />
-    <trace from="U1.IO12" to="R11.pin1" pcbPathRelativeTo="board" pcbPath={routeBottom(
+    ))} />
+    <trace from="R10.pin2" to="D2.pin2" {...boardPath(route("R10.pin2", "D2.pin2"))} />{/* rot 0: pin2 is the west pad, the cathode */}
+    <trace from=".D2 > .pin1" to="net.V3V3" />{/* the anode */}
+    <trace from="U1.IO12" to="R11.pin1" {...boardPath(routeBottom(
         "U1.IO12",
         R11f.row("pin1"),
         "R11.pin1",
-    )} />
-    <trace from="R11.pin2" to="D3.pin1" pcbPathRelativeTo="board" pcbPath={route("R11.pin2", "D3.pin1")} />
-    <trace from=".D3 > .cathode" to="net.GND" />
-    <trace from="U1.IO14" to="R12.pin1" pcbPathRelativeTo="board" pcbPath={routeBottom(
+    ))} />
+    <trace from="R11.pin2" to="D3.pin1" {...boardPath(route("R11.pin2", "D3.pin1"))} />
+    <trace from=".D3 > .pin2" to="net.GND" />{/* the cathode */}
+    <trace from="U1.IO14" to="R12.pin1" {...boardPath(routeBottom(
         "U1.IO14",
         R12f.row("pin1"),
         "R12.pin1",
-    )} />
-    <trace from="R12.pin2" to="D4.pin1" pcbPathRelativeTo="board" pcbPath={route("R12.pin2", "D4.pin1")} />
-    <trace from=".D4 > .cathode" to="net.GND" />
+    ))} />
+    <trace from="R12.pin2" to="D4.pin1" {...boardPath(route("R12.pin2", "D4.pin1"))} />
+    <trace from=".D4 > .pin2" to="net.GND" />{/* the cathode */}
     {/* rails: plane -> R -> anode, cathode -> GND (R/LED pads auto-stitch to their planes) */}
     <trace from=".R13 > .pin1" to="net.V3V3" />
-    <trace from="R13.pin2" to="D5.pin1" pcbPathRelativeTo="board" pcbPath={route("R13.pin2", "D5.pin1")} />
-    <trace from=".D5 > .cathode" to="net.GND" />
+    <trace from="R13.pin2" to="D5.pin1" {...boardPath(route("R13.pin2", "D5.pin1"))} />
+    <trace from=".D5 > .pin2" to="net.GND" />{/* the cathode */}
     <trace from=".R14 > .pin1" to="net.V5" />
-    <trace from="R14.pin2" to="D6.pin1" pcbPathRelativeTo="board" pcbPath={route("R14.pin2", "D6.pin1")} />
-    <trace from=".D6 > .cathode" to="net.GND" />
+    <trace from="R14.pin2" to="D6.pin1" {...boardPath(route("R14.pin2", "D6.pin1"))} />
+    <trace from=".D6 > .pin2" to="net.GND" />{/* the cathode */}
 
     {/* ── USB-C programming block ─────────────────────────────────────────────────────
         USB-C receptacle (J14, west edge above the WROOM, opening flush to the west board edge) +
@@ -1450,62 +1451,62 @@ export default () => (
     <trace from=".J14 > .pin2" to="net.GND" />
     <trace from=".J14 > .pin3" to="net.GND" />
     <trace from=".J14 > .pin4" to="net.GND" />
-    <trace from="R15.pin1" to="J14.pin6" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="R15.pin1" to="J14.pin6" {...boardPath(route(
         "R15.pin1",
         R15f.col("pin1", -1),
         R15f.row("pin1", 0.2),
         J14f.row("pin6", -2.3),
         "J14.pin6",
-    )} />
+    ))} />
     <trace from=".R15 > .pin2" to="net.GND" />
-    <trace from="R16.pin1" to="J14.pin12" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="R16.pin1" to="J14.pin12" {...boardPath(route(
         "R16.pin1",
         R16f.col("pin1", -1),
         R16f.row("pin1", -1.9),
         J14f.row("pin12", -2.3),
         "J14.pin12",
-    )} />
+    ))} />
     <trace from=".R16 > .pin2" to="net.GND" />
     {/* D+ = J14 pin8(A6)+pin10(B6), D- = J14 pin9(A7)+pin7(B7); the connector ties both USB-C
         orientations. Pads interleave D-/D+/D-/D+ (B7 18.5 / A6 18.0 / A7 17.5 / B6 17.0) at 0.5 mm
         pitch. All top, no vias. */}
-    <trace from="U14.pin1" to="J14.pin10" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="U14.pin1" to="J14.pin10" {...boardPath(route(
         "U14.pin1",
         U14f.row("pin1", 0.8),
         U14f.col("pin1", 2.45),
         J14f.row("pin10", 1.08),
         "J14.pin10",
-    )} />
-    <trace from="J14.pin10" to="J14.pin8" pcbPathRelativeTo="board" pcbPath={route("J14.pin10", J14f.row("pin10", -1.4), "J14.pin8")} />
-    <trace from="U14.pin3" to="J14.pin9" pcbPathRelativeTo="board" pcbPath={route("U14.pin3", dMinusLane, "J14.pin9")} />
-    <trace from="U14.pin3" to="J14.pin7" pcbPathRelativeTo="board" pcbPath={route("U14.pin3", dMinusLane, "J14.pin7")} />
+    ))} />
+    <trace from="J14.pin10" to="J14.pin8" {...boardPath(route("J14.pin10", J14f.row("pin10", -1.4), "J14.pin8"))} />
+    <trace from="U14.pin3" to="J14.pin9" {...boardPath(route("U14.pin3", dMinusLane, "J14.pin9"))} />
+    <trace from="U14.pin3" to="J14.pin7" {...boardPath(route("U14.pin3", dMinusLane, "J14.pin7"))} />
     {/* ESD array: GND + VBUS rail + bypass cap; D+/D- pass through to the bridge. */}
     <trace from=".U14 > .pin2" to="net.GND" />
     {/* J14 VBUS pads: pin16 is the NORTH pad (y 20.15), pin15 the SOUTH (y 15.35). Top, no vias. */}
-    <trace from="U14.pin5" to="C22.pin1" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="U14.pin5" to="C22.pin1" {...boardPath(route(
         "U14.pin5",
         U14f.row("pin5", -0.8),
         C22f.row("pin1", -1.5),
         "C22.pin1",
-    )} />
-    <trace from="C22.pin1" to="J14.pin16" pcbPathRelativeTo="board" pcbPath={route(
+    ))} />
+    <trace from="C22.pin1" to="J14.pin16" {...boardPath(route(
         "C22.pin1",
         C22f.col("pin1", -1.25),
         J14f.col("pin16", 0),
         "J14.pin16",
-    )} />
-    <trace from="U14.pin5" to="J14.pin15" pcbPathRelativeTo="board" pcbPath={route(
+    ))} />
+    <trace from="U14.pin5" to="J14.pin15" {...boardPath(route(
         "U14.pin5",
         U14f.row("pin5", -0.8),
         "J14.pin15"
-    )} />
+    ))} />
     <trace from=".C22 > .pin2" to="net.GND" />
-    <trace from="U14.pin6" to="U13.D_POS" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="U14.pin6" to="U13.D_POS" {...boardPath(route(
         "U14.pin6", U14f.row("pin6", 0.95), U13f.below("D_POS", 0.3775), U13f.col("D_POS"), "U13.D_POS",
-    )} />
-    <trace from="U14.pin4" to="U13.D_NEG" pcbPathRelativeTo="board" pcbPath={route(
+    ))} />
+    <trace from="U14.pin4" to="U13.D_NEG" {...boardPath(route(
         "U14.pin4", U14f.row("pin4", 1.35), U13f.below("D_NEG", 0.7775), U13f.col("D_NEG"), "U13.D_NEG",
-    )} />
+    ))} />
     {/* CH340B: 3V3 supply (VCC + V3 tied for 3.3 V op) + 0.1uF decoupling; UART crossed to
         the WROOM (bridge TXD -> ESP RXD0/IO3, bridge RXD -> ESP TXD0/IO1). */}
     <trace from=".U13 > .VCC" to="net.V3V3" />
@@ -1517,14 +1518,14 @@ export default () => (
         target, RXD east pad → the west target), so RXD detours around TXD through the module's
         NE window (the pad-free band between IO2's shadow and the north row's) while TXD takes
         the short nested Z west under R16 and the shell pill into IO3. */}
-    <trace from="U13.TXD" to="U1.IO3" pcbPathRelativeTo="board" pcbPath={routeBottom(
+    <trace from="U13.TXD" to="U1.IO3" {...boardPath(routeBottom(
         "U13.TXD",
         { row: R16f.pin("pin1").y + 0.7 },  // south past the comb's band, under R16's shadow
         { col: R16f.pin("pin1").x - 0.8 },  // between R16.pin1's shadow and its J14 route's column
         { row: U1f.pin("IO3").y + 1.45 },   // the low tier, under J14's shell pill
         "U1.IO3",
-    )} />
-    <trace from="U13.RXD" to="U1.IO1" pcbPathRelativeTo="board" pcbPath={(() => {
+    ))} />
+    <trace from="U13.RXD" to="U1.IO1" {...boardPath((() => {
         // Bottom out of the pad block and east past TXD's column; the pump comb owns the bottom's
         // y10.9-12.1 band clear across, so the crossing vias to the TOP at 12.55 (above IO19's
         // lane) and descends the D_NEG/pin7 channel's east side — the boot wall ends at IO0, so
@@ -1544,37 +1545,37 @@ export default () => (
             { x: U1f.pin("IO1").x, y: U1f.pin("IO1").y - 2.45 },
             "U1.IO1",
         ]
-    })()} />
+    })())} />
     {/* Auto-reset cross-coupled pair (see block header for the truth table): the six internal
         DTR/RTS connections, then each collector's reach — Q3 down the far-west lane into U1's
         north-edge corridor to IO0; Q2 around the far-west flank to EN on the south edge. */}
     {/* base nodes: each transistor's base to the near (south) pin of its base resistor */}
-    <trace from="Q2.B" to="R17.pin1" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="Q2.B" to="R17.pin1" {...boardPath(route(
         "Q2.B",
         R17f.row("pin1"),            // rise B's column, between R17's pads, west into pin1
         "R17.pin1"
-    )} />
-    <trace from="Q3.B" to="R18.pin1" pcbPathRelativeTo="board" pcbPath={route("Q3.B", "R18.pin1")} />
+    ))} />
+    <trace from="Q3.B" to="R18.pin1" {...boardPath(route("Q3.B", "R18.pin1"))} />
     {/* Cross-coupled pair. The two trunks leave U13 on OPPOSITE sides so they never
         cross: RTS exits east and runs the high rail to R18.pin2, then hops to Q2.E on the
         bottom (routeBottom, west past R17's column and down to the emitter row); DTR exits
         west and runs the lane between C21/Q3's pad tops and U13's dropped north row (y26.77)
         to Q3.E, which links up to R17.pin2 along its row. */}
-    <trace from="U13.RTS" to="R18.pin2" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="U13.RTS" to="R18.pin2" {...boardPath(route(
         "U13.RTS",
         { row: U13f.pin("pin16").y + 1.28 },  // clear band between U13's north pads and the tacts' south pads
         { col: R18f.pin("pin1").x + 1.4 },   // west under the tacts, east of SW2's west pad and R18
         { row: R18f.pin("pin2").y },         // up the R18/SW2 flank to R18.pin2's level
         "R18.pin2")
-    } />
-    <trace from="R18.pin2" to="Q2.E" pcbPathRelativeTo="board" pcbPath={routeBottom(
+    )} />
+    <trace from="R18.pin2" to="Q2.E" {...boardPath(routeBottom(
         "R18.pin2",
         { col: R17f.pin("pin2").x + 0.75 },  // out the pad's west side, between R17's column and Q3
         { row: Q2f.pin("E").y - 1.1 },       // the lane below the B/E pad row, clear of B's and C's shadows
         { col: Q2f.pin("E").x },     // west under the pad row, rising only at E's own column
         "Q2.E"
-    )} />
-    <trace from="U13.DTR" to="Q3.E" pcbPathRelativeTo="board" pcbPath={route(
+    ))} />
+    <trace from="U13.DTR" to="Q3.E" {...boardPath(route(
         "U13.DTR",
         { row: U13f.pin("pin16").y - 1.25 },  // drop below U13's north-pad shadow (the CH340B land's pads run 0.25 deeper than the C's)
         { col: C21f.pin("pin1").x + 1.1 },   // west to just east of C21
@@ -1583,26 +1584,27 @@ export default () => (
         Q3f.col("E", -1),            // rise into the Q3.B/Q3.C gap — the proven Q3.E approach
         Q3f.row("E"),
         "Q3.E"
-    )} />
-    <trace from="Q3.E" to="R17.pin2" pcbPathRelativeTo="board" pcbPath={route(
+    ))} />
+    <trace from="Q3.E" to="R17.pin2" {...boardPath(route(
         "Q3.E",
         { col: R18f.pin("pin1").x - 1.15 },  // jog west off the pad, clear of R18's pin1 column
         R17f.row("pin2"),            // rise, east along R17's row into pin2
         "R17.pin2"
-    )} />
+    ))} />
     {/* Q2's collector reach to EN, on inner2 (the 5V plane, empty here but for SCL). Both west and
-        east lanes anchor to J14's SW mounting ear (pin2): the west lane runs W of the ear holes
-        (which reach ~0.7 mm off their -64.77 centres), the east lane S of the south ears' holes (drill
-        edge ~11.78) and N of SCL (10.95) — so the run clears J14's plated holes by ~0.2 mm and tracks
-        the connector if it moves. It then hops the SCL/SDA + bottom-copper wall at the one open top
+        east lanes anchor to J14's SW mounting ear (pin2), whose pad reaches 0.9 W and 0.6 S of its
+        centre on every copper layer: the west lane runs 0.15 W of the ear pads, the east lane is
+        centred between the south ears' pads and SCL's lane — so the run tracks the connector if it
+        moves. It then hops the SCL/SDA + bottom-copper wall at the one open top
         window (x -40, between the IO2 riser and U6) and runs west under the module into EN from the N.
         The east lane must sit LOW (under the ears) but the top-hop via must sit HIGH (N of the
         bottom-layer 11.5/13.5 runs it would otherwise drill into), so the short rise at the via is
         load-bearing, not slack. C12's RC feed still enters EN from the south. */}
-    <trace from="Q2.C" to="U1.EN" pcbPathRelativeTo="board" pcbPath={(() => {
+    <trace from="Q2.C" to="U1.EN" {...boardPath((() => {
         const c = Q2f.pin("C"), en = U1f.pin("EN"), ear = J14f.pin("pin2")
-        const westLane = ear.x - 1.05   // W of J14's mounting-ear holes (ear centre -64.77, hole reaches ~-65.47)
-        const eastLane = ear.y - 0.70   // S of the south ears' holes (drill edge ~11.78), N of SCL (10.95)
+        const westLane = ear.x - 0.9 - 0.25                        // 0.15 W of the west ears' pads
+        const sclLane = U1f.pin("IO19").y + 1.95                    // SCL's inner2 row (U1.IO22 → J8.SCL)
+        const eastLane = (sclLane + 0.1 + ear.y - 0.6) / 2          // centred between SCL's edge and the south ears' pads
         const cross = U1f.pin("IO2").x + 8.28   // the one open top window (E of the IO2 riser)
         const viaN = U1f.pin("IO19").y + 3.2    // top-hop via, N of the bottom-layer 11.5 run (the ear-low east lane can't reach it)
         const viaS = U1f.pin("IO19").y + 1.0    // back to inner2, S of SCL
@@ -1626,22 +1628,22 @@ export default () => (
             { x: en.x, y: underLane },
             "U1.EN",                                                      // top stub S into EN (C12 enters from the S)
         ]
-    })()} />
-    <trace from="Q3.C" to="U1.IO0" pcbPathRelativeTo="board" pcbPath={route(
+    })())} />
+    <trace from="Q3.C" to="U1.IO0" {...boardPath(route(
         "Q3.C",
         { col: channel(U1f.pin("IO1").x, U1f.pin("IO22").x) },   // drop the west lane, clear of the CC/J14 block
         U1f.above("IO0", 0.475),                                 // corridor centred in the lane between U1's tall north pads and the CC2 dip
         "U1.IO0",
-    )} />
+    ))} />
     {/* R8's pull-up reach — R8 sits S of U13, just W of IO0's column (it vacated its old -46 seat for
         the U15 interlock): pin1 drops S off its pad into the clear band above the pump comb, then E to
         IO0's column and straight down into the pad (all IO0 net, so the boot wall it meets is same-net). */}
-    <trace from="R8.pin1" to="U1.IO0" pcbPathRelativeTo="board" pcbPath={route(
+    <trace from="R8.pin1" to="U1.IO0" {...boardPath(route(
         "R8.pin1",
         { row: U1f.pin("IO0").y + 4.5 },  // drop S off pin1, above the pump-comb band
         { col: U1f.pin("IO0").x },   // W to IO0's column
         "U1.IO0",
-    )} />
+    ))} />
     {/* Manual BOOT (IO0) / RESET (EN) — each tact connects one diagonal pad pair (see the
         placement block). SW1's boot line exits pin4 (NE) east over J5's body, drops the J5
         GND/V5 ring channel, jogs into U13's pin9/pin10–pin7/pin8 column gap (east of the
@@ -1650,7 +1652,7 @@ export default () => (
         rises by its own via just north of IO0's pad. SW2's reset line hops to the bottom at pin3 (NW), drops straight down its own
         column east of R18's seat, crosses under the collector row, and rises into Q2.C's pad
         via from the south. */}
-    <trace from="SW1.pin4" to="U1.IO0" pcbPathRelativeTo="board" pcbPath={(() => {
+    <trace from="SW1.pin4" to="U1.IO0" {...boardPath((() => {
         const p4 = SW1f.pin("pin4")
         const ringCol = channel(J5f.pin("GND").x, J5f.pin("V5").x)  // the J5 GND/V5 ring channel
         const col = U13f.pin("pin8").x - 0.635  // the pin9/pin10 = pin7/pin8 gap column
@@ -1669,15 +1671,15 @@ export default () => (
             { x: io0.x, y: lane },
             "U1.IO0",
         ]
-    })()} />
+    })())} />
     <trace from=".SW1 > .pin1" to="net.GND" />
-    <trace from="SW2.pin3" to="Q2.C" pcbPathRelativeTo="board" pcbPath={routeBottom(
+    <trace from="SW2.pin3" to="Q2.C" {...boardPath(routeBottom(
         "SW2.pin3",
         { col: channel(C21f.pin("pin2").x, C21f.pin("pin1").x) },  // down the C21 pad-pair channel
         { row: Q2f.pin("C").y - 0.95 },  // under the collector row, over J14's shell legs
         Q2f.row("C"),                // up into the pad via from the south
         "Q2.C",
-    )} />
+    ))} />
     <trace from=".SW2 > .pin2" to="net.GND" />
 
     {/* ── M3 mounting holes, one per corner, electrically isolated: no net attaches, and
@@ -1749,10 +1751,10 @@ export default () => (
         every foreign VGATE/GND pad, exactly as for the signal fan-out. */}
     <trace from=".J10 > .V12" to="net.V12RAW" />
     <trace from=".Q4 > .D" to="net.V12RAW" />
-    <trace from="J10.V12" to="Q4.D" thickness="1.6mm" pcbPathRelativeTo="board" pcbPath={route("J10.V12", { col: Q4f.pin("D").x }, "Q4.D")} />
+    <trace from="J10.V12" to="Q4.D" thickness="1.6mm" {...boardPath(route("J10.V12", { col: Q4f.pin("D").x }, "Q4.D"))} />
     <trace from=".Q4 > .S" to="net.V12" />
-    <trace from="Q4.G" to="R23.pin1" pcbPathRelativeTo="board" pcbPath={route("Q4.G", { col: Q4f.pin("G").x - 1.0 }, { row: R23f.pin("pin1").y }, "R23.pin1")} />
-    <trace from="R23.pin1" to="D9.pin2" pcbPathRelativeTo="board" pcbPath={route("R23.pin1", "D9.pin2")} />
+    <trace from="Q4.G" to="R23.pin1" {...boardPath(route("Q4.G", { col: Q4f.pin("G").x - 1.0 }, { row: R23f.pin("pin1").y }, "R23.pin1"))} />
+    <trace from="R23.pin1" to="D9.pin2" {...boardPath(route("R23.pin1", "D9.pin2"))} />
     <trace from=".R23 > .pin2" to="net.GND" />
     <trace from=".D9 > .pin1" to="net.V12" />
     {/* V12 top island — a plain rectangle over the whole 12 V region (pump drivers, ULN commons +

@@ -455,9 +455,9 @@ export const Tact = ({ name, x, y, rot = 0 }: Labeled & { rot?: number }) => (
 // SOT-23-6's centre-row pads — can't carry silk there (ink on bare copper), so those
 // instances push the ref-des to a clear side (north preferred; N/S stay horizontal).
 const centred = (Part: (props: any) => any) =>
-  ({ name, x, y, rot = 0, lx = 0, ly = 0 }: { name: string; x: number; y: number; rot?: number; lx?: number; ly?: number }) => (
+  ({ name, x, y, rot = 0, lx = 0, ly = 0, allowOffBoard }: { name: string; x: number; y: number; rot?: number; lx?: number; ly?: number; allowOffBoard?: boolean }) => (
     <>
-      <Part name={name} pcbRotation={rot} {...at(x, y)} />
+      <Part name={name} pcbRotation={rot} allowOffBoard={allowOffBoard} {...at(x, y)} />
       <silkscreentext text={name} fontSize="0.8mm" anchorAlignment="center" pcbX={x + lx} pcbY={y + ly} />
     </>
   )

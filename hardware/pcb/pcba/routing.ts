@@ -12,8 +12,8 @@
  * Consecutive constraints intersect into the
  * waypoints, and the closing turn into each pad falls out of the pad itself — so every corner is
  * 90° by construction, every coordinate derives from the pad (or corridor) that shapes it, and the
- * path rides any move of its parts, alone or as a group. Points are board coordinates: each trace
- * declares pcbPathRelativeTo="board". Every manual via is one full-stack through-hole DRILL; the
+ * path rides any move of its parts, alone or as a group. Points are board coordinates, and each
+ * trace hands its path to tscircuit through `boardPath`. Every manual via is one full-stack through-hole DRILL; the
  * copper may enter and leave it on any layer (routeBottom pairs top pads through the bottom,
  * routeInner drops onto a trace-free inner plane layer), so a hand path lives on whichever
  * layers its via points name.
@@ -21,10 +21,10 @@
 
 export type Pt = { x: number; y: number }
 // A via-point in a pcbPath: one full-stack through-hole DRILL at (x,y) that switches the copper onto
-// `toLayer` for the segments that follow (tscircuit's manual-trace renderer honours this; the core
-// fork records the barrel as spanning every layer, so pours antipad it on each plane it crosses even
-// when the copper transition ends on an inner layer). A `{ via }` constraint drops one at the path's
-// current point, so a route() can change layers inline instead of dropping into raw {x,y} points.
+// `toLayer` for the segments that follow (tscircuit's manual-trace renderer honours this; render-board.ts
+// restates the barrel as spanning every layer and clears it from each plane it crosses, even when the
+// copper transition ends on an inner layer). A `{ via }` constraint drops one at the path's current
+// point, so a route() can change layers inline instead of dropping into raw {x,y} points.
 export type Layer = "top" | "inner1" | "inner2" | "bottom"
 export type ViaPt = { x: number; y: number; via: true; toLayer: Layer }
 export type PathPt = Pt | ViaPt
@@ -46,17 +46,17 @@ export type Frame = {
   below: (p: string, gap?: number) => Constraint // …its local −y edge
 }
 
-// Derive a part's pad offsets (board-axes mm from the part's centre) by walking its placed element
+// Derive a part's pads (offsets in board-axes mm from the part's centre) by walking its placed element
 // down to the <smtpad>s — INVOKING each component wrapper on the way (Usblc6 → centred →
 // USBLC6_2SC6 → <footprint>), so the footprint tscircuit actually places is the one source of truth
 // and no hand-copied table can drift. Every `pcbRotation` on an intrinsic element composes on the
 // way down (a wrapper's rotation prop is forwarded to an intrinsic, so it counts exactly once) —
 // the returned offsets are fully rotated, including a wrapper's own intrinsic rotation (Buzzer
-// seats its MLT-5020 at 90). Every pad is keyed by its portHints id (`pin1`…) AND by each of the
-// chip's pinLabels aliases (`EN`, `VBUS`, `IO36`…), so routing taps a pad by whichever name reads
-// clearest.
-const framePins = (node: any): Record<string, PadGeom> => {
-  const out: Record<string, PadGeom> = {}
+// seats its MLT-5020 at 90). Each pad carries its portHints id (`pin1`…) and the chip's pinLabels
+// aliases (`EN`, `VBUS`, `IO36`…), so routing taps a pad by whichever name reads clearest.
+export type PlacedPad = { names: string[]; off: [number, number]; hw: number; hh: number; kind: "smtpad" | "platedhole"; layer: string }
+export const placedPads = (node: any): PlacedPad[] => {
+  const out: PlacedPad[] = []
   const mm = (v: number | string) => typeof v === "number" ? v : parseFloat(v)
   let labels: Record<string, string[]> = {}
   const walk = (n: any, rot: number) => {
@@ -76,17 +76,23 @@ const framePins = (node: any): Record<string, PadGeom> => {
       // outer ring, so its "pad size" is the outer diameter.
       const w = props.width != null ? mm(props.width) : props.outerDiameter != null ? mm(props.outerDiameter) : props.outerWidth != null ? mm(props.outerWidth) : 0
       const h = props.height != null ? mm(props.height) : props.outerDiameter != null ? mm(props.outerDiameter) : props.outerHeight != null ? mm(props.outerHeight) : 0
-      const geom: PadGeom = { off, hw: w / 2, hh: h / 2 }
-      out[props.portHints[0]] = geom
       // pinLabels values are a string OR an array of aliases — normalise, or a bare string
       // char-iterates ("RO" would register as "R" and "O", never "RO").
       const aliases = labels[props.portHints[0]]
-      for (const alias of Array.isArray(aliases) ? aliases : aliases != null ? [aliases] : []) out[alias] = geom
+      const names = [props.portHints[0], ...(Array.isArray(aliases) ? aliases : aliases != null ? [aliases] : [])]
+      out.push({ names, off, hw: w / 2, hh: h / 2, kind: type, layer: props.layer ?? "top" })
     }
     if (props.footprint) walk(props.footprint, r)
     if (props.children) walk(props.children, r)
   }
   walk(node, 0)
+  return out
+}
+
+// Every pad keyed by its portHints id (`pin1`…) AND by each of the chip's pinLabels aliases.
+const framePins = (node: any): Record<string, PadGeom> => {
+  const out: Record<string, PadGeom> = {}
+  for (const p of placedPads(node)) for (const n of p.names) out[n] = { off: p.off, hw: p.hw, hh: p.hh }
   return out
 }
 
@@ -149,6 +155,40 @@ export const channel = (a: number, b: number, bias = 0): number => (a + b) / 2 +
 // supplies the one coordinate it is responsible for; the other carries over from the point before,
 // and the closing turn into the far pad comes from the pad itself. "U14.pin1" anchors resolve
 // through the frame registry.
+// A placed part's centre and rotation as tscircuit receives them: the pcbX / pcbY / pcbRotation
+// on the element that carries the part's name, found by opening its wrappers the way framePins does.
+export const placement = (el: any): { x: number; y: number; rot: number } => {
+  const name = el?.props?.name
+  const mm = (v: number | string | undefined) => (v == null ? 0 : typeof v === "number" ? v : parseFloat(v))
+  const find = (n: any): any => {
+    if (!n || typeof n !== "object") return null
+    if (Array.isArray(n)) { for (const c of n) { const f = find(c); if (f) return f } return null }
+    if (typeof n.type === "function") return find(n.type(n.props ?? {}))
+    if (typeof n.type === "string" && n.props?.name === name) return n
+    return find(n.props?.children)
+  }
+  const part = find(el) ?? (() => { throw new Error(`${name}: no element named ${name} under its wrappers`) })()
+  return { x: mm(part.props.pcbX), y: mm(part.props.pcbY), rot: mm(part.props.pcbRotation) }
+}
+
+// tscircuit places a trace's numeric pcbPaths points in the frame of the port its
+// `pcbPathRelativeTo` names: that port's part, at its centre and rotation. A board names one
+// anchor part with `pathAnchor`, and `boardPath` restates a board-coordinate path in that part's
+// frame. Pad anchors ("U1.EN") pass through: tscircuit places them itself.
+let anchor: { port: string; x: number; y: number; rot: number } | null = null
+export const pathAnchor = (el: any, pad = "pin1") => {
+  anchor = { port: `${el.props.name}.${pad}`, ...placement(el) }
+}
+export const boardPath = (path: (PathPt | string)[]) => {
+  const a = anchor ?? (() => { throw new Error("boardPath: this board names no pathAnchor") })()
+  const t = (-a.rot * Math.PI) / 180, c = Math.cos(t), s = Math.sin(t)
+  const local = (p: PathPt): PathPt => {
+    const dx = p.x - a.x, dy = p.y - a.y
+    return { ...p, x: c * dx - s * dy, y: s * dx + c * dy }
+  }
+  return { pcbPathRelativeTo: a.port, pcbPaths: [path.map((p) => (typeof p === "string" ? p : local(p)))] }
+}
+
 // Resolve an "Comp.pad" anchor to its board {x, y} through the frame registry.
 const padAt = (anchor: string): Pt => {
   const [name, pad] = [anchor.slice(0, anchor.indexOf(".")), anchor.slice(anchor.indexOf(".") + 1)]
@@ -193,7 +233,7 @@ export const route = (from: string, ...rest: [...Constraint[], string]): (PathPt
 // and they stay OUT of foreign pad shadows: a pad's footprint is via territory through the whole
 // stack (stitch vias and pad-vias land there), so a lane under a pad row is a pad-shadow error
 // (clearance.ts), not a shortcut.
-export const routeBottom = (from: string, ...rest: [...Constraint[], string]): PathPt[] => {
+export const routeBottom = (from: string, ...rest: [...Constraint[], string]): (PathPt | string)[] => {
   const to = rest[rest.length - 1] as string
   const mids = route(from, ...rest).slice(1, -1) as PathPt[]   // reuse route()'s orthogonal waypoints
   const a = padAt(from), b = padAt(to)
@@ -201,11 +241,13 @@ export const routeBottom = (from: string, ...rest: [...Constraint[], string]): P
   // (tscircuit's via-alignment check), so each via is bracketed by a coincident wire on the new layer
   // — exactly the `wire@p, via@p, wire@p, …` shape the autorouter emits.
   return [
+    from,
     { x: a.x, y: a.y, via: true, toLayer: "bottom" },
     { x: a.x, y: a.y },
     ...mids,
     { x: b.x, y: b.y },
     { x: b.x, y: b.y, via: true, toLayer: "top" },
+    to,
   ]
 }
 
@@ -220,12 +262,14 @@ export const routeBottom = (from: string, ...rest: [...Constraint[], string]): P
 // barrel-terminated shape one layer down (a connector-bound routeBottom). The same shadow
 // discipline as routeBottom applies: a pad's footprint is via territory through the whole
 // stack, so lanes stay out of foreign pad shadows and 0.14 clear of every barrel.
-export const routeInner = (layer: "inner1" | "inner2" | "bottom", from: string, ...rest: [...Constraint[], string]): PathPt[] => {
+export const routeInner = (layer: "inner1" | "inner2" | "bottom", from: string, ...rest: [...Constraint[], string]): (PathPt | string)[] => {
   const a = padAt(from)
   const mids = route(from, ...rest).slice(1, -1) as PathPt[]   // reuse route()'s orthogonal waypoints
   return [
+    from,
     { x: a.x, y: a.y, via: true, toLayer: layer },
     { x: a.x, y: a.y },
     ...mids,
+    rest[rest.length - 1] as string,
   ]
 }
