@@ -53,7 +53,7 @@ const cjRel = given ?? `.${board}.circuit.tmp.json`
 const cjAbs = path.isAbsolute(cjRel) ? cjRel : path.join(dir, cjRel)
 try {
   if (!given) {
-    execFileSync(tsci, ["export", "-f", "circuit-json", "-o", cjRel, `${board}.tsx`], {
+    execFileSync(tsci, ["export", "--disable-parts-engine", "-f", "circuit-json", "-o", cjRel, `${board}.tsx`], {
       cwd: dir,
       stdio: ["ignore", "pipe", "pipe"],
     })

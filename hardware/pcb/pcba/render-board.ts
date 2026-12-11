@@ -283,11 +283,16 @@ const writeViews = (svgs: Record<string, string>, widthMm: number, heightMm: num
   }
 }
 
+// Every part here carries its own footprint and supplier number, so tsci exports with its parts
+// engine off: the engine's online availability and supplier-footprint lookups add nothing to the
+// fab set and hold every export on a remote service.
+const TSCI_EXPORT = ["export", "--disable-parts-engine"]
+
 // Export a board .tsx to circuit-json via tsci: the hand traces, the stitch vias and the solved
 // pours, in one pass (every board turns the autorouter off).
 const exportCircuitJson = async (name: string) => {
   const out = `_build-${name}.cj.tmp.json`
-  await sh(tsci, ["export", "-f", "circuit-json", "-o", out, `${name}.tsx`], { cwd: dir })
+  await sh(tsci, [...TSCI_EXPORT, "-f", "circuit-json", "-o", out, `${name}.tsx`], { cwd: dir })
   const cj = JSON.parse(readFileSync(path.join(dir, out), "utf8"))
   rmSync(path.join(dir, out), { force: true }); rmSync(path.join(dir, `${name}.circuit.json`), { force: true })
   return cj
@@ -369,7 +374,7 @@ try {
   track(path.join(dir, bsZipRel))
   try {
     writeFileSync(path.join(dir, bsTsx), backSilkBoardTsx(circuit))
-    await sh(tsci, ["export", "-f", "gerbers", "-o", bsZipRel, bsTsx], { cwd: dir })
+    await sh(tsci, [...TSCI_EXPORT, "-f", "gerbers", "-o", bsZipRel, bsTsx], { cwd: dir })
     const bsScratch = track(mkdtempSync(path.join(tmpdir(), `pcb-${board}-bsilk-`)))
     await sh("unzip", ["-o", "-q", path.join(dir, bsZipRel), "-d", bsScratch])
     writeFileSync(path.join(scratch, "B_SilkScreen.gbr"), readFileSync(path.join(bsScratch, "B_SilkScreen.gbr")))
