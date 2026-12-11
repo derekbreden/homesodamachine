@@ -11,11 +11,11 @@
     "MT_H_AERO": "4.4",
     "MT_H_BULK": "11.6",
     "MT_H_CURE": "37.0",
-    "MT_H_EXT": "107.8",
+    "MT_H_EXT": "108.1",
     "MT_H_FUNNEL_COVER": "1.9",
     "MT_H_PETGF": "7.1",
-    "MT_H_PRINT": "192.8",
-    "MT_H_PRINT_WALL": "96.4",
+    "MT_H_PRINT": "193.2",
+    "MT_H_PRINT_WALL": "96.6",
     "MT_H_RINGS": "2.3",
     "MT_H_RUN": "9.0",
     "MT_H_SHELL": "38.5",
@@ -23,11 +23,11 @@
     "MT_H_SOAK": "2.6",
     "MT_H_TIGHT": "11.6",
     "MT_H_TOOL": "3.6",
-    "MT_H_TURN": "124.4",
-    "MT_KG": "6.500",
+    "MT_H_TURN": "124.6",
+    "MT_KG": "6.512",
     "MT_KG_AERO": "0.042",
     "MT_KG_BULK": "0.339",
-    "MT_KG_EXT": "3.454",
+    "MT_KG_EXT": "3.466",
     "MT_KG_FUNNEL_COVER": "0.134",
     "MT_KG_PETGF": "0.124",
     "MT_KG_PETG_UNIT": "1.12",
@@ -57,6 +57,6 @@
     "MT_RATE_TIGHT": "13.2",
     "MT_RATE_TOOL": "36",
     "MT_UNITS_YEAR": "~59",
-    "MT_UNITS_YEAR_3": "~89"
+    "MT_UNITS_YEAR_3": "~88"
   }
 }
