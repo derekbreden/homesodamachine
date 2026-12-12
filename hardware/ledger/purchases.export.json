@@ -2033,7 +2033,7 @@
       "purchase_id": "pur-e09e5d28db894792aef087da03caea51"
     }
   ],
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-12",
   "coverage": [
     {
       "checked_at": "2026-10-04",
@@ -4000,6 +4000,27 @@
       ],
       "stream": "one named reed sweep rig order",
       "vendor": "Amazon"
+    },
+    {
+      "checked_at": "2026-12-12",
+      "complete_period": null,
+      "coverage": "partial",
+      "coverage_id": "coverage-b3d269c48f4b4586a16241e9e76c5b24",
+      "evidence_type": "merchant_and_carrier_fulfillment",
+      "examined_period": {
+        "end": "2026-12-12",
+        "start": "2026-12-08"
+      },
+      "note": "Scoped to the named Bambu Lab US shipment and matching USPS notification; expected delivery is not actual delivery.",
+      "order_ids": [
+        "bambu:us806707526379864064"
+      ],
+      "source_ids": [
+        "src-187f41a3f6034b4caf3dd4db478d448e",
+        "src-b89748e4c7a54179a0c36b5f5b8b0a0d"
+      ],
+      "stream": "named Mark 1 cooling fan order fulfillment",
+      "vendor": "Bambu Lab"
     },
     {
       "checked_at": "2026-11-28",
@@ -11791,7 +11812,7 @@
         "evt-aff7783aa43c45159847411ab796e7ad"
       ],
       "gap_id": "gap-e70d179e203f474b969f23c8b2540b38",
-      "missing_fact": "Shipment, delivery date, paid invoice, and completed merchant charge/date remain pending; order us806707526379864064 placed 2026-12-07 is currently Processing with no invoice issued yet. Origin of the USD 1.23 applied store credit is not independently established on this order.",
+      "missing_fact": "USPS estimates delivery December 12; actual delivery date, paid invoice, and completed merchant charge/date remain pending. Origin of the USD 1.23 applied store credit is not independently established on this order.",
       "order_ids": [
         "bambu:us806707526379864064"
       ],
@@ -11799,12 +11820,16 @@
         "pur-8033cf732d774300acda17bf5df6f02d"
       ],
       "source_ids": [
+        "src-187f41a3f6034b4caf3dd4db478d448e",
+        "src-b89748e4c7a54179a0c36b5f5b8b0a0d",
         "src-d4389fb1a35749558bd53b8dd9aef3f6",
         "src-e5ab9846687843e2b6dd4d6b169ad22a"
       ],
       "sources_checked": [
         "Signed-in Bambu Lab US Order Details checked 2026-12-07",
-        "Bambu Lab US order confirmation email received 2026-12-07"
+        "Bambu Lab US order confirmation email received 2026-12-07",
+        "Bambu Lab US shipment notification dated 2026-12-08",
+        "Matched USPS delivery estimate dated 2026-12-12 UTC"
       ]
     },
     {
@@ -11961,7 +11986,7 @@
       ]
     }
   ],
-  "input_fingerprint": "sha256:ddb3dc0357ad9f6c56f4f8e886b53d7da02c7edc1b520149729152b2a077e5ee",
+  "input_fingerprint": "sha256:199f778b93e57e3af39a436c43f94829a88ce78d46858d30d6aa46366d2c9b4d",
   "orders": [
     {
       "allocation_status": "all_project",
@@ -20881,6 +20906,8 @@
       ],
       "reference": "us806707526379864064",
       "source_ids": [
+        "src-187f41a3f6034b4caf3dd4db478d448e",
+        "src-b89748e4c7a54179a0c36b5f5b8b0a0d",
         "src-d4389fb1a35749558bd53b8dd9aef3f6",
         "src-e5ab9846687843e2b6dd4d6b169ad22a"
       ],
@@ -40990,7 +41017,7 @@
       "contributes": true,
       "currency": "USD",
       "delivery_date": null,
-      "description": "Part Cooling Fan - H2 Series (H2D and H2C) ×1 ($19.99) — Mark 1 replacement after fan cable was pinched during left hotend heating assembly install; less $1.23 credit + $6.99 shipping + $1.86 NE tax (5.5% state $1.41 + 1.75% Lincoln $0.45); net order amount",
+      "description": "Part Cooling Fan - H2 Series (H2D and H2C) ×1 ($19.99) — Mark 1 replacement after fan cable was pinched during left hotend heating assembly install; less $1.23 credit + $6.99 shipping + $1.86 NE tax (5.5% state $1.41 + 1.75% Lincoln $0.45); net order amount; shipped via USPS, estimated delivery December 12",
       "event_ids": [
         "evt-aff7783aa43c45159847411ab796e7ad"
       ],
@@ -41022,6 +41049,8 @@
       "section": "15. 3D printing equipment and filaments (Bambu Lab direct)",
       "service_period": null,
       "source_ids": [
+        "src-187f41a3f6034b4caf3dd4db478d448e",
+        "src-b89748e4c7a54179a0c36b5f5b8b0a0d",
         "src-d4389fb1a35749558bd53b8dd9aef3f6",
         "src-e5ab9846687843e2b6dd4d6b169ad22a"
       ],
@@ -66272,6 +66301,23 @@
     {
       "document_date": {
         "precision": "day",
+        "value": "2026-12-12"
+      },
+      "document_type": "carrier_delivery_estimate",
+      "note": "USPS notification matched the carrier reference in the Bambu shipment notice and estimates delivery December 12, 2026. This is an estimate, not a delivery record.",
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-12"
+      },
+      "proves": [],
+      "reference": "Bambu Lab US order us806707526379864064",
+      "source_id": "src-187f41a3f6034b4caf3dd4db478d448e",
+      "vendor": "USPS",
+      "verified_at": "2026-12-12"
+    },
+    {
+      "document_date": {
+        "precision": "day",
         "value": "2026-04-03"
       },
       "document_type": "merchant_monetary_receipt",
@@ -71077,6 +71123,23 @@
       "source_id": "src-b822cdd28ba249e6afcbe01ecef2028a",
       "vendor": "Amazon",
       "verified_at": "2026-10-24"
+    },
+    {
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-08"
+      },
+      "document_type": "shipment_confirmation",
+      "note": "Bambu Lab US shipment notification for the only order line, the H2 Series part cooling fan, gives USPS as the carrier. It does not establish delivery or merchant payment.",
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-08"
+      },
+      "proves": [],
+      "reference": "us806707526379864064",
+      "source_id": "src-b89748e4c7a54179a0c36b5f5b8b0a0d",
+      "vendor": "Bambu Lab",
+      "verified_at": "2026-12-12"
     },
     {
       "document_date": {
@@ -75996,6 +76059,7 @@
         "coverage-b315012d5a28447bb3ce18fede75ae7f",
         "coverage-b33231d38620439992b31e180cbd4e92",
         "coverage-b3638bce1721458893c995d406a8e011",
+        "coverage-b3d269c48f4b4586a16241e9e76c5b24",
         "coverage-b864386dd033446988970c43b3782df3",
         "coverage-b8b45e49d70542c79e84138ae30ce7a7",
         "coverage-b9b06230952f4f6795765fbb8e7c1222",
@@ -77323,6 +77387,7 @@
       "coverage-b315012d5a28447bb3ce18fede75ae7f: evidence coverage is partial",
       "coverage-b33231d38620439992b31e180cbd4e92: evidence coverage is partial",
       "coverage-b3638bce1721458893c995d406a8e011: evidence coverage is partial",
+      "coverage-b3d269c48f4b4586a16241e9e76c5b24: evidence coverage is partial",
       "coverage-b864386dd033446988970c43b3782df3: evidence coverage is partial",
       "coverage-b8b45e49d70542c79e84138ae30ce7a7: evidence coverage is partial",
       "coverage-b9b06230952f4f6795765fbb8e7c1222: evidence coverage is unknown",

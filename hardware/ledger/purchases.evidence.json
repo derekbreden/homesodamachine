@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-07",
+  "as_of": "2026-12-12",
   "reporting_period": {
     "start": "2026-01-01",
     "end": "2026-12-31"
@@ -10564,7 +10564,9 @@
       "allocation_status": "all_project",
       "source_ids": [
         "src-d4389fb1a35749558bd53b8dd9aef3f6",
-        "src-e5ab9846687843e2b6dd4d6b169ad22a"
+        "src-e5ab9846687843e2b6dd4d6b169ad22a",
+        "src-b89748e4c7a54179a0c36b5f5b8b0a0d",
+        "src-187f41a3f6034b4caf3dd4db478d448e"
       ]
     }
   },
@@ -17195,7 +17197,9 @@
       "allocation_status": "all_project",
       "source_ids": [
         "src-d4389fb1a35749558bd53b8dd9aef3f6",
-        "src-e5ab9846687843e2b6dd4d6b169ad22a"
+        "src-e5ab9846687843e2b6dd4d6b169ad22a",
+        "src-b89748e4c7a54179a0c36b5f5b8b0a0d",
+        "src-187f41a3f6034b4caf3dd4db478d448e"
       ]
     }
   },
@@ -37208,6 +37212,38 @@
       ],
       "verified_at": "2026-12-07",
       "note": "Bambu Lab US order confirmation email received 2026-12-07 corroborates Part Cooling Fan - H2 Series (H2D and H2C) x1 at USD 19.99 subtotal, -USD 1.23 credit applied, USD 6.99 shipping (estimated 3-6 business days after shipping), USD 1.86 tax (Lincoln 1.75% USD 0.45 + Nebraska 5.5% USD 1.41), and USD 27.61 Grand Total / Net Payment for order us806707526379864064. Does not independently prove shipment, delivery, or completed merchant charge."
+    },
+    "src-b89748e4c7a54179a0c36b5f5b8b0a0d": {
+      "vendor": "Bambu Lab",
+      "document_type": "shipment_confirmation",
+      "reference": "us806707526379864064",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-08"
+      },
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-08"
+      },
+      "proves": [],
+      "verified_at": "2026-12-12",
+      "note": "Bambu Lab US shipment notification for the only order line, the H2 Series part cooling fan, gives USPS as the carrier. It does not establish delivery or merchant payment."
+    },
+    "src-187f41a3f6034b4caf3dd4db478d448e": {
+      "vendor": "USPS",
+      "document_type": "carrier_delivery_estimate",
+      "reference": "Bambu Lab US order us806707526379864064",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-12"
+      },
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-12"
+      },
+      "proves": [],
+      "verified_at": "2026-12-12",
+      "note": "USPS notification matched the carrier reference in the Bambu shipment notice and estimates delivery December 12, 2026. This is an estimate, not a delivery record."
     }
   },
   "coverage": [
@@ -39995,6 +40031,27 @@
         "bambu:us806707526379864064"
       ],
       "note": "Scoped to named Bambu Lab US order us806707526379864064 verified in signed-in Mac Chrome Bambu Lab US Order Details and Gmail order confirmation email; no account-completeness claim."
+    },
+    {
+      "coverage_id": "coverage-b3d269c48f4b4586a16241e9e76c5b24",
+      "vendor": "Bambu Lab",
+      "stream": "named Mark 1 cooling fan order fulfillment",
+      "evidence_type": "merchant_and_carrier_fulfillment",
+      "checked_at": "2026-12-12",
+      "examined_period": {
+        "start": "2026-12-08",
+        "end": "2026-12-12"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-b89748e4c7a54179a0c36b5f5b8b0a0d",
+        "src-187f41a3f6034b4caf3dd4db478d448e"
+      ],
+      "order_ids": [
+        "bambu:us806707526379864064"
+      ],
+      "note": "Scoped to the named Bambu Lab US shipment and matching USPS notification; expected delivery is not actual delivery."
     }
   ],
   "gaps": [
@@ -40785,12 +40842,16 @@
       ],
       "source_ids": [
         "src-d4389fb1a35749558bd53b8dd9aef3f6",
-        "src-e5ab9846687843e2b6dd4d6b169ad22a"
+        "src-e5ab9846687843e2b6dd4d6b169ad22a",
+        "src-b89748e4c7a54179a0c36b5f5b8b0a0d",
+        "src-187f41a3f6034b4caf3dd4db478d448e"
       ],
-      "missing_fact": "Shipment, delivery date, paid invoice, and completed merchant charge/date remain pending; order us806707526379864064 placed 2026-12-07 is currently Processing with no invoice issued yet. Origin of the USD 1.23 applied store credit is not independently established on this order.",
+      "missing_fact": "USPS estimates delivery December 12; actual delivery date, paid invoice, and completed merchant charge/date remain pending. Origin of the USD 1.23 applied store credit is not independently established on this order.",
       "sources_checked": [
         "Signed-in Bambu Lab US Order Details checked 2026-12-07",
-        "Bambu Lab US order confirmation email received 2026-12-07"
+        "Bambu Lab US order confirmation email received 2026-12-07",
+        "Bambu Lab US shipment notification dated 2026-12-08",
+        "Matched USPS delivery estimate dated 2026-12-12 UTC"
       ]
     }
   ],
