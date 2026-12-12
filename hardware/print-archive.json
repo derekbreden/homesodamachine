@@ -6,6 +6,12 @@
       "bytes": 3249258,
       "sha256": "56b103b1f3cfefe7f9c3b48d88f6c8336c1d7d5dbd51f5a56e73faf9008de8e1"
     },
+    "001f50c07485dee74fd37cc9483b8d123eca28d4": {
+      "archive": "front-top-mark1-accae10d065e618c.zip",
+      "bytes": 64378001,
+      "offset": 4054738,
+      "sha256": "a7b0145e6e4a0d478495d915489f53ad09704ed9b64ba421ce418666e9d91f0e"
+    },
     "004920e4413510bd2d023cdc0315f347826046df": {
       "archive": "legacy-print-1-96fff246bf8249b5.zip",
       "offset": 3249406,
@@ -5340,6 +5346,12 @@
       "bytes": 463584,
       "sha256": "de56b36a572fa0b60d0ad9b6eec1956b226f85922bca045f808080aa01c26050"
     },
+    "9221ae971fbb2cede338e9832a1d99261e10d5b5": {
+      "archive": "front-top-mark1-accae10d065e618c.zip",
+      "bytes": 4054590,
+      "offset": 74,
+      "sha256": "f93b3681465b4f6a86c2c9f54f671bcb8d366d5191f82c98d405dbdf76ab795a"
+    },
     "9253e861c7b1e1ecd681d31e1de3389ac3500749": {
       "archive": "legacy-print-3-28ea610c134c407f.zip",
       "offset": 878025258,
@@ -9396,6 +9408,8 @@
     ".cache/prints/trial/2026-12-09-back-bottom-mark2-631c8df1-textured-pei/2026-12-09-back-bottom-mark2-631c8df1-textured-pei.gcode.3mf": "b772e9942c0fc68e77ac5eb05a660a1ed063e7c9",
     ".cache/prints/trial/2026-12-11-front-bottom-mark2-98a1a3c8-textured-pei/2026-12-11-front-bottom-mark2-98a1a3c8-textured-pei.3mf": "dc75193449e0648429496b42e08d613ffe629b6b",
     ".cache/prints/trial/2026-12-11-front-bottom-mark2-98a1a3c8-textured-pei/2026-12-11-front-bottom-mark2-98a1a3c8-textured-pei.gcode.3mf": "d5048c2f6966af4494c1473d643cf28d321928a5",
+    ".cache/prints/trial/2026-12-12-front-top-mark1-f2a1241f-textured-pei/2026-12-12-front-top-mark1-f2a1241f-textured-pei.3mf": "9221ae971fbb2cede338e9832a1d99261e10d5b5",
+    ".cache/prints/trial/2026-12-12-front-top-mark1-f2a1241f-textured-pei/2026-12-12-front-top-mark1-f2a1241f-textured-pei.gcode.3mf": "001f50c07485dee74fd37cc9483b8d123eca28d4",
     "future/tube-bend-holder-exploration/prints/2026-10-23-legs-123-w2-petgf-left04-z018-mark1/2026-10-23-tube-bend-holders-w2-legs123-petgf-left04-z018-mark1.3mf": "ad9432bee12fd1add9d5bdc8ef7b1b70d54cdfba",
     "future/tube-bend-holder-exploration/prints/2026-10-23-walls-234-petgf-left04-z018-mark1/2026-10-23-tube-bend-holders-w234-petgf-left04-z018-mark1.3mf": "fff0d3ec11669082a7de410dd4a839dc5d040058",
     "hardware/print-tests/asse-body-seating/prints/2026-11-03-asse-body-cap-mark1-55f9455e/2026-11-03-asse-body-cap-mark1-55f9455e-print-only.gcode.3mf": "2880620f22120934bcb5be5c94972571eac990ad",

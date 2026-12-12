@@ -1,0 +1,52 @@
+{
+  "purpose": "Production print of enclosure-front-top (HSM-0079) on Mark1 bare Textured PEI Plate with separate-object exterior-only Full Coupon 8 heavy snap-off perimeter brim (10.0 x 3.08 mm collar, 2-layer discrete snap teeth, anchoring both aft Y=200 corners while leaving the pump-bay U-cavity and all 6 interior bed-rooted trees unobstructed), 0.08 mm R6/R18 top show rounds, single floor-rooted trees in both manifold WAGO pockets, stock 265 C (L1) -> 280 C (L2+) PET-GF15 schedule, +0.04 mm Textured PEI Z trim (G29.1 Z0.02), and 11,063 normalized internal bridges.",
+  "printer": "Mark1",
+  "connection_key": "H2C",
+  "printer_task_id": "1559767105",
+  "submitted_name": "2026-12-12-front-top-mark1-f2a1241f-textured-pei.gcode.3mf",
+  "accepted_at": "2026-12-12T20:19:04+00:00",
+  "running_confirmed_at": "2026-12-12T20:19:32+00:00",
+  "previous_job_id": "",
+  "firmware_state_at_launch": "RUNNING",
+  "firmware_total_layers": 1090,
+  "mc_remaining_time_min": 2117,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [],
+  "ai_monitoring_full_throttle": true,
+  "launch_receipt": ".cache/printer-control/H2C-1559767105-launch.json",
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "estimated_used_g": 1007.68,
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "bed_type": "Textured PEI Plate",
+  "brim": "Separate-object exterior-only Full Coupon 8 heavy snap-off perimeter brim (10.0 x 3.08 mm collar, 2-layer discrete snap teeth, 12 relief slots / 13 segments)",
+  "chamber_temperature_c": 0,
+  "emitted_temperatures_c": {
+    "layer_1": 265,
+    "layers_2_to_1090": 280
+  },
+  "max_volumetric_speed_cap_mm3_s": 18,
+  "internal_bridges_normalized": 11063,
+  "requested_z_trim_mm": 0.04,
+  "emitted_z_trim_commands_mm": [
+    0.0,
+    0.02
+  ],
+  "minimum_bed_margin_mm": 41.928,
+  "support_summary": {
+    "bed_rooted_bodies": 6,
+    "model_rooted_bodies": 2,
+    "removable_stock_moves": 8588,
+    "brim_support_moves": 0
+  },
+  "mark2_state_at_launch": "RUNNING task 1555732793 (layer 630/754, started >21 h earlier; no shared-circuit startup conflict)",
+  "project_print_archive_blob": "9221ae971fbb2cede338e9832a1d99261e10d5b5",
+  "archive_print_archive_blob": "001f50c07485dee74fd37cc9483b8d123eca28d4",
+  "archive_sha256": "a7b0145e6e4a0d478495d915489f53ad09704ed9b64ba421ce418666e9d91f0e",
+  "gcode_sha256": "a8c881af14add88b1f1f15e2ac2464851db0c2d24e3f2259af08f280f90b8668"
+}

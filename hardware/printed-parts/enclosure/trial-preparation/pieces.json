@@ -61,6 +61,14 @@
       },
       "material": "Polymaker Fiberon PET-GF15, black",
       "settings": {
+        "brim_type": {
+          "value": "no_brim",
+          "reason": "Replaced by the separate-object exterior-only Full Coupon 8 heavy snap-off perimeter brim."
+        },
+        "brim_width": {
+          "value": "0",
+          "reason": "No slicer auto-brim outside the Full Coupon 8 heavy snap-off perimeter brim."
+        },
         "support_object_xy_distance": {
           "value": "0.5",
           "reason": "Leave lateral clearance where the tree trunks rise past the front-top's seam land. The shared Support D profile sets the vertical interface gaps."
@@ -75,6 +83,24 @@
           "stl": "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.stl",
           "regions": "front-top",
           "features": [
+            {
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "exterior_only": true,
+              "width_mm": 10.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 3.08,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 40.0,
+              "corner_keep_mm": 20.0,
+              "reason": "Separate-object two-layer (0.44 mm) discrete snap-teeth heavy perimeter brim (Full Coupon 8, exterior-only) anchoring front-top's U-shaped outer wall footprint — including both aft Y=200 corners that lifted on Mark1 job 1438216432 — on bare Textured PEI while keeping the open pump-bay interior cavity and all six interior bed-rooted tree supports unobstructed."
+            },
             {
               "name": "V-H tube clip and Wago pockets",
               "kind": "native_support_free",

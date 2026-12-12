@@ -5,10 +5,10 @@
     "scope": "machine",
     "material": "HSM-0079",
     "filament": "PET-GF",
-    "detail": "Mark1 \u00b7 PET-GF \u00b7 single floor-rooted trees in both manifold WAGO pockets",
+    "detail": "Mark1 · PET-GF · single floor-rooted trees in both manifold WAGO pockets and separate-object exterior-only Full Coupon 8 heavy snap-off perimeter brim",
     "thumbnail": "/parts/plates/front-top.webp",
     "href": "/parts#material:HSM-0079?view=print",
-    "download": "/print-archive/359657043af74f71f6cdcb5ba930712de92615ed/enclosure-front-top.3mf",
+    "download": "/print-archive/9221ae971fbb2cede338e9832a1d99261e10d5b5/enclosure-front-top.3mf",
     "parts": [
       {
         "label": "Enclosure front top",

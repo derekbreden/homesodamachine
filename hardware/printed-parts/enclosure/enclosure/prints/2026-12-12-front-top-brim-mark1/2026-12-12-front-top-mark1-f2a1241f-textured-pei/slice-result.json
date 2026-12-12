@@ -1,0 +1,87 @@
+{
+  "error_string": "Success.",
+  "export_time": 12308,
+  "layer_height": 0.23999999463558197,
+  "plate_index": 0,
+  "prepare_time": 613,
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "feature_type_times": {
+        "Bottom surface": 878.3602905273438,
+        "Bridge": 3388.353759765625,
+        "Custom": 297.5084533691406,
+        "Flush": 15.0,
+        "Gap infill": 1169.2647705078125,
+        "Inner wall": 13582.5205078125,
+        "Internal solid infill": 5206.0810546875,
+        "Outer wall": 18085.42578125,
+        "Overhang wall": 49.1840934753418,
+        "Sparse infill": 72381.046875,
+        "Support": 1288.923095703125,
+        "Support interface": 83.99590301513672,
+        "Support transition": 251.8583221435547,
+        "Top surface": 741.1201782226562,
+        "Travel": 9834.203125,
+        "Undefined": 9832.49609375
+      },
+      "filament_change_times": 0,
+      "filaments": [
+        {
+          "filament_id": "GFT01",
+          "id": 1,
+          "main_used_g": 1007.6762084960938,
+          "total_used_g": 1007.6762084960938
+        }
+      ],
+      "generate_support_material_time": 7678,
+      "id": 1,
+      "infill_time": 20150,
+      "layer_filament_change": 0,
+      "main_predication": 126744.890625,
+      "make_perimeters_time": 14408,
+      "obj_cached_cnt": 0,
+      "objects": [
+        {
+          "bbox": {
+            "depth": 215.8000030517578,
+            "height": 194.75,
+            "width": 221.0,
+            "x": 52.0,
+            "y": 57.099491119384766,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "enclosure-front-top",
+          "triangle_count": 403032
+        },
+        {
+          "bbox": {
+            "depth": 217.99896240234375,
+            "height": 3.0800018310546875,
+            "width": 240.9981689453125,
+            "x": 42.00091552734375,
+            "y": 47.10050582885742,
+            "z": 0.0
+          },
+          "id": 9,
+          "name": "enclosure-front-top — Full Coupon 8 heavy snap-off perimeter brim",
+          "triangle_count": 8062
+        }
+      ],
+      "sliced_time": 203460,
+      "sliced_time_with_cache": 158654,
+      "total_predication": 136023.97780905745,
+      "triangle_count": 411094,
+      "warning_message": ""
+    }
+  ],
+  "sparse_infill_density": 15.0,
+  "upward_compatible_machine": [
+    "Bambu Lab H2S 0.4 nozzle",
+    "Bambu Lab H2D 0.4 nozzle",
+    "Bambu Lab H2D Pro 0.4 nozzle",
+    "Bambu Lab A2L 0.4 nozzle"
+  ],
+  "wall_loops": 2
+}

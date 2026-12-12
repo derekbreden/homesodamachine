@@ -1,0 +1,1560 @@
+{
+  "archive": ".cache/prints/trial/2026-12-12-front-top-mark1-f2a1241f-textured-pei/2026-12-12-front-top-mark1-f2a1241f-textured-pei.gcode.3mf",
+  "archive_sha256": "a7b0145e6e4a0d478495d915489f53ad09704ed9b64ba421ce418666e9d91f0e",
+  "bead_envelope_plate_mm": [
+    [
+      41.928111,
+      47.027111000000005
+    ],
+    [
+      283.071889,
+      273.055101
+    ]
+  ],
+  "bed_border_mm": 20.0,
+  "bed_margins_mm": {
+    "back": 46.94489900000002,
+    "front": 47.027111000000005,
+    "left": 41.928111,
+    "right": 41.928111
+  },
+  "checks": {
+    "archive": true,
+    "bed_border": true,
+    "declared_interiors_support_free": true,
+    "fine_and_transition_bands": true,
+    "show_faces_support_free": true,
+    "solid_hosts_sampled": true,
+    "z_trim": true
+  },
+  "emitted_z_trim_mm": [
+    0.0,
+    0.02
+  ],
+  "excluded_support_counts_by_region": {
+    "V-H upright entry clip": 0
+  },
+  "excluded_support_crossing_count": 0,
+  "excluded_support_crossings": [],
+  "expected_emitted_textured_trim_mm": 0.02,
+  "fine_and_transition_bands": [
+    {
+      "declared_bed_layer_height_mm": 0.2,
+      "first_wall_layer": [
+        188.68,
+        0.079987
+      ],
+      "last_wall_layer": [
+        194.76,
+        0.080002
+      ],
+      "name": "R6 roof side edges, level run",
+      "object": 1901,
+      "pass": true,
+      "print_z_mm": [
+        188.63043212890625,
+        194.75
+      ],
+      "uncovered_intervals_mm": [],
+      "wall_layer_count": 77,
+      "wrong_height_layers": []
+    },
+    {
+      "declared_bed_layer_height_mm": 0.2,
+      "first_wall_layer": [
+        192.52,
+        0.080002
+      ],
+      "last_wall_layer": [
+        194.68,
+        0.079987
+      ],
+      "name": "R18 display-to-roof roll",
+      "object": 1901,
+      "pass": true,
+      "print_z_mm": [
+        192.47518920898438,
+        194.6732177734375
+      ],
+      "uncovered_intervals_mm": [],
+      "wall_layer_count": 28,
+      "wrong_height_layers": []
+    }
+  ],
+  "fine_band_unbacked_roads": [],
+  "fine_band_unbacked_statistics_requested": false,
+  "first_second_layer_stack": {
+    "1901": {
+      "fraction_over_first_layer": 0.9723729707576306,
+      "second_layer_centerline_outside_first_mm": 97.53953205236532,
+      "second_layer_model_bead_area_mm2": 14429.517672968295
+    }
+  },
+  "gcode_md5_matches": true,
+  "layers": 1090,
+  "minimum_bed_margin_mm": 41.928111,
+  "pass": true,
+  "project_check": true,
+  "scope": "Commanded paths and bead envelopes from this archive. Support removal, surface finish, fit and strength are physical observations.",
+  "show_face_contacts": [],
+  "show_face_minimum_bead_clearance_mm": 0.07500557410234021,
+  "solid_host_deposition": [
+    {
+      "minimum_coverage": 0.9933506655324859,
+      "minimum_outline_coverage": 0.9929524371455731,
+      "name": "Y seam knuckle and its wall root +1/231.35",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          55.0,
+          252.09949111938477,
+          70.35
+        ],
+        [
+          71.0,
+          272.8984941711426,
+          104.75
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9940843788597803,
+          "infill_core_mm2": 115.37250000000002,
+          "outline_coverage": 0.9929913365131899,
+          "print_z_mm": 70.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 128.41250000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9938418776282842,
+          "infill_core_mm2": 208.66750000000005,
+          "outline_coverage": 0.9933676423990122,
+          "print_z_mm": 87.56,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 228.80250000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9933506655324859,
+          "infill_core_mm2": 208.66750000000005,
+          "outline_coverage": 0.9929524371455731,
+          "print_z_mm": 104.6,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 228.80250000000004
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -107.5,
+          197.0,
+          230.6
+        ],
+        [
+          -91.5,
+          217.7990030517578,
+          265.0
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9892556134594351,
+      "minimum_outline_coverage": 0.9863479415670651,
+      "name": "Y seam knuckle and its wall root +1/321.5",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          55.0,
+          252.09949111938477,
+          67.1
+        ],
+        [
+          71.0,
+          272.8984941711426,
+          194.74900000000002
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9946694402912306,
+          "infill_core_mm2": 115.37250000000002,
+          "outline_coverage": 0.9935559232940718,
+          "print_z_mm": 67.64,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 128.41250000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9892556134594351,
+          "infill_core_mm2": 38.85750000000001,
+          "outline_coverage": 0.9863479415670651,
+          "print_z_mm": 131.0,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 47.06250000000001
+        },
+        {
+          "bead_radius_inset_mm": 0.302057,
+          "coverage": 0.9922291634923054,
+          "infill_core_mm2": 131.26000000000002,
+          "outline_coverage": 0.9930664317410598,
+          "print_z_mm": 194.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 153.24000000000004
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -107.5,
+          197.0,
+          227.35
+        ],
+        [
+          -91.5,
+          217.7990030517578,
+          354.999
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9933270751099902,
+      "minimum_outline_coverage": 0.9928861683537891,
+      "name": "Y seam knuckle and its wall root -1/231.35",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          254.0,
+          252.09949111938477,
+          70.35
+        ],
+        [
+          270.0,
+          272.8984941711426,
+          104.75
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9946694402912306,
+          "infill_core_mm2": 115.37250000000002,
+          "outline_coverage": 0.993458580745644,
+          "print_z_mm": 70.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 128.41250000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9941413981474151,
+          "infill_core_mm2": 221.04250000000005,
+          "outline_coverage": 0.9936926783369351,
+          "print_z_mm": 87.56,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 241.78250000000006
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9933270751099902,
+          "infill_core_mm2": 221.04250000000005,
+          "outline_coverage": 0.9928861683537891,
+          "print_z_mm": 104.6,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 241.78250000000006
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          91.5,
+          197.0,
+          230.6
+        ],
+        [
+          107.5,
+          217.7990030517578,
+          265.0
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9886765746638358,
+      "minimum_outline_coverage": 0.9853917662682603,
+      "name": "Y seam knuckle and its wall root -1/321.5",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          254.0,
+          252.09949111938477,
+          67.1
+        ],
+        [
+          270.0,
+          272.8984941711426,
+          194.74900000000002
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9939326962664413,
+          "infill_core_mm2": 115.37250000000002,
+          "outline_coverage": 0.9926214348291639,
+          "print_z_mm": 67.64,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 128.41250000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9886765746638358,
+          "infill_core_mm2": 38.85750000000001,
+          "outline_coverage": 0.9853917662682603,
+          "print_z_mm": 131.0,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 47.06250000000001
+        },
+        {
+          "bead_radius_inset_mm": 0.300418,
+          "coverage": 0.9916965033899596,
+          "infill_core_mm2": 131.27000000000004,
+          "outline_coverage": 0.9926096319498825,
+          "print_z_mm": 194.44,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 153.24000000000004
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          91.5,
+          197.0,
+          227.35
+        ],
+        [
+          107.5,
+          217.7990030517578,
+          354.999
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9929301903555698,
+      "minimum_outline_coverage": 0.992027621895897,
+      "name": "Z rail, end stop and wall root -1",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          55.0,
+          60.099491119384766,
+          0.0010000000000047748
+        ],
+        [
+          72.5,
+          255.09949111938477,
+          17.55000000000001
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9987560255014772,
+          "infill_core_mm2": 1931.2293000000002,
+          "outline_coverage": 0.9988067455137587,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.11683321445547923,
+          "stock_mm2": 2070.5139
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.995633738831962,
+          "infill_core_mm2": 1081.6806000000001,
+          "outline_coverage": 0.993982237533836,
+          "print_z_mm": 8.84,
+          "sampling_step_mm": 0.11683321445547923,
+          "stock_mm2": 1220.3373000000001
+        },
+        {
+          "bead_radius_inset_mm": 0.275787,
+          "coverage": 0.9929301903555698,
+          "infill_core_mm2": 1444.1973,
+          "outline_coverage": 0.992027621895897,
+          "print_z_mm": 17.24,
+          "sampling_step_mm": 0.11683321445547923,
+          "stock_mm2": 1624.8414
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -107.5,
+          5.0,
+          160.251
+        ],
+        [
+          -90.0,
+          200.0,
+          177.8
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9927231991565313,
+      "minimum_outline_coverage": 0.9918359102118455,
+      "name": "Z rail, end stop and wall root +1",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          252.5,
+          60.099491119384766,
+          0.0010000000000047748
+        ],
+        [
+          270.0,
+          255.09949111938477,
+          17.55000000000001
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9990175498116382,
+          "infill_core_mm2": 1931.24295,
+          "outline_coverage": 0.9990506454292533,
+          "print_z_mm": 0.44,
+          "sampling_step_mm": 0.11683321445547923,
+          "stock_mm2": 2070.4593
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9959801789958032,
+          "infill_core_mm2": 1079.8242,
+          "outline_coverage": 0.994455583059846,
+          "print_z_mm": 8.84,
+          "sampling_step_mm": 0.11683321445547923,
+          "stock_mm2": 1218.6583500000002
+        },
+        {
+          "bead_radius_inset_mm": 0.275787,
+          "coverage": 0.9927231991565313,
+          "infill_core_mm2": 1450.0122000000001,
+          "outline_coverage": 0.9918359102118455,
+          "print_z_mm": 17.24,
+          "sampling_step_mm": 0.11683321445547923,
+          "stock_mm2": 1621.79745
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          90.0,
+          5.0,
+          160.251
+        ],
+        [
+          107.5,
+          200.0,
+          177.8
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9938195556650651,
+      "minimum_outline_coverage": 0.9908065631724562,
+      "name": "Pump retainer insert post and supporting root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          166.225,
+          72.09949111938477,
+          57.25
+        ],
+        [
+          185.225,
+          89.14949111938476,
+          85.75
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9938195556650651,
+          "infill_core_mm2": 243.51000000000005,
+          "outline_coverage": 0.9908065631724562,
+          "print_z_mm": 57.8,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 260.24000000000007
+        },
+        {
+          "bead_radius_inset_mm": 0.2757615,
+          "coverage": 0.9983931871133607,
+          "infill_core_mm2": 248.94000000000005,
+          "outline_coverage": 0.9939483394833948,
+          "print_z_mm": 71.72,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 271.00000000000006
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.999959406358588,
+          "infill_core_mm2": 307.93000000000006,
+          "outline_coverage": 0.9942275042444821,
+          "print_z_mm": 85.4,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 323.95000000000005
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          3.7250000000000014,
+          17.0,
+          217.5
+        ],
+        [
+          22.725,
+          34.05,
+          246.0
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9938602274600297,
+      "minimum_outline_coverage": 0.9904799415923763,
+      "name": "Pump retainer insert post and supporting root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          244.225,
+          72.09949111938477,
+          57.25
+        ],
+        [
+          263.225,
+          89.14949111938476,
+          85.75
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9938602274600297,
+          "infill_core_mm2": 242.68000000000004,
+          "outline_coverage": 0.9904799415923763,
+          "print_z_mm": 57.8,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 260.24000000000007
+        },
+        {
+          "bead_radius_inset_mm": 0.27507,
+          "coverage": 0.9972588434930165,
+          "infill_core_mm2": 248.98250000000004,
+          "outline_coverage": 0.9925830258302583,
+          "print_z_mm": 71.72,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 271.00000000000006
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.999959406358588,
+          "infill_core_mm2": 307.93000000000006,
+          "outline_coverage": 0.9942660904460565,
+          "print_z_mm": 85.4,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 323.95000000000005
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          81.725,
+          17.0,
+          217.5
+        ],
+        [
+          100.725,
+          34.05,
+          246.0
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9938602274600297,
+      "minimum_outline_coverage": 0.9906048263141716,
+      "name": "Pump retainer insert post and supporting root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          61.775000000000006,
+          72.09949111938477,
+          57.25
+        ],
+        [
+          80.775,
+          89.14949111938476,
+          85.75
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9938602274600297,
+          "infill_core_mm2": 242.68000000000004,
+          "outline_coverage": 0.9906048263141716,
+          "print_z_mm": 57.8,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 260.24000000000007
+        },
+        {
+          "bead_radius_inset_mm": 0.275765,
+          "coverage": 0.9983931871133607,
+          "infill_core_mm2": 248.94000000000005,
+          "outline_coverage": 0.9937546125461255,
+          "print_z_mm": 71.72,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 271.00000000000006
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9999512876303056,
+          "infill_core_mm2": 307.93000000000006,
+          "outline_coverage": 0.9943586973298348,
+          "print_z_mm": 85.4,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 323.95000000000005
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -100.725,
+          17.0,
+          217.5
+        ],
+        [
+          -81.725,
+          34.05,
+          246.0
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9938602274600297,
+      "minimum_outline_coverage": 0.9905567937288656,
+      "name": "Pump retainer insert post and supporting root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          139.775,
+          72.09949111938477,
+          57.25
+        ],
+        [
+          158.775,
+          89.14949111938476,
+          85.75
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9938602274600297,
+          "infill_core_mm2": 242.68000000000004,
+          "outline_coverage": 0.9905567937288656,
+          "print_z_mm": 57.8,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 260.24000000000007
+        },
+        {
+          "bead_radius_inset_mm": 0.275071,
+          "coverage": 0.9972588434930165,
+          "infill_core_mm2": 248.98250000000004,
+          "outline_coverage": 0.992730627306273,
+          "print_z_mm": 71.72,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 271.00000000000006
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.999959406358588,
+          "infill_core_mm2": 307.93000000000006,
+          "outline_coverage": 0.994235221484797,
+          "print_z_mm": 85.4,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 323.95000000000005
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -22.725,
+          17.0,
+          217.5
+        ],
+        [
+          -3.7250000000000014,
+          34.05,
+          246.0
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9977945361411497,
+      "minimum_outline_coverage": 0.9907383347563012,
+      "name": "V-H entry clip and bulkhead root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          100.925,
+          144.3994831961035,
+          127.47500000000002
+        ],
+        [
+          120.5,
+          177.13949111938476,
+          139.18566365525118
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9991765465910849,
+          "infill_core_mm2": 563.4820492180871,
+          "outline_coverage": 0.9975320310859063,
+          "print_z_mm": 127.88,
+          "sampling_step_mm": 0.050631439051175745,
+          "stock_mm2": 585.8412679531542
+        },
+        {
+          "bead_radius_inset_mm": 0.2602825,
+          "coverage": 0.997999304105776,
+          "infill_core_mm2": 265.2343736763335,
+          "outline_coverage": 0.9949689627553063,
+          "print_z_mm": 133.4,
+          "sampling_step_mm": 0.050631439051175745,
+          "stock_mm2": 307.2559643098143
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9977945361411497,
+          "infill_core_mm2": 108.09946521672883,
+          "outline_coverage": 0.9907383347563012,
+          "print_z_mm": 138.92,
+          "sampling_step_mm": 0.050631439051175745,
+          "stock_mm2": 138.11854930152998
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -61.575,
+          89.29999207671872,
+          287.725
+        ],
+        [
+          -42.0,
+          122.03999999999999,
+          299.4356636552512
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9879244380679101,
+      "minimum_outline_coverage": 0.9782567049808429,
+      "name": "wago-mana insertion pocket fore gripping cheek",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          256.7,
+          221.39949111938478,
+          101.69999999999999
+        ],
+        [
+          267.0,
+          224.39949111938478,
+          131.8
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9879244380679101,
+          "infill_core_mm2": 20.910000000000004,
+          "outline_coverage": 0.9816091954022989,
+          "print_z_mm": 102.2,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 26.100000000000005
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9880439980870397,
+          "infill_core_mm2": 20.910000000000004,
+          "outline_coverage": 0.9782567049808429,
+          "print_z_mm": 116.84,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 26.100000000000005
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9893591582974653,
+          "infill_core_mm2": 20.910000000000004,
+          "outline_coverage": 0.9909003831417624,
+          "print_z_mm": 131.48,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 26.100000000000005
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          94.2,
+          166.3,
+          261.95
+        ],
+        [
+          104.5,
+          169.3,
+          292.05
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9888809182209469,
+      "minimum_outline_coverage": 0.9814176245210728,
+      "name": "wago-mana insertion pocket aft gripping cheek",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          256.7,
+          240.09949111938477,
+          101.69999999999999
+        ],
+        [
+          267.0,
+          243.09949111938477,
+          131.8
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.990076518412243,
+          "infill_core_mm2": 20.910000000000004,
+          "outline_coverage": 0.9832375478927203,
+          "print_z_mm": 102.2,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 26.100000000000005
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9888809182209469,
+          "infill_core_mm2": 20.910000000000004,
+          "outline_coverage": 0.9814176245210728,
+          "print_z_mm": 116.84,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 26.100000000000005
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9895982783357246,
+          "infill_core_mm2": 20.910000000000004,
+          "outline_coverage": 0.9912835249042146,
+          "print_z_mm": 131.48,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 26.100000000000005
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          94.2,
+          185.0,
+          261.95
+        ],
+        [
+          104.5,
+          188.0,
+          292.05
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9876853180296509,
+      "minimum_outline_coverage": 0.9786398467432951,
+      "name": "wago-manb insertion pocket fore gripping cheek",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          256.55,
+          221.49949111938477,
+          67.65
+        ],
+        [
+          267.0,
+          224.49949111938477,
+          97.85000000000002
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9876853180296509,
+          "infill_core_mm2": 20.910000000000004,
+          "outline_coverage": 0.9810344827586207,
+          "print_z_mm": 68.12,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 26.100000000000005
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9886417981826877,
+          "infill_core_mm2": 20.910000000000004,
+          "outline_coverage": 0.9786398467432951,
+          "print_z_mm": 82.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 26.100000000000005
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9895982783357246,
+          "infill_core_mm2": 20.910000000000004,
+          "outline_coverage": 0.9912835249042146,
+          "print_z_mm": 97.64,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 26.100000000000005
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          94.05,
+          166.4,
+          227.9
+        ],
+        [
+          104.5,
+          169.4,
+          258.1
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.991272118603539,
+      "minimum_outline_coverage": 0.9793103448275862,
+      "name": "wago-manb insertion pocket aft gripping cheek",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          256.55,
+          232.59949111938477,
+          67.65
+        ],
+        [
+          267.0,
+          235.59949111938477,
+          97.85000000000002
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.991272118603539,
+          "infill_core_mm2": 20.910000000000004,
+          "outline_coverage": 0.9801724137931035,
+          "print_z_mm": 68.12,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 26.100000000000005
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9923481587757054,
+          "infill_core_mm2": 20.910000000000004,
+          "outline_coverage": 0.9793103448275862,
+          "print_z_mm": 82.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 26.100000000000005
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9931850789096126,
+          "infill_core_mm2": 20.910000000000004,
+          "outline_coverage": 0.9932950191570882,
+          "print_z_mm": 97.64,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 26.100000000000005
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          94.05,
+          177.5,
+          227.9
+        ],
+        [
+          104.5,
+          180.5,
+          258.1
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9900264626742867,
+      "minimum_outline_coverage": 0.9889780185435982,
+      "name": "Cable hook fan-east-pair and flank wall root",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          254.3,
+          196.59949111938477,
+          22.025000000000006
+        ],
+        [
+          270.0,
+          213.59949111938477,
+          39.025000000000006
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9942533183700322,
+          "infill_core_mm2": 129.205,
+          "outline_coverage": 0.991493820144907,
+          "print_z_mm": 22.52,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 140.78000000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9900264626742867,
+          "infill_core_mm2": 224.84500000000006,
+          "outline_coverage": 0.9889780185435982,
+          "print_z_mm": 30.68,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 239.97500000000005
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9943495171933355,
+          "infill_core_mm2": 129.19250000000002,
+          "outline_coverage": 0.991616787737776,
+          "print_z_mm": 38.84,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 140.75750000000002
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          91.8,
+          141.5,
+          182.275
+        ],
+        [
+          107.5,
+          158.5,
+          199.275
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9943136736313145,
+      "minimum_outline_coverage": 0.9925382233168328,
+      "name": "Funnel frame receivers and flank roots at Y125",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          55.0,
+          174.0994831961035,
+          175.55
+        ],
+        [
+          270.0,
+          186.0994831961035,
+          185.75
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.275787,
+          "coverage": 0.9973932223781833,
+          "infill_core_mm2": 411.7267199999999,
+          "outline_coverage": 0.9947293316148039,
+          "print_z_mm": 176.12,
+          "sampling_step_mm": 0.10158740079360234,
+          "stock_mm2": 448.38335999999987
+        },
+        {
+          "bead_radius_inset_mm": 0.275782,
+          "coverage": 0.9964628737790112,
+          "infill_core_mm2": 379.2909599999999,
+          "outline_coverage": 0.9928064571191689,
+          "print_z_mm": 180.68,
+          "sampling_step_mm": 0.10158740079360234,
+          "stock_mm2": 423.2128799999999
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9943136736313145,
+          "infill_core_mm2": 390.1991999999999,
+          "outline_coverage": 0.9925382233168328,
+          "print_z_mm": 185.48,
+          "sampling_step_mm": 0.10158740079360234,
+          "stock_mm2": 423.2128799999999
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -107.5,
+          118.99999207671873,
+          335.8
+        ],
+        [
+          107.5,
+          130.99999207671874,
+          346.0
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9941665566847037,
+      "minimum_outline_coverage": 0.9924590722226276,
+      "name": "Funnel frame receivers and flank roots at Y168",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          55.0,
+          217.0994831961035,
+          175.55
+        ],
+        [
+          270.0,
+          229.0994831961035,
+          185.75
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.275787,
+          "coverage": 0.9971214738054116,
+          "infill_core_mm2": 412.2943199999999,
+          "outline_coverage": 0.9944429135666392,
+          "print_z_mm": 176.12,
+          "sampling_step_mm": 0.10158740079360234,
+          "stock_mm2": 449.4153599999999
+        },
+        {
+          "bead_radius_inset_mm": 0.275782,
+          "coverage": 0.9968213431862638,
+          "infill_core_mm2": 379.8585599999999,
+          "outline_coverage": 0.9931158627064633,
+          "print_z_mm": 180.68,
+          "sampling_step_mm": 0.10158740079360234,
+          "stock_mm2": 424.2448799999999
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9941665566847037,
+          "infill_core_mm2": 390.9731999999999,
+          "outline_coverage": 0.9924590722226276,
+          "print_z_mm": 185.48,
+          "sampling_step_mm": 0.10158740079360234,
+          "stock_mm2": 424.2448799999999
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -107.5,
+          161.99999207671874,
+          335.8
+        ],
+        [
+          107.5,
+          173.99999207671874,
+          346.0
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9954018674048702,
+      "minimum_outline_coverage": 0.9871546434129012,
+      "name": "Display side insert and continuous housing root 1",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          66.5,
+          68.89852922506142,
+          138.3301270189222
+        ],
+        [
+          78.5,
+          84.29083407047469,
+          152.99038105676658
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9999854731398355,
+          "infill_core_mm2": 172.09500000000003,
+          "outline_coverage": 0.9917884199134199,
+          "print_z_mm": 138.92,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 184.80000000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.3056465,
+          "coverage": 0.997079049272266,
+          "infill_core_mm2": 149.78000000000003,
+          "outline_coverage": 0.9871546434129012,
+          "print_z_mm": 145.88,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 170.29500000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.277632,
+          "coverage": 0.9954018674048702,
+          "infill_core_mm2": 53.28250000000001,
+          "outline_coverage": 0.9890092879256966,
+          "print_z_mm": 152.84,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 64.60000000000001
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -96.0,
+          13.799038105676658,
+          298.5801270189222
+        ],
+        [
+          -84.0,
+          29.191342951089922,
+          313.2403810567666
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.995871064608455,
+      "minimum_outline_coverage": 0.9880207874570598,
+      "name": "Display side insert and continuous housing root 2",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          191.0,
+          68.89852922506142,
+          138.3301270189222
+        ],
+        [
+          203.0,
+          84.29083407047469,
+          152.99038105676658
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9999564194195066,
+          "infill_core_mm2": 172.09500000000003,
+          "outline_coverage": 0.9918695887445887,
+          "print_z_mm": 138.92,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 184.80000000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.3056465,
+          "coverage": 0.9976298571237815,
+          "infill_core_mm2": 149.78000000000003,
+          "outline_coverage": 0.9880207874570598,
+          "print_z_mm": 145.88,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 170.29500000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.277582,
+          "coverage": 0.995871064608455,
+          "infill_core_mm2": 53.28250000000001,
+          "outline_coverage": 0.9881965944272446,
+          "print_z_mm": 152.84,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 64.60000000000001
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          28.5,
+          13.799038105676658,
+          298.5801270189222
+        ],
+        [
+          40.5,
+          29.191342951089922,
+          313.2403810567666
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9947843058079279,
+      "minimum_outline_coverage": 0.9850222963542907,
+      "name": "Display side insert and continuous housing root 3",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          66.5,
+          131.252358297541,
+          174.3301270189222
+        ],
+        [
+          78.5,
+          146.64466314295427,
+          188.99038105676658
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9999276086232608,
+          "infill_core_mm2": 172.67250000000004,
+          "outline_coverage": 0.9915719696969697,
+          "print_z_mm": 174.92,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 184.80000000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.3055935,
+          "coverage": 0.9947843058079279,
+          "infill_core_mm2": 148.59000000000003,
+          "outline_coverage": 0.988926179457989,
+          "print_z_mm": 181.88,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 169.09250000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.997016214518472,
+          "infill_core_mm2": 63.67750000000001,
+          "outline_coverage": 0.9850222963542907,
+          "print_z_mm": 188.68,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 73.44250000000001
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          -96.0,
+          76.15286717815624,
+          334.5801270189222
+        ],
+        [
+          -84.0,
+          91.5451720235695,
+          349.2403810567666
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.995541422706777,
+      "minimum_outline_coverage": 0.9867583483677707,
+      "name": "Display side insert and continuous housing root 4",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          191.0,
+          131.252358297541,
+          174.3301270189222
+        ],
+        [
+          203.0,
+          146.64466314295427,
+          188.99038105676658
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9998986520725651,
+          "infill_core_mm2": 172.67250000000004,
+          "outline_coverage": 0.9913149350649351,
+          "print_z_mm": 174.92,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 184.80000000000004
+        },
+        {
+          "bead_radius_inset_mm": 0.3055955,
+          "coverage": 0.995541422706777,
+          "infill_core_mm2": 148.59000000000003,
+          "outline_coverage": 0.9895914957789376,
+          "print_z_mm": 181.88,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 169.09250000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9982332849122532,
+          "infill_core_mm2": 63.67750000000001,
+          "outline_coverage": 0.9867583483677707,
+          "print_z_mm": 188.68,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 73.44250000000001
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          28.5,
+          76.15286717815624,
+          334.5801270189222
+        ],
+        [
+          40.5,
+          91.5451720235695,
+          349.2403810567666
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.9859246026857214,
+      "minimum_outline_coverage": 0.9851358638313835,
+      "name": "wago-mana insertion pocket transverse bridge",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          256.45,
+          221.14949111938478,
+          131.3
+        ],
+        [
+          270.25,
+          243.34949111938477,
+          135.05
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.281292,
+          "coverage": 0.9859246026857214,
+          "infill_core_mm2": 81.17000000000002,
+          "outline_coverage": 0.9851358638313835,
+          "print_z_mm": 131.72,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 106.63250000000002
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9962317786665785,
+          "infill_core_mm2": 226.89750000000004,
+          "outline_coverage": 0.9950148014143574,
+          "print_z_mm": 133.4,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 243.22000000000006
+        },
+        {
+          "bead_radius_inset_mm": 0.263117,
+          "coverage": 0.9959426652033656,
+          "infill_core_mm2": 225.51750000000004,
+          "outline_coverage": 0.9941822218567552,
+          "print_z_mm": 134.84,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 243.22000000000006
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          93.95,
+          166.05,
+          291.55
+        ],
+        [
+          107.75,
+          188.25,
+          295.3
+        ]
+      ]
+    },
+    {
+      "minimum_coverage": 0.959268226147446,
+      "minimum_outline_coverage": 0.9469702902068879,
+      "name": "wago-manb insertion pocket transverse bridge",
+      "object": 1901,
+      "plate_bounds_mm": [
+        [
+          256.3,
+          221.24949111938477,
+          97.35000000000002
+        ],
+        [
+          270.25,
+          235.84949111938477,
+          101.10000000000002
+        ]
+      ],
+      "samples": [
+        {
+          "bead_radius_inset_mm": 0.281582,
+          "coverage": 0.9873579597354671,
+          "infill_core_mm2": 68.42250000000001,
+          "outline_coverage": 0.9851390758187528,
+          "print_z_mm": 97.88,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 89.16000000000001
+        },
+        {
+          "bead_radius_inset_mm": 0.225,
+          "coverage": 0.9957730698716643,
+          "infill_core_mm2": 147.27000000000004,
+          "outline_coverage": 0.9936571079544565,
+          "print_z_mm": 99.32,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 159.62750000000003
+        },
+        {
+          "bead_radius_inset_mm": 0.23217,
+          "coverage": 0.959268226147446,
+          "infill_core_mm2": 146.63000000000002,
+          "outline_coverage": 0.9469702902068879,
+          "print_z_mm": 100.76,
+          "sampling_step_mm": 0.05,
+          "stock_mm2": 159.62750000000003
+        }
+      ],
+      "source_bounds_mm": [
+        [
+          93.8,
+          166.15,
+          257.6
+        ],
+        [
+          107.75,
+          180.75,
+          261.35
+        ]
+      ]
+    }
+  ],
+  "support_free_regions": [
+    {
+      "bounds_source_mm": [
+        -61.575,
+        -42.0,
+        92.29999207671872,
+        122.03999999999999,
+        243.11498811507812,
+        299.4356636552512
+      ],
+      "box_plate_mm": [
+        [
+          100.675,
+          147.1494831961035,
+          82.61498811507812
+        ],
+        [
+          120.75,
+          177.38949111938476,
+          139.43566365525118
+        ]
+      ],
+      "name": "V-H upright entry clip",
+      "object": 1901,
+      "reason": "The sloping shelf carries the upright seat. Keep the tube mouth and flex slot open."
+    }
+  ],
+  "support_roads": 119612,
+  "support_topology": {
+    "1901": {
+      "bed_rooted_bodies": 6,
+      "bodies_without_interface_labels": 0,
+      "explicit_interface_islands": 8,
+      "interface_islands": 8,
+      "model_rooted_bodies": 2,
+      "removable_stock_moves": 8588,
+      "shortest_build_up_mm": 28.8,
+      "shortest_labelled_build_up_mm": 28.8,
+      "support_bodies": 8
+    }
+  }
+}

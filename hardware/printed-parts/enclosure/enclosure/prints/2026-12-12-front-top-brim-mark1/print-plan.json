@@ -1,0 +1,95 @@
+{
+  "purpose": "Bind the current front-top mesh to its production project, native slice and published replay.",
+  "piece": "front-top",
+  "material_id": "HSM-0079",
+  "printer": "Mark1",
+  "connection_key": "H2C",
+  "status": "prepared",
+  "prepared_utc": "2026-12-12T20:12:52+00:00",
+  "source_revision": "d01cb645c836d05407f88a69a21c0b511af3cc09",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true,
+    "reason": "Every abrasive stock runs on the left hotend (hardware/ledger/tools.md, Which hotends fit an H2C); Mark1's fixed left hardened 0.4 mm carries black PET-GF (tools/bambu-printers.md, Purge and wipe).",
+    "side": "left",
+    "sliced_diameter_mm": 0.4,
+    "sliced_volume_type": "Standard"
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.04,
+  "emitted_z_trim_commands_mm": [
+    0,
+    0.02
+  ],
+  "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+  "recipe_sha256": "d1e39abb64505dbc3b3a5ba2a4156923f003aed8ae99c44dfe51bedafebe7f52",
+  "profile": "hardware/printed-parts/petgf.profile.json",
+  "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
+  "source_stl": "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.stl",
+  "source_stl_sha256": "a6e672e24562b0a0c59a8e80f9a6ca893b516bc0017a66a87c96c25d5ea4d5f9",
+  "source_fine_archive": "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.step.npz",
+  "source_fine_archive_sha256": "ce9e7544d40c034e6704ef40c96f409f001cc875621c924cad0a71ff7aefb980",
+  "print_regions": "hardware/printed-parts/enclosure/enclosure/heat-set-review/print-regions.json",
+  "print_regions_sha256": "12da93e4a41aacb1d92e4f9422c654320ec19d181f32c1cdac1bfe9136dca252",
+  "archive": "../../../../../../.cache/prints/trial/2026-12-12-front-top-mark1-f2a1241f-textured-pei/2026-12-12-front-top-mark1-f2a1241f-textured-pei.gcode.3mf",
+  "archive_sha256": "a7b0145e6e4a0d478495d915489f53ad09704ed9b64ba421ce418666e9d91f0e",
+  "gcode_sha256": "a8c881af14add88b1f1f15e2ac2464851db0c2d24e3f2259af08f280f90b8668",
+  "project": "../../../../../../.cache/prints/trial/2026-12-12-front-top-mark1-f2a1241f-textured-pei/2026-12-12-front-top-mark1-f2a1241f-textured-pei.3mf",
+  "project_sha256": "f93b3681465b4f6a86c2c9f54f671bcb8d366d5191f82c98d405dbdf76ab795a",
+  "preparation": "2026-12-12-front-top-mark1-f2a1241f-textured-pei/preparation.json",
+  "native_review": "2026-12-12-front-top-mark1-f2a1241f-textured-pei/review.json",
+  "support_audits": [
+    "2026-12-12-front-top-mark1-f2a1241f-textured-pei/support-audit-1901.json"
+  ],
+  "layers": 1090,
+  "estimated_seconds": 136023.97780905745,
+  "minimum_bead_bed_margin_mm": 41.928111,
+  "native_slicer_warnings": [],
+  "project_source_mesh_checks": [
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 7978,
+      "embedded_vertex_error_mm": 7.636629106855253e-10,
+      "layer_ranges": [
+        [
+          188.3904,
+          194.83,
+          {
+            "layer_height": "0.08"
+          }
+        ]
+      ],
+      "modifiers_expected": 24,
+      "name": "enclosure-front-top",
+      "partially_painted_facets": 0,
+      "parts": {
+        "modifier_part": 24,
+        "normal_part": 3,
+        "support_blocker": 3
+      },
+      "placed_bounds_mm": [
+        [
+          52,
+          57.09949111900001,
+          0
+        ],
+        [
+          273,
+          272.899494171,
+          194.75
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 201404
+    }
+  ],
+  "print_features": "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.print-features.json",
+  "print_features_sha256": "f46fb1653903f1d59b850cc684b7b7a20bac111aac1fc3e8548ed4262cb09eac",
+  "replay_sha256": "b8f27a34bc0efa45a366ef6c9de1b40ea2805e1abf3ba60fbfbd908371a661ae",
+  "replay": "print-playbacks/b8f27a34bc0efa45a366ef6c9de1b40ea2805e1abf3ba60fbfbd908371a661ae.json.gz",
+  "replaced_replay_sha256": "a9ed6842be7b3a6c683463d097e05db6f66fb4cd2b684a375905b5328f3e4189"
+}
