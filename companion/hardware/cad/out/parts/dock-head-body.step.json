@@ -1,0 +1,30 @@
+{
+  "body_count": 1,
+  "bounds_mm": {
+    "max": [
+      20.5,
+      82.1,
+      213.5
+    ],
+    "min": [
+      -21.5,
+      28.5,
+      200.5
+    ],
+    "size": [
+      42.0,
+      53.6,
+      13.0
+    ]
+  },
+  "estimated_solid_mass_g": 15.6,
+  "material": "FDA Food-Safe PP / PETG Matte Black (zero PET-GF15 in liquid contact)",
+  "nominal_thickness_mm": 4.0,
+  "notes": "Pivoting upright dock head hub (Ø34.0 journal), flat top w/ side-exit whip port, dry Ark-Plas HAX49-PP0 + Ø12 PTFE vent plenum, Ø4.5 hinge knuckle. BOM dip tube: cut virgin PTFE Ø4.0×2.5×178.0 mm 45° bevel.",
+  "part": "dock-head-body",
+  "print_orientation": "Flat top-down on Z = DOCK_TOP_Z = 213.5 (zero protruding top boss!)",
+  "process": "FDM Bambu H2C (0.20 mm layers, 4 walls, flat top down on bed)",
+  "triangles": 5538,
+  "volume_mm3": 12279.97,
+  "watertight_checked": true
+}

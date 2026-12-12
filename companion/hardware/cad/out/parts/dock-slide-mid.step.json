@@ -1,0 +1,30 @@
+{
+  "body_count": 1,
+  "bounds_mm": {
+    "max": [
+      8.4,
+      88.5,
+      200.0
+    ],
+    "min": [
+      -8.4,
+      84.5,
+      65.0
+    ],
+    "size": [
+      16.8,
+      4.0,
+      135.0
+    ]
+  },
+  "estimated_solid_mass_g": 5.9,
+  "material": "FDA Food-Safe PETG / PP Matte Black",
+  "nominal_thickness_mm": 4.2,
+  "notes": "Stage-2 captive telescoping rail bar (135 mm long: 42 mm engagement in bay-door spine + 30 mm holding carriage at full +190 mm lift)",
+  "part": "dock-slide-mid",
+  "print_orientation": "Flat on rear T-flange (+Y down on bed)",
+  "process": "FDM Bambu H2C (0.20 mm layers, 4 walls, 100% flat zero supports)",
+  "triangles": 68,
+  "volume_mm3": 4644.74,
+  "watertight_checked": true
+}

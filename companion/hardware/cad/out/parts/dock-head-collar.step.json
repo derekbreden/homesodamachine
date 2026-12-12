@@ -1,0 +1,30 @@
+{
+  "body_count": 1,
+  "bounds_mm": {
+    "max": [
+      23.3,
+      76.5,
+      207.5
+    ],
+    "min": [
+      -23.3,
+      27.0,
+      198.2
+    ],
+    "size": [
+      46.6,
+      49.5,
+      9.3
+    ]
+  },
+  "estimated_solid_mass_g": 6.0,
+  "material": "FDA Food-Safe PP / PETG Matte Black",
+  "nominal_thickness_mm": 5.5,
+  "notes": "Independent rotating quarter-turn bayonet lock ring (Ø34.8 ID on Ø34.0 hub, 0.40 mm running fit) w/ 56 mm grip wings & twin lock lugs engaging bay-door catches",
+  "part": "dock-head-collar",
+  "print_orientation": "Top-down on Z = 207.5 (zero supports)",
+  "process": "FDM Bambu H2C (0.20 mm layers, 4 walls, flat on top face)",
+  "triangles": 1562,
+  "volume_mm3": 4734.51,
+  "watertight_checked": true
+}

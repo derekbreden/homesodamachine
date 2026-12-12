@@ -1,0 +1,30 @@
+{
+  "body_count": 1,
+  "bounds_mm": {
+    "max": [
+      19.0,
+      68.0,
+      202.9
+    ],
+    "min": [
+      -19.0,
+      30.0,
+      171.0
+    ],
+    "size": [
+      38.0,
+      38.0,
+      31.9
+    ]
+  },
+  "estimated_solid_mass_g": 24.1,
+  "material": "Post-cured BBDINO 40A Platinum Silicone (4 h @ 200 °C, food-contact)",
+  "nominal_thickness_mm": 4.0,
+  "notes": "True Ø38.0 -> Ø16.0 mm two-slope tapered mouth bung sealing BOTH real 168 mm Gen-1 & real 184 mm Gen-2 440 mL SodaStream necks + integral double-lip annular dip-tube wiper",
+  "part": "dock-head-bung",
+  "print_orientation": "Vertical in 2-part cast mold",
+  "process": "2-part cast silicone mold positive",
+  "triangles": 2832,
+  "volume_mm3": 21486.45,
+  "watertight_checked": true
+}

@@ -1,0 +1,30 @@
+{
+  "body_count": 1,
+  "bounds_mm": {
+    "max": [
+      -5.8,
+      89.8,
+      220.8
+    ],
+    "min": [
+      -78.2,
+      0.0,
+      10.5
+    ],
+    "size": [
+      72.4,
+      89.8,
+      210.3
+    ]
+  },
+  "estimated_solid_mass_g": 174.0,
+  "material": "Polymaker Fiberon PET-GF15 Matte Black (M_PETGF_BLACK)",
+  "nominal_thickness_mm": 7.5,
+  "notes": "Bay A fluted door w/ smooth light-tight bottom labyrinth lip, 45° self-supporting gussets & bayonet corbels, compact 18 mm hinge knuckle, low 4 mm bottle saucer lip, Stage-1 captive T-slot spine",
+  "part": "bay-door-left",
+  "print_orientation": "Upright (+Z up) on saucer base w/ Support D Tree Slim (zero supports on fluted front face)",
+  "process": "FDM Bambu H2C (0.24 mm uniform layers on fluted front face, Support D Tree Slim under bottom lip & hinge knuckle)",
+  "triangles": 9380,
+  "volume_mm3": 121684.92,
+  "watertight_checked": true
+}

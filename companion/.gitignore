@@ -1,0 +1,40 @@
+# Home Soda Machine Companion — Git Ignore Rules
+# Keeps build caches, compiled binaries, local Blender staging buffers, and heavy
+# STEP/mesh/3MF intermediates out of Git while tracking all fabrication outputs
+# (.stl, .dxf, .glb), Gerber/BOM/CPL packs, renders, hero shots, and QA results.
+
+# OS & Python ephemera
+**/.DS_Store
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# Firmware PlatformIO build state (isolated from repo root .pio/)
+firmware/.pio/
+
+# PCB tscircuit tool caches, node_modules, and regenerable copper SVGs
+hardware/pcb/*/node_modules/
+hardware/pcb/*/.tscircuit/
+hardware/pcb/*/out/*.svg
+
+# Compiled ATtiny202 watchdog host & AVR build outputs
+hardware/pcb/attiny202-watchdog/test_watchdog
+hardware/pcb/attiny202-watchdog/*.elf
+hardware/pcb/attiny202-watchdog/*.hex
+hardware/pcb/attiny202-watchdog/*.lss
+hardware/pcb/attiny202-watchdog/*.o
+
+# Heavy CAD STEP/NPZ/mesh/3MF intermediates (regenerable via companion-cad)
+hardware/cad/out/scenes/*.step
+hardware/cad/out/scenes/*.step.npz
+hardware/cad/out/scenes/*.step.mesh
+hardware/cad/out/parts/*.step
+hardware/cad/out/parts/*.step.npz
+hardware/cad/out/parts/*.step.mesh
+hardware/cad/out/parts/*.3mf
+hardware/cad/out/clearance-audit.json
+
+# Local Modal Blender geometry staging buffers (contain machine-local absolute paths)
+sim/scenes/*.bin
+sim/scenes/*.scene.json
+sim/hero/scenes/

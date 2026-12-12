@@ -1,0 +1,345 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="944" viewBox="0 0 1280 944" font-family='"Montserrat", "Avenir Next", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif' role="img" aria-labelledby="title desc">
+  <title id="title">Home Soda Machine Companion — Two-Sided Quick-Start &amp; Privacy Card</title>
+  <desc id="desc">Print-ready two-sided heavy cardstock unboxing card (5.5 x 7.5 in panels, Front and Back) covering 5-minute Sink-Side or Countertop setup, 25-degree upright bottle swap diagram, scannable QR code for homesodamachine.com/companion/activate, Triple-Lock privacy controls, honest Diet Mountain Dew refrigeration disclosure, and Free Offline Forever vs. Magic summary.</desc>
+
+  <!-- Studio paper backdrop -->
+  <rect width="1280" height="944" fill="#F2F5FA"/>
+
+  <!-- Proof Header -->
+  <g transform="translate(44 22)">
+    <rect x="0" y="2" width="42" height="42" rx="10" fill="#1749D1"/>
+    <g transform="translate(4 6) scale(0.0332)">
+      <path fill="#DCE6FF" d="M184 736 H248 V448 A288 288 0 0 1 824 448 V512 H680 V448 A144 144 0 0 0 392 448 V736 H448 V848 H184 Z"/>
+      <circle fill="#FF9152" cx="752" cy="628" r="88"/>
+    </g>
+    <text x="54" y="20" fill="#10319C" font-size="19" font-weight="700" letter-spacing="-0.4">Companion Unboxing Quick-Start &amp; Privacy Card — Two-Sided Print Proof</text>
+    <text x="54" y="39" fill="#455B83" font-size="11.8" font-weight="500">5.5&quot; × 7.5&quot; (139.7 × 190.5 mm) · 350 gsm Matte Uncoated Heavy Cardstock · R4 mm Corners · Top-of-Box Placement</text>
+  </g>
+
+  <!-- Side Labels above cards -->
+  <text x="48" y="88" fill="#10319C" font-size="11.5" font-weight="800" letter-spacing="0.8">FRONT (SIDE A) — UNBOXING &amp; 5-MINUTE SETUP</text>
+  <text x="660" y="88" fill="#10319C" font-size="11.5" font-weight="800" letter-spacing="0.8">BACK (SIDE B) — PRIVACY, FRESHNESS &amp; OFFLINE PROMISE</text>
+
+
+  <!-- ═══ SIDE A: FRONT CARD (5-MINUTE SETUP) ═══ -->
+  <g transform="translate(44 100)">
+    <!-- Card shadow & 350 gsm matte stock body -->
+    <rect x="3" y="8" width="580" height="790" rx="16" fill="#10319C" fill-opacity="0.11"/>
+    <rect x="0" y="0" width="580" height="790" rx="16" fill="#FFFFFF" stroke="#C7D3E8" stroke-width="1.2"/>
+
+    <!-- Cobalt Hero Header Band (top clipped nicely via path) -->
+    <path d="M 16 0 H 564 Q 580 0 580 16 V 134 H 0 V 16 Q 0 0 16 0 Z" fill="#1749D1"/>
+    <!-- Brand Orange top accent hairline -->
+    <rect x="0" y="130" width="580" height="4" fill="#FF9152"/>
+    <!-- Parent Faucet Mark (exact brand/mark.svg geometry) -->
+    <g transform="translate(24 22) scale(0.088)">
+      <path fill="#DCE6FF" d="M184 736 H248 V448 A288 288 0 0 1 824 448 V512 H680 V448 A144 144 0 0 0 392 448 V736 H448 V848 H184 Z"/>
+      <circle fill="#FF9152" cx="752" cy="628" r="88"/>
+    </g>
+    <text x="116" y="42" fill="#DCE6FF" font-size="10.5" font-weight="700" letter-spacing="1.4">COMPANION · QUICK-START CARD</text>
+    <text x="116" y="72" fill="#FFFFFF" font-size="23" font-weight="800" letter-spacing="-0.5">5-Minute Kitchen Setup</text>
+    <text x="116" y="96" fill="#DCE6FF" font-size="12" font-weight="500">Zero plumbing · Zero drilling · Real brand soda on tap</text>
+    <text x="116" y="116" fill="#FFFFFF" fill-opacity="0.88" font-size="10.5" font-weight="600" font-style="italic">&quot;You trust it to drive your car — do you trust it to drive your sink?&quot;</text>
+
+    <!-- ── STEP 1: SINK-SIDE OR COUNTERTOP PLACEMENT ── -->
+    <g transform="translate(24 152)">
+      <circle cx="13" cy="12" r="12" fill="#1749D1"/>
+      <text x="13" y="16.5" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">1</text>
+      <text x="34" y="16.5" fill="#10319C" font-size="14" font-weight="800">Pick Your Mode — Sink-Side OR Countertop</text>
+
+      <!-- Left mini-card: Sink-Side Mode -->
+      <rect x="0" y="30" width="258" height="148" rx="9" fill="#F2F5FA" stroke="#C7D3E8" stroke-width="1"/>
+      <rect x="10" y="39" width="100" height="20" rx="10" fill="#1749D1"/>
+      <text x="60" y="52.5" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">SINK-SIDE MODE</text>
+      <text x="118" y="52.5" fill="#455B83" font-size="9.5" font-weight="600">Drip tray OFF</text>
+
+      <!-- Minimal vector illustration: Sink wing + swiveled gooseneck over sink beside sparkling tap -->
+      <g transform="translate(14 68)">
+        <!-- Counter + undermount sink cutout with left & right counter lips -->
+        <rect x="0" y="52" width="108" height="6" fill="#C7D3E8"/>
+        <rect x="210" y="52" width="22" height="6" fill="#C7D3E8"/>
+        <path d="M108 52 L108 72 L210 72 L210 52" fill="none" stroke="#455B83" stroke-width="1.6"/>
+        <!-- Companion matte-black fluted body on counter wing -->
+        <rect x="14" y="12" width="38" height="40" rx="3" fill="#333336"/>
+        <line x1="22" y1="15" x2="22" y2="49" stroke="#4D4E52" stroke-width="1"/>
+        <line x1="30" y1="15" x2="30" y2="49" stroke="#4D4E52" stroke-width="1"/>
+        <line x1="38" y1="15" x2="38" y2="49" stroke="#4D4E52" stroke-width="1"/>
+        <line x1="46" y1="15" x2="46" y2="49" stroke="#4D4E52" stroke-width="1"/>
+        <!-- Swiveled gooseneck arm reaching over sink -->
+        <path d="M33 12 L33 4 L150 4 L150 17" fill="none" stroke="#333336" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="126" y="6.5" width="14" height="3" rx="1" fill="#FF9152"/>
+        <!-- Existing sparkling tap (Lillium / Brio / Grohe / Quooker / Zip) -->
+        <path d="M186 52 L186 14 A14 14 0 0 0 158 14 L158 22" fill="none" stroke="#9EB3D6" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- Converging streams into glass -->
+        <line x1="150" y1="18" x2="154" y2="44" stroke="#FF9152" stroke-width="1.8"/>
+        <line x1="158" y1="22" x2="156" y2="44" stroke="#1749D1" stroke-width="1.8"/>
+        <path d="M142 38 L145 68 L166 68 L169 38 Z" fill="#DCE6FF" fill-opacity="0.65" stroke="#1749D1" stroke-width="1.3"/>
+      </g>
+      <text x="12" y="156" fill="#10319C" font-size="9.6" font-weight="700">Left or right sink wing · ±110° swivel boom</text>
+      <text x="12" y="170" fill="#455B83" font-size="9.0" font-weight="500">Fits Lillium, Brio, Grohe Blue, Quooker &amp; Zip</text>
+
+      <!-- Right mini-card: Countertop Scale Mode -->
+      <rect x="274" y="30" width="258" height="148" rx="9" fill="#F2F5FA" stroke="#C7D3E8" stroke-width="1"/>
+      <rect x="284" y="39" width="120" height="20" rx="10" fill="#10319C"/>
+      <text x="344" y="52.5" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">COUNTERTOP MODE</text>
+      <text x="412" y="52.5" fill="#455B83" font-size="9.5" font-weight="600">Scale tray ON</text>
+
+      <!-- Minimal vector illustration: Companion + snapped magnetic scale tray + 20 oz Yeti -->
+      <g transform="translate(292 68)">
+        <rect x="0" y="64" width="224" height="6" fill="#C7D3E8"/>
+        <!-- Companion main body -->
+        <rect x="28" y="12" width="46" height="52" rx="3" fill="#333336"/>
+        <rect x="70" y="18" width="4" height="12" rx="1" fill="#1749D1"/>
+        <!-- 0 deg centered gooseneck -->
+        <path d="M51 12 L51 4 L126 4 L126 16" fill="none" stroke="#333336" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Magnetic scale tray (35 mm tall) snapped flush -->
+        <rect x="76" y="52" width="96" height="12" rx="2.5" fill="#333336"/>
+        <rect x="78" y="50" width="92" height="3" rx="1" fill="#B8BDC4"/>
+        <!-- Magnetic snap chevrons -->
+        <text x="77" y="42" text-anchor="middle" fill="#FF9152" font-size="8.5" font-weight="800">◄►</text>
+        <!-- 20 oz Yeti cup (181 mm clear height) -->
+        <path d="M114 23 L117 50 L135 50 L138 23 Z" fill="#10319C" fill-opacity="0.85" stroke="#10319C" stroke-width="1"/>
+        <line x1="126" y1="16" x2="126" y2="27" stroke="#FF9152" stroke-width="1.8"/>
+        <!-- 181 mm clearance callout -->
+        <line x1="184" y1="16" x2="184" y2="50" stroke="#1749D1" stroke-width="1.2"/>
+        <text x="190" y="36" fill="#1749D1" font-size="8.8" font-weight="700">181 mm</text>
+        <text x="190" y="46" fill="#455B83" font-size="8.0" font-weight="500">Fits Yeti!</text>
+      </g>
+      <text x="286" y="156" fill="#10319C" font-size="9.6" font-weight="700">Magnetic pogo scale · Free auto-dose ($0/mo)</text>
+      <text x="286" y="170" fill="#455B83" font-size="9.0" font-weight="500">Pour chilled sparkling carafe → auto 1:19 dose</text>
+    </g>
+
+    <!-- ── STEP 2: 25° UPRIGHT BOTTLE SWAP DIAGRAM ── -->
+    <g transform="translate(24 346)">
+      <circle cx="13" cy="12" r="12" fill="#1749D1"/>
+      <text x="13" y="16.5" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">2</text>
+      <text x="34" y="16.5" fill="#10319C" font-size="14" font-weight="800">Drop In Two Upright 440 mL Bottles (25° Tilt-Out)</text>
+
+      <rect x="0" y="30" width="532" height="196" rx="10" fill="#E8EFFC" stroke="#BDD0F2" stroke-width="1.1"/>
+
+      <!-- Phase A: Pull door to 25° stop -->
+      <g transform="translate(14 42)">
+        <rect x="0" y="0" width="154" height="172" rx="7" fill="#FFFFFF" stroke="#C7D3E8" stroke-width="1"/>
+        <text x="10" y="19" fill="#1749D1" font-size="10.0" font-weight="800">A · PULL DOOR 25°</text>
+        <!-- Side-section diagram of 25 deg tilt-out bay clearing cabinet & boom -->
+        <g transform="translate(14 28)">
+          <!-- 17" cabinet line at top -->
+          <line x1="0" y1="6" x2="126" y2="6" stroke="#9EB3D6" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <text x="125" y="4" text-anchor="end" fill="#455B83" font-size="7.4" font-weight="600">17&quot; rail (+53 mm clear)</text>
+          <!-- Companion body shell -->
+          <rect x="50" y="28" width="64" height="66" rx="3" fill="#333336" fill-opacity="0.14" stroke="#333336" stroke-width="1.3"/>
+          <!-- Hinged 25° front door & cradle -->
+          <g transform="translate(52 90) rotate(-25)">
+            <rect x="-4" y="-56" width="5.5" height="56" rx="1.5" fill="#333336"/>
+            <!-- Upright 440 mL bottle tilted 25 deg -->
+            <rect x="3.5" y="-42" width="17" height="38" rx="4" fill="#DCE6FF" stroke="#1749D1" stroke-width="1.4"/>
+            <rect x="8.5" y="-49" width="7" height="7" rx="1.5" fill="#1749D1"/>
+          </g>
+          <!-- 25° angle arc & label cleanly outside tilted door -->
+          <path d="M 52 34 A 56 56 0 0 0 28 39" fill="none" stroke="#FF9152" stroke-width="1.6"/>
+          <text x="15" y="34" text-anchor="middle" fill="#B84A11" font-size="9.5" font-weight="800">25°</text>
+          <!-- Pivot dot -->
+          <circle cx="52" cy="90" r="3" fill="#FF9152"/>
+        </g>
+        <text x="10" y="142" fill="#10319C" font-size="9.2" font-weight="700">Auto 1.5 s air-clear runs</text>
+        <text x="10" y="156" fill="#455B83" font-size="8.6" font-weight="500">Clears gooseneck &amp; drip tray</text>
+      </g>
+
+      <!-- Arrow A -> B (cleanly centered in 20 px gutter) -->
+      <text x="178" y="134" text-anchor="middle" fill="#1749D1" font-size="14" font-weight="800">→</text>
+
+      <!-- Phase B: Quarter-turn rail lift & upright swap -->
+      <g transform="translate(188 42)">
+        <rect x="0" y="0" width="154" height="172" rx="7" fill="#FFFFFF" stroke="#C7D3E8" stroke-width="1"/>
+        <text x="10" y="19" fill="#1749D1" font-size="10.0" font-weight="800">B · LIFT &amp; SWAP UPRIGHT</text>
+        <g transform="translate(18 28)">
+          <!-- Captive rear rail + dock head lifted to magnetic park -->
+          <line x1="52" y1="10" x2="52" y2="90" stroke="#9EB3D6" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- One-piece dock head parked high -->
+          <rect x="36" y="12" width="32" height="12" rx="3" fill="#333336"/>
+          <!-- Tapered silicone mouth bung + rigid PTFE lance -->
+          <polygon points="45,24 59,24 55,32 49,32" fill="#FF9152"/>
+          <line x1="52" y1="32" x2="52" y2="62" stroke="#1749D1" stroke-width="2"/>
+          <!-- Upward lift arrows -->
+          <path d="M 26 48 L 26 22 M 22 27 L 26 22 L 30 27" fill="none" stroke="#FF9152" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Fresh uncapped upright 440 mL bottle below -->
+          <rect x="38" y="64" width="28" height="34" rx="5" fill="#E7F7EF" stroke="#1E7F54" stroke-width="1.5"/>
+          <rect x="46" y="56" width="12" height="8" rx="1.5" fill="none" stroke="#1E7F54" stroke-width="1.5"/>
+          <text x="76" y="21" fill="#10319C" font-size="7.8" font-weight="700">90° unlock</text>
+          <text x="76" y="32" fill="#455B83" font-size="7.4" font-weight="500">Captive rail</text>
+          <text x="76" y="76" fill="#1E7F54" font-size="7.8" font-weight="700">100% upright</text>
+          <text x="76" y="87" fill="#455B83" font-size="7.4" font-weight="500">Zero spills</text>
+        </g>
+        <text x="10" y="142" fill="#10319C" font-size="9.2" font-weight="700">Gen-1 &amp; Gen-2 rPET bottles</text>
+        <text x="10" y="156" fill="#455B83" font-size="8.6" font-weight="500">Zero adapters · Zero corks</text>
+      </g>
+
+      <!-- Arrow B -> C (cleanly centered in 20 px gutter) -->
+      <text x="352" y="134" text-anchor="middle" fill="#1749D1" font-size="14" font-weight="800">→</text>
+
+      <!-- Phase C: Twist lock & click shut -->
+      <g transform="translate(362 42)">
+        <rect x="0" y="0" width="154" height="172" rx="7" fill="#FFFFFF" stroke="#C7D3E8" stroke-width="1"/>
+        <text x="10" y="19" fill="#1749D1" font-size="10.0" font-weight="800">C · TWIST &amp; CLICK SHUT</text>
+        <g transform="translate(18 28)">
+          <!-- Seated bottle with locked dock head -->
+          <rect x="34" y="44" width="32" height="50" rx="5" fill="#DCE6FF" stroke="#1749D1" stroke-width="1.5"/>
+          <rect x="34" y="30" width="32" height="14" rx="3" fill="#333336"/>
+          <!-- Quarter-turn lock arc -->
+          <path d="M 30 22 A 22 10 0 0 1 70 22" fill="none" stroke="#FF9152" stroke-width="2" stroke-linecap="round"/>
+          <polygon points="70,22 65,17 65,25" fill="#FF9152"/>
+          <!-- Ready check badge -->
+          <circle cx="88" cy="66" r="14" fill="#1E7F54"/>
+          <path d="M 82 66 L 86 70 L 94 61" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="50" y="14" text-anchor="middle" fill="#B84A11" font-size="8.2" font-weight="700">90° twist-lock</text>
+        </g>
+        <text x="10" y="142" fill="#10319C" font-size="9.2" font-weight="700">Auto 0.9 s quiet re-prime</text>
+        <text x="10" y="156" fill="#455B83" font-size="8.6" font-weight="500">4.0 N magnets · Hall sensed</text>
+      </g>
+    </g>
+
+    <!-- ── STEP 3: PLUG IN & ACTIVATE (REAL SCANNABLE QR) ── -->
+    <g transform="translate(24 590)">
+      <circle cx="13" cy="12" r="12" fill="#1749D1"/>
+      <text x="13" y="16.5" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">3</text>
+      <text x="34" y="16.5" fill="#10319C" font-size="14" font-weight="800">Plug In Class-II 12 V Brick &amp; Scan to Activate</text>
+
+      <rect x="0" y="30" width="532" height="144" rx="10" fill="#10319C"/>
+      <!-- White quiet-zone QR box on right -->
+      <rect x="400" y="42" width="118" height="118" rx="8" fill="#FFFFFF"/>
+      <!-- Real Version 3-M QR code (29x29 modules @ 3.10 px = 89.9 px; 14.05 px = 4.53-module quiet zone!) -->
+      <g transform="translate(414.05 56.05)" fill="#101828" aria-label="QR HTTPS://HOMESODAMACHINE.COM/COMPANION/ACTIVATE">
+        <path d="M-0.0600 -0.0600h21.8200v3.2200h-21.8200Z M30.9400 -0.0600h6.3200v3.2200h-6.3200Z M40.2400 -0.0600h3.2200v3.2200h-3.2200Z M49.5400 -0.0600h6.3200v3.2200h-6.3200Z M61.9400 -0.0600h3.2200v3.2200h-3.2200Z M68.1400 -0.0600h21.8200v3.2200h-21.8200Z M-0.0600 3.0400h3.2200v3.2200h-3.2200Z M18.5400 3.0400h3.2200v3.2200h-3.2200Z M34.0400 3.0400h15.6200v3.2200h-15.6200Z M52.6400 3.0400h12.5200v3.2200h-12.5200Z M68.1400 3.0400h3.2200v3.2200h-3.2200Z M86.7400 3.0400h3.2200v3.2200h-3.2200Z M-0.0600 6.1400h3.2200v3.2200h-3.2200Z M6.1400 6.1400h9.4200v3.2200h-9.4200Z M18.5400 6.1400h3.2200v3.2200h-3.2200Z M27.8400 6.1400h6.3200v3.2200h-6.3200Z M40.2400 6.1400h3.2200v3.2200h-3.2200Z M49.5400 6.1400h3.2200v3.2200h-3.2200Z M58.8400 6.1400h3.2200v3.2200h-3.2200Z M68.1400 6.1400h3.2200v3.2200h-3.2200Z M74.3400 6.1400h9.4200v3.2200h-9.4200Z M86.7400 6.1400h3.2200v3.2200h-3.2200Z M-0.0600 9.2400h3.2200v3.2200h-3.2200Z M6.1400 9.2400h9.4200v3.2200h-9.4200Z M18.5400 9.2400h3.2200v3.2200h-3.2200Z M27.8400 9.2400h3.2200v3.2200h-3.2200Z M34.0400 9.2400h3.2200v3.2200h-3.2200Z M40.2400 9.2400h9.4200v3.2200h-9.4200Z M52.6400 9.2400h3.2200v3.2200h-3.2200Z M61.9400 9.2400h3.2200v3.2200h-3.2200Z M68.1400 9.2400h3.2200v3.2200h-3.2200Z M74.3400 9.2400h9.4200v3.2200h-9.4200Z M86.7400 9.2400h3.2200v3.2200h-3.2200Z M-0.0600 12.3400h3.2200v3.2200h-3.2200Z M6.1400 12.3400h9.4200v3.2200h-9.4200Z M18.5400 12.3400h3.2200v3.2200h-3.2200Z M30.9400 12.3400h6.3200v3.2200h-6.3200Z M40.2400 12.3400h6.3200v3.2200h-6.3200Z M49.5400 12.3400h3.2200v3.2200h-3.2200Z M68.1400 12.3400h3.2200v3.2200h-3.2200Z M74.3400 12.3400h9.4200v3.2200h-9.4200Z M86.7400 12.3400h3.2200v3.2200h-3.2200Z M-0.0600 15.4400h3.2200v3.2200h-3.2200Z M18.5400 15.4400h3.2200v3.2200h-3.2200Z M24.7400 15.4400h12.5200v3.2200h-12.5200Z M40.2400 15.4400h6.3200v3.2200h-6.3200Z M52.6400 15.4400h6.3200v3.2200h-6.3200Z M68.1400 15.4400h3.2200v3.2200h-3.2200Z M86.7400 15.4400h3.2200v3.2200h-3.2200Z M-0.0600 18.5400h21.8200v3.2200h-21.8200Z M24.7400 18.5400h3.2200v3.2200h-3.2200Z M30.9400 18.5400h3.2200v3.2200h-3.2200Z M37.1400 18.5400h3.2200v3.2200h-3.2200Z M43.3400 18.5400h3.2200v3.2200h-3.2200Z M49.5400 18.5400h3.2200v3.2200h-3.2200Z M55.7400 18.5400h3.2200v3.2200h-3.2200Z M61.9400 18.5400h3.2200v3.2200h-3.2200Z M68.1400 18.5400h21.8200v3.2200h-21.8200Z M43.3400 21.6400h3.2200v3.2200h-3.2200Z M-0.0600 24.7400h3.2200v3.2200h-3.2200Z M9.2400 24.7400h3.2200v3.2200h-3.2200Z M15.4400 24.7400h6.3200v3.2200h-6.3200Z M24.7400 24.7400h3.2200v3.2200h-3.2200Z M37.1400 24.7400h3.2200v3.2200h-3.2200Z M46.4400 24.7400h3.2200v3.2200h-3.2200Z M52.6400 24.7400h6.3200v3.2200h-6.3200Z M61.9400 24.7400h6.3200v3.2200h-6.3200Z M71.2400 24.7400h3.2200v3.2200h-3.2200Z M3.0400 27.8400h3.2200v3.2200h-3.2200Z M9.2400 27.8400h9.4200v3.2200h-9.4200Z M24.7400 27.8400h15.6200v3.2200h-15.6200Z M43.3400 27.8400h6.3200v3.2200h-6.3200Z M52.6400 27.8400h3.2200v3.2200h-3.2200Z M58.8400 27.8400h9.4200v3.2200h-9.4200Z M71.2400 27.8400h6.3200v3.2200h-6.3200Z M83.6400 27.8400h3.2200v3.2200h-3.2200Z M6.1400 30.9400h3.2200v3.2200h-3.2200Z M12.3400 30.9400h9.4200v3.2200h-9.4200Z M30.9400 30.9400h6.3200v3.2200h-6.3200Z M49.5400 30.9400h3.2200v3.2200h-3.2200Z M61.9400 30.9400h6.3200v3.2200h-6.3200Z M77.4400 30.9400h3.2200v3.2200h-3.2200Z M83.6400 30.9400h3.2200v3.2200h-3.2200Z M-0.0600 34.0400h3.2200v3.2200h-3.2200Z M15.4400 34.0400h3.2200v3.2200h-3.2200Z M21.6400 34.0400h3.2200v3.2200h-3.2200Z M27.8400 34.0400h12.5200v3.2200h-12.5200Z M43.3400 34.0400h6.3200v3.2200h-6.3200Z M55.7400 34.0400h12.5200v3.2200h-12.5200Z M71.2400 34.0400h12.5200v3.2200h-12.5200Z M18.5400 37.1400h21.8200v3.2200h-21.8200Z M49.5400 37.1400h3.2200v3.2200h-3.2200Z M55.7400 37.1400h18.7200v3.2200h-18.7200Z M77.4400 37.1400h3.2200v3.2200h-3.2200Z M83.6400 37.1400h6.3200v3.2200h-6.3200Z M-0.0600 40.2400h15.6200v3.2200h-15.6200Z M24.7400 40.2400h3.2200v3.2200h-3.2200Z M46.4400 40.2400h3.2200v3.2200h-3.2200Z M58.8400 40.2400h3.2200v3.2200h-3.2200Z M68.1400 40.2400h18.7200v3.2200h-18.7200Z M3.0400 43.3400h3.2200v3.2200h-3.2200Z M15.4400 43.3400h6.3200v3.2200h-6.3200Z M24.7400 43.3400h3.2200v3.2200h-3.2200Z M34.0400 43.3400h3.2200v3.2200h-3.2200Z M46.4400 43.3400h9.4200v3.2200h-9.4200Z M61.9400 43.3400h3.2200v3.2200h-3.2200Z M74.3400 43.3400h6.3200v3.2200h-6.3200Z M83.6400 43.3400h6.3200v3.2200h-6.3200Z M3.0400 46.4400h6.3200v3.2200h-6.3200Z M12.3400 46.4400h3.2200v3.2200h-3.2200Z M27.8400 46.4400h3.2200v3.2200h-3.2200Z M34.0400 46.4400h3.2200v3.2200h-3.2200Z M40.2400 46.4400h6.3200v3.2200h-6.3200Z M49.5400 46.4400h3.2200v3.2200h-3.2200Z M55.7400 46.4400h6.3200v3.2200h-6.3200Z M65.0400 46.4400h12.5200v3.2200h-12.5200Z M80.5400 46.4400h9.4200v3.2200h-9.4200Z M-0.0600 49.5400h3.2200v3.2200h-3.2200Z M9.2400 49.5400h12.5200v3.2200h-12.5200Z M27.8400 49.5400h3.2200v3.2200h-3.2200Z M37.1400 49.5400h12.5200v3.2200h-12.5200Z M55.7400 49.5400h15.6200v3.2200h-15.6200Z M80.5400 49.5400h3.2200v3.2200h-3.2200Z M86.7400 49.5400h3.2200v3.2200h-3.2200Z M15.4400 52.6400h3.2200v3.2200h-3.2200Z M24.7400 52.6400h3.2200v3.2200h-3.2200Z M30.9400 52.6400h6.3200v3.2200h-6.3200Z M46.4400 52.6400h3.2200v3.2200h-3.2200Z M52.6400 52.6400h3.2200v3.2200h-3.2200Z M58.8400 52.6400h6.3200v3.2200h-6.3200Z M77.4400 52.6400h12.5200v3.2200h-12.5200Z M-0.0600 55.7400h3.2200v3.2200h-3.2200Z M9.2400 55.7400h3.2200v3.2200h-3.2200Z M15.4400 55.7400h6.3200v3.2200h-6.3200Z M24.7400 55.7400h18.7200v3.2200h-18.7200Z M49.5400 55.7400h6.3200v3.2200h-6.3200Z M58.8400 55.7400h6.3200v3.2200h-6.3200Z M68.1400 55.7400h12.5200v3.2200h-12.5200Z M6.1400 58.8400h3.2200v3.2200h-3.2200Z M12.3400 58.8400h6.3200v3.2200h-6.3200Z M24.7400 58.8400h12.5200v3.2200h-12.5200Z M40.2400 58.8400h3.2200v3.2200h-3.2200Z M46.4400 58.8400h3.2200v3.2200h-3.2200Z M52.6400 58.8400h3.2200v3.2200h-3.2200Z M61.9400 58.8400h12.5200v3.2200h-12.5200Z M86.7400 58.8400h3.2200v3.2200h-3.2200Z M-0.0600 61.9400h3.2200v3.2200h-3.2200Z M6.1400 61.9400h3.2200v3.2200h-3.2200Z M15.4400 61.9400h9.4200v3.2200h-9.4200Z M30.9400 61.9400h9.4200v3.2200h-9.4200Z M43.3400 61.9400h6.3200v3.2200h-6.3200Z M61.9400 61.9400h18.7200v3.2200h-18.7200Z M86.7400 61.9400h3.2200v3.2200h-3.2200Z M24.7400 65.0400h9.4200v3.2200h-9.4200Z M40.2400 65.0400h3.2200v3.2200h-3.2200Z M46.4400 65.0400h3.2200v3.2200h-3.2200Z M52.6400 65.0400h6.3200v3.2200h-6.3200Z M61.9400 65.0400h3.2200v3.2200h-3.2200Z M74.3400 65.0400h3.2200v3.2200h-3.2200Z M86.7400 65.0400h3.2200v3.2200h-3.2200Z M-0.0600 68.1400h21.8200v3.2200h-21.8200Z M30.9400 68.1400h3.2200v3.2200h-3.2200Z M37.1400 68.1400h12.5200v3.2200h-12.5200Z M61.9400 68.1400h3.2200v3.2200h-3.2200Z M68.1400 68.1400h3.2200v3.2200h-3.2200Z M74.3400 68.1400h3.2200v3.2200h-3.2200Z M80.5400 68.1400h3.2200v3.2200h-3.2200Z M-0.0600 71.2400h3.2200v3.2200h-3.2200Z M18.5400 71.2400h3.2200v3.2200h-3.2200Z M24.7400 71.2400h6.3200v3.2200h-6.3200Z M34.0400 71.2400h9.4200v3.2200h-9.4200Z M46.4400 71.2400h6.3200v3.2200h-6.3200Z M55.7400 71.2400h9.4200v3.2200h-9.4200Z M74.3400 71.2400h3.2200v3.2200h-3.2200Z M80.5400 71.2400h3.2200v3.2200h-3.2200Z M86.7400 71.2400h3.2200v3.2200h-3.2200Z M-0.0600 74.3400h3.2200v3.2200h-3.2200Z M6.1400 74.3400h9.4200v3.2200h-9.4200Z M18.5400 74.3400h3.2200v3.2200h-3.2200Z M27.8400 74.3400h6.3200v3.2200h-6.3200Z M43.3400 74.3400h3.2200v3.2200h-3.2200Z M52.6400 74.3400h6.3200v3.2200h-6.3200Z M61.9400 74.3400h18.7200v3.2200h-18.7200Z M83.6400 74.3400h6.3200v3.2200h-6.3200Z M-0.0600 77.4400h3.2200v3.2200h-3.2200Z M6.1400 77.4400h9.4200v3.2200h-9.4200Z M18.5400 77.4400h3.2200v3.2200h-3.2200Z M24.7400 77.4400h6.3200v3.2200h-6.3200Z M37.1400 77.4400h3.2200v3.2200h-3.2200Z M43.3400 77.4400h3.2200v3.2200h-3.2200Z M49.5400 77.4400h3.2200v3.2200h-3.2200Z M61.9400 77.4400h3.2200v3.2200h-3.2200Z M68.1400 77.4400h3.2200v3.2200h-3.2200Z M77.4400 77.4400h6.3200v3.2200h-6.3200Z M86.7400 77.4400h3.2200v3.2200h-3.2200Z M-0.0600 80.5400h3.2200v3.2200h-3.2200Z M6.1400 80.5400h9.4200v3.2200h-9.4200Z M18.5400 80.5400h3.2200v3.2200h-3.2200Z M30.9400 80.5400h9.4200v3.2200h-9.4200Z M43.3400 80.5400h6.3200v3.2200h-6.3200Z M55.7400 80.5400h3.2200v3.2200h-3.2200Z M65.0400 80.5400h15.6200v3.2200h-15.6200Z M86.7400 80.5400h3.2200v3.2200h-3.2200Z M-0.0600 83.6400h3.2200v3.2200h-3.2200Z M18.5400 83.6400h3.2200v3.2200h-3.2200Z M27.8400 83.6400h6.3200v3.2200h-6.3200Z M37.1400 83.6400h6.3200v3.2200h-6.3200Z M49.5400 83.6400h3.2200v3.2200h-3.2200Z M55.7400 83.6400h6.3200v3.2200h-6.3200Z M71.2400 83.6400h3.2200v3.2200h-3.2200Z M77.4400 83.6400h12.5200v3.2200h-12.5200Z M-0.0600 86.7400h21.8200v3.2200h-21.8200Z M24.7400 86.7400h3.2200v3.2200h-3.2200Z M30.9400 86.7400h9.4200v3.2200h-9.4200Z M43.3400 86.7400h6.3200v3.2200h-6.3200Z M52.6400 86.7400h15.6200v3.2200h-15.6200Z M71.2400 86.7400h6.3200v3.2200h-6.3200Z M80.5400 86.7400h3.2200v3.2200h-3.2200Z"/>
+      </g>
+
+      <!-- Left activation & power instructions -->
+      <rect x="18" y="46" width="128" height="22" rx="11" fill="#FF9152"/>
+      <text x="82" y="60.5" text-anchor="middle" fill="#10319C" font-size="9.8" font-weight="800" letter-spacing="0.4">SCAN TO ACTIVATE</text>
+
+      <text x="18" y="92" fill="#FFFFFF" font-size="12.5" font-weight="700">1. Route 12 V DC cord through rear drip-loop clip.</text>
+      <text x="18" y="112" fill="#DCE6FF" font-size="11.2" font-weight="500">2. Scan QR on iPhone to pair BLE &amp; activate Magic</text>
+      <text x="32" y="128" fill="#DCE6FF" font-size="10.5" font-weight="500">(includes 3 mo Founder / 1 mo Standard trial).</text>
+      <text x="18" y="152" fill="#FF9152" font-family='"SF Mono", ui-monospace, Menlo, monospace' font-size="10.2" font-weight="700">homesodamachine.com/companion/activate</text>
+    </g>
+  </g>
+
+  <!-- ═══ SIDE B: BACK CARD (PRIVACY, FRESHNESS & OFFLINE PROMISE) ═══ -->
+  <g transform="translate(656 100)">
+    <!-- Card shadow & 350 gsm matte stock body -->
+    <rect x="3" y="8" width="580" height="790" rx="16" fill="#10319C" fill-opacity="0.11"/>
+    <rect x="0" y="0" width="580" height="790" rx="16" fill="#FFFFFF" stroke="#C7D3E8" stroke-width="1.2"/>
+
+    <!-- Navy Header Band -->
+    <path d="M 16 0 H 564 Q 580 0 580 16 V 92 H 0 V 16 Q 0 0 16 0 Z" fill="#10319C"/>
+    <rect x="0" y="88" width="580" height="4" fill="#FF9152"/>
+    <text x="24" y="34" fill="#FF9152" font-size="10.5" font-weight="800" letter-spacing="1.4">HONEST HARDWARE PROMISE</text>
+    <text x="24" y="64" fill="#FFFFFF" font-size="21.5" font-weight="800" letter-spacing="-0.4">Privacy, Freshness &amp; Free Offline Mode</text>
+
+    <!-- ── SECTION 1: TRIPLE-LOCK HARDWARE PRIVACY ── -->
+    <g transform="translate(24 110)">
+      <text x="0" y="15" fill="#10319C" font-size="13.5" font-weight="800">Triple-Lock Hardware Privacy</text>
+
+      <!-- 3 compact tiles -->
+      <!-- Tile 1: Physical Orange Shutter -->
+      <rect x="0" y="26" width="170" height="122" rx="9" fill="#F2F5FA" stroke="#C7D3E8" stroke-width="1"/>
+      <rect x="12" y="38" width="44" height="14" rx="4" fill="#FF9152"/>
+      <text x="12" y="72" fill="#10319C" font-size="11.2" font-weight="800">Physical Shutter</text>
+      <text x="12" y="89" fill="#455B83" font-size="9.6" font-weight="500">Slide closed to block</text>
+      <text x="12" y="103" fill="#455B83" font-size="9.6" font-weight="500">both lenses &amp; hard-kill</text>
+      <text x="12" y="118" fill="#B84A11" font-family='"SF Mono", ui-monospace, Menlo, monospace' font-size="9.8" font-weight="700">5V_CM4 = 0.0 V</text>
+      <text x="12" y="135" fill="#455B83" font-size="8.8" font-weight="600">Button &amp; scale stay live.</text>
+
+      <!-- Tile 2: Downward Baffles + Amber LED -->
+      <rect x="181" y="26" width="170" height="122" rx="9" fill="#F2F5FA" stroke="#C7D3E8" stroke-width="1"/>
+      <circle cx="201" cy="45" r="7" fill="#D98A1A"/>
+      <text x="215" y="49" fill="#455B83" font-size="9.2" font-weight="700">CAM_EN LED</text>
+      <text x="193" y="72" fill="#10319C" font-size="11.2" font-weight="800">Downward Baffles</text>
+      <text x="193" y="89" fill="#455B83" font-size="9.6" font-weight="500">30° / 25° baffles exclude</text>
+      <text x="193" y="103" fill="#455B83" font-size="9.6" font-weight="500">standing adult faces</text>
+      <text x="193" y="118" fill="#10319C" font-size="9.6" font-weight="700">(Z_eye ≥ 506 mm).</text>
+      <text x="193" y="135" fill="#455B83" font-size="8.8" font-weight="600">Amber LED OFF at idle.</text>
+
+      <!-- Tile 3: 0 B Cloud ZDR -->
+      <rect x="362" y="26" width="170" height="122" rx="9" fill="#F2F5FA" stroke="#C7D3E8" stroke-width="1"/>
+      <rect x="374" y="37" width="32" height="18" rx="5" fill="#1749D1"/>
+      <text x="390" y="49.5" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">0 B</text>
+      <text x="374" y="72" fill="#10319C" font-size="11.2" font-weight="800">Zero Cloud Storage</text>
+      <text x="374" y="89" fill="#455B83" font-size="9.6" font-weight="500">0 B cloud ZDR · Zero</text>
+      <text x="374" y="103" fill="#455B83" font-size="9.6" font-weight="500">training · Zero audio</text>
+      <text x="374" y="118" fill="#455B83" font-size="9.6" font-weight="500">upload. Last 10 crops</text>
+      <text x="374" y="135" fill="#10319C" font-size="8.8" font-weight="700">stay in local CM4 RAM.</text>
+
+      <!-- Honest sink-edge note cleanly wrapped inside 532 px card width -->
+      <text x="0" y="164" fill="#455B83" font-size="9.2" font-weight="500"><tspan font-weight="700" fill="#10319C">Honest boundary:</tspan> Hands, cups, an adult leaning over the sink, or a child on a step-stool</text>
+      <text x="0" y="177" fill="#455B83" font-size="9.2" font-weight="500">directly at the sink edge can enter the lower cone rim while pouring.</text>
+    </g>
+
+    <!-- ── SECTION 2: DIET MTN DEW & UNCHILLED BAY DISCLOSURE ── -->
+    <g transform="translate(24 300)">
+      <rect x="0" y="0" width="532" height="176" rx="10" fill="#FFF4EB" stroke="#FF9152" stroke-width="1.4"/>
+      <rect x="0" y="0" width="6" height="176" rx="3" fill="#FF9152"/>
+
+      <text x="20" y="25" fill="#B84A11" font-size="12.5" font-weight="800">IMPORTANT · UNCHILLED BAY &amp; DIET MTN DEW DISCLOSURE</text>
+      <text x="20" y="47" fill="#5A280A" font-size="10.8" font-weight="600">Companion&apos;s bottle bay is 100% UV-opaque &amp; thermally isolated (≤ +1.5 °C above room air),</text>
+      <text x="20" y="63" fill="#5A280A" font-size="10.8" font-weight="600">not refrigerated — zero noisy fans or sink-side condensation.</text>
+
+      <line x1="20" y1="76" x2="514" y2="76" stroke="#FF9152" stroke-opacity="0.35" stroke-width="1"/>
+
+      <!-- Diet Mtn Dew bullet -->
+      <circle cx="28" cy="94" r="4" fill="#B84A11"/>
+      <text x="40" y="98" fill="#4A1F06" font-size="10.8" font-weight="700">Diet Mountain Dew (&quot;Refrigerate after opening&quot; on retail bottle):</text>
+      <text x="40" y="114" fill="#5A280A" font-size="10.2" font-weight="500">Companion tracks days open with a 14-day amber badge &amp; 21-day swap nudge — or lift the</text>
+      <text x="40" y="128" fill="#5A280A" font-size="10.2" font-weight="500">upright bottle straight into your fridge in 2 seconds before travel (zero nanny lockouts).</text>
+
+      <!-- Other concentrates compact strip -->
+      <rect x="20" y="140" width="494" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.78" stroke="#FF9152" stroke-opacity="0.35" stroke-width="1"/>
+      <text x="32" y="158" fill="#5A280A" font-size="9.6" font-weight="600">Pepsi Zero: temp-tracked (21 d / 35 d @ 23 °C)  ·  Diet Pepsi: 60 d  ·  Full-sugar: weekly 6 s Cup Rinse</text>
+    </g>
+
+    <!-- ── SECTION 3: FREE OFFLINE FOREVER ($0/MO) VS MAGIC ($15/MO) ── -->
+    <g transform="translate(24 494)">
+      <text x="0" y="15" fill="#10319C" font-size="13.5" font-weight="800">Always Yours Offline ($0/mo) — Upgrade Anytime to Magic</text>
+
+      <!-- Left column: FREE OFFLINE FOREVER ($0/mo) -->
+      <rect x="0" y="28" width="260" height="214" rx="10" fill="#E7F7EF" stroke="#8BD5B2" stroke-width="1.3"/>
+      <rect x="14" y="42" width="222" height="22" rx="11" fill="#1E7F54"/>
+      <text x="125" y="56.5" text-anchor="middle" fill="#FFFFFF" font-size="9.6" font-weight="800" letter-spacing="0.4">FREE OFFLINE FOREVER · $0/MO</text>
+
+      <text x="14" y="86" fill="#0F472E" font-size="10.8" font-weight="700">✓ Front Tactile Button (Zero Wi-Fi)</text>
+      <text x="24" y="102" fill="#1D593E" font-size="9.8" font-weight="500">Short tap cycles <tspan font-weight="700">A → Plain Water → B</tspan></text>
+      <text x="24" y="116" fill="#1D593E" font-size="9.8" font-weight="500">Hold to pour (2.30 mL/s) or 5–24 mL shots</text>
+
+      <text x="14" y="142" fill="#0F472E" font-size="10.8" font-weight="700">✓ Countertop Scale Mode (grams × 1/19)</text>
+      <text x="24" y="158" fill="#1D593E" font-size="9.8" font-weight="500">Snap on magnetic tray, pour chilled soda</text>
+      <text x="24" y="172" fill="#1D593E" font-size="9.8" font-weight="500">water, and Companion auto-doses locally</text>
+
+      <text x="14" y="198" fill="#0F472E" font-size="10.8" font-weight="700">✓ Local BLE/LAN App &amp; Shutter-Closed OK</text>
+      <text x="24" y="214" fill="#1D593E" font-size="9.8" font-weight="500">Works 100% with cameras physically OFF</text>
+      <text x="24" y="230" fill="#1D593E" font-size="9.2" font-weight="600">Standard 2-year hardware defect warranty</text>
+
+      <!-- Right column: MAGIC ($15/mo) -->
+      <rect x="272" y="28" width="260" height="214" rx="10" fill="#E8EFFC" stroke="#B3C8F2" stroke-width="1.3"/>
+      <rect x="286" y="42" width="188" height="22" rx="11" fill="#1749D1"/>
+      <text x="380" y="56.5" text-anchor="middle" fill="#FFFFFF" font-size="9.6" font-weight="800" letter-spacing="0.4">MAGIC · $15/MO ($150/YR)</text>
+
+      <text x="286" y="86" fill="#10319C" font-size="10.8" font-weight="700">✦ Hands-Free Sink Co-Dispensing</text>
+      <text x="296" y="102" fill="#455B83" font-size="9.8" font-weight="500">Turn your tap handle — Companion sees</text>
+      <text x="296" y="116" fill="#455B83" font-size="9.8" font-weight="500">the stream &amp; pours flavor in ≤ 65 ms</text>
+
+      <text x="286" y="142" fill="#10319C" font-size="10.8" font-weight="700">✦ Ice, Foam &amp; Household Cup Memory</text>
+      <text x="296" y="158" fill="#455B83" font-size="9.8" font-weight="500">Accounts for ice displacement, Diet Cola</text>
+      <text x="296" y="172" fill="#455B83" font-size="9.8" font-weight="500">foam, and recognizes your Yeti tumbler</text>
+
+      <text x="286" y="198" fill="#10319C" font-size="10.8" font-weight="700">✦ 3-Year Full Replacement Coverage</text>
+      <text x="296" y="214" fill="#455B83" font-size="9.8" font-weight="500">Plus $129 factory swap in Years 4–10 &amp;</text>
+      <text x="296" y="230" fill="#455B83" font-size="9.8" font-weight="500">continuous frontier cloud AI upgrades</text>
+    </g>
+
+    <!-- Back Footer -->
+    <line x1="24" y1="752" x2="556" y2="752" stroke="#C7D3E8" stroke-width="1"/>
+    <text x="24" y="772" fill="#455B83" font-size="9.4" font-weight="600">Home Soda Machine Companion · Class-II 12 V DC (0 VAC on counter) · 2-Layer HW Pump Safety (≤ 93 mL cap)</text>
+  </g>
+
+  <!-- Bottom Print Trim Spec -->
+  <text x="640.0" y="922" text-anchor="middle" fill="#455B83" font-size="11" font-weight="500">Trim: 5.5&quot; × 7.5&quot; per face (+0.125&quot; bleed at press) · Big Blue Palette (#1749D1 / #10319C / #FF9152) · Scannable Version 3-M QR: HTTPS://HOMESODAMACHINE.COM/COMPANION/ACTIVATE</text>
+</svg>

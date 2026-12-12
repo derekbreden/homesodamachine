@@ -1,0 +1,75 @@
+{
+  "subcommand": "sheet",
+  "count": 4,
+  "overlays": {
+    "yt_thumb": false,
+    "yt_banner": false,
+    "circle_mask": false,
+    "icon_ladder": false
+  },
+  "items": [
+    {
+      "label": "hero-bottle-swap.png",
+      "source": "/Users/derekbredensteiner/Developer/homesodamachine/companion/sim/hero/hero-bottle-swap.png",
+      "width": 1600,
+      "height": 1000,
+      "aspect": 1.6,
+      "has_alpha": false,
+      "luma_mean": 182.99,
+      "luma_std": 65.94,
+      "squint_blur_px": 7.0,
+      "squint_p05": 50.0,
+      "squint_p95": 236.0,
+      "value_spread": 186.0
+    },
+    {
+      "label": "hero-cutaway-studio.png",
+      "source": "/Users/derekbredensteiner/Developer/homesodamachine/companion/sim/hero/hero-cutaway-studio.png",
+      "width": 1600,
+      "height": 1000,
+      "aspect": 1.6,
+      "has_alpha": false,
+      "luma_mean": 171.67,
+      "luma_std": 62.88,
+      "squint_blur_px": 7.0,
+      "squint_p05": 51.0,
+      "squint_p95": 233.0,
+      "value_spread": 182.0
+    },
+    {
+      "label": "hero-sinkside-kitchen.png",
+      "source": "/Users/derekbredensteiner/Developer/homesodamachine/companion/sim/hero/hero-sinkside-kitchen.png",
+      "width": 1600,
+      "height": 1000,
+      "aspect": 1.6,
+      "has_alpha": false,
+      "luma_mean": 170.85,
+      "luma_std": 71.28,
+      "squint_blur_px": 7.0,
+      "squint_p05": 42.0,
+      "squint_p95": 229.05,
+      "value_spread": 187.05
+    },
+    {
+      "label": "hero-standalone-counter.png",
+      "source": "/Users/derekbredensteiner/Developer/homesodamachine/companion/sim/hero/hero-standalone-counter.png",
+      "width": 1600,
+      "height": 1000,
+      "aspect": 1.6,
+      "has_alpha": false,
+      "luma_mean": 161.35,
+      "luma_std": 73.69,
+      "squint_blur_px": 7.0,
+      "squint_p05": 42.0,
+      "squint_p95": 225.0,
+      "value_spread": 183.0
+    }
+  ],
+  "skipped_inputs": [],
+  "outputs": {
+    "contact": "/Users/derekbredensteiner/Developer/homesodamachine/companion/sim/hero/qa/contact.png",
+    "squint": "/Users/derekbredensteiner/Developer/homesodamachine/companion/sim/hero/qa/squint.png",
+    "thumb150": "/Users/derekbredensteiner/Developer/homesodamachine/companion/sim/hero/qa/thumb150.png"
+  },
+  "failed_gates": []
+}

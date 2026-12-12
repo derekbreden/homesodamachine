@@ -1,0 +1,35 @@
+{
+  "ams_3mf": "privacy-shutter.3mf",
+  "body_count": 2,
+  "bounds_mm": {
+    "max": [
+      18.8,
+      -14.3,
+      264.8
+    ],
+    "min": [
+      -14.2,
+      -88.6,
+      263.4
+    ],
+    "size": [
+      33.0,
+      74.3,
+      1.4
+    ]
+  },
+  "estimated_solid_mass_g": 2.5,
+  "material": "PETG Matte Black + Brand Orange (#FF9152) 2-color inlay",
+  "nominal_thickness_mm": 1.4,
+  "notes": "Flush internal slide shutter strictly at Z=263.4..264.8 (+3.4 mm above roof); overlaps Cam 1 & Cam 2 ≥3.0 mm when CLOSED revealing Brand Orange through side windows; conceals Brand Orange 100% & clears Cam 1, Cam 2, and VL53L5CX ToF when OPEN",
+  "part": "privacy-shutter",
+  "per_filament_stls": [
+    "privacy-shutter-slider.stl",
+    "privacy-shutter-orange-flag.stl"
+  ],
+  "print_orientation": "Flat on underside blade face (Z = 263.4, zero supports!)",
+  "process": "FDM Bambu H2C AMS 2-color print (.3mf + per-filament manifold STLs)",
+  "triangles": 142,
+  "volume_mm3": 1935.05,
+  "watertight_checked": true
+}

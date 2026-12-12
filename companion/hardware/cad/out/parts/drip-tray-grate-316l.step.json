@@ -1,0 +1,30 @@
+{
+  "body_count": 1,
+  "bounds_mm": {
+    "max": [
+      83.0,
+      -8.0,
+      35.0
+    ],
+    "min": [
+      -83.0,
+      -164.0,
+      33.5
+    ],
+    "size": [
+      166.0,
+      156.0,
+      1.5
+    ]
+  },
+  "estimated_solid_mass_g": 223.6,
+  "material": "316L Brushed Stainless Steel (0.060\" / 1.5 mm sheet)",
+  "nominal_thickness_mm": 1.5,
+  "notes": "Flush Z=33.5..35.0 grate w/ 15 harmonic 4.0 mm slots on 2×4.9476=9.895 mm pitch matching shell flutes + rear Ø14 finger lift",
+  "part": "drip-tray-grate-316l",
+  "print_orientation": "Flat sheet XY",
+  "process": "SendCutSend fiber laser cut + linear brush finish (DXF exported)",
+  "triangles": 16760,
+  "volume_mm3": 27947.58,
+  "watertight_checked": true
+}

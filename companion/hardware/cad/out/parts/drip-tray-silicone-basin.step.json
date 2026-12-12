@@ -1,0 +1,30 @@
+{
+  "body_count": 1,
+  "bounds_mm": {
+    "max": [
+      90.0,
+      -0.4,
+      35.0
+    ],
+    "min": [
+      -90.0,
+      -172.0,
+      19.0
+    ],
+    "size": [
+      180.0,
+      171.6,
+      16.0
+    ]
+  },
+  "estimated_solid_mass_g": 111.9,
+  "material": "Post-cured BBDINO 40A Platinum Silicone (230 °C dishwasher-safe)",
+  "nominal_thickness_mm": 2.0,
+  "notes": ">129 mL lift-out dishwasher-safe spill basin w/ true Z=19.0 overhanging mushroom-cap eave (3.0 mm vertical labyrinth overlap below Z=22.0 plinth rim + 2.0 mm radial air gap!)",
+  "part": "drip-tray-silicone-basin",
+  "print_orientation": "Basin open-side up in mold",
+  "process": "2-part cast silicone mold (4 h @ 200 °C post-cure)",
+  "triangles": 4658,
+  "volume_mm3": 99897.97,
+  "watertight_checked": true
+}

@@ -1,0 +1,30 @@
+{
+  "body_count": 1,
+  "bounds_mm": {
+    "max": [
+      86.0,
+      -5.0,
+      27.7
+    ],
+    "min": [
+      -86.0,
+      -168.0,
+      23.2
+    ],
+    "size": [
+      172.0,
+      163.0,
+      4.5
+    ]
+  },
+  "estimated_solid_mass_g": 73.1,
+  "material": "Polymaker Fiberon PET-GF15 Matte Black (M_PETGF_BLACK)",
+  "nominal_thickness_mm": 3.0,
+  "notes": "Floating weighing frame Z=23.2..27.7 bolted to TAL220B free end via 2× M4×8, zero contact with fixed base",
+  "part": "drip-tray-frame",
+  "print_orientation": "Top-down on bed (-Z up)",
+  "process": "FDM Bambu H2C (0.24 mm layers, 3 walls)",
+  "triangles": 3656,
+  "volume_mm3": 51096.94,
+  "watertight_checked": true
+}

@@ -1,0 +1,35 @@
+{
+  "ams_3mf": "companion-nameplate.3mf",
+  "body_count": 2,
+  "bounds_mm": {
+    "max": [
+      40.0,
+      3.84,
+      45.455
+    ],
+    "min": [
+      -40.0,
+      0.0,
+      -45.455
+    ],
+    "size": [
+      80.0,
+      3.84,
+      90.91
+    ]
+  },
+  "estimated_solid_mass_g": 31.2,
+  "material": "2-Color PETG (Matte Black [38,38,41] + White [222,222,219] inlay)",
+  "nominal_thickness_mm": 3.36,
+  "notes": "Shared 80.0×90.91×3.36 mm First Edition rear nameplate ('COMPANION / FIRST EDITION / UNIT C01 OF 50' + real scannable 21×21 Version-1 Reed-Solomon QR for HTTPS://HOSM.US/C001)",
+  "part": "companion-nameplate",
+  "per_filament_stls": [
+    "companion-nameplate-base.stl",
+    "companion-nameplate-ink.stl"
+  ],
+  "print_orientation": "Flat back down (+Y facing up on bed)",
+  "process": "FDM Bambu H2C AMS multi-material (.3mf + per-filament manifold STLs), flat back on bed, zero supports",
+  "triangles": 40884,
+  "volume_mm3": 24541.15,
+  "watertight_checked": true
+}

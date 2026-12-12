@@ -1,0 +1,30 @@
+{
+  "body_count": 1,
+  "bounds_mm": {
+    "max": [
+      6.9,
+      -106.1,
+      226.0
+    ],
+    "min": [
+      -6.9,
+      -121.9,
+      216.0
+    ],
+    "size": [
+      13.8,
+      15.8,
+      10.0
+    ]
+  },
+  "estimated_solid_mass_g": 1.4,
+  "material": "Post-cured BBDINO 40A Platinum Silicone (4 h @ 200 °C, food-contact)",
+  "nominal_thickness_mm": 2.0,
+  "notes": "Tool-free snap-off cross-slit anti-drip & fruit-fly exclusion tip boot, exit face at Z=216.0 mm angled 8.0° forward",
+  "part": "nozzle-tip-boot",
+  "print_orientation": "Mold cavity vertical",
+  "process": "2-part cast silicone mold + cross-slit razor cut at twin Ø2.0 mm exits",
+  "triangles": 2468,
+  "volume_mm3": 1207.95,
+  "watertight_checked": true
+}

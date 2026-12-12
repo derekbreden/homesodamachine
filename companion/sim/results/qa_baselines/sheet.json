@@ -1,0 +1,75 @@
+{
+  "subcommand": "sheet",
+  "count": 4,
+  "overlays": {
+    "yt_thumb": false,
+    "yt_banner": false,
+    "circle_mask": false,
+    "icon_ladder": false
+  },
+  "items": [
+    {
+      "label": "S11_cam2_baseline.png",
+      "source": "/Users/derekbredensteiner/Developer/homesodamachine/companion/sim/renders/S11_cam2_baseline.png",
+      "width": 960,
+      "height": 540,
+      "aspect": 1.7778,
+      "has_alpha": false,
+      "luma_mean": 116.5,
+      "luma_std": 84.68,
+      "squint_blur_px": 3.78,
+      "squint_p05": 2.0,
+      "squint_p95": 219.0,
+      "value_spread": 217.0
+    },
+    {
+      "label": "S12_cam2_baseline.png",
+      "source": "/Users/derekbredensteiner/Developer/homesodamachine/companion/sim/renders/S12_cam2_baseline.png",
+      "width": 960,
+      "height": 540,
+      "aspect": 1.7778,
+      "has_alpha": false,
+      "luma_mean": 116.07,
+      "luma_std": 84.89,
+      "squint_blur_px": 3.78,
+      "squint_p05": 2.0,
+      "squint_p95": 219.0,
+      "value_spread": 217.0
+    },
+    {
+      "label": "S13_cam2_baseline.png",
+      "source": "/Users/derekbredensteiner/Developer/homesodamachine/companion/sim/renders/S13_cam2_baseline.png",
+      "width": 960,
+      "height": 540,
+      "aspect": 1.7778,
+      "has_alpha": false,
+      "luma_mean": 113.1,
+      "luma_std": 85.22,
+      "squint_blur_px": 3.78,
+      "squint_p05": 2.0,
+      "squint_p95": 219.0,
+      "value_spread": 217.0
+    },
+    {
+      "label": "S14_cam2_baseline.png",
+      "source": "/Users/derekbredensteiner/Developer/homesodamachine/companion/sim/renders/S14_cam2_baseline.png",
+      "width": 960,
+      "height": 540,
+      "aspect": 1.7778,
+      "has_alpha": false,
+      "luma_mean": 116.41,
+      "luma_std": 85.17,
+      "squint_blur_px": 3.78,
+      "squint_p05": 2.0,
+      "squint_p95": 219.0,
+      "value_spread": 217.0
+    }
+  ],
+  "skipped_inputs": [],
+  "outputs": {
+    "contact": "/Users/derekbredensteiner/Developer/homesodamachine/companion/sim/results/qa_baselines/contact.png",
+    "squint": "/Users/derekbredensteiner/Developer/homesodamachine/companion/sim/results/qa_baselines/squint.png",
+    "thumb150": "/Users/derekbredensteiner/Developer/homesodamachine/companion/sim/results/qa_baselines/thumb150.png"
+  },
+  "failed_gates": []
+}

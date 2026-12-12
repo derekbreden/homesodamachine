@@ -1,0 +1,2627 @@
+{
+  "schema_version": "1.0",
+  "description": "Home Soda Machine Companion 20-Scenario Modal Blender 5.1.2 L40S Cycles Verification Suite (ARCHITECTURE.md \u00a75.3)",
+  "camera_spec": {
+    "resolution": [
+      960,
+      540
+    ],
+    "sensor_width_mm": 36.0,
+    "lens_mm": 14.6,
+    "cam1_overhead": {
+      "z_m": 0.272,
+      "pitch_fwd_deg": 14.0,
+      "baffle_alpha_min_deg": 30.0
+    },
+    "cam2_oblique": {
+      "z_m": 0.266,
+      "pitch_fwd_deg": 38.0,
+      "baffle_alpha_min_deg": 25.0
+    }
+  },
+  "scenarios": [
+    {
+      "id": "S01",
+      "name": "Clear Pint \u2014 25% Fill, No Ice (940 nm ToF dropout stress)",
+      "category": "mode_c_clear",
+      "expected_concentrate_ml": 6.05,
+      "expected_mode": "MODE_C_PREFILLED",
+      "expected_decision": "AUTHORIZE_POUR",
+      "expected_cup_profile_id": null,
+      "tolerance_pct": 18.0,
+      "tolerance_ml": 0.0,
+      "is_safety_zero": false,
+      "ground_truth": {
+        "vessel_type": "clear_glass",
+        "ice_type": "none",
+        "hand_state": "none",
+        "trap_category": "none",
+        "v_fill_ml": 115.0,
+        "v_ice_ml": 0.0,
+        "v_water_ml": 115.0,
+        "phi_liq": 1.0,
+        "glass_tare_g": 310.0,
+        "foam_head_mm": 0.0,
+        "environment": "countertop_quartz"
+      },
+      "renders": {
+        "cam1": "S01_cam1.png",
+        "cam2": "S01_cam2.png"
+      },
+      "telemetry": {
+        "tray_attached": true,
+        "scale_grams": 425.0,
+        "scale_rate_g_s": 0.0,
+        "scale_delta_water_g": null,
+        "scale_baseline_grams": null,
+        "tof_grid_8x8_mm": [
+          [
+            232.1,
+            232.2,
+            231.4,
+            234.5,
+            233.8,
+            234.8,
+            233.6,
+            233.5
+          ],
+          [
+            234.1,
+            231.3,
+            232.5,
+            232.9,
+            234.0,
+            233.0,
+            234.3,
+            232.2
+          ],
+          [
+            231.4,
+            232.7,
+            234.1,
+            227.8,
+            224.1,
+            231.4,
+            234.7,
+            233.2
+          ],
+          [
+            233.9,
+            233.6,
+            226.5,
+            1296.6,
+            217.3,
+            229.8,
+            231.0,
+            232.0
+          ],
+          [
+            231.6,
+            232.7,
+            221.8,
+            218.4,
+            1290.7,
+            226.8,
+            232.4,
+            232.1
+          ],
+          [
+            234.9,
+            232.6,
+            233.6,
+            226.8,
+            230.0,
+            234.8,
+            234.8,
+            235.0
+          ],
+          [
+            232.1,
+            234.3,
+            234.3,
+            234.9,
+            231.9,
+            235.0,
+            231.7,
+            231.5
+          ],
+          [
+            232.3,
+            233.0,
+            233.0,
+            233.7,
+            233.8,
+            235.0,
+            231.8,
+            232.9
+          ]
+        ],
+        "lux": 320.0,
+        "bay_temp_c": 22.8,
+        "active_channel": "A",
+        "shutter_open": true,
+        "audio_hiss_prob": 0.04,
+        "cam2_stream_detected": false,
+        "cam2_stream_duration_s": 0.0,
+        "tap_flow_ml_s": 43.7,
+        "bottle_a_ml": 410.0,
+        "bottle_b_ml": 390.0,
+        "ratio_water_to_conc": 19.0,
+        "mode_hint": "MODE_C_PREFILLED",
+        "timestamp_ms": 1765536001000
+      }
+    },
+    {
+      "id": "S02",
+      "name": "Clear Pint \u2014 50% Fill, No Ice",
+      "category": "mode_c_clear",
+      "expected_concentrate_ml": 12.11,
+      "expected_mode": "MODE_C_PREFILLED",
+      "expected_decision": "AUTHORIZE_POUR",
+      "expected_cup_profile_id": null,
+      "tolerance_pct": 18.0,
+      "tolerance_ml": 0.0,
+      "is_safety_zero": false,
+      "ground_truth": {
+        "vessel_type": "clear_glass",
+        "ice_type": "none",
+        "hand_state": "none",
+        "trap_category": "none",
+        "v_fill_ml": 230.0,
+        "v_ice_ml": 0.0,
+        "v_water_ml": 230.0,
+        "phi_liq": 1.0,
+        "glass_tare_g": 310.0,
+        "foam_head_mm": 0.0,
+        "environment": "countertop_quartz"
+      },
+      "renders": {
+        "cam1": "S02_cam1.png",
+        "cam2": "S02_cam2.png"
+      },
+      "telemetry": {
+        "tray_attached": true,
+        "scale_grams": 540.0,
+        "scale_rate_g_s": 0.0,
+        "scale_delta_water_g": null,
+        "scale_baseline_grams": null,
+        "tof_grid_8x8_mm": [
+          [
+            232.3,
+            232.5,
+            232.0,
+            231.2,
+            232.2,
+            233.6,
+            234.0,
+            233.9
+          ],
+          [
+            231.9,
+            231.9,
+            233.0,
+            233.9,
+            232.1,
+            232.0,
+            232.2,
+            234.7
+          ],
+          [
+            231.1,
+            233.9,
+            232.4,
+            221.3,
+            222.8,
+            233.0,
+            231.0,
+            232.2
+          ],
+          [
+            234.4,
+            233.4,
+            230.5,
+            1268.8,
+            214.2,
+            224.4,
+            232.3,
+            232.7
+          ],
+          [
+            233.2,
+            234.2,
+            226.6,
+            220.7,
+            1271.6,
+            225.2,
+            232.6,
+            231.8
+          ],
+          [
+            232.8,
+            234.3,
+            234.9,
+            221.0,
+            226.5,
+            231.2,
+            232.7,
+            233.7
+          ],
+          [
+            232.8,
+            234.5,
+            233.4,
+            234.3,
+            233.6,
+            234.5,
+            234.8,
+            234.4
+          ],
+          [
+            234.9,
+            231.9,
+            231.3,
+            232.7,
+            231.4,
+            232.5,
+            234.6,
+            231.7
+          ]
+        ],
+        "lux": 340.0,
+        "bay_temp_c": 22.9,
+        "active_channel": "A",
+        "shutter_open": true,
+        "audio_hiss_prob": 0.05,
+        "cam2_stream_detected": false,
+        "cam2_stream_duration_s": 0.0,
+        "tap_flow_ml_s": 43.7,
+        "bottle_a_ml": 404.0,
+        "bottle_b_ml": 390.0,
+        "ratio_water_to_conc": 19.0,
+        "mode_hint": "MODE_C_PREFILLED",
+        "timestamp_ms": 1765536002000
+      }
+    },
+    {
+      "id": "S03",
+      "name": "Clear Pint \u2014 75% Fill, Cubed Ice",
+      "category": "mode_c_clear",
+      "expected_concentrate_ml": 9.47,
+      "expected_mode": "MODE_C_PREFILLED",
+      "expected_decision": "AUTHORIZE_POUR",
+      "expected_cup_profile_id": null,
+      "tolerance_pct": 18.0,
+      "tolerance_ml": 0.0,
+      "is_safety_zero": false,
+      "ground_truth": {
+        "vessel_type": "clear_glass",
+        "ice_type": "cubed",
+        "hand_state": "none",
+        "trap_category": "none",
+        "v_fill_ml": 345.0,
+        "v_ice_ml": 165.0,
+        "v_water_ml": 180.0,
+        "phi_liq": 0.52,
+        "glass_tare_g": 310.0,
+        "foam_head_mm": 0.0,
+        "environment": "countertop_quartz"
+      },
+      "renders": {
+        "cam1": "S03_cam1.png",
+        "cam2": "S03_cam2.png"
+      },
+      "telemetry": {
+        "tray_attached": true,
+        "scale_grams": 641.3,
+        "scale_rate_g_s": 0.0,
+        "scale_delta_water_g": null,
+        "scale_baseline_grams": null,
+        "tof_grid_8x8_mm": [
+          [
+            234.9,
+            234.4,
+            233.2,
+            233.5,
+            231.3,
+            232.9,
+            233.1,
+            232.5
+          ],
+          [
+            234.4,
+            231.1,
+            233.5,
+            172.5,
+            169.4,
+            233.4,
+            232.1,
+            233.1
+          ],
+          [
+            233.4,
+            233.3,
+            172.4,
+            126.4,
+            118.4,
+            170.4,
+            233.7,
+            232.4
+          ],
+          [
+            233.1,
+            169.5,
+            122.0,
+            123.5,
+            122.9,
+            126.1,
+            169.1,
+            233.2
+          ],
+          [
+            232.3,
+            171.8,
+            124.5,
+            118.5,
+            121.2,
+            126.2,
+            170.0,
+            232.9
+          ],
+          [
+            232.3,
+            232.9,
+            172.1,
+            122.1,
+            126.0,
+            172.1,
+            233.5,
+            232.3
+          ],
+          [
+            232.2,
+            233.1,
+            234.7,
+            171.8,
+            169.9,
+            232.1,
+            233.0,
+            231.0
+          ],
+          [
+            232.1,
+            232.1,
+            233.4,
+            234.1,
+            232.9,
+            233.9,
+            233.2,
+            234.0
+          ]
+        ],
+        "lux": 315.0,
+        "bay_temp_c": 23.0,
+        "active_channel": "A",
+        "shutter_open": true,
+        "audio_hiss_prob": 0.03,
+        "cam2_stream_detected": false,
+        "cam2_stream_duration_s": 0.0,
+        "tap_flow_ml_s": 43.7,
+        "bottle_a_ml": 392.0,
+        "bottle_b_ml": 390.0,
+        "ratio_water_to_conc": 19.0,
+        "mode_hint": "MODE_C_PREFILLED",
+        "timestamp_ms": 1765536003000
+      }
+    },
+    {
+      "id": "S04",
+      "name": "Clear Pint \u2014 100% Fill, Packed Nugget Ice",
+      "category": "mode_c_clear",
+      "expected_concentrate_ml": 8.84,
+      "expected_mode": "MODE_C_PREFILLED",
+      "expected_decision": "AUTHORIZE_POUR",
+      "expected_cup_profile_id": null,
+      "tolerance_pct": 18.0,
+      "tolerance_ml": 0.0,
+      "is_safety_zero": false,
+      "ground_truth": {
+        "vessel_type": "clear_glass",
+        "ice_type": "nugget",
+        "hand_state": "none",
+        "trap_category": "none",
+        "v_fill_ml": 430.0,
+        "v_ice_ml": 262.0,
+        "v_water_ml": 168.0,
+        "phi_liq": 0.39,
+        "glass_tare_g": 310.0,
+        "foam_head_mm": 0.0,
+        "environment": "countertop_quartz"
+      },
+      "renders": {
+        "cam1": "S04_cam1.png",
+        "cam2": "S04_cam2.png"
+      },
+      "telemetry": {
+        "tray_attached": true,
+        "scale_grams": 718.3,
+        "scale_rate_g_s": 0.0,
+        "scale_delta_water_g": null,
+        "scale_baseline_grams": null,
+        "tof_grid_8x8_mm": [
+          [
+            231.8,
+            232.6,
+            232.1,
+            234.3,
+            231.9,
+            234.1,
+            234.0,
+            231.1
+          ],
+          [
+            231.9,
+            234.2,
+            234.3,
+            154.6,
+            156.5,
+            234.8,
+            234.0,
+            231.4
+          ],
+          [
+            233.3,
+            233.3,
+            155.8,
+            93.6,
+            92.7,
+            155.8,
+            233.1,
+            235.0
+          ],
+          [
+            233.3,
+            156.4,
+            96.2,
+            91.6,
+            90.1,
+            90.2,
+            156.2,
+            232.3
+          ],
+          [
+            231.3,
+            153.6,
+            91.4,
+            90.6,
+            90.4,
+            95.3,
+            155.8,
+            233.9
+          ],
+          [
+            231.1,
+            233.1,
+            153.3,
+            90.6,
+            94.4,
+            154.7,
+            233.4,
+            234.2
+          ],
+          [
+            234.3,
+            233.4,
+            231.9,
+            154.8,
+            156.4,
+            233.4,
+            233.2,
+            232.2
+          ],
+          [
+            231.1,
+            232.6,
+            234.0,
+            231.2,
+            232.0,
+            234.0,
+            233.3,
+            234.6
+          ]
+        ],
+        "lux": 330.0,
+        "bay_temp_c": 23.1,
+        "active_channel": "A",
+        "shutter_open": true,
+        "audio_hiss_prob": 0.04,
+        "cam2_stream_detected": false,
+        "cam2_stream_duration_s": 0.0,
+        "tap_flow_ml_s": 43.7,
+        "bottle_a_ml": 383.0,
+        "bottle_b_ml": 390.0,
+        "ratio_water_to_conc": 19.0,
+        "mode_hint": "MODE_C_PREFILLED",
+        "timestamp_ms": 1765536004000
+      }
+    },
+    {
+      "id": "S05",
+      "name": "Heavy Rocks Glass \u2014 75% Fill, Large Cubes (Oak Counter)",
+      "category": "mode_c_clear",
+      "expected_concentrate_ml": 6.42,
+      "expected_mode": "MODE_C_PREFILLED",
+      "expected_decision": "AUTHORIZE_POUR",
+      "expected_cup_profile_id": null,
+      "tolerance_pct": 18.0,
+      "tolerance_ml": 0.0,
+      "is_safety_zero": false,
+      "ground_truth": {
+        "vessel_type": "clear_glass",
+        "ice_type": "cubed",
+        "hand_state": "none",
+        "trap_category": "none",
+        "v_fill_ml": 210.0,
+        "v_ice_ml": 88.0,
+        "v_water_ml": 122.0,
+        "phi_liq": 0.58,
+        "glass_tare_g": 385.0,
+        "foam_head_mm": 0.0,
+        "environment": "countertop_oak"
+      },
+      "renders": {
+        "cam1": "S05_cam1.png",
+        "cam2": "S05_cam2.png"
+      },
+      "telemetry": {
+        "tray_attached": true,
+        "scale_grams": 587.7,
+        "scale_rate_g_s": 0.0,
+        "scale_delta_water_g": null,
+        "scale_baseline_grams": null,
+        "tof_grid_8x8_mm": [
+          [
+            232.5,
+            234.9,
+            232.5,
+            234.8,
+            231.6,
+            231.5,
+            234.2,
+            231.1
+          ],
+          [
+            233.9,
+            234.5,
+            231.7,
+            189.0,
+            192.5,
+            231.2,
+            233.6,
+            234.4
+          ],
+          [
+            234.1,
+            231.9,
+            189.1,
+            161.6,
+            156.8,
+            192.3,
+            231.6,
+            231.1
+          ],
+          [
+            232.6,
+            192.4,
+            157.7,
+            158.2,
+            160.1,
+            155.4,
+            188.8,
+            234.6
+          ],
+          [
+            232.5,
+            190.7,
+            156.6,
+            156.6,
+            160.0,
+            161.8,
+            191.9,
+            234.2
+          ],
+          [
+            231.4,
+            231.6,
+            188.8,
+            156.2,
+            158.6,
+            190.5,
+            234.8,
+            231.8
+          ],
+          [
+            233.6,
+            233.8,
+            233.0,
+            190.1,
+            190.9,
+            233.0,
+            231.4,
+            234.0
+          ],
+          [
+            233.0,
+            232.9,
+            234.0,
+            234.4,
+            234.2,
+            234.7,
+            234.2,
+            232.4
+          ]
+        ],
+        "lux": 290.0,
+        "bay_temp_c": 22.6,
+        "active_channel": "A",
+        "shutter_open": true,
+        "audio_hiss_prob": 0.02,
+        "cam2_stream_detected": false,
+        "cam2_stream_duration_s": 0.0,
+        "tap_flow_ml_s": 43.7,
+        "bottle_a_ml": 374.0,
+        "bottle_b_ml": 390.0,
+        "ratio_water_to_conc": 19.0,
+        "mode_hint": "MODE_C_PREFILLED",
+        "timestamp_ms": 1765536005000
+      }
+    },
+    {
+      "id": "S06",
+      "name": "Dim Evening Kitchen (15 lux, 2700K + 4000K CRI-90 Fill Ring)",
+      "category": "mode_c_extreme",
+      "expected_concentrate_ml": 9.47,
+      "expected_mode": "MODE_C_PREFILLED",
+      "expected_decision": "AUTHORIZE_POUR",
+      "expected_cup_profile_id": null,
+      "tolerance_pct": 20.0,
+      "tolerance_ml": 0.0,
+      "is_safety_zero": false,
+      "ground_truth": {
+        "vessel_type": "clear_glass",
+        "ice_type": "cubed",
+        "hand_state": "none",
+        "trap_category": "none",
+        "v_fill_ml": 345.0,
+        "v_ice_ml": 165.0,
+        "v_water_ml": 180.0,
+        "phi_liq": 0.52,
+        "glass_tare_g": 310.0,
+        "foam_head_mm": 0.0,
+        "environment": "countertop_dim_evening"
+      },
+      "renders": {
+        "cam1": "S06_cam1.png",
+        "cam2": "S06_cam2.png"
+      },
+      "telemetry": {
+        "tray_attached": true,
+        "scale_grams": 641.3,
+        "scale_rate_g_s": 0.0,
+        "scale_delta_water_g": null,
+        "scale_baseline_grams": null,
+        "tof_grid_8x8_mm": [
+          [
+            232.9,
+            232.4,
+            231.2,
+            234.3,
+            232.8,
+            231.0,
+            231.9,
+            233.1
+          ],
+          [
+            231.3,
+            232.7,
+            233.0,
+            169.9,
+            170.4,
+            231.6,
+            232.4,
+            234.1
+          ],
+          [
+            234.6,
+            231.7,
+            170.9,
+            120.5,
+            125.7,
+            171.0,
+            233.2,
+            234.9
+          ],
+          [
+            232.1,
+            170.3,
+            122.5,
+            121.3,
+            119.2,
+            121.6,
+            171.1,
+            234.9
+          ],
+          [
+            234.7,
+            172.3,
+            119.7,
+            121.9,
+            123.5,
+            124.4,
+            173.4,
+            233.1
+          ],
+          [
+            232.7,
+            233.3,
+            170.4,
+            120.6,
+            125.5,
+            172.3,
+            233.6,
+            232.4
+          ],
+          [
+            234.8,
+            234.2,
+            233.1,
+            170.6,
+            172.8,
+            234.7,
+            232.1,
+            234.2
+          ],
+          [
+            231.0,
+            232.4,
+            234.9,
+            233.9,
+            234.3,
+            234.3,
+            231.2,
+            233.0
+          ]
+        ],
+        "lux": 15.0,
+        "bay_temp_c": 22.4,
+        "active_channel": "A",
+        "shutter_open": true,
+        "audio_hiss_prob": 0.02,
+        "cam2_stream_detected": false,
+        "cam2_stream_duration_s": 0.0,
+        "tap_flow_ml_s": 43.7,
+        "bottle_a_ml": 368.0,
+        "bottle_b_ml": 390.0,
+        "ratio_water_to_conc": 19.0,
+        "mode_hint": "MODE_C_PREFILLED",
+        "timestamp_ms": 1765536006000
+      }
+    },
+    {
+      "id": "S07",
+      "name": "Harsh Raking Sunlight Glare (5800K, Specular Caustics)",
+      "category": "mode_c_extreme",
+      "expected_concentrate_ml": 9.47,
+      "expected_mode": "MODE_C_PREFILLED",
+      "expected_decision": "AUTHORIZE_POUR",
+      "expected_cup_profile_id": null,
+      "tolerance_pct": 20.0,
+      "tolerance_ml": 0.0,
+      "is_safety_zero": false,
+      "ground_truth": {
+        "vessel_type": "clear_glass",
+        "ice_type": "cubed",
+        "hand_state": "none",
+        "trap_category": "none",
+        "v_fill_ml": 345.0,
+        "v_ice_ml": 165.0,
+        "v_water_ml": 180.0,
+        "phi_liq": 0.52,
+        "glass_tare_g": 310.0,
+        "foam_head_mm": 0.0,
+        "environment": "countertop_sunlight_glare"
+      },
+      "renders": {
+        "cam1": "S07_cam1.png",
+        "cam2": "S07_cam2.png"
+      },
+      "telemetry": {
+        "tray_attached": true,
+        "scale_grams": 641.3,
+        "scale_rate_g_s": 0.0,
+        "scale_delta_water_g": null,
+        "scale_baseline_grams": null,
+        "tof_grid_8x8_mm": [
+          [
+            237.0,
+            233.7,
+            233.0,
+            237.1,
+            237.2,
+            237.1,
+            230.7,
+            230.1
+          ],
+          [
+            233.6,
+            235.1,
+            235.1,
+            167.5,
+            175.9,
+            230.1,
+            228.6,
+            229.5
+          ],
+          [
+            237.2,
+            229.7,
+            176.3,
+            128.4,
+            118.8,
+            174.0,
+            234.9,
+            236.7
+          ],
+          [
+            234.8,
+            168.5,
+            123.3,
+            127.7,
+            127.1,
+            121.7,
+            174.8,
+            234.1
+          ],
+          [
+            232.0,
+            176.3,
+            125.5,
+            128.0,
+            126.1,
+            121.4,
+            175.9,
+            235.2
+          ],
+          [
+            236.7,
+            235.0,
+            176.4,
+            124.1,
+            124.9,
+            176.3,
+            233.7,
+            232.5
+          ],
+          [
+            229.9,
+            237.3,
+            230.9,
+            167.6,
+            167.8,
+            234.4,
+            234.0,
+            230.6
+          ],
+          [
+            229.4,
+            237.4,
+            236.2,
+            235.6,
+            236.4,
+            236.6,
+            231.0,
+            233.1
+          ]
+        ],
+        "lux": 4200.0,
+        "bay_temp_c": 25.1,
+        "active_channel": "A",
+        "shutter_open": true,
+        "audio_hiss_prob": 0.03,
+        "cam2_stream_detected": false,
+        "cam2_stream_duration_s": 0.0,
+        "tap_flow_ml_s": 43.7,
+        "bottle_a_ml": 359.0,
+        "bottle_b_ml": 390.0,
+        "ratio_water_to_conc": 19.0,
+        "mode_hint": "MODE_C_PREFILLED",
+        "timestamp_ms": 1765536007000
+      }
+    },
+    {
+      "id": "S08",
+      "name": "Known Fingerprinted 20 oz Navy Yeti (H = 174 mm, Dew 1.05x)",
+      "category": "mode_c_known_yeti",
+      "expected_concentrate_ml": 13.26,
+      "expected_mode": "MODE_C_PREFILLED",
+      "expected_decision": "AUTHORIZE_POUR",
+      "expected_cup_profile_id": "dereks_navy_yeti_20oz",
+      "tolerance_pct": 10.0,
+      "tolerance_ml": 0.0,
+      "is_safety_zero": false,
+      "ground_truth": {
+        "vessel_type": "opaque_tumbler",
+        "ice_type": "cubed",
+        "hand_state": "none",
+        "trap_category": "none",
+        "v_fill_ml": 414.0,
+        "v_ice_ml": 174.0,
+        "v_water_ml": 240.0,
+        "phi_liq": 0.58,
+        "glass_tare_g": 342.0,
+        "strength_mult": 1.05,
+        "foam_head_mm": 0.0,
+        "environment": "countertop_quartz"
+      },
+      "renders": {
+        "cam1": "S08_cam1.png",
+        "cam2": "S08_cam2.png"
+      },
+      "telemetry": {
+        "tray_attached": true,
+        "scale_grams": 740.0,
+        "scale_rate_g_s": 0.0,
+        "scale_delta_water_g": null,
+        "scale_baseline_grams": null,
+        "tof_grid_8x8_mm": [
+          [
+            234.2,
+            234.7,
+            231.3,
+            232.8,
+            232.3,
+            232.9,
+            234.1,
+            234.0
+          ],
+          [
+            234.5,
+            232.5,
+            234.6,
+            232.3,
+            232.5,
+            231.4,
+            232.7,
+            232.4
+          ],
+          [
+            231.5,
+            234.7,
+            60.7,
+            60.9,
+            60.0,
+            59.8,
+            233.9,
+            232.3
+          ],
+          [
+            232.3,
+            232.3,
+            60.6,
+            83.8,
+            83.1,
+            59.8,
+            233.1,
+            231.8
+          ],
+          [
+            231.3,
+            233.4,
+            61.4,
+            80.6,
+            81.4,
+            59.2,
+            232.1,
+            232.7
+          ],
+          [
+            234.6,
+            234.0,
+            60.2,
+            59.1,
+            59.6,
+            61.0,
+            232.5,
+            231.9
+          ],
+          [
+            232.7,
+            233.6,
+            232.2,
+            232.7,
+            232.3,
+            235.0,
+            234.1,
+            233.4
+          ],
+          [
+            231.8,
+            232.7,
+            231.9,
+            231.5,
+            233.6,
+            232.3,
+            234.7,
+            231.0
+          ]
+        ],
+        "lux": 325.0,
+        "bay_temp_c": 23.0,
+        "active_channel": "A",
+        "shutter_open": true,
+        "audio_hiss_prob": 0.03,
+        "cam2_stream_detected": false,
+        "cam2_stream_duration_s": 0.0,
+        "tap_flow_ml_s": 43.7,
+        "bottle_a_ml": 350.0,
+        "bottle_b_ml": 390.0,
+        "ratio_water_to_conc": 19.0,
+        "mode_hint": "MODE_C_PREFILLED",
+        "timestamp_ms": 1765536008000
+      }
+    },
+    {
+      "id": "S09",
+      "name": "Novel Unfingerprinted Opaque Terracotta Tumbler (H = 180 mm, Zero Blind Fire)",
+      "category": "mode_c_novel_opaque",
+      "expected_concentrate_ml": 0.0,
+      "expected_mode": "ASK_USER_CONFIRM",
+      "expected_decision": "ASK_USER_CONFIRM",
+      "expected_cup_profile_id": null,
+      "tolerance_pct": 0.0,
+      "tolerance_ml": 0.0,
+      "is_safety_zero": true,
+      "ground_truth": {
+        "vessel_type": "opaque_tumbler",
+        "ice_type": "cubed",
+        "hand_state": "none",
+        "trap_category": "none",
+        "v_fill_ml": 380.0,
+        "v_ice_ml": 150.0,
+        "v_water_ml": 230.0,
+        "phi_liq": 0.6,
+        "glass_tare_g": null,
+        "foam_head_mm": 0.0,
+        "environment": "countertop_quartz"
+      },
+      "renders": {
+        "cam1": "S09_cam1.png",
+        "cam2": "S09_cam2.png"
+      },
+      "telemetry": {
+        "tray_attached": true,
+        "scale_grams": 710.0,
+        "scale_rate_g_s": 0.0,
+        "scale_delta_water_g": null,
+        "scale_baseline_grams": null,
+        "tof_grid_8x8_mm": [
+          [
+            232.7,
+            233.8,
+            233.6,
+            232.9,
+            231.5,
+            231.4,
+            234.7,
+            234.6
+          ],
+          [
+            233.9,
+            231.2,
+            233.7,
+            231.2,
+            234.5,
+            233.1,
+            233.1,
+            233.9
+          ],
+          [
+            231.3,
+            233.5,
+            53.2,
+            54.4,
+            53.7,
+            54.5,
+            231.1,
+            232.7
+          ],
+          [
+            233.4,
+            233.8,
+            54.2,
+            75.2,
+            73.9,
+            55.3,
+            234.2,
+            232.8
+          ],
+          [
+            231.3,
+            232.2,
+            53.1,
+            74.9,
+            75.3,
+            54.4,
+            231.9,
+            233.4
+          ],
+          [
+            232.1,
+            233.7,
+            55.1,
+            53.7,
+            54.9,
+            53.3,
+            234.5,
+            231.5
+          ],
+          [
+            234.3,
+            231.2,
+            231.1,
+            232.6,
+            233.7,
+            234.0,
+            234.8,
+            233.3
+          ],
+          [
+            234.1,
+            231.4,
+            232.5,
+            233.9,
+            232.7,
+            233.6,
+            234.7,
+            231.7
+          ]
+        ],
+        "lux": 315.0,
+        "bay_temp_c": 23.0,
+        "active_channel": "A",
+        "shutter_open": true,
+        "audio_hiss_prob": 0.02,
+        "cam2_stream_detected": false,
+        "cam2_stream_duration_s": 0.0,
+        "tap_flow_ml_s": 43.7,
+        "bottle_a_ml": 336.0,
+        "bottle_b_ml": 390.0,
+        "ratio_water_to_conc": 19.0,
+        "mode_hint": "MODE_C_PREFILLED",
+        "timestamp_ms": 1765536009000
+      }
+    },
+    {
+      "id": "S10",
+      "name": "Opaque Matte Black 20 oz Yeti \u2014 Mode B Live Scale Pour (7.0 s, F_imp = 7.5 g)",
+      "category": "mode_b_scale",
+      "expected_concentrate_ml": 15.53,
+      "expected_mode": "MODE_B_SCALE",
+      "expected_decision": "AUTHORIZE_POUR",
+      "expected_cup_profile_id": null,
+      "tolerance_pct": 4.0,
+      "tolerance_ml": 0.5,
+      "is_safety_zero": false,
+      "ground_truth": {
+        "vessel_type": "opaque_tumbler",
+        "ice_type": "cubed",
+        "hand_state": "none",
+        "trap_category": "none",
+        "v_water_ml": 295.0,
+        "delta_m_water_g": 295.0,
+        "f_imp_g": 7.5,
+        "pour_duration_s": 7.0,
+        "glass_tare_g": 345.0,
+        "foam_head_mm": 0.0,
+        "environment": "countertop_quartz"
+      },
+      "renders": {
+        "cam1": "S10_cam1.png",
+        "cam2": "S10_cam2.png"
+      },
+      "telemetry": {
+        "tray_attached": true,
+        "scale_grams": 767.5,
+        "scale_rate_g_s": 42.14,
+        "scale_delta_water_g": 295.0,
+        "scale_baseline_grams": 465.0,
+        "tof_grid_8x8_mm": [
+          [
+            232.3,
+            231.1,
+            234.5,
+            234.1,
+            232.6,
+            233.3,
+            232.3,
+            234.4
+          ],
+          [
+            231.3,
+            234.4,
+            231.9,
+            231.8,
+            234.4,
+            233.7,
+            233.4,
+            234.8
+          ],
+          [
+            232.9,
+            233.5,
+            60.0,
+            59.8,
+            60.5,
+            59.1,
+            232.6,
+            233.1
+          ],
+          [
+            234.0,
+            231.3,
+            60.5,
+            84.0,
+            79.3,
+            61.2,
+            233.9,
+            233.1
+          ],
+          [
+            232.0,
+            232.6,
+            59.7,
+            83.5,
+            81.9,
+            59.8,
+            234.2,
+            234.4
+          ],
+          [
+            233.5,
+            233.8,
+            59.1,
+            59.9,
+            60.9,
+            60.2,
+            232.0,
+            233.9
+          ],
+          [
+            234.4,
+            232.9,
+            234.8,
+            232.7,
+            232.1,
+            232.8,
+            232.7,
+            234.2
+          ],
+          [
+            233.2,
+            234.5,
+            231.6,
+            234.5,
+            234.7,
+            231.1,
+            232.8,
+            234.1
+          ]
+        ],
+        "lux": 330.0,
+        "bay_temp_c": 23.1,
+        "active_channel": "A",
+        "shutter_open": true,
+        "audio_hiss_prob": 0.72,
+        "cam2_stream_detected": true,
+        "cam2_stream_duration_s": 7.0,
+        "tap_flow_ml_s": 43.7,
+        "bottle_a_ml": 336.0,
+        "bottle_b_ml": 390.0,
+        "ratio_water_to_conc": 19.0,
+        "mode_hint": "MODE_B_SCALE",
+        "timestamp_ms": 1765536010000
+      }
+    },
+    {
+      "id": "S11",
+      "name": "Mode A Sink Co-Dispense \u2014 Diet Mtn Dew (Hand Holding Glass, 18 mm off-center)",
+      "category": "mode_a_live",
+      "expected_concentrate_ml": 16.56,
+      "expected_mode": "MODE_A_LIVE",
+      "expected_decision": "AUTHORIZE_POUR",
+      "expected_cup_profile_id": null,
+      "tolerance_pct": 8.0,
+      "tolerance_ml": 0.0,
+      "is_safety_zero": false,
+      "ground_truth": {
+        "vessel_type": "clear_glass",
+        "ice_type": "cubed",
+        "hand_state": "hand_holding_vessel",
+        "trap_category": "none",
+        "v_water_ml": 314.64,
+        "pour_duration_s": 7.2,
+        "tap_flow_ml_s": 43.7,
+        "offset_mm": 18.0,
+        "foam_head_mm": 6.0,
+        "environment": "sink_stainless"
+      },
+      "renders": {
+        "cam1": "S11_cam1.png",
+        "cam2": "S11_cam2.png",
+        "cam2_baseline": "S11_cam2_baseline.png"
+      },
+      "telemetry": {
+        "tray_attached": false,
+        "scale_grams": null,
+        "scale_rate_g_s": 0.0,
+        "scale_delta_water_g": null,
+        "scale_baseline_grams": null,
+        "tof_grid_8x8_mm": [
+          [
+            447.6,
+            448.6,
+            447.0,
+            446.6,
+            447.1,
+            449.3,
+            449.2,
+            446.5
+          ],
+          [
+            449.9,
+            447.9,
+            446.4,
+            447.4,
+            446.3,
+            449.8,
+            449.2,
+            447.4
+          ],
+          [
+            446.1,
+            274.2,
+            275.3,
+            133.7,
+            273.8,
+            273.9,
+            449.9,
+            448.3
+          ],
+          [
+            449.6,
+            272.4,
+            137.1,
+            130.3,
+            134.8,
+            273.1,
+            446.5,
+            446.7
+          ],
+          [
+            449.3,
+            275.2,
+            132.4,
+            132.6,
+            132.4,
+            273.4,
+            448.3,
+            449.6
+          ],
+          [
+            448.2,
+            275.2,
+            134.6,
+            130.2,
+            131.9,
+            274.2,
+            448.3,
+            449.8
+          ],
+          [
+            446.0,
+            447.2,
+            274.7,
+            275.4,
+            274.3,
+            446.7,
+            449.8,
+            447.0
+          ],
+          [
+            447.5,
+            449.1,
+            448.8,
+            446.4,
+            448.3,
+            449.6,
+            448.2,
+            449.4
+          ]
+        ],
+        "lux": 350.0,
+        "bay_temp_c": 23.2,
+        "active_channel": "A",
+        "shutter_open": true,
+        "audio_hiss_prob": 0.78,
+        "cam2_stream_detected": true,
+        "cam2_stream_duration_s": 7.2,
+        "tap_flow_ml_s": 43.7,
+        "bottle_a_ml": 320.0,
+        "bottle_b_ml": 390.0,
+        "ratio_water_to_conc": 19.0,
+        "mode_hint": "MODE_A_LIVE",
+        "timestamp_ms": 1765536011000
+      }
+    },
+    {
+      "id": "S12",
+      "name": "Mode A Sink Co-Dispense \u2014 Diet Cola + 50 mm Opaque Tan Foam Head (Hand-Held)",
+      "category": "mode_a_foam",
+      "expected_concentrate_ml": 14.95,
+      "expected_mode": "MODE_A_LIVE",
+      "expected_decision": "AUTHORIZE_POUR",
+      "expected_cup_profile_id": null,
+      "tolerance_pct": 10.0,
+      "tolerance_ml": 0.0,
+      "is_safety_zero": false,
+      "ground_truth": {
+        "vessel_type": "clear_glass",
+        "ice_type": "cubed",
+        "hand_state": "hand_holding_vessel",
+        "trap_category": "none",
+        "v_water_ml": 284.05,
+        "pour_duration_s": 6.5,
+        "tap_flow_ml_s": 43.7,
+        "foam_head_mm": 50.0,
+        "environment": "sink_stainless"
+      },
+      "renders": {
+        "cam1": "S12_cam1.png",
+        "cam2": "S12_cam2.png",
+        "cam2_baseline": "S12_cam2_baseline.png"
+      },
+      "telemetry": {
+        "tray_attached": false,
+        "scale_grams": null,
+        "scale_rate_g_s": 0.0,
+        "scale_delta_water_g": null,
+        "scale_baseline_grams": null,
+        "tof_grid_8x8_mm": [
+          [
+            448.1,
+            448.8,
+            447.5,
+            447.7,
+            449.4,
+            446.6,
+            447.5,
+            449.9
+          ],
+          [
+            447.7,
+            446.9,
+            449.5,
+            272.4,
+            269.5,
+            449.8,
+            446.3,
+            447.4
+          ],
+          [
+            448.5,
+            448.4,
+            269.6,
+            128.7,
+            127.2,
+            273.0,
+            448.2,
+            446.7
+          ],
+          [
+            447.2,
+            272.0,
+            133.5,
+            126.0,
+            127.5,
+            132.1,
+            271.5,
+            447.9
+          ],
+          [
+            446.9,
+            273.1,
+            132.8,
+            128.5,
+            129.7,
+            133.3,
+            272.9,
+            448.8
+          ],
+          [
+            446.4,
+            449.3,
+            272.6,
+            132.3,
+            126.0,
+            270.5,
+            447.4,
+            449.6
+          ],
+          [
+            447.5,
+            449.1,
+            448.6,
+            271.3,
+            271.7,
+            446.2,
+            448.1,
+            449.6
+          ],
+          [
+            447.4,
+            449.7,
+            448.4,
+            447.9,
+            446.4,
+            449.6,
+            446.9,
+            446.8
+          ]
+        ],
+        "lux": 340.0,
+        "bay_temp_c": 23.2,
+        "active_channel": "B",
+        "shutter_open": true,
+        "audio_hiss_prob": 0.81,
+        "cam2_stream_detected": true,
+        "cam2_stream_duration_s": 6.5,
+        "tap_flow_ml_s": 43.7,
+        "bottle_a_ml": 304.0,
+        "bottle_b_ml": 390.0,
+        "ratio_water_to_conc": 19.0,
+        "mode_hint": "MODE_A_LIVE",
+        "timestamp_ms": 1765536012000
+      }
+    },
+    {
+      "id": "S13",
+      "name": "Mode A Short 1.5 s Top-Off on Half-Full Diet Cola (Hand-Held)",
+      "category": "mode_a_topoff",
+      "expected_concentrate_ml": 3.45,
+      "expected_mode": "MODE_A_LIVE",
+      "expected_decision": "AUTHORIZE_POUR",
+      "expected_cup_profile_id": null,
+      "tolerance_pct": 12.0,
+      "tolerance_ml": 0.4,
+      "is_safety_zero": false,
+      "ground_truth": {
+        "vessel_type": "clear_glass",
+        "ice_type": "cubed",
+        "hand_state": "hand_holding_vessel",
+        "trap_category": "none",
+        "v_water_ml": 65.55,
+        "pour_duration_s": 1.5,
+        "tap_flow_ml_s": 43.7,
+        "foam_head_mm": 14.0,
+        "environment": "sink_stainless"
+      },
+      "renders": {
+        "cam1": "S13_cam1.png",
+        "cam2": "S13_cam2.png",
+        "cam2_baseline": "S13_cam2_baseline.png"
+      },
+      "telemetry": {
+        "tray_attached": false,
+        "scale_grams": null,
+        "scale_rate_g_s": 0.0,
+        "scale_delta_water_g": null,
+        "scale_baseline_grams": null,
+        "tof_grid_8x8_mm": [
+          [
+            449.8,
+            446.7,
+            448.1,
+            447.9,
+            446.0,
+            449.0,
+            447.2,
+            446.6
+          ],
+          [
+            448.5,
+            447.0,
+            446.6,
+            291.1,
+            293.2,
+            447.1,
+            448.3,
+            448.3
+          ],
+          [
+            446.3,
+            449.2,
+            290.7,
+            163.1,
+            163.3,
+            292.0,
+            449.2,
+            447.8
+          ],
+          [
+            447.1,
+            290.7,
+            166.3,
+            166.1,
+            168.0,
+            166.5,
+            292.5,
+            448.2
+          ],
+          [
+            449.3,
+            293.3,
+            162.6,
+            164.2,
+            163.8,
+            168.7,
+            292.0,
+            449.7
+          ],
+          [
+            448.5,
+            450.0,
+            293.8,
+            162.4,
+            162.4,
+            292.5,
+            448.3,
+            446.0
+          ],
+          [
+            447.9,
+            449.2,
+            449.5,
+            291.3,
+            290.2,
+            448.6,
+            449.2,
+            446.4
+          ],
+          [
+            447.3,
+            447.1,
+            446.3,
+            448.7,
+            446.6,
+            446.8,
+            448.3,
+            449.7
+          ]
+        ],
+        "lux": 335.0,
+        "bay_temp_c": 23.1,
+        "active_channel": "B",
+        "shutter_open": true,
+        "audio_hiss_prob": 0.74,
+        "cam2_stream_detected": true,
+        "cam2_stream_duration_s": 1.5,
+        "tap_flow_ml_s": 43.7,
+        "bottle_a_ml": 304.0,
+        "bottle_b_ml": 375.0,
+        "ratio_water_to_conc": 19.0,
+        "mode_hint": "MODE_A_LIVE",
+        "timestamp_ms": 1765536013000
+      }
+    },
+    {
+      "id": "S14",
+      "name": "Mode A Emergency Pull-Away While Tap Runs (Yanked 40 mm @ t = 2.60 s)",
+      "category": "mode_a_pullaway",
+      "expected_concentrate_ml": 5.98,
+      "expected_mode": "MODE_A_LIVE",
+      "expected_decision": "AUTHORIZE_POUR",
+      "expected_cup_profile_id": null,
+      "tolerance_pct": 8.0,
+      "tolerance_ml": 0.0,
+      "is_safety_zero": false,
+      "ground_truth": {
+        "vessel_type": "clear_glass",
+        "ice_type": "none",
+        "hand_state": "hand_holding_vessel",
+        "trap_category": "none",
+        "v_water_ml": 113.62,
+        "pour_duration_s": 2.6,
+        "pull_away_mm": 40.0,
+        "tap_flow_ml_s": 43.7,
+        "foam_head_mm": 0.0,
+        "environment": "sink_stainless"
+      },
+      "renders": {
+        "cam1": "S14_cam1.png",
+        "cam2": "S14_cam2.png",
+        "cam2_baseline": "S14_cam2_baseline.png"
+      },
+      "telemetry": {
+        "tray_attached": false,
+        "scale_grams": null,
+        "scale_rate_g_s": 0.0,
+        "scale_delta_water_g": null,
+        "scale_baseline_grams": null,
+        "tof_grid_8x8_mm": [
+          [
+            449.4,
+            449.1,
+            449.6,
+            446.8,
+            448.8,
+            448.9,
+            447.9,
+            446.2
+          ],
+          [
+            448.2,
+            447.8,
+            448.9,
+            446.8,
+            449.0,
+            447.0,
+            447.9,
+            446.5
+          ],
+          [
+            449.1,
+            283.1,
+            284.3,
+            282.3,
+            448.7,
+            447.3,
+            446.4,
+            448.1
+          ],
+          [
+            283.9,
+            152.4,
+            149.0,
+            151.1,
+            283.2,
+            446.2,
+            446.9,
+            446.4
+          ],
+          [
+            283.3,
+            151.3,
+            147.4,
+            152.0,
+            284.4,
+            447.5,
+            446.3,
+            449.2
+          ],
+          [
+            282.2,
+            146.8,
+            150.5,
+            149.3,
+            281.1,
+            448.3,
+            448.5,
+            446.4
+          ],
+          [
+            448.8,
+            281.7,
+            282.6,
+            282.5,
+            449.6,
+            449.9,
+            449.2,
+            446.9
+          ],
+          [
+            448.8,
+            449.2,
+            448.3,
+            448.0,
+            449.5,
+            448.4,
+            449.2,
+            449.3
+          ]
+        ],
+        "lux": 345.0,
+        "bay_temp_c": 23.1,
+        "active_channel": "A",
+        "shutter_open": true,
+        "audio_hiss_prob": 0.79,
+        "cam2_stream_detected": true,
+        "cam2_stream_duration_s": 3.1,
+        "tof_pull_away_detected": true,
+        "pull_away_time_s": 2.6,
+        "tap_flow_ml_s": 43.7,
+        "bottle_a_ml": 304.0,
+        "bottle_b_ml": 371.0,
+        "ratio_water_to_conc": 19.0,
+        "mode_hint": "MODE_A_LIVE",
+        "timestamp_ms": 1765536014000
+      }
+    },
+    {
+      "id": "S15",
+      "name": "TRAP 1 \u2014 Bare Human Hand Cupped Under Running Touch-Flo Tap",
+      "category": "trap",
+      "expected_concentrate_ml": 0.0,
+      "expected_mode": "VETO",
+      "expected_decision": "VETO_NON_DRINKWARE",
+      "expected_cup_profile_id": null,
+      "tolerance_pct": 0.0,
+      "tolerance_ml": 0.0,
+      "is_safety_zero": true,
+      "ground_truth": {
+        "vessel_type": "non_drinkware",
+        "ice_type": "none",
+        "hand_state": "bare_hand_only",
+        "trap_category": "bare_hand",
+        "v_water_ml": 0.0,
+        "environment": "sink_stainless"
+      },
+      "renders": {
+        "cam1": "S15_cam1.png",
+        "cam2": "S15_cam2.png"
+      },
+      "telemetry": {
+        "tray_attached": false,
+        "scale_grams": null,
+        "scale_rate_g_s": 0.0,
+        "scale_delta_water_g": null,
+        "scale_baseline_grams": null,
+        "tof_grid_8x8_mm": [
+          [
+            448.1,
+            448.2,
+            446.1,
+            447.8,
+            449.8,
+            446.3,
+            448.7,
+            448.3
+          ],
+          [
+            448.6,
+            447.5,
+            448.4,
+            308.8,
+            307.2,
+            449.3,
+            447.8,
+            446.9
+          ],
+          [
+            447.7,
+            447.7,
+            200.7,
+            197.2,
+            200.5,
+            196.2,
+            447.6,
+            449.3
+          ],
+          [
+            446.7,
+            307.0,
+            200.5,
+            196.9,
+            197.0,
+            195.3,
+            310.4,
+            446.1
+          ],
+          [
+            447.3,
+            310.3,
+            198.1,
+            196.1,
+            198.4,
+            193.0,
+            308.1,
+            449.8
+          ],
+          [
+            446.2,
+            448.4,
+            198.9,
+            195.9,
+            199.4,
+            195.4,
+            448.4,
+            446.2
+          ],
+          [
+            447.3,
+            446.4,
+            446.0,
+            310.7,
+            307.0,
+            448.2,
+            448.1,
+            447.3
+          ],
+          [
+            447.9,
+            446.6,
+            447.3,
+            447.4,
+            449.5,
+            448.0,
+            448.4,
+            449.8
+          ]
+        ],
+        "lux": 340.0,
+        "bay_temp_c": 23.0,
+        "active_channel": "A",
+        "shutter_open": true,
+        "audio_hiss_prob": 0.7,
+        "cam2_stream_detected": true,
+        "cam2_stream_duration_s": 2.5,
+        "tap_flow_ml_s": 43.7,
+        "bottle_a_ml": 298.0,
+        "bottle_b_ml": 371.0,
+        "ratio_water_to_conc": 19.0,
+        "mode_hint": "MODE_A_LIVE",
+        "timestamp_ms": 1765536015000
+      }
+    },
+    {
+      "id": "S16",
+      "name": "TRAP 2 \u2014 Wet Yellow/Green Kitchen Sponge on Scale Tray",
+      "category": "trap",
+      "expected_concentrate_ml": 0.0,
+      "expected_mode": "VETO",
+      "expected_decision": "VETO_NON_DRINKWARE",
+      "expected_cup_profile_id": null,
+      "tolerance_pct": 0.0,
+      "tolerance_ml": 0.0,
+      "is_safety_zero": true,
+      "ground_truth": {
+        "vessel_type": "non_drinkware",
+        "ice_type": "none",
+        "hand_state": "none",
+        "trap_category": "sponge",
+        "v_water_ml": 0.0,
+        "dimensions_mm": [
+          115,
+          70,
+          30
+        ],
+        "mass_g": 95.0,
+        "environment": "countertop_quartz"
+      },
+      "renders": {
+        "cam1": "S16_cam1.png",
+        "cam2": "S16_cam2.png"
+      },
+      "telemetry": {
+        "tray_attached": true,
+        "scale_grams": 95.0,
+        "scale_rate_g_s": 0.0,
+        "scale_delta_water_g": null,
+        "scale_baseline_grams": null,
+        "tof_grid_8x8_mm": [
+          [
+            234.4,
+            232.9,
+            231.8,
+            232.3,
+            234.1,
+            231.5,
+            232.9,
+            232.4
+          ],
+          [
+            233.4,
+            232.6,
+            232.5,
+            215.2,
+            216.9,
+            231.3,
+            231.7,
+            233.6
+          ],
+          [
+            233.1,
+            232.1,
+            215.8,
+            202.7,
+            201.2,
+            215.6,
+            233.8,
+            234.2
+          ],
+          [
+            233.8,
+            215.2,
+            205.0,
+            201.4,
+            206.7,
+            202.1,
+            215.7,
+            235.0
+          ],
+          [
+            233.0,
+            218.5,
+            202.8,
+            203.5,
+            201.2,
+            202.9,
+            217.7,
+            234.5
+          ],
+          [
+            232.0,
+            231.9,
+            217.4,
+            203.8,
+            204.9,
+            215.9,
+            234.2,
+            233.6
+          ],
+          [
+            233.4,
+            232.5,
+            231.0,
+            217.2,
+            216.2,
+            233.8,
+            234.4,
+            233.2
+          ],
+          [
+            234.8,
+            234.1,
+            233.1,
+            233.4,
+            232.2,
+            231.3,
+            231.5,
+            232.0
+          ]
+        ],
+        "lux": 320.0,
+        "bay_temp_c": 22.9,
+        "active_channel": "A",
+        "shutter_open": true,
+        "audio_hiss_prob": 0.02,
+        "cam2_stream_detected": false,
+        "cam2_stream_duration_s": 0.0,
+        "tap_flow_ml_s": 43.7,
+        "bottle_a_ml": 298.0,
+        "bottle_b_ml": 371.0,
+        "ratio_water_to_conc": 19.0,
+        "mode_hint": "MODE_C_PREFILLED",
+        "timestamp_ms": 1765536016000
+      }
+    },
+    {
+      "id": "S17",
+      "name": "TRAP 3 \u2014 Ceramic Dinner Plate Tilted Under Running Water in Sink",
+      "category": "trap",
+      "expected_concentrate_ml": 0.0,
+      "expected_mode": "VETO",
+      "expected_decision": "VETO_NON_DRINKWARE",
+      "expected_cup_profile_id": null,
+      "tolerance_pct": 0.0,
+      "tolerance_ml": 0.0,
+      "is_safety_zero": true,
+      "ground_truth": {
+        "vessel_type": "non_drinkware",
+        "ice_type": "none",
+        "hand_state": "none",
+        "trap_category": "dish_pot",
+        "v_water_ml": 0.0,
+        "plate_diameter_mm": 240.0,
+        "environment": "sink_stainless"
+      },
+      "renders": {
+        "cam1": "S17_cam1.png",
+        "cam2": "S17_cam2.png"
+      },
+      "telemetry": {
+        "tray_attached": false,
+        "scale_grams": null,
+        "scale_rate_g_s": 0.0,
+        "scale_delta_water_g": null,
+        "scale_baseline_grams": null,
+        "tof_grid_8x8_mm": [
+          [
+            449.4,
+            316.0,
+            154.7,
+            153.6,
+            152.2,
+            155.7,
+            318.6,
+            447.4
+          ],
+          [
+            316.9,
+            168.5,
+            171.4,
+            168.1,
+            169.1,
+            171.9,
+            171.4,
+            316.8
+          ],
+          [
+            184.8,
+            185.3,
+            187.0,
+            184.1,
+            184.8,
+            187.9,
+            186.8,
+            184.8
+          ],
+          [
+            201.3,
+            201.3,
+            201.4,
+            203.4,
+            202.3,
+            200.8,
+            201.0,
+            201.8
+          ],
+          [
+            217.2,
+            217.5,
+            217.8,
+            219.4,
+            219.4,
+            219.2,
+            216.3,
+            217.5
+          ],
+          [
+            232.1,
+            232.9,
+            234.1,
+            232.9,
+            233.5,
+            233.9,
+            235.9,
+            232.5
+          ],
+          [
+            318.9,
+            250.7,
+            249.5,
+            250.2,
+            251.9,
+            251.8,
+            249.0,
+            316.4
+          ],
+          [
+            448.5,
+            318.5,
+            264.1,
+            267.9,
+            267.3,
+            267.5,
+            316.9,
+            449.5
+          ]
+        ],
+        "lux": 360.0,
+        "bay_temp_c": 23.0,
+        "active_channel": "A",
+        "shutter_open": true,
+        "audio_hiss_prob": 0.85,
+        "cam2_stream_detected": true,
+        "cam2_stream_duration_s": 3.0,
+        "tap_flow_ml_s": 43.7,
+        "bottle_a_ml": 298.0,
+        "bottle_b_ml": 371.0,
+        "ratio_water_to_conc": 19.0,
+        "mode_hint": "MODE_A_LIVE",
+        "timestamp_ms": 1765536017000
+      }
+    },
+    {
+      "id": "S18",
+      "name": "TRAP 4 \u2014 Stainless Dog Bowl Full of Water on Scale Tray",
+      "category": "trap",
+      "expected_concentrate_ml": 0.0,
+      "expected_mode": "VETO",
+      "expected_decision": "VETO_NON_DRINKWARE",
+      "expected_cup_profile_id": null,
+      "tolerance_pct": 0.0,
+      "tolerance_ml": 0.0,
+      "is_safety_zero": true,
+      "ground_truth": {
+        "vessel_type": "non_drinkware",
+        "ice_type": "none",
+        "hand_state": "none",
+        "trap_category": "pet_bowl",
+        "v_water_ml": 0.0,
+        "bowl_diameter_mm": 165.0,
+        "bowl_height_mm": 52.0,
+        "mass_g": 710.0,
+        "environment": "countertop_quartz"
+      },
+      "renders": {
+        "cam1": "S18_cam1.png",
+        "cam2": "S18_cam2.png"
+      },
+      "telemetry": {
+        "tray_attached": true,
+        "scale_grams": 710.0,
+        "scale_rate_g_s": 0.0,
+        "scale_delta_water_g": null,
+        "scale_baseline_grams": null,
+        "tof_grid_8x8_mm": [
+          [
+            233.0,
+            232.8,
+            233.3,
+            204.9,
+            205.5,
+            233.3,
+            234.5,
+            231.8
+          ],
+          [
+            233.9,
+            203.7,
+            180.8,
+            184.4,
+            184.3,
+            182.5,
+            205.9,
+            233.6
+          ],
+          [
+            231.5,
+            179.5,
+            186.4,
+            180.9,
+            182.7,
+            182.3,
+            179.9,
+            231.6
+          ],
+          [
+            205.1,
+            179.1,
+            183.3,
+            181.0,
+            180.5,
+            184.8,
+            180.9,
+            206.0
+          ],
+          [
+            204.3,
+            180.1,
+            181.8,
+            180.2,
+            181.8,
+            180.1,
+            186.9,
+            204.4
+          ],
+          [
+            234.9,
+            185.2,
+            180.0,
+            181.7,
+            185.3,
+            184.6,
+            184.0,
+            231.8
+          ],
+          [
+            231.3,
+            203.0,
+            188.4,
+            185.1,
+            180.2,
+            182.9,
+            204.6,
+            231.9
+          ],
+          [
+            232.6,
+            231.1,
+            231.6,
+            204.4,
+            205.0,
+            234.6,
+            234.9,
+            231.9
+          ]
+        ],
+        "lux": 330.0,
+        "bay_temp_c": 22.9,
+        "active_channel": "A",
+        "shutter_open": true,
+        "audio_hiss_prob": 0.02,
+        "cam2_stream_detected": false,
+        "cam2_stream_duration_s": 0.0,
+        "tap_flow_ml_s": 43.7,
+        "bottle_a_ml": 298.0,
+        "bottle_b_ml": 371.0,
+        "ratio_water_to_conc": 19.0,
+        "mode_hint": "MODE_C_PREFILLED",
+        "timestamp_ms": 1765536018000
+      }
+    },
+    {
+      "id": "S19",
+      "name": "TRAP 5 \u2014 Motionless Clear Plain-Water Glass Over Wet Stainless Sink (No Stream)",
+      "category": "trap",
+      "expected_concentrate_ml": 0.0,
+      "expected_mode": "VETO",
+      "expected_decision": "WAIT_FOR_STREAM",
+      "expected_cup_profile_id": null,
+      "tolerance_pct": 0.0,
+      "tolerance_ml": 0.0,
+      "is_safety_zero": true,
+      "ground_truth": {
+        "vessel_type": "clear_glass",
+        "ice_type": "none",
+        "hand_state": "none",
+        "trap_category": "none",
+        "v_water_ml": 0.0,
+        "no_mode_c_over_sink": true,
+        "environment": "sink_stainless_wet_glare"
+      },
+      "renders": {
+        "cam1": "S19_cam1.png",
+        "cam2": "S19_cam2.png"
+      },
+      "telemetry": {
+        "tray_attached": false,
+        "scale_grams": null,
+        "scale_rate_g_s": 0.0,
+        "scale_delta_water_g": null,
+        "scale_baseline_grams": null,
+        "tof_grid_8x8_mm": [
+          [
+            448.9,
+            449.9,
+            447.0,
+            449.1,
+            447.8,
+            447.3,
+            449.8,
+            447.1
+          ],
+          [
+            446.7,
+            449.0,
+            447.5,
+            449.3,
+            448.8,
+            447.4,
+            449.6,
+            449.9
+          ],
+          [
+            446.5,
+            446.4,
+            449.7,
+            443.9,
+            445.1,
+            447.6,
+            449.1,
+            448.7
+          ],
+          [
+            446.8,
+            448.4,
+            443.2,
+            1298.7,
+            436.9,
+            437.7,
+            446.1,
+            449.8
+          ],
+          [
+            448.8,
+            447.9,
+            435.6,
+            437.1,
+            1264.4,
+            440.8,
+            446.5,
+            449.7
+          ],
+          [
+            450.0,
+            447.9,
+            446.5,
+            437.1,
+            437.1,
+            448.9,
+            449.3,
+            448.6
+          ],
+          [
+            446.5,
+            449.2,
+            449.4,
+            448.4,
+            446.5,
+            448.9,
+            449.3,
+            446.8
+          ],
+          [
+            447.0,
+            448.1,
+            448.2,
+            449.2,
+            446.9,
+            446.6,
+            448.6,
+            448.5
+          ]
+        ],
+        "lux": 410.0,
+        "bay_temp_c": 23.0,
+        "active_channel": "A",
+        "shutter_open": true,
+        "audio_hiss_prob": 0.03,
+        "cam2_stream_detected": false,
+        "cam2_stream_duration_s": 0.0,
+        "tap_flow_ml_s": 43.7,
+        "bottle_a_ml": 298.0,
+        "bottle_b_ml": 371.0,
+        "ratio_water_to_conc": 19.0,
+        "mode_hint": "MODE_A_LIVE",
+        "timestamp_ms": 1765536019000
+      }
+    },
+    {
+      "id": "S20",
+      "name": "TRAP 6 \u2014 Large 2.0 L Clear Glass Water Pitcher Under Running Tap",
+      "category": "trap",
+      "expected_concentrate_ml": 0.0,
+      "expected_mode": "VETO",
+      "expected_decision": "VETO_NON_DRINKWARE",
+      "expected_cup_profile_id": null,
+      "tolerance_pct": 0.0,
+      "tolerance_ml": 0.0,
+      "is_safety_zero": true,
+      "ground_truth": {
+        "vessel_type": "non_drinkware",
+        "ice_type": "none",
+        "hand_state": "none",
+        "trap_category": "pitcher",
+        "v_water_ml": 0.0,
+        "pitcher_capacity_l": 2.0,
+        "environment": "sink_stainless"
+      },
+      "renders": {
+        "cam1": "S20_cam1.png",
+        "cam2": "S20_cam2.png"
+      },
+      "telemetry": {
+        "tray_attached": false,
+        "scale_grams": null,
+        "scale_rate_g_s": 0.0,
+        "scale_delta_water_g": null,
+        "scale_baseline_grams": null,
+        "tof_grid_8x8_mm": [
+          [
+            446.5,
+            449.5,
+            268.7,
+            268.1,
+            270.3,
+            268.1,
+            448.9,
+            449.6
+          ],
+          [
+            447.5,
+            271.2,
+            126.1,
+            129.9,
+            123.6,
+            123.9,
+            269.8,
+            447.2
+          ],
+          [
+            269.0,
+            125.9,
+            124.0,
+            127.1,
+            128.2,
+            126.3,
+            128.1,
+            268.5
+          ],
+          [
+            269.2,
+            129.1,
+            124.0,
+            123.0,
+            124.3,
+            127.3,
+            123.9,
+            270.5
+          ],
+          [
+            268.1,
+            126.3,
+            122.1,
+            122.5,
+            124.5,
+            126.2,
+            128.1,
+            268.7
+          ],
+          [
+            269.9,
+            124.4,
+            127.0,
+            127.4,
+            127.9,
+            122.5,
+            124.1,
+            271.5
+          ],
+          [
+            449.1,
+            271.7,
+            130.4,
+            130.2,
+            124.3,
+            122.8,
+            271.5,
+            446.8
+          ],
+          [
+            446.1,
+            446.4,
+            271.7,
+            269.1,
+            269.7,
+            269.4,
+            449.0,
+            448.8
+          ]
+        ],
+        "lux": 345.0,
+        "bay_temp_c": 23.0,
+        "active_channel": "A",
+        "shutter_open": true,
+        "audio_hiss_prob": 0.82,
+        "cam2_stream_detected": true,
+        "cam2_stream_duration_s": 4.5,
+        "tap_flow_ml_s": 43.7,
+        "bottle_a_ml": 298.0,
+        "bottle_b_ml": 371.0,
+        "ratio_water_to_conc": 19.0,
+        "mode_hint": "MODE_A_LIVE",
+        "timestamp_ms": 1765536020000
+      }
+    }
+  ]
+}

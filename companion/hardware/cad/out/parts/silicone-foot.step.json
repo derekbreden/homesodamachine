@@ -1,0 +1,30 @@
+{
+  "body_count": 1,
+  "bounds_mm": {
+    "max": [
+      8.0,
+      8.0,
+      5.0
+    ],
+    "min": [
+      -8.0,
+      -8.0,
+      0.0
+    ],
+    "size": [
+      16.0,
+      16.0,
+      5.0
+    ]
+  },
+  "estimated_solid_mass_g": 1.0,
+  "material": "Cast 40A Platinum Silicone (8× per machine: 4 body + 4 tray)",
+  "nominal_thickness_mm": 5.0,
+  "notes": "Ø16.0×5.0 mm puddle-clearing anti-slip feet (Z=0..5)",
+  "part": "silicone-foot",
+  "print_orientation": "Flat base down",
+  "process": "Multi-cavity cast 40A silicone mold",
+  "triangles": 512,
+  "volume_mm3": 907.77,
+  "watertight_checked": true
+}

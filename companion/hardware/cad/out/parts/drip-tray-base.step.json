@@ -1,0 +1,30 @@
+{
+  "body_count": 1,
+  "bounds_mm": {
+    "max": [
+      90.0,
+      3.6,
+      23.9
+    ],
+    "min": [
+      -90.0,
+      -172.0,
+      5.0
+    ],
+    "size": [
+      180.0,
+      175.6,
+      18.9
+    ]
+  },
+  "estimated_solid_mass_g": 297.6,
+  "material": "Polymaker Fiberon PET-GF15 Matte Black (M_PETGF_BLACK)",
+  "nominal_thickness_mm": 4.0,
+  "notes": "180×171.8 mm lower scale chassis Z=5..22.5, TAL220B fixed-end pad w/ flush M5 FHCS countersinks, overload stops, retained male pogo snout, matched 45° cones (0.18 mm clearance), top-loading magnet slots (1 shell!)",
+  "part": "drip-tray-base",
+  "print_orientation": "Floor-down (+Z up)",
+  "process": "FDM Bambu H2C (0.24 mm layers, 3 walls, 20% gyroid)",
+  "triangles": 8310,
+  "volume_mm3": 208078.73,
+  "watertight_checked": true
+}

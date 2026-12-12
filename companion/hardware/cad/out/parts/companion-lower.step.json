@@ -1,0 +1,30 @@
+{
+  "body_count": 1,
+  "bounds_mm": {
+    "max": [
+      90.0,
+      236.0,
+      141.8
+    ],
+    "min": [
+      -90.0,
+      0.0,
+      5.0
+    ],
+    "size": [
+      180.0,
+      236.0,
+      136.8
+    ]
+  },
+  "estimated_solid_mass_g": 2247.3,
+  "material": "Polymaker Fiberon PET-GF15 Matte Black (M_PETGF_BLACK)",
+  "nominal_thickness_mm": 9.0,
+  "notes": "164-flute lower chassis Z=5..136 w/ rising Z=136..141.8 inner rabbet tongue, light-tight continuous-clearance bay sills, underside-loading magnet slots, retained female pogo seat, decoupled 5-bolt ballast pilots, Hall wire bulkhead pass-throughs",
+  "part": "companion-lower",
+  "print_orientation": "Floor-down (+Z up)",
+  "process": "FDM Bambu H2C (0.4 mm TC nozzle, 0.24 mm layers, 2 walls, 15% gyroid, Support D Tree Slim)",
+  "triangles": 96616,
+  "volume_mm3": 1571520.85,
+  "watertight_checked": true
+}

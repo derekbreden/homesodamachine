@@ -1,0 +1,287 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="960" viewBox="0 0 1280 960" font-family='"Montserrat", "Avenir Next", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif' role="img" aria-labelledby="title desc">
+  <title id="title">Home Soda Machine Companion — Optical Baffle Privacy Ray-Cone Trigonometry</title>
+  <desc id="desc">True 1:1 isotropic millimeter side elevation showing Camera 1 (Z=272.0 mm, baffle alpha at least 30 degrees down, r0=471.1 mm) and Camera 2 (Z=267.4 mm, 360-degree lofted baffle alpha at least 25 degrees down, r0=573.4 mm at 25.0 degrees / 562.0 mm at 25.45-degree as-built rim) relative to the countertop (Z=0), sink bowl, 17-inch cabinet light rail (Z=432 mm), standing 5 foot 0 to 6 foot 0 adult eye lines (Z_eye at least 506 mm), and honest lower-cone sink-edge boundary.</desc>
+  <defs>
+    <clipPath id="plot-clip">
+      <rect x="104.0" y="116.0" width="588.0" height="672.0"/>
+    </clipPath>
+    <pattern id="wall-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#CBD6EA" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="orange-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#FF9152" stroke-opacity="0.35" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Studio paper backdrop -->
+  <rect width="1280" height="960" fill="#F2F5FA"/>
+
+  <!-- Editorial Big Blue header -->
+  <g transform="translate(36 22)">
+    <rect x="0" y="2" width="44" height="44" rx="10" fill="#1749D1"/>
+    <g transform="translate(4.5 6.5) scale(0.03418)">
+      <path fill="#DCE6FF" d="M184 736 H248 V448 A288 288 0 0 1 824 448 V512 H680 V448 A144 144 0 0 0 392 448 V736 H448 V848 H184 Z"/>
+      <circle fill="#FF9152" cx="752" cy="628" r="88"/>
+    </g>
+    <text x="58" y="21" fill="#10319C" font-size="20" font-weight="700" letter-spacing="-0.4">Optical Privacy Ray-Cone &amp; Baffle Geometry (True 1:1 Millimeter Scale)</text>
+    <text x="58" y="40" fill="#455B83" font-size="12.2" font-weight="500">Dual IMX708 Boom Baffles · Cam 1 (Z = 272.0 mm, α ≥ 30°) &amp; Cam 2 (Z = 267.4 mm, α ≥ 25°) · Honest Sink-Edge Boundary Disclosure</text>
+  </g>
+
+  <!-- Main White Editorial Figure Card (matching /why figure frame) -->
+  <rect x="36" y="80" width="1208" height="776" rx="8" fill="#FFFFFF" stroke="#C7D3E8" stroke-width="1.2"/>
+
+  <!-- ═══ LEFT: TRUE 1:1 MILLIMETER ELEVATION PLOT ═══ -->
+  <g>
+    <!-- Grid & axes -->
+    <line x1="104.0" y1="788.0" x2="692.0" y2="788.0" stroke="#DCE5F4" stroke-width="1.0"/>
+    <text x="94.0" y="792.0" text-anchor="end" fill="#526790" font-size="11" font-weight="600">-200</text>
+    <line x1="104.0" y1="668.0" x2="692.0" y2="668.0" stroke="#9EB3D6" stroke-width="1.4"/>
+    <text x="94.0" y="672.0" text-anchor="end" fill="#526790" font-size="11" font-weight="600">0 (Counter)</text>
+    <line x1="104.0" y1="548.0" x2="692.0" y2="548.0" stroke="#DCE5F4" stroke-width="1.0"/>
+    <text x="94.0" y="552.0" text-anchor="end" fill="#526790" font-size="11" font-weight="600">+200</text>
+    <line x1="104.0" y1="428.0" x2="692.0" y2="428.0" stroke="#DCE5F4" stroke-width="1.0"/>
+    <text x="94.0" y="432.0" text-anchor="end" fill="#526790" font-size="11" font-weight="600">+400</text>
+    <line x1="104.0" y1="308.0" x2="692.0" y2="308.0" stroke="#DCE5F4" stroke-width="1.0"/>
+    <text x="94.0" y="312.0" text-anchor="end" fill="#526790" font-size="11" font-weight="600">+600</text>
+    <line x1="104.0" y1="188.0" x2="692.0" y2="188.0" stroke="#DCE5F4" stroke-width="1.0"/>
+    <text x="94.0" y="192.0" text-anchor="end" fill="#526790" font-size="11" font-weight="600">+800</text>
+    <line x1="104.0" y1="116.0" x2="104.0" y2="788.0" stroke="#DCE5F4" stroke-width="1"/>
+    <line x1="104.0" y1="788.0" x2="104.0" y2="794.0" stroke="#9EB3D6" stroke-width="1.2"/>
+    <text x="104.0" y="809.0" text-anchor="middle" fill="#526790" font-size="11" font-weight="600">0 mm</text>
+    <line x1="224.0" y1="116.0" x2="224.0" y2="788.0" stroke="#DCE5F4" stroke-width="1"/>
+    <line x1="224.0" y1="788.0" x2="224.0" y2="794.0" stroke="#9EB3D6" stroke-width="1.2"/>
+    <text x="224.0" y="809.0" text-anchor="middle" fill="#526790" font-size="11" font-weight="600">200 mm</text>
+    <line x1="344.0" y1="116.0" x2="344.0" y2="788.0" stroke="#DCE5F4" stroke-width="1"/>
+    <line x1="344.0" y1="788.0" x2="344.0" y2="794.0" stroke="#9EB3D6" stroke-width="1.2"/>
+    <text x="344.0" y="809.0" text-anchor="middle" fill="#526790" font-size="11" font-weight="600">400 mm</text>
+    <line x1="464.0" y1="116.0" x2="464.0" y2="788.0" stroke="#DCE5F4" stroke-width="1"/>
+    <line x1="464.0" y1="788.0" x2="464.0" y2="794.0" stroke="#9EB3D6" stroke-width="1.2"/>
+    <text x="464.0" y="809.0" text-anchor="middle" fill="#526790" font-size="11" font-weight="600">600 mm</text>
+    <line x1="584.0" y1="116.0" x2="584.0" y2="788.0" stroke="#DCE5F4" stroke-width="1"/>
+    <line x1="584.0" y1="788.0" x2="584.0" y2="794.0" stroke="#9EB3D6" stroke-width="1.2"/>
+    <text x="584.0" y="809.0" text-anchor="middle" fill="#526790" font-size="11" font-weight="600">800 mm</text>
+    <line x1="104.0" y1="116.0" x2="104.0" y2="788.0" stroke="#9EB3D6" stroke-width="1.5"/>
+    <line x1="104.0" y1="788.0" x2="692.0" y2="788.0" stroke="#9EB3D6" stroke-width="1.5"/>
+
+    <!-- Axis titles (cleanly inside white card with generous padding) -->
+    <text x="54" y="452.0" transform="rotate(-90 54 452.0)" text-anchor="middle" fill="#455B83" font-size="11.5" font-weight="700">Elevation Z above kitchen counter (mm)</text>
+    <text x="398.0" y="832.0" text-anchor="middle" fill="#455B83" font-size="11.5" font-weight="700">Horizontal distance forward from backsplash wall (mm)</text>
+  </g>
+
+  <!-- Clipped Plot Geometry (1:1 isotropic scale S = 0.60 px/mm) -->
+  <g clip-path="url(#plot-clip)">
+    <!-- 1. Physically Excluded Zone above Z = +506 mm (standing adults' faces) -->
+    <rect x="104.0" y="116.0" width="588.0" height="248.4" fill="#E8EFFC" fill-opacity="0.72"/>
+    <line x1="287.0" y1="364.4" x2="692.0" y2="364.4" stroke="#1749D1" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <text x="293.0" y="356.4" fill="#10319C" font-size="10.1" font-weight="700">Physically excluded zone · Adult eye floor Z_eye ≥ +506 mm</text>
+
+    <!-- 5'4" to 6'0" eye-line band -->
+    <rect x="291.2" y="187.4" width="400.8" height="120.0" fill="#1749D1" fill-opacity="0.06"/>
+    <line x1="291.2" y1="187.4" x2="603.0" y2="187.4" stroke="#1749D1" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="291.2" y1="307.4" x2="594.0" y2="307.4" stroke="#1749D1" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="296.0" y="180.4" fill="#1749D1" font-size="10.5" font-weight="700">6&apos;0&quot; adult eye line (Z = +801 mm · 67.5&quot; from floor)</text>
+    <text x="296.0" y="300.4" fill="#1749D1" font-size="10.5" font-weight="700">5&apos;4&quot; adult eye line (Z = +601 mm · 59.6&quot; from floor)</text>
+
+    <!-- 2. Backsplash wall & Upper 18" Cabinet + 17" Light Rail -->
+    <rect x="93.2" y="116.0" width="10.8" height="672.0" fill="url(#wall-hatch)"/>
+    <rect x="104.0" y="116.0" width="183.0" height="277.8" fill="#E6ECF6" stroke="#9EB3D6" stroke-width="1.3"/>
+    <!-- 17" Under-cabinet light rail (Z = 432..457 mm) -->
+    <rect x="275.0" y="393.8" width="12.0" height="15.0" fill="#B9C8E4" stroke="#455B83" stroke-width="1.2"/>
+    <text x="192.8" y="243.2" text-anchor="middle" fill="#10319C" font-size="11.5" font-weight="700">Upper Kitchen Cabinet</text>
+    <text x="192.8" y="263.6" text-anchor="middle" fill="#455B83" font-size="10" font-weight="500">12&quot; deep · 18&quot; underside (Z=457)</text>
+    <!-- Light rail datum callout -->
+    <line x1="287.0" y1="408.8" x2="377.0" y2="408.8" stroke="#455B83" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="292.4" y="401.8" fill="#10319C" font-size="10.2" font-weight="700">17&quot; rail (Z = 432 mm)</text>
+
+    <!-- 3. Camera 2 Ray Cone (Oblique Air-Gap, Z=267.4, alpha>=25 deg) -->
+    <polygon points="195.2,507.6 539.2,668.0 422.0,668.0 422.0,773.0 241.9,773.0" fill="#6F86AE" fill-opacity="0.16"/>
+    <!-- Camera 1 Ray Cone (Overhead Bowl, Z=272.0, alpha>=30 deg) -->
+    <polygon points="227.6,504.8 510.3,668.0 422.0,668.0 422.0,773.0 170.0,773.0 170.0,668.0" fill="#1749D1" fill-opacity="0.17"/>
+
+    <!-- Honest lower-cone sink-edge boundary wedge (exact combined Cam 1 + Cam 2 envelope from X = 430 mm to Z = 0) -->
+    <polygon points="362.0,582.4 396.1,601.3 539.2,668.0 362.0,668.0" fill="url(#orange-hatch)" stroke="#FF9152" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+    <!-- Baffle upper cutoff rays (exact geometric slopes!) -->
+    <!-- Horizontal reference lines from both pupils -->
+    <line x1="227.6" y1="504.8" x2="314.6" y2="504.8" stroke="#1749D1" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="195.2" y1="507.6" x2="336.2" y2="507.6" stroke="#455B83" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="3 3"/>
+
+    <!-- Cam 2 upper baffle ray (alpha = 25.0 deg down) -->
+    <line x1="195.2" y1="507.6" x2="539.2" y2="668.0" stroke="#455B83" stroke-width="2.2" stroke-dasharray="7 4"/>
+    <!-- Cam 1 upper baffle ray (alpha = 30.0 deg down) -->
+    <line x1="227.6" y1="504.8" x2="510.3" y2="668.0" stroke="#1749D1" stroke-width="2.6"/>
+
+    <!-- Non-overlapping angle arcs (true geometric 30 deg & 25 deg) -->
+    <path d="M 271.6 504.8 A 44.0 44.0 0 0 1 265.7 526.8" fill="none" stroke="#1749D1" stroke-width="1.8"/>
+    <path d="M 307.2 507.6 A 112.0 112.0 0 0 1 296.7 554.9" fill="none" stroke="#455B83" stroke-width="1.6"/>
+    <!-- Cleanly separated angle labels in open white lane right of alpha2 arc (X > 339) -->
+    <text x="318.8" y="501.2" fill="#1749D1" font-size="10.5" font-weight="800">α₁ ≥ 30.0°</text>
+    <text x="318.8" y="518.0" fill="#455B83" font-size="10.2" font-weight="700">α₂ ≥ 25.0°</text>
+
+    <!-- 4. Kitchen Countertop Slab & Undermount Sink Bowl -->
+    <rect x="104.0" y="668.0" width="66.0" height="19.2" fill="#D6E0F0" stroke="#455B83" stroke-width="1.3"/>
+    <rect x="422.0" y="668.0" width="70.8" height="19.2" fill="#D6E0F0" stroke="#455B83" stroke-width="1.3"/>
+    <path d="M 170.0 668.0 L 170.0 763.4 Q 170.0 773.0 179.6 773.0 L 412.4 773.0 Q 422.0 773.0 422.0 763.4 L 422.0 668.0" fill="none" stroke="#455B83" stroke-width="2"/>
+    <text x="302.0" y="753.2" text-anchor="middle" fill="#455B83" font-size="10.8" font-weight="600">Kitchen Sink Bowl (Z &lt; 0 mm)</text>
+    <text x="457.4" y="699.2" text-anchor="middle" fill="#455B83" font-size="9.5" font-weight="600">Counter</text>
+    <text x="457.4" y="711.2" text-anchor="middle" fill="#455B83" font-size="9.5" font-weight="600">Edge (648)</text>
+
+    <!-- 5. Companion Main Body (projected on side wing) + Swiveled Gooseneck & Pint Glass -->
+    <rect x="107.0" y="512.0" width="141.6" height="153.0" rx="5" fill="#333336" fill-opacity="0.14" stroke="#333336" stroke-opacity="0.45" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <text x="141.2" y="598.4" text-anchor="middle" fill="#333336" fill-opacity="0.72" font-size="9.6" font-weight="700">Companion</text>
+    <text x="141.2" y="611.6" text-anchor="middle" fill="#333336" fill-opacity="0.72" font-size="8.8" font-weight="500">(on sink wing)</text>
+
+    <!-- Gooseneck Ø27 mm boom (crown Z=293.5, underside Z=266.5) -->
+    <rect x="178.4" y="491.9" width="70.8" height="16.2" rx="7" fill="#333336" stroke="#1C1E21" stroke-width="1.2"/>
+    <!-- Narrow fluid drop snout (Z_tip = 216 mm at X=224) -->
+    <rect x="234.2" y="507.8" width="8.4" height="30.6" rx="2" fill="#333336"/>
+    <!-- Physical Privacy Shutter Brand Orange flag indicator on canopy underside -->
+    <rect x="214.4" y="507.5" width="14.4" height="3.3" rx="1.5" fill="#FF9152"/>
+    <!-- Camera entrance pupils -->
+    <circle cx="227.6" cy="504.8" r="4.6" fill="#1749D1" stroke="#FFFFFF" stroke-width="1.7"/>
+    <circle cx="195.2" cy="507.6" r="4.6" fill="#455B83" stroke="#FFFFFF" stroke-width="1.7"/>
+
+    <!-- Pint Glass held over sink bowl (X=228, Z=-10..+140, diam 80 mm) -->
+    <path d="M 219.2 584.0 L 224.0 674.0 L 257.6 674.0 L 262.4 584.0 Z" fill="#DCE6FF" fill-opacity="0.48" stroke="#1749D1" stroke-width="1.6"/>
+    <line x1="238.4" y1="538.4" x2="242.0" y2="626.0" stroke="#FF9152" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="210.8" y="681.0" width="60.0" height="16.5" rx="4" fill="#FFFFFF" fill-opacity="0.90"/>
+    <text x="240.8" y="692.5" text-anchor="middle" fill="#10319C" font-size="9.4" font-weight="700">Pint Glass</text>
+
+    <!-- 6. Clean Standing Adult Profile at Sink Edge (front plane X=815 mm -> x_px=593, cleanly clear of r0 labels!) -->
+    <g fill="#1749D1" fill-opacity="0.11" stroke="#1749D1" stroke-opacity="0.52" stroke-width="1.5">
+      <!-- 6'0" head centered at X=885, Z=825 (eye Z=+801) -->
+      <ellipse cx="635.0" cy="174.8" rx="31.0" ry="40.0"/>
+      <!-- Clean neck, shoulders, and standing torso/legs -->
+      <path d="M 616.0 214.0 Q 596.0 250.0 593.0 340.0 L 593.0 788.0 L 679.0 788.0 L 679.0 270.0 Q 674.0 222.0 654.0 214.0 Z"/>
+    </g>
+    <!-- Vertical reference rail for standing adult eye heights (6'0", 5'4", 5th-% 5'0" floor) -->
+    <line x1="593.0" y1="187.4" x2="593.0" y2="364.4" stroke="#10319C" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="2 2"/>
+    <circle cx="603.0" cy="187.4" r="4.2" fill="#1749D1" stroke="#FFFFFF" stroke-width="1.6"/>
+    <circle cx="593.0" cy="307.4" r="4.2" fill="#10319C" stroke="#FFFFFF" stroke-width="1.6"/>
+    <circle cx="593.0" cy="364.4" r="3.6" fill="#1749D1" stroke="#FFFFFF" stroke-width="1.4"/>
+    <text x="636.0" y="420.8" text-anchor="middle" fill="#10319C" font-size="11" font-weight="700">Standing Adult</text>
+    <text x="636.0" y="435.2" text-anchor="middle" fill="#455B83" font-size="10" font-weight="600">(5&apos;0&quot;–6&apos;0&quot;)</text>
+
+    <!-- 7. Countertop intercept markers (r0) cleanly staggered LEFT of standing adult torso (X < 730 mm) -->
+    <circle cx="510.3" cy="668.0" r="4.2" fill="#1749D1" stroke="#FFFFFF" stroke-width="1.5"/>
+    <circle cx="539.2" cy="668.0" r="4.2" fill="#455B83" stroke="#FFFFFF" stroke-width="1.5"/>
+    <!-- Cam 1 Z=0 leader -->
+    <line x1="510.3" y1="673.0" x2="510.3" y2="736.0" stroke="#1749D1" stroke-width="1.1" stroke-dasharray="2 2"/>
+    <rect x="424.0" y="719.0" width="82.0" height="29.0" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#DCE5F4" stroke-width="0.9"/>
+    <text x="501.0" y="731.0" text-anchor="end" fill="#1749D1" font-size="9.6" font-weight="700">Cam 1 hits Z=0</text>
+    <text x="501.0" y="743.0" text-anchor="end" fill="#455B83" font-size="9.2" font-weight="600">r0 = 471.1 mm</text>
+    <!-- Cam 2 Z=0 leader (cleanly below Cam 1, zero overlap with standing adult or 800 mm line!) -->
+    <line x1="539.2" y1="673.0" x2="539.2" y2="768.0" stroke="#455B83" stroke-width="1.1" stroke-dasharray="2 2"/>
+    <rect x="433.0" y="753.0" width="102.0" height="29.0" rx="4" fill="#FFFFFF" fill-opacity="0.95" stroke="#DCE5F4" stroke-width="0.9"/>
+    <text x="530.0" y="765.0" text-anchor="end" fill="#455B83" font-size="9.6" font-weight="700">Cam 2 hits Z=0</text>
+    <text x="530.0" y="777.0" text-anchor="end" fill="#455B83" font-size="9.2" font-weight="600">r0 = 562–573 mm</text>
+
+    <!-- 8. Key vertical clearance dimension arrows (zero overlap!) -->
+    <!-- +138.5 mm clear directly at light-rail edge X=295 -->
+    <line x1="281.0" y1="491.9" x2="281.0" y2="408.8" stroke="#1749D1" stroke-width="1.4"/>
+    <line x1="277.4" y1="491.9" x2="284.6" y2="491.9" stroke="#1749D1" stroke-width="1.4"/>
+    <line x1="277.4" y1="408.8" x2="284.6" y2="408.8" stroke="#1749D1" stroke-width="1.4"/>
+    <text x="288.2" y="444.8" fill="#1749D1" font-size="10.2" font-weight="700">+138.5 mm clear</text>
+    <text x="288.2" y="458.0" fill="#455B83" font-size="9.4" font-weight="500">Crown Z = 293.5 mm</text>
+
+    <!-- >=234 mm dead-zone exclusion arrow at X=518 mm (cleanly right of light-rail text & left of adult!) -->
+    <line x1="414.8" y1="504.8" x2="414.8" y2="364.4" stroke="#10319C" stroke-width="1.5"/>
+    <line x1="410.6" y1="504.8" x2="419.0" y2="504.8" stroke="#10319C" stroke-width="1.5"/>
+    <line x1="410.6" y1="364.4" x2="419.0" y2="364.4" stroke="#10319C" stroke-width="1.5"/>
+    <text x="422.0" y="422.0" fill="#10319C" font-size="10.5" font-weight="800">≥ 234 mm vertical gap</text>
+    <text x="422.0" y="435.2" fill="#455B83" font-size="9.6" font-weight="600">Z_max = 272 mm anywhere</text>
+    <text x="422.0" y="447.2" fill="#455B83" font-size="9.2" font-weight="500">Zero upward rays anywhere</text>
+
+    <!-- Honest lower-cone boundary direct leader -->
+    <line x1="435.2" y1="628.0" x2="458.0" y2="564.0" stroke="#B84A11" stroke-width="1.4"/>
+    <circle cx="435.2" cy="628.0" r="3.8" fill="#FF9152" stroke="#B84A11" stroke-width="1.3"/>
+    <rect x="392.0" y="525.6" width="164" height="36" rx="5" fill="#FFF3EA" stroke="#FF9152" stroke-width="1.3"/>
+    <text x="474.0" y="540.6" text-anchor="middle" fill="#B84A11" font-size="9.8" font-weight="800">Honest Lower-Cone Rim</text>
+    <text x="474.0" y="554.6" text-anchor="middle" fill="#B84A11" font-size="8.9" font-weight="600">Sink lip to edge (Z ≤ 143 mm)</text>
+
+    <!-- Clean non-overlapping camera callouts vertically staggered below cabinet -->
+    <polyline points="195.2,503.4 156.8,462.8" fill="none" stroke="#455B83" stroke-width="1.2"/>
+    <text x="150.8" y="448.4" text-anchor="middle" fill="#455B83" font-size="9.8" font-weight="700">Cam 2 (Oblique)</text>
+    <text x="150.8" y="459.2" text-anchor="middle" fill="#455B83" font-size="9.0" font-weight="600">Z=267.4 · α≥25°</text>
+
+    <polyline points="227.6,499.8 227.6,435.2 216.8,430.4" fill="none" stroke="#1749D1" stroke-width="1.2"/>
+    <text x="216.8" y="413.6" text-anchor="middle" fill="#1749D1" font-size="9.8" font-weight="800">Cam 1 (Overhead)</text>
+    <text x="216.8" y="424.4" text-anchor="middle" fill="#1749D1" font-size="9.0" font-weight="600">Z=272 · α≥30°</text>
+  </g>
+
+  <!-- ═══ RIGHT COLUMN: STRUCTURED ENGINEERING CALLOUTS ═══ -->
+  <g transform="translate(744 106)">
+    <!-- Card 1: Camera Baffle Trigonometry -->
+    <rect x="0" y="0" width="474" height="240" rx="7" fill="#F2F5FA" stroke="#C7D3E8" stroke-width="1.1"/>
+    <rect x="0" y="0" width="474" height="32" rx="7" fill="#10319C"/>
+    <rect x="0" y="20" width="474" height="12" fill="#10319C"/>
+    <text x="16" y="21" fill="#FFFFFF" font-size="12" font-weight="700" letter-spacing="0.3">1. DUAL-IMX708 PHYSICAL BAFFLE TRIGONOMETRY</text>
+
+    <!-- Cam 1 row -->
+    <circle cx="22" cy="56" r="5" fill="#1749D1"/>
+    <text x="34" y="60" fill="#10319C" font-size="12" font-weight="700">Cam 1 — Overhead Bowl / Ice / Rim Canopy</text>
+    <text x="34" y="78" fill="#455B83" font-size="11" font-weight="500">Pupil: <tspan font-weight="700" fill="#10319C">Z = 272.0 mm</tspan> (18 mm aft of tip) · Pitch 14° fwd</text>
+    <text x="34" y="96" fill="#455B83" font-size="11" font-weight="500">Stepped baffle clips all rays below <tspan font-weight="700" fill="#1749D1">α₁ ≥ 30.0°</tspan></text>
+    <text x="34" y="114" fill="#455B83" font-size="11" font-weight="500">Countertop (Z = 0): <tspan font-family='"SF Mono", ui-monospace, Menlo, monospace' font-size="10.5" font-weight="700" fill="#10319C">r0 = 272 / tan(30°) = 471.1 mm</tspan></text>
+
+    <line x1="16" y1="130" x2="458" y2="130" stroke="#C7D3E8" stroke-width="1"/>
+
+    <!-- Cam 2 row -->
+    <circle cx="22" cy="152" r="5" fill="#455B83"/>
+    <text x="34" y="156" fill="#10319C" font-size="12" font-weight="700">Cam 2 — Oblique Air-Gap Stream &amp; Glass Pod</text>
+    <text x="34" y="174" fill="#455B83" font-size="11" font-weight="500">Pupil: <tspan font-weight="700" fill="#10319C">Z = 267.4 mm</tspan> (72 mm aft of tip) · Pitch 38° fwd</text>
+    <text x="34" y="192" fill="#455B83" font-size="11" font-weight="500">360° lofted baffle clips rays below <tspan font-weight="700" fill="#455B83">α₂ ≥ 25.0°</tspan> (25.45° rim)</text>
+    <text x="34" y="210" fill="#455B83" font-size="11" font-weight="500">Countertop (Z = 0): <tspan font-family='"SF Mono", ui-monospace, Menlo, monospace' font-size="10.2" font-weight="700" fill="#10319C">r0 = 573.4 mm</tspan> (25°) · <tspan font-weight="700" fill="#10319C">562.0 mm</tspan> (25.45°)</text>
+    <text x="34" y="229" fill="#1E7F54" font-size="10.8" font-weight="700">✓ 100% of drinkware targets ≥ 63.5 mm focus &amp; inside baffle</text>
+
+    <!-- Card 2: Standing Adult Exclusion Proof -->
+    <rect x="0" y="256" width="474" height="178" rx="7" fill="#E8EFFC" stroke="#B8CCF0" stroke-width="1.1"/>
+    <rect x="0" y="256" width="474" height="30" rx="7" fill="#1749D1"/>
+    <rect x="0" y="274" width="474" height="12" fill="#1749D1"/>
+    <text x="16" y="276" fill="#FFFFFF" font-size="11.6" font-weight="700" letter-spacing="0.2">2. STANDING ADULT FACE EXCLUSION (100% AT ANY DISTANCE)</text>
+    <text x="16" y="308" fill="#455B83" font-size="11.1" font-weight="500">• Both stepped PET-GF15 baffles point strictly downward: ray height</text>
+    <text x="26" y="325" fill="#455B83" font-size="11.1" font-weight="500">can never exceed <tspan font-weight="700" fill="#10319C">Z_max = +272 mm</tspan> above the countertop.</text>
+    <text x="16" y="348" fill="#455B83" font-size="11.1" font-weight="500">• Standing adults (5th-% floor <tspan font-weight="700" fill="#1749D1">Z_eye ≥ +506 mm</tspan>) sit at least</text>
+    <text x="26" y="365" fill="#455B83" font-size="11.1" font-weight="500"><tspan font-weight="700" fill="#10319C">+234 mm above</tspan> the hood, <tspan font-weight="700" fill="#10319C">+471 mm above</tspan> the cone at the</text>
+    <text x="26" y="382" fill="#455B83" font-size="11.1" font-weight="500">counter edge (X = 648 mm), and <tspan font-weight="700" fill="#10319C">+506+ mm</tspan> at the standing line.</text>
+    <text x="16" y="410" fill="#10319C" font-size="10.9" font-weight="700">• Clearance under 17&quot; light rail (Z = 432 mm): +138.5 mm above crown.</text>
+
+    <!-- Card 3: Honest Lower-Cone Boundary Disclosure -->
+    <rect x="0" y="450" width="474" height="202" rx="7" fill="#FFF3EA" stroke="#FF9152" stroke-width="1.4"/>
+    <rect x="0" y="450" width="474" height="30" rx="7" fill="#FF9152"/>
+    <rect x="0" y="468" width="474" height="12" fill="#FF9152"/>
+    <text x="16" y="470" fill="#10319C" font-size="11.6" font-weight="800" letter-spacing="0.2">3. HONEST LOWER-CONE SINK-EDGE BOUNDARY</text>
+    <text x="18" y="502" fill="#5A280A" font-size="11.2" font-weight="700">We never claim &quot;100% impossible to capture a face.&quot;</text>
+    <text x="18" y="523" fill="#5A280A" font-size="10.8" font-weight="500">Over the front sink lip to counter edge (X = 430–648 mm from wall,</text>
+    <text x="18" y="539" fill="#5A280A" font-size="10.8" font-weight="500">Z ≤ 143 mm tapering to Z = 35 mm; Z = 0 at r = 471–573 mm), views reach:</text>
+    <text x="26" y="563" fill="#5A280A" font-size="11.0" font-weight="600">– Hands gripping a glass &amp; cups held over the sink bowl</text>
+    <text x="26" y="582" fill="#5A280A" font-size="11.0" font-weight="600">– An adult leaning deeply forward over the sink basin</text>
+    <text x="26" y="601" fill="#5A280A" font-size="11.0" font-weight="600">– A young child on a kitchen step-stool right at the sink edge</text>
+    <text x="18" y="631" fill="#B84A11" font-size="10.8" font-weight="700">→ Close the Brand Orange physical shutter anytime to hard-kill 5V_CM4.</text>
+  </g>
+
+  <!-- ═══ BOTTOM TRIPLE-LOCK PRIVACY CONTROL STRIP (balanced 3-column grid) ═══ -->
+  <g transform="translate(36 870)">
+    <rect x="0" y="0" width="1208" height="68" rx="7" fill="#E8EFFC" stroke="#C7D3E8" stroke-width="1.2"/>
+
+    <!-- Lock 1 (x = 0 .. 400) -->
+    <rect x="16" y="14" width="12" height="40" rx="4" fill="#FF9152"/>
+    <text x="38" y="30" fill="#10319C" font-size="11.8" font-weight="700">Lock 1 · Physical Orange Shutter</text>
+    <text x="38" y="48" fill="#455B83" font-size="10.5" font-weight="500">Blocks lenses, exposes #FF9152 flag, cuts 5V_CM4 = 0 V</text>
+
+    <line x1="402" y1="12" x2="402" y2="56" stroke="#C7D3E8" stroke-width="1"/>
+
+    <!-- Lock 2 (x = 402 .. 806) -->
+    <circle cx="424" cy="34" r="7" fill="#D98A1A"/>
+    <text x="442" y="30" fill="#10319C" font-size="11.8" font-weight="700">Lock 2 · Unspoofable Amber CAM_EN LED</text>
+    <text x="442" y="48" fill="#455B83" font-size="10.5" font-weight="500">Hardwired to CAM0_EN OR CAM1_EN · OFF at idle</text>
+
+    <line x1="806" y1="12" x2="806" y2="56" stroke="#C7D3E8" stroke-width="1"/>
+
+    <!-- Lock 3 (x = 806 .. 1208) -->
+    <rect x="822" y="19" width="28" height="30" rx="6" fill="#1749D1"/>
+    <text x="836" y="39" text-anchor="middle" fill="#FFFFFF" font-size="10.8" font-weight="800">0 B</text>
+    <text x="860" y="30" fill="#10319C" font-size="11.8" font-weight="700">Lock 3 · Strict 0 B Cloud ZDR</text>
+    <text x="860" y="48" fill="#455B83" font-size="10.5" font-weight="500">Zero R2/S3 · Zero audio upload · Last 10 crops in local RAM</text>
+  </g>
+</svg>

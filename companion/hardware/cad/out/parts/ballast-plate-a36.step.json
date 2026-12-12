@@ -1,0 +1,30 @@
+{
+  "body_count": 1,
+  "bounds_mm": {
+    "max": [
+      81.0,
+      228.5,
+      9.76
+    ],
+    "min": [
+      -81.0,
+      16.5,
+      5.0
+    ],
+    "size": [
+      162.0,
+      212.0,
+      4.76
+    ]
+  },
+  "estimated_solid_mass_g": 1274.3,
+  "material": "A36 Hot-Rolled Steel (3/16\" / 4.76 mm sheet, black powder-coat)",
+  "nominal_thickness_mm": 4.76,
+  "notes": "162×212×4.76 mm concealed steel base ballast (~1.28 kg) w/ 5× CNC countersunk M5 FHCS bores ≥23 mm clear of all 4 silicone feet",
+  "part": "ballast-plate-a36",
+  "print_orientation": "Flat sheet XY",
+  "process": "SendCutSend laser cut + CNC 90° countersink (5× M5 FHCS) + matte black powder coat (DXF + STEP exported)",
+  "triangles": 5232,
+  "volume_mm3": 162329.26,
+  "watertight_checked": true
+}

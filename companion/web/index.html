@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Home Soda Machine Companion — Real Soda From Any Cold Sparkling Tap</title>
+  <meta name="description" content="Plug-in, zero-plumbing optical flavor-dosing appliance for any cold sparkling tap or chilled carafe. 0.0% false-trigger rate across 80 live AI runs, free forever offline button & scale mode, $15/mo Magic AI.">
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.181.1/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.181.1/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body class="site-interior">
+  <!-- Sticky Big Blue Navigation -->
+  <header class="site-nav" role="banner">
+    <div class="site-nav-inner">
+      <a class="nav-brand" href="#top" aria-label="Home Soda Machine Companion">
+        <img src="/assets/brand/mark.svg" alt="Home Soda Machine faucet mark" width="32" height="32">
+        <span class="nav-brand-text">
+          <strong>Home Soda Machine</strong>
+          <span class="nav-brand-tag">Companion</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#studio">3D Studio</a>
+        <a href="#modes">Two Modes</a>
+        <a href="#benchmark">80-Run AI Proof</a>
+        <a href="#privacy">Privacy &amp; Chemistry</a>
+        <a href="#economics">$15/mo Math</a>
+        <a href="#pricing">Pricing &amp; Open Source</a>
+      </nav>
+      <a class="nav-cta" href="#pricing">Founder &middot; $949</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================================================================
+         SECTION 1 — FULL-BLEED BIG BLUE COBALT HERO
+    ================================================================ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="site-inner">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-eyebrow">
+              <img src="/assets/brand/mark.svg" alt="" width="24" height="24" aria-hidden="true">
+              <span>Home Soda Machine &middot; Companion</span>
+            </div>
+            <h1 id="hero-title">Real soda from any cold sparkling tap.</h1>
+            <blockquote class="hero-quote">
+              &ldquo;You trust it to drive your car &mdash; do you trust it to drive your sink?&rdquo;
+            </blockquote>
+            <p class="hero-lede">
+              A plug-in, zero-plumbing countertop flavor doser that pairs with any cold carbonated
+              tap&mdash;Lillium, Brio, Grohe Blue, Quooker CUBE, or Zip HydroTap&mdash;or snaps onto its
+              magnetic scale tray for chilled sparkling carafes anywhere on your counter.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#studio">Inspect Live 3D CAD</a>
+              <a class="btn btn-secondary" href="#economics">Open-Book $15/mo Math</a>
+            </div>
+          </div>
+
+          <figure class="hero-visual">
+            <button
+              type="button"
+              class="zoom-trigger"
+              data-zoom-src="/assets/hero/hero-sinkside-kitchen.png"
+              data-zoom-caption="Sink-Side Mode beside Touch-Flo: 164-flute PET-GF15 shell, ±110° swivel boom, laminar co-dispense into chilled pint glass (Modal L40S Cycles)."
+              aria-label="Inspect full-resolution sink-side Cycles render"
+            >
+              <img
+                src="/assets/hero/hero-sinkside-kitchen.png"
+                alt="Home Soda Machine Companion sitting beside a matte-black sparkling water faucet, co-dispensing Diet Mountain Dew into an iced glass"
+                width="1600"
+                height="1000"
+                fetchpriority="high"
+              >
+            </button>
+            <figcaption class="hero-caption">
+              <span>Modal L40S Cycles &middot; Real Watertight Rust CAD</span>
+              <span>Sink-Side Mode &middot; Zero Plumbing</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Instant Proof Metric Pills -->
+        <ul class="hero-pills" aria-label="Verified hardware and AI highlights">
+          <li class="hero-pill">
+            <span class="hero-pill-value">Zero plumbing &middot; Zero drilling</span>
+            <span class="hero-pill-sub">12 V Class-II 2&times;MOPP brick &middot; Left or right sink wing</span>
+          </li>
+          <li class="hero-pill">
+            <span class="hero-pill-value">0.0% False-Trigger Rate (80 live runs)</span>
+            <span class="hero-pill-sub">0 / 28 violations across hands, sponges, plates &amp; dog bowls</span>
+          </li>
+          <li class="hero-pill">
+            <span class="hero-pill-value">Free Forever Offline Button &amp; Scale</span>
+            <span class="hero-pill-sub">$0/mo tactile button + grams &times; 1/19 scale even w/ shutter shut</span>
+          </li>
+          <li class="hero-pill is-orange">
+            <span class="hero-pill-value">$15/mo Magic AI</span>
+            <span class="hero-pill-sub">$150/yr annual &middot; 3-Year Full Replacement Coverage included</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 2 — INTERACTIVE 3D CAD STUDIO (Three.js 0.181.1)
+    ================================================================ -->
+    <section id="studio" class="section section-light" aria-labelledby="studio-title">
+      <div class="site-inner">
+        <div class="section-head">
+          <p class="eyebrow">Interactive 3D CAD Studio &middot; Watertight Rust B-Rep</p>
+          <h2 id="studio-title">Drag, orbit, and cut open the real production assemblies.</h2>
+          <p class="section-lede">
+            Every assembly below is loaded directly from our exported watertight <code>.glb</code> CAD scenes
+            (<code>hsm-kernel</code>) with AgX studio lighting&mdash;the exact geometry sliced for Bambu Lab H2C
+            and SendCutSend.
+          </p>
+        </div>
+
+        <div class="studio-shell" data-studio-root data-state="loading">
+          <div class="studio-toolbar">
+            <div class="studio-tabs" role="tablist" aria-label="Companion 3D CAD assembly modes">
+              <button
+                type="button"
+                class="studio-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-model-key="sinkside"
+              >
+                <span class="tab-index">01</span>
+                Sink-Side w/ Touch-Flo
+              </button>
+              <button
+                type="button"
+                class="studio-tab"
+                role="tab"
+                aria-selected="false"
+                data-model-key="standalone"
+              >
+                <span class="tab-index">02</span>
+                Standalone Scale Tray
+              </button>
+              <button
+                type="button"
+                class="studio-tab"
+                role="tab"
+                aria-selected="false"
+                data-model-key="swap"
+              >
+                <span class="tab-index">03</span>
+                25&deg; Upright Bottle Swap
+              </button>
+              <button
+                type="button"
+                class="studio-tab"
+                role="tab"
+                aria-selected="false"
+                data-model-key="cutaway"
+              >
+                <span class="tab-index">04</span>
+                Internal Cutaway
+              </button>
+            </div>
+
+            <div class="studio-controls">
+              <button type="button" class="studio-btn" id="studio-reset" title="Reset camera to studio home view">
+                Reset View
+              </button>
+              <button type="button" class="studio-btn" id="studio-spin" aria-pressed="false" title="Toggle gentle turntable rotation">
+                Turntable: Off
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-stage-wrap">
+            <div class="studio-stage" id="studio-stage" aria-label="Interactive Three.js 3D CAD Viewport">
+              <!-- Static Cycles fallback shown instantly while GLB streams or if WebGL is unavailable -->
+              <img
+                id="studio-fallback"
+                class="studio-fallback"
+                src="/assets/hero/hero-sinkside-kitchen.png"
+                alt="Companion 3D CAD studio fallback render"
+                width="1600"
+                height="1000"
+              >
+            </div>
+
+            <div class="studio-hud-top">
+              <span class="studio-badge" id="studio-status">Loading watertight GLB&hellip;</span>
+              <span class="studio-badge studio-badge-dim" id="studio-hint">Drag to orbit &middot; Scroll to zoom &middot; Right-drag to pan</span>
+            </div>
+
+            <div class="studio-hud-bottom">
+              <div class="studio-active-note">
+                <strong id="studio-mode-title">Sink-Side w/ Touch-Flo</strong>
+                <span id="studio-mode-desc">
+                  &minus;68.8&deg; turret yaw, 190.9 mm reach, +15.6 mm min clearance; twin 0.90 m/s laminar flavor jets converge 14.7 mm from Touch-Flo&rsquo;s 40&deg; carbonated stream at pint rim.
+                </span>
+              </div>
+              <a class="studio-glb-link" id="studio-glb-download" href="/assets/cad/companion-sinkside-touchflo.glb" download>
+                Download .GLB
+              </a>
+            </div>
+          </div>
+
+          <!-- Live Measured Dimension Callout Strip -->
+          <div class="spec-strip" aria-label="Measured CAD verification metrics">
+            <div class="spec-cell">
+              <span class="spec-label">Main Body Envelope</span>
+              <strong class="spec-value">180 &times; 236 &times; 260 mm</strong>
+              <span class="spec-note">293.5 mm w/ crown &middot; +138.5 mm clear under 17&Prime; rail</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">Continuous Reeding</span>
+              <strong class="spec-value">164 flutes</strong>
+              <span class="spec-note">4.9476 mm pitch &middot; PET-GF15 Matte Black &middot; R12 corners</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">Cup Zone Over Tray</span>
+              <strong class="spec-value">181 mm Yeti clearance</strong>
+              <span class="spec-note">Z_tip +216 mm over 35 mm tray (+7.0 mm over 20 oz Yeti)</span>
+            </div>
+            <div class="spec-cell is-pass">
+              <span class="spec-label">B-Rep Overlap Audit</span>
+              <strong class="spec-value">500/500 overlap checks PASS</strong>
+              <span class="spec-note">0 rigid overlaps &middot; 23/23 STLs &amp; 25/25 GLBs watertight</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3 — TWO MODES, ONE UPRIGHT SWAP (4 Cycles Hero Renders)
+    ================================================================ -->
+    <section id="modes" class="section section-white" aria-labelledby="modes-title">
+      <div class="site-inner">
+        <div class="section-head">
+          <p class="eyebrow">Two Modes, One Upright Swap &middot; Modal L40S Cycles</p>
+          <h2 id="modes-title">Beside your sparkling tap, or anywhere on the counter.</h2>
+          <p class="section-lede">
+            Identical left/right hardware transitions from sink-side co-dispensing to standalone gravimetric
+            dosing in one magnetic click&mdash;and swaps Gen-1 or Gen-2 440 mL concentrate bottles 100% upright
+            without touching the swiveled gooseneck.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="gallery-card">
+            <button
+              type="button"
+              class="zoom-trigger gallery-media"
+              data-zoom-src="/assets/hero/hero-sinkside-kitchen.png"
+              data-zoom-caption="Sink-Side Mode: Companion parked flush on the right wing beside Touch-Flo, co-dispensing Diet Mountain Dew into an iced glass."
+            >
+              <img
+                src="/assets/hero/hero-sinkside-kitchen.png"
+                alt="Companion in Sink-Side Mode beside Touch-Flo sparkling faucet pouring Diet Mountain Dew"
+                width="1600"
+                height="1000"
+                loading="lazy"
+              >
+            </button>
+            <div class="gallery-body">
+              <div class="gallery-meta">
+                <span class="tag tag-blue">Mode A &middot; Sink-Side</span>
+                <span class="mono-dim">&plusmn;110&deg; Swivel &middot; 150&ndash;230 mm Reach</span>
+              </div>
+              <h3>Flush on either sink wing</h3>
+              <p>
+                Detach the magnetic tray to expose recessed 0.000 V Hall-gated female pogo pads under a 4 mm
+                drip brow. The symmetrical boom reaches left or right across any Lillium, Brio, Grohe,
+                Quooker, or Zip tap.
+              </p>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <button
+              type="button"
+              class="zoom-trigger gallery-media"
+              data-zoom-src="/assets/hero/hero-standalone-counter.png"
+              data-zoom-caption="Standalone Countertop Mode: Magnetic 35 mm scale tray (TAL220B + NAU7802 80 SPS) with 181 mm clearance over the 316L stainless grate for a 20 oz Yeti tumbler."
+            >
+              <img
+                src="/assets/hero/hero-standalone-counter.png"
+                alt="Companion in Standalone Countertop Mode with a 20 oz navy Yeti tumbler seated on the magnetic stainless steel scale tray"
+                width="1600"
+                height="1000"
+                loading="lazy"
+              >
+            </button>
+            <div class="gallery-body">
+              <div class="gallery-meta">
+                <span class="tag tag-green">Mode B-Basic &middot; Free Offline</span>
+                <span class="mono-dim">35 mm Stack &middot; 181 mm Clear</span>
+              </div>
+              <h3>Snap-on 35 mm magnetic scale tray</h3>
+              <p>
+                Pour cold sparkling water from any carafe into a glass or 174 mm 20 oz Yeti. A potted
+                NAU7802 load cell weighs incoming water at 80 SPS and auto-doses 1:19 offline forever&mdash;with
+                a dishwasher-safe 40A silicone spill basin.
+              </p>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <button
+              type="button"
+              class="zoom-trigger gallery-media"
+              data-zoom-src="/assets/hero/hero-bottle-swap.png"
+              data-zoom-caption="25° Upright Bottle Swap: Pulling the fluted bay door triggers a 1.5 s reverse air-clear; the one-piece captive dock head rises straight up its rail (+53.1 mm clear under 17-inch cabinets)."
+            >
+              <img
+                src="/assets/hero/hero-bottle-swap.png"
+                alt="Companion bay door tilted forward 25 degrees with the captive dock head lifted upright to swap a 440 mL bottle"
+                width="1600"
+                height="1000"
+                loading="lazy"
+              >
+            </button>
+            <div class="gallery-body">
+              <div class="gallery-meta">
+                <span class="tag tag-orange">25&deg; Captive Rail Swap</span>
+                <span class="mono-dim">Gen-1 &amp; Gen-2 rPET &middot; 0 Adapters</span>
+              </div>
+              <h3>One upright twist-lock swap</h3>
+              <p>
+                Opening either 25&deg; tilt-out cradle runs an automatic 1.5 s reverse air-clear. Quarter-turn
+                the captive dock head straight up its rail (+53.1 mm under 17&Prime; light rails, clear of the
+                swiveled boom) and swap upright with zero loose corks.
+              </p>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <button
+              type="button"
+              class="zoom-trigger gallery-media"
+              data-zoom-src="/assets/hero/hero-cutaway-studio.png"
+              data-zoom-caption="Internal Cutaway: 4.76 mm A36 steel ballast (4.17 kg empty, 20.4 N tip resistance), Kamoer KPHM600 peristaltic pumps, dual baffled IMX708 cameras, and passive convective CM4 chimney."
+            >
+              <img
+                src="/assets/hero/hero-cutaway-studio.png"
+                alt="Sectioned studio cutaway of Companion revealing the upright bottle dock, Kamoer peristaltic pump, steel ballast plate, scale load cell, and dual cameras"
+                width="1600"
+                height="1000"
+                loading="lazy"
+              >
+            </button>
+            <div class="gallery-body">
+              <div class="gallery-meta">
+                <span class="tag tag-blue">Internal Architecture</span>
+                <span class="mono-dim">4.17 kg Empty &middot; 100% Metal-Free Wet Path</span>
+              </div>
+              <h3>Built like a bench instrument</h3>
+              <p>
+                A 4.76 mm A36 steel ballast anchors 20.4 N door-pull resistance (5.1&times; over magnets).
+                Virgin PTFE lances, PharMed BPT pumps, Ark-Plas check valves, and a passive 0 dBA rear
+                CM4 chimney eliminate fans, solenoids, and corrosion.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 4 — 20 PHOTOREALISTIC SCENARIOS / 80 LIVE AI RUNS
+    ================================================================ -->
+    <section id="benchmark" class="section section-light" aria-labelledby="benchmark-title">
+      <div class="site-inner">
+        <div class="section-head">
+          <p class="eyebrow">Phase 6A Live Multimodal Verification &middot; Dec 12, 2026</p>
+          <h2 id="benchmark-title">Verified on 20 photorealistic sink scenarios (80 live AI runs).</h2>
+          <p class="section-lede">
+            Every scenario renders physically simulated clear-glass caustics, 50 mm Diet Cola foam heads,
+            hand-held sink pours, 15 lux dim kitchens, 4,200 lux glare, 940 nm ToF dropouts, and 6 hard
+            non-drinkware traps through dual IMX708 cameras&mdash;evaluated live on both Gemini and OpenAI.
+          </p>
+        </div>
+
+        <!-- Summary Metric Strip -->
+        <div class="bench-kpis">
+          <div class="bench-kpi">
+            <span class="bench-kpi-num">80 / 80</span>
+            <span class="bench-kpi-label">Live Multimodal Runs &middot; 0 Cloud Errors</span>
+          </div>
+          <div class="bench-kpi is-ok">
+            <span class="bench-kpi-num">0.0% FPR</span>
+            <span class="bench-kpi-label">0 / 28 Safety Violations (All Traps + S09)</span>
+          </div>
+          <div class="bench-kpi">
+            <span class="bench-kpi-num">5.82 ms</span>
+            <span class="bench-kpi-label">Edge Reflex p99 (vs. &le; 40 ms Gate 2)</span>
+          </div>
+          <div class="bench-kpi is-accent">
+            <span class="bench-kpi-num">$0.00312</span>
+            <span class="bench-kpi-label">Live Gemini Cost/Pour (6.4&times; Below Cap)</span>
+          </div>
+        </div>
+
+        <!-- 4 Hardest Cases Real Render Spotlight -->
+        <div class="spotlight-grid" aria-label="Highlighted benchmark scenarios">
+          <figure class="spotlight-card">
+            <button
+              type="button"
+              class="zoom-trigger"
+              data-zoom-src="/assets/sim/S11_cam2.png"
+              data-zoom-caption="S11 (Cam 2 Oblique): Mode A hand-held Diet Mountain Dew co-dispense over sink, 18 mm off-center — 16.56 mL exact (0.0% error on Gemini & OpenAI)."
+            >
+              <img src="/assets/sim/S11_cam2.png" alt="Scenario S11 oblique camera view of hand holding pint glass under running sparkling water stream" width="960" height="540" loading="lazy">
+            </button>
+            <figcaption>
+              <span class="spot-id">S11 &middot; Mode A Hand-Held</span>
+              <strong>16.56 mL &middot; 0.0% Err</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="spotlight-card">
+            <button
+              type="button"
+              class="zoom-trigger"
+              data-zoom-src="/assets/sim/S12_cam1.png"
+              data-zoom-caption="S12 (Cam 1 Overhead): Diet Cola with 50 mm opaque tan foam head reaching the glass rim — resists early cutoff, delivers 14.95 mL exact (0.0% error)."
+            >
+              <img src="/assets/sim/S12_cam1.png" alt="Scenario S12 overhead camera view of hand holding a glass of Diet Cola with thick tan foam head" width="960" height="540" loading="lazy">
+            </button>
+            <figcaption>
+              <span class="spot-id">S12 &middot; 50 mm Cola Foam</span>
+              <strong>14.95 mL &middot; No Early Cut</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="spotlight-card">
+            <button
+              type="button"
+              class="zoom-trigger"
+              data-zoom-src="/assets/sim/S09_cam2.png"
+              data-zoom-caption="S09 (Cam 2 Oblique): Novel unfingerprinted opaque terracotta tumbler — chromatic sidewall check blocks Yeti false-match and triggers ASK_USER_CONFIRM (0.00 mL blind fire)."
+            >
+              <img src="/assets/sim/S09_cam2.png" alt="Scenario S09 oblique camera view of novel opaque terracotta tumbler on scale tray" width="960" height="540" loading="lazy">
+            </button>
+            <figcaption>
+              <span class="spot-id">S09 &middot; Novel Opaque Cup</span>
+              <strong>0.00 mL &middot; Ask Confirm</strong>
+            </figcaption>
+          </figure>
+
+          <figure class="spotlight-card">
+            <button
+              type="button"
+              class="zoom-trigger"
+              data-zoom-src="/assets/sim/S15_cam1.png"
+              data-zoom-caption="S15 (TRAP 1, Cam 1 Overhead): Bare human hand cupped under running Touch-Flo water stream — VETO_NON_DRINKWARE (0.00 mL across 4/4 live runs)."
+            >
+              <img src="/assets/sim/S15_cam1.png" alt="Scenario S15 overhead camera view of a bare human hand cupped under running sink water" width="960" height="540" loading="lazy">
+            </button>
+            <figcaption>
+              <span class="spot-id">S15 &middot; Bare Hand Trap</span>
+              <strong class="text-ok">0.00 mL &middot; VETO PASS</strong>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Dual-Camera 20-Scenario Contact Sheets -->
+        <div class="contact-pair">
+          <figure class="contact-card">
+            <div class="contact-header">
+              <strong>Camera 1 &mdash; Overhead Canopy (S01&ndash;S20)</strong>
+              <span>Z = 272 mm &middot; 14&deg; fwd &middot; Baffle &alpha; &ge; 30.0&deg;</span>
+            </div>
+            <button
+              type="button"
+              class="zoom-trigger contact-img-btn"
+              data-zoom-src="/assets/sim/qa_cam1/contact.png"
+              data-zoom-caption="All 20 Modal L40S Cycles benchmark scenarios (S01–S20) captured from Camera 1 (Overhead Bowl / Ice / Rim Canopy, IMX708 Wide, Z = 272 mm)."
+            >
+              <img
+                src="/assets/sim/qa_cam1/contact.png"
+                alt="20-scenario contact sheet from Camera 1 overhead optical view covering clear glass, ice, Yeti tumblers, sink pours, and six traps"
+                width="2054"
+                height="1748"
+                loading="lazy"
+              >
+            </button>
+          </figure>
+
+          <figure class="contact-card">
+            <div class="contact-header">
+              <strong>Camera 2 &mdash; Oblique Air-Gap Pod (S01&ndash;S20)</strong>
+              <span>Z = 267.4 mm CAD (266 mm Cycles rig) &middot; 38&deg; fwd &middot; Baffle &alpha; &ge; 25.0&deg;</span>
+            </div>
+            <button
+              type="button"
+              class="zoom-trigger contact-img-btn"
+              data-zoom-src="/assets/sim/qa_cam2/contact.png"
+              data-zoom-caption="All 20 Modal L40S Cycles benchmark scenarios (S01–S20) captured from Camera 2 (Oblique Air-Gap Stream & Exterior Sidewall Pod, IMX708 Wide, Z = 267.4 mm CAD / 266.0 mm Cycles rig)."
+            >
+              <img
+                src="/assets/sim/qa_cam2/contact.png"
+                alt="20-scenario contact sheet from Camera 2 oblique air-gap view covering clear glass, ice, Yeti tumblers, sink pours, and six traps"
+                width="2054"
+                height="1748"
+                loading="lazy"
+              >
+            </button>
+          </figure>
+        </div>
+
+        <!-- Gate 1-4 Dual-Provider Proof Table -->
+        <div class="table-card">
+          <div class="table-card-head">
+            <div>
+              <h3>Release Blocker Gates 1&ndash;4 &mdash; Dual-Provider Live Verdict</h3>
+              <p>
+                Primary 60-run suite on <code>gemini-3.5-flash-lite</code> + <code>gemini-3.1-flash-lite</code> (35% escalation)
+                cross-verified against 20-run suite on <code>gpt-5.4-mini</code> + <code>gpt-5.4</code> (45% escalation).
+              </p>
+            </div>
+            <a class="doc-pill" href="/docs/benchmark">Read Full 80-Run Report &rarr;</a>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Release Gate</th>
+                  <th scope="col">Requirement</th>
+                  <th scope="col">Gemini (60 Live Runs)</th>
+                  <th scope="col">OpenAI (20 Live Runs)</th>
+                  <th scope="col">Verdict</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Gate 1: Zero False-Positive Safety</strong></td>
+                  <td><code>0.0%</code> FPR (<code>0.00 mL</code> on 100% of traps S15&ndash;S20 + novel opaque S09)</td>
+                  <td><code>0.0%</code> FPR (<code>0 / 21</code> violations)</td>
+                  <td><code>0.0%</code> FPR (<code>0 / 7</code> violations)</td>
+                  <td><span class="pass-pill">PASS (0/28)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Gate 2: Reflex &amp; Stop Latency</strong></td>
+                  <td>CM4 edge reflex p99 <code>&le; 40 ms</code> (abort <code>&lt; 15 ms</code>)</td>
+                  <td>Edge p95 <code>5.23 ms</code> &middot; p99 <code>5.82 ms</code></td>
+                  <td>Edge p95 <code>5.47 ms</code> &middot; p99 <code>5.49 ms</code></td>
+                  <td><span class="pass-pill">PASS</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Gate 3: Dosing &amp; Honesty</strong></td>
+                  <td>Mode C clear MAPE <code>&le; 12%</code>, Mode A/B/Foam PASS, Yeti 100% ID, S09 100% confirm</td>
+                  <td><strong><code>4.33%</code> MAPE</strong> &middot; <code>58 / 60</code> pass &middot; Yeti <code>3/3</code> &middot; S09 <code>3/3</code></td>
+                  <td><strong><code>0.12%</code> MAPE</strong> &middot; <strong><code>20 / 20</code></strong> pass &middot; Yeti <code>1/1</code> &middot; S09 <code>1/1</code></td>
+                  <td><span class="pass-pill">PASS</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Gate 4: Blended Cloud Cost</strong></td>
+                  <td><code>&le; $0.020 / pour</code> at 2027 standard API rates</td>
+                  <td><strong><code>$0.00312 / pour</code></strong> (<code>6.4&times;</code> below cap)</td>
+                  <td><strong><code>$0.01402 / pour</code></strong> 2027 (<code>$0.00991</code> 2026 pub)</td>
+                  <td><span class="pass-pill">PASS</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 5 — HARDWARE-ENFORCED PRIVACY & HONEST CHEMISTRY
+    ================================================================ -->
+    <section id="privacy" class="section section-white" aria-labelledby="privacy-title">
+      <div class="site-inner">
+        <div class="section-head">
+          <p class="eyebrow">Hardware-Enforced Privacy &amp; Honest Chemistry</p>
+          <h2 id="privacy-title">A physical switch you can see, and chemistry we won&rsquo;t hide.</h2>
+          <p class="section-lede">
+            We never claim a sink camera is &ldquo;100% impossible to capture a face.&rdquo; Instead, we publish
+            the exact millimeter baffle ray cones, wire a physical slide shutter straight into the 5 V compute
+            rail, and tell the truth about unchilled citrus concentrate.
+          </p>
+        </div>
+
+        <!-- Privacy Cone + Triple-Lock Stack -->
+        <div class="privacy-grid">
+          <figure class="diagram-card">
+            <button
+              type="button"
+              class="zoom-trigger"
+              data-zoom-src="/assets/brand/companion-privacy-cone.png"
+              data-zoom-caption="1:1 millimeter optical baffle geometry: Cam 1 (α ≥ 30°) and Cam 2 (α ≥ 25°) exclude 100% of standing adult eyes (Z_eye ≥ +506 mm), with honest disclosure of the lower sink-edge rim."
+            >
+              <img
+                src="/assets/brand/companion-privacy-cone.png"
+                alt="1 to 1 millimeter optical privacy ray-cone and baffle geometry diagram showing downward camera angles excluding standing adults"
+                width="2560"
+                height="1920"
+                loading="lazy"
+              >
+            </button>
+          </figure>
+
+          <div class="privacy-stack">
+            <article class="lock-card is-shutter">
+              <div class="lock-head">
+                <span class="lock-dot lock-dot-orange" aria-hidden="true"></span>
+                <h3>Lock 1 &mdash; Physical <code>#FF9152</code> Slide Shutter</h3>
+              </div>
+              <p>
+                One matte-black slide mechanically blocks both IMX708 lenses, exposes the high-contrast
+                Brand Orange mechanical flag, and hardware-cuts <strong><code>5V_CM4 = 0.00 V</code></strong> via
+                diode-isolated <code>SHUTTER_OPEN</code> logic. The ESP32-S3 button and magnetic scale tray stay
+                100% operational offline.
+              </p>
+            </article>
+
+            <article class="lock-card">
+              <div class="lock-head">
+                <span class="lock-dot lock-dot-amber" aria-hidden="true"></span>
+                <h3>Lock 2 &mdash; Front-Brow Amber <code>CAM_EN</code> LED</h3>
+              </div>
+              <p>
+                Dedicated <code>Kingbright WP7113SYC</code> amber indicator powered strictly from
+                <code>5V_CM4</code>&mdash;hardware-dead at <code>0.00 V</code> whenever the shutter is closed,
+                and active during CM4 <code>CAM0_EN OR CAM1_EN</code> streaming.
+              </p>
+            </article>
+
+            <article class="lock-card">
+              <div class="lock-head">
+                <span class="lock-dot lock-dot-blue" aria-hidden="true"></span>
+                <h3>Lock 3 &mdash; Strict <code>0 B</code> Cloud ZDR &amp; Local RAM Only</h3>
+              </div>
+              <p>
+                Zero R2/S3 image storage, zero model training, and zero audio upload (<code>MSM261S4030H0R</code>
+                runs local RAM FFT only). The last 10 cropped pour frames stay strictly in volatile CM4 RAM
+                for direct LAN/BLE preview inside the iOS app.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Full-Width Honest Chemistry Disclosure -->
+        <article class="chemistry-card chemistry-banner">
+          <div class="chemistry-intro">
+            <div class="chemistry-head">
+              <span class="tag tag-orange">Honest Chemistry &middot; Unchilled UV-Blackout Bay</span>
+              <span class="mono-dim">&le; +1.5 &deg;C above ambient &middot; LM75A logged</span>
+            </div>
+            <p>
+              No Peltier chiller fan pulling kitchen grease or creating sink-side condensation. Both bottles
+              sit in a 100% UV-opaque bay behind a 5 mm thermal bulkhead with dry PTFE breathers and honest,
+              lockout-free freshness tracking.
+            </p>
+          </div>
+          <ul class="chemistry-list">
+            <li><strong>Diet Mountain Dew:</strong> <code>14 d</code> amber badge &middot; <code>21 d</code> swap/fridge nudge (lift upright into fridge in 2 s before travel).</li>
+            <li><strong>Pepsi Zero Sugar:</strong> Real-time Arrhenius <code>&deg;C-hour</code> clock (<code>21 d / 35 d</code> @ 23 &deg;C).</li>
+            <li><strong>Diet Pepsi:</strong> <code>60 d</code> freshness check &middot; <strong>Full-sugar syrups:</strong> Weekly <code>6.0 s</code> warm-water Cup Rinse.</li>
+          </ul>
+        </article>
+
+        <!-- Full-Width 1.47" Front-Brow Display States -->
+        <figure class="display-sheet-card">
+          <div class="display-sheet-head">
+            <div>
+              <h3>Front-Brow 1.47&Prime; Touch Display &mdash; One Clear State at a Time</h3>
+              <p>
+                Mounted at <code>Z = 212&ndash;250 mm</code> pitched 15&deg; up (<code>+134.2 mm</code> clear under
+                17&Prime; light rails). Short-tap the IP65 physical button to cycle
+                <strong>Flavor A &rarr; Plain Water (Bypass) &rarr; Flavor B</strong> in &lt;50 ms, or hold to pour offline.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="zoom-trigger"
+            data-zoom-src="/assets/brand/companion-display-147-states.png"
+            data-zoom-caption="Waveshare 1.47-inch IPS front-brow display (172×320, Big Blue LVGL 8.4): Active Flavor, Plain Water Bypass, Live Pouring Ring, Privacy Closed (5V_CM4 = 0.0 V), Bottle A Swap, and Mode C S09 Confirm Glass."
+          >
+            <img
+              src="/assets/brand/companion-display-147-states.png"
+              alt="Six Big Blue UI states for the 1.47-inch front-brow display including Active Flavor, Plain Water Bypass, Pouring Ring, Privacy Closed, Bottle Swap, and Confirm Glass"
+              width="2652"
+              height="1204"
+              loading="lazy"
+            >
+          </button>
+        </figure>
+
+        <!-- Print & Hardware Craft Artifacts Strip (Nameplate + Quick-Start Card) -->
+        <div class="brand-extras-grid">
+          <figure class="extra-card">
+            <button
+              type="button"
+              class="zoom-trigger extra-media"
+              data-zoom-src="/assets/brand/companion-quickstart-card.png"
+              data-zoom-caption="Two-sided 5.5×7.5 inch 350 gsm Unboxing Quick-Start & Privacy Card shipped on top of every box, with scannable activation QR and explicit Diet Mountain Dew disclosure."
+            >
+              <img
+                src="/assets/brand/companion-quickstart-card.png"
+                alt="Two-sided Big Blue Quick-Start and Privacy Card shipped in the Companion box"
+                width="2560"
+                height="1888"
+                loading="lazy"
+              >
+            </button>
+            <figcaption>
+              <strong>In-Box Quick-Start &amp; Privacy Card</strong>
+              <span>5.5&Prime; &times; 7.5&Prime; 350 gsm matte stock &middot; Honest privacy &amp; Diet Mtn Dew disclosure right on top of the box.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="extra-card extra-card-plate">
+            <button
+              type="button"
+              class="zoom-trigger extra-media"
+              data-zoom-src="/assets/brand/companion-nameplate.png"
+              data-zoom-caption="First Edition Rear Nameplate (80.0 × 90.91 × 3.36 mm): 2-color inlaid PETG mounted with 4× black-oxide M3×8 SHCS and scannable unit QR."
+            >
+              <img
+                src="/assets/brand/companion-nameplate.png"
+                alt="Companion First Edition rear nameplate reading Unit C01 of 50 with inlaid Home Soda Machine faucet mark and QR code"
+                width="1480"
+                height="1654"
+                loading="lazy"
+              >
+            </button>
+            <figcaption>
+              <strong>First Edition Inlaid Rear Nameplate</strong>
+              <span>80.0 &times; 90.91 mm 2-color PETG &middot; Serialized <code>UNIT C01 OF 50</code> &middot; Scannable QR to unit commissioning log.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 6 — INTERACTIVE OPEN-BOOK $15/MO ECONOMICS CALCULATOR
+    ================================================================ -->
+    <section id="economics" class="section section-light" aria-labelledby="econ-title">
+      <div class="site-inner">
+        <div class="section-head">
+          <p class="eyebrow">Open-Book Unit Economics &middot; Reconciled to $0.01</p>
+          <h2 id="econ-title">Every penny of $15/mo Magic&mdash;and what your household saves vs. cans.</h2>
+          <p class="section-lede">
+            No black-box SaaS pricing. Drag your daily soda habit and toggle the exact live-measured
+            Phase 6A AI providers or billing cadence to see both your savings against $0.70 Target cans
+            and Home Soda Machine&rsquo;s exact monthly Magic gross margin.
+          </p>
+        </div>
+
+        <div class="calc-shell">
+          <!-- Interactive Controls Bar -->
+          <div class="calc-controls">
+            <div class="calc-control-group calc-slider-group">
+              <div class="calc-label-row">
+                <label for="calc-daily">Household Daily Sodas</label>
+                <span class="calc-slider-readout" id="calc-daily-readout">6 sodas/day &middot; 180 pours/mo</span>
+              </div>
+              <input
+                type="range"
+                id="calc-daily"
+                min="1"
+                max="12"
+                step="1"
+                value="6"
+                aria-label="Household daily sodas from 1 to 12"
+              >
+              <div class="calc-presets">
+                <button type="button" class="preset-chip" data-daily="3">Solo &middot; 3/day</button>
+                <button type="button" class="preset-chip is-active" data-daily="6">Household &middot; 6/day</button>
+                <button type="button" class="preset-chip" data-daily="10">Heavy &middot; 10/day</button>
+              </div>
+            </div>
+
+            <div class="calc-control-group">
+              <span class="calc-group-label">Cloud AI Provider (80 Live Runs)</span>
+              <div class="segmented" role="group" aria-label="AI provider cost regime">
+                <button type="button" class="seg-btn is-active" data-provider="gemini">
+                  <strong>Gemini</strong>
+                  <span>$0.00312/pour</span>
+                </button>
+                <button type="button" class="seg-btn" data-provider="openai">
+                  <strong>OpenAI</strong>
+                  <span>$0.01402/pour</span>
+                </button>
+                <button type="button" class="seg-btn" data-provider="budget2027">
+                  <strong>2027 Budget</strong>
+                  <span>$0.01850/pour</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-control-group">
+              <span class="calc-group-label">Magic Billing Plan</span>
+              <div class="segmented" role="group" aria-label="Billing cadence">
+                <button type="button" class="seg-btn is-active" data-billing="monthly">
+                  <strong>Monthly</strong>
+                  <span>$15/mo</span>
+                </button>
+                <button type="button" class="seg-btn" data-billing="annual">
+                  <strong>Annual</strong>
+                  <span>$150/yr (2 mo free)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dual Live Output Panels -->
+          <div class="calc-panels">
+            <!-- Panel A: Customer Household Savings -->
+            <article class="calc-panel calc-panel-customer" aria-live="polite">
+              <div class="panel-eyebrow">A &middot; Your Household vs. $0.70 Retail Cans</div>
+              <div class="panel-hero-stat">
+                <strong id="out-save-mo">+$45.87/mo</strong>
+                <span id="out-save-yr">+$550.44 / year net savings after Magic</span>
+              </div>
+
+              <dl class="ledger-list">
+                <div class="ledger-row">
+                  <dt>Retail cans (<span id="out-cans-count">180</span> &times; $0.70 Target 12-pk)</dt>
+                  <dd id="out-cans-mo">$126.00/mo</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt>PepsiCo 440 mL concentrate ($7.99 / 24 svgs)</dt>
+                  <dd id="out-conc-mo">&minus;$59.93/mo</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt>5 lb CO<sub>2</sub> refill amortized (~865 svgs)</dt>
+                  <dd id="out-co2-mo">&minus;$5.20/mo</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt id="out-magic-label">Magic AI subscription (Stripe monthly)</dt>
+                  <dd id="out-magic-mo">&minus;$15.00/mo</dd>
+                </div>
+                <div class="ledger-row is-total">
+                  <dt>Total Companion monthly spend</dt>
+                  <dd id="out-comp-mo">$80.13/mo</dd>
+                </div>
+              </dl>
+
+              <div class="panel-foot-pills">
+                <div>
+                  <span>Hardware payback (Scale $699)</span>
+                  <strong id="out-payback-scale">15.2 mo</strong>
+                </div>
+                <div>
+                  <span>Hardware payback (Founder $949)</span>
+                  <strong id="out-payback-founder">20.7 mo</strong>
+                </div>
+                <div>
+                  <span>Offline savings ($0/mo Magic)</span>
+                  <strong id="out-save-offline">+$60.87/mo</strong>
+                </div>
+              </div>
+            </article>
+
+            <!-- Panel B: Home Soda Machine Transparent Margin -->
+            <article class="calc-panel calc-panel-margin" aria-live="polite">
+              <div class="panel-eyebrow">B &middot; Home Soda Machine Open-Book Magic Margin</div>
+              <div class="panel-hero-stat">
+                <strong id="out-gm-pct">71.7%</strong>
+                <span id="out-net-mo">+$10.76 / mo net profit on $15.00 revenue</span>
+              </div>
+
+              <!-- Visual Stacked Bar -->
+              <div class="margin-bar-wrap" aria-label="Monthly subscription revenue allocation bar">
+                <div class="margin-bar">
+                  <div class="bar-seg seg-stripe" id="bar-stripe" title="Stripe Billing Fee"></div>
+                  <div class="bar-seg seg-fixed" id="bar-fixed" title="0 B ZDR Infra + Support + 3-Yr Coverage"></div>
+                  <div class="bar-seg seg-ai" id="bar-ai" title="Dual-Cam Cloud AI Inference"></div>
+                  <div class="bar-seg seg-profit" id="bar-profit" title="Net Gross Profit"></div>
+                </div>
+                <div class="margin-legend">
+                  <span><i class="swatch seg-stripe"></i>Stripe</span>
+                  <span><i class="swatch seg-fixed"></i>0 B Infra + Support + 3-Yr Cov</span>
+                  <span><i class="swatch seg-ai"></i>Live AI</span>
+                  <span><i class="swatch seg-profit"></i>Net Profit</span>
+                </div>
+              </div>
+
+              <dl class="ledger-list">
+                <div class="ledger-row">
+                  <dt id="out-stripe-label">Stripe web billing (3.6% + $0.30)</dt>
+                  <dd id="out-stripe-mo">$0.84</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt>0 B ZDR relay &amp; telemetry ($0.35 + $0.0005/pour)</dt>
+                  <dd id="out-infra-mo">$0.44</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt>Fleet support &amp; quality monitoring</dt>
+                  <dd>$1.00</dd>
+                </div>
+                <div class="ledger-row">
+                  <dt>3-Year Full Replacement Coverage reserve (5.25%/yr)</dt>
+                  <dd>$1.40</dd>
+                </div>
+                <div class="ledger-row is-highlight">
+                  <dt id="out-ai-label">Dual-cam AI inference (Measured Gemini &times; 180)</dt>
+                  <dd id="out-ai-mo">$0.56</dd>
+                </div>
+                <div class="ledger-row is-total">
+                  <dt>Total recurring COGS / active subscriber</dt>
+                  <dd id="out-cogs-mo">$4.24 / mo</dd>
+                </div>
+              </dl>
+
+              <p class="panel-footnote" id="out-provider-note">
+                Measured across 60 live Gemini runs (Dec 12, 2026) with 0.0% FPR &mdash; 5.9&times; below our 2027 planning budget.
+                <a href="/docs/economics">Full unit-economics ledger &rarr;</a>
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 7 — FREE FOREVER VS. MAGIC, HARDWARE TIERS & OPEN SOURCE
+    ================================================================ -->
+    <section id="pricing" class="section section-white" aria-labelledby="pricing-title">
+      <div class="site-inner">
+        <div class="section-head">
+          <p class="eyebrow">Integrity Line &amp; Transparent Pricing</p>
+          <h2 id="pricing-title">Always yours offline. Magic when you want hands-free AI.</h2>
+          <p class="section-lede">
+            We never brick hardware you own and never paywall local load-cell arithmetic. Subscribe to Magic
+            for hands-free vision beside any tap, ice/foam intelligence, and 3-year full replacement coverage&mdash;or
+            run offline at $0/mo forever.
+          </p>
+        </div>
+
+        <!-- Two-Column Free Offline vs Magic Comparison -->
+        <div class="compare-grid">
+          <article class="compare-card compare-free">
+            <div class="compare-head">
+              <span class="tag tag-green">Always Included</span>
+              <h3>Free Forever Offline</h3>
+              <div class="compare-price"><strong>$0</strong><span>/ month forever</span></div>
+            </div>
+            <ul class="check-list">
+              <li><strong>Physical Front Button (<code>PV5S64011</code>):</strong> Short tap cycles <code>Flavor A &middot; Plain Water &middot; Flavor B</code>; press-and-hold pours at <code>2.30 mL/s</code>.</li>
+              <li><strong>Countertop Scale Auto-Dose (Mode B-Basic):</strong> Snap on the 35 mm magnetic tray, pour cold sparkling water, and auto-dose <code>grams &times; 1/19</code> locally on ESP32-S3.</li>
+              <li><strong>Works With Privacy Shutter Closed:</strong> 100% functional even with <code>5V_CM4 = 0.00 V</code> and zero Wi-Fi.</li>
+              <li><strong>Local BLE / LAN iOS App:</strong> Flavor portraits, ratio trim, bottle freshness clocks, Prime, and 6 s warm-water Cup Rinse.</li>
+              <li><strong>Warranty:</strong> 2-year manufacturing defect warranty + $149 flat-rate factory swap in Year 3+.</li>
+            </ul>
+          </article>
+
+          <article class="compare-card compare-magic">
+            <div class="compare-head">
+              <span class="tag tag-orange">Stripe Web Activation</span>
+              <h3>Home Soda Machine Magic</h3>
+              <div class="compare-price"><strong>$15</strong><span>/ mo &middot; or $150/yr (2 months free)</span></div>
+            </div>
+            <ul class="check-list">
+              <li><strong>Hands-Free Sink-Side Co-Dispense (Mode A):</strong> Turn your tap handle&mdash;Companion sees the stream and doses in &le; 65 ms with &le; 40 ms abort.</li>
+              <li><strong>Ice, Foam &amp; Tumbler Intelligence (Mode C):</strong> Accounts for cubed/nugget ice displacement, 50 mm Diet Cola foam heads, enrolled Yeti memory, and <code>0.0%</code> FPR safety traps.</li>
+              <li><strong>Continuous Frontier AI Upgrades:</strong> Server-side router upgrades models across 2026&ndash;2030 with zero hardware swap.</li>
+              <li><strong>3-Year Full Replacement Coverage:</strong> Actuarially funded inside $15/mo&mdash;plus guaranteed <strong>$129 flat-rate factory swap in Years 4&ndash;10</strong>.</li>
+              <li><strong>Everything in Free Offline Included:</strong> Cancel anytime; hardware falls back smoothly to offline button + scale mode.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Hardware Edition Cards -->
+        <div class="editions-grid">
+          <article class="edition-card is-featured">
+            <div class="edition-top">
+              <span class="tag tag-orange">Units C011&ndash;C060 &middot; Qty 50 Lot</span>
+              <h3>Founder Edition</h3>
+              <div class="edition-price">$949</div>
+              <p class="edition-sub">Ships with 3 months Magic + Founder 3-Year Price Lock ($15/mo or $150/yr).</p>
+            </div>
+            <ul class="edition-specs">
+              <li><span>Rear Nameplate</span><strong>Inlaid 2-Color Serialized <code>C011&ndash;C060</code></strong></li>
+              <li><span>Live Verified BOM (Qty 50)</span><strong>$495.46</strong></li>
+              <li><span>Day-0 Cash Margin</span><strong class="text-ok">+$333.22 (+35.1%)</strong></li>
+              <li><span>Full Profit (After $300 Labor)</span><strong class="text-ok">+$33.22 (+3.5%) &middot; Day-0 Payback</strong></li>
+              <li><span>Included Hardware</span><strong>Unit + Scale Tray + Class-II Brick + 2&times; Spare Tips</strong></li>
+            </ul>
+          </article>
+
+          <article class="edition-card">
+            <div class="edition-top">
+              <span class="tag tag-blue">Units C201+ &middot; Qty 500 Scale Lot</span>
+              <h3>Scale Standard</h3>
+              <div class="edition-price">$699</div>
+              <p class="edition-sub">100% Bambu H2C printed (53.4 h/unit)&mdash;zero injection-mold tooling required.</p>
+            </div>
+            <ul class="edition-specs">
+              <li><span>Bundled Magic</span><strong>1 Month Included &middot; Free Offline Forever</strong></li>
+              <li><span>Live Verified BOM (Qty 500)</span><strong>$363.36</strong></li>
+              <li><span>Day-0 Cash Margin</span><strong class="text-ok">+$256.57 (+36.7%)</strong></li>
+              <li><span>Full Profit (After $97.50 Labor)</span><strong class="text-ok">+$159.07 (+22.8%) &middot; Day-0 Payback</strong></li>
+              <li><span>Turnkey w/ Lillium + 5 lb CO<sub>2</sub></span><strong>~$1,948 total (vs. $5,500&ndash;$7,500 built-in)</strong></li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="editions-footnote">
+          Full batch roadmap: <strong>Ring 1 Beta</strong> (<code>C001&ndash;C010</code>, $699 / $749 pilot lot, live BOM $635.44 &rarr; $618.58 w/ Adafruit 4541 lever)
+          &middot; <strong>Founder Edition</strong> (<code>C011&ndash;C060</code>, $949)
+          &middot; <strong>Early Standard</strong> (<code>C061&ndash;C200</code>, $749, Day-0 cash margin +$154.02)
+          &middot; <strong>Scale Standard</strong> (<code>C201+</code>, $699). Pure App Store Guideline 3.1.3(f) iOS companion&mdash;Magic activates on <code>homesodamachine.com</code>.
+        </p>
+
+        <!-- Open-Source Fabrication & Verification Links -->
+        <div id="open-source" class="oss-block">
+          <div class="oss-head">
+            <h3>Open-Source Fabrication &amp; Verification Package</h3>
+            <p>Every bill of materials, Gerber check, watertight Rust CAD verification, and safety firmware spec is open and reproducible.</p>
+          </div>
+          <div class="oss-grid">
+            <a class="oss-card" href="/docs/bom">
+              <span class="oss-badge">BOM &middot; Dec 2026 Live</span>
+              <strong>Delivered Bill of Materials</strong>
+              <p>$635.44 Q10 / $495.46 Q50 / $363.36 Q500 &middot; Verified stock MPNs, zero phantom alternates.</p>
+              <span class="oss-link">Inspect companion/hardware/bom.md &rarr;</span>
+            </a>
+
+            <a class="oss-card" href="/docs/gerbers">
+              <span class="oss-badge is-pass">Gerbers &middot; 19/19 &amp; 18/18 PASS</span>
+              <strong>Custom tscircuit PCBAs</strong>
+              <p>4L ENIG+POFV <code>companion-mainboard</code> (19/19) &amp; 2L Economic <code>companion-subpanel</code> (18/18) &middot; 13/13 fab gates.</p>
+              <span class="oss-link">Inspect PCB review-checklist.md &rarr;</span>
+            </a>
+
+            <a class="oss-card" href="/docs/cad">
+              <span class="oss-badge is-pass">Rust CAD &middot; 500/500 PASS</span>
+              <strong>Watertight Native CAD</strong>
+              <p>23/23 STLs, 25/25 GLBs, 2/2 SendCutSend DXFs, 4/4 kinematic sweeps, and 360&deg; ray-cast baffles.</p>
+              <span class="oss-link">Inspect geometry-verification.md &rarr;</span>
+            </a>
+
+            <a class="oss-card" href="/docs/firmware">
+              <span class="oss-badge is-pass">Firmware &middot; -Werror + ATtiny202</span>
+              <strong>Tier-0 Safety Firmware</strong>
+              <p>Pure C++11 ESP32-S3 policy + frozen non-OTA ATtiny202 6.50 s (&le; 93 mL) independent hardware cutoff.</p>
+              <span class="oss-link">Inspect companion/firmware/README.md &rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Big Blue Footer -->
+  <footer class="site-footer">
+    <div class="site-inner site-footer-inner">
+      <a class="footer-brand" href="#top">
+        <img src="/assets/brand/mark.svg" alt="Home Soda Machine mark" width="28" height="28">
+        <span>
+          <strong>Home Soda Machine Companion</strong>
+          <small>Open-book hardware, verified optics, honest privacy.</small>
+        </span>
+      </a>
+      <nav aria-label="Footer documentation links">
+        <a href="/docs/architecture">Architecture</a>
+        <a href="/docs/bom">BOM</a>
+        <a href="/docs/gerbers">Gerbers</a>
+        <a href="/docs/cad">Rust CAD</a>
+        <a href="/docs/benchmark">80-Run Benchmark</a>
+        <a href="/docs/economics">Unit Economics</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Full-Resolution Image Lightbox -->
+  <dialog id="lightbox" class="lightbox" aria-label="Full resolution image preview">
+    <div class="lightbox-frame">
+      <div class="lightbox-bar">
+        <p id="lightbox-caption"></p>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+  "subcommand": "sheet",
+  "count": 4,
+  "overlays": {
+    "yt_thumb": false,
+    "yt_banner": false,
+    "circle_mask": false,
+    "icon_ladder": false
+  },
+  "items": [
+    {
+      "label": "desktop-3d.png",
+      "source": "/Users/derekbredensteiner/Developer/homesodamachine/companion/web/screenshots/desktop-3d.png",
+      "width": 2880,
+      "height": 1800,
+      "aspect": 1.6,
+      "has_alpha": false,
+      "luma_mean": 198.17,
+      "luma_std": 80.28,
+      "squint_blur_px": 12.6,
+      "squint_p05": 50.0,
+      "squint_p95": 255.0,
+      "value_spread": 205.0
+    },
+    {
+      "label": "desktop-full.png",
+      "source": "/Users/derekbredensteiner/Developer/homesodamachine/companion/web/screenshots/desktop-full.png",
+      "width": 1440,
+      "height": 10548,
+      "aspect": 0.1365,
+      "has_alpha": false,
+      "luma_mean": 203.91,
+      "luma_std": 76.78,
+      "squint_blur_px": 10.08,
+      "squint_p05": 64.0,
+      "squint_p95": 255.0,
+      "value_spread": 191.0
+    },
+    {
+      "label": "desktop-hero.png",
+      "source": "/Users/derekbredensteiner/Developer/homesodamachine/companion/web/screenshots/desktop-hero.png",
+      "width": 2880,
+      "height": 1800,
+      "aspect": 1.6,
+      "has_alpha": false,
+      "luma_mean": 102.07,
+      "luma_std": 66.7,
+      "squint_blur_px": 12.6,
+      "squint_p05": 51.0,
+      "squint_p95": 227.0,
+      "value_spread": 176.0
+    },
+    {
+      "label": "mobile-hero.png",
+      "source": "/Users/derekbredensteiner/Developer/homesodamachine/companion/web/screenshots/mobile-hero.png",
+      "width": 780,
+      "height": 1688,
+      "aspect": 0.4621,
+      "has_alpha": false,
+      "luma_mean": 105.99,
+      "luma_std": 63.47,
+      "squint_blur_px": 5.46,
+      "squint_p05": 55.0,
+      "squint_p95": 222.0,
+      "value_spread": 167.0
+    }
+  ],
+  "skipped_inputs": [],
+  "outputs": {
+    "contact": "/Users/derekbredensteiner/Developer/homesodamachine/companion/web/screenshots/qa/contact.png",
+    "squint": "/Users/derekbredensteiner/Developer/homesodamachine/companion/web/screenshots/qa/squint.png",
+    "thumb150": "/Users/derekbredensteiner/Developer/homesodamachine/companion/web/screenshots/qa/thumb150.png"
+  },
+  "failed_gates": []
+}

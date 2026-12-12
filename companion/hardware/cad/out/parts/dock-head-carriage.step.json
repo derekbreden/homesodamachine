@@ -1,0 +1,30 @@
+{
+  "body_count": 1,
+  "bounds_mm": {
+    "max": [
+      4.2,
+      87.1,
+      213.5
+    ],
+    "min": [
+      -4.2,
+      73.3,
+      75.0
+    ],
+    "size": [
+      8.4,
+      13.8,
+      138.5
+    ]
+  },
+  "estimated_solid_mass_g": 3.5,
+  "material": "FDA Food-Safe PETG / PP Matte Black",
+  "nominal_thickness_mm": 4.0,
+  "notes": "Stage-3 captive carriage slider (138.5 mm long) + integral Ø4.0 mm vertical hinge clevis at Y=79.5 enabling 80° swing-clear bottle extraction",
+  "part": "dock-head-carriage",
+  "print_orientation": "Flat on side flank (X down on bed)",
+  "process": "FDM Bambu H2C (0.20 mm layers, 4 walls, flat on side)",
+  "triangles": 1128,
+  "volume_mm3": 2744.82,
+  "watertight_checked": true
+}

@@ -1,0 +1,30 @@
+{
+  "body_count": 1,
+  "bounds_mm": {
+    "max": [
+      15.203,
+      67.8,
+      293.5
+    ],
+    "min": [
+      -13.5,
+      43.5,
+      264.797
+    ],
+    "size": [
+      28.703,
+      24.3,
+      28.703
+    ]
+  },
+  "estimated_solid_mass_g": 7.4,
+  "material": "Polymaker Fiberon PET-GF15 Matte Black (M_PETGF_BLACK)",
+  "nominal_thickness_mm": 3.0,
+  "notes": "Compact Touch-Flo Ø27.0 mm outer sleeve (s=18.2..42.5, clears full 150..230 mm reach!) + 45° underside-flank ruthex M3 heat-set insert clamp boss (Ø4.0 pilot)",
+  "part": "gooseneck-arm-base",
+  "print_orientation": "Vertical on aft end (-Y up)",
+  "process": "FDM Bambu H2C (0.24 mm layers, 3 walls, zero internal supports)",
+  "triangles": 3396,
+  "volume_mm3": 5170.51,
+  "watertight_checked": true
+}

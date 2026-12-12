@@ -1,0 +1,30 @@
+{
+  "body_count": 1,
+  "bounds_mm": {
+    "max": [
+      78.2,
+      89.8,
+      220.8
+    ],
+    "min": [
+      5.8,
+      0.0,
+      10.5
+    ],
+    "size": [
+      72.4,
+      89.8,
+      210.3
+    ]
+  },
+  "estimated_solid_mass_g": 174.0,
+  "material": "Polymaker Fiberon PET-GF15 Matte Black (M_PETGF_BLACK)",
+  "nominal_thickness_mm": 7.5,
+  "notes": "Bay B fluted door (mirror of bay-door-left) + integral 25° tilt-out cradle + Stage-1 captive T-slot spine",
+  "part": "bay-door-right",
+  "print_orientation": "Upright (+Z up) on saucer base w/ Support D Tree Slim (mirror of bay-door-left)",
+  "process": "FDM Bambu H2C (0.24 mm uniform layers on fluted front face, Support D Tree Slim under bottom lip & hinge knuckle)",
+  "triangles": 9386,
+  "volume_mm3": 121684.92,
+  "watertight_checked": true
+}

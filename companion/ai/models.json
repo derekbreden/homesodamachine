@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "verified_date": "2026-12-12",
+  "notes": "Hot-swappable server-side multimodal routing policy for Home Soda Machine Companion. All model IDs verified live via lockbox API probes on 2026-12-12.",
+  "default_provider": "gemini",
+  "escalation_thresholds": {
+    "drinkware_prob_min_authorize": 0.92,
+    "drinkware_prob_escalate_low": 0.50,
+    "uncertainty_escalate_pct": 18.0,
+    "uncertainty_ask_confirm_pct": 22.0,
+    "dim_lux_threshold": 30.0,
+    "production_streaming_ttfb_budget_ms": 900
+  },
+  "providers": {
+    "gemini": {
+      "api_key_env": "GEMINI_API_KEY",
+      "fallback_providers": ["openai", "anthropic"],
+      "fast": {
+        "model_id": "gemini-3.5-flash-lite",
+        "fallback_models": ["gemini-3.1-flash-lite"],
+        "temperature": 0.0,
+        "max_output_tokens": 1024,
+        "thinking_budget": null,
+        "timeout_s": 25.0,
+        "notes": "Verified live 2026-12-12 (image+JSON schema, ~1.6s REST, 0 thinking tokens). Alternate fast verified ID: gemini-3.1-flash-lite."
+      },
+      "frontier": {
+        "model_id": "gemini-3.1-flash-lite",
+        "fallback_models": ["gemini-robotics-er-2-preview", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-4-hydrogen"],
+        "temperature": 0.0,
+        "max_output_tokens": 2048,
+        "thinking_budget": 512,
+        "timeout_s": 35.0,
+        "notes": "Verified live 2026-12-12 (1024px high-res images + strict JSON schema + 512 thinking tokens, ~1.5-2.5s REST, high quota). Auto-fails over across Gemini frontier/robotics models; hot-swappable via --frontier-model."
+      }
+    },
+    "openai": {
+      "api_key_env": "OPENAI_API_KEY",
+      "fallback_providers": ["gemini", "anthropic"],
+      "fast": {
+        "model_id": "gpt-5.4-mini",
+        "temperature": 0.0,
+        "send_temperature": false,
+        "image_detail": "high",
+        "max_output_tokens": 1024,
+        "timeout_s": 30.0,
+        "notes": "Verified live 2026-12-12 (image+strict json_schema, ~1.9s REST)."
+      },
+      "frontier": {
+        "model_id": "gpt-5.4",
+        "temperature": 0.0,
+        "send_temperature": false,
+        "image_detail": "high",
+        "max_output_tokens": 1536,
+        "timeout_s": 40.0,
+        "notes": "Verified live 2026-12-12 (image+strict json_schema, ~1.4s REST)."
+      }
+    },
+    "anthropic": {
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "fallback_providers": ["openai", "gemini"],
+      "fast": {
+        "model_id": "claude-haiku-5-5",
+        "temperature": 0.0,
+        "send_temperature": false,
+        "use_forced_tool": true,
+        "max_output_tokens": 1024,
+        "timeout_s": 30.0,
+        "notes": "Verified live 2026-12-12 (image+forced tool schema, ~1.0s REST; omit deprecated temperature)."
+      },
+      "frontier": {
+        "model_id": "claude-sonnet-5-5",
+        "temperature": 0.0,
+        "send_temperature": false,
+        "use_forced_tool": false,
+        "max_output_tokens": 1536,
+        "timeout_s": 40.0,
+        "notes": "Verified live 2026-12-12 (raw JSON schema response; omits deprecated temperature and unsupported forced tool_choice)."
+      }
+    }
+  },
+  "published_rates_usd_per_mtok": {
+    "gemini-3.5-flash-lite": { "input": 0.25, "cached_input": 0.025, "output": 1.00 },
+    "gemini-3.1-flash-lite": { "input": 0.25, "cached_input": 0.025, "output": 1.00 },
+    "gemini-3-flash-preview": { "input": 0.75, "cached_input": 0.075, "output": 3.75 },
+    "gemini-3.5-flash": { "input": 0.75, "cached_input": 0.075, "output": 3.75 },
+    "gemini-3.6-flash": { "input": 0.75, "cached_input": 0.075, "output": 3.75 },
+    "gemini-robotics-er-2-preview": { "input": 0.75, "cached_input": 0.075, "output": 3.75 },
+    "gemini-4-hydrogen": { "input": 1.00, "cached_input": 0.10, "output": 5.00 },
+    "gemini-flash-latest": { "input": 0.75, "cached_input": 0.075, "output": 3.75 },
+    "gemini-3.1-pro-preview": { "input": 2.50, "cached_input": 0.25, "output": 15.00 },
+    "gpt-5.4-mini": { "input": 0.75, "cached_input": 0.075, "output": 4.50 },
+    "gpt-5.4-nano": { "input": 0.20, "cached_input": 0.02, "output": 1.25 },
+    "gpt-5.4": { "input": 2.50, "cached_input": 0.25, "output": 15.00 },
+    "claude-haiku-5-5": { "input": 0.25, "cached_input": 0.025, "output": 1.25 },
+    "claude-sonnet-5-5": { "input": 3.00, "cached_input": 0.30, "output": 15.00 },
+    "claude-opus-5-5": { "input": 5.00, "cached_input": 0.50, "output": 25.00 },
+    "tier2_default": { "input": 0.50, "cached_input": 0.05, "output": 2.50 },
+    "tier3_default": { "input": 3.00, "cached_input": 0.30, "output": 15.00 }
+  },
+  "projected_2027_rates_usd_per_mtok": {
+    "gemini-3.5-flash-lite": { "input": 0.25, "cached_input": 0.025, "output": 1.00 },
+    "gemini-3.1-flash-lite": { "input": 0.25, "cached_input": 0.025, "output": 1.00 },
+    "gemini-3-flash-preview": { "input": 1.50, "cached_input": 0.15, "output": 7.50 },
+    "gemini-3.5-flash": { "input": 1.50, "cached_input": 0.15, "output": 7.50 },
+    "gemini-3.6-flash": { "input": 1.50, "cached_input": 0.15, "output": 7.50 },
+    "gemini-robotics-er-2-preview": { "input": 1.50, "cached_input": 0.15, "output": 7.50 },
+    "gemini-4-hydrogen": { "input": 2.00, "cached_input": 0.20, "output": 10.00 },
+    "gemini-flash-latest": { "input": 1.50, "cached_input": 0.15, "output": 7.50 },
+    "gemini-3.1-pro-preview": { "input": 4.00, "cached_input": 0.20, "output": 20.00 },
+    "gpt-5.4-mini": { "input": 1.00, "cached_input": 0.10, "output": 5.00 },
+    "gpt-5.4": { "input": 4.00, "cached_input": 0.20, "output": 20.00 },
+    "claude-haiku-5-5": { "input": 0.25, "cached_input": 0.025, "output": 1.25 },
+    "claude-sonnet-5-5": { "input": 3.50, "cached_input": 0.20, "output": 18.00 },
+    "claude-opus-5-5": { "input": 4.00, "cached_input": 0.20, "output": 20.00 },
+    "tier2_default": { "input": 1.50, "cached_input": 0.15, "output": 7.50 },
+    "tier3_default": { "input": 4.00, "cached_input": 0.20, "output": 20.00 }
+  }
+}

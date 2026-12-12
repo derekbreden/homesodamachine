@@ -1,0 +1,30 @@
+{
+  "body_count": 1,
+  "bounds_mm": {
+    "max": [
+      90.0,
+      236.0,
+      260.0
+    ],
+    "min": [
+      -90.0,
+      0.0,
+      136.0
+    ],
+    "size": [
+      180.0,
+      236.0,
+      124.0
+    ]
+  },
+  "estimated_solid_mass_g": 1797.1,
+  "material": "Polymaker Fiberon PET-GF15 Matte Black (M_PETGF_BLACK)",
+  "nominal_thickness_mm": 9.0,
+  "notes": "Monolithic seamless hood Z=136..260, internal 6 mm drip-skirt rabbet receiver, offset front-brow display (X=-35 clear of 0° snout), full-height wet/dry chimney divider wall w/ 45°-corbeled CM4 standoffs, rear louver cheek baffles, 125° solid ±110° turret hard-stop sector, whip bulkhead ports",
+  "part": "companion-upper",
+  "print_orientation": "Mouth-down DEAD FLAT on Z_SEAM=136.0 mm (zero hanging skirt!)",
+  "process": "FDM Bambu H2C (0.4 mm TC nozzle, 0.24 mm walls, 0.08 mm adaptive top show round, Support D Tree Slim)",
+  "triangles": 55376,
+  "volume_mm3": 1256734.62,
+  "watertight_checked": true
+}

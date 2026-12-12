@@ -1,0 +1,30 @@
+{
+  "body_count": 1,
+  "bounds_mm": {
+    "max": [
+      17.0,
+      90.0,
+      293.5
+    ],
+    "min": [
+      -17.0,
+      -127.5,
+      222.0
+    ],
+    "size": [
+      34.0,
+      217.5,
+      71.5
+    ]
+  },
+  "estimated_solid_mass_g": 137.5,
+  "material": "Polymaker Fiberon PET-GF15 Matte Black (M_PETGF_BLACK)",
+  "nominal_thickness_mm": 3.0,
+  "notes": "Rigid telescoping Ø20.5 boom (full 150..230 mm range + 170/200/230 index detents) + streamlined Z>=261.2 optics pod, 360°-verified downward baffles (Cam 1 α>=30°, Cam 2 α>=25°), enclosed Cam 2 PCB, continuous upper fluid tunnel + 2× HAX49-PP0 bays, internal shutter track + SPST switch pocket",
+  "part": "gooseneck-arm-tip",
+  "print_orientation": "Crown-down on bed (-Z up) or 45° support-free angle",
+  "process": "FDM Bambu H2C (0.24 mm layers, 0.08 mm top crown round, Support D Tree)",
+  "triangles": 19282,
+  "volume_mm3": 96169.8,
+  "watertight_checked": true
+}

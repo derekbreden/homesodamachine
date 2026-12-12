@@ -1,0 +1,333 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1326" height="602" viewBox="0 0 1326 602" font-family='"SF Pro Display", "Montserrat", "Avenir Next", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif' role="img" aria-labelledby="title desc">
+  <title id="title">Home Soda Machine Companion — Waveshare 1.47" Display 6-State UI Sheet</title>
+  <desc id="desc">Exact 1:1 172 x 320 pixel Big Blue IPS UI screens for the Companion front-brow Waveshare 1.47-inch touch display across six operating states: Active Flavor (Diet Mtn Dew), Plain Water Bypass, Live Pouring Ring (12.4 mL), Privacy Closed (Button Mode Ready), Bottle A Swap (Air-Cleared), and Confirm Glass (Mode C S09 opaque tumbler).</desc>
+  <defs>
+    <clipPath id="glass-clip-1"><rect x="0" y="0" width="172" height="320" rx="16"/></clipPath>
+    <clipPath id="glass-clip-2"><rect x="0" y="0" width="172" height="320" rx="16"/></clipPath>
+    <clipPath id="glass-clip-3"><rect x="0" y="0" width="172" height="320" rx="16"/></clipPath>
+    <clipPath id="glass-clip-4"><rect x="0" y="0" width="172" height="320" rx="16"/></clipPath>
+    <clipPath id="glass-clip-5"><rect x="0" y="0" width="172" height="320" rx="16"/></clipPath>
+    <clipPath id="glass-clip-6"><rect x="0" y="0" width="172" height="320" rx="16"/></clipPath>
+  </defs>
+
+  <!-- Studio paper backdrop -->
+  <rect width="1326" height="602" fill="#F2F5FA"/>
+
+  <!-- Editorial Big Blue header -->
+  <g transform="translate(44 24)">
+    <!-- Parent faucet mark (exact brand/mark.svg geometry) -->
+    <rect x="0" y="2" width="46" height="46" rx="11" fill="#1749D1"/>
+    <g transform="translate(5 7) scale(0.03515625)">
+      <path fill="#DCE6FF" d="M184 736 H248 V448 A288 288 0 0 1 824 448 V512 H680 V448 A144 144 0 0 0 392 448 V736 H448 V848 H184 Z"/>
+      <circle fill="#FF9152" cx="752" cy="628" r="88"/>
+    </g>
+    <text x="60" y="22" fill="#10319C" font-size="20" font-weight="700" letter-spacing="-0.4">Companion 1.47&quot; Front-Brow Display — 6-State UI Sheet</text>
+    <text x="60" y="42" fill="#455B83" font-size="12.5" font-weight="500">Waveshare ESP32-S3-Touch-LCD-1.47 (HSM-0097) · Exact 1:1 172 × 320 px IPS · Big Blue LVGL 8.4 · One State at a Time</text>
+
+    <!-- Front-brow sibling hardware callout pill on right -->
+    <rect x="874" y="4" width="364" height="42" rx="8" fill="#FFFFFF" stroke="#C7D3E8" stroke-width="1"/>
+    <circle cx="894" cy="25" r="5" fill="#1749D1"/>
+    <text x="906" y="29" fill="#10319C" font-size="11" font-weight="600">Recessed Blue ON</text>
+    <circle cx="1028" cy="25" r="5" fill="#F0A83C"/>
+    <text x="1040" y="29" fill="#10319C" font-size="11" font-weight="600">Amber CAM_EN</text>
+    <rect x="1144" y="19" width="12" height="12" rx="3" fill="#2B2C2F"/>
+    <text x="1162" y="29" fill="#10319C" font-size="11" font-weight="600">IP65 Button</text>
+  </g>
+  <line x1="44" y1="92" x2="1282" y2="92" stroke="#C7D3E8" stroke-width="1"/>
+
+  <!-- 6 Exact 172 x 320 px Display States -->
+
+  <!-- State 01: Active Flavor -->
+  <g transform="translate(44 118)">
+    <!-- Subtle shadow under bezel -->
+    <rect x="2" y="6" width="188" height="336" rx="24" fill="#10319C" fill-opacity="0.10"/>
+    <!-- Matte-black PET-GF15 brow bezel -->
+    <rect x="0" y="0" width="188" height="336" rx="24" fill="#2B2C2F" stroke="#3F4147" stroke-width="1.2"/>
+    <rect x="4" y="4" width="180" height="328" rx="20" fill="#1A1B1E"/>
+    <!-- Exact 1:1 172x320 IPS screen -->
+    <g transform="translate(8 8)" clip-path="url(#glass-clip-1)">
+
+      <rect width="172" height="320" fill="#1749D1"/>
+      <!-- Top status pill -->
+      <rect x="12" y="14" width="148" height="28" rx="14" fill="#10319C"/>
+      <circle cx="40" cy="28" r="4" fill="#37C98B"/>
+      <text x="94" y="32" text-anchor="middle" fill="#DCE6FF" font-size="11.5" font-weight="700" letter-spacing="0.8">FLAVOR A</text>
+
+      <!-- Flavor drop emblem -->
+      <circle cx="86" cy="82" r="24" fill="#10319C"/>
+      <path d="M86 66 C86 66 74 80 74 88 A12 12 0 0 0 98 88 C98 80 86 66 86 66 Z" fill="#37C98B"/>
+      <circle cx="82" cy="89" r="3" fill="#FFFFFF" fill-opacity="0.45"/>
+
+      <!-- Hero flavor title -->
+      <text x="86" y="142" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="700" letter-spacing="-0.4">Diet Mtn</text>
+      <text x="86" y="172" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="700" letter-spacing="-0.4">Dew</text>
+
+      <!-- Freshness status pill -->
+      <rect x="26" y="188" width="120" height="24" rx="12" fill="#10319C"/>
+      <circle cx="44" cy="200" r="3.5" fill="#37C98B"/>
+      <text x="93" y="204" text-anchor="middle" fill="#DCE6FF" font-size="11" font-weight="600">Ready · Day 6</text>
+
+      <!-- Bottle % bar -->
+      <text x="18" y="246" fill="#DCE6FF" font-size="10.5" font-weight="600">Bottle A</text>
+      <text x="154" y="246" text-anchor="end" fill="#FFFFFF" font-size="11.5" font-weight="700">74%</text>
+      <rect x="18" y="254" width="136" height="12" rx="6" fill="#10319C"/>
+      <rect x="18" y="254" width="101" height="12" rx="6" fill="#37C98B"/>
+      <text x="86" y="290" text-anchor="middle" fill="#DCE6FF" font-size="11" font-weight="500">74% left · ~18 pours</text>
+    
+    </g>
+    <!-- Crisp glass specular rim -->
+    <rect x="8" y="8" width="172" height="320" rx="16" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  </g>
+  <!-- Column caption block -->
+  <g transform="translate(44 474)">
+    <rect x="0" y="0" width="26" height="19" rx="9.5" fill="#1749D1"/>
+    <text x="13" y="13.2" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">01</text>
+    <text x="33" y="13.5" fill="#10319C" font-size="13" font-weight="700">Active Flavor</text>
+    <text x="0" y="34" fill="#455B83" font-size="11.2" font-weight="600">Diet Mtn Dew + bottle %</text>
+    <text x="0" y="50" fill="#5E7399" font-size="10.5" font-weight="500">Default idle · tap cycles</text>
+  </g>
+  <!-- State 02: Plain Water (Bypass) -->
+  <g transform="translate(254 118)">
+    <!-- Subtle shadow under bezel -->
+    <rect x="2" y="6" width="188" height="336" rx="24" fill="#10319C" fill-opacity="0.10"/>
+    <!-- Matte-black PET-GF15 brow bezel -->
+    <rect x="0" y="0" width="188" height="336" rx="24" fill="#2B2C2F" stroke="#3F4147" stroke-width="1.2"/>
+    <rect x="4" y="4" width="180" height="328" rx="20" fill="#1A1B1E"/>
+    <!-- Exact 1:1 172x320 IPS screen -->
+    <g transform="translate(8 8)" clip-path="url(#glass-clip-2)">
+
+      <rect width="172" height="320" fill="#10319C"/>
+      <!-- Top status pill -->
+      <rect x="12" y="14" width="148" height="28" rx="14" fill="#1749D1" stroke="#315FDB" stroke-width="1"/>
+      <text x="86" y="32" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700" letter-spacing="1.0">BYPASS</text>
+
+      <!-- Pure water outline emblem (zero orange drop) -->
+      <circle cx="86" cy="86" r="26" fill="#0B2478" stroke="#315FDB" stroke-width="1.5"/>
+      <path d="M86 68 C86 68 73 83 73 91.5 A13 13 0 0 0 99 91.5 C99 83 86 68 86 68 Z" fill="none" stroke="#DCE6FF" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M78 93 Q86 98 94 93" fill="none" stroke="#DCE6FF" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Hero title -->
+      <text x="86" y="150" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="700" letter-spacing="-0.4">Plain</text>
+      <text x="86" y="180" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="700" letter-spacing="-0.4">Water</text>
+
+      <!-- Confirmation copy -->
+      <text x="86" y="212" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="600">0.0 mL flavor</text>
+      <text x="86" y="234" text-anchor="middle" fill="#DCE6FF" font-size="11.5" font-weight="500">Tap to select soda</text>
+
+      <!-- 3-step cycle indicator (A · H2O · B) -->
+      <rect x="18" y="268" width="136" height="28" rx="14" fill="#0B2478"/>
+      <text x="40" y="286" text-anchor="middle" fill="#9BB6F0" font-size="11.5" font-weight="700">A</text>
+      <rect x="61" y="271" width="50" height="22" rx="11" fill="#1749D1"/>
+      <text x="86" y="286" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">H₂O</text>
+      <text x="132" y="286" text-anchor="middle" fill="#9BB6F0" font-size="11.5" font-weight="700">B</text>
+    
+    </g>
+    <!-- Crisp glass specular rim -->
+    <rect x="8" y="8" width="172" height="320" rx="16" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  </g>
+  <!-- Column caption block -->
+  <g transform="translate(254 474)">
+    <rect x="0" y="0" width="26" height="19" rx="9.5" fill="#1749D1"/>
+    <text x="13" y="13.2" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">02</text>
+    <text x="33" y="13.5" fill="#10319C" font-size="13" font-weight="700">Plain Water (Bypass)</text>
+    <text x="0" y="34" fill="#455B83" font-size="11.2" font-weight="600">0.0 mL flavor lock</text>
+    <text x="0" y="50" fill="#5E7399" font-size="10.5" font-weight="500">Short-tap physical button</text>
+  </g>
+  <!-- State 03: Live Pouring Ring -->
+  <g transform="translate(464 118)">
+    <!-- Subtle shadow under bezel -->
+    <rect x="2" y="6" width="188" height="336" rx="24" fill="#10319C" fill-opacity="0.10"/>
+    <!-- Matte-black PET-GF15 brow bezel -->
+    <rect x="0" y="0" width="188" height="336" rx="24" fill="#2B2C2F" stroke="#3F4147" stroke-width="1.2"/>
+    <rect x="4" y="4" width="180" height="328" rx="20" fill="#1A1B1E"/>
+    <!-- Exact 1:1 172x320 IPS screen -->
+    <g transform="translate(8 8)" clip-path="url(#glass-clip-3)">
+
+      <rect width="172" height="320" fill="#1749D1"/>
+      <!-- Top status pill -->
+      <rect x="12" y="14" width="148" height="28" rx="14" fill="#10319C"/>
+      <circle cx="44" cy="28" r="4" fill="#FF9152"/>
+      <text x="95" y="32" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700" letter-spacing="0.9">POURING</text>
+
+      <!-- Active flavor subhead -->
+      <text x="86" y="68" text-anchor="middle" fill="#DCE6FF" font-size="13.5" font-weight="600">Diet Mtn Dew</text>
+
+      <!-- Live Pouring Ring (exact 136 px outer diameter LVGL arc) -->
+      <circle cx="86" cy="166" r="56" fill="none" stroke="#10319C" stroke-width="12"/>
+      <path d="M 86.00 110.00 A 56.00 56.00 0 1 1 34.08 186.98" fill="none" stroke="#FF9152" stroke-width="12" stroke-linecap="round"/>
+
+      <!-- Tabular live dose readout -->
+      <text x="86" y="169" text-anchor="middle" fill="#FFFFFF" font-size="31" font-weight="700" letter-spacing="-0.6">12.4</text>
+      <text x="86" y="191" text-anchor="middle" fill="#DCE6FF" font-size="13.5" font-weight="600">mL</text>
+
+      <!-- Target & Mode telemetry -->
+      <text x="86" y="254" text-anchor="middle" fill="#DCE6FF" font-size="11.5" font-weight="500">Target 18.0 mL · 1:19</text>
+      <rect x="16" y="270" width="140" height="26" rx="13" fill="#10319C"/>
+      <text x="86" y="287" text-anchor="middle" fill="#DCE6FF" font-size="10.5" font-weight="600">Mode A · Sink Co-Pour</text>
+    
+    </g>
+    <!-- Crisp glass specular rim -->
+    <rect x="8" y="8" width="172" height="320" rx="16" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  </g>
+  <!-- Column caption block -->
+  <g transform="translate(464 474)">
+    <rect x="0" y="0" width="26" height="19" rx="9.5" fill="#1749D1"/>
+    <text x="13" y="13.2" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">03</text>
+    <text x="33" y="13.5" fill="#10319C" font-size="13" font-weight="700">Live Pouring Ring</text>
+    <text x="0" y="34" fill="#455B83" font-size="11.2" font-weight="600">12.4 mL · 69% arc</text>
+    <text x="0" y="50" fill="#5E7399" font-size="10.5" font-weight="500">Mode A/B/D active dose</text>
+  </g>
+  <!-- State 04: Privacy Closed -->
+  <g transform="translate(674 118)">
+    <!-- Subtle shadow under bezel -->
+    <rect x="2" y="6" width="188" height="336" rx="24" fill="#10319C" fill-opacity="0.10"/>
+    <!-- Matte-black PET-GF15 brow bezel -->
+    <rect x="0" y="0" width="188" height="336" rx="24" fill="#2B2C2F" stroke="#3F4147" stroke-width="1.2"/>
+    <rect x="4" y="4" width="180" height="328" rx="20" fill="#1A1B1E"/>
+    <!-- Exact 1:1 172x320 IPS screen -->
+    <g transform="translate(8 8)" clip-path="url(#glass-clip-4)">
+
+      <rect width="172" height="320" fill="#1749D1"/>
+      <!-- Brand Orange mechanical shutter match header pill -->
+      <rect x="10" y="14" width="152" height="28" rx="14" fill="#FF9152"/>
+      <text x="86" y="32" text-anchor="middle" fill="#10319C" font-size="10.8" font-weight="800" letter-spacing="0.6">PRIVACY CLOSED</text>
+
+      <!-- Shutter-blocked camera icon -->
+      <circle cx="86" cy="84" r="25" fill="#10319C"/>
+      <rect x="70" y="74" width="32" height="20" rx="4" fill="none" stroke="#DCE6FF" stroke-width="2.2"/>
+      <circle cx="86" cy="84" r="5.5" fill="none" stroke="#DCE6FF" stroke-width="2"/>
+      <line x1="69" y1="99" x2="103" y2="69" stroke="#FF9152" stroke-width="3.2" stroke-linecap="round"/>
+
+      <!-- Hero title -->
+      <text x="86" y="144" text-anchor="middle" fill="#FFFFFF" font-size="25" font-weight="700" letter-spacing="-0.3">Cameras</text>
+      <text x="86" y="173" text-anchor="middle" fill="#FFFFFF" font-size="25" font-weight="700" letter-spacing="-0.3">Off</text>
+
+      <!-- Hardware power-cut badge -->
+      <rect x="20" y="188" width="132" height="24" rx="12" fill="#10319C"/>
+      <text x="86" y="204" text-anchor="middle" fill="#FF9152" font-family='"SF Mono", ui-monospace, Menlo, monospace' font-size="11" font-weight="700">5V_CM4 = 0.0 V</text>
+
+      <!-- Button Mode Ready guarantee -->
+      <text x="86" y="242" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">Button Mode Ready</text>
+      <text x="86" y="264" text-anchor="middle" fill="#DCE6FF" font-size="11.2" font-weight="500">Hold button or pour</text>
+      <text x="86" y="281" text-anchor="middle" fill="#DCE6FF" font-size="11.2" font-weight="500">on scale tray · $0/mo</text>
+    
+    </g>
+    <!-- Crisp glass specular rim -->
+    <rect x="8" y="8" width="172" height="320" rx="16" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  </g>
+  <!-- Column caption block -->
+  <g transform="translate(674 474)">
+    <rect x="0" y="0" width="26" height="19" rx="9.5" fill="#FF9152"/>
+    <text x="13" y="13.2" text-anchor="middle" fill="#10319C" font-size="10.5" font-weight="800">04</text>
+    <text x="33" y="13.5" fill="#10319C" font-size="13" font-weight="700">Privacy Closed</text>
+    <text x="0" y="34" fill="#455B83" font-size="11.2" font-weight="600">Button Mode Ready</text>
+    <text x="0" y="50" fill="#5E7399" font-size="10.5" font-weight="500">Shutter cuts 5V_CM4=0 V</text>
+  </g>
+  <!-- State 05: Bottle A Swap -->
+  <g transform="translate(884 118)">
+    <!-- Subtle shadow under bezel -->
+    <rect x="2" y="6" width="188" height="336" rx="24" fill="#10319C" fill-opacity="0.10"/>
+    <!-- Matte-black PET-GF15 brow bezel -->
+    <rect x="0" y="0" width="188" height="336" rx="24" fill="#2B2C2F" stroke="#3F4147" stroke-width="1.2"/>
+    <rect x="4" y="4" width="180" height="328" rx="20" fill="#1A1B1E"/>
+    <!-- Exact 1:1 172x320 IPS screen -->
+    <g transform="translate(8 8)" clip-path="url(#glass-clip-5)">
+
+      <rect width="172" height="320" fill="#1749D1"/>
+      <!-- Top status pill -->
+      <rect x="12" y="14" width="148" height="28" rx="14" fill="#10319C"/>
+      <text x="86" y="32" text-anchor="middle" fill="#DCE6FF" font-size="10.8" font-weight="700" letter-spacing="0.6">BOTTLE A SWAP</text>
+
+      <!-- 25 deg upright tilt-out + air-clear check badge -->
+      <circle cx="86" cy="84" r="26" fill="#10319C"/>
+      <!-- Tilted bottle silhouette (25 deg) -->
+      <g transform="translate(82 86) rotate(-20)">
+        <rect x="-7" y="-12" width="14" height="24" rx="3" fill="none" stroke="#DCE6FF" stroke-width="2"/>
+        <rect x="-3.5" y="-17" width="7" height="5" rx="1" fill="#DCE6FF"/>
+      </g>
+      <!-- Retract / check badge -->
+      <circle cx="104" cy="99" r="9.5" fill="#37C98B" stroke="#1749D1" stroke-width="2"/>
+      <path d="M100 99 L103 102 L108.5 96" fill="none" stroke="#10319C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Hero title -->
+      <text x="86" y="146" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="700" letter-spacing="-0.4">Air-Cleared</text>
+
+      <!-- Air-clear confirmation pill (high contrast on Navy) -->
+      <rect x="14" y="160" width="144" height="24" rx="12" fill="#10319C"/>
+      <circle cx="27" cy="172" r="3.5" fill="#37C98B"/>
+      <text x="91" y="176" text-anchor="middle" fill="#7BF2BC" font-size="10.8" font-weight="700">1.5 s air-clear OK</text>
+
+      <!-- User instruction -->
+      <text x="86" y="212" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="600">Swap upright 440 mL</text>
+      <text x="86" y="232" text-anchor="middle" fill="#DCE6FF" font-size="11.5" font-weight="500">Close door to prime</text>
+
+      <!-- Bay Hall sensor status pill -->
+      <rect x="16" y="268" width="140" height="26" rx="13" fill="#10319C"/>
+      <circle cx="32" cy="281" r="3.5" fill="#F0A83C"/>
+      <text x="93" y="285" text-anchor="middle" fill="#DCE6FF" font-size="10.5" font-weight="600">Bay A Open · Hall</text>
+    
+    </g>
+    <!-- Crisp glass specular rim -->
+    <rect x="8" y="8" width="172" height="320" rx="16" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  </g>
+  <!-- Column caption block -->
+  <g transform="translate(884 474)">
+    <rect x="0" y="0" width="26" height="19" rx="9.5" fill="#1749D1"/>
+    <text x="13" y="13.2" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="800">05</text>
+    <text x="33" y="13.5" fill="#10319C" font-size="13" font-weight="700">Bottle A Swap</text>
+    <text x="0" y="34" fill="#455B83" font-size="11.2" font-weight="600">Air-Cleared (1.5 s)</text>
+    <text x="0" y="50" fill="#5E7399" font-size="10.5" font-weight="500">25° door Hall sensor open</text>
+  </g>
+  <!-- State 06: Confirm Glass? -->
+  <g transform="translate(1094 118)">
+    <!-- Subtle shadow under bezel -->
+    <rect x="2" y="6" width="188" height="336" rx="24" fill="#10319C" fill-opacity="0.10"/>
+    <!-- Matte-black PET-GF15 brow bezel -->
+    <rect x="0" y="0" width="188" height="336" rx="24" fill="#2B2C2F" stroke="#3F4147" stroke-width="1.2"/>
+    <rect x="4" y="4" width="180" height="328" rx="20" fill="#1A1B1E"/>
+    <!-- Exact 1:1 172x320 IPS screen -->
+    <g transform="translate(8 8)" clip-path="url(#glass-clip-6)">
+
+      <rect width="172" height="320" fill="#1749D1"/>
+      <!-- Top prompt pill -->
+      <rect x="12" y="14" width="148" height="28" rx="14" fill="#FF9152"/>
+      <text x="86" y="32" text-anchor="middle" fill="#10319C" font-size="10.8" font-weight="800" letter-spacing="0.6">MODE C · S09</text>
+
+      <!-- Hero prompt -->
+      <text x="86" y="76" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="700" letter-spacing="-0.3">Confirm</text>
+      <text x="86" y="104" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="700" letter-spacing="-0.3">Glass?</text>
+
+      <!-- Reason & safety guarantee -->
+      <text x="86" y="132" text-anchor="middle" fill="#DCE6FF" font-size="11.8" font-weight="600">Opaque tumbler</text>
+      <text x="86" y="150" text-anchor="middle" fill="#B7CCF7" font-size="10.8" font-weight="500">0.0 mL blind fire</text>
+
+      <!-- Proposed flavor/dose pill -->
+      <rect x="14" y="164" width="144" height="24" rx="12" fill="#10319C"/>
+      <text x="86" y="180" text-anchor="middle" fill="#DCE6FF" font-size="10.5" font-weight="600">Diet Mtn Dew · 12.0 mL</text>
+
+      <!-- Primary 1-tap Confirm button (matches display_147_ui.cpp g_btn_approve) -->
+      <rect x="14" y="204" width="144" height="46" rx="12" fill="#FF9152"/>
+      <text x="86" y="232" text-anchor="middle" fill="#10319C" font-size="14" font-weight="800" letter-spacing="0.5">CONFIRM</text>
+
+      <!-- Secondary Cancel button (matches display_147_ui.cpp g_btn_decline) -->
+      <rect x="14" y="260" width="144" height="40" rx="10" fill="#10319C" stroke="#315FDB" stroke-width="1"/>
+      <text x="86" y="284" text-anchor="middle" fill="#DCE6FF" font-size="12.5" font-weight="700" letter-spacing="0.5">CANCEL</text>
+    
+    </g>
+    <!-- Crisp glass specular rim -->
+    <rect x="8" y="8" width="172" height="320" rx="16" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  </g>
+  <!-- Column caption block -->
+  <g transform="translate(1094 474)">
+    <rect x="0" y="0" width="26" height="19" rx="9.5" fill="#FF9152"/>
+    <text x="13" y="13.2" text-anchor="middle" fill="#10319C" font-size="10.5" font-weight="800">06</text>
+    <text x="33" y="13.5" fill="#10319C" font-size="13" font-weight="700">Confirm Glass?</text>
+    <text x="0" y="34" fill="#455B83" font-size="11.2" font-weight="600">Mode C S09 opaque</text>
+    <text x="0" y="50" fill="#5E7399" font-size="10.5" font-weight="500">1-tap prompt · σ > 22%</text>
+  </g>
+
+  <!-- Bottom hardware interaction bar -->
+  <line x1="44" y1="548" x2="1282" y2="548" stroke="#C7D3E8" stroke-width="1"/>
+  <text x="44" y="574" fill="#10319C" font-size="11.5" font-weight="700">Front-Brow Placement:</text>
+  <text x="176" y="574" fill="#455B83" font-size="11.5" font-weight="500">Z = 212–250 mm (pitched 15° up, +134.2 mm clear under 17&quot; light rail)  ·  Short tap: Flavor A → Plain Water → Flavor B  ·  Press &amp; hold: 2.30 mL/s offline ($0/mo)</text>
+</svg>
