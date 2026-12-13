@@ -247,12 +247,20 @@
       "material": "Polymaker Fiberon PET-GF15, black",
       "plate_offset_mm": {
         "value": [
-          -3.4,
+          0.55,
           0.0
         ],
-        "reason": "Balance the bead margins of the ceiling-down enclosure and its bed-rooted support trees."
+        "reason": "Center the combined ceiling-down back-top, its 3 bed-rooted support trees, and its Full Coupon 8 heavy perimeter brim symmetrically (~20.34 mm margin on both left and right edges, >20 mm border on all 4 sides)."
       },
       "settings": {
+        "brim_type": {
+          "value": "no_brim",
+          "reason": "Replaced by the separate-object Full Coupon 8 heavy snap-off perimeter brim."
+        },
+        "brim_width": {
+          "value": "0",
+          "reason": "No slicer auto-brim outside the Full Coupon 8 heavy snap-off perimeter brim."
+        },
         "curr_bed_type": {
           "value": "Textured PEI Plate",
           "reason": "Mark1 prints the back-top on textured PEI for the specified roof finish."
@@ -317,6 +325,67 @@
             ]
           },
           "features": [
+            {
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "width_mm": 10.0,
+              "collar_gap_mm": 2.3,
+              "collar_height_mm": 3.08,
+              "contact_layers": 2,
+              "contact_gap_mm": 0.06,
+              "part_elephant_foot_mm": 0.12,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 40.0,
+              "corner_keep_mm": 20.0,
+              "exclude_boxes_print_mm": [
+                [
+                  -122.0,
+                  114.0,
+                  -80.5,
+                  136.0
+                ],
+                [
+                  91.0,
+                  117.5,
+                  122.0,
+                  136.0
+                ],
+                [
+                  -73.5,
+                  -150.0,
+                  -50.0,
+                  -131.5
+                ],
+                [
+                  3.0,
+                  -150.0,
+                  11.5,
+                  -131.5
+                ],
+                [
+                  46.0,
+                  -150.0,
+                  59.5,
+                  -131.5
+                ],
+                [
+                  93.5,
+                  -150.0,
+                  102.5,
+                  -132.5
+                ],
+                [
+                  88.0,
+                  -150.0,
+                  108.0,
+                  -141.5
+                ]
+              ],
+              "reason": "Separate-object two-layer (0.44 mm) discrete snap-teeth heavy perimeter brim (Full Coupon 8 expanding-chamfer recipe matching funnel-frame) anchoring back-top's entire ceiling-down roof footprint — including both cantilevered funnel-opening legs, both ±X flanks, and both rounded rear corners — on bare Textured PEI. collar_gap_mm = 2.30 clears the 0.5:1 additive roof-edge chamfer (+1.54 mm flare at Z 3.08 mm) by +0.76 mm through the full collar height; contact_gap_mm = 0.06 with part_elephant_foot_mm = 0.12 (over elefant_foot_compensation = 0) gives -0.06 mm L1 / +0.06 mm L2 contact on vertical edges and -0.11 mm L1 / -0.10 mm L2 snap-off bite on the 0.5:1 chamfer; five exclude_boxes keep the three bed-rooted support tree landing pads and two detached rear label-channel T-bars unobstructed."
+            },
             {
               "name": "Roof side edge transition",
               "kind": "transition_band",

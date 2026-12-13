@@ -805,15 +805,15 @@
   },
   "HSM-0081": {
     "title": "Enclosure back top · Mark2 print plan",
-    "sha256": "41c292d8c3fa03bc16dc73bdad8e0008a92050efbc7936706884f6e1047029da",
-    "slice": ".cache/prints/trial/2026-12-12-back-top-mark2-22f5a1c6-textured-pei/2026-12-12-back-top-mark2-22f5a1c6-textured-pei.gcode.3mf",
+    "sha256": "edc6b17f6922ad8be1f05871e24ece7ac794bda38b3e87345e4d7a53683b0c15",
+    "slice": ".cache/prints/trial/2026-12-13-back-top-mark2-22f5a1c6-textured-pei/2026-12-13-back-top-mark2-22f5a1c6-textured-pei.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "back-top",
-    "recipe_sha256": "d1e39abb64505dbc3b3a5ba2a4156923f003aed8ae99c44dfe51bedafebe7f52",
-    "project_sha256": "7da592282e9264e23b7d925ddec8b8b71041ee23cebb5483e3784fbe4811d23b",
-    "archive_sha256": "cd5789f1b8eaef06940e568fbf227a16eb8f68675b1d1e44fc90703fa452d485",
-    "gcode_sha256": "6b2eb28c7698770ced4d49b1c2622848744745b9d2007cfffe11222ca6de438f",
+    "recipe_sha256": "38f93e74ecc625a4ec4fa9cb97b700a2d4295b56d0892b53cb71603128415a92",
+    "project_sha256": "9a243239744fbfa811b4bf4a9a9c270e473404d93c8739a8de5f84ebe50fa914",
+    "archive_sha256": "0aa8d3415c6b9b5add37adb3c40efb313b16568b9f75679c3e0dac59671c8532",
+    "gcode_sha256": "2d32aab7e30c1f8848baf9ee1535a55b7265662f29640f4531e4b3e59e9fc1af",
     "kind": "plan",
     "layers": 1010,
     "model_sha256": "c131070974bec201d6af7a1e5602b671f13f7c686dba3e79653aa612b34e1f68",
@@ -831,7 +831,7 @@
       "Support roots": "Build plate and model",
       "Requested top gap": "0.24 mm",
       "Top interface": "3 layers, 0 mm spacing",
-      "Bridge flow": "1.25 (external only; 13,689 internal bridges normalized)",
+      "Bridge flow": "1.25 (external only; 16,158 internal bridges normalized)",
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s",
       "Rail roofs": "Breakaway caps carry the bearings, with roots on the inboard shoulders and a clear vent.",
@@ -844,9 +844,10 @@
       "Rear label stops": "The 45° channel floors print from the rear wall. Slide FLAVOR B and DRAIN down their rails until their two flat ends reach the stops.",
       "Funnel frame": "Press the two rear M3 inserts in from above the roof opening, square to the 45° seats. Fit the matching frame and install M3 × 12 screws.",
       "Nameplate hosts": "All four blind M3 insert hosts grow off the inner rear wall on 45° ceiling-down corbels with 3.0 mm backing behind the 6.7 mm pilots and 100% solid host roots.",
-      "WAGO pockets": "Each of the six 8.20 × 18.70 mm wells has a separate floor tree. Withdraw its crown through the connector mouth."
+      "WAGO pockets": "Each of the six 8.20 × 18.70 mm wells has a separate floor tree. Withdraw its crown through the connector mouth.",
+      "Brim": "Separate-object Full Coupon 8 heavy snap-off perimeter brim (10.0 × 3.08 mm collar, 2.30 mm chamfer-clearing trench, 2-layer discrete snap teeth, bare-bed pads for 3 trees and rear T-bars)"
     },
-    "recipe_commit": "f374cb70cfd599e7930fddfc356d4ddda4646ad5"
+    "recipe_commit": "43e73ef05be7cffa7f56c520bcc607209d7d79bc"
   },
   "HSM-0082": {
     "title": "PET-GF accessory plate · Mark2 print plan",

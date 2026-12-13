@@ -47,9 +47,9 @@
     "material": "HSM-0081",
     "filament": "PET-GF",
     "thumbnail": "/parts/plates/back-top.webp",
-    "detail": "Mark2 · PET-GF · four equipment receivers, six floor-rooted WAGO trees, single-strand floating rail supports, sloped funnel seats and chamfered label channels",
+    "detail": "Mark2 · PET-GF · four equipment receivers, six floor-rooted WAGO trees, single-strand floating rail supports, sloped funnel seats, chamfered label channels and Full Coupon 8 heavy snap-off perimeter brim",
     "href": "/parts#material:HSM-0081?view=print",
-    "download": "/print-archive/7fb530bbc09755dc6ab60c38bb92475d3922f390/enclosure-back-top-mark2.3mf",
+    "download": "/print-archive/0077b10f99390dcf0f4f95f931a298f229f5a629/enclosure-back-top-mark2.3mf",
     "parts": [
       {
         "label": "Enclosure back top",
