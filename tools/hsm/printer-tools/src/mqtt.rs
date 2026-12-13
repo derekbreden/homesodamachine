@@ -341,6 +341,9 @@ impl Connection {
         }
         Ok(())
     }
+    pub fn printer_name(&self) -> &str {
+        &self.printer.name
+    }
     pub fn verify_full_throttle(&mut self) -> Result<Value> {
         let deadline = Instant::now() + self.timeout;
         while Instant::now() < deadline {
@@ -352,14 +355,19 @@ impl Connection {
                     self.next(poll_until.saturating_duration_since(Instant::now()))?
                 {
                     if message["print"].get("xcam").is_some()
-                        && crate::ai::not_at_full_throttle(&self.state["print"]).is_empty()
+                        && crate::ai::not_at_full_throttle_for(
+                            Some(&self.printer.name),
+                            &self.state["print"],
+                        )
+                        .is_empty()
                     {
                         return Ok(self.state["print"].clone());
                     }
                 }
             }
         }
-        let remaining = crate::ai::not_at_full_throttle(&self.state["print"]);
+        let remaining =
+            crate::ai::not_at_full_throttle_for(Some(&self.printer.name), &self.state["print"]);
         bail!(
             "{}: AI monitoring did not reach full throttle ({})",
             self.printer.name,

@@ -145,7 +145,21 @@ fn flag_supported(status: &Value, detector: FlagDetector) -> bool {
     hex_bits(&status["fun2"], detector.fun2_bit, 1) == Some(1)
 }
 
+pub fn target_sensitivity(printer: Option<&str>, field: &str) -> &'static str {
+    if printer.is_some_and(|name| name.eq_ignore_ascii_case("Mark2")) && field == "nozzle_clumping"
+    {
+        "medium"
+    } else {
+        "high"
+    }
+}
+
+#[cfg(test)]
 pub fn decode(status: &Value) -> Option<Value> {
+    decode_for(None, status)
+}
+
+pub fn decode_for(printer: Option<&str>, status: &Value) -> Option<Value> {
     let xcam = status.get("xcam");
     let has_xcam = xcam.is_some_and(Value::is_object);
     let has_cfg = status.get("cfg").is_some_and(Value::is_string);
@@ -164,14 +178,19 @@ pub fn decode(status: &Value) -> Option<Value> {
             }
             let enabled = u64_bits(cfg, detector.enable_bit, 1) != 0;
             let sensitivity = xcam_sensitivity(u64_bits(cfg, detector.sensitivity_bit, 2));
+            let target = target_sensitivity(printer, detector.field);
             out.insert(
                 detector.field.into(),
                 json!({"enabled": enabled, "sensitivity": sensitivity}),
             );
             if !enabled {
                 degraded.push(format!("{}: off", detector.field));
-            } else if sensitivity != "high" {
-                degraded.push(format!("{}: {sensitivity}", detector.field));
+            } else if sensitivity != target {
+                if target == "high" {
+                    degraded.push(format!("{}: {sensitivity}", detector.field));
+                } else {
+                    degraded.push(format!("{}: {sensitivity} (want {target})", detector.field));
+                }
             }
         }
         for detector in FLAG_DETECTORS {
@@ -250,8 +269,13 @@ pub fn decode(status: &Value) -> Option<Value> {
     Some(Value::Object(out))
 }
 
+#[cfg(test)]
 pub fn not_at_full_throttle(status: &Value) -> Vec<String> {
-    decode(status)
+    not_at_full_throttle_for(None, status)
+}
+
+pub fn not_at_full_throttle_for(printer: Option<&str>, status: &Value) -> Vec<String> {
+    decode_for(printer, status)
         .and_then(|value| {
             value["not_at_full_throttle"].as_array().map(|items| {
                 items
@@ -264,12 +288,14 @@ pub fn not_at_full_throttle(status: &Value) -> Vec<String> {
 }
 
 pub fn set_full_throttle(connection: &mut Connection) -> Result<Value> {
+    let printer = connection.printer_name().to_owned();
     let status = connection.status()?;
     let has_xcam_cfg = status["xcam"].get("cfg").and_then(Value::as_u64).is_some();
     if has_xcam_cfg {
         for detector in SENSITIVITY_DETECTORS {
             if sensitivity_supported(&status, detector) {
-                connection.xcam_control(detector.module, true, Some("high"))?;
+                let target = target_sensitivity(Some(&printer), detector.field);
+                connection.xcam_control(detector.module, true, Some(target))?;
             }
         }
         for detector in FLAG_DETECTORS {
@@ -290,7 +316,7 @@ pub fn set_full_throttle(connection: &mut Connection) -> Result<Value> {
     }
 
     let fresh = connection.verify_full_throttle()?;
-    decode(&fresh).context("Printer status has no AI monitoring telemetry")
+    decode_for(Some(&printer), &fresh).context("Printer status has no AI monitoring telemetry")
 }
 
 pub fn run(args: &mut Args) -> Result<()> {
@@ -325,7 +351,8 @@ pub fn run(args: &mut Args) -> Result<()> {
             set_full_throttle(&mut connection)?
         } else {
             let status = connection.status()?;
-            decode(&status).context("Printer status has no AI monitoring telemetry")?
+            decode_for(Some(&printer.name), &status)
+                .context("Printer status has no AI monitoring telemetry")?
         };
         results.push(json!({
             "printer": printer.name,
@@ -425,6 +452,48 @@ mod tests {
         assert_eq!(
             not_at_full_throttle(&legacy),
             vec!["overall: medium", "first_layer_inspection: off"]
+        );
+    }
+
+    #[test]
+    fn mark2_keeps_nozzle_clumping_at_medium_as_standing_target() {
+        let mark2_target_cfg = (1u64 << 7)
+            | (2u64 << 8)
+            | (1u64 << 10)
+            | (2u64 << 11)
+            | (1u64 << 13)
+            | (1u64 << 14) // medium nozzle_clumping
+            | (1u64 << 16)
+            | (2u64 << 17)
+            | (1u64 << 20);
+        let status = json!({
+            "cfg": "801857DAB9",
+            "fun": "10027FF1AFFF9CB3",
+            "fun2": "10000013FF",
+            "xcam": {
+                "buildplate_marker_detector": true,
+                "cfg": mark2_target_cfg,
+                "first_layer_inspector": true,
+                "halt_print_sensitivity": "medium",
+                "print_halt": true,
+                "printing_monitor": true,
+                "spaghetti_detector": true
+            }
+        });
+        let mark2_decoded = decode_for(Some("Mark2"), &status).unwrap();
+        assert_eq!(mark2_decoded["full_throttle"], true);
+        assert!(not_at_full_throttle_for(Some("Mark2"), &status).is_empty());
+        assert_eq!(
+            not_at_full_throttle_for(Some("H2C"), &status),
+            vec!["nozzle_clumping: medium"]
+        );
+
+        let all_high_cfg = mark2_target_cfg ^ (1u64 << 14) ^ (2u64 << 14);
+        let mut high_status = status.clone();
+        high_status["xcam"]["cfg"] = json!(all_high_cfg);
+        assert_eq!(
+            not_at_full_throttle_for(Some("Mark2"), &high_status),
+            vec!["nozzle_clumping: high (want medium)"]
         );
     }
 }

@@ -181,7 +181,7 @@ fn summary(printer: &config::Printer, timeout: Duration) -> Result<Value> {
             .map(|n| json!({"id":n["id"],"type":n["type"],"diameter":n["diameter"],"sn":n["sn"]}))
             .collect::<Vec<_>>());
     }
-    if let Some(ai_monitoring) = ai::decode(&status) {
+    if let Some(ai_monitoring) = ai::decode_for(Some(&printer.name), &status) {
         result["ai_monitoring"] = ai_monitoring;
     }
     Ok(result)

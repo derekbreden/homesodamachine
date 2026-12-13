@@ -28,11 +28,16 @@ and compact playback archived in iCloud Drive.
 
 ## AI monitoring
 
-Both H2Cs keep every supported AI camera monitor **on at `high` sensitivity**:
-spaghetti detection (`spaghetti_detector`), nozzle clumping (`clump_detector`),
+Both H2Cs keep every supported AI camera monitor **on at `high` sensitivity** —
+with one standing exception: **Mark2 keeps `nozzle_clumping` (`clump_detector`)
+at `medium`** until Derek explicitly restores it (he put Mark2 on hiatus from
+`high` nozzle-clumping sensitivity on 2026-12-12 because residue on Mark2 has
+not been cleaned sufficiently yet with the new supplies). Leave Mark2's
+`nozzle_clumping` at `medium`; keep spaghetti detection (`spaghetti_detector`),
 air printing (`airprint_detector`), purge chute pile-up (`pileup_detector`),
 first-layer inspection (`first_layer_inspector`), build-plate marker detection
-(`buildplate_marker_detector`) and build-plate alignment (`plate_offset_switch`).
+(`buildplate_marker_detector`), build-plate alignment (`plate_offset_switch`),
+and every detector on Mark1 at `high`.
 
 ```sh
 hsm-printer ai
@@ -42,10 +47,12 @@ hsm-printer ai all high
 
 `hsm-printer status` and `hsm-printer ai` decode `xcam.cfg`, `cfg`, `fun` and
 `fun2` from LAN MQTT telemetry into `ai_monitoring`, including `full_throttle`
-and `not_at_full_throttle`. `hsm-printer ai <printer> high` sets every supported
-monitor to on / `high` via `xcam_control_set` and verifies the updated bitmask
-from a fresh `pushall` report. `hsm-printer send` and `hsm-printer print` print
-a preflight warning whenever any supported monitor is off or below `high`, and
+and `not_at_full_throttle` (treating `nozzle_clumping: medium` as the standing
+target on Mark2). `hsm-printer ai <printer> high` sets every supported
+monitor to its standing target (`high`, and `medium` for `clump_detector` on
+Mark2) via `xcam_control_set` and verifies the updated bitmask from a fresh
+`pushall` report. `hsm-printer send` and `hsm-printer print` print a preflight
+warning whenever any supported monitor differs from its standing target, and
 record `ai_monitoring` in the launch receipt.
 
 Treat every AI firing as a diagnostic signal, never an annoyance to silence:
