@@ -202,6 +202,29 @@ small bodies without interface labels count. A fine layer band alone excludes no
 Other parts using the shared geometry still require their own native slice and physical
 surface check before claiming the tee result transfers to them.
 
+## Bed adhesion (PET-GF on bare Textured PEI)
+
+Large PET-GF parts printed on bare Textured PEI (all four enclosure quadrants,
+cold-core shell and lid, funnel frame, and sharp-cornered flat bases) use our
+separate-object **Full Coupon 8 heavy snap-off perimeter brim** (`heavy_perimeter_brim`
+in [`pieces.json`](enclosure/trial-preparation/pieces.json): `10.0 × 3.08 mm` box-beam
+collar with 2-layer discrete snap teeth, `brim_type: no_brim`, `brim_width: 0`). Do
+not fall back to Bambu Studio's `auto_brim` (which silently emits zero brim beads on
+broad footprints and breaks away on sharp corners), and do not skip the brim because
+a part has lower chamfers or exterior tree roots — configure the brim to fit them:
+
+- **Vertical walls (`elefant_foot_compensation = 0.15`)**: `collar_gap_mm = 0.75`,
+  `contact_gap_mm = -0.06`, `part_elephant_foot_mm = 0.15`.
+- **Expanding lower chamfers/corbels (`elefant_foot_compensation = 0`, e.g., `back-top`,
+  `funnel-frame`)**: widen `collar_gap_mm` (e.g., `2.30`) so the `3.08 mm` collar stays
+  clear of the flared wall, with `contact_gap_mm = 0.06` and `part_elephant_foot_mm = 0.12`.
+- **Open interior cavities with bed-rooted trees (e.g., `front-top`, snap caps)**: set
+  `exterior_only: true`.
+- **Exterior bed-rooted trees or detached Z = 0 islands (e.g., `back-top`, `funnel-frame`)**:
+  open bare-bed pads with `exclude_boxes_print_mm` (in pre-yaw print coordinates) and
+  inspect the generated brim overlay against the `Z = 0..3.08 mm` cross-section and tree
+  feet before slicing.
+
 ## Filament use
 
 PET-GF uses the [localized cooling policy](cooling/README.md): ordinary part
