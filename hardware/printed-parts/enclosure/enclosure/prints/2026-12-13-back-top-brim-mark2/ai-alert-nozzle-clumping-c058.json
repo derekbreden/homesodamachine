@@ -1,0 +1,68 @@
+{
+  "purpose": "Record Mark2 nozzle-clumping false-positive investigation on task 1561472199 (enclosure-back-top) from Canon EOS R50 V macro video A_0001C058A261213_1356129V_CANON.MP4 per tools/bambu-printers.md.",
+  "recorded_at": "2026-12-13T19:15:00+00:00",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "printer_task_id": "1561472199",
+  "part": "enclosure-back-top (HSM-0081)",
+  "alert_type": "nozzle_clumping",
+  "ai_sensitivity_at_trigger": "medium",
+  "ai_sensitivity_after_operator_change": "low",
+  "standing_policy_update": "Mark2 standing nozzle_clumping target lowered from medium to low in tools/hsm/printer-tools/src/ai.rs and tools/bambu-printers.md until replacement of Mark2's left 0.4 mm hotend and silicone sock is confirmed.",
+  "detector_mechanism": "Rear-mounted optical nozzle camera (M993 A1 B1 C1); plate_1.gcode emits G39.1 calibration only at print start and contains zero mid-print G39 probing commands.",
+  "internal_bridge_control": "Unlike Mark2's 2026-12-04 alert (task 1523359362), this slice already has all 16,158 internal dense-infill bridges normalized off bridge_flow=1.25, ruling out 153% internal-bridge over-extrusion as the active cause.",
+  "source_video": {
+    "camera": "Canon EOS R50 V",
+    "filename": "A_0001C058A261213_1356129V_CANON.MP4",
+    "archive_path": "Canon-R50V/2026-12-13/A_0001C058A261213_1356129V_CANON.MP4",
+    "sha256": "5eef19fd847aa2f37d1a4672306c45353857ef0a5081d46d419ebeed7b21def1",
+    "bytes": 296689063,
+    "resolution": "1920x1080",
+    "fps": "30000/1001",
+    "duration_seconds": 66.4,
+    "frame_count": 1990,
+    "audio_codec": "aac 48000 Hz stereo",
+    "captured_context": "Filmed by Derek during active PET-GF15 printing on Mark2 around layers ~256-260 (long after resuming on low sensitivity); Derek confirms the nozzle and print looked identical when the medium-sensitivity clumping alert fired."
+  },
+  "optical_measurements": {
+    "calibration_method": "2D FFT vertical periodicity on the 0.24 mm fluted exterior wall layers in the exact focal plane directly beneath the active left nozzle tip.",
+    "frame_t54_12s": {
+      "offset_seconds": 54.12,
+      "scale_px_per_mm": 20.83,
+      "scale_px_per_024mm_layer": 5.0,
+      "left_nozzle_crusted_span_mm": 6.2,
+      "right_nozzle_clean_cone_span_mm": 2.8,
+      "width_ratio_left_vs_right": 2.21,
+      "exposed_left_cone_height_mm": 2.0
+    },
+    "frame_t46_00s": {
+      "offset_seconds": 46.0,
+      "scale_px_per_mm": 30.3,
+      "scale_px_per_024mm_layer": 7.27,
+      "left_nozzle_crusted_span_mm": 6.1,
+      "notes": "Closer zoom 8.12 s earlier confirms the identical crust geometry (left sock-rim lobe, blackened upper cone with one tiny bare-metal glint, and right drooping crusty flap)."
+    }
+  },
+  "visual_and_audio_findings": {
+    "left_nozzle_and_sock": "Rigid, baked-on ~6.1-6.2 mm-wide black PET-GF15 crust skirt clinging across both flanks of the left 0.4 mm nozzle cone and the lower lip of the silicone sock (~2.2x the ~2.8 mm bare-metal diameter of the clean right nozzle in the same frame). Includes a distinct dark lobe on the left sock edge, roughened fibrous crust hiding the upper steel cone with micro-barbs on the lower-left flank, and a drooping crusty wing/flap along the right sock rim.",
+    "temporal_stability": "Crust silhouette is completely rigid and stationary across t=16.3s, t=46.0s, t=54.1s, t=54.4s, and t=56.0s; zero live blob growth, zero active curling, and zero stringing or oozing during travel (t=15.5-17.2s).",
+    "progression_since_2026_12_04": "Compared directly against Derek's 2026-12-04 paused macro photo on task 1523359362 (ai-alert-layer27.json), the same dark PET-GF15 collar around the upper cone and right sock rim has thickened and expanded onto both sides of the sock opening despite intervening cleaning attempts.",
+    "part_and_audio_health": "Active enclosure-back-top print is clean: uniform 0.24 mm fluted exterior walls, crisp slim interior support tree (t=31.7s), clean cylindrical standoffs/ribs (t=40.5s), no layer shifts or lifting, and steady stepper/fan audio across all 66.4 s with no nozzle-scraping ticks or extruder clicks.",
+    "incidental_findings": "A loose pale filament wisp is snagged diagonally across the front face of the left part-cooling fan duct (unchanged from t=16.3s to t=54.1s)."
+  },
+  "trigger_hypothesis": [
+    "Baseline margin exhaustion (primary, directly observed): the permanent ~6.1-6.2 mm crusty black collar + bilateral sock-rim flaps already erase the visual silhouette margin between a clean 2.8 mm metal cone and a forming black clump, pushing Mark2 across the medium-sensitivity threshold even during flawless extrusion.",
+    "Episodic contrast spikes (why it fires mid-print rather than immediately): when the already-widened black nozzle silhouette sweeps over narrow fluted wall crests, internal ribs, or open chamber gaps with bright chamber-LED backlight and intense white specular glare off freshly laid molten black PET-GF15 right under the tip (t=46.0s, t=54.1s, t=56.0s), the jagged crust wings pop into maximum dark-on-bright contrast.",
+    "Unseen rear face & recessed camera optics: Canon C058 views the front (CAUTION HOT) side while the H2C nozzle camera views the rear face of the same nozzle/sock; the rear crust is likely equal or heavier, and any residual haze on the recessed rear nozzle-camera lens further blurs the black crust and silicone sock into one larger dark mass."
+  ],
+  "next_step_plan": {
+    "action": "After task 1561472199 completes, replace Mark2's left 0.4 mm hotend and silicone sock to establish a clean Day-0 baseline and observe the clean-to-triggering transition cleanly.",
+    "checklist_at_swap": [
+      "Photograph the removed old hotend and silicone sock from BOTH front and rear (the nozzle camera's actual view) before discarding or cleaning.",
+      "Inspect/replace Mark2's nozzle wiping pad (new Bambu H2 wiping pads from us805513784591437824) so a caked wiper does not immediately re-smear PET-GF onto the fresh cone.",
+      "With Mark2 powered off, IPA-swab the recessed rear nozzle-camera lens (Chinco foam swabs B0GGY9QYHM) and remove the snagged filament wisp from the left fan duct.",
+      "Decide hotend variant intentionally: fresh standard hardened/tungsten 0.4 mm to observe baseline buildup curve on the same hardware, OR anti-stick MPVD nano-coated 0.4 mm (B0GVKG93VW, verify left-side fit first) to test whether non-stick coating prevents collar buildup altogether.",
+      "Once confirmed installed, log the swap in tools/bambu-maintenance.md, capture a Day-0 reference photo, and restore Mark2's standing nozzle_clumping sensitivity from low back to high."
+    ]
+  }
+}

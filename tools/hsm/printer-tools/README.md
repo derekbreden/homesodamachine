@@ -7,9 +7,10 @@ commands in Rust.
 `status` decodes each printer's `xcam.cfg` and `cfg` AI monitoring flags into
 `ai_monitoring` alongside job, temperature, nozzle and external-spool telemetry.
 `ai [all|PRINTER]` reads those flags; `ai [all|PRINTER] high` enables every
-supported AI monitor at its standing target (`high`, and `medium` for
-`clump_detector` on Mark2) over LAN MQTT (`xcam_control_set`) and verifies the
-reported bitmask from a fresh `pushall` report. `print` and `send` warn in
+supported AI monitor at its standing target (`high`, and `low` for
+`clump_detector` on Mark2 until its left nozzle replacement is confirmed) over
+LAN MQTT (`xcam_control_set`) and verifies the reported bitmask from a fresh
+`pushall` report. `print` and `send` warn in
 preflight output when any supported AI monitor differs from its standing target
 and record `ai_monitoring` in the launch receipt.
 

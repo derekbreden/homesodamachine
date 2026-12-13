@@ -148,7 +148,7 @@ fn flag_supported(status: &Value, detector: FlagDetector) -> bool {
 pub fn target_sensitivity(printer: Option<&str>, field: &str) -> &'static str {
     if printer.is_some_and(|name| name.eq_ignore_ascii_case("Mark2")) && field == "nozzle_clumping"
     {
-        "medium"
+        "low"
     } else {
         "high"
     }
@@ -456,13 +456,13 @@ mod tests {
     }
 
     #[test]
-    fn mark2_keeps_nozzle_clumping_at_medium_as_standing_target() {
+    fn mark2_keeps_nozzle_clumping_at_low_as_standing_target() {
         let mark2_target_cfg = (1u64 << 7)
             | (2u64 << 8)
             | (1u64 << 10)
             | (2u64 << 11)
             | (1u64 << 13)
-            | (1u64 << 14) // medium nozzle_clumping
+            | (0u64 << 14) // low nozzle_clumping
             | (1u64 << 16)
             | (2u64 << 17)
             | (1u64 << 20);
@@ -485,15 +485,21 @@ mod tests {
         assert!(not_at_full_throttle_for(Some("Mark2"), &status).is_empty());
         assert_eq!(
             not_at_full_throttle_for(Some("H2C"), &status),
-            vec!["nozzle_clumping: medium"]
+            vec!["nozzle_clumping: low"]
         );
 
-        let all_high_cfg = mark2_target_cfg ^ (1u64 << 14) ^ (2u64 << 14);
+        let mut medium_status = status.clone();
+        medium_status["xcam"]["cfg"] = json!(mark2_target_cfg | (1u64 << 14));
+        assert_eq!(
+            not_at_full_throttle_for(Some("Mark2"), &medium_status),
+            vec!["nozzle_clumping: medium (want low)"]
+        );
+
         let mut high_status = status.clone();
-        high_status["xcam"]["cfg"] = json!(all_high_cfg);
+        high_status["xcam"]["cfg"] = json!(mark2_target_cfg | (2u64 << 14));
         assert_eq!(
             not_at_full_throttle_for(Some("Mark2"), &high_status),
-            vec!["nozzle_clumping: high (want medium)"]
+            vec!["nozzle_clumping: high (want low)"]
         );
     }
 }

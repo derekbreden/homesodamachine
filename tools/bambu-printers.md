@@ -30,11 +30,15 @@ and compact playback archived in iCloud Drive.
 
 Both H2Cs keep every supported AI camera monitor **on at `high` sensitivity** —
 with one standing exception: **Mark2 keeps `nozzle_clumping` (`clump_detector`)
-at `medium`** until Derek explicitly restores it (he put Mark2 on hiatus from
-`high` nozzle-clumping sensitivity on 2026-12-12 because residue on Mark2 has
-not been cleaned sufficiently yet with the new supplies). Leave Mark2's
-`nozzle_clumping` at `medium`; keep spaghetti detection (`spaghetti_detector`),
-air printing (`airprint_detector`), purge chute pile-up (`pileup_detector`),
+at `low`** until Mark2's left hotend/nozzle replacement is confirmed (set on
+2026-12-13 after clumping detection kept false-firing on Mark2 even at `medium`,
+so prints finish reliably even if the nozzle swap has not happened yet; see the
+[Canon C058 macro nozzle diagnosis](../hardware/printed-parts/enclosure/enclosure/prints/2026-12-13-back-top-brim-mark2/ai-alert-nozzle-clumping-c058.json),
+which measured a baked-on ~6.1–6.2 mm PET-GF15 crust skirt around the left cone
+and silicone sock lip vs ~2.8 mm on the clean right cone). Leave Mark2's
+`nozzle_clumping` at `low` until Derek or an agent confirms the new hotend and
+sock are installed; keep spaghetti detection (`spaghetti_detector`), air
+printing (`airprint_detector`), purge chute pile-up (`pileup_detector`),
 first-layer inspection (`first_layer_inspector`), build-plate marker detection
 (`buildplate_marker_detector`), build-plate alignment (`plate_offset_switch`),
 and every detector on Mark1 at `high`.
@@ -47,13 +51,14 @@ hsm-printer ai all high
 
 `hsm-printer status` and `hsm-printer ai` decode `xcam.cfg`, `cfg`, `fun` and
 `fun2` from LAN MQTT telemetry into `ai_monitoring`, including `full_throttle`
-and `not_at_full_throttle` (treating `nozzle_clumping: medium` as the standing
-target on Mark2). `hsm-printer ai <printer> high` sets every supported
-monitor to its standing target (`high`, and `medium` for `clump_detector` on
-Mark2) via `xcam_control_set` and verifies the updated bitmask from a fresh
-`pushall` report. `hsm-printer send` and `hsm-printer print` print a preflight
-warning whenever any supported monitor differs from its standing target, and
-record `ai_monitoring` in the launch receipt.
+and `not_at_full_throttle` (treating `nozzle_clumping: low` as the standing
+target on Mark2 until its nozzle replacement is confirmed). `hsm-printer ai
+<printer> high` sets every supported monitor to its standing target (`high`, and
+`low` for `clump_detector` on Mark2) via `xcam_control_set` and verifies the
+updated bitmask from a fresh `pushall` report. `hsm-printer send` and
+`hsm-printer print` print a preflight warning whenever any supported monitor
+differs from its standing target, and record `ai_monitoring` in the launch
+receipt.
 
 Treat every AI firing as a diagnostic signal, never an annoyance to silence:
 
