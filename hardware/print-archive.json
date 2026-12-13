@@ -4668,6 +4668,12 @@
       "bytes": 137431,
       "sha256": "fdc316d61e164d51bc9291ee7a79b8dbd24df1b055b17a2d493911e625bcdfd2"
     },
+    "7fb530bbc09755dc6ab60c38bb92475d3922f390": {
+      "archive": "back-top-mark2-3dd668287737c41c.zip",
+      "bytes": 5855960,
+      "offset": 74,
+      "sha256": "7da592282e9264e23b7d925ddec8b8b71041ee23cebb5483e3784fbe4811d23b"
+    },
     "7fd40cbf0489c2a4430aaa86dc1eae258471c736": {
       "archive": "legacy-print-3-28ea610c134c407f.zip",
       "offset": 140478203,
@@ -7554,6 +7560,12 @@
       "bytes": 5203725,
       "sha256": "7aa9c9ad88f02da8c92be53e9ab82a4f63242510c48ac467565f826696c7e07a"
     },
+    "ccfcefc0040f8a83fa88f8b024d192ec50fc9458": {
+      "archive": "back-top-mark2-3dd668287737c41c.zip",
+      "bytes": 45335739,
+      "offset": 5856108,
+      "sha256": "cd5789f1b8eaef06940e568fbf227a16eb8f68675b1d1e44fc90703fa452d485"
+    },
     "cd094d99a12cd46258544c9691840bd382610f51": {
       "archive": "legacy-print-4-5a0bc4e99ad5423d.zip",
       "offset": 1029267946,
@@ -9408,6 +9420,8 @@
     ".cache/prints/trial/2026-12-09-back-bottom-mark2-631c8df1-textured-pei/2026-12-09-back-bottom-mark2-631c8df1-textured-pei.gcode.3mf": "b772e9942c0fc68e77ac5eb05a660a1ed063e7c9",
     ".cache/prints/trial/2026-12-11-front-bottom-mark2-98a1a3c8-textured-pei/2026-12-11-front-bottom-mark2-98a1a3c8-textured-pei.3mf": "dc75193449e0648429496b42e08d613ffe629b6b",
     ".cache/prints/trial/2026-12-11-front-bottom-mark2-98a1a3c8-textured-pei/2026-12-11-front-bottom-mark2-98a1a3c8-textured-pei.gcode.3mf": "d5048c2f6966af4494c1473d643cf28d321928a5",
+    ".cache/prints/trial/2026-12-12-back-top-mark2-22f5a1c6-textured-pei/2026-12-12-back-top-mark2-22f5a1c6-textured-pei.3mf": "7fb530bbc09755dc6ab60c38bb92475d3922f390",
+    ".cache/prints/trial/2026-12-12-back-top-mark2-22f5a1c6-textured-pei/2026-12-12-back-top-mark2-22f5a1c6-textured-pei.gcode.3mf": "ccfcefc0040f8a83fa88f8b024d192ec50fc9458",
     ".cache/prints/trial/2026-12-12-front-top-mark1-f2a1241f-textured-pei/2026-12-12-front-top-mark1-f2a1241f-textured-pei.3mf": "9221ae971fbb2cede338e9832a1d99261e10d5b5",
     ".cache/prints/trial/2026-12-12-front-top-mark1-f2a1241f-textured-pei/2026-12-12-front-top-mark1-f2a1241f-textured-pei.gcode.3mf": "001f50c07485dee74fd37cc9483b8d123eca28d4",
     "future/tube-bend-holder-exploration/prints/2026-10-23-legs-123-w2-petgf-left04-z018-mark1/2026-10-23-tube-bend-holders-w2-legs123-petgf-left04-z018-mark1.3mf": "ad9432bee12fd1add9d5bdc8ef7b1b70d54cdfba",

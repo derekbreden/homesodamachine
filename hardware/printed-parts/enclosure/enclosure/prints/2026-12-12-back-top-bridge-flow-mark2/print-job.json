@@ -1,0 +1,57 @@
+{
+  "purpose": "Production print of enclosure-back-top (HSM-0081) ceiling-down on Mark2 bare Textured PEI Plate with 0.5:1 additive roof-edge transition band, four equipment receivers, six floor-rooted WAGO trees, single-strand floating rail supports, corbelled rear nameplate insert hosts, stock 265 C (L1) -> 280 C (L2+) PET-GF15 schedule, +0.04 mm Textured PEI Z trim (G29.1 Z0.02), and 13,689 normalized internal bridges.",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "printer_task_id": "1561307379",
+  "submitted_name": "2026-12-12-back-top-mark2-22f5a1c6-textured-pei.gcode.3mf",
+  "accepted_at": "2026-12-13T05:17:31+00:00",
+  "running_confirmed_at": "2026-12-13T05:18:12+00:00",
+  "previous_job_id": "1555732793",
+  "firmware_state_at_launch": "RUNNING",
+  "firmware_total_layers": 1010,
+  "mc_remaining_time_min": 1824,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [
+    {
+      "attr": 83886592,
+      "code": 196618
+    }
+  ],
+  "ai_monitoring_full_throttle": true,
+  "ai_monitoring_note": "Mark2 standing target: nozzle_clumping at medium, all other detectors at high.",
+  "launch_receipt": ".cache/printer-control/Mark2-1561307379-launch.json",
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "estimated_used_g": 870.29,
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "bed_type": "Textured PEI Plate",
+  "chamber_temperature_c": 0,
+  "emitted_temperatures_c": {
+    "layer_1": 265,
+    "layers_2_to_1010": 280
+  },
+  "max_volumetric_speed_cap_mm3_s": 18,
+  "internal_bridges_normalized": 13689,
+  "requested_z_trim_mm": 0.04,
+  "emitted_z_trim_commands_mm": [
+    0.0,
+    0.02
+  ],
+  "minimum_bed_margin_mm": 20.243,
+  "support_summary": {
+    "bed_rooted_bodies": 3,
+    "model_rooted_bodies": 477,
+    "explicit_interface_islands": 47,
+    "removable_stock_moves": 20074
+  },
+  "mark1_state_at_launch": "RUNNING task 1559767105 (front-top, started >9 h earlier; no shared-circuit startup conflict)",
+  "project_print_archive_blob": "7fb530bbc09755dc6ab60c38bb92475d3922f390",
+  "archive_print_archive_blob": "ccfcefc0040f8a83fa88f8b024d192ec50fc9458",
+  "archive_sha256": "cd5789f1b8eaef06940e568fbf227a16eb8f68675b1d1e44fc90703fa452d485",
+  "gcode_sha256": "6b2eb28c7698770ced4d49b1c2622848744745b9d2007cfffe11222ca6de438f"
+}

@@ -804,22 +804,22 @@
     "recipe_commit": "402fb425f9d35e3283b371ca53815861ff7e11c8"
   },
   "HSM-0081": {
-    "title": "Enclosure back top · Mark1 print plan",
-    "sha256": "ac32fbf8451af3edb9effaf3e0d3df73bcb50d318ef6da2a18579c8d1aef8a2c",
-    "slice": "hardware/printed-parts/enclosure/enclosure/prints/2026-11-30-back-top-single-strand-rails-mark1/2026-12-01-back-top-mark1-22f5a1c6-textured-pei/2026-12-01-back-top-mark1-22f5a1c6-textured-pei.gcode.3mf",
+    "title": "Enclosure back top · Mark2 print plan",
+    "sha256": "41c292d8c3fa03bc16dc73bdad8e0008a92050efbc7936706884f6e1047029da",
+    "slice": ".cache/prints/trial/2026-12-12-back-top-mark2-22f5a1c6-textured-pei/2026-12-12-back-top-mark2-22f5a1c6-textured-pei.gcode.3mf",
     "plate": 1,
     "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
     "recipe_target": "back-top",
-    "recipe_sha256": "e0fb133bfdc4c7d4881c20ea1a2796e714737b1ab9e681c5e79bb15507079639",
-    "project_sha256": "b263f7fe8e306387b1cb245768cc5890795acf26ca34015a45de96e04f2a0bef",
-    "archive_sha256": "42dcd2955647eec37d6f64fe995f77add1557c1ed0d2e206aa83ea02bf6eb262",
-    "gcode_sha256": "319494c2a7d3088a4b8540415d3bb758ac0efd3681e7081a4bf087ce6243bc47",
+    "recipe_sha256": "d1e39abb64505dbc3b3a5ba2a4156923f003aed8ae99c44dfe51bedafebe7f52",
+    "project_sha256": "7da592282e9264e23b7d925ddec8b8b71041ee23cebb5483e3784fbe4811d23b",
+    "archive_sha256": "cd5789f1b8eaef06940e568fbf227a16eb8f68675b1d1e44fc90703fa452d485",
+    "gcode_sha256": "6b2eb28c7698770ced4d49b1c2622848744745b9d2007cfffe11222ca6de438f",
     "kind": "plan",
     "layers": 1010,
     "model_sha256": "c131070974bec201d6af7a1e5602b671f13f7c686dba3e79653aa612b34e1f68",
     "process": {
       "Material": "Polymaker Fiberon PET-GF15, black",
-      "Printer": "Mark1",
+      "Printer": "Mark2",
       "Nozzle": "Left 0.4 mm Standard",
       "Build plate": "Textured PEI Plate",
       "First-layer Z": "0.04 mm requested, 0.02 mm emitted on Textured PEI",
@@ -831,7 +831,7 @@
       "Support roots": "Build plate and model",
       "Requested top gap": "0.24 mm",
       "Top interface": "3 layers, 0 mm spacing",
-      "Bridge flow": "1.25",
+      "Bridge flow": "1.25 (external only; 13,689 internal bridges normalized)",
       "Process bridge speed": "15 mm/s",
       "Filament bridge speed": "15 mm/s",
       "Rail roofs": "Breakaway caps carry the bearings, with roots on the inboard shoulders and a clear vent.",
@@ -846,7 +846,7 @@
       "Nameplate hosts": "All four blind M3 insert hosts grow off the inner rear wall on 45° ceiling-down corbels with 3.0 mm backing behind the 6.7 mm pilots and 100% solid host roots.",
       "WAGO pockets": "Each of the six 8.20 × 18.70 mm wells has a separate floor tree. Withdraw its crown through the connector mouth."
     },
-    "recipe_commit": "e969a5eaabcb53fd955bea9855e34917737e8fbb"
+    "recipe_commit": "f374cb70cfd599e7930fddfc356d4ddda4646ad5"
   },
   "HSM-0082": {
     "title": "PET-GF accessory plate · Mark2 print plan",

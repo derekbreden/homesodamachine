@@ -47,9 +47,9 @@
     "material": "HSM-0081",
     "filament": "PET-GF",
     "thumbnail": "/parts/plates/back-top.webp",
-    "detail": "Mark1 \u00b7 PET-GF \u00b7 four equipment receivers, six floor-rooted WAGO trees, single-strand floating rail supports, sloped funnel seats and chamfered label channels",
+    "detail": "Mark2 · PET-GF · four equipment receivers, six floor-rooted WAGO trees, single-strand floating rail supports, sloped funnel seats and chamfered label channels",
     "href": "/parts#material:HSM-0081?view=print",
-    "download": "/print-archive/91d10c091a254c6f11d32dd849fc65bea2d564f5/enclosure-back-top-mark1.3mf",
+    "download": "/print-archive/7fb530bbc09755dc6ab60c38bb92475d3922f390/enclosure-back-top-mark2.3mf",
     "parts": [
       {
         "label": "Enclosure back top",

@@ -1,0 +1,97 @@
+{
+  "purpose": "Bind the current back-top mesh to its production project, native slice and published replay.",
+  "piece": "back-top",
+  "material_id": "HSM-0081",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "status": "prepared",
+  "prepared_utc": "2026-12-13T05:13:08+00:00",
+  "source_revision": "f374cb70cfd599e7930fddfc356d4ddda4646ad5",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true,
+    "reason": "Every abrasive stock runs on the left hotend (hardware/ledger/tools.md, Which hotends fit an H2C). Mark1 ran this back-top in black PET-GF on its left hardened 0.4 mm Standard-flow hotend (enclosure/enclosure/prints/2026-11-14-back-top-engineering-stock-z-mark1/print-job.json, task 1445040105).",
+    "side": "left",
+    "sliced_diameter_mm": 0.4,
+    "sliced_volume_type": "Standard"
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.04,
+  "emitted_z_trim_commands_mm": [
+    0,
+    0.02
+  ],
+  "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+  "recipe_sha256": "d1e39abb64505dbc3b3a5ba2a4156923f003aed8ae99c44dfe51bedafebe7f52",
+  "profile": "hardware/printed-parts/petgf.profile.json",
+  "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
+  "source_stl": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.stl",
+  "source_stl_sha256": "c131070974bec201d6af7a1e5602b671f13f7c686dba3e79653aa612b34e1f68",
+  "source_fine_archive": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.step.npz",
+  "source_fine_archive_sha256": "056d3e074cc36f200ae98ab1206a45a1afe71a938006e05a5df1cf4a09bf1024",
+  "print_regions": "hardware/printed-parts/enclosure/enclosure/heat-set-review/print-regions.json",
+  "print_regions_sha256": "12da93e4a41aacb1d92e4f9422c654320ec19d181f32c1cdac1bfe9136dca252",
+  "archive": "../../../../../../.cache/prints/trial/2026-12-12-back-top-mark2-22f5a1c6-textured-pei/2026-12-12-back-top-mark2-22f5a1c6-textured-pei.gcode.3mf",
+  "archive_sha256": "cd5789f1b8eaef06940e568fbf227a16eb8f68675b1d1e44fc90703fa452d485",
+  "gcode_sha256": "6b2eb28c7698770ced4d49b1c2622848744745b9d2007cfffe11222ca6de438f",
+  "project": "../../../../../../.cache/prints/trial/2026-12-12-back-top-mark2-22f5a1c6-textured-pei/2026-12-12-back-top-mark2-22f5a1c6-textured-pei.3mf",
+  "project_sha256": "7da592282e9264e23b7d925ddec8b8b71041ee23cebb5483e3784fbe4811d23b",
+  "preparation": "2026-12-12-back-top-mark2-22f5a1c6-textured-pei/preparation.json",
+  "native_review": "2026-12-12-back-top-mark2-22f5a1c6-textured-pei/review.json",
+  "support_audits": [
+    "2026-12-12-back-top-mark2-22f5a1c6-textured-pei/support-audit-1901.json"
+  ],
+  "layers": 1010,
+  "estimated_seconds": 113798.02312122751,
+  "minimum_bead_bed_margin_mm": 20.243000000000002,
+  "native_slicer_warnings": [],
+  "project_source_mesh_checks": [
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 13401,
+      "embedded_vertex_error_mm": 5.000018177270249e-10,
+      "layer_ranges": [
+        [
+          0,
+          6.1,
+          {
+            "layer_height": "0.24",
+            "wall_loops": "6"
+          }
+        ]
+      ],
+      "modifiers_expected": 48,
+      "name": "enclosure-back-top",
+      "partially_painted_facets": 0,
+      "parts": {
+        "modifier_part": 48,
+        "normal_part": 11,
+        "support_blocker": 37,
+        "support_enforcer": 24
+      },
+      "placed_bounds_mm": [
+        [
+          22.025003051999988,
+          49.5,
+          0
+        ],
+        [
+          296.174996948,
+          270.5,
+          194.75
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 316667
+    }
+  ],
+  "print_features": "hardware/printed-parts/enclosure/enclosure/enclosure-back-top.print-features.json",
+  "print_features_sha256": "04b6a0c6d9eaa88095ecbf9fc109c2cd1f2bfd55f66b21caac0f5dd1003a91f5",
+  "replay_sha256": "41c292d8c3fa03bc16dc73bdad8e0008a92050efbc7936706884f6e1047029da",
+  "replay": "print-playbacks/41c292d8c3fa03bc16dc73bdad8e0008a92050efbc7936706884f6e1047029da.json.gz",
+  "replaced_replay_sha256": "ac32fbf8451af3edb9effaf3e0d3df73bcb50d318ef6da2a18579c8d1aef8a2c"
+}
