@@ -1681,6 +1681,14 @@
       "purchase_id": "pur-626af505114c46f1a9741afc396fff51"
     },
     {
+      "allocation_id": "alloc-c94f6118ac174b77b4382af23363871e",
+      "amount_minor": 6745,
+      "currency": "USD",
+      "event_id": "evt-8f6cb128f2a749d3b1fd086c317649b0",
+      "order_id": "render:EV3NKLCU-0008",
+      "purchase_id": "pur-d1d391719c2f4aa891804ec807b115c0"
+    },
+    {
       "allocation_id": "alloc-ccd3895342bf44959bc26260691362e8",
       "amount_minor": 5067,
       "currency": "USD",
@@ -8057,6 +8065,47 @@
     },
     {
       "allocation_ids": [
+        "alloc-c94f6118ac174b77b4382af23363871e"
+      ],
+      "allocation_status": "all_project",
+      "amount_minor": 6745,
+      "confirmation": "confirmed",
+      "currency": "USD",
+      "event_date": {
+        "precision": "day",
+        "value": "2026-12-01"
+      },
+      "event_id": "evt-8f6cb128f2a749d3b1fd086c317649b0",
+      "event_type": "charge",
+      "invoice_date": {
+        "precision": "day",
+        "value": "2026-12-01"
+      },
+      "order_ids": [
+        "render:EV3NKLCU-0008"
+      ],
+      "purchase_ids": [
+        "pur-d1d391719c2f4aa891804ec807b115c0"
+      ],
+      "receipt_date": {
+        "precision": "day",
+        "value": "2026-12-01"
+      },
+      "service_period": {
+        "end": "2026-11-30",
+        "precision": "range",
+        "start": "2026-11-01"
+      },
+      "source_ids": [
+        "src-a243640642644fa6b097cb95a82627b4",
+        "src-f44eb1aa99e54b50957831f4644555d5"
+      ],
+      "unallocated_to_purchase_minor": 0,
+      "vendor": "Render",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "allocation_ids": [
         "alloc-953e555f3bed4fc6b26b20bd1bf79eca"
       ],
       "allocation_status": "mixed_partial",
@@ -12002,7 +12051,7 @@
       ]
     }
   ],
-  "input_fingerprint": "sha256:6349f60c16d60a620e8d68dfd54eb3fd4fa906438836efa2cd62072405b941e2",
+  "input_fingerprint": "sha256:936c7e616c53fad14bb61eb540d83104d9d5a66149c8b9f234afe964f1cbf928",
   "orders": [
     {
       "allocation_status": "all_project",
@@ -21886,6 +21935,23 @@
       "source_ids": [
         "src-a2ead921e4dd4244831173be18494f21",
         "src-f10b6422369c43b5b74ab1c046018291"
+      ],
+      "vendor": "Render"
+    },
+    {
+      "allocation_status": "all_project",
+      "event_ids": [
+        "evt-8f6cb128f2a749d3b1fd086c317649b0"
+      ],
+      "order_date": null,
+      "order_id": "render:EV3NKLCU-0008",
+      "purchase_ids": [
+        "pur-d1d391719c2f4aa891804ec807b115c0"
+      ],
+      "reference": "EV3NKLCU-0008",
+      "source_ids": [
+        "src-a243640642644fa6b097cb95a82627b4",
+        "src-f44eb1aa99e54b50957831f4644555d5"
       ],
       "vendor": "Render"
     },
@@ -52693,6 +52759,57 @@
     },
     {
       "allocation_status": "all_project",
+      "amount_evidence": "final_vendor_amount",
+      "amount_minor": 6745,
+      "contributes": true,
+      "currency": "USD",
+      "delivery_date": null,
+      "description": "Home Soda Machine hosting, database and related usage; service 2026-11-01 → 2026-11-30",
+      "event_ids": [
+        "evt-8f6cb128f2a749d3b1fd086c317649b0"
+      ],
+      "fulfillment": "ACQUIRED",
+      "invoice_date": {
+        "precision": "day",
+        "value": "2026-12-01"
+      },
+      "ledger_purchase_id": "pur-d1d391719c2f4aa891804ec807b115c0",
+      "merchant_charge_allocated_minor": 6745,
+      "merchant_refund_allocated_minor": 0,
+      "order_date": null,
+      "order_ids": [
+        "render:EV3NKLCU-0008"
+      ],
+      "payment_evidence": "merchant_charge",
+      "price_basis": "row_total",
+      "purchase_id": "pur-d1d391719c2f4aa891804ec807b115c0",
+      "purpose": "hosting_domains",
+      "quantity": null,
+      "quantity_text": "",
+      "receipt_date": null,
+      "record_role": "purchase",
+      "row_date": {
+        "precision": "day",
+        "value": "2026-12-01"
+      },
+      "row_date_basis": "invoice_date",
+      "section": "17. Domain / infrastructure",
+      "service_period": {
+        "end": "2026-11-30",
+        "precision": "range",
+        "start": "2026-11-01"
+      },
+      "source_ids": [
+        "src-a243640642644fa6b097cb95a82627b4",
+        "src-f44eb1aa99e54b50957831f4644555d5"
+      ],
+      "split_charge": false,
+      "stream": "purchase",
+      "unit_amount_minor": null,
+      "vendor": "Render"
+    },
+    {
+      "allocation_status": "all_project",
       "amount_evidence": "legacy_unverified",
       "amount_minor": 642,
       "contributes": true,
@@ -70665,6 +70782,33 @@
     {
       "document_date": {
         "precision": "day",
+        "value": "2026-12-01"
+      },
+      "document_type": "merchant_monetary_receipt",
+      "invoice_reference": "EV3NKLCU-0008",
+      "merchant_event_date": {
+        "precision": "day",
+        "value": "2026-12-01"
+      },
+      "note": "Merchant receipt explicitly states USD 67.45 paid December 1. No bank posting or funding ownership is inferred.",
+      "proves": [
+        "price",
+        "charge",
+        "receipt_date",
+        "merchant_event_date"
+      ],
+      "receipt_date": {
+        "precision": "day",
+        "value": "2026-12-01"
+      },
+      "reference": "2958-6473",
+      "source_id": "src-a243640642644fa6b097cb95a82627b4",
+      "vendor": "Render",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "document_date": {
+        "precision": "day",
         "value": "2026-10-13"
       },
       "document_type": "order_details",
@@ -73369,6 +73513,27 @@
     {
       "document_date": {
         "precision": "day",
+        "value": "2026-12-01"
+      },
+      "document_type": "final_vendor_invoice",
+      "proves": [
+        "price",
+        "invoice_date",
+        "service_period"
+      ],
+      "reference": "EV3NKLCU-0008",
+      "service_period": {
+        "end": "2026-11-30",
+        "precision": "range",
+        "start": "2026-11-01"
+      },
+      "source_id": "src-f44eb1aa99e54b50957831f4644555d5",
+      "vendor": "Render",
+      "verified_at": "2026-12-15"
+    },
+    {
+      "document_date": {
+        "precision": "day",
         "value": "2026-06-10"
       },
       "document_type": "email_order_confirmation",
@@ -73860,7 +74025,7 @@
       "basis": "Current procurement status, independently of payment evidence.",
       "by_status": [
         {
-          "amount_minor": 5155372,
+          "amount_minor": 5162117,
           "currency": "USD",
           "fulfillment": "ACQUIRED",
           "purchase_ids": [
@@ -74476,6 +74641,7 @@
             "pur-d0a38d1d52934be7866d5286a6a8271e",
             "pur-d0e5517507054ee3b4a7f892babf900e",
             "pur-d1d340afa5ce4d1fac203ab6bd4d76e8",
+            "pur-d1d391719c2f4aa891804ec807b115c0",
             "pur-d20e2be8ae4745c6a0cb6e908e3638fe",
             "pur-d222d30d2c974a1f83ed7ce13c59de49",
             "pur-d22466e29dac4d8ca46fdc5c575dde2c",
@@ -75029,12 +75195,14 @@
         },
         {
           "authorizations_minor": 0,
-          "charges_minor": 0,
+          "charges_minor": 6745,
           "currency": "USD",
-          "event_ids": [],
+          "event_ids": [
+            "evt-8f6cb128f2a749d3b1fd086c317649b0"
+          ],
           "evidence_scope": "retrieved_records_only",
           "month": "2026-12",
-          "net_minor": 0,
+          "net_minor": 6745,
           "noncash_credits_minor": 0,
           "refunds_minor": 0,
           "unknown_amount_ids": [],
@@ -75044,9 +75212,9 @@
       "totals": [
         {
           "authorizations_minor": 0,
-          "charges_minor": 2665207,
+          "charges_minor": 2671952,
           "currency": "USD",
-          "net_minor": 2665207,
+          "net_minor": 2671952,
           "noncash_credits_minor": 46,
           "refunds_minor": 0,
           "unresolved_project_share_minor": 0
@@ -75921,7 +76089,7 @@
           "purpose": "equipment_tooling"
         },
         {
-          "amount_minor": 92102,
+          "amount_minor": 98847,
           "currency": "USD",
           "purpose": "hosting_domains"
         },
@@ -75935,16 +76103,16 @@
         {
           "currency": "USD",
           "estimate_minor": 295865,
-          "final_vendor_amount_minor": 2988845,
+          "final_vendor_amount_minor": 2995590,
           "legacy_unverified_minor": 1898308,
-          "total_minor": 5183018
+          "total_minor": 5189763
         }
       ],
       "undated_unallocated": [
         {
           "currency": "USD",
           "estimate_minor": 21478,
-          "final_vendor_amount_minor": 868054,
+          "final_vendor_amount_minor": 874799,
           "legacy_unverified_minor": 125743,
           "purchase_ids": [
             "pur-039f49fc6eef49008dd6a93defa86b27",
@@ -76048,6 +76216,7 @@
             "pur-ce1b4970208b4c6a9adec93c9a7f950e",
             "pur-d05a1e51269b44ca84237259fc3abaf7",
             "pur-d0a38d1d52934be7866d5286a6a8271e",
+            "pur-d1d391719c2f4aa891804ec807b115c0",
             "pur-d27a2797f45d4698a8f9eaa0438eae41",
             "pur-d7585c147e2341a39fe52337576a76e8",
             "pur-d7e81de98e544f42ae90516de3ee2fa7",
@@ -76074,7 +76243,7 @@
             "pur-fed6d00353fc4faab696ce743483e8b4",
             "pur-ff6404193aa640179f2209f33f2997f8"
           ],
-          "total_minor": 1015275,
+          "total_minor": 1022020,
           "unknown_amount_ids": []
         }
       ]
@@ -76128,7 +76297,7 @@
           "purchases_without_merchant_charge_minor": 2524372,
           "undated_charge_minor": 563952,
           "undated_refund_minor": 0,
-          "undated_unallocated_purchase_minor": 1015275,
+          "undated_unallocated_purchase_minor": 1022020,
           "unknown_amount_event_count": 0,
           "unknown_amount_purchase_count": 0,
           "unresolved_allocation_purchase_minor": 2174,
@@ -77475,6 +77644,7 @@
         "pur-ce1b4970208b4c6a9adec93c9a7f950e",
         "pur-d05a1e51269b44ca84237259fc3abaf7",
         "pur-d0a38d1d52934be7866d5286a6a8271e",
+        "pur-d1d391719c2f4aa891804ec807b115c0",
         "pur-d27a2797f45d4698a8f9eaa0438eae41",
         "pur-d7585c147e2341a39fe52337576a76e8",
         "pur-d7e81de98e544f42ae90516de3ee2fa7",

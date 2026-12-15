@@ -778,6 +778,7 @@ Product domains and hosting for the Home Soda Machine site. Domain records use o
 | <!--purchase:pur-c5e7cb089ee747938a1a66530141d979--> 2026-09-01 | Render — invoice EV3NKLCU-0005, receipt 2005-6920 | Home Soda Machine hosting, database and related usage; service 2026-08-01 → 2026-08-31 | $63.70 | ACQUIRED |
 | <!--purchase:pur-574ba531d0214390bd039bbfebca9bc5--> 2026-10-01 | Render — invoice EV3NKLCU-0006, receipt 2459-8653 | Home Soda Machine hosting, database and related usage; service 2026-09-01 → 2026-09-30 | $55.96 | ACQUIRED |
 | <!--purchase:pur-40f42f9578f642918443b1cc962c3c82--> 2026-11-02 | Render — invoice EV3NKLCU-0007, receipt 2266-7780 | Home Soda Machine hosting, database and related usage; service 2026-10-01 → 2026-10-31 | $63.20 | ACQUIRED |
+| <!--purchase:pur-d1d391719c2f4aa891804ec807b115c0--> 2026-12-01 | Render — invoice EV3NKLCU-0008, receipt 2958-6473 | Home Soda Machine hosting, database and related usage; service 2026-11-01 → 2026-11-30 | $67.45 | ACQUIRED |
 
 ## 18. AI-assisted engineering services
 
@@ -887,19 +888,19 @@ Printed copies of the [install guide](/hardware/install-guide/README.md). Lulu o
 
 | Status | $ |
 |---|---|
-| Acquired hardware valuation — includes replaced/returned originals | [$44,509.98](LEDGER_ACQUIRED_HW) |
+| Acquired hardware valuation — includes replaced/returned originals | [$44,577.43](LEDGER_ACQUIRED_HW) |
 | Engineering services (§18) | [$7,120.94](LEDGER_LABOR) |
-| Acquired procurement valuation (combined) | [$51,630.92](LEDGER_ACQUIRED_COMBINED) |
+| Acquired procurement valuation (combined) | [$51,698.37](LEDGER_ACQUIRED_COMBINED) |
 | ON-ORDER | [$146.19](LEDGER_ON_ORDER) |
 | MISSING — not in hand | [$53.07](LEDGER_MISSING) |
 | LIKELY-TO-BUY | $0.00 |
-| **Recorded procurement valuation — includes commitments** | [$51,830.18](LEDGER_GRAND_TOTAL) |
+| **Recorded procurement valuation — includes commitments** | [$51,897.63](LEDGER_GRAND_TOTAL) |
 
 Price evidence within the procurement valuation:
 
 | Amount basis | USD |
 |---|---|
-| Final vendor amounts | [$29,888.45](LEDGER_FINAL_VENDOR) |
+| Final vendor amounts | [$29,955.90](LEDGER_FINAL_VENDOR) |
 | Estimated amounts | [$2,958.65](LEDGER_ESTIMATES) |
 | Legacy / unverified amounts | [$18,983.08](LEDGER_LEGACY_UNVERIFIED) |
 
@@ -907,9 +908,9 @@ Merchant-evidenced payments (project shares; includes the undated bucket):
 
 | Event basis | USD |
 |---|---|
-| Completed charges | [$26,652.07](LEDGER_MERCHANT_CHARGES) |
+| Completed charges | [$26,719.52](LEDGER_MERCHANT_CHARGES) |
 | Issued monetary refunds | [$0.00](LEDGER_MERCHANT_REFUNDS) |
-| Charges less monetary refunds | [$26,652.07](LEDGER_MERCHANT_NET) |
+| Charges less monetary refunds | [$26,719.52](LEDGER_MERCHANT_NET) |
 
 The retrieved records have partial vendor coverage. An empty month or refund total is not evidence of account-wide zero activity. Authorizations, pending charges and noncash credit do not enter this view.
 
@@ -933,7 +934,7 @@ Acquired hardware valuation by section (includes replaced/returned originals):
 | 14 | Soldering + small-signal tools | [$870.72](LEDGER_SEC14) |
 | 15 | 3D printing equipment + filaments (Bambu direct) | [$9,917.60](LEDGER_SEC15) |
 | 16 | Laser welding / cleaning / cutting | [$3,944.02](LEDGER_SEC16) |
-| 17 | Domain / infrastructure | [$921.02](LEDGER_SEC17) |
+| 17 | Domain / infrastructure | [$988.47](LEDGER_SEC17) |
 | 19 | Video / marketing capture | [$1,388.14](LEDGER_SEC19) |
 | 20 | McMaster-Carr direct | [$111.36](LEDGER_SEC20) |
 | 21 | Silicone molding — Zone C funnel | [$401.61](LEDGER_SEC21) |

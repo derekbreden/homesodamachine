@@ -10611,6 +10611,29 @@
         "src-187f41a3f6034b4caf3dd4db478d448e",
         "src-4422fc7f7ab34a79b73251f14ff32280"
       ]
+    },
+    "pur-d1d391719c2f4aa891804ec807b115c0": {
+      "vendor": "Render",
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-a243640642644fa6b097cb95a82627b4",
+        "src-f44eb1aa99e54b50957831f4644555d5"
+      ],
+      "purpose": "hosting_domains",
+      "amount_evidence": "final_vendor_amount",
+      "order_ids": [
+        "render:EV3NKLCU-0008"
+      ],
+      "row_date_basis": "invoice_date",
+      "service_period": {
+        "precision": "range",
+        "start": "2026-11-01",
+        "end": "2026-11-30"
+      },
+      "invoice_date": {
+        "precision": "day",
+        "value": "2026-12-01"
+      }
     }
   },
   "orders": {
@@ -17254,6 +17277,16 @@
         "src-187f41a3f6034b4caf3dd4db478d448e",
         "src-4422fc7f7ab34a79b73251f14ff32280"
       ]
+    },
+    "render:EV3NKLCU-0008": {
+      "vendor": "Render",
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-a243640642644fa6b097cb95a82627b4",
+        "src-f44eb1aa99e54b50957831f4644555d5"
+      ],
+      "reference": "EV3NKLCU-0008",
+      "order_date": null
     }
   },
   "events": [
@@ -22101,6 +22134,40 @@
       "order_ids": [
         "bambu:us806707526379864064"
       ]
+    },
+    {
+      "vendor": "Render",
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-a243640642644fa6b097cb95a82627b4",
+        "src-f44eb1aa99e54b50957831f4644555d5"
+      ],
+      "event_id": "evt-8f6cb128f2a749d3b1fd086c317649b0",
+      "event_type": "charge",
+      "confirmation": "confirmed",
+      "event_date": {
+        "precision": "day",
+        "value": "2026-12-01"
+      },
+      "amount_minor": 6745,
+      "currency": "USD",
+      "verified_at": "2026-12-15",
+      "order_ids": [
+        "render:EV3NKLCU-0008"
+      ],
+      "receipt_date": {
+        "precision": "day",
+        "value": "2026-12-01"
+      },
+      "service_period": {
+        "precision": "range",
+        "start": "2026-11-01",
+        "end": "2026-11-30"
+      },
+      "invoice_date": {
+        "precision": "day",
+        "value": "2026-12-01"
+      }
     }
   ],
   "allocations": [
@@ -24134,6 +24201,14 @@
       "purchase_id": "pur-8033cf732d774300acda17bf5df6f02d",
       "order_id": "bambu:us806707526379864064",
       "amount_minor": 2761,
+      "currency": "USD"
+    },
+    {
+      "allocation_id": "alloc-c94f6118ac174b77b4382af23363871e",
+      "event_id": "evt-8f6cb128f2a749d3b1fd086c317649b0",
+      "purchase_id": "pur-d1d391719c2f4aa891804ec807b115c0",
+      "order_id": "render:EV3NKLCU-0008",
+      "amount_minor": 6745,
       "currency": "USD"
     }
   ],
@@ -37447,6 +37522,52 @@
       ],
       "verified_at": "2026-12-15",
       "note": "Amazon confirms delivery of the coating order in a shared package. This evidence applies only to the identified project order. Exact delivery day, final tax and payment are not independently established."
+    },
+    "src-f44eb1aa99e54b50957831f4644555d5": {
+      "vendor": "Render",
+      "document_type": "final_vendor_invoice",
+      "reference": "EV3NKLCU-0008",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-01"
+      },
+      "proves": [
+        "price",
+        "invoice_date",
+        "service_period"
+      ],
+      "verified_at": "2026-12-15",
+      "service_period": {
+        "precision": "range",
+        "start": "2026-11-01",
+        "end": "2026-11-30"
+      }
+    },
+    "src-a243640642644fa6b097cb95a82627b4": {
+      "vendor": "Render",
+      "document_type": "merchant_monetary_receipt",
+      "reference": "2958-6473",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-01"
+      },
+      "proves": [
+        "price",
+        "charge",
+        "receipt_date",
+        "merchant_event_date"
+      ],
+      "verified_at": "2026-12-15",
+      "invoice_reference": "EV3NKLCU-0008",
+      "receipt_date": {
+        "precision": "day",
+        "value": "2026-12-01"
+      },
+      "merchant_event_date": {
+        "precision": "day",
+        "value": "2026-12-01"
+      },
+      "note": "Merchant receipt explicitly states USD 67.45 paid December 1. No bank posting or funding ownership is inferred."
     }
   },
   "coverage": [
