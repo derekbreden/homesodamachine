@@ -1,0 +1,75 @@
+{
+  "purpose": "Print the production flavor-fill funnel frame (HSM-0072) on Mark1.",
+  "printer": "Mark1",
+  "connection_key": "H2C",
+  "printer_task_id": "1573763336",
+  "submitted_name": "2026-12-15-funnel-frame-mark1-06154485-textured-pei.gcode.3mf",
+  "accepted_at": "2026-12-15T21:00:49+00:00",
+  "running_confirmed_at": "2026-12-15T21:00:54+00:00",
+  "previous_job_id": "",
+  "firmware_state_at_launch": "PREPARE",
+  "firmware_total_layers": 230,
+  "mc_remaining_time_min": 670,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [],
+  "ai_monitoring": {
+    "air_printing": {
+      "enabled": true,
+      "sensitivity": "high"
+    },
+    "buildplate_alignment": true,
+    "buildplate_marker": true,
+    "first_layer_inspection": true,
+    "full_throttle": true,
+    "not_at_full_throttle": [],
+    "nozzle_clumping": {
+      "enabled": true,
+      "sensitivity": "high"
+    },
+    "print_halt": true,
+    "purge_chute_pileup": {
+      "enabled": true,
+      "sensitivity": "high"
+    },
+    "spaghetti_detection": {
+      "enabled": true,
+      "sensitivity": "high"
+    }
+  },
+  "launch_receipt": ".cache/printer-control/H2C-1573763336-launch.json",
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "estimated_used_g": 286.81,
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "reported_left_external_spool": {
+    "colour": "000000FF",
+    "type": "PET-CF"
+  },
+  "bed_type": "Textured PEI Plate",
+  "brim": "Full Coupon 8 separate snap-off perimeter brim",
+  "collar_gap_mm": 2.3,
+  "contact_layers": 2,
+  "internal_bridges_normalized": 35091,
+  "requested_z_trim_mm": 0.04,
+  "emitted_z_trim_commands_mm": [
+    0,
+    0.02
+  ],
+  "source_stl": "hardware/printed-parts/zone-c/funnel/funnel-frame.stl",
+  "source_stl_sha256": "d31cc33f11339cade5d90377819d8cdc29ed1bdb739ebbb200aa5c30efba32c9",
+  "archive": "2026-12-15-funnel-frame-mark1-06154485-textured-pei/2026-12-15-funnel-frame-mark1-06154485-textured-pei.gcode.3mf",
+  "archive_sha256": "18f1b066686026accbfb7f7d58d25dccaaaa7eaecfdee4960d54667267182785",
+  "gcode_sha256": "78901726367b6746da461949c7c9c5ecfd552ebea54afb2f47b8ea029042450a",
+  "shared_circuit": {
+    "first_printer": "Mark2",
+    "first_task_id": "1573748872",
+    "first_accepted_at": "2026-12-15T20:57:04+00:00",
+    "second_accepted_at": "2026-12-15T21:00:49+00:00",
+    "seconds_between_acceptances": 225
+  }
+}

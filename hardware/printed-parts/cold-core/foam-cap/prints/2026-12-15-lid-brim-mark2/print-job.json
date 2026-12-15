@@ -1,0 +1,73 @@
+{
+  "purpose": "Print a fresh production cold-core equipment lid (HSM-0020) on Mark2.",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "printer_task_id": "1573748872",
+  "submitted_name": "2026-12-15-foam-cap-lid-top-mark2-ad63c5d2-textured-pei.gcode.3mf",
+  "accepted_at": "2026-12-15T20:57:04+00:00",
+  "running_confirmed_at": "2026-12-15T20:57:33+00:00",
+  "previous_job_id": "1561472199",
+  "firmware_state_at_launch": "PREPARE",
+  "firmware_total_layers": 224,
+  "mc_remaining_time_min": 586,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [
+    {
+      "attr": 83886592,
+      "code": 196618
+    }
+  ],
+  "ai_monitoring": {
+    "air_printing": {
+      "enabled": true,
+      "sensitivity": "high"
+    },
+    "buildplate_alignment": true,
+    "buildplate_marker": true,
+    "first_layer_inspection": true,
+    "full_throttle": true,
+    "not_at_full_throttle": [],
+    "nozzle_clumping": {
+      "enabled": true,
+      "sensitivity": "low"
+    },
+    "print_halt": true,
+    "purge_chute_pileup": {
+      "enabled": true,
+      "sensitivity": "high"
+    },
+    "spaghetti_detection": {
+      "enabled": true,
+      "sensitivity": "high"
+    }
+  },
+  "launch_receipt": ".cache/printer-control/Mark2-1573748872-launch.json",
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "estimated_used_g": 315.18,
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "reported_left_external_spool": {
+    "colour": "161616FF",
+    "type": "PET-CF"
+  },
+  "bed_type": "Textured PEI Plate",
+  "brim": "Full Coupon 8 separate snap-off perimeter brim",
+  "collar_gap_mm": 0.75,
+  "contact_layers": 2,
+  "internal_bridges_normalized": 17486,
+  "requested_z_trim_mm": 0.04,
+  "emitted_z_trim_commands_mm": [
+    0,
+    0.02
+  ],
+  "source_stl": "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl",
+  "source_stl_sha256": "8a02d7a372cdf39514a5070ff034f4fc5c040f1f4d81661a47511aa912b9916a",
+  "archive": "2026-12-15-foam-cap-lid-top-mark2-ad63c5d2-textured-pei/2026-12-15-foam-cap-lid-top-mark2-ad63c5d2-textured-pei.gcode.3mf",
+  "archive_sha256": "7511370a26a96627ef10fa1ee69079be8366a58ef666cde86e9766cf5a724e4c",
+  "gcode_sha256": "fe26706aa120c5e02a82e7f2d20c4631f64aeaae6bede128f069236fdb66b7be"
+}

@@ -1,0 +1,86 @@
+{
+  "error_string": "Success.",
+  "export_time": 8884,
+  "layer_height": 0.23999999463558197,
+  "plate_index": 0,
+  "prepare_time": 535,
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "feature_type_times": {
+        "Bottom surface": 754.1444702148438,
+        "Bridge": 8123.02734375,
+        "Custom": 303.0245361328125,
+        "Flush": 15.0,
+        "Gap infill": 52.283721923828125,
+        "Inner wall": 1629.07421875,
+        "Internal solid infill": 3146.009033203125,
+        "Outer wall": 3005.27294921875,
+        "Overhang wall": 118.47686004638672,
+        "Sparse infill": 13569.70703125,
+        "Support": 3560.97265625,
+        "Support interface": 246.64895629882812,
+        "Top surface": 1436.7279052734375,
+        "Travel": 4205.16748046875,
+        "Undefined": 4197.958984375
+      },
+      "filament_change_times": 0,
+      "filaments": [
+        {
+          "filament_id": "GFT01",
+          "id": 1,
+          "main_used_g": 286.8075256347656,
+          "total_used_g": 286.8074951171875
+        }
+      ],
+      "generate_support_material_time": 6971,
+      "id": 1,
+      "infill_time": 15094,
+      "layer_filament_change": 0,
+      "main_predication": 39912.49609375,
+      "make_perimeters_time": 1005,
+      "obj_cached_cnt": 0,
+      "objects": [
+        {
+          "bbox": {
+            "depth": 182.69151306152344,
+            "height": 55.099998474121094,
+            "width": 196.5,
+            "x": 64.25,
+            "y": 68.65424346923828,
+            "z": -6.054534651411814e-11
+          },
+          "id": 5,
+          "name": "funnel-frame",
+          "triangle_count": 56600
+        },
+        {
+          "bbox": {
+            "depth": 151.60845947265625,
+            "height": 3.0799999237060547,
+            "width": 195.5,
+            "x": 64.75,
+            "y": 79.04571533203125,
+            "z": -9.537349114907556e-7
+          },
+          "id": 9,
+          "name": "funnel-frame — Heavy snap-off perimeter brim",
+          "triangle_count": 4884
+        }
+      ],
+      "sliced_time": 42110,
+      "sliced_time_with_cache": 18213,
+      "total_predication": 41665.10598406712,
+      "triangle_count": 61484,
+      "warning_message": ""
+    }
+  ],
+  "sparse_infill_density": 15.0,
+  "upward_compatible_machine": [
+    "Bambu Lab H2S 0.4 nozzle",
+    "Bambu Lab H2D 0.4 nozzle",
+    "Bambu Lab H2D Pro 0.4 nozzle",
+    "Bambu Lab A2L 0.4 nozzle"
+  ],
+  "wall_loops": 2
+}

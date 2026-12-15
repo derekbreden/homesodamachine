@@ -153,7 +153,7 @@
     "detail": "Mark1 or Mark2 · PET-GF · raised top-open B-fill U-groove with 7-layer unbroken bed floor, Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (bare Textured PEI), sloped watershed eave ramps, drained pump west snap-cap pocket, chamfered PCB cofferdam, front scupper, four top-loading 221-413 wells and support-free V-B sockets",
     "thumbnail": "/parts/plates/foam-cap-lid-top.webp",
     "href": "/parts#material:HSM-0020?view=print",
-    "download": "/print-archive/40604c9c79895fe6a2cc51848b0feac0cb2bc135/cold-core-equipment-lid-mark2.3mf",
+    "download": "/print-archive/59c4391b90f248bd35728771f07460e89b3d3307/cold-core-equipment-lid-mark2.3mf",
     "parts": [
       {
         "label": "Cold-core equipment lid",
@@ -164,7 +164,7 @@
       {
         "label": "Equipment lid on Mark2 · sliced 3MF",
         "material": "HSM-0020",
-        "href": "/print-archive/762412ae7f10a35c43bb5bbb1b7d46b6f3205ae4/cold-core-equipment-lid-mark2.gcode.3mf"
+        "href": "/print-archive/64d8922d0a28e566afc8ab400f03b84459e7d65c/cold-core-equipment-lid-mark2.gcode.3mf"
       },
       {
         "label": "Reservoir caps \u00b7 translucent PETG",
@@ -191,6 +191,14 @@
     "filament": "PET-GF",
     "thumbnail": "/parts/plates/funnel-frame.webp",
     "href": "/parts#material:HSM-0072?view=print",
+    "download": "/print-archive/1bdbfefe4060cd669400fe5049d793d7605d7386/funnel-frame-mark1.3mf",
+    "relatedPrints": [
+      {
+        "label": "Funnel frame on Mark1 · sliced 3MF",
+        "material": "HSM-0072",
+        "href": "/print-archive/94e8ac60aa5ebd1a3373f554e16f6844a0a441b2/funnel-frame-mark1.gcode.3mf"
+      }
+    ],
     "parts": [
       {
         "label": "Flavor-fill funnel frame",

@@ -1,0 +1,84 @@
+{
+  "purpose": "Bind the current funnel-frame mesh to its production project, native slice and published replay.",
+  "piece": "funnel-frame",
+  "material_id": "HSM-0072",
+  "printer": "Mark1",
+  "connection_key": "H2C",
+  "status": "prepared",
+  "prepared_utc": "2026-12-15T20:56:55+00:00",
+  "source_revision": "fed89c097cc640d442439a599295d7082b41b19f",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true,
+    "reason": "Every abrasive stock runs on the left hotend (hardware/ledger/tools.md, Which hotends fit an H2C). Mark2's 2026-10-24 jobs ran black PET-GF on its fixed left hardened 0.4 mm Standard-flow hotend (faucet/industrial/prints/2026-10-24-buttons-sculpted-bands020-mark2/README.md, task 1372253517).",
+    "side": "left",
+    "sliced_diameter_mm": 0.4,
+    "sliced_volume_type": "Standard"
+  },
+  "bed_type": "Textured PEI Plate",
+  "requested_z_trim_mm": 0.04,
+  "emitted_z_trim_commands_mm": [
+    0,
+    0.02
+  ],
+  "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+  "recipe_sha256": "38f93e74ecc625a4ec4fa9cb97b700a2d4295b56d0892b53cb71603128415a92",
+  "profile": "hardware/printed-parts/petgf.profile.json",
+  "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
+  "source_stl": "hardware/printed-parts/zone-c/funnel/funnel-frame.stl",
+  "source_stl_sha256": "d31cc33f11339cade5d90377819d8cdc29ed1bdb739ebbb200aa5c30efba32c9",
+  "source_fine_archive": "hardware/printed-parts/zone-c/funnel/funnel-frame.step.npz",
+  "source_fine_archive_sha256": "124b39b7ad92b5d6f390a0ba3e0db1ab75db994a74c0410b8653f308f6ca38a2",
+  "print_regions": "hardware/printed-parts/zone-c/funnel/funnel-frame-solid-regions.json",
+  "print_regions_sha256": "0c68e5c1927d3058daeef644761a30daebcf5e9fc289572d2da02bbd7d480a50",
+  "archive": "2026-12-15-funnel-frame-mark1-06154485-textured-pei/2026-12-15-funnel-frame-mark1-06154485-textured-pei.gcode.3mf",
+  "archive_sha256": "18f1b066686026accbfb7f7d58d25dccaaaa7eaecfdee4960d54667267182785",
+  "gcode_sha256": "78901726367b6746da461949c7c9c5ecfd552ebea54afb2f47b8ea029042450a",
+  "project": "2026-12-15-funnel-frame-mark1-06154485-textured-pei/2026-12-15-funnel-frame-mark1-06154485-textured-pei.3mf",
+  "project_sha256": "0def014d0db9f1678e7daad4fd971cf1c27d410100ecc9b2dd880fc56883e7cc",
+  "preparation": "2026-12-15-funnel-frame-mark1-06154485-textured-pei/preparation.json",
+  "native_review": "2026-12-15-funnel-frame-mark1-06154485-textured-pei/review.json",
+  "support_audits": [
+    "2026-12-15-funnel-frame-mark1-06154485-textured-pei/support-audit-1901.json"
+  ],
+  "layers": 230,
+  "estimated_seconds": 41665.10598406712,
+  "minimum_bead_bed_margin_mm": 61.633640000000014,
+  "native_slicer_warnings": [],
+  "project_source_mesh_checks": [
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 5.60547164241143e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 2,
+      "name": "funnel-frame",
+      "partially_painted_facets": 0,
+      "parts": {
+        "modifier_part": 2,
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          64.25,
+          68.654243469,
+          0
+        ],
+        [
+          260.75,
+          251.345756531,
+          55.099998474
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 28288
+    }
+  ],
+  "replay_sha256": "7c22d86a3181a49bb66e326f7f0b0ca5727388fe61a1dd37033377182bf37163",
+  "replay": "print-playbacks/7c22d86a3181a49bb66e326f7f0b0ca5727388fe61a1dd37033377182bf37163.json.gz",
+  "replaced_replay_sha256": "56148d4b12f0fc6ab3f2ef171fe395061b78bb8423305b14c516e64546d16d6b"
+}
