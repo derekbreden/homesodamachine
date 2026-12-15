@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-15",
   "reporting_period": {
     "start": "2026-01-01",
     "end": "2026-12-31"
@@ -10383,9 +10383,16 @@
       ],
       "allocation_status": "all_project",
       "source_ids": [
-        "src-5cb083f0de764bd48ed3bd0fe8696ea7"
+        "src-5cb083f0de764bd48ed3bd0fe8696ea7",
+        "src-b62c29a55eb24e50bc47472d67296126"
       ],
-      "row_date_basis": "order_date"
+      "row_date_basis": "order_date",
+      "delivery_dates": [
+        {
+          "precision": "day",
+          "value": "2026-12-07"
+        }
+      ]
     },
     "pur-e7c4895c90354218bfaca6447544cc4c": {
       "vendor": "JLCPCB",
@@ -10396,9 +10403,16 @@
       ],
       "allocation_status": "all_project",
       "source_ids": [
-        "src-e3f347aad9394b69acc8b3e83fdf79d5"
+        "src-e3f347aad9394b69acc8b3e83fdf79d5",
+        "src-d714dfa28392457ba12704bf87d0a394"
       ],
-      "row_date_basis": "order_date"
+      "row_date_basis": "order_date",
+      "delivery_dates": [
+        {
+          "precision": "day",
+          "value": "2026-12-07"
+        }
+      ]
     },
     "pur-301d68520c0d4f8bacf53735dcc47bd3": {
       "vendor": "Amazon",
@@ -10423,7 +10437,8 @@
       "allocation_status": "all_project",
       "source_ids": [
         "src-47fe3ac58c284d97bffcfa2e53bb81dd",
-        "src-99247c55048248cc8a6d449077266285"
+        "src-99247c55048248cc8a6d449077266285",
+        "src-e68eee2f924b4e3c87421fe2e9722bce"
       ]
     },
     "pur-102a420aa468471e96598b29a19cf4e6": {
@@ -10448,7 +10463,8 @@
       ],
       "allocation_status": "all_project",
       "source_ids": [
-        "src-b9e1354dc6984607a233c080e7f07e76"
+        "src-b9e1354dc6984607a233c080e7f07e76",
+        "src-9b57916aa98c429cae718a2f7525dc45"
       ]
     },
     "pur-3dd77ca3921441c886af827d206f505c": {
@@ -10461,7 +10477,8 @@
       "allocation_status": "all_project",
       "source_ids": [
         "src-27f58013b20649ca90c7b2a4363a1911",
-        "src-0c6dc97af2cb486c8f449edffd9e92ca"
+        "src-0c6dc97af2cb486c8f449edffd9e92ca",
+        "src-7eaeef98c1b74bd2a2a36906751124d3"
       ]
     },
     "pur-57f0ef0cd8af410a83079f2e83413fea": {
@@ -10474,7 +10491,8 @@
       "allocation_status": "all_project",
       "source_ids": [
         "src-84cfeac7db5d4f8bb95a23c99b362515",
-        "src-13cf53c8eb094d808ce10c42ccddfd40"
+        "src-13cf53c8eb094d808ce10c42ccddfd40",
+        "src-540cfb26fa92485fb884729c5fa070c4"
       ]
     },
     "pur-2fe2519378c241f8bda019d28e3c59ac": {
@@ -10487,7 +10505,14 @@
       "allocation_status": "all_project",
       "source_ids": [
         "src-d44dbe7f91104476b840805aec9acabb",
-        "src-d018cd8750194057b93bf2c5489204a8"
+        "src-d018cd8750194057b93bf2c5489204a8",
+        "src-c317f3fb91964cf589518d4990c5df55"
+      ],
+      "delivery_dates": [
+        {
+          "precision": "day",
+          "value": "2026-12-09"
+        }
       ]
     },
     "pur-7fc02e3fca324a099debe3009b2812ad": {
@@ -10500,7 +10525,14 @@
       "allocation_status": "all_project",
       "source_ids": [
         "src-d44dbe7f91104476b840805aec9acabb",
-        "src-d018cd8750194057b93bf2c5489204a8"
+        "src-d018cd8750194057b93bf2c5489204a8",
+        "src-c317f3fb91964cf589518d4990c5df55"
+      ],
+      "delivery_dates": [
+        {
+          "precision": "day",
+          "value": "2026-12-09"
+        }
       ]
     },
     "pur-a4e659860a344784ba61c1d69b3639e0": {
@@ -10513,7 +10545,14 @@
       "allocation_status": "all_project",
       "source_ids": [
         "src-d44dbe7f91104476b840805aec9acabb",
-        "src-d018cd8750194057b93bf2c5489204a8"
+        "src-d018cd8750194057b93bf2c5489204a8",
+        "src-c317f3fb91964cf589518d4990c5df55"
+      ],
+      "delivery_dates": [
+        {
+          "precision": "day",
+          "value": "2026-12-09"
+        }
       ]
     },
     "pur-5c9e7bde067a467f9b807859279d1fa8": {
@@ -10526,7 +10565,8 @@
       "allocation_status": "all_project",
       "source_ids": [
         "src-94f632a4aac84e4f982e270096336265",
-        "src-cc355c782e6b402ca57dbd6dc4b29860"
+        "src-cc355c782e6b402ca57dbd6dc4b29860",
+        "src-8fb40aacdf3f4bdb960da860a8304684"
       ]
     },
     "pur-7d71bd7f8ed34fd7bb74ee73a8b58701": {
@@ -10539,7 +10579,8 @@
       "allocation_status": "all_project",
       "source_ids": [
         "src-94f632a4aac84e4f982e270096336265",
-        "src-cc355c782e6b402ca57dbd6dc4b29860"
+        "src-cc355c782e6b402ca57dbd6dc4b29860",
+        "src-8fb40aacdf3f4bdb960da860a8304684"
       ]
     },
     "pur-7f479fbd94c9422596be44e24a056ef3": {
@@ -10551,7 +10592,8 @@
       ],
       "allocation_status": "all_project",
       "source_ids": [
-        "src-9840c1b6c9074b6282939036f11b7415"
+        "src-9840c1b6c9074b6282939036f11b7415",
+        "src-a282e42e930c4780ae68a6a16e3ede9f"
       ]
     },
     "pur-8033cf732d774300acda17bf5df6f02d": {
@@ -10566,7 +10608,8 @@
         "src-d4389fb1a35749558bd53b8dd9aef3f6",
         "src-e5ab9846687843e2b6dd4d6b169ad22a",
         "src-b89748e4c7a54179a0c36b5f5b8b0a0d",
-        "src-187f41a3f6034b4caf3dd4db478d448e"
+        "src-187f41a3f6034b4caf3dd4db478d448e",
+        "src-4422fc7f7ab34a79b73251f14ff32280"
       ]
     }
   },
@@ -17057,7 +17100,8 @@
       },
       "allocation_status": "all_project",
       "source_ids": [
-        "src-5cb083f0de764bd48ed3bd0fe8696ea7"
+        "src-5cb083f0de764bd48ed3bd0fe8696ea7",
+        "src-b62c29a55eb24e50bc47472d67296126"
       ]
     },
     "jlcpcb:W2026112915138906": {
@@ -17069,7 +17113,8 @@
       },
       "allocation_status": "all_project",
       "source_ids": [
-        "src-e3f347aad9394b69acc8b3e83fdf79d5"
+        "src-e3f347aad9394b69acc8b3e83fdf79d5",
+        "src-d714dfa28392457ba12704bf87d0a394"
       ]
     },
     "amazon:112-1331636-2246659": {
@@ -17095,7 +17140,8 @@
       "allocation_status": "all_project",
       "source_ids": [
         "src-47fe3ac58c284d97bffcfa2e53bb81dd",
-        "src-99247c55048248cc8a6d449077266285"
+        "src-99247c55048248cc8a6d449077266285",
+        "src-e68eee2f924b4e3c87421fe2e9722bce"
       ]
     },
     "amazon:112-8407113-9386631": {
@@ -17120,7 +17166,8 @@
       },
       "allocation_status": "all_project",
       "source_ids": [
-        "src-b9e1354dc6984607a233c080e7f07e76"
+        "src-b9e1354dc6984607a233c080e7f07e76",
+        "src-9b57916aa98c429cae718a2f7525dc45"
       ]
     },
     "amazon:112-5794313-7232232": {
@@ -17133,7 +17180,8 @@
       "allocation_status": "all_project",
       "source_ids": [
         "src-27f58013b20649ca90c7b2a4363a1911",
-        "src-0c6dc97af2cb486c8f449edffd9e92ca"
+        "src-0c6dc97af2cb486c8f449edffd9e92ca",
+        "src-7eaeef98c1b74bd2a2a36906751124d3"
       ]
     },
     "amazon:112-8615241-8649860": {
@@ -17146,7 +17194,8 @@
       "allocation_status": "all_project",
       "source_ids": [
         "src-84cfeac7db5d4f8bb95a23c99b362515",
-        "src-13cf53c8eb094d808ce10c42ccddfd40"
+        "src-13cf53c8eb094d808ce10c42ccddfd40",
+        "src-540cfb26fa92485fb884729c5fa070c4"
       ]
     },
     "bambu:us805513784591437824": {
@@ -17159,7 +17208,8 @@
       "allocation_status": "all_project",
       "source_ids": [
         "src-d44dbe7f91104476b840805aec9acabb",
-        "src-d018cd8750194057b93bf2c5489204a8"
+        "src-d018cd8750194057b93bf2c5489204a8",
+        "src-c317f3fb91964cf589518d4990c5df55"
       ]
     },
     "amazon:112-8158831-6624222": {
@@ -17172,7 +17222,8 @@
       "allocation_status": "all_project",
       "source_ids": [
         "src-94f632a4aac84e4f982e270096336265",
-        "src-cc355c782e6b402ca57dbd6dc4b29860"
+        "src-cc355c782e6b402ca57dbd6dc4b29860",
+        "src-8fb40aacdf3f4bdb960da860a8304684"
       ]
     },
     "amazon:112-9853061-0301830": {
@@ -17184,7 +17235,8 @@
       },
       "allocation_status": "all_project",
       "source_ids": [
-        "src-9840c1b6c9074b6282939036f11b7415"
+        "src-9840c1b6c9074b6282939036f11b7415",
+        "src-a282e42e930c4780ae68a6a16e3ede9f"
       ]
     },
     "bambu:us806707526379864064": {
@@ -17199,7 +17251,8 @@
         "src-d4389fb1a35749558bd53b8dd9aef3f6",
         "src-e5ab9846687843e2b6dd4d6b169ad22a",
         "src-b89748e4c7a54179a0c36b5f5b8b0a0d",
-        "src-187f41a3f6034b4caf3dd4db478d448e"
+        "src-187f41a3f6034b4caf3dd4db478d448e",
+        "src-4422fc7f7ab34a79b73251f14ff32280"
       ]
     }
   },
@@ -37244,6 +37297,156 @@
       "proves": [],
       "verified_at": "2026-12-12",
       "note": "USPS notification matched the carrier reference in the Bambu shipment notice and estimates delivery December 12, 2026. This is an estimate, not a delivery record."
+    },
+    "src-4422fc7f7ab34a79b73251f14ff32280": {
+      "vendor": "Bambu Lab",
+      "document_type": "delivery_notification",
+      "reference": "us806707526379864064",
+      "document_date": null,
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-12"
+      },
+      "proves": [
+        "delivery"
+      ],
+      "verified_at": "2026-12-15",
+      "note": "Bambu Lab reports delivery of the one replacement part cooling fan. The notification date is not an independent carrier scan. Installation and payment are not established."
+    },
+    "src-c317f3fb91964cf589518d4990c5df55": {
+      "vendor": "Bambu Lab",
+      "document_type": "carrier_delivery_confirmation",
+      "reference": "us805513784591437824",
+      "document_date": null,
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-09"
+      },
+      "proves": [
+        "delivery"
+      ],
+      "verified_at": "2026-12-15",
+      "note": "UPS confirms delivery of the package matched to this Bambu Lab order. Bambu Lab corroborates delivery; the shipment covers the plate, pads, socks and glue. Payment is not established."
+    },
+    "src-b62c29a55eb24e50bc47472d67296126": {
+      "vendor": "JLCPCB",
+      "document_type": "carrier_delivery_confirmation",
+      "reference": "W2026112914027678",
+      "document_date": null,
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-07"
+      },
+      "proves": [
+        "delivery"
+      ],
+      "verified_at": "2026-12-15",
+      "note": "FedEx confirms delivery of the package matched to the five-board reed-stick order. Physical count and bench qualification are not established."
+    },
+    "src-d714dfa28392457ba12704bf87d0a394": {
+      "vendor": "JLCPCB",
+      "document_type": "carrier_delivery_confirmation",
+      "reference": "W2026112915138906",
+      "document_date": null,
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-07"
+      },
+      "proves": [
+        "delivery"
+      ],
+      "verified_at": "2026-12-15",
+      "note": "FedEx confirms delivery of the separate package matched to the five-board sump leak-stick order. Physical count and bench qualification are not established."
+    },
+    "src-a282e42e930c4780ae68a6a16e3ede9f": {
+      "vendor": "Amazon",
+      "document_type": "delivery_notification",
+      "reference": "112-9853061-0301830",
+      "document_date": null,
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-06"
+      },
+      "proves": [
+        "delivery"
+      ],
+      "verified_at": "2026-12-15",
+      "note": "Amazon confirms delivery of the package matched to the existing hotend order and a separately tracked printer-supplies order. Exact delivery day, final tax and payment are not independently established."
+    },
+    "src-8fb40aacdf3f4bdb960da860a8304684": {
+      "vendor": "Amazon",
+      "document_type": "delivery_notification",
+      "reference": "112-8158831-6624222",
+      "document_date": null,
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-06"
+      },
+      "proves": [
+        "delivery"
+      ],
+      "verified_at": "2026-12-15",
+      "note": "Amazon confirms delivery of the shared package matched to this sock and swab order and a separate hotend order. Exact delivery day, final tax and payment are not independently established."
+    },
+    "src-540cfb26fa92485fb884729c5fa070c4": {
+      "vendor": "Amazon",
+      "document_type": "delivery_notification",
+      "reference": "112-8615241-8649860",
+      "document_date": null,
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "proves": [
+        "delivery"
+      ],
+      "verified_at": "2026-12-15",
+      "note": "Amazon confirms exact-order delivery of the replacement left hotend heating assembly. Exact delivery day, final tax and payment are not independently established."
+    },
+    "src-7eaeef98c1b74bd2a2a36906751124d3": {
+      "vendor": "Amazon",
+      "document_type": "delivery_notification",
+      "reference": "112-5794313-7232232",
+      "document_date": null,
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-04"
+      },
+      "proves": [
+        "delivery"
+      ],
+      "verified_at": "2026-12-15",
+      "note": "Amazon confirms exact-order delivery of the smoke-black PCTG trial spool. Exact delivery day, final tax and payment are not independently established."
+    },
+    "src-e68eee2f924b4e3c87421fe2e9722bce": {
+      "vendor": "Amazon",
+      "document_type": "delivery_notification",
+      "reference": "112-3102840-5627456",
+      "document_date": null,
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-03"
+      },
+      "proves": [
+        "delivery"
+      ],
+      "verified_at": "2026-12-15",
+      "note": "Amazon confirms exact-order delivery of the two screw packs. Exact delivery day, final tax and payment are not independently established."
+    },
+    "src-9b57916aa98c429cae718a2f7525dc45": {
+      "vendor": "Amazon",
+      "document_type": "delivery_notification",
+      "reference": "112-5903113-6652247",
+      "document_date": null,
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-02"
+      },
+      "proves": [
+        "delivery"
+      ],
+      "verified_at": "2026-12-15",
+      "note": "Amazon confirms delivery of the coating order in a shared package. This evidence applies only to the identified project order. Exact delivery day, final tax and payment are not independently established."
     }
   },
   "coverage": [
@@ -40667,12 +40870,14 @@
       ],
       "source_ids": [
         "src-47fe3ac58c284d97bffcfa2e53bb81dd",
-        "src-99247c55048248cc8a6d449077266285"
+        "src-99247c55048248cc8a6d449077266285",
+        "src-e68eee2f924b4e3c87421fe2e9722bce"
       ],
-      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-11-28 with no merchant transactions posted yet.",
+      "missing_fact": "Delivery is confirmed; exact delivery day, final tax and completed merchant charge/date are unverified.",
       "sources_checked": [
         "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-11-29",
-        "Amazon order confirmation email received 2026-11-29"
+        "Amazon order confirmation email received 2026-11-29",
+        "Matched delivery evidence checked 2026-12-15"
       ]
     },
     {
@@ -40710,11 +40915,13 @@
         "evt-731100d8da264efb889eb0e8a4d330b8"
       ],
       "source_ids": [
-        "src-b9e1354dc6984607a233c080e7f07e76"
+        "src-b9e1354dc6984607a233c080e7f07e76",
+        "src-9b57916aa98c429cae718a2f7525dc45"
       ],
-      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-11-29 with no merchant transactions posted yet.",
+      "missing_fact": "Delivery is confirmed; exact delivery day, final tax and completed merchant charge/date are unverified.",
       "sources_checked": [
-        "Signed-in Amazon Order Details and order-scoped Your Payments transactions checked 2026-11-29"
+        "Signed-in Amazon Order Details and order-scoped Your Payments transactions checked 2026-11-29",
+        "Matched delivery evidence checked 2026-12-15"
       ]
     },
     {
@@ -40731,12 +40938,14 @@
       ],
       "source_ids": [
         "src-27f58013b20649ca90c7b2a4363a1911",
-        "src-0c6dc97af2cb486c8f449edffd9e92ca"
+        "src-0c6dc97af2cb486c8f449edffd9e92ca",
+        "src-7eaeef98c1b74bd2a2a36906751124d3"
       ],
-      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-11-30 with no merchant transactions posted yet.",
+      "missing_fact": "Delivery is confirmed; exact delivery day, final tax and completed merchant charge/date are unverified.",
       "sources_checked": [
         "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-11-30",
-        "Amazon order confirmation email received 2026-11-30"
+        "Amazon order confirmation email received 2026-11-30",
+        "Matched delivery evidence checked 2026-12-15"
       ]
     },
     {
@@ -40753,12 +40962,14 @@
       ],
       "source_ids": [
         "src-84cfeac7db5d4f8bb95a23c99b362515",
-        "src-13cf53c8eb094d808ce10c42ccddfd40"
+        "src-13cf53c8eb094d808ce10c42ccddfd40",
+        "src-540cfb26fa92485fb884729c5fa070c4"
       ],
-      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-12-02 with no merchant transactions posted yet.",
+      "missing_fact": "Delivery is confirmed; exact delivery day, final tax and completed merchant charge/date are unverified.",
       "sources_checked": [
         "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-12-02",
-        "Amazon order confirmation email received 2026-12-02"
+        "Amazon order confirmation email received 2026-12-02",
+        "Matched delivery evidence checked 2026-12-15"
       ]
     },
     {
@@ -40777,12 +40988,14 @@
       ],
       "source_ids": [
         "src-d44dbe7f91104476b840805aec9acabb",
-        "src-d018cd8750194057b93bf2c5489204a8"
+        "src-d018cd8750194057b93bf2c5489204a8",
+        "src-c317f3fb91964cf589518d4990c5df55"
       ],
-      "missing_fact": "Shipment, delivery date, paid invoice, and completed merchant charge/date remain pending; order us805513784591437824 placed 2026-12-04 is currently Processing with no invoice issued yet.",
+      "missing_fact": "Carrier-confirmed delivery is recorded; paid invoice and completed merchant charge/date are unverified.",
       "sources_checked": [
         "Signed-in Bambu Lab US Order Details checked 2026-12-04",
-        "Bambu Lab US order confirmation email received 2026-12-04"
+        "Bambu Lab US order confirmation email received 2026-12-04",
+        "Matched delivery evidence checked 2026-12-15"
       ]
     },
     {
@@ -40800,12 +41013,14 @@
       ],
       "source_ids": [
         "src-94f632a4aac84e4f982e270096336265",
-        "src-cc355c782e6b402ca57dbd6dc4b29860"
+        "src-cc355c782e6b402ca57dbd6dc4b29860",
+        "src-8fb40aacdf3f4bdb960da860a8304684"
       ],
-      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-12-04 with no merchant transactions posted yet.",
+      "missing_fact": "Delivery is confirmed; exact delivery day, final tax and completed merchant charge/date are unverified.",
       "sources_checked": [
         "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-12-04",
-        "Amazon order confirmation email received 2026-12-04"
+        "Amazon order confirmation email received 2026-12-04",
+        "Matched delivery evidence checked 2026-12-15"
       ]
     },
     {
@@ -40821,11 +41036,13 @@
         "evt-2ed0cb27692c4f4a84b30d10cbeabf3d"
       ],
       "source_ids": [
-        "src-9840c1b6c9074b6282939036f11b7415"
+        "src-9840c1b6c9074b6282939036f11b7415",
+        "src-a282e42e930c4780ae68a6a16e3ede9f"
       ],
-      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-12-04 with no merchant transactions posted yet.",
+      "missing_fact": "Delivery is confirmed; exact delivery day, final tax and completed merchant charge/date are unverified.",
       "sources_checked": [
-        "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-12-04"
+        "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-12-04",
+        "Matched delivery evidence checked 2026-12-15"
       ]
     },
     {
@@ -40844,14 +41061,16 @@
         "src-d4389fb1a35749558bd53b8dd9aef3f6",
         "src-e5ab9846687843e2b6dd4d6b169ad22a",
         "src-b89748e4c7a54179a0c36b5f5b8b0a0d",
-        "src-187f41a3f6034b4caf3dd4db478d448e"
+        "src-187f41a3f6034b4caf3dd4db478d448e",
+        "src-4422fc7f7ab34a79b73251f14ff32280"
       ],
-      "missing_fact": "USPS estimates delivery December 12; actual delivery date, paid invoice, and completed merchant charge/date remain pending. Origin of the USD 1.23 applied store credit is not independently established on this order.",
+      "missing_fact": "Delivery is confirmed; exact delivery day, paid invoice and completed merchant charge/date are unverified. Origin of the USD 1.23 applied store credit is not independently established.",
       "sources_checked": [
         "Signed-in Bambu Lab US Order Details checked 2026-12-07",
         "Bambu Lab US order confirmation email received 2026-12-07",
         "Bambu Lab US shipment notification dated 2026-12-08",
-        "Matched USPS delivery estimate dated 2026-12-12 UTC"
+        "Matched USPS delivery estimate dated 2026-12-12 UTC",
+        "Matched delivery evidence checked 2026-12-15"
       ]
     }
   ],

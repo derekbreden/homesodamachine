@@ -1,7 +1,7 @@
 {
   "/hardware/ledger/purchases.rs": {
-    "LEDGER_ACQUIRED_COMBINED": "$51,127.93",
-    "LEDGER_ACQUIRED_HW": "$44,006.99",
+    "LEDGER_ACQUIRED_COMBINED": "$51,630.92",
+    "LEDGER_ACQUIRED_HW": "$44,509.98",
     "LEDGER_ESTIMATES": "$2,958.65",
     "LEDGER_FINAL_VENDOR": "$29,888.45",
     "LEDGER_GRAND_TOTAL": "$51,830.18",
@@ -11,14 +11,14 @@
     "LEDGER_MERCHANT_NET": "$26,652.07",
     "LEDGER_MERCHANT_REFUNDS": "$0.00",
     "LEDGER_MISSING": "$53.07",
-    "LEDGER_ON_ORDER": "$649.18",
+    "LEDGER_ON_ORDER": "$146.19",
     "LEDGER_SEC1": "$4,927.99",
     "LEDGER_SEC10": "$164.11",
-    "LEDGER_SEC11": "$462.78",
+    "LEDGER_SEC11": "$481.12",
     "LEDGER_SEC12": "$3,288.29",
-    "LEDGER_SEC13": "$4,181.55",
-    "LEDGER_SEC14": "$859.66",
-    "LEDGER_SEC15": "$9,766.80",
+    "LEDGER_SEC13": "$4,302.91",
+    "LEDGER_SEC14": "$870.72",
+    "LEDGER_SEC15": "$9,917.60",
     "LEDGER_SEC16": "$3,944.02",
     "LEDGER_SEC17": "$921.02",
     "LEDGER_SEC19": "$1,388.14",
@@ -30,7 +30,7 @@
     "LEDGER_SEC5": "$2,056.56",
     "LEDGER_SEC6": "$2,056.70",
     "LEDGER_SEC7": "$237.65",
-    "LEDGER_SEC8": "$1,970.50",
+    "LEDGER_SEC8": "$2,171.93",
     "LEDGER_SEC9": "$2,584.06"
   }
 }
