@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-16",
   "reporting_period": {
     "start": "2026-01-01",
     "end": "2026-12-31"
@@ -10424,7 +10424,14 @@
       "allocation_status": "all_project",
       "source_ids": [
         "src-1b5a1eb4e89a4ce781149cf8e3d40c7b",
-        "src-87d64f12d749416e806be2421f62f5e8"
+        "src-87d64f12d749416e806be2421f62f5e8",
+        "src-9b677db69ff0483abcec6a7ae7eab573"
+      ],
+      "delivery_dates": [
+        {
+          "precision": "day",
+          "value": "2026-12-02"
+        }
       ]
     },
     "pur-e6ed1077c0d343a98f43eff9a558103a": {
@@ -10634,6 +10641,42 @@
         "precision": "day",
         "value": "2026-12-01"
       }
+    },
+    "pur-7f7ad5b3009849d79c9194058714ce84": {
+      "vendor": "Amazon",
+      "purpose": "consumables_materials",
+      "amount_evidence": "estimate",
+      "order_ids": [
+        "amazon:112-4040226-9598635"
+      ],
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-d154b03d72434850ad1e772eab75c59e"
+      ],
+      "delivery_dates": [
+        {
+          "precision": "day",
+          "value": "2026-12-02"
+        }
+      ]
+    },
+    "pur-14c82db65d964b14ad7bb8ab718a152c": {
+      "vendor": "Amazon",
+      "purpose": "consumables_materials",
+      "amount_evidence": "estimate",
+      "order_ids": [
+        "amazon:114-5947647-6838607"
+      ],
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-fa7b92551d5443aa8ba5fb6f95713d81"
+      ],
+      "delivery_dates": [
+        {
+          "precision": "day",
+          "value": "2026-11-28"
+        }
+      ]
     }
   },
   "orders": {
@@ -17150,7 +17193,8 @@
       "allocation_status": "all_project",
       "source_ids": [
         "src-1b5a1eb4e89a4ce781149cf8e3d40c7b",
-        "src-87d64f12d749416e806be2421f62f5e8"
+        "src-87d64f12d749416e806be2421f62f5e8",
+        "src-9b677db69ff0483abcec6a7ae7eab573"
       ]
     },
     "amazon:112-3102840-5627456": {
@@ -17287,6 +17331,30 @@
       ],
       "reference": "EV3NKLCU-0008",
       "order_date": null
+    },
+    "amazon:112-4040226-9598635": {
+      "vendor": "Amazon",
+      "reference": "112-4040226-9598635",
+      "order_date": {
+        "precision": "day",
+        "value": "2026-12-01"
+      },
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-d154b03d72434850ad1e772eab75c59e"
+      ]
+    },
+    "amazon:114-5947647-6838607": {
+      "vendor": "Amazon",
+      "reference": "114-5947647-6838607",
+      "order_date": {
+        "precision": "day",
+        "value": "2026-11-26"
+      },
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-fa7b92551d5443aa8ba5fb6f95713d81"
+      ]
     }
   },
   "events": [
@@ -37568,6 +37636,54 @@
         "value": "2026-12-01"
       },
       "note": "Merchant receipt explicitly states USD 67.45 paid December 1. No bank posting or funding ownership is inferred."
+    },
+    "src-d154b03d72434850ad1e772eab75c59e": {
+      "vendor": "Amazon",
+      "document_type": "merchant_order_page",
+      "reference": "112-4040226-9598635",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-01"
+      },
+      "proves": [
+        "price",
+        "order_date",
+        "delivery"
+      ],
+      "verified_at": "2026-12-16",
+      "note": "Three 3 kg spools of black Polymaker Fiberon PET-GF15 (B0FBWGTW9W); USD 224.97 merchandise less USD 27.00 promotion plus USD 14.34 estimated tax, shipping waived, total USD 212.31. Amazon Order Details shows delivery 2026-12-02. No completed charge inferred."
+    },
+    "src-fa7b92551d5443aa8ba5fb6f95713d81": {
+      "vendor": "Amazon",
+      "document_type": "merchant_order_page",
+      "reference": "114-5947647-6838607",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-11-26"
+      },
+      "proves": [
+        "price",
+        "order_date",
+        "delivery"
+      ],
+      "verified_at": "2026-12-16",
+      "note": "One SodaStream Diet Mountain Dew four-pack (B0G26HQWBY) at USD 18.47 order total; no tax shown. Amazon Order Details shows delivery 2026-11-28. No completed charge inferred."
+    },
+    "src-9b677db69ff0483abcec6a7ae7eab573": {
+      "vendor": "Amazon",
+      "document_type": "merchant_order_page",
+      "reference": "112-1331636-2246659",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "proves": [
+        "price",
+        "order_date",
+        "delivery"
+      ],
+      "verified_at": "2026-12-16",
+      "note": "One 150 ft roll of 3M 3340 aluminum foil tape (B091QCSQXK); USD 47.88 order total including USD 3.24 estimated tax. Amazon Order Details shows delivery 2026-12-02. No completed charge inferred."
     }
   },
   "coverage": [
@@ -40969,12 +41085,14 @@
       ],
       "source_ids": [
         "src-1b5a1eb4e89a4ce781149cf8e3d40c7b",
-        "src-87d64f12d749416e806be2421f62f5e8"
+        "src-87d64f12d749416e806be2421f62f5e8",
+        "src-9b677db69ff0483abcec6a7ae7eab573"
       ],
-      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-11-29 with no merchant transactions posted yet.",
+      "missing_fact": "Final tax and completed merchant charge/date remain unverified; Amazon Order Details confirms delivery December 2.",
       "sources_checked": [
         "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-11-29",
-        "Amazon order confirmation email received 2026-11-29"
+        "Amazon order confirmation email received 2026-11-29",
+        "Named Amazon Order Details checked 2026-12-16"
       ]
     },
     {
@@ -41192,6 +41310,42 @@
         "Bambu Lab US shipment notification dated 2026-12-08",
         "Matched USPS delivery estimate dated 2026-12-12 UTC",
         "Matched delivery evidence checked 2026-12-15"
+      ]
+    },
+    {
+      "gap_id": "gap-dbca897e2b6647c1bffa8838a2baaffd",
+      "vendor": "Amazon",
+      "purchase_ids": [
+        "pur-7f7ad5b3009849d79c9194058714ce84"
+      ],
+      "order_ids": [
+        "amazon:112-4040226-9598635"
+      ],
+      "event_ids": [],
+      "source_ids": [
+        "src-d154b03d72434850ad1e772eab75c59e"
+      ],
+      "missing_fact": "Final invoice amount and completed merchant charge/date are unverified; procurement uses the Order Details total.",
+      "sources_checked": [
+        "Named Amazon Order Details checked 2026-12-16"
+      ]
+    },
+    {
+      "gap_id": "gap-b82e1a22acdc4d1b930de92457798afd",
+      "vendor": "Amazon",
+      "purchase_ids": [
+        "pur-14c82db65d964b14ad7bb8ab718a152c"
+      ],
+      "order_ids": [
+        "amazon:114-5947647-6838607"
+      ],
+      "event_ids": [],
+      "source_ids": [
+        "src-fa7b92551d5443aa8ba5fb6f95713d81"
+      ],
+      "missing_fact": "Final invoice amount and completed merchant charge/date are unverified; procurement uses the Order Details total.",
+      "sources_checked": [
+        "Named Amazon Order Details checked 2026-12-16"
       ]
     }
   ],

@@ -266,6 +266,7 @@ Peristaltic pumps, solenoids, silicone delivery tubing, barb fittings, bladders,
 | <!--purchase:pur-7cb5c1d8028249feb0e80687059fc82e--> SodaStream Diet Mountain Dew 4-pack — $21.74 item price + $1.06 allocated tax on a mixed order | [B0G26HQWBY](https://www.amazon.com/dp/B0G26HQWBY) | 1 | $22.80 | 114-3307778-2637053 | 2026-09-28 | 2026-09-29 | ACQUIRED |
 | <!--purchase:pur-8d0598d87bd8438496d8a9fbf38dcf9a--> SodaStream Diet Mountain Dew 4-pack — $21.74 item price + $1.16 allocated tax on a mixed order | [B0G26HQWBY](https://www.amazon.com/dp/B0G26HQWBY) | 1 | $22.90 | 114-4649388-6034615 | 2026-10-11 | 2026-10-12 | ACQUIRED |
 | <!--purchase:pur-d6686b26577043b2acf9c6793d085302--> SodaStream Diet Mountain Dew 4-pack — $21.74 item price only; project tax and payment allocation unresolved | [B0G26HQWBY](https://www.amazon.com/dp/B0G26HQWBY) | 1 | $21.74 | 114-1335582-7182630 | 2026-11-03 | 2026-11-04 | ACQUIRED |
+| <!--purchase:pur-14c82db65d964b14ad7bb8ab718a152c--> SodaStream Diet Mountain Dew 4-pack | [B0G26HQWBY](https://www.amazon.com/dp/B0G26HQWBY) | 1 | $18.47 | 114-5947647-6838607 | 2026-11-26 | 2026-11-28 | ACQUIRED |
 | <!--purchase:pur-91038a2ffce84eab866e01eb691af1d0--> SodaStream Pepsi Wild Cherry Zero 4-pack | [B0G4NRDQB8](https://www.amazon.com/dp/B0G4NRDQB8) | 1 | $28.99 | 114-0069643-1757059 | 2026-02-25 | — | ACQUIRED |
 | <!--purchase:pur-a42cf53d49fa43ca9f11e1024291cc25--> SodaStream Pepsi Wild Cherry Zero 4-pack | [B0G4NRDQB8](https://www.amazon.com/dp/B0G4NRDQB8) | 1 | $29.74 | 114-3163590-0127432 | 2026-03-08 | — | ACQUIRED |
 | <!--purchase:pur-7ff00d6c81e044de8b1322aa40adad89--> SodaStream Starry Zero 4-pack | [B0G4SGCGLN](https://www.amazon.com/dp/B0G4SGCGLN) | 1 | $28.99 | 112-3552935-4239455 | 2026-07-26 | 2026-07-27 | ACQUIRED |
@@ -322,7 +323,7 @@ Ice-maker donor units and copper coil for the chill loop.
 | <!--purchase:pur-8ba035a103d94342a627b5b6d858d658--> Heyco SB-500-6 (Heyco part #2053) black 6/6 nylon strain-relief snap bushing, 100-pack | [B01LPBST9G](https://www.amazon.com/HEYCO-2053-SB-500-6-Accessories/dp/B01LPBST9G/) | 1 pk (100) | $12.60 | 112-7723568-0091455 | 2026-05-15 | 2026-05-16 | ACQUIRED |
 | <!--purchase:pur-3e68e1bb95ea4eee80c22dc466261cb4--> GE Advanced Silicone 2 Window & Door, clear, 2.8 fl oz (83 mL) squeeze tube for PRV shroud exterior foam seal. $6.47 item + $0.47 estimated tax. Free shipping; delivered; exact delivery date unverified. | [B0C9VT9KD2](https://www.amazon.com/dp/B0C9VT9KD2) | 1 | $6.94 | 112-9294493-8073803 | 2026-11-16 | — | ACQUIRED |
 | <!--purchase:pur-fcd44116a7094087b680a7ae1ffd83af--> 3M ScotchBlue Original 2090-24NC painter’s tape, 0.94 in × 60 yd (180 ft) roll for removable cold-core foam-pour masking. $4.49 item + $0.33 estimated tax. Free shipping; delivered; exact delivery date unverified. | [B00004Z4CP](https://www.amazon.com/dp/B00004Z4CP) | 1 | $4.82 | 112-9810422-9839444 | 2026-11-16 | — | ACQUIRED |
-| <!--purchase:pur-301d68520c0d4f8bacf53735dcc47bd3--> 3M Aluminum Foil Tape 3340, 2.5" × 50 yd (150 ft), 4.0 mil (UL 181A-P / 181B-FX), silver — warm-side exterior vapor barrier on the cold core (`HSM-0557`). Sold by Amazon.com; $44.64 item + $3.24 estimated tax, free shipping; estimated delivery Wednesday, 2026-12-02. | [B091QCSQXK](https://www.amazon.com/dp/B091QCSQXK) | 1 roll (150 ft) | $47.88 | 112-1331636-2246659 | 2026-11-29 | — | ON-ORDER |
+| <!--purchase:pur-301d68520c0d4f8bacf53735dcc47bd3--> 3M Aluminum Foil Tape 3340, 2.5" × 50 yd (150 ft), 4.0 mil (UL 181A-P / 181B-FX), silver — warm-side exterior vapor barrier on the cold core (`HSM-0557`). Sold by Amazon.com; $44.64 item + $3.24 estimated tax, free shipping. | [B091QCSQXK](https://www.amazon.com/dp/B091QCSQXK) | 1 roll (150 ft) | $47.88 | 112-1331636-2246659 | 2026-11-29 | 2026-12-02 | ACQUIRED |
 
 ## 7. Dispensing end — faucet, flow sensor
 
@@ -600,6 +601,7 @@ General shop equipment supporting fabrication, assembly, and teardown. Not proje
 | Part | ASIN link | Qty | $ | Order # | Ordered | Delivered | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | <!--purchase:pur-4cac3e81d16a4257b9c6b725ba967b74--> Polymaker Fiberon PET-GF15 Black, 1.75 mm, three 3 kg spools (9 kg total); $224.97 merchandise less $27.00 promotion + $14.34 estimated tax, free shipping; delivered; exact delivery date unverified | [B0FBWGTW9W](https://www.amazon.com/dp/B0FBWGTW9W) | 3 spools (3 kg each) | $212.31 | 114-2679873-7632253 | 2026-11-14 | — | ACQUIRED |
+| <!--purchase:pur-7f7ad5b3009849d79c9194058714ce84--> Polymaker Fiberon PET-GF15 Black, 1.75 mm, three 3 kg spools (9 kg total); $224.97 merchandise less $27.00 promotion plus $14.34 estimated tax, shipping waived | [B0FBWGTW9W](https://www.amazon.com/dp/B0FBWGTW9W) | 3 spools (3 kg each) | $212.31 | 112-4040226-9598635 | 2026-12-01 | 2026-12-02 | ACQUIRED |
 | <!--purchase:pur-e8d3c873b40848499b387a0bed8978f7--> H2C dual-textured and smooth PEI spring-steel build plate, black, sold by HZD US — printer accessory; $39.89 item + $2.89 estimated tax, free shipping | [B0GRSZJYJ9](https://www.amazon.com/dp/B0GRSZJYJ9) | 1 | $42.78 | 112-7863139-0903423 | 2026-11-14 | 2026-11-15 | ACQUIRED |
 | <!--purchase:pur-92e9a8843e42401389b973926a963edc--> SpoolHaus PEBA Super Bowden 1.75 mm, 1 kg | [B0G1L5XVH2](https://www.amazon.com/dp/B0G1L5XVH2) | 1 | $64.34 | 114-5148466-4469057 | 2026-04-19 | 2026-04-20 | ACQUIRED |
 | <!--purchase:pur-3ce496aeefa54ba3ac576dd7b9d3ec91--> Siraya Tech Flex TPU 85A Clear, 1.75 mm, 1 kg — ASSE vent elbow stock | [B0CVXF33Z1](https://www.amazon.com/dp/B0CVXF33Z1) | 1 spool (1 kg) | $33.88 | 114-4402537-9406656 | 2026-04-19 | 2026-04-20 | ACQUIRED (Confirmation identifies Clear, 1 kg: $31.59 item price, $33.88 order total.) |
@@ -888,20 +890,20 @@ Printed copies of the [install guide](/hardware/install-guide/README.md). Lulu o
 
 | Status | $ |
 |---|---|
-| Acquired hardware valuation — includes replaced/returned originals | [$44,577.43](LEDGER_ACQUIRED_HW) |
+| Acquired hardware valuation — includes replaced/returned originals | [$44,856.09](LEDGER_ACQUIRED_HW) |
 | Engineering services (§18) | [$7,120.94](LEDGER_LABOR) |
-| Acquired procurement valuation (combined) | [$51,698.37](LEDGER_ACQUIRED_COMBINED) |
-| ON-ORDER | [$146.19](LEDGER_ON_ORDER) |
+| Acquired procurement valuation (combined) | [$51,977.03](LEDGER_ACQUIRED_COMBINED) |
+| ON-ORDER | [$98.31](LEDGER_ON_ORDER) |
 | MISSING — not in hand | [$53.07](LEDGER_MISSING) |
 | LIKELY-TO-BUY | $0.00 |
-| **Recorded procurement valuation — includes commitments** | [$51,897.63](LEDGER_GRAND_TOTAL) |
+| **Recorded procurement valuation — includes commitments** | [$52,128.41](LEDGER_GRAND_TOTAL) |
 
 Price evidence within the procurement valuation:
 
 | Amount basis | USD |
 |---|---|
 | Final vendor amounts | [$29,955.90](LEDGER_FINAL_VENDOR) |
-| Estimated amounts | [$2,958.65](LEDGER_ESTIMATES) |
+| Estimated amounts | [$3,189.43](LEDGER_ESTIMATES) |
 | Legacy / unverified amounts | [$18,983.08](LEDGER_LEGACY_UNVERIFIED) |
 
 Merchant-evidenced payments (project shares; includes the undated bucket):
@@ -922,15 +924,15 @@ Acquired hardware valuation by section (includes replaced/returned originals):
 | 2 | CO2 subsystem (incl. Lillium prototype carbonator $1,129) | [$2,288.08](LEDGER_SEC2) |
 | 3 | Water supply + backflow prevention | [$1,641.36](LEDGER_SEC3) |
 | 4 | Carbonator plumbing | [$604.07](LEDGER_SEC4) |
-| 5 | Flavor subsystem | [$2,056.56](LEDGER_SEC5) |
-| 6 | Refrigeration | [$2,056.70](LEDGER_SEC6) |
+| 5 | Flavor subsystem | [$2,075.03](LEDGER_SEC5) |
+| 6 | Refrigeration | [$2,104.58](LEDGER_SEC6) |
 | 7 | Dispensing end | [$237.65](LEDGER_SEC7) |
 | 8 | Electronics — controllers | [$2,171.93](LEDGER_SEC8) |
 | 9 | Electronics — I/O, drivers, sensors, power | [$2,584.06](LEDGER_SEC9) |
 | 10 | User interface | [$164.11](LEDGER_SEC10) |
 | 11 | Enclosure hardware | [$481.12](LEDGER_SEC11) |
 | 12 | Shop / bench infrastructure | [$3,288.29](LEDGER_SEC12) |
-| 13 | Printing consumables | [$4,302.91](LEDGER_SEC13) |
+| 13 | Printing consumables | [$4,515.22](LEDGER_SEC13) |
 | 14 | Soldering + small-signal tools | [$870.72](LEDGER_SEC14) |
 | 15 | 3D printing equipment + filaments (Bambu direct) | [$9,917.60](LEDGER_SEC15) |
 | 16 | Laser welding / cleaning / cutting | [$3,944.02](LEDGER_SEC16) |

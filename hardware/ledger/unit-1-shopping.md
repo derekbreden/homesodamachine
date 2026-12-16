@@ -60,7 +60,7 @@ The donor compressor's external electrical mating interface is unresolved in [wi
 
 | Item | Quantity ordered | Order total including estimated tax | Status / Unit 1 use |
 |---|---:|---:|---|
-| [3M Aluminum Foil Tape 3340, 2.5" × 50 yd, 4.0 mil (UL 181A-P / 181B-FX)](https://www.amazon.com/dp/B091QCSQXK) | One 150 ft roll | $47.88 | ON-ORDER (`112-1331636-2246659`, placed November 29, estimated delivery Wednesday, December 2; shipment, final tax and completed payment pending). Warm-side exterior vapor barrier on the cold core (`HSM-0557`, ~29 ft per build per [`assembly/cold-core.md`](../assembly/cold-core.md#7-close-and-populate-the-top-lid)). |
+| [3M Aluminum Foil Tape 3340, 2.5" × 50 yd, 4.0 mil (UL 181A-P / 181B-FX)](https://www.amazon.com/dp/B091QCSQXK) | One 150 ft roll | $47.88 | ACQUIRED (Amazon reports delivery December 2 for `112-1331636-2246659`; final tax and completed payment unverified). Warm-side exterior vapor barrier on the cold core (`HSM-0557`, ~29 ft per build per [`assembly/cold-core.md`](../assembly/cold-core.md#7-close-and-populate-the-top-lid)). |
 | GE Advanced Silicone 2 Window & Door, clear | One 83 mL squeeze tube | $6.94 | ACQUIRED (`112-9294493-8073803`, placed November 16; delivery confirmed; exact delivery date, final tax and completed payment pending). Exterior [PRV shroud seal](../printed-parts/cold-core/prv-shroud/README.md#subassembly-procedure) and reed-stick `J1` potting seal. |
 | 3M ScotchBlue Original 2090-24NC | One 180 ft roll | $4.82 | ACQUIRED (`112-9810422-9839444`, placed November 16; delivery confirmed; exact delivery date, final tax and completed payment pending). Approximately 3 ft for [temporary pour masks](../assembly/cold-core.md#6-open-body-foam-pour). |
 
