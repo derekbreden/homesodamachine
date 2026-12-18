@@ -121,12 +121,13 @@ const DRAWN_RUNS: [&str; 22] = [
 const REDUCED_OUTLETS: [&str; 2] = ["valve-v-g", "valve-v-j"];
 
 /// What the machine paints each body it seats, by the materials catalog's name.
-const COLORS: [(&str, &str); 15] = [
+const COLORS: [(&str, &str); 16] = [
     ("compressor", "C_COMP"),
     ("condenser", "C_COND"),
     ("mq6", "C_MQ6"),
     ("fuse", "M_TINNED_STEEL"),
-    ("fuse_clamp", "M_PETG_BLACK"),
+    ("fuse_clamp", "M_PETGF_BLACK"),
+    ("casing", "M_PETG_BLACK"),
     ("funnel", "M_SILICONE_BLACK"),
     ("funnel_cover", "M_PETG_BLACK"),
     ("display", "C_DISPLAY_GLASS"),

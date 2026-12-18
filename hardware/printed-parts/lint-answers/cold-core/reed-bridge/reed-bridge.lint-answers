@@ -1,23 +1,39 @@
-[ceiling] The lead-groove floor bridges the open channel when the convex +X face is on the bed. The groove is 5.6 mm wide, with a 6.8 mm maximum span at the cross-notches; its nominal 2.30 mm depth includes 0.25 mm for retained bridge strands. The 3.25 mm outer plateau supplies that allowance while preserving the floor at X=64.450, at least 0.8 mm of backing, and the glass bearing and tube seat. Supports are accessible through the outward-open groove.
-face: plane · n x=1.000 y=0.000 z=0.000 · thru x=64.450 y=4.800 z=86.069
-click: x=64.450 y=4.800 z=86.069
-
-[sliver] The 0.8 mm skirt's edge faces: the bridge is a shell segment 3.25 mm proud at the plateau and 0.8 mm at the skirt (reed-bridge/README.md, The part). The skirt is the foot of the 16 mm circumferential ramps each copper wrap rides up and over.
-alternatives: A thicker skirt makes each wrap step up at the bridge's edge instead of riding onto it, lifting the copper off the wall there. Longer ramps widen the bridge's 51.4 mm arc and the copper it carries over the reeds.
+[sliver] The two 0.8 mm skirt edges start the circumferential ramps that carry the copper onto the plateau. The skirt also forms the lower arc gripped by the breakaway brim on the upright PET-GF print.
+alternatives: A thicker skirt would put a step under each crossing of the copper. Longer ramps would widen the arc of copper lifted off the tube.
 file: hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step
-click: x=59.074 y=-24.753 z=72.408
-click: x=59.074 y=24.753 z=72.408
+click: x=59.071 y=24.755 z=72.408
+click: x=59.072 y=-24.753 z=72.408
 
-[thin] The same 0.8 mm skirt and the ramps rising from it to the 3.25 mm plateau (reed-bridge/README.md).
-alternatives: As for the skirt's edges: a thicker skirt puts a step under every wrap.
+[thin] The cylindrical tube seat and the lead groove leave the specified skirt thickness behind the leads and beneath the side ramps. The groove floor stands vertically in the upright print (reed-bridge/README.md, Print).
+alternatives: Moving the groove floor out takes space from the three leads. Moving the seat in consumes the tube slip fit. A thicker edge under the ramp lifts the copper.
 file: hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step
-click: x=63.621 y=1.822 z=92.998
-click: x=64.450 y=1.822 z=92.998
+click: x=64.450 y=1.746 z=95.247
+click: x=63.625 y=1.716 z=95.247
+click: x=59.667 y=-24.525 z=82.743
+click: x=58.866 y=-24.205 z=82.743
 
-[ledge] The linter is wrong for this part's pose. The bridge prints with its outer convex face down, turned a quarter about Y (reed-bridge/README.md; trial-preparation pieces.json `small-petg`). These faces are the pocket and lead-notch ends, which look along Z in the bridge's own frame and are vertical in the print. The lint reads ledges only through an X tilt and a Z flip.
-alternatives: None in the part. The lint could take a Y turn among its print poses.
+[thin] The two local readings run diagonally from the cylindrical plateau to the retaining flare inside the potting well. The flare captures the silicone behind the exit between copper wraps.
+alternatives: Reducing the flare reduces the mechanical key. Growing the plateau moves the copper out from the tube across both reed pockets.
 file: hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step
-click: x=65.205 y=2.069 z=81.334
-click: x=65.205 y=2.069 z=53.182
-click: x=64.949 y=0.311 z=93.634
-click: x=64.949 y=0.311 z=65.482
+click: x=66.743 y=0.595 z=99.557
+click: x=65.094 y=2.244 z=99.557
+click: x=66.744 y=0.482 z=95.962
+click: x=65.038 y=2.188 z=95.962
+
+[sliver] The flat at the top of the silicone well is the mouth of its dovetail. The closed top leaves a solid ramp beneath wrap 7 and locates the exiting leads between wraps 6 and 7.
+alternatives: An open slot up the ramp would put the leads under the copper. Removing the undercut loses the silicone key.
+file: hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step
+click: x=66.072 y=5.400 z=99.334
+
+[ledge] The lower arc sits on the bed in the small-petgf recipe. The two lower lead notches and the two pocket tops close across their openings. The Mark 1 accessory slice places cooled overhang walls here at 15.32, 27.56, 43.40 and 55.64 mm of print height. Verify free lead passage and full glass contact against the steel after printing.
+alternatives: Filling the notches blocks the turn into the lead groove. Ramping the pocket ends consumes the clearance for the glass and its leads. Laying the bridge on its convex face leaves almost half the second layer unsupported.
+file: hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step
+click: x=65.959 y=1.800 z=81.334
+click: x=65.959 y=1.800 z=53.182
+click: x=64.423 y=0.696 z=93.634
+click: x=64.423 y=0.696 z=65.482
+
+[ledge] The roof across the well mouth confines the silicone below the copper. The Mark 1 accessory slice closes it with cooled overhang walls at 61.40 mm of print height. The well needs an open undercut to retain the cured plug.
+alternatives: Opening the top would put the lead exit under wrap 7. Supports inside the undercut obstruct removal through the narrower mouth.
+file: hardware/printed-parts/cold-core/reed-bridge/reed-bridge.step
+click: x=66.058 y=5.629 z=99.334

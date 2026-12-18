@@ -1,0 +1,71 @@
+{
+  "purpose": "Print the 16-piece Mark1 accessory plate, including the relief valve shroud, carbonator reed bridge and thermal-cutoff clamp in black PET-GF.",
+  "printer": "Mark1",
+  "connection_key": "H2C",
+  "printer_task_id": "1587896546",
+  "submitted_name": "2026-12-18-small-petgf-mark1-e4b96dd1-textured-pei.gcode.3mf",
+  "accepted_at": "2026-12-18T23:06:10+00:00",
+  "running_confirmed_at": "2026-12-18T23:06:20+00:00",
+  "previous_job_id": "1573763336",
+  "firmware_state_at_launch": "PREPARE",
+  "firmware_total_layers": 285,
+  "mc_remaining_time_min": 823,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [],
+  "ai_monitoring": {
+    "air_printing": {
+      "enabled": true,
+      "sensitivity": "high"
+    },
+    "buildplate_alignment": true,
+    "buildplate_marker": true,
+    "first_layer_inspection": true,
+    "full_throttle": true,
+    "not_at_full_throttle": [],
+    "nozzle_clumping": {
+      "enabled": true,
+      "sensitivity": "high"
+    },
+    "print_halt": true,
+    "purge_chute_pileup": {
+      "enabled": true,
+      "sensitivity": "high"
+    },
+    "spaghetti_detection": {
+      "enabled": true,
+      "sensitivity": "high"
+    }
+  },
+  "launch_receipt": ".cache/printer-control/H2C-1587896546-launch.json",
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "estimated_used_g": 374.84,
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "reported_left_external_spool": {
+    "colour": "000000FF",
+    "type": "PET-CF"
+  },
+  "bed_type": "Textured PEI Plate",
+  "brim": "14 separate Full Coupon 8 snap-off brims. The shroud and umbilical organizer have round bases without collars.",
+  "contact_layers": 2,
+  "requested_z_trim_mm": 0.1,
+  "emitted_z_trim_commands_mm": [
+    0,
+    0.08
+  ],
+  "archive": "2026-12-18-small-petgf-mark1-e4b96dd1-textured-pei/2026-12-18-small-petgf-mark1-e4b96dd1-textured-pei.gcode.3mf",
+  "archive_sha256": "d3410db726cef175a5048fc6190d3a7ca280bc5e1505487e941d136c8260e1dd",
+  "gcode_sha256": "e19dad6bc6bcee96b9813d5c8324159ace62ecc0e2326151f46c7eca7f0ba390",
+  "shared_circuit": {
+    "first_printer": "Mark2",
+    "first_task_id": "1587784128",
+    "first_accepted_at": "2026-12-18T22:31:13+00:00",
+    "second_accepted_at": "2026-12-18T23:06:10+00:00",
+    "seconds_between_acceptances": 2097
+  }
+}

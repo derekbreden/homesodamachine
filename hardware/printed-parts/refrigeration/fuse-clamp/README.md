@@ -13,7 +13,7 @@ One part prints here: the **clamp**.
 
 | | clamp |
 |---|---|
-| type | printed PETG |
+| type | printed PET-GF |
 | width | mm, the whole part |
 | head | mm tall × on the seating plane |
 | channel | × mm through it, open both ends |
@@ -110,12 +110,10 @@ It is the **cutoff's own frame**, the one
 in, so `enclosure_assembly` lays both bodies with one turn on one station and
 they cannot land apart.
 
-Every feature is a prism on the part's one mm width, so the
-whole clamp is a single profile swept across X. It prints on its side, on that
-face: every layer is the same silhouette, the channel opens to the outside
-rather than bridging, and nothing needs support.
-The [`small-petg` print recipe](../../enclosure/trial-preparation/pieces.json)
-uses black PETG Basic and its standard bridge settings for the short closures.
+The clamp prints on its side on the [`small-petgf` accessory
+plate](../../enclosure/trial-preparation/pieces.json). Each layer follows
+the same profile across X. The channel opens to the outside, so the clamp
+prints without supports.
 
 ## Regenerate
 

@@ -78,9 +78,9 @@ pub fn skirt_radius() -> f64 {
     inner_radius() + SKIRT_THICKNESS
 }
 
-/// What a wrap crossing the plateau clears the glass by. The plateau stands the supported-surface
-/// allowance further out, the room the lead groove's floor takes printing over its bridged
-/// strands, so the bore, the glass's bearing and the skirt stay where they are.
+/// What a wrap crossing the plateau clears the glass by. The supported-surface allowance
+/// adds depth to the vertical lead groove at the outer plateau while keeping the bore,
+/// the glass's bearing and the skirt in place.
 pub use casing::REED_FOIL_CLEARANCE as GLASS_CLEARANCE;
 
 /// The plateau's face off the tube's wall.

@@ -2262,6 +2262,12 @@
       "bytes": 47545,
       "sha256": "5f5a02411679542dc8ed8aa68782ac551646cb160b9560f08f7b5fc72660232e"
     },
+    "3c2b8964c9459f195106d923ad0a1730201804df": {
+      "archive": "funnel-cover-mark1-67a857195219f359.zip",
+      "bytes": 400566,
+      "offset": 31972,
+      "sha256": "3940c11db1082fdc1bf4b23ace56623a0d08a00f6b5795c809e6fb9066d4f332"
+    },
     "3c9c1860727210f644044f9584e33b4cc742402c": {
       "archive": "small-petg-potting-well-mark1-09dc2019afac8c0c.zip",
       "bytes": 58944,
@@ -2736,6 +2742,12 @@
       "bytes": 18221627,
       "sha256": "1f2c95d3d313d5569c276fb8ea344d9a1e400f8a51fea7491846d6612e04df1f"
     },
+    "4925b8df012bd4a3229d9c719a47b569d95cf687": {
+      "archive": "funnel-cover-mark1-9c53526befb76db7.zip",
+      "bytes": 399846,
+      "offset": 31305,
+      "sha256": "12b45fa96ca97e0a9d7d682e693fba6304dc45979f71f07e5b346c8c12777588"
+    },
     "493dc64852fab13fd37f554a3c81b84b5d36c34e": {
       "archive": "legacy-print-2-85eb212155f93ace.zip",
       "offset": 236651545,
@@ -2843,6 +2855,12 @@
       "bytes": 961971,
       "offset": 121142,
       "sha256": "2f1ee9f04a997653a4e83a6a5228b48f7434e492f65d2c07e6d59fbb4bb7de11"
+    },
+    "4dd9efc0118233ee6ffd4be3b533016c5cef55d7": {
+      "archive": "pet-gf-accessories-mark1-ed4921a88bdb7c31.zip",
+      "bytes": 1681021,
+      "offset": 74,
+      "sha256": "9ca91d41f4adbe9b93e3f3b51e5d58c1d96b2ad64d0a3c512f15e67688840504"
     },
     "4e2e39b7530821392a1a23113869d7014ebb8430": {
       "archive": "front-top-mark1-f7ac9b66ebe1d258.zip",
@@ -4331,6 +4349,12 @@
       "offset": 74,
       "bytes": 1206004,
       "sha256": "ad85d377f667a64232f6f5ae18592634d37b5bf602c9ad9579cbe009765b9871"
+    },
+    "74daf64937899f25fc2dcebdc754b46fe1c6fa10": {
+      "archive": "pet-gf-accessories-mark1-ed4921a88bdb7c31.zip",
+      "bytes": 15105564,
+      "offset": 1681169,
+      "sha256": "d3410db726cef175a5048fc6190d3a7ca280bc5e1505487e941d136c8260e1dd"
     },
     "754b710c8a5144d346a40b64f3e2fe26d8f1223a": {
       "archive": "legacy-print-3-28ea610c134c407f.zip",
@@ -6113,6 +6137,12 @@
       "offset": 112625044,
       "bytes": 5114329,
       "sha256": "add2ae805c6d02cb27514b305d9cd8dff378f66b04cc6f021e977e0fe44c96a8"
+    },
+    "a81e790d3f8b42f23c95973c9e3084a71b8b7cac": {
+      "archive": "funnel-cover-mark1-67a857195219f359.zip",
+      "bytes": 31824,
+      "offset": 74,
+      "sha256": "a6194b674743d7e55fda7acc0c05410e3f658b746e29476cd948dfaff7983d3f"
     },
     "a862cb3e175f664577e7f41145de0595ff51e307": {
       "archive": "front-top-mark1-6657ae80973e558b.zip",
@@ -8304,6 +8334,12 @@
       "bytes": 590586,
       "sha256": "5829e02cd958d97ac80ebb33275b4b0f9bcd69271ab4b47af614a4568e688b18"
     },
+    "e2a9119d9b0b69f8aac01b0d35551767fab701db": {
+      "archive": "funnel-cover-mark1-9c53526befb76db7.zip",
+      "bytes": 31157,
+      "offset": 74,
+      "sha256": "1f7fec606754db512ae1d9817915c69272b589f9d95ab1deeb0313fc24f15033"
+    },
     "e2ba22a8158c7c1e40300a09e7f0e421cbd81f97": {
       "archive": "meter-cover-040-relief-mark2-20261124-0c8910b66e80e639.zip",
       "bytes": 461309,
@@ -9950,6 +9986,8 @@
     "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-02-production-accessories-full-coupon8-mark2/2026-12-02-small-petgf-mark2-7518a431-textured-pei/2026-12-02-small-petgf-mark2-7518a431-textured-pei.gcode.3mf": "8e9dfedee5fb13820291a4316b2669fd4c72261c",
     "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-05-production-accessories-265-270-mark2/2026-12-05-small-petgf-mark2-6cebc43b-textured-pei/2026-12-05-small-petgf-mark2-6cebc43b-textured-pei.3mf": "99334b183d41270b4fc58d12bd32e9b873e35c45",
     "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-05-production-accessories-265-270-mark2/2026-12-05-small-petgf-mark2-6cebc43b-textured-pei/2026-12-05-small-petgf-mark2-6cebc43b-textured-pei.gcode.3mf": "08bb9c01bfc06fe4ff9f9a7c6a9ed857459f23c8",
+    "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-18-production-accessories-mark1/2026-12-18-small-petgf-mark1-e4b96dd1-textured-pei/2026-12-18-small-petgf-mark1-e4b96dd1-textured-pei.3mf": "4dd9efc0118233ee6ffd4be3b533016c5cef55d7",
+    "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-18-production-accessories-mark1/2026-12-18-small-petgf-mark1-e4b96dd1-textured-pei/2026-12-18-small-petgf-mark1-e4b96dd1-textured-pei.gcode.3mf": "74daf64937899f25fc2dcebdc754b46fe1c6fa10",
     "hardware/printed-parts/enclosure/rear-identification/prints/2026-11-09-co2-width-mark1/HSM-CO2-width-Mark1-right-z005.3mf": "2c1c25d31f2c5a59865831172306b29751a141d5",
     "hardware/printed-parts/enclosure/rear-identification/prints/2026-11-09-co2-width-mark1/HSM-CO2-width-Mark1-right-z005.gcode.3mf": "6fc082ead3c8a985c83e2f23a20e7873b2c6cf59",
     "hardware/printed-parts/enclosure/rear-identification/prints/2026-11-27-chamfered-stop-mark1/2026-11-27-identification-mark1-65be4615/2026-11-27-identification-mark1-65be4615.3mf": "d7f614c6b682ce10a67454e1c8361d0885d1a997",
@@ -10110,7 +10148,8 @@
     "hardware/printed-parts/z-trim-0.19.3mf": "a03115171429244c0389ca6bf52c9b898c2b2392",
     "hardware/printed-parts/z-trim-0.20.3mf": "464bf8a96219f560f0062e7fff5a9320b98ab3d8",
     "hardware/printed-parts/z-trim-0.30-probe.3mf": "48807d17d508609890a03462e232d00530579ae2",
-    "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-petg.3mf": "4570e75ff6192cd48575222807ed5146309f3545",
+    "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-petg.3mf": "e2a9119d9b0b69f8aac01b0d35551767fab701db",
+    "hardware/printed-parts/zone-c/funnel-cover/prints/2026-12-18-funnel-cover-mark1/funnel-cover.gcode.3mf": "4925b8df012bd4a3229d9c719a47b569d95cf687",
     "hardware/printed-parts/zone-c/funnel-mold/funnel-mold.3mf": "ec5bb28cafaf7b24f3af52fcb8c3377e78b1fa4f",
     "hardware/printed-parts/zone-c/funnel-mold/native-slice-reviews/2026-10-06-h2c-right-gyroid15/funnel-mold-h2c-right.3mf": "43e333992307b876e0bc01bf8eb28087bdafafd9",
     "hardware/printed-parts/zone-c/funnel-mold/native-slice-reviews/2026-10-06-mark1-retry-z004-v2/funnel-mold-mark1-retry-z004.3mf": "7944e684d3831a2f709a080d2376c4481812f0fa",

@@ -1,7 +1,7 @@
 # Flavor-fill funnel cover
 
 The black PETG cover closes the silicone funnel between fills. Its solid plate
-sits on the silicone apron, adding above its Z358 seating plane.
+rests on the silicone apron at Z358.
 Its fitted top is Z361, 6 mm above the rigid enclosure roof. A locating
 skirt enters the existing mouth and locates the cover sideways. The plate rests
 on the silicone brim under gravity. Lift the broad front edge to remove it
@@ -10,14 +10,9 @@ the plate rests evenly on the brim after the fill is complete.
 
 ![The cover's underside, locating skirt and broad front lifting edge](underside.png)
 
-The plate is across and front to back.
-Its entire front edge extends toward the display,
-beyond the brim overlap. A shallow
- recess under that edge provides lifting access.
-The skirt has walls and
- nominal running air around its continuous surface. Its lower
-lead-in guides insertion into the mouth. The plate has no holes;
-the lifting recess opens only underneath the extended front edge.
+The front edge extends beyond the brim toward the display. A shallow recess
+under that edge gives fingers a grip without opening a hole through the plate.
+A lead-in guides the skirt into the mouth, leaving clearance all around.
 
 The cover lifts off vertically, so the refill does not require a horizontal
 slide or a hinge swing under the sink bowl. Its removed height does not enter
@@ -41,17 +36,19 @@ removal remain physical observations, not results of the CAD checks.
 
 ## Manufacture and evidence
 
-The print STEP and STL place the complete flat exterior on the bed, with the
-skirt growing upward. The part is tall in that pose.
-Use plain black PETG, a 0.20 mm first layer, 0.24 mm layers, three walls and
-100% infill; no supports touch the underside or skirt. Keep the plate solid.
-The front recess prints as a thinner strip of the bed-facing plate; inspect
-that accessible dry face after printing.
+The [funnel cover](https://homesodamachine.com/parts#material:HSM-0071?view=print)
+prints alone in black PETG on Mark1. The print STEP and STL place the complete
+flat exterior on the bed, with the skirt growing upward. Use a 0.20 mm first
+layer, 0.24 mm layers, three walls and 100% infill. The underside and skirt
+print without supports. Inspect the thinner strip under the front edge after
+printing.
 
-The [saved PETG project](https://homesodamachine.com/print-archive/4570e75ff6192cd48575222807ed5146309f3545/funnel-cover-petg.3mf) and
-[native slice review](native-slice-review.json) bind the full production cover
-to its support-free paths, solid infill and material preset. Physical fit and
-drip exclusion remain unqualified.
+The [print plan](prints/2026-12-18-funnel-cover-mark1/print-plan.json) links
+the [editable project](https://homesodamachine.com/print-archive/e2a9119d9b0b69f8aac01b0d35551767fab701db/funnel-cover-petg.3mf)
+to its [native slice](https://homesodamachine.com/print-archive/4925b8df012bd4a3229d9c719a47b569d95cf687/funnel-cover.gcode.3mf)
+and replay. The [slice review](native-slice-review.json) records the material
+preset, solid infill and support-free paths. Physical fit and drip exclusion
+remain unqualified.
 
 [`prepare_print.rs`](prepare_print.rs) writes the project and slices it offline,
 never contacting a printer. The slice must lay only the cover's roads, from the
@@ -81,6 +78,3 @@ tools/run -- tools/hsm/target/release/funnel-cover
 `funnel-cover.step` and `funnel-cover.stl` use the assembled seating datum.
 `funnel-cover-print.step` and `funnel-cover-print.stl` use the flat exterior bed face. The appliance places
 the cover on the mouth's plan center and Z358 silicone seating plane.
-
-The machine's [PETG accessory plate](../../enclosure/trial-preparation/README.md#recipe)
-prints the cover with the shroud, reed bridge and fuse clamp using the cover's solid recipe.

@@ -1,6 +1,6 @@
 # Carbonator pressure-relief valve shroud
 
-3D-printed PETG cup that surrounds the Control Devices SV-125
+3D-printed PET-GF cup that surrounds the Control Devices SV-125
 pressure-relief valve on Port 4 of the carbonator
 during the cold-core body foam pour. The shroud preserves the air
 cavity the open-port pop-off PRV needs to function.
@@ -92,7 +92,7 @@ and the carbonator is lowered into the foam shell.
    it down past the cap-side opening, past the hex, past the
    discharge side port, until the open end of the shroud seats on
    the smooth ⌀18.8 mm cylindrical section of the elbow.
-4. Prove adhesion on scrap printed PETG and stainless before applying
+4. Prove adhesion on scrap printed PET-GF and stainless before applying
    the sealant. Seal the exterior shroud-to-elbow joint and verify that
    the relief cavity and vent stay clear. Let the sealant cure fully before
    the foam pour. Record sealant usage per joint after the trial.

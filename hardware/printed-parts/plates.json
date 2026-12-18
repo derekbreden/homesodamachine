@@ -212,17 +212,17 @@
     "scope": "machine",
     "material": "HSM-0073",
     "filament": "PET-GF",
-    "detail": "Mark2 \u00b7 13 PET-GF pieces, including all five equipment covers and support-free fore-face-down elbow cradle",
+    "detail": "Mark1 · 16 black PET-GF pieces including two pump retainers, the relief valve shroud, reed bridge and thermal-cutoff clamp",
     "thumbnail": "/parts/plates/small-petgf.webp",
     "href": "/parts#material:HSM-0073?view=print",
-    "download": "/print-archive/6c65e993367223a0ba505d9ae7e00a3e2291d310/pet-gf-accessories-mark2.3mf",
+    "download": "/print-archive/4dd9efc0118233ee6ffd4be3b533016c5cef55d7/pet-gf-accessories-mark1.3mf",
     "parts": [
       {
         "label": "ASSE snap cap",
         "material": "HSM-0448"
       },
       {
-        "label": "CO\u2082 regulator snap cap",
+        "label": "CO₂ regulator snap cap",
         "material": "HSM-0449"
       },
       {
@@ -265,21 +265,6 @@
       {
         "label": "Collet press",
         "material": "HSM-0372"
-      }
-    ]
-  },
-  {
-    "id": "small-petg",
-    "label": "PETG accessories",
-    "scope": "machine",
-    "material": "HSM-0024",
-    "filament": "Black PETG",
-    "thumbnail": "/parts/plates/small-petg.webp",
-    "href": "/parts#material:HSM-0024?view=print",
-    "parts": [
-      {
-        "label": "Funnel cover",
-        "material": "HSM-0071"
       },
       {
         "label": "Relief valve shroud",
@@ -293,9 +278,24 @@
         "label": "Compressor thermal-cutoff clamp",
         "material": "HSM-0041"
       }
-    ],
-    "download": "/print-archive/3c9c1860727210f644044f9584e33b4cc742402c/small-petg-mark1.3mf",
-    "detail": "Mark1 \u00b7 funnel cover, relief shroud, dovetailed reed bridge and thermal-cutoff clamp"
+    ]
+  },
+  {
+    "id": "funnel-cover",
+    "label": "Funnel cover",
+    "scope": "machine",
+    "material": "HSM-0071",
+    "filament": "Black PETG",
+    "detail": "Mark1 · Solid black PETG funnel cover",
+    "thumbnail": "/parts/plates/funnel-cover.webp",
+    "href": "/parts#material:HSM-0071?view=print",
+    "download": "/print-archive/e2a9119d9b0b69f8aac01b0d35551767fab701db/funnel-cover-petg.3mf",
+    "parts": [
+      {
+        "label": "Funnel cover",
+        "material": "HSM-0071"
+      }
+    ]
   },
   {
     "id": "identification",

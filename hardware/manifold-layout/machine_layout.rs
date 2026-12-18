@@ -731,7 +731,7 @@ fn core(layout: &mut Layout, v: &Value) -> Result<(Vec<String>, Affine)> {
     layout.frames.insert(
         "__core".into(),
         json!({"transform":transform.m,
-        "envelope":{"model":casing,"transform":transform.m,"color":v["colors"]["fuse_clamp"]},"front_y":front,
+        "envelope":{"model":casing,"transform":transform.m,"color":v["colors"]["casing"]},"front_y":front,
         "instance_count":layout.instances.len()-before,
         "cap_face":envelope.min.z+f(cd,"cap_face_over_floor")?}),
     );

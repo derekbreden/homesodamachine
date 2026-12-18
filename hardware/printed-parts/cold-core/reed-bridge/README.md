@@ -2,7 +2,7 @@
 
 The mount for the carbonator's two external level reeds, installed on the
 foam shell's −Y azimuth opposite both reservoirs' +Y sensing stations. A printed
-PETG interposer that holds each reed against bare 316L on the register
+PET-GF interposer that holds each reed against bare 316L on the register
 azimuth and stands the evaporator coil off the glass where a wrap crosses
 it. One per carbonator, plus a reusable setting gauge that places it.
 
@@ -91,39 +91,35 @@ wetting and actual density can change them.
 
 ## The part
 
-Cylindrical shell segment on a 127 mm OD, proud at the
-plateau, at the skirt.
+The PET-GF bridge follows the carbonator's 127 mm OD. Its central plateau
+tapers to a skirt on all four sides.
 
-- **Extent** — Z …,
-  tall × of arc,
-  of PETG.
-- **Reed pockets** — two, ×, through to
-  the wall, centred on the two reed heights. The part is symmetric end for
-  end. Lower reed is `CLO`, upper is `CHI`.
-- **Lead groove and potting well** — 5.6 × 2.3 mm,
-  offset off the pocket column, carrying `CLO`, `CHI` and the shared common up
-  through a 1.2 mm choke above `CHI` into a closed-top dovetailed potting well
-  centered in the 6.22 mm gap between evaporator wraps 6 and 7. A cross-notch
-  at each pocket end brings that reed's leads into the groove. The top axial
-  ramp above the well is solid PETG beneath wrap 7; the three leads exit
-  radially out of the cured silicone plug between wraps 6 and 7.
-- **Copper it carries** — wraps cross the bridge; at
-  full standoff over the plateau and half over the ramps, that is
-  of arc each, of the
-  3.877 m wrap —.
+- **Reed pockets** pass through to the steel wall. The lower pocket takes
+  `CLO` and the upper takes `CHI`. The potting well sits above `CHI`.
+- **Lead groove and potting well.** A cross-notch at each pocket end
+  brings the leads into the groove. It carries `CLO`, `CHI` and their shared
+  common up through the choke into the dovetailed silicone well. All three
+  leads exit radially between wraps 6 and 7.
+- **Coil seat.** The solid PET-GF ramp above the well carries wrap 7.
+  The side ramps carry the copper between the tube and the plateau.
 
-**Print** — PETG, outer (convex) face down on the plate, supports off. The lead-groove floor
-bridges above the bed; its retained strands have a 0.25 mm allowance in the
-groove depth. The outer plateau supplies that room, preserving the full
-0.8 mm skirt backing, tube seat, and reed-glass bearing plane. The glass
-pockets pass completely through the bridge.
+## Print
+
+Stand the bridge upright on its lower arc, with the potting well at the
+top, on the [PET-GF accessory plate](../../enclosure/trial-preparation/pieces.json).
+The separate heavy snap-off brim grips the thin skirt through two layers
+of teeth. The collar clears the lower ramp as it flares out.
+
+The lead groove runs vertically. Leave supports off to keep the pockets,
+cross-notches and undercut well open. Inspect the short roofs across those
+openings after removing the brim. Check that both reeds seat against the
+tube, the three leads pass freely and the silicone well is open behind
+its lip.
 
 ## Setting gauge
 
-`reed-bridge-setting-gauge.step` — a band that hangs
-on the tube's bottom rim by an inward hook. Its top face is at
-, the bridge's bottom edge.
- of PETG. Shop tooling, printed once and reused across
+The black PETG setting gauge hooks under the tube's bottom rim. Its top
+face locates the bridge's bottom edge. Print it once and reuse it across
 carbonators like the coil mandrel.
 
 ## Bench procedure

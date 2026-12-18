@@ -1,7 +1,7 @@
 {
   "bed_type": "Textured PEI Plate",
-  "estimated_grams": 131.15615844726562,
-  "estimated_seconds": 6718.19775390625,
+  "estimated_grams": 131.15618896484375,
+  "estimated_seconds": 6683.26953125,
   "filament": [
     "Bambu PETG Basic @BBL H2C"
   ],
@@ -17,7 +17,7 @@
     0.2,
     0.44
   ],
-  "gcode_sha256": "ef125228041a7c6fefc5917cc1e85500580fcefedacddfa796a27d543d75c5e0",
+  "gcode_sha256": "3ef23a031990116f961bdf69c9b15928544a4ecec852f7416065b20ec91b924a",
   "layer_height_mm": 0.24,
   "line_widths_mm": {
     "inner_wall_line_width": 0.45,
@@ -33,7 +33,7 @@
     0
   ],
   "native_archive": ".cache/prints/funnel-cover-petg-native/funnel-cover.gcode.3mf",
-  "native_sha256": "dcd655f5808aa45f45991cd01ce7b43250d620a4baae7bc58ef1c3215d93b610",
+  "native_sha256": "12b45fa96ca97e0a9d7d682e693fba6304dc45979f71f07e5b346c8c12777588",
   "nozzle_diameter_mm": [
     0.4,
     0.4
@@ -112,7 +112,7 @@
     "walls": 3
   },
   "project": "funnel-cover-petg.3mf",
-  "project_sha256": "3f09cba51f39804bfbf1e78de80d96702b9aa52af8e371ee5f746bfac110d042",
+  "project_sha256": "1f7fec606754db512ae1d9817915c69272b589f9d95ab1deeb0313fc24f15033",
   "saved_profile_filament_density_g_cm3": [
     1.25
   ],
@@ -124,8 +124,8 @@
     },
     "petgf_support_recipe": {
       "members": {},
-      "profile": "hardware/printed-parts/petgf.3mf",
-      "sha256": "1be18bdfd75b33efc898b3e5c28a0c1975fc694ef4d94dd88a909472cb96b97f"
+      "profile": "hardware/printed-parts/petgf.profile.json",
+      "sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51"
     },
     "print_compatible_printers": {
       "from": [
@@ -141,10 +141,10 @@
       "to": "Bambu Lab H2C 0.4 Standard +0.18 Z trim"
     }
   },
-  "settings_preserved_byte_for_byte": false,
-  "settings_sha256": "a41d3a82d0204fae814b3072d272ac92525c2aadaf1b27b3f801c1723aef0097",
-  "settings_source": "hardware/printed-parts/petgf.3mf",
-  "settings_source_sha256": "1be18bdfd75b33efc898b3e5c28a0c1975fc694ef4d94dd88a909472cb96b97f",
+  "settings_preserved": false,
+  "settings_sha256": "a03ace684de99c19f6c4ad344e4489cde424420decd142c932b9461511ecbea0",
+  "settings_source": "hardware/printed-parts/petgf.profile.json",
+  "settings_source_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
   "settings_verified": true,
   "shared_printable_area_mm": [
     [
@@ -157,12 +157,12 @@
     ]
   ],
   "source_mesh_sha256": "6dfd3b318040dae6ac3053d06e607f4b2a6d8f8793128de0774e978454d24a09",
-  "source_settings_sha256": "f6a1b858fa53a7f8d43d2470af3c7eaad71deacf574b7281816447be2d0517d2",
+  "source_settings_sha256": "4dd64ca0f6098920b31ab88a33498e73a919693ae09679bfa0f7bbdd3e741878",
   "source_sha256": {
-    "hardware/printed-parts/petgf.3mf": "1be18bdfd75b33efc898b3e5c28a0c1975fc694ef4d94dd88a909472cb96b97f",
+    "hardware/printed-parts/petgf.profile.json": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
     "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-print.step": "3946ccf74a61a809375ed70d2675e8bce5943d80c0f171bb84d1fb223a38a6e6",
     "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-print.stl": "6dfd3b318040dae6ac3053d06e607f4b2a6d8f8793128de0774e978454d24a09",
-    "hardware/printed-parts/zone-c/funnel-cover/prepare_print.rs": "abbc54f7d093c0b20a1d068eb39bbe02e650e27afafab172004d9cd6ef1fcea0"
+    "hardware/printed-parts/zone-c/funnel-cover/prepare_print.rs": "964224de31bf8faabb976578869e655698fa8798732a957c2845e3f24c8f7f91"
   },
   "sparse_infill_pattern": "zig-zag",
   "sparse_infill_percent": 100.0,
