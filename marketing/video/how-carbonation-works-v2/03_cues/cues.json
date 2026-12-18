@@ -1,0 +1,394 @@
+{
+ "title": "How Carbonation Works, voice-led",
+ "audio": "01_voice/mix.wav",
+ "start": 0,
+ "end": 102.033,
+ "chapters": [
+  {
+   "id": "inside",
+   "label": "Inside",
+   "hidden": true
+  },
+  {
+   "id": "pressure",
+   "label": "Pressure"
+  },
+  {
+   "id": "mixing",
+   "label": "Mixing"
+  },
+  {
+   "id": "cold",
+   "label": "Cold"
+  },
+  {
+   "id": "tap",
+   "label": "On tap",
+   "hidden": true
+  }
+ ],
+ "cues": [
+  {
+   "id": "hook",
+   "at": "A turn of the handle",
+   "chapter": "inside",
+   "show": "The faucet stands alone over an empty glass; its handle turns."
+  },
+  {
+   "id": "pour",
+   "at": "looks simple",
+   "chapter": "inside",
+   "show": "Soda pours and the glass fills with bubbles."
+  },
+  {
+   "id": "inside",
+   "at": "Inside Home Soda Machine",
+   "chapter": "inside",
+   "show": "The counter rises out of frame; the machine sits below it."
+  },
+  {
+   "id": "three",
+   "at": "three things make",
+   "chapter": "inside",
+   "show": "Three blank cards rise out of the machine."
+  },
+  {
+   "id": "card-pressure",
+   "at": "pressure",
+   "chapter": "inside",
+   "show": "Card one turns: a gauge, PRESSURE."
+  },
+  {
+   "id": "card-mixing",
+   "at": "mixing",
+   "chapter": "inside",
+   "show": "Card two turns: a swirl, MIXING."
+  },
+  {
+   "id": "card-cold",
+   "at": "and cold",
+   "chapter": "inside",
+   "show": "Card three turns: a snowflake, COLD."
+  },
+  {
+   "id": "to-tracker",
+   "at": 8.75,
+   "chapter": "inside",
+   "show": "The three cards shrink up into the tracker at the top left."
+  },
+  {
+   "id": "enclosure",
+   "at": "Pull away the enclosure",
+   "chapter": "inside",
+   "show": "The machine's cover lifts away."
+  },
+  {
+   "id": "core",
+   "at": "this is the cold core",
+   "chapter": "inside",
+   "show": "The cold core is inside, labelled."
+  },
+  {
+   "id": "center",
+   "at": "At its center",
+   "chapter": "inside",
+   "show": "The view closes in on the middle of the core."
+  },
+  {
+   "id": "carbonator",
+   "at": "stainless steel carbonator",
+   "chapter": "inside",
+   "show": "The steel tank draws itself on: CARBONATOR."
+  },
+  {
+   "id": "sealed",
+   "at": "a sealed tank",
+   "chapter": "inside",
+   "show": "End caps clamp on; SEALED stamps in."
+  },
+  {
+   "id": "water",
+   "at": "keeps water",
+   "chapter": "inside",
+   "show": "Water fills the bottom of the tank."
+  },
+  {
+   "id": "meet",
+   "at": "carbon dioxide",
+   "chapter": "inside",
+   "show": "CO₂ molecules pop in above the water; the line where they meet glows."
+  },
+  {
+   "id": "gas-in",
+   "at": "Carbon dioxide enters",
+   "chapter": "pressure",
+   "show": "PRESSURE lights; a CO₂ bottle's line draws to the bottom of the tank."
+  },
+  {
+   "id": "port",
+   "at": "a port at the bottom",
+   "chapter": "pressure",
+   "show": "The bottom port pulses: CO₂ IN."
+  },
+  {
+   "id": "flow",
+   "at": "While gas is entering",
+   "chapter": "pressure",
+   "show": "CO₂ travel along the line into the port."
+  },
+  {
+   "id": "bubbles",
+   "at": "bubbles rise",
+   "chapter": "pressure",
+   "show": "Bubbles stream up through the water."
+  },
+  {
+   "id": "headspace",
+   "at": "collect in the space",
+   "chapter": "pressure",
+   "show": "More CO₂ crowd above the water: HEADSPACE, the gas above the water."
+  },
+  {
+   "id": "balance",
+   "at": "As the pressures balance",
+   "chapter": "pressure",
+   "show": "Two gauges, BOTTLE and TANK: the tank needle climbs to meet the bottle's."
+  },
+  {
+   "id": "stop",
+   "at": "gas admission stops",
+   "chapter": "pressure",
+   "show": "The valve shuts; flow and bubbles stop."
+  },
+  {
+   "id": "water-in",
+   "at": "Fresh water comes in",
+   "chapter": "mixing",
+   "show": "MIXING lights; the water line draws in to the top of the tank."
+  },
+  {
+   "id": "look",
+   "at": "Look closely at the inlet",
+   "chapter": "mixing",
+   "show": "A magnifier opens on the inlet."
+  },
+  {
+   "id": "hole",
+   "at": "one-sixteenth-inch hole",
+   "chapter": "mixing",
+   "show": "Inside it, the tiny hole is sized: 1/16 IN, 1.6 MM."
+  },
+  {
+   "id": "squeeze",
+   "at": "turns the incoming flow",
+   "chapter": "mixing",
+   "show": "Flow arrows squeeze through the hole into a thin jet."
+  },
+  {
+   "id": "jet",
+   "at": "narrow jet",
+   "chapter": "mixing",
+   "show": "The magnifier closes; in the tank the jet shoots down."
+  },
+  {
+   "id": "cross",
+   "at": "The stream crosses",
+   "chapter": "mixing",
+   "show": "The jet glows where it crosses the gas; CO₂ edge out of its way."
+  },
+  {
+   "id": "plunge",
+   "at": "plunges into the water",
+   "chapter": "mixing",
+   "show": "Impact: ripples and a plume of bubbles under the surface."
+  },
+  {
+   "id": "drag",
+   "at": "Its impact draws gas",
+   "chapter": "mixing",
+   "show": "Three CO₂ are dragged under, surprised."
+  },
+  {
+   "id": "circulate",
+   "at": "drives circulation",
+   "chapter": "mixing",
+   "show": "Two loops of arrows turn the water."
+  },
+  {
+   "id": "interfaces",
+   "at": "Those moving interfaces",
+   "chapter": "mixing",
+   "show": "Bubble edges glow orange: WHERE GAS MEETS WATER."
+  },
+  {
+   "id": "dissolve",
+   "at": "more opportunities to dissolve",
+   "chapter": "mixing",
+   "show": "The dragged CO₂ close their eyes and melt into dots."
+  },
+  {
+   "id": "dots",
+   "at": 54.6,
+   "chapter": "mixing",
+   "show": "Dissolved dots spread through the water.",
+   "hold": "the pause after 'dissolve' is the payoff; dots keep appearing"
+  },
+  {
+   "id": "see",
+   "at": "The bubbles are the process",
+   "chapter": "mixing",
+   "show": "Card: an eye over bubbles, WHAT YOU SEE."
+  },
+  {
+   "id": "drink",
+   "at": "The carbonation you drink",
+   "chapter": "mixing",
+   "show": "Second card: a glass of dots, WHAT YOU DRINK."
+  },
+  {
+   "id": "same-dots",
+   "at": "dissolved in the water",
+   "chapter": "mixing",
+   "show": "The dots in the glass and the dots in the tank pulse together: the same thing."
+  },
+  {
+   "id": "level",
+   "at": "As the level rises",
+   "chapter": "mixing",
+   "show": "The cards clear; the water climbs."
+  },
+  {
+   "id": "float",
+   "at": "a magnetic float",
+   "chapter": "mixing",
+   "show": "A float with a magnet rides up its rod: FLOAT."
+  },
+  {
+   "id": "signal",
+   "at": "At the high-level signal",
+   "chapter": "mixing",
+   "show": "The float's magnet reaches the sensor at the top, which lights."
+  },
+  {
+   "id": "pump",
+   "at": "the refill pump stops",
+   "chapter": "mixing",
+   "show": "A signal runs from the sensor to the pump; it stops and the jet ends."
+  },
+  {
+   "id": "outside",
+   "at": "Now look outside the tank",
+   "chapter": "cold",
+   "show": "COLD lights; the copper coil's turns appear along both outer walls."
+  },
+  {
+   "id": "coil",
+   "at": "This copper coil carries refrigerant",
+   "chapter": "cold",
+   "show": "Liquid refrigerant fills the coil: COPPER COIL."
+  },
+  {
+   "id": "boil",
+   "at": "As it evaporates",
+   "chapter": "cold",
+   "show": "In the coil the liquid boils into vapour: REFRIGERANT BOILS."
+  },
+  {
+   "id": "heat",
+   "at": "absorbs heat",
+   "chapter": "cold",
+   "show": "Orange heat leaves the water and crosses into the coil."
+  },
+  {
+   "id": "layers",
+   "at": "through the coil and",
+   "chapter": "cold",
+   "show": "Card: WATER, STEEL WALL, COPPER, REFRIGERANT, with heat crossing all four."
+  },
+  {
+   "id": "loop",
+   "at": "The refrigeration loop",
+   "chapter": "cold",
+   "show": "The loop carries the heat out of the core: HEAT OUT."
+  },
+  {
+   "id": "chill",
+   "at": 82.0,
+   "chapter": "cold",
+   "show": "The water turns a deeper blue; the thermometer drops."
+  },
+  {
+   "id": "hold-more",
+   "at": "Cold water can hold more",
+   "chapter": "cold",
+   "show": "Two glasses: WARM lets CO₂ escape, COLD keeps them."
+  },
+  {
+   "id": "together",
+   "at": "Pressure, mixing, and cooling",
+   "chapter": "cold",
+   "lights": [
+    "pressure",
+    "mixing",
+    "cold"
+   ],
+   "show": "All three marks light; gauge, swirl and snowflake meet over the tank."
+  },
+  {
+   "id": "next-pour",
+   "at": "so the next pour",
+   "chapter": "tap",
+   "lights": [
+    "pressure",
+    "mixing",
+    "cold"
+   ],
+   "show": "Back up to the faucet; chilled carbonated water rises up the line."
+  },
+  {
+   "id": "flavor",
+   "at": "a separate stream of flavor",
+   "chapter": "tap",
+   "lights": [
+    "pressure",
+    "mixing",
+    "cold"
+   ],
+   "show": "An orange flavour line joins at the faucet: TWO STREAMS, ONE GLASS."
+  },
+  {
+   "id": "fill",
+   "at": 95.3,
+   "chapter": "tap",
+   "lights": [
+    "pressure",
+    "mixing",
+    "cold"
+   ],
+   "show": "The glass fills with soda."
+  },
+  {
+   "id": "brand",
+   "at": "Home Soda Machine",
+   "chapter": "tap",
+   "lights": [
+    "pressure",
+    "mixing",
+    "cold"
+   ],
+   "show": "The wordmark."
+  },
+  {
+   "id": "tagline",
+   "at": "Cold soda, on tap",
+   "chapter": "tap",
+   "lights": [
+    "pressure",
+    "mixing",
+    "cold"
+   ],
+   "show": "COLD SODA, ON TAP under the wordmark.",
+   "hold": "the end card"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+/* Home Soda Machine, voice-led: navy stage, Archivo labels. */
+#stage {
+  background: radial-gradient(120% 90% at 42% 38%, #12348F 0%, #0D2A86 55%, #0A2172 100%);
+}
+.t-label {
+  font-family: Archivo, system-ui, sans-serif;
+  font-weight: 780;
+  letter-spacing: 0.02em;
+}
+.t-sub {
+  font-family: Archivo, system-ui, sans-serif;
+  font-weight: 520;
+}
+.vlf-caption {
+  background: rgba(6, 18, 64, 0.9);
+}

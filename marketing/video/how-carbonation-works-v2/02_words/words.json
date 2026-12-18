@@ -1,0 +1,1222 @@
+[
+ {
+  "word": "A",
+  "start": 1.207,
+  "end": 1.267
+ },
+ {
+  "word": "turn",
+  "start": 1.267,
+  "end": 1.467
+ },
+ {
+  "word": "of",
+  "start": 1.467,
+  "end": 1.607
+ },
+ {
+  "word": "the",
+  "start": 1.607,
+  "end": 1.687
+ },
+ {
+  "word": "handle",
+  "start": 1.687,
+  "end": 1.927
+ },
+ {
+  "word": "looks",
+  "start": 1.927,
+  "end": 2.207
+ },
+ {
+  "word": "simple.",
+  "start": 2.207,
+  "end": 2.567
+ },
+ {
+  "word": "Inside",
+  "start": 3.167,
+  "end": 3.307
+ },
+ {
+  "word": "Home",
+  "start": 3.307,
+  "end": 3.667
+ },
+ {
+  "word": "Soda",
+  "start": 3.667,
+  "end": 3.947
+ },
+ {
+  "word": "Machine,",
+  "start": 3.947,
+  "end": 4.327
+ },
+ {
+  "word": "three",
+  "start": 4.587,
+  "end": 4.787
+ },
+ {
+  "word": "things",
+  "start": 4.787,
+  "end": 5.107
+ },
+ {
+  "word": "make",
+  "start": 5.107,
+  "end": 5.387
+ },
+ {
+  "word": "it",
+  "start": 5.387,
+  "end": 5.487
+ },
+ {
+  "word": "possible:",
+  "start": 5.487,
+  "end": 5.707
+ },
+ {
+  "word": "pressure,",
+  "start": 6.347,
+  "end": 6.547
+ },
+ {
+  "word": "mixing,",
+  "start": 7.167,
+  "end": 7.287
+ },
+ {
+  "word": "and",
+  "start": 7.787,
+  "end": 7.867
+ },
+ {
+  "word": "cold.",
+  "start": 7.867,
+  "end": 8.067
+ },
+ {
+  "word": "Pull",
+  "start": 10.474,
+  "end": 10.634
+ },
+ {
+  "word": "away",
+  "start": 10.634,
+  "end": 10.854
+ },
+ {
+  "word": "the",
+  "start": 10.854,
+  "end": 10.994
+ },
+ {
+  "word": "enclosure,",
+  "start": 10.994,
+  "end": 11.274
+ },
+ {
+  "word": "and",
+  "start": 11.694,
+  "end": 11.834
+ },
+ {
+  "word": "this",
+  "start": 11.834,
+  "end": 12.114
+ },
+ {
+  "word": "is",
+  "start": 12.114,
+  "end": 12.354
+ },
+ {
+  "word": "the",
+  "start": 12.354,
+  "end": 12.494
+ },
+ {
+  "word": "cold",
+  "start": 12.494,
+  "end": 12.654
+ },
+ {
+  "word": "core.",
+  "start": 12.654,
+  "end": 13.034
+ },
+ {
+  "word": "At",
+  "start": 13.574,
+  "end": 13.674
+ },
+ {
+  "word": "its",
+  "start": 13.674,
+  "end": 13.754
+ },
+ {
+  "word": "center",
+  "start": 13.754,
+  "end": 14.074
+ },
+ {
+  "word": "is",
+  "start": 14.074,
+  "end": 14.374
+ },
+ {
+  "word": "a",
+  "start": 14.374,
+  "end": 14.454
+ },
+ {
+  "word": "stainless",
+  "start": 14.454,
+  "end": 14.714
+ },
+ {
+  "word": "steel",
+  "start": 14.714,
+  "end": 15.174
+ },
+ {
+  "word": "carbonator:",
+  "start": 15.174,
+  "end": 15.754
+ },
+ {
+  "word": "a",
+  "start": 16.094,
+  "end": 16.234
+ },
+ {
+  "word": "sealed",
+  "start": 16.234,
+  "end": 16.454
+ },
+ {
+  "word": "tank",
+  "start": 16.454,
+  "end": 16.794
+ },
+ {
+  "word": "that",
+  "start": 16.794,
+  "end": 17.014
+ },
+ {
+  "word": "keeps",
+  "start": 17.014,
+  "end": 17.174
+ },
+ {
+  "word": "water",
+  "start": 17.174,
+  "end": 17.494
+ },
+ {
+  "word": "in",
+  "start": 17.494,
+  "end": 17.714
+ },
+ {
+  "word": "contact",
+  "start": 17.714,
+  "end": 18.014
+ },
+ {
+  "word": "with",
+  "start": 18.014,
+  "end": 18.274
+ },
+ {
+  "word": "carbon",
+  "start": 18.274,
+  "end": 18.454
+ },
+ {
+  "word": "dioxide.",
+  "start": 18.454,
+  "end": 18.754
+ },
+ {
+  "word": "Carbon",
+  "start": 20.855,
+  "end": 21.015
+ },
+ {
+  "word": "dioxide",
+  "start": 21.015,
+  "end": 21.395
+ },
+ {
+  "word": "enters",
+  "start": 21.395,
+  "end": 21.995
+ },
+ {
+  "word": "through",
+  "start": 21.995,
+  "end": 22.275
+ },
+ {
+  "word": "a",
+  "start": 22.275,
+  "end": 22.355
+ },
+ {
+  "word": "port",
+  "start": 22.355,
+  "end": 22.595
+ },
+ {
+  "word": "at",
+  "start": 22.595,
+  "end": 22.815
+ },
+ {
+  "word": "the",
+  "start": 22.815,
+  "end": 22.895
+ },
+ {
+  "word": "bottom.",
+  "start": 22.895,
+  "end": 23.175
+ },
+ {
+  "word": "While",
+  "start": 23.675,
+  "end": 23.835
+ },
+ {
+  "word": "gas",
+  "start": 23.835,
+  "end": 24.055
+ },
+ {
+  "word": "is",
+  "start": 24.055,
+  "end": 24.235
+ },
+ {
+  "word": "entering,",
+  "start": 24.235,
+  "end": 24.575
+ },
+ {
+  "word": "bubbles",
+  "start": 24.875,
+  "end": 25.015
+ },
+ {
+  "word": "rise",
+  "start": 25.015,
+  "end": 25.395
+ },
+ {
+  "word": "through",
+  "start": 25.395,
+  "end": 25.715
+ },
+ {
+  "word": "the",
+  "start": 25.715,
+  "end": 25.815
+ },
+ {
+  "word": "water",
+  "start": 25.815,
+  "end": 26.035
+ },
+ {
+  "word": "and",
+  "start": 26.035,
+  "end": 26.275
+ },
+ {
+  "word": "collect",
+  "start": 26.275,
+  "end": 26.555
+ },
+ {
+  "word": "in",
+  "start": 26.555,
+  "end": 26.775
+ },
+ {
+  "word": "the",
+  "start": 26.775,
+  "end": 26.855
+ },
+ {
+  "word": "space",
+  "start": 26.855,
+  "end": 27.055
+ },
+ {
+  "word": "above",
+  "start": 27.055,
+  "end": 27.335
+ },
+ {
+  "word": "it.",
+  "start": 27.335,
+  "end": 27.555
+ },
+ {
+  "word": "As",
+  "start": 27.915,
+  "end": 28.075
+ },
+ {
+  "word": "the",
+  "start": 28.075,
+  "end": 28.175
+ },
+ {
+  "word": "pressures",
+  "start": 28.175,
+  "end": 28.375
+ },
+ {
+  "word": "balance,",
+  "start": 28.375,
+  "end": 28.835
+ },
+ {
+  "word": "gas",
+  "start": 29.195,
+  "end": 29.415
+ },
+ {
+  "word": "admission",
+  "start": 29.415,
+  "end": 29.635
+ },
+ {
+  "word": "stops.",
+  "start": 29.635,
+  "end": 30.175
+ },
+ {
+  "word": "Fresh",
+  "start": 32.331,
+  "end": 32.331
+ },
+ {
+  "word": "water",
+  "start": 32.331,
+  "end": 32.591
+ },
+ {
+  "word": "comes",
+  "start": 32.591,
+  "end": 32.871
+ },
+ {
+  "word": "in",
+  "start": 32.871,
+  "end": 33.051
+ },
+ {
+  "word": "from",
+  "start": 33.051,
+  "end": 33.191
+ },
+ {
+  "word": "the",
+  "start": 33.191,
+  "end": 33.311
+ },
+ {
+  "word": "top.",
+  "start": 33.311,
+  "end": 33.511
+ },
+ {
+  "word": "Look",
+  "start": 33.511,
+  "end": 34.131
+ },
+ {
+  "word": "closely",
+  "start": 34.131,
+  "end": 34.451
+ },
+ {
+  "word": "at",
+  "start": 34.451,
+  "end": 34.751
+ },
+ {
+  "word": "the",
+  "start": 34.751,
+  "end": 34.851
+ },
+ {
+  "word": "inlet:",
+  "start": 34.851,
+  "end": 35.151
+ },
+ {
+  "word": "a",
+  "start": 35.591,
+  "end": 35.611
+ },
+ {
+  "word": "tiny,",
+  "start": 35.611,
+  "end": 35.931
+ },
+ {
+  "word": "one-sixteenth-inch",
+  "start": 35.931,
+  "end": 37.251
+ },
+ {
+  "word": "hole",
+  "start": 37.251,
+  "end": 37.511
+ },
+ {
+  "word": "turns",
+  "start": 37.511,
+  "end": 37.931
+ },
+ {
+  "word": "the",
+  "start": 37.931,
+  "end": 38.071
+ },
+ {
+  "word": "incoming",
+  "start": 38.071,
+  "end": 38.251
+ },
+ {
+  "word": "flow",
+  "start": 38.251,
+  "end": 38.771
+ },
+ {
+  "word": "into",
+  "start": 38.771,
+  "end": 39.151
+ },
+ {
+  "word": "a",
+  "start": 39.151,
+  "end": 39.271
+ },
+ {
+  "word": "narrow",
+  "start": 39.271,
+  "end": 39.571
+ },
+ {
+  "word": "jet.",
+  "start": 39.571,
+  "end": 39.911
+ },
+ {
+  "word": "The",
+  "start": 42.49,
+  "end": 42.57
+ },
+ {
+  "word": "stream",
+  "start": 42.57,
+  "end": 42.83
+ },
+ {
+  "word": "crosses",
+  "start": 42.83,
+  "end": 43.25
+ },
+ {
+  "word": "the",
+  "start": 43.25,
+  "end": 43.51
+ },
+ {
+  "word": "carbon",
+  "start": 43.51,
+  "end": 43.71
+ },
+ {
+  "word": "dioxide",
+  "start": 43.71,
+  "end": 43.95
+ },
+ {
+  "word": "headspace",
+  "start": 43.95,
+  "end": 44.67
+ },
+ {
+  "word": "and",
+  "start": 44.67,
+  "end": 45.01
+ },
+ {
+  "word": "plunges",
+  "start": 45.01,
+  "end": 45.59
+ },
+ {
+  "word": "into",
+  "start": 45.59,
+  "end": 45.71
+ },
+ {
+  "word": "the",
+  "start": 45.71,
+  "end": 45.87
+ },
+ {
+  "word": "water",
+  "start": 45.87,
+  "end": 46.05
+ },
+ {
+  "word": "below.",
+  "start": 46.05,
+  "end": 46.31
+ },
+ {
+  "word": "Its",
+  "start": 46.91,
+  "end": 47.05
+ },
+ {
+  "word": "impact",
+  "start": 47.05,
+  "end": 47.39
+ },
+ {
+  "word": "draws",
+  "start": 47.39,
+  "end": 47.73
+ },
+ {
+  "word": "gas",
+  "start": 47.73,
+  "end": 48.07
+ },
+ {
+  "word": "into",
+  "start": 48.07,
+  "end": 48.33
+ },
+ {
+  "word": "the",
+  "start": 48.33,
+  "end": 48.47
+ },
+ {
+  "word": "pool",
+  "start": 48.47,
+  "end": 48.69
+ },
+ {
+  "word": "and",
+  "start": 48.69,
+  "end": 48.95
+ },
+ {
+  "word": "drives",
+  "start": 48.95,
+  "end": 49.15
+ },
+ {
+  "word": "circulation.",
+  "start": 49.15,
+  "end": 49.59
+ },
+ {
+  "word": "Those",
+  "start": 50.37,
+  "end": 50.51
+ },
+ {
+  "word": "moving",
+  "start": 50.51,
+  "end": 50.73
+ },
+ {
+  "word": "interfaces",
+  "start": 50.73,
+  "end": 51.25
+ },
+ {
+  "word": "give",
+  "start": 51.25,
+  "end": 51.61
+ },
+ {
+  "word": "carbon",
+  "start": 51.61,
+  "end": 51.87
+ },
+ {
+  "word": "dioxide",
+  "start": 51.87,
+  "end": 52.35
+ },
+ {
+  "word": "more",
+  "start": 52.35,
+  "end": 52.73
+ },
+ {
+  "word": "opportunities",
+  "start": 52.73,
+  "end": 53.13
+ },
+ {
+  "word": "to",
+  "start": 53.13,
+  "end": 53.57
+ },
+ {
+  "word": "dissolve.",
+  "start": 53.57,
+  "end": 53.75
+ },
+ {
+  "word": "The",
+  "start": 56.296,
+  "end": 56.376
+ },
+ {
+  "word": "bubbles",
+  "start": 56.376,
+  "end": 56.616
+ },
+ {
+  "word": "are",
+  "start": 56.616,
+  "end": 56.916
+ },
+ {
+  "word": "the",
+  "start": 56.916,
+  "end": 57.016
+ },
+ {
+  "word": "process",
+  "start": 57.016,
+  "end": 57.316
+ },
+ {
+  "word": "you",
+  "start": 57.316,
+  "end": 57.536
+ },
+ {
+  "word": "can",
+  "start": 57.536,
+  "end": 57.656
+ },
+ {
+  "word": "see.",
+  "start": 57.656,
+  "end": 57.876
+ },
+ {
+  "word": "The",
+  "start": 58.416,
+  "end": 58.476
+ },
+ {
+  "word": "carbonation",
+  "start": 58.476,
+  "end": 58.936
+ },
+ {
+  "word": "you",
+  "start": 58.936,
+  "end": 59.156
+ },
+ {
+  "word": "drink",
+  "start": 59.156,
+  "end": 59.376
+ },
+ {
+  "word": "is",
+  "start": 59.376,
+  "end": 59.756
+ },
+ {
+  "word": "gas",
+  "start": 59.756,
+  "end": 60.076
+ },
+ {
+  "word": "dissolved",
+  "start": 60.076,
+  "end": 60.376
+ },
+ {
+  "word": "in",
+  "start": 60.376,
+  "end": 60.776
+ },
+ {
+  "word": "the",
+  "start": 60.776,
+  "end": 60.856
+ },
+ {
+  "word": "water.",
+  "start": 60.856,
+  "end": 61.116
+ },
+ {
+  "word": "As",
+  "start": 63.007,
+  "end": 63.247
+ },
+ {
+  "word": "the",
+  "start": 63.247,
+  "end": 63.367
+ },
+ {
+  "word": "level",
+  "start": 63.367,
+  "end": 63.607
+ },
+ {
+  "word": "rises,",
+  "start": 63.607,
+  "end": 63.967
+ },
+ {
+  "word": "a",
+  "start": 64.407,
+  "end": 64.487
+ },
+ {
+  "word": "magnetic",
+  "start": 64.487,
+  "end": 64.767
+ },
+ {
+  "word": "float",
+  "start": 64.767,
+  "end": 65.167
+ },
+ {
+  "word": "follows",
+  "start": 65.167,
+  "end": 65.647
+ },
+ {
+  "word": "it.",
+  "start": 65.647,
+  "end": 65.867
+ },
+ {
+  "word": "At",
+  "start": 65.867,
+  "end": 66.427
+ },
+ {
+  "word": "the",
+  "start": 66.427,
+  "end": 66.567
+ },
+ {
+  "word": "high-level",
+  "start": 66.567,
+  "end": 66.967
+ },
+ {
+  "word": "signal,",
+  "start": 66.967,
+  "end": 67.287
+ },
+ {
+  "word": "the",
+  "start": 67.707,
+  "end": 67.767
+ },
+ {
+  "word": "refill",
+  "start": 67.767,
+  "end": 67.947
+ },
+ {
+  "word": "pump",
+  "start": 67.947,
+  "end": 68.267
+ },
+ {
+  "word": "stops.",
+  "start": 68.267,
+  "end": 68.627
+ },
+ {
+  "word": "Now",
+  "start": 71.077,
+  "end": 71.257
+ },
+ {
+  "word": "look",
+  "start": 71.257,
+  "end": 71.417
+ },
+ {
+  "word": "outside",
+  "start": 71.417,
+  "end": 71.577
+ },
+ {
+  "word": "the",
+  "start": 71.577,
+  "end": 71.937
+ },
+ {
+  "word": "tank.",
+  "start": 71.937,
+  "end": 72.137
+ },
+ {
+  "word": "This",
+  "start": 72.737,
+  "end": 72.817
+ },
+ {
+  "word": "copper",
+  "start": 72.817,
+  "end": 73.037
+ },
+ {
+  "word": "coil",
+  "start": 73.037,
+  "end": 73.537
+ },
+ {
+  "word": "carries",
+  "start": 73.537,
+  "end": 73.957
+ },
+ {
+  "word": "refrigerant.",
+  "start": 73.957,
+  "end": 74.637
+ },
+ {
+  "word": "As",
+  "start": 74.977,
+  "end": 75.177
+ },
+ {
+  "word": "it",
+  "start": 75.177,
+  "end": 75.257
+ },
+ {
+  "word": "evaporates,",
+  "start": 75.257,
+  "end": 75.837
+ },
+ {
+  "word": "it",
+  "start": 75.837,
+  "end": 76.157
+ },
+ {
+  "word": "absorbs",
+  "start": 76.157,
+  "end": 76.397
+ },
+ {
+  "word": "heat",
+  "start": 76.397,
+  "end": 76.777
+ },
+ {
+  "word": "through",
+  "start": 76.777,
+  "end": 77.017
+ },
+ {
+  "word": "the",
+  "start": 77.017,
+  "end": 77.137
+ },
+ {
+  "word": "coil",
+  "start": 77.137,
+  "end": 77.397
+ },
+ {
+  "word": "and",
+  "start": 77.397,
+  "end": 77.677
+ },
+ {
+  "word": "the",
+  "start": 77.677,
+  "end": 77.757
+ },
+ {
+  "word": "stainless",
+  "start": 77.757,
+  "end": 77.917
+ },
+ {
+  "word": "steel",
+  "start": 77.917,
+  "end": 78.317
+ },
+ {
+  "word": "wall.",
+  "start": 78.317,
+  "end": 78.657
+ },
+ {
+  "word": "The",
+  "start": 79.237,
+  "end": 79.257
+ },
+ {
+  "word": "refrigeration",
+  "start": 79.257,
+  "end": 79.897
+ },
+ {
+  "word": "loop",
+  "start": 79.897,
+  "end": 80.057
+ },
+ {
+  "word": "carries",
+  "start": 80.057,
+  "end": 80.437
+ },
+ {
+  "word": "that",
+  "start": 80.437,
+  "end": 80.637
+ },
+ {
+  "word": "heat",
+  "start": 80.637,
+  "end": 80.837
+ },
+ {
+  "word": "away.",
+  "start": 80.837,
+  "end": 81.097
+ },
+ {
+  "word": "Cold",
+  "start": 84.113,
+  "end": 84.273
+ },
+ {
+  "word": "water",
+  "start": 84.273,
+  "end": 84.593
+ },
+ {
+  "word": "can",
+  "start": 84.593,
+  "end": 84.833
+ },
+ {
+  "word": "hold",
+  "start": 84.833,
+  "end": 85.033
+ },
+ {
+  "word": "more",
+  "start": 85.033,
+  "end": 85.293
+ },
+ {
+  "word": "dissolved",
+  "start": 85.293,
+  "end": 85.653
+ },
+ {
+  "word": "carbon",
+  "start": 85.653,
+  "end": 85.973
+ },
+ {
+  "word": "dioxide.",
+  "start": 85.973,
+  "end": 86.333
+ },
+ {
+  "word": "Pressure,",
+  "start": 87.073,
+  "end": 87.393
+ },
+ {
+  "word": "mixing,",
+  "start": 87.753,
+  "end": 87.933
+ },
+ {
+  "word": "and",
+  "start": 88.373,
+  "end": 88.433
+ },
+ {
+  "word": "cooling",
+  "start": 88.433,
+  "end": 88.713
+ },
+ {
+  "word": "work",
+  "start": 88.713,
+  "end": 89.113
+ },
+ {
+  "word": "together,",
+  "start": 89.113,
+  "end": 89.453
+ },
+ {
+  "word": "so",
+  "start": 90.013,
+  "end": 90.053
+ },
+ {
+  "word": "the",
+  "start": 90.053,
+  "end": 90.153
+ },
+ {
+  "word": "next",
+  "start": 90.153,
+  "end": 90.313
+ },
+ {
+  "word": "pour",
+  "start": 90.313,
+  "end": 90.613
+ },
+ {
+  "word": "starts",
+  "start": 90.613,
+  "end": 90.973
+ },
+ {
+  "word": "with",
+  "start": 90.973,
+  "end": 91.153
+ },
+ {
+  "word": "chilled,",
+  "start": 91.153,
+  "end": 91.473
+ },
+ {
+  "word": "carbonated",
+  "start": 91.473,
+  "end": 92.273
+ },
+ {
+  "word": "water,",
+  "start": 92.273,
+  "end": 92.613
+ },
+ {
+  "word": "ready",
+  "start": 92.613,
+  "end": 93.053
+ },
+ {
+  "word": "for",
+  "start": 93.053,
+  "end": 93.293
+ },
+ {
+  "word": "a",
+  "start": 93.293,
+  "end": 93.413
+ },
+ {
+  "word": "separate",
+  "start": 93.413,
+  "end": 93.713
+ },
+ {
+  "word": "stream",
+  "start": 93.713,
+  "end": 93.973
+ },
+ {
+  "word": "of",
+  "start": 93.973,
+  "end": 94.153
+ },
+ {
+  "word": "flavor",
+  "start": 94.153,
+  "end": 94.373
+ },
+ {
+  "word": "at",
+  "start": 94.373,
+  "end": 94.653
+ },
+ {
+  "word": "the",
+  "start": 94.653,
+  "end": 94.753
+ },
+ {
+  "word": "faucet.",
+  "start": 94.753,
+  "end": 95.153
+ },
+ {
+  "word": "Home",
+  "start": 97.67,
+  "end": 97.81
+ },
+ {
+  "word": "Soda",
+  "start": 97.81,
+  "end": 98.09
+ },
+ {
+  "word": "Machine.",
+  "start": 98.09,
+  "end": 98.43
+ },
+ {
+  "word": "Cold",
+  "start": 99.15,
+  "end": 99.21
+ },
+ {
+  "word": "soda,",
+  "start": 99.21,
+  "end": 99.53
+ },
+ {
+  "word": "on",
+  "start": 99.53,
+  "end": 100.11
+ },
+ {
+  "word": "tap.",
+  "start": 100.11,
+  "end": 100.31
+ }
+]
