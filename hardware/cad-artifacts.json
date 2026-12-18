@@ -24,7 +24,7 @@
     "hardware/assembly/scenes/glb/cap-lid.glb.mesh": "046df4faeecb25dfd3ec0efc1802b78bd4ca4b7c13158fb7da4e597fe0ff6dbf",
     "hardware/assembly/scenes/glb/cold-core-open.glb.mesh": "68a231b5ec71d4ba8f1f724e747db7a155f09707d3fa87ef8b5e1b1a3e466721",
     "hardware/assembly/scenes/glb/cold-core.glb.mesh": "ae55b8603e6ee7e1193a9effc5291e8de6d3bb02ab22108699cf0be834fac980",
-    "hardware/assembly/scenes/glb/en04-compressor-bay.glb.mesh": "c3c95954acdb27a6e85587efe20298a0d55f542219784b446abedac696dd319b",
+    "hardware/assembly/scenes/glb/en04-compressor-bay.glb.mesh": "357983cb0a9efeca9af3ef4002a0389b5038ee2028b343a1c2fb13a3a47ef1de",
     "hardware/assembly/scenes/glb/en07-electronics-bay.glb.mesh": "8b008a9b996ddf6c7867b5872eb61343e2fccf53605c02060ce2155c748e95a6",
     "hardware/assembly/scenes/glb/front-top.glb.mesh": "396a3c8de8e3cbdaddc2c67c2b73ee5772b2067bf8939b8040c2f71d4461914e",
     "hardware/assembly/scenes/glb/funnel-drain.glb.mesh": "34adf3e18eaaddd243853673c4afadc6847aa476bcaa98f59985e65687d0d55d",
@@ -118,7 +118,7 @@
     "hardware/magnetic-float-guide/magnetic-float-guide.pdf": "a859dec2d803a66ba4801399af7366562be0f24813922d9e410b2b6895968341",
     "hardware/manifold-layout/enclosure-assembly.facts.json": "5872cf50a0049b77964c40b3092e4173d66d8028746c623d782aacc767ffe1af",
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": "96be0d51a69a4bfce5f3984d9f08a82c5a97fa6c220bf7d72d389c15af217370",
-    "hardware/manifold-layout/enclosure-assembly.step.mesh": "558686fafc40a8fbad36d86a0106cf8b56e42a8502aa537340fb53b833ec9d8b",
+    "hardware/manifold-layout/enclosure-assembly.step.mesh": "83abeb3e3ccfbc5015b252c0e5ec7a14fbffd2b97b4e872630c1a1f160fd5e83",
     "hardware/manifold-layout/manifold-layout.step": "3fd31ca1b78af2be4868175bb325370c9cfdebf1bb465778901b55c1912ec7eb",
     "hardware/manifold-layout/manifold-layout.step.mesh": "bab8b49406c2fc510d46d51e99acfcc8bd70c6e1608564d3e03e6dbd0f4dafbe",
     "hardware/manifold-layout/studies/east-feed/parts/east-feed-ceiling.step": "e95046f067ee746da9528bfea02b503cede9a75098f6b1b513dab1bbaa2f058c",
@@ -705,7 +705,7 @@
     "hardware/printed-parts/prototype-gaskets-2026-10-08/sources/reservoir-vent-filter-ring.step": "022cb0b12e12e86ec3555b607c4e0f40245ea4938f3b8af4724f308b9407de03",
     "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.step": "80c8efc09a488cf75805ef2ae75e75a895d0d3f822d512e35af042e4dd713540",
     "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.step.json": "6758f888773c086baa1d8d1806ff15e3d02bff67c6deeff8b4ece2b574bd729e",
-    "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.step.mesh": "cba2f594fc8b6de6632ed0c7a20821a60f16afbf760b8f74cb9e29d1cf0de874",
+    "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.step.mesh": "835bad8bca5aeb8c248a6613cf9050919301471b308e621778281d64b047edd9",
     "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.stl": "fb4db7bf16cab5a6206f4d055fc0f1f7f41469559c431096b1dc2a1a9cd55528",
     "hardware/printed-parts/soda-bend-holder/soda-bend-holder.step": "d6cac70239b625a770ea64b987835e18b285f5851cbc494b74bc577f27c49171",
     "hardware/printed-parts/soda-bend-holder/soda-bend-holder.step.json": "f193a83d4d787eea44142880cc436150ac72eb44152e5ced50be751222f783ee",
@@ -944,7 +944,7 @@
       "hardware/assembly/scenes/glb/cap-lid.glb.mesh": "046df4faeecb25dfd3ec0efc1802b78bd4ca4b7c13158fb7da4e597fe0ff6dbf",
       "hardware/assembly/scenes/glb/cold-core-open.glb.mesh": "68a231b5ec71d4ba8f1f724e747db7a155f09707d3fa87ef8b5e1b1a3e466721",
       "hardware/assembly/scenes/glb/cold-core.glb.mesh": "ae55b8603e6ee7e1193a9effc5291e8de6d3bb02ab22108699cf0be834fac980",
-      "hardware/assembly/scenes/glb/en04-compressor-bay.glb.mesh": "c3c95954acdb27a6e85587efe20298a0d55f542219784b446abedac696dd319b",
+      "hardware/assembly/scenes/glb/en04-compressor-bay.glb.mesh": "357983cb0a9efeca9af3ef4002a0389b5038ee2028b343a1c2fb13a3a47ef1de",
       "hardware/assembly/scenes/glb/en07-electronics-bay.glb.mesh": "8b008a9b996ddf6c7867b5872eb61343e2fccf53605c02060ce2155c748e95a6",
       "hardware/assembly/scenes/glb/front-top.glb.mesh": "396a3c8de8e3cbdaddc2c67c2b73ee5772b2067bf8939b8040c2f71d4461914e",
       "hardware/assembly/scenes/glb/funnel-drain.glb.mesh": "34adf3e18eaaddd243853673c4afadc6847aa476bcaa98f59985e65687d0d55d",
@@ -1024,7 +1024,7 @@
       "hardware/install-guide/install-guide.pdf": "7468f01e45d723fe47e353c512fa512460bbf46e783849343446faad377de607",
       "hardware/magnetic-float-guide/magnetic-float-guide.pdf": "a859dec2d803a66ba4801399af7366562be0f24813922d9e410b2b6895968341",
       "hardware/manifold-layout/enclosure-assembly.facts.json": "5872cf50a0049b77964c40b3092e4173d66d8028746c623d782aacc767ffe1af",
-      "hardware/manifold-layout/enclosure-assembly.step.mesh": "558686fafc40a8fbad36d86a0106cf8b56e42a8502aa537340fb53b833ec9d8b",
+      "hardware/manifold-layout/enclosure-assembly.step.mesh": "83abeb3e3ccfbc5015b252c0e5ec7a14fbffd2b97b4e872630c1a1f160fd5e83",
       "hardware/mold-guide/mold-guide.pdf": "7e9621d8a3fd121ee2c27a2676cc4f2f3713f0229e2dd73f439889ed4ccb7622",
       "hardware/pcb/leak-stick/out/leak-stick.bom.csv": "cfa6b05ac7ad55e38d22951266c5ff1287386ad0aa46e0a8b2778c895df852f6",
       "hardware/pcb/leak-stick/out/leak-stick.bottom.png": "23df778cfe911ba6985cbb346c35863513de10e9fc62b7c496996faaeeba7e5c",
@@ -1466,7 +1466,7 @@
       "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-turntable-90t.stl": "698ff8b5bfef8084a21bf9b193a6e7a3ec3b94e4dc3c2f9ff100766776187491",
       "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.step": "80c8efc09a488cf75805ef2ae75e75a895d0d3f822d512e35af042e4dd713540",
       "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.step.json": "6758f888773c086baa1d8d1806ff15e3d02bff67c6deeff8b4ece2b574bd729e",
-      "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.step.mesh": "cba2f594fc8b6de6632ed0c7a20821a60f16afbf760b8f74cb9e29d1cf0de874",
+      "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.step.mesh": "835bad8bca5aeb8c248a6613cf9050919301471b308e621778281d64b047edd9",
       "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.stl": "fb4db7bf16cab5a6206f4d055fc0f1f7f41469559c431096b1dc2a1a9cd55528",
       "hardware/printed-parts/soda-bend-holder/soda-bend-holder.step": "d6cac70239b625a770ea64b987835e18b285f5851cbc494b74bc577f27c49171",
       "hardware/printed-parts/soda-bend-holder/soda-bend-holder.step.json": "f193a83d4d787eea44142880cc436150ac72eb44152e5ced50be751222f783ee",
@@ -3707,7 +3707,7 @@
     "hardware/assembly/scenes/glb/cap-lid.glb.mesh": 1796850439.546545,
     "hardware/assembly/scenes/glb/cold-core-open.glb.mesh": 1796547135.349836,
     "hardware/assembly/scenes/glb/cold-core.glb.mesh": 1796850439.546545,
-    "hardware/assembly/scenes/glb/en04-compressor-bay.glb.mesh": 1796850439.546545,
+    "hardware/assembly/scenes/glb/en04-compressor-bay.glb.mesh": 1797634838.023853,
     "hardware/assembly/scenes/glb/en07-electronics-bay.glb.mesh": 1796850439.546545,
     "hardware/assembly/scenes/glb/front-top.glb.mesh": 1796850439.546545,
     "hardware/assembly/scenes/glb/funnel-drain.glb.mesh": 1796850439.546545,
@@ -3801,7 +3801,7 @@
     "hardware/magnetic-float-guide/magnetic-float-guide.pdf": 1795765666.951245,
     "hardware/manifold-layout/enclosure-assembly.facts.json": 1796197173.355433,
     "hardware/manifold-layout/enclosure-assembly.physical.step.mesh": 1793858653,
-    "hardware/manifold-layout/enclosure-assembly.step.mesh": 1796850433.849864,
+    "hardware/manifold-layout/enclosure-assembly.step.mesh": 1797634838.023853,
     "hardware/manifold-layout/manifold-layout.step": 1794269272.362814,
     "hardware/manifold-layout/manifold-layout.step.mesh": 1794445929.08732,
     "hardware/manifold-layout/studies/east-feed/parts/east-feed-ceiling.step": 1792828088,
@@ -4388,7 +4388,7 @@
     "hardware/printed-parts/prototype-gaskets-2026-10-08/sources/reservoir-vent-filter-ring.step": 1791488936,
     "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.step": 1793568839,
     "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.step.json": 1793750338,
-    "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.step.mesh": 1794074754,
+    "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.step.mesh": 1797634838.023853,
     "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.stl": 1793568839,
     "hardware/printed-parts/soda-bend-holder/soda-bend-holder.step": 1793626644,
     "hardware/printed-parts/soda-bend-holder/soda-bend-holder.step.json": 1793750338,
@@ -4647,7 +4647,7 @@
       "unproven": true
     },
     "hardware/assembly/scenes/glb/en04-compressor-bay.glb.mesh": {
-      "commit": "4c50ef8404cc3783502c53f5af7382ad2139ef47",
+      "commit": "7036da5225229f0b9ac66dff3f18ca1b2745ab26",
       "inputs": "28c63a0577528f514fb04e534605997066cd7569f6d0c5f9e05c499efc425efb",
       "unproven": true
     },
@@ -4902,7 +4902,7 @@
       "unproven": true
     },
     "hardware/manifold-layout/enclosure-assembly.step.mesh": {
-      "commit": "cc363277ca72efdd394ccc0098945cb01155fc20",
+      "commit": "7036da5225229f0b9ac66dff3f18ca1b2745ab26",
       "unproven": true
     },
     "hardware/manifold-layout/manifold-layout.step": {
@@ -6517,7 +6517,7 @@
       "unproven": true
     },
     "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.step.mesh": {
-      "commit": "ccfc2fcf6a4d916ce791216cc155c329a08299a2",
+      "commit": "7036da5225229f0b9ac66dff3f18ca1b2745ab26",
       "inputs": "358fe01a698c211a5d4567121d14795702a4ca902fbc65370632bd133ca4e110",
       "unproven": true
     },
