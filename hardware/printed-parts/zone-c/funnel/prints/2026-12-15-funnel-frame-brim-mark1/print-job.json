@@ -71,5 +71,13 @@
     "first_accepted_at": "2026-12-15T20:57:04+00:00",
     "second_accepted_at": "2026-12-15T21:00:49+00:00",
     "seconds_between_acceptances": 225
+  },
+  "completion_observed": {
+    "observed_at": "2026-12-18T22:30:43+00:00",
+    "gcode_state": "FINISH",
+    "mc_percent": 100,
+    "layer_num": 230,
+    "total_layer_num": 230,
+    "print_error": 0
   }
 }

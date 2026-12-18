@@ -1,0 +1,79 @@
+{
+  "purpose": "Reprint the production cold-core equipment lid (HSM-0020) on the textured plate with Bambu liquid glue. Keep the December 15 toolpaths, brim and Z trim unchanged to compare adhesion.",
+  "printer": "Mark2",
+  "connection_key": "Mark2",
+  "printer_task_id": "1587784128",
+  "submitted_name": "2026-12-18-cold-core-lid-mark2-textured-glue-z004.gcode.3mf",
+  "accepted_at": "2026-12-18T22:31:13+00:00",
+  "running_confirmed_at": "2026-12-18T22:31:19+00:00",
+  "previous_job_id": "1573748872",
+  "firmware_state_at_launch": "PREPARE",
+  "firmware_total_layers": 224,
+  "mc_remaining_time_min": 586,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [
+    {
+      "attr": 83886592,
+      "code": 196618
+    }
+  ],
+  "ai_monitoring": {
+    "air_printing": {
+      "enabled": true,
+      "sensitivity": "high"
+    },
+    "buildplate_alignment": true,
+    "buildplate_marker": true,
+    "first_layer_inspection": true,
+    "full_throttle": true,
+    "not_at_full_throttle": [],
+    "nozzle_clumping": {
+      "enabled": true,
+      "sensitivity": "low"
+    },
+    "print_halt": true,
+    "purge_chute_pileup": {
+      "enabled": true,
+      "sensitivity": "high"
+    },
+    "spaghetti_detection": {
+      "enabled": true,
+      "sensitivity": "high"
+    }
+  },
+  "launch_receipt": ".cache/printer-control/Mark2-1587784128-launch.json",
+  "print_plan": "../2026-12-15-lid-brim-mark2/print-plan.json",
+  "previous_result": "../2026-12-15-lid-brim-mark2/physical-result.json",
+  "plate_preparation": {
+    "applied_by": "Derek",
+    "adhesive": "Bambu liquid glue",
+    "original_quote": "I've added some (bambu liquid) glue to the textured plate for our next print of the cold core lid there on mark2"
+  },
+  "first_layer_height_mm": 0.2,
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "estimated_used_g": 315.18,
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "reported_left_external_spool": {
+    "colour": "161616FF",
+    "type": "PET-CF"
+  },
+  "bed_type": "Textured PEI Plate",
+  "brim": "Full Coupon 8 separate snap-off perimeter brim",
+  "collar_gap_mm": 0.75,
+  "contact_layers": 2,
+  "requested_z_trim_mm": 0.04,
+  "emitted_z_trim_commands_mm": [
+    0,
+    0.02
+  ],
+  "source_stl": "hardware/printed-parts/cold-core/foam-cap/foam-cap-lid-top.stl",
+  "source_stl_sha256": "8a02d7a372cdf39514a5070ff034f4fc5c040f1f4d81661a47511aa912b9916a",
+  "archive": "../2026-12-15-lid-brim-mark2/2026-12-15-foam-cap-lid-top-mark2-ad63c5d2-textured-pei/2026-12-15-foam-cap-lid-top-mark2-ad63c5d2-textured-pei.gcode.3mf",
+  "archive_sha256": "7511370a26a96627ef10fa1ee69079be8366a58ef666cde86e9766cf5a724e4c",
+  "gcode_sha256": "fe26706aa120c5e02a82e7f2d20c4631f64aeaae6bede128f069236fdb66b7be"
+}
