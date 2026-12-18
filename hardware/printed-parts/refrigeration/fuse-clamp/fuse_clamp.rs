@@ -1,4 +1,4 @@
-//! The fuse clamp's files: the PETG bracket that pinches the SF76E's case on the compressor's power
+//! The fuse clamp's files: the PET-GF bracket that pinches the SF76E's case on the compressor's power
 //! box, one silhouette swept across its width with the case's channel cut through it, in the
 //! cutoff's own frame; and its numbers file, the case it holds.
 //!
@@ -32,7 +32,7 @@ fn main() -> Result<()> {
     hsm_kernel::reads::begin();
     std::fs::create_dir_all(&out)?;
     let solid = build()?;
-    let bodies = [Body { name: NAME, color: Some(hsm_catalog::petg_black()), solid: &solid }];
+    let bodies = [Body { name: NAME, color: Some(hsm_catalog::petgf_black()), solid: &solid }];
     println!("{}", write_part(&out, NAME, &bodies)?);
     let figures = Figures { case_l: clamp::CASE_L, case_d: clamp::CASE_D };
     std::fs::write(out.join(format!("{NAME}.numbers.json")), serde_json::to_string_pretty(&figures)? + "\n")?;

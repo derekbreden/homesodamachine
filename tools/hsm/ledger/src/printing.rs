@@ -159,7 +159,7 @@ fn is_data_row(c: &[String]) -> bool {
     !first.starts_with("**")
         && !["part", "group", "process", "stage", "machine", ""].contains(&first.as_str())
 }
-fn printed_parts(text: &str) -> Result<Vec<(String, f64)>> {
+fn printed_parts(text: &str, material: Option<&str>) -> Result<Vec<(String, f64)>> {
     let (mut current, mut out) = (None, vec![]);
     for line in text.lines() {
         if line.starts_with("## ") {
@@ -171,6 +171,11 @@ fn printed_parts(text: &str) -> Result<Vec<(String, f64)>> {
         }
         let c = cells(line);
         if !is_data_row(&c) || c.len() < 5 || c[0].to_lowercase().contains("total") {
+            continue;
+        }
+        if let Some(stock) = material
+            && material_of(&c[2])? != stock
+        {
             continue;
         }
         out.push((
@@ -186,7 +191,7 @@ fn group_masses(text: &str) -> Result<(BTreeMap<String, f64>, Vec<String>)> {
         .map(|(g, _)| (g.to_string(), 0.))
         .collect::<BTreeMap<_, _>>();
     let mut orphans = vec![];
-    for (name, mass) in printed_parts(text)? {
+    for (name, mass) in printed_parts(text, None)? {
         let hits = group_hits(&name);
         if hits.len() != 1 {
             orphans.push(format!(
@@ -208,6 +213,10 @@ pub fn estimate(request: &Value, ctx: &mut Context) -> Result<Value> {
     let bom = ctx.path(request, "bom", "hardware/ledger/bom.md");
     let text = ctx.read(bom)?;
     let (mut kg, orphans) = group_masses(&text)?;
+    let petg_kg: f64 = printed_parts(&text, Some("PETG"))?
+        .iter()
+        .map(|(_, kg)| kg)
+        .sum();
     let shell = ctx.json(ctx.path(
         request,
         "shell_slice",
@@ -310,7 +319,7 @@ pub fn estimate(request: &Value, ctx: &mut Context) -> Result<Value> {
     let total_kg: f64 = GROUPS.iter().map(|(g, _)| kg[*g]).sum();
     let total_hours: f64 = GROUPS.iter().map(|(g, _)| hours[*g]).sum();
     Ok(
-        json!({"kg":kg,"rates":rates,"hours":hours,"unassigned":orphans,"total_kg":total_kg,"total_hours":total_hours,"float_qty":qty as i64,"float_minutes":float_hours*60.}),
+        json!({"kg":kg,"petg_kg":petg_kg,"rates":rates,"hours":hours,"unassigned":orphans,"total_kg":total_kg,"total_hours":total_hours,"float_qty":qty as i64,"float_minutes":float_hours*60.}),
     )
 }
 fn read_sections(text: &str) -> (BTreeMap<i64, f64>, Vec<(i64, String, f64)>) {
@@ -409,13 +418,7 @@ fn machine_main(request: &Value, ctx: &mut Context) -> Result<Value> {
             "MT_FLOAT_MINUTES".into(),
             fmt(num(&est["float_minutes"])?, ".1f"),
         ),
-        (
-            "MT_KG_PETG_UNIT".into(),
-            fmt(
-                num(&kg["tight"])? + num(&kg["small"])? + num(&kg["cover"])?,
-                ".2f",
-            ),
-        ),
+        ("MT_KG_PETG_UNIT".into(), fmt(num(&est["petg_kg"])?, ".2f")),
         ("MT_H_PRINT".into(), fmt(print, ".1f")),
         ("MT_H_PRINT_WALL".into(), fmt(wall, ".1f")),
         ("MT_H_CURE".into(), fmt(get(2), ".1f")),
@@ -663,7 +666,7 @@ pub fn dispatch(op: &str, request: &Value, ctx: &mut Context) -> Result<Value> {
             let path = ctx.path(request, "bom", "hardware/ledger/bom.md");
             let text = ctx.read(path)?;
             if op == "printed_parts" {
-                json!(printed_parts(&text)?)
+                json!(printed_parts(&text, None)?)
             } else {
                 json!(group_masses(&text)?)
             }

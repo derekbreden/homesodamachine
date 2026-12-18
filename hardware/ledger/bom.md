@@ -113,7 +113,7 @@ The appliance ships with the water filter included, mounted **external to the en
 
 ## 7. Printed mechanical parts
 
-Per-unit filament for every printed part shipped with one finished appliance, one row per part. **The enclosure and faucet exterior parts are PET-GF** (Polymaker Fiberon PET-GF15): the four enclosure quadrants, the integral pump mount and its lower retainer, the display cover plate, the funnel frame, the two-piece faucet shell, its lever and the above-counter plate. The loose collet press in the install kit is PET-GF too, and so is the drain-elbow cradle under the funnel frame's web, which prints on the exterior's 0.4 mm settings. **So is the cold core's own stack** — the 2.38 mm casing wall, integral flat floor and equipment lid, using the left 0.4 mm Standard nozzle with three Classic loops and 15% gyroid ([foam-shell/README.md](/hardware/printed-parts/cold-core/foam-shell/README.md#print-settings)). The [funnel cover](/hardware/printed-parts/zone-c/funnel-cover/README.md) is plain black PETG with a solid plate and mouth-contacting skirt. The small parts inside are PETG: the PRV shroud, the reed bridge and the fuse clamp. The four syrup-wetted reservoir parts print in **PETG Translucent Clear** so the customer reads fill state through the wall; the rest print black. The nameplate and rear port identification plates use PETG Basic in their assigned colours. Tube collars use PET-GF. The printed-parts prices use one planning rate for PETG. `Mass (kg)` and `$` are per-line totals (quantity included). **Mass is filament, not geometry** — a print is wall loops around a sparse grid, so the front-top's 1379 cm³ of solid comes off the plate as 456. The unsliced casing and other rows estimate the shell plus infill their own plate lays, taken off that part's CAD volume and surface area at the settings its print record states (the `profiles` of [`printing.json`](/tools/hsm/ledger/catalog/printing.json); measured plates name their committed `.3mf`, while unsliced groups remain explicit estimates), times density (PETG 1.27 g/cm³, PET-GF 1.43 g/cm³, Polymaker's own `filament_density` in `Fiberon PET-GF15 @BBL H2C`). The four reservoir parts, the collet press and the funnel cover use 100 % infill, so those rows are their geometry. The faucet's four PET-GF pieces share the faucet plate's settings: two wall loops, 0.24 mm layers and 15 % gyroid infill ([the plate's recipe](/hardware/printed-parts/faucet/sculpted/README.md)). Against the two plates that have been sliced and measured the model reads −1.5 % (cold-core shell) and −11 % (front-top); the second gap is the tree supports, which are filament off the same spool and are not billed here. The BOM program, [`hardware/ledger/bom.rs`](/hardware/ledger/bom.rs), is what derives it all: it reads the parts' fine models and writes this Mass column and the `$` that follows from it. PETG $11.20/kg (Bambu PETG Basic Black + Translucent Clear, $224.04 ÷ 20 kg); PET-GF $25.02/kg (Polymaker Fiberon PET-GF15, $225.18 ÷ 9 kg).
+Per-unit filament for every printed part shipped with one finished appliance, one row per part. **The enclosure and faucet exterior parts are PET-GF** (Polymaker Fiberon PET-GF15): the four enclosure quadrants, the integral pump mount and its lower retainer, the display cover plate, the funnel frame, the two-piece faucet shell, its lever and the above-counter plate. The loose collet press in the install kit is PET-GF too, and so is the drain-elbow cradle under the funnel frame's web, which prints on the exterior's 0.4 mm settings. **So is the cold core's own stack** — the 2.38 mm casing wall, integral flat floor and equipment lid, using the left 0.4 mm Standard nozzle with three Classic loops and 15% gyroid ([foam-shell/README.md](/hardware/printed-parts/cold-core/foam-shell/README.md#print-settings)). The [funnel cover](/hardware/printed-parts/zone-c/funnel-cover/README.md) is plain black PETG with a solid plate and mouth-contacting skirt. The PRV shroud, carbonator reed bridge and fuse clamp share the black PET-GF15 [accessory plate](/hardware/printed-parts/enclosure/trial-preparation/README.md#recipe). The four syrup-wetted reservoir parts print in **PETG Translucent Clear** so the customer reads fill state through the wall; the rest print black. The nameplate and rear port identification plates use PETG Basic in their assigned colours. Tube collars use PET-GF. The printed-parts prices use one planning rate for PETG. `Mass (kg)` and `$` are per-line totals (quantity included). **Mass is filament, not geometry** — a print is wall loops around a sparse grid, so the front-top's 1379 cm³ of solid comes off the plate as 456. The unsliced casing and other rows estimate the shell plus infill their own plate lays, taken off that part's CAD volume and surface area at the settings its print record states (the `profiles` of [`printing.json`](/tools/hsm/ledger/catalog/printing.json); measured plates name their committed `.3mf`, while unsliced groups remain explicit estimates), times density (PETG 1.27 g/cm³, PET-GF 1.43 g/cm³, Polymaker's own `filament_density` in `Fiberon PET-GF15 @BBL H2C`). The four reservoir parts, the collet press and the funnel cover use 100 % infill, so those rows are their geometry. The faucet's four PET-GF pieces share the faucet plate's settings: two wall loops, 0.24 mm layers and 15 % gyroid infill ([the plate's recipe](/hardware/printed-parts/faucet/sculpted/README.md)). Against the two plates that have been sliced and measured the model reads −1.5 % (cold-core shell) and −11 % (front-top); the second gap is the tree supports, which are filament off the same spool and are not billed here. The BOM program, [`hardware/ledger/bom.rs`](/hardware/ledger/bom.rs), is what derives it all: it reads the parts' fine models and writes this Mass column and the `$` that follows from it. PETG $11.20/kg (Bambu PETG Basic Black + Translucent Clear, $224.04 ÷ 20 kg); PET-GF $25.02/kg (Polymaker Fiberon PET-GF15, $225.18 ÷ 9 kg).
 
 The status plate prints in black, white and translucent PETG. The filament estimate uses the small-part recipe and allocates the stock across the model’s coloured bodies.
 
@@ -126,14 +126,14 @@ The soda inlet bend holder is PET-GF with the accepted 2 mm wall, 3 mm legs and 
 | Cold-core inner shell (foam-shell) | 1 | PET-GF | 1.254 | $31.37 <!--@printed--><!--parts HSM-0018--> |
 | Cold-core foam cap lid — top | 1 | PET-GF | 0.339 | $8.48 <!--@printed--><!--parts HSM-0020--> |
 | Reservoir B fill bend holder | 1 | PET-GF | 0.003 | $0.07 <!--@printed--><!--parts HSM-0454--> |
-| PRV shroud | 1 | PETG | 0.008 | $0.09 <!--@printed--><!--parts HSM-0024--> |
+| PRV shroud | 1 | PET-GF | 0.009 | $0.21 <!--@printed--><!--parts HSM-0024--> |
 | Flavor reservoir body — left | 1 | PETG (translucent) | 0.381 | $4.27 <!--@printed--><!--parts HSM-0025--> |
 | Flavor reservoir body — right | 1 | PETG (translucent) | 0.381 | $4.27 <!--@printed--><!--parts HSM-0026--> |
 | Flavor reservoir cap — left | 1 | PETG (translucent) | 0.058 | $0.65 <!--@printed--><!--parts HSM-0027--> |
 | Flavor reservoir cap — right | 1 | PETG (translucent) | 0.058 | $0.65 <!--@printed--><!--parts HSM-0028--> |
 | Enclosure — front bottom + front top (two quadrants) | 1 set | PET-GF | 1.632 | $40.83 <!--@printed--><!--parts HSM-0078:630 HSM-0079:956--> |
 | Enclosure — pump retainer | 2 | PET-GF | 0.010 | $0.26 <!--@printed--><!--parts HSM-0082--> |
-| Carbonator reed bridge | 1 | PETG | 0.008 | $0.09 <!--@printed--><!--parts HSM-0029--> |
+| Carbonator reed bridge | 1 | PET-GF | 0.009 | $0.24 <!--@printed--><!--parts HSM-0029--> |
 | Enclosure — back bottom + back top (two quadrants) | 1 set | PET-GF | 1.540 | $38.52 <!--@printed--><!--parts HSM-0080:688.8 HSM-0081:766.1--> |
 | Display cover plate | 1 | PET-GF | 0.012 | $0.31 <!--@printed--><!--parts HSM-0076--> |
 | Status plate | 1 | PETG (black, white, clear) | 0.012 | $0.14 <!--@printed--><!--parts HSM-0579--> |
@@ -141,7 +141,7 @@ The soda inlet bend holder is PET-GF with the accepted 2 mm wall, 3 mm legs and 
 | Tube collar — one per +Y-wall crossing | 6 | PET-GF (blue, white ×2, red, black ×2) | 0.023 | $0.58 <!--@printed--><!--parts HSM-0272:2.48 HSM-0099:2.72 HSM-0100:2.87 HSM-0101:2.87 HSM-0273:2.53 HSM-0102:2.67--> |
 | Collet press — install-kit customer tool | 1 | PET-GF | 0.017 | $0.44 <!--@printed--><!--parts HSM-0372--> |
 | Nameplate — one per unit, serialized | 1 | PETG (black + white) | 0.024 | $0.27 <!--@printed--><!--parts HSM-0069--> |
-| Fuse clamp | 1 | PETG | 0.005 | $0.06 <!--@printed--><!--parts HSM-0041--> |
+| Fuse clamp | 1 | PET-GF | 0.006 | $0.14 <!--@printed--><!--parts HSM-0041--> |
 | Faucet shell (2-piece: base + tip) | 1 | PET-GF | 0.105 | $2.62 <!--@printed--><!--parts HSM-0094:76.1 HSM-0095:29.6 HSM-0113:80.3--> |
 | Faucet display cover plate | 1 | PET-GF | 0.005 | $0.12 <!--@printed--><!--parts HSM-0096--> |
 | Above-counter plate | 1 | PET-GF | 0.010 | $0.26 <!--@printed--><!--parts HSM-0092 HSM-0111--> |
@@ -160,9 +160,9 @@ The soda inlet bend holder is PET-GF with the accepted 2 mm wall, 3 mm legs and 
 | ASSE drain adapter | 1 | Siraya TPU 85A (clear) | 0.005709 | $0.19 <!--@printed--><!--parts HSM-0088--> |
 | Faucet tube sealing thimble | 1 | Bambu TPU 85A | 0.000449 | $0.02 <!--@printed--><!--parts HSM-0090--> |
 | Sculpted faucet mounting gasket | 1 | Bambu TPU 90A | 0.005959 | $0.27 <!--@printed--><!--parts HSM-0093--> |
-| **Printed parts total** | | | **~6.49** | **[$147.97](BOM_SEC7)** |
+| **Printed parts total** | | | **~6.50** | **[$148.32](BOM_SEC7)** |
 
-By material: PETG ≈ 1.09 kg / $12.17 — of which the four translucent reservoir parts are ≈ 0.88 kg / $9.82 — and PET-GF ≈ 5.38 kg / $134.66. Bambu TPU 85A ≈ 0.011551 kg / $0.56. Bambu TPU 90A ≈ 0.008301 kg / $0.37. Siraya TPU 85A ≈ 0.005709 kg / $0.19.
+By material: PETG ≈ 1.07 kg / $11.94 — of which the four translucent reservoir parts are ≈ 0.88 kg / $9.82 — and PET-GF ≈ 5.41 kg / $135.26. Bambu TPU 85A ≈ 0.011551 kg / $0.56. Bambu TPU 90A ≈ 0.008301 kg / $0.37. Siraya TPU 85A ≈ 0.005709 kg / $0.19.
 
 These geometry-based estimates use the shared wall and sparse-infill recipes.
 They exclude the additional material in the enclosure's
@@ -362,7 +362,7 @@ The papers packed with each machine ([`assembly/finish-pack-ship.md`](/hardware/
 | 4. CO2 subsystem | [$134.94](BOM_SEC4) |
 | 5. Refrigeration | [$124.40](BOM_SEC5) |
 | 6. Cold core insulation | [$25.46](BOM_SEC6) |
-| 7. Printed parts (PETG + PET-GF) | [$147.97](BOM_SEC7) |
+| 7. Printed parts (PETG + PET-GF) | [$148.32](BOM_SEC7) |
 | 8. Flavor subsystem | [$257.17](BOM_SEC8) |
 | 9. Dispensing | [$79.96](BOM_SEC9) |
 | 10. UI | [$0.00](BOM_SEC10) |
@@ -371,7 +371,7 @@ The papers packed with each machine ([`assembly/finish-pack-ship.md`](/hardware/
 | 13. Mechanical attach hardware | [$29.00](BOM_SEC13) |
 | 14. Cold kit | [$4.29](BOM_SEC14) |
 | 15. Customer documentation | [$25.14](BOM_SEC15) |
-| **Total** | **[$1,480.95](BOM_GRAND)** |
+| **Total** | **[$1,481.30](BOM_GRAND)** |
 
 ## External / user-supplied (not shipped)
 

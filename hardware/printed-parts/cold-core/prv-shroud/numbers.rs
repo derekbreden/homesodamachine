@@ -36,7 +36,7 @@ pub fn vent_hole_diameter() -> f64 {
     VENT_TUBE_OD + 2. * catalog::fits().slip
 }
 
-/// The cup prints in black PETG.
+/// The cup prints in black PET-GF.
 pub fn colour() -> catalog::Colour {
-    catalog::petg_black()
+    catalog::petgf_black()
 }

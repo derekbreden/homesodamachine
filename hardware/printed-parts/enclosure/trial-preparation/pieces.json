@@ -11,7 +11,7 @@
     "foam-cap-lid-top",
     "funnel-frame",
     "small-petgf",
-    "small-petg"
+    "funnel-cover"
   ],
   "printers": {
     "Mark1": {
@@ -815,12 +815,12 @@
         "diameter_mm": 0.4,
         "flow": "Standard",
         "hardened": true,
-        "reason": "Use Mark2\u2019s fixed left hardened Standard nozzle for abrasive PET-GF."
+        "reason": "Use Mark2’s fixed left hardened Standard nozzle for abrasive PET-GF."
       },
       "material": "Polymaker Fiberon PET-GF15, black",
       "z_trim_mm": {
         "value": 0.1,
-        "reason": "Keep Mark2\u2019s verified +0.10 mm user Z trim (G29.1 Z0.08 on Textured PEI Plate)."
+        "reason": "Keep Mark2’s verified +0.10 mm user Z trim (G29.1 Z0.08 on Textured PEI Plate)."
       },
       "settings": {
         "nozzle_temperature_initial_layer": {
@@ -1493,205 +1493,6 @@
       "pose_reason": "As exported with the tube bores upright and the broad flange on the bed. Leave the bores clear for tube insertion.",
       "spacing_reason": "Keep the TPU objects close to reduce travel between stops and starts."
     },
-    "cold-core-petg": {
-      "printer": "Mark1",
-      "nozzle": {
-        "side": "left",
-        "diameter_mm": 0.4,
-        "flow": "Standard",
-        "hardened": false,
-        "reason": "PETG on the left 0.4 mm, as the black PETG funnel cover (hardware/ledger/machine-time.md)."
-      },
-      "material": "Bambu PETG Basic, black",
-      "filament_from": "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-petg.profile.json",
-      "z_trim_mm": {
-        "value": 0.18,
-        "reason": "Use the black PETG funnel cover\u2019s trim on textured PEI."
-      },
-      "filament_colour": {
-        "value": "#000000",
-        "reason": "Black PETG, the funnel cover's spool."
-      },
-      "spacing_mm": 10,
-      "parts": [
-        {
-          "stl": "hardware/printed-parts/cold-core/prv-shroud/prv-shroud.stl",
-          "pose": {
-            "turns": [
-              [
-                "x",
-                180
-              ]
-            ]
-          }
-        },
-        {
-          "stl": "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.stl",
-          "pose": {
-            "turns": [
-              [
-                "y",
-                90
-              ]
-            ]
-          }
-        }
-      ],
-      "pose_reason": "Shroud stands on the closed cap with the axial cavity open upward. Reed bridge stands on the outer convex face to bridge the lead groove.",
-      "settings": {
-        "bridge_flow": {
-          "value": "1",
-          "reason": "Retain the selected PETG Basic bridge process from the native black PETG cover profile."
-        },
-        "bridge_speed": {
-          "value": [
-            "50",
-            "50",
-            "50",
-            "50",
-            "50"
-          ],
-          "reason": "Retain the selected PETG Basic bridge process from the native black PETG cover profile."
-        },
-        "filament_bridge_speed": {
-          "value": [
-            "25",
-            "25",
-            "25"
-          ],
-          "reason": "Retain the selected PETG Basic bridge process from the native black PETG cover profile."
-        },
-        "enable_support": {
-          "value": "0",
-          "reason": "The shroud's axial cavity opens upward and its radial vent crown has clearance for bridging. The reed bridge's lead groove is sized to bridge with clearance for the retained strands; leave the reed seats and groove clear."
-        }
-      }
-    },
-    "small-petg": {
-      "printer": "Mark1",
-      "nozzle": {
-        "side": "left",
-        "diameter_mm": 0.4,
-        "flow": "Standard",
-        "hardened": false,
-        "reason": "PETG on the left 0.4 mm, as the black PETG funnel cover (hardware/ledger/machine-time.md)."
-      },
-      "material": "Bambu PETG Basic, black",
-      "filament_from": "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-petg.profile.json",
-      "z_trim_mm": {
-        "value": 0.18,
-        "reason": "Use the black PETG funnel cover\u2019s trim on textured PEI."
-      },
-      "filament_colour": {
-        "value": "#000000",
-        "reason": "Black PETG, the funnel cover's spool."
-      },
-      "spacing_mm": 10,
-      "parts": [
-        {
-          "name": "funnel-cover",
-          "stl": "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-print.stl",
-          "object_settings": {
-            "wall_loops": {
-              "value": "3",
-              "reason": "Keep the funnel cover's solid PETG recipe."
-            },
-            "sparse_infill_density": {
-              "value": "100%",
-              "reason": "Keep the funnel cover's solid PETG recipe."
-            },
-            "sparse_infill_pattern": {
-              "value": "zig-zag",
-              "reason": "Keep the funnel cover's solid PETG recipe."
-            },
-            "brim_type": {
-              "value": "no_brim",
-              "reason": "Preserve the cover's flat edges and its brim-free process."
-            },
-            "bridge_flow": {
-              "value": "1.25",
-              "reason": "Retain the bridge process of the cover's native project."
-            },
-            "bridge_speed": {
-              "value": "15,15,15,15,15",
-              "reason": "Retain the bridge process of the cover's native project."
-            }
-          }
-        },
-        {
-          "stl": "hardware/printed-parts/cold-core/prv-shroud/prv-shroud.stl",
-          "pose": {
-            "turns": [
-              [
-                "x",
-                180
-              ]
-            ]
-          }
-        },
-        {
-          "stl": "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.stl",
-          "pose": {
-            "turns": [
-              [
-                "y",
-                90
-              ]
-            ]
-          }
-        },
-        {
-          "stl": "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.stl",
-          "pose": {
-            "turns": [
-              [
-                "y",
-                90
-              ]
-            ]
-          }
-        }
-      ],
-      "pose_reason": "Cover lies on its flat exterior. Shroud stands on its closed cap. Reed bridge stands on its convex face and the fuse clamp on its swept profile.",
-      "settings": {
-        "filament_ids": {
-          "value": [
-            "GFG00"
-          ],
-          "reason": "Match the stock Bambu PETG Basic spool on the left nozzle."
-        },
-        "enable_support": {
-          "value": "0",
-          "reason": "The cover sits flat and the shroud, reed bridge and clamp bridge their short openings without support."
-        },
-        "bridge_flow": {
-          "value": "1",
-          "reason": "Use the established PETG bridge flow with the black PETG filament preset."
-        },
-        "bridge_speed": {
-          "value": [
-            "50",
-            "50",
-            "50",
-            "50",
-            "50"
-          ],
-          "reason": "Retain the process bridge speed for PETG with its stock filament bridge override."
-        },
-        "filament_bridge_speed": {
-          "value": [
-            "25",
-            "25",
-            "25"
-          ],
-          "reason": "Retain the stock PETG Basic filament bridge override."
-        },
-        "enable_prime_tower": {
-          "value": "0",
-          "reason": "The plate uses one filament and one nozzle."
-        }
-      }
-    },
     "factory-petg": {
       "printer": "Mark1",
       "nozzle": {
@@ -1705,7 +1506,7 @@
       "filament_from": "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-petg.profile.json",
       "z_trim_mm": {
         "value": 0.18,
-        "reason": "Use the black PETG funnel cover\u2019s trim on textured PEI."
+        "reason": "Use the black PETG funnel cover’s trim on textured PEI."
       },
       "filament_colour": {
         "value": "#000000",
@@ -2335,19 +2136,15 @@
     },
     "small-petgf": {
       "nonplanar_contacts": "hardware/printed-parts/enclosure/rear-equipment-caps/contact.json",
-      "printer": "Mark2",
+      "printer": "Mark1",
       "nozzle": {
         "side": "left",
         "diameter_mm": 0.4,
         "flow": "Standard",
         "hardened": true,
-        "reason": "Every abrasive stock runs on the left hotend (hardware/ledger/tools.md, Which hotends fit an H2C); Mark2's fixed left hardened Standard-flow hotend carries black PET-GF while Mark1 is out of commission awaiting a replacement left hotend heating assembly."
+        "reason": "Black Fiberon PET-GF15 runs on Mark1’s fixed left hardened 0.4 mm Standard hotend."
       },
       "material": "Polymaker Fiberon PET-GF15, black",
-      "z_trim_mm": {
-        "value": 0.1,
-        "reason": "Explicit +0.10 mm first-layer user Z trim (emitting G29.1 Z0.08 on Textured PEI Plate, matching Mark2's standing z_trim_mm) requested by Derek for safety on Mark2 after Mark1 went out of commission during job 1514896109."
-      },
       "parts": [
         {
           "name": "display-cover",
@@ -2745,8 +2542,92 @@
           }
         },
         {
-          "name": "pisco-snap-cap",
-          "stl": "hardware/printed-parts/enclosure/rear-equipment-caps/pisco-snap-cap.stl",
+          "stl": "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.stl",
+          "pose": {
+            "turns": [],
+            "reason": "Standing on the lower arc follows the tube profile through every layer. Convex face down leaves almost half the second layer unsupported."
+          },
+          "name": "reed-bridge",
+          "object_settings": {
+            "enable_support": {
+              "value": "0",
+              "reason": "Keep the reed seats, lead channel and undercut silicone well clear. The short roofs bridge across the openings."
+            },
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "The separate Coupon 8 collar holds the thin curved foot."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "The separate Coupon 8 collar holds the thin curved foot."
+            },
+            "overhang_1_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            },
+            "overhang_2_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            },
+            "elefant_foot_compensation": {
+              "value": "0",
+              "reason": "Keep both lines at the thin curved foot and leave the breakaway gap to the teeth."
+            }
+          },
+          "features": [
+            {
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "width_mm": 10.0,
+              "collar_gap_mm": 2.3,
+              "collar_height_mm": 3.08,
+              "contact_layers": 2,
+              "contact_gap_mm": 0.06,
+              "part_elephant_foot_mm": 0.12,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 35.0,
+              "corner_keep_mm": 12.0,
+              "reason": "Stabilize the thin curved foot. The lower ramp expands 0.75 mm over the collar height, so use the flared-base clearance and two breakaway contact layers."
+            }
+          ]
+        },
+        {
+          "stl": "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.stl",
+          "pose": {
+            "turns": [
+              [
+                "y",
+                90
+              ]
+            ],
+            "reason": "The swept side lies flat, keeping the clamp leaves and fuse channel in the build plane."
+          },
+          "name": "fuse-clamp",
+          "object_settings": {
+            "enable_support": {
+              "value": "0",
+              "reason": "The swept side lies flat, keeping the clamp leaves and fuse channel in the build plane."
+            },
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "The separate Coupon 8 collar holds the outside corners."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "The separate Coupon 8 collar holds the outside corners."
+            },
+            "overhang_1_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            },
+            "overhang_2_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            }
+          },
           "features": [
             {
               "name": "Full Coupon 8 heavy snap-off perimeter brim",
@@ -2762,50 +2643,13 @@
               "tooth_width_mm": 1.8,
               "tooth_pitch_mm": 5.5,
               "slot_width_mm": 1.4,
-              "max_segment_mm": 24.0,
-              "corner_keep_mm": 8.0,
-              "reason": "Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 mm wide, 3.08 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, +0.75 mm vertical collar trench) after lifting observed on the compact 5.0 x 1.88 mm collar during Mark1 job 1512278893. Exterior-only perimeter with mouth clipped at +2.0 mm so concave cavities and any interior tree supports remain unobstructed.",
-              "mouth_overhang_mm": 2.0
+              "max_segment_mm": 35.0,
+              "corner_keep_mm": 12.0,
+              "reason": "Keep the sharp corners down with the full Coupon 8 collar. Clip the mouth and leave the fuse channel open for removal.",
+              "mouth_overhang_mm": 2.0,
+              "cavity_min_radius_mm": 1.0
             }
-          ],
-          "object_settings": {
-            "brim_type": {
-              "value": "no_brim",
-              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
-            },
-            "brim_width": {
-              "value": "0",
-              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
-            },
-            "wall_generator": {
-              "value": "classic",
-              "reason": "Preserve the continuous fixed-width perimeters of the end-on spring wings."
-            },
-            "enable_support": {
-              "value": "0",
-              "reason": "The fitted Pisco wings grow continuously from the axial end."
-            },
-            "wall_loops": {
-              "value": "3",
-              "reason": "The rear-equipment-caps recipe: three Classic loops and solid infill keep the complete spring section."
-            },
-            "sparse_infill_density": {
-              "value": "100%",
-              "reason": "The rear-equipment-caps recipe: solid stock through the cap body, leaves, roots and hooks."
-            },
-            "sparse_infill_pattern": {
-              "value": "zig-zag",
-              "reason": "The rear-equipment-caps recipe: solid cap deposition."
-            },
-            "overhang_1_4_speed": {
-              "value": "0,0,0,0,0",
-              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
-            },
-            "overhang_2_4_speed": {
-              "value": "0,0,0,0,0",
-              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
-            }
-          }
+          ]
         },
         {
           "name": "enclosure-pump-retainer-2",
@@ -2996,13 +2840,14 @@
           }
         },
         {
-          "name": "reservoir-b-fill-guide",
-          "stl": "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.stl",
+          "name": "pisco-snap-cap",
+          "stl": "hardware/printed-parts/enclosure/rear-equipment-caps/pisco-snap-cap.stl",
           "features": [
             {
               "name": "Full Coupon 8 heavy snap-off perimeter brim",
               "kind": "heavy_perimeter_brim",
               "separate_object": true,
+              "exterior_only": true,
               "width_mm": 10.0,
               "collar_gap_mm": 0.75,
               "collar_height_mm": 3.08,
@@ -3014,15 +2859,8 @@
               "slot_width_mm": 1.4,
               "max_segment_mm": 24.0,
               "corner_keep_mm": 8.0,
-              "reason": "Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 mm wide, 3.08 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, +0.75 mm vertical collar trench) wrapping all outer flat ends and sharp corners while opening the bottom-left concave inner curve so the brim snaps off cleanly in one piece.",
-              "exclude_boxes_print_mm": [
-                [
-                  -22.0,
-                  -20.0,
-                  -0.5,
-                  -1.0
-                ]
-              ]
+              "reason": "Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 mm wide, 3.08 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, +0.75 mm vertical collar trench) after lifting observed on the compact 5.0 x 1.88 mm collar during Mark1 job 1512278893. Exterior-only perimeter with mouth clipped at +2.0 mm so concave cavities and any interior tree supports remain unobstructed.",
+              "mouth_overhang_mm": 2.0
             }
           ],
           "object_settings": {
@@ -3034,13 +2872,25 @@
               "value": "0",
               "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
             },
+            "wall_generator": {
+              "value": "classic",
+              "reason": "Preserve the continuous fixed-width perimeters of the end-on spring wings."
+            },
+            "enable_support": {
+              "value": "0",
+              "reason": "The fitted Pisco wings grow continuously from the axial end."
+            },
             "wall_loops": {
               "value": "3",
-              "reason": "The reservoir-b-fill-guide recipe: three Classic loops at each boundary of the selected holder wall."
+              "reason": "The rear-equipment-caps recipe: three Classic loops and solid infill keep the complete spring section."
+            },
+            "sparse_infill_density": {
+              "value": "100%",
+              "reason": "The rear-equipment-caps recipe: solid stock through the cap body, leaves, roots and hooks."
             },
             "sparse_infill_pattern": {
-              "value": "gyroid",
-              "reason": "The reservoir-b-fill-guide recipe: the shared bulk recipe in thicker regions."
+              "value": "zig-zag",
+              "reason": "The rear-equipment-caps recipe: solid cap deposition."
             },
             "overhang_1_4_speed": {
               "value": "0,0,0,0,0",
@@ -3116,7 +2966,65 @@
               "reason": "Use the 15 mm/s overhang speed proven razor-clean on the 63.4-degree (0.5:1) collet-press fork in C055."
             }
           },
-          "start_plate_row": true
+          "start_plate_row": true,
+          "row_lead_mm": 64.0
+        },
+        {
+          "name": "reservoir-b-fill-guide",
+          "stl": "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.stl",
+          "features": [
+            {
+              "name": "Full Coupon 8 heavy snap-off perimeter brim",
+              "kind": "heavy_perimeter_brim",
+              "separate_object": true,
+              "width_mm": 10.0,
+              "collar_gap_mm": 0.75,
+              "collar_height_mm": 3.08,
+              "contact_layers": 2,
+              "contact_gap_mm": -0.06,
+              "part_elephant_foot_mm": 0.15,
+              "tooth_width_mm": 1.8,
+              "tooth_pitch_mm": 5.5,
+              "slot_width_mm": 1.4,
+              "max_segment_mm": 24.0,
+              "corner_keep_mm": 8.0,
+              "reason": "Full Coupon 8 separate-object 2-layer discrete snap-teeth heavy perimeter brim (10.0 mm wide, 3.08 mm collar, identical -0.06 mm breakaway seam on 1.8/5.5 mm teeth, +0.75 mm vertical collar trench) wrapping all outer flat ends and sharp corners while opening the bottom-left concave inner curve so the brim snaps off cleanly in one piece.",
+              "exclude_boxes_print_mm": [
+                [
+                  -22.0,
+                  -20.0,
+                  -0.5,
+                  -1.0
+                ]
+              ]
+            }
+          ],
+          "object_settings": {
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "Replaced by the separate-object compact Coupon 8 heavy perimeter brim."
+            },
+            "wall_loops": {
+              "value": "3",
+              "reason": "The reservoir-b-fill-guide recipe: three Classic loops at each boundary of the selected holder wall."
+            },
+            "sparse_infill_pattern": {
+              "value": "gyroid",
+              "reason": "The reservoir-b-fill-guide recipe: the shared bulk recipe in thicker regions."
+            },
+            "overhang_1_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            },
+            "overhang_2_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            }
+          }
         },
         {
           "name": "umbilical-organizer",
@@ -3131,17 +3039,52 @@
               "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
             }
           }
+        },
+        {
+          "stl": "hardware/printed-parts/cold-core/prv-shroud/prv-shroud.stl",
+          "pose": {
+            "turns": [
+              [
+                "x",
+                180
+              ]
+            ],
+            "reason": "The shroud stands on its flat closed end with the vent clear."
+          },
+          "name": "prv-shroud",
+          "object_settings": {
+            "enable_support": {
+              "value": "0",
+              "reason": "The shroud stands on its flat closed end with the vent clear."
+            },
+            "brim_type": {
+              "value": "no_brim",
+              "reason": "The shroud stands on its flat closed end with the vent clear."
+            },
+            "brim_width": {
+              "value": "0",
+              "reason": "The shroud stands on its flat closed end with the vent clear."
+            },
+            "overhang_1_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            },
+            "overhang_2_4_speed": {
+              "value": "0,0,0,0,0",
+              "reason": "Walls at their own speed through the slicer's two shallowest overhang points, as the faucet plate Derek accepted laid its base and tip (tools/hsm/print-prep/faucet-plate.json, shallow_overhang_wall_speed); the steeper points, bridges and their fan keep the filament's."
+            }
+          }
         }
       ],
-      "pose_reason": "The caps stand on an axial end, the display cover lies on its flat back with the counterbores up, the pump retainers stand on their Y-minus end, the fill guide and soda bend holder lie on their D backs, the three-dot elbow cradle lies on its flat aft face (X -90 deg), the umbilical organizer stands with its passages vertical and the collet press rests on its flat handle.",
-      "spacing_mm": 6,
+      "pose_reason": "The caps stand on an axial end, the display cover lies on its flat back with the counterbores up, the pump retainers stand on their Y-minus end, the fill guide and soda bend holder lie on their D backs, the three-dot elbow cradle lies on its flat aft face (X -90 deg), the umbilical organizer stands with its passages vertical and the collet press rests on its flat handle. The relief-valve shroud stands on its closed cap, the reed bridge stands on its lower arc and the fuse clamp rests on the end of its swept profile.",
+      "spacing_mm": 3.25,
       "plate_border_mm": 20.0,
       "plate_offset_mm": {
         "value": [
           0.0,
           0.0
         ],
-        "reason": "Center the full-Coupon-8 4-row group on the bed (>= 21 mm margin on all four sides) while leaving Row 3 left open for the prime tower inside the 20 mm bed border."
+        "reason": "Center all four rows on the textured bed, allowing for the outside of each snap-off brim."
       },
       "settings": {
         "overhang_2_4_speed": {
@@ -3194,15 +3137,15 @@
         },
         "wipe_tower_x": {
           "value": [
-            "26"
+            "28"
           ],
-          "reason": "The tower stands at the back left beside Row 3 (collet-press + reservoir-b-fill-guide), clear of every part and full 10 mm heavy brim, inside the 20 mm bed border."
+          "reason": "The rear row reserves 64 mm before the collet press for the 50 mm tower, its brim and clearance on textured PEI."
         },
         "wipe_tower_y": {
           "value": [
-            "268"
+            "272"
           ],
-          "reason": "The tower stands at the back left beside Row 3 (collet-press + reservoir-b-fill-guide), clear of every part and full 10 mm heavy brim, inside the 20 mm bed border."
+          "reason": "The rear row reserves 64 mm before the collet press for the 50 mm tower, its brim and clearance on textured PEI."
         },
         "nozzle_temperature_initial_layer": {
           "value": [
@@ -6290,7 +6233,7 @@
             },
             "support_object_xy_distance": {
               "value": "0.5",
-              "reason": "Keep the meter trial\u2019s lateral tree clearance for removal through the open west side."
+              "reason": "Keep the meter trial’s lateral tree clearance for removal through the open west side."
             },
             "support_on_build_plate_only": {
               "value": "0",
@@ -6797,7 +6740,7 @@
       ],
       "spacing_mm": 15.0,
       "plate_border_mm": 40.0,
-      "pose_reason": "Each cover stands on its production axial end. Each receiver keeps its installed host\u2019s layer direction and its face on the print bed.",
+      "pose_reason": "Each cover stands on its production axial end. Each receiver keeps its installed host’s layer direction and its face on the print bed.",
       "z_trim_mm": {
         "value": 0.1,
         "reason": "Use the textured PEI trim from the individual receiver and cap trials."
@@ -7012,7 +6955,7 @@
       ],
       "spacing_mm": 15.0,
       "plate_border_mm": 40.0,
-      "pose_reason": "Each cover stands on its production axial end. Each receiver keeps its installed host\u2019s layer direction and its face on the print bed.",
+      "pose_reason": "Each cover stands on its production axial end. Each receiver keeps its installed host’s layer direction and its face on the print bed.",
       "z_trim_mm": {
         "value": 0.1,
         "reason": "Use the textured PEI trim from the individual receiver and cap trials."
@@ -7900,7 +7843,7 @@
       "yaw_degrees": 0,
       "spacing_mm": 19.0,
       "plate_border_mm": 80.0,
-      "pose_reason": "Keep the parent pocket\u2019s print-up, mouth direction and transverse bridge axis. The rear coupon has its ceiling-down section already expressed upright.",
+      "pose_reason": "Keep the parent pocket’s print-up, mouth direction and transverse bridge axis. The rear coupon has its ceiling-down section already expressed upright.",
       "z_trim_mm": {
         "value": 0.1,
         "reason": "Use the measured textured PEI trim for the left 0.4 mm nozzle and black Fiberon PET-GF15."
@@ -8054,7 +7997,7 @@
       "yaw_degrees": 0,
       "spacing_mm": 19.0,
       "plate_border_mm": 80.0,
-      "pose_reason": "Keep the parent pocket\u2019s print-up, mouth direction and transverse bridge axis. The rear coupon has its ceiling-down section already expressed upright.",
+      "pose_reason": "Keep the parent pocket’s print-up, mouth direction and transverse bridge axis. The rear coupon has its ceiling-down section already expressed upright.",
       "z_trim_mm": {
         "value": 0.1,
         "reason": "Use the measured textured PEI trim for the left 0.4 mm nozzle and black Fiberon PET-GF15."

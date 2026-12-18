@@ -155,12 +155,12 @@ pub fn hex(code: &str) -> Colour {
     Colour { linear: [channel(0), channel(2), channel(4)], alpha: 1. }
 }
 
-/// Black PETG: the shroud, the mandrel, the reed bridge and the printed plugs.
+/// Black PETG for the coil mandrel and reed bridge setting gauge.
 pub fn petg_black() -> Colour {
     colour(&colors().M_PETG_BLACK)
 }
 
-/// Black glass-filled PETG: the foam shell and its caps.
+/// Black PET-GF for the foam shell, caps, PRV shroud and reed bridge.
 pub fn petgf_black() -> Colour {
     colour(&colors().M_PETGF_BLACK)
 }

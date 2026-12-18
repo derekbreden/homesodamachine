@@ -3,8 +3,8 @@
 The `enclosure-print-prep` program ([`prepare.rs`](prepare.rs)) writes a fresh native Bambu
 Studio project for each piece of the print set from its current STL, and
 [`pieces.json`](pieces.json) declares the pieces. The set
-covers the enclosure quadrants, the pump bay, the funnel family, the cold-core stack, the small
-PETG parts and the TPU joints and seals. Each piece names its printer, the hotend it is sliced
+covers the enclosure quadrants, the pump bay, the funnel family, the cold-core stack, the PET-GF
+accessories and the TPU joints and seals. Each piece names its printer, the hotend it is sliced
 for (side, diameter, flow, and whether the stock needs a hardened one) and its material. Every
 layer band, painted face, ribbon, window and modifier box is read from the mesh.
 
@@ -23,7 +23,10 @@ tools/run -- tools/hsm/target/release/enclosure-labels --collars-only --slice
 ```
 
 `machine` prepares the enclosure quadrants, cold-core casing, funnel frame and consolidated
-accessory plates from the `machine` list in [`pieces.json`](pieces.json).
+accessory plate, plus the PETG funnel cover, from the `machine` list in [`pieces.json`](pieces.json).
+In a multi-part layout, `start_plate_row` begins a centered row and `row_lead_mm`
+reserves space before its first part. On the accessory plate the rear row leaves 64 mm
+for the 50 mm prime tower, its brim and clearance.
 The identification and faucet plates have their own preparers. The reservoir bodies and caps,
 floats, seals and collars retain their material-specific projects.
 `all` walks the diagnostic inventory, which also includes tooling, refill plates and trials.
@@ -130,7 +133,7 @@ for fixed-width brim types.
 | `single-regulator-cap` | Mark2, production cap hotend | PET-GF black | Approved regulator cap pose; combined cap and tower envelope centered | Nonplanar fitted contact, native smooth timelapse and constant-width prime tower; [layer-time record](https://github.com/derekbreden/homesodamachine/blob/eca139d1b8d5b45c1e6e73a818144b5683fae003/hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-11-07-single-regulator-mark2/job.json) |
 | `single-pisco-cap` | Mark2, production cap hotend | PET-GF black | Pisco cover on its exported axial end; combined cap and tower envelope centered | Textured PEI, support-free, native smooth timelapse and constant-width prime tower. [Fitted cover and production slice](../rear-equipment-caps/pisco-fit.json) |
 | `regulator-entry-comparison` | Mark2, production cap hotend | PET-GF black | Standard and taller lead-in covers on axial ends; complete matching receivers in back-top's print pose | Production layer schedules, ceiling-down support-free receivers and cooling time from the other articles; [comparison](../rear-equipment-caps/entry-study/README.md) |
-| `small-petgf` | Mark1, left 0.4 | PET-GF black | The accessory plate carries the rear caps, pump cap, machine display cover, pump retainers, bend holders, drain-elbow cradle (fore face down, mouth up), umbilical organizer and collet press in their print poses | Object settings preserve each part's walls, infill and support recipe. The shallowest overhangs print at wall speed. Smooth timelapse and the tower give the cap layers time to cool. |
+| `small-petgf` | Mark1, left 0.4 | PET-GF black | Five equipment caps, display cover, both pump retainers, fill guide, bend holder, aft-face-down drain elbow cradle, organizer, collet press, relief valve shroud, upright reed bridge and thermal-cutoff clamp | The 16 parts share a tower for smooth timelapse. The shroud and organizer stand on round bases. The other 14 parts have separate snap-off brims. |
 | `funnel-frame` | Mark2, left 0.4 | PET-GF black | On its lower feet, as exported | Separate-object Full Coupon 8 heavy snap-off perimeter brim (`2.30 mm` corbel-clearing trench, 8 tree-landing exclusion pads); no elephant-foot compensation; support XY 0.50 mm |
 | `factory-tools` | Mark2, left 0.4 | PET-GF black | Tube tip setting jig as exported | — |
 | `display-cover` | Mark1, left 0.4 | PET-GF black | Flat back on the bed, counterbores facing upward | Solid deposition; support-free |
@@ -140,15 +143,13 @@ for fixed-width brim types.
 | `foam-cap-lid-top` | Mark1, left 0.4 Standard | PET-GF black | As exported, on its flat face | Bare Textured PEI Plate without glue; Classic, three loops, 15% gyroid; 0.24 mm layers and 0.20 mm first layer; support-free with separate-object 2-layer heavy snap-off perimeter brim and open top-loading WAGO wells |
 | `cold-core-pour-rails` | Mark2, left 0.4 Standard | PET-GF black | Both rails on their top faces, feet up | Four perimeters and support off |
 | `labels` | Mark2, both 0.4 | PET-GF, two colours | [`labels.rs`](labels.rs) | — |
-| `funnel-cover` | Mark1, left 0.4 | PETG Basic black | [`zone-c/funnel-cover/prepare_print.rs`](../../zone-c/funnel-cover/prepare_print.rs) | — |
+| `funnel-cover` | Mark1, left 0.4 | PETG Basic black | [`zone-c/funnel-cover/prepare_print.rs`](../../zone-c/funnel-cover/prepare_print.rs) | One solid cover on its own plate |
 | `funnel-mold` | Mark1, right 0.4 | PETG Translucent | [`tools/funnel-mold-print/prepare_print.rs`](../../../../tools/funnel-mold-print/prepare_print.rs) | — |
 | `asse-vent-sleeve` | Mark1, right 0.6 | Siraya TPU 85A | Upright, the large socket on the bed | The accepted Siraya single's project: zero user Z trim, glued Engineering Plate |
 | `seals` | Mark2, right | Bambu TPU 85A | Flat, as exported | Reservoir cap gaskets |
 | `display-gasket` | Mark2, right | Bambu TPU 90A, black | Flat, as exported | Glued Engineering Plate, solid, support-free |
 | `reservoir-grips` | Mark2, right | Bambu TPU 90A, white | Broad flanges on the bed, bores upright | Glued Engineering Plate; support-free |
-| `cold-core-petg` | Mark1, left 0.4 | PETG Basic black | Refill plate with PRV shroud cap down and reed bridge on its convex face | Open shroud cavity and bridged lead groove |
-| `small-petg` | Mark1, left 0.4 | PETG Basic black | Funnel cover, PRV shroud, reed bridge and fuse clamp in their established print poses | Support-free. The cover retains its solid infill, wall count, bridge settings and brim-free edge. |
-| `factory-petg` | Mark1, left 0.4 | PETG Basic black | Coil mandrel and setting gauge as exported | As `small-petg` |
+| `factory-petg` | Mark1, left 0.4 | PETG Basic black | Coil mandrel and setting gauge as exported | Black PETG Basic on textured PEI |
 
 ## Declared features
 

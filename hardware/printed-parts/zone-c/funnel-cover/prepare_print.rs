@@ -102,6 +102,8 @@ fn main() -> Result<()> {
     let mut r = refresh::refresh(&root, &root.join(PROFILE), &[Part::new("funnel-cover", stl.clone(), 0.0)], &[[0.0, 0.0]], TITLE,
                                  Some(Z_TRIM), PLATE_BORDER)?;
     let files = petg(&mut r.plate.settings)?;
+    // Bambu's stock PETG needs no embedded custom filament from the shared project.
+    r.plate.members.retain(|name, _| !name.starts_with("Metadata/filament_settings_"));
     r.extra.insert("source_mesh_sha256".into(), json!(faucet::file_sha(&stl)?));
     r.extra.insert("material".into(), json!(MATERIAL));
     r.extra.insert("filament_preset_sha256".into(), files.clone());

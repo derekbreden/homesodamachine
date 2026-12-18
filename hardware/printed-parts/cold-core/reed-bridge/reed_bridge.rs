@@ -22,9 +22,12 @@ fn main() -> Result<()> {
     }
     hsm_kernel::reads::begin();
     std::fs::create_dir_all(&out)?;
-    let color = Some(bridge::colour().linear);
-    for (name, solid) in [("reed-bridge", reed_bridge()?), ("reed-bridge-setting-gauge", gauge()?)] {
+    for (name, solid, colour) in [
+        ("reed-bridge", reed_bridge()?, bridge::colour()),
+        ("reed-bridge-setting-gauge", gauge()?, bridge::gauge_colour()),
+    ] {
         ensure!(solid.components().len() == 1, "{name} is one connected body");
+        let color = Some(colour.linear);
         println!("{}", write_part(&out, name, &[Body { name, color, solid: &solid }])?);
     }
     Ok(())

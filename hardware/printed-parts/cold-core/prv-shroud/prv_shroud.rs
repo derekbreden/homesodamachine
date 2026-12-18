@@ -1,4 +1,4 @@
-//! The PRV shroud's files: the PETG cup that keeps the foam off the pressure-relief valve, with
+//! The PRV shroud's files: the PET-GF cup that keeps the foam off the pressure-relief valve, with
 //! the radial vent socket the valve's vent line leaves through, bored through the barrel's −Y
 //! wall and opened by the supported-surface allowance at its print-up crown.
 //!

@@ -18,7 +18,7 @@ The small-parts, solid PET-GF and ring-and-collar rates below are the **measured
 
 **A kg here is filament, not geometry.** bom.md §7 bills what a slice of each part lays — the wall loops plus the sparse grid between them, at the settings of the plate that part comes off (the `profiles` of [`printing.json`](/tools/hsm/ledger/catalog/printing.json)) — and the two rates above are measured against that same figure. What §7 leaves out is the plate's scaffolding: supports, brim and purge are filament, and the front-top's tree supports are about 11 % of its slice. The rate carries them anyway, because it is hours per §7-kg and the hours it was measured over included them.
 
-The groups take masses from §7 using the `group_of` table of [`printing.json`](/tools/hsm/ledger/catalog/printing.json). The ASA Aero group reads the object-feed mass from the same v1 slice as its time. That feed estimate excludes startup waste and magnet mass and does not establish the finished float's density or buoyancy. The funnel cover uses the time per kilogram from its identified [unsent native slice](/hardware/printed-parts/zone-c/funnel-cover/native-slice-review.json), with that slice's feed mass normalized from its 1.25 g/cm³ profile density to the BOM's 1.27 g/cm³ PETG density. Current cover geometry is unsliced; its duration is a mass-scaled estimate. All printer, turnaround and throughput figures here are production estimates; physical print yield, plate handling, the float's v2 slice and manual pauses remain outside the current timing evidence.
+The groups take masses from §7 using the `group_of` table of [`printing.json`](/tools/hsm/ledger/catalog/printing.json). The ASA Aero group reads the object-feed mass from the same v1 slice as its time. That feed estimate excludes startup waste and magnet mass and does not establish the finished float's density or buoyancy. The funnel cover uses the time per kilogram from its identified [unsent native slice](/hardware/printed-parts/zone-c/funnel-cover/native-slice-review.json), with that slice's feed mass normalized from its 1.25 g/cm³ profile density to the BOM's 1.27 g/cm³ PETG density. The duration estimate scales that rate to the solid cover’s BOM mass. All printer, turnaround and throughput figures here are production estimates; physical print yield, plate handling, the float's v2 slice and manual pauses remain outside the current timing evidence.
 
 ## 1. Printing
 
@@ -30,17 +30,17 @@ The groups take masses from §7 using the `group_of` table of [`printing.json`](
 | Cold-core equipment lid, PET-GF, left 0.4 Standard | Equipment lid in the [reviewed Mark2 plate](/hardware/printed-parts/cold-core/foam-cap/prints/2026-11-28-top-loading-wagos-mark2/print-plan.json) | [34.3](MT_RATE_BULK) h/kg — native slice, normalized to BOM mass | [0.339](MT_KG_BULK) kg | [11.6](MT_H_BULK) |
 | Enclosure exterior PET-GF, 0.4 TC | The four quadrants with front-top's integral upper pump mount, the lower pump retainer, display cover plate, funnel frame and its drain-elbow cradle — the enclosure mechanisms and show surfaces printed at the finish the box is judged on ([enclosure/print-log.md](/hardware/printed-parts/enclosure/enclosure/print-log.md)) | [31.2](MT_RATE_EXT) h/kg — **measured** | [3.466](MT_KG_EXT) kg | [108.1](MT_H_EXT) |
 | Reservoirs and caps, translucent PETG, left 0.8 mm Standard | Each corbeled-seat reservoir prints upright on its own plate. Both caps share the third. [Native review](/hardware/printed-parts/cold-core/reservoir/slice-review.json) | [13.2](MT_RATE_TIGHT) h/kg — native slices, normalized to BOM mass | [0.878](MT_KG_TIGHT) kg | [11.6](MT_H_TIGHT) |
-| Small PETG parts | Umbilical organizer, PRV shroud, reed bridge and fuse clamp | [36](MT_RATE_SMALL) h/kg — est., travel and layer-change overhead dominate a small part | [0.110](MT_KG_SMALL) kg | [4.0](MT_H_SMALL) |
-| Small solid PET-GF parts, 0.4 TC | The install-kit collet press — at least six walls and 100% infill ([collet press](/hardware/printed-parts/collet-press/README.md)) | [36](MT_RATE_TOOL) h/kg — est., the small-part rate until its production slice is logged | [0.100](MT_KG_TOOL) kg | [3.6](MT_H_TOOL) |
+| Small parts | Black PET-GF [accessory plate](/hardware/printed-parts/enclosure/trial-preparation/README.md#recipe) components (umbilical organizer, bend holders, rear caps, PRV shroud, reed bridge and fuse clamp) and the PETG status plate | [36](MT_RATE_SMALL) h/kg — est., travel and layer-change overhead dominate a small part | [0.113](MT_KG_SMALL) kg | [4.1](MT_H_SMALL) |
+| Solid PET-GF accessories | G Ganen pump snap cap and [install-kit collet press](/hardware/printed-parts/collet-press/README.md) | [36](MT_RATE_TOOL) h/kg — small-part estimate | [0.100](MT_KG_TOOL) kg | [3.6](MT_H_TOOL) |
 | Rear identification PETG and tube collars PET-GF | Nameplate, rear port plates and tube collars in their assigned colours ([rear-identification/README.md](/hardware/printed-parts/enclosure/rear-identification/README.md), [tube-collar/README.md](/hardware/printed-parts/faucet/tube-collar/README.md)) | [36](MT_RATE_RINGS) h/kg — est., the small-part rate; combined production time estimated | [0.065](MT_KG_RINGS) kg | [2.3](MT_H_RINGS) |
 | Faucet PET-GF, 0.4 TC | Faucet shell, lever, display cover and above-counter plate; 0.24 mm layers, two wall loops and 15 % gyroid ([the faucet plate's recipe](/hardware/printed-parts/faucet/sculpted/README.md)) | [54.9](MT_RATE_PETGF) h/kg — duration from the product plate's motion estimate | [0.124](MT_KG_PETGF) kg | [6.8](MT_H_PETGF) |
 | ASA Aero floats, right 0.4 HS | [3](MT_FLOAT_QTY) one-piece floats, carbonator + two reservoirs; RC62 inserted during printing, 0.20 mm layers and nested perimeters ([float record](/hardware/printed-parts/cold-core/magnetic-float/all-aero/README.md)) | [88.3](MT_FLOAT_MINUTES) min each — v1 native slice estimate, manual pause excluded; v2 unsliced | [0.042](MT_KG_AERO) kg | [4.4](MT_H_AERO) |
-| Funnel cover, black PETG, left 0.4 nozzle | Solid removable plate and locating skirt ([cover recipe](/hardware/printed-parts/zone-c/funnel-cover/README.md)) | [14](MT_RATE_FUNNEL_COVER) h/kg — estimate from the reference native slice; current geometry unsliced | [0.134](MT_KG_FUNNEL_COVER) kg | [1.9](MT_H_FUNNEL_COVER) |
-| **Known printer-time subtotal per unit** | | | **[6.512](MT_KG)** kg | **[192.9](MT_H_PRINT)** |
+| Funnel cover, black PETG, left 0.4 nozzle | Solid removable plate and locating skirt ([cover recipe](/hardware/printed-parts/zone-c/funnel-cover/README.md)) | [14](MT_RATE_FUNNEL_COVER) h/kg — estimate from the standalone native slice | [0.134](MT_KG_FUNNEL_COVER) kg | [1.9](MT_H_FUNNEL_COVER) |
+| **Known printer-time subtotal per unit** | | | **[6.515](MT_KG)** kg | **[193.0](MT_H_PRINT)** |
 
-Spread across [2](MT_PRINTERS) machines, the known subtotal is **[96.4](MT_H_PRINT_WALL) hours** of estimated wall clock.
+Spread across [2](MT_PRINTERS) machines, the known subtotal is **[96.5](MT_H_PRINT_WALL) hours** of estimated wall clock.
 
-Filament drying is per spool: the AMS 2 Pro dries and feeds the [1.12](MT_KG_PETG_UNIT) kg PETG allocation. PET-GF15 is dried [10 h at 100 °C](MT_PETGF_DRY) and feeds from a PolyDryer Box XL ([tools.md](/hardware/ledger/tools.md) "What dries where"). ASA Aero uses its own drying cycle and the sealed external drybox route recorded in the [float recipe](/hardware/printed-parts/cold-core/magnetic-float/all-aero/README.md).
+The AMS 2 Pro dries and feeds the [1.07](MT_KG_PETG_UNIT) kg PETG allocation. PET-GF15 is dried [10 h at 100 °C](MT_PETGF_DRY) and feeds from a PolyDryer Box XL ([tools.md](/hardware/ledger/tools.md) "What dries where"). ASA Aero uses its own drying cycle and the sealed external drybox route recorded in the [float recipe](/hardware/printed-parts/cold-core/magnetic-float/all-aero/README.md).
 
 ## 2. Curing and baking
 
@@ -76,7 +76,7 @@ The printers are the constraint in this estimate. Per unit, before unmeasured RC
 
 | Machine | Occupied per unit | Units/year at 100 % | |
 |---|---:|---:|---|
-| [2](MT_PRINTERS) × H2C | [96.4](MT_H_PRINT_WALL) h wall | [91](MT_CEIL_PRINT) | **the bottleneck** |
+| [2](MT_PRINTERS) × H2C | [96.5](MT_H_PRINT_WALL) h wall | [91](MT_CEIL_PRINT) | **the bottleneck** |
 | Test bench (burn-in + chill) | [9.0](MT_OCC_BENCH) h | [973](MT_CEIL_BENCH) | |
 | Funnel mold + oven | [9.0](MT_OCC_MOLD) h | [973](MT_CEIL_MOLD) | |
 | Hydro rig, passivation tub, vacuum pump | [2.6](MT_OCC_CARBONATOR) h | [3,369](MT_CEIL_CARBONATOR) | |
@@ -89,20 +89,20 @@ What one unit takes end to end if production is unpaused and the shop starts emp
 
 | Stage | Hours | |
 |---|---:|---|
-| Print the timed parts | [96.4](MT_H_PRINT_WALL) | 2 printers, both on this unit |
+| Print the timed parts | [96.5](MT_H_PRINT_WALL) | 2 printers, both on this unit |
 | Build the cold core; pour the foam and let it cure | 8.0 | carbonator already done, in parallel with the prints |
 | Assembly, plumbing, wiring | 8.0 | one working day |
 | Power-on and test | 2.0 | |
 | First fill and chill-down | 1.0 | |
 | Burn-in | 8.0 | |
 | Finish and pack | 1.0 | |
-| **Turnaround** | **[124.4](MT_H_TURN)** | **[5.2](MT_DAYS_TURN) days** |
+| **Turnaround** | **[124.5](MT_H_TURN)** | **[5.2](MT_DAYS_TURN) days** |
 
 Pump tube preparation and the small TPU seals have unmeasured production durations; plate handling and physical print yield remain unmeasured.
 
 Carbonator fabrication and fitting, bench harnesses, and the silicone funnel's cure and bake can run alongside printing.
 
-A second unit behind the first does not cost another [5.2](MT_DAYS_TURN) days — it costs the bottleneck's [96.4](MT_H_PRINT_WALL) hours, since its prints start the moment the first unit's come off the plates.
+A second unit behind the first does not cost another [5.2](MT_DAYS_TURN) days — it costs the bottleneck's [96.5](MT_H_PRINT_WALL) hours, since its prints start the moment the first unit's come off the plates.
 
 ## Sources
 [value](NAME) texts are updated by:

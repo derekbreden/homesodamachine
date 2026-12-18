@@ -286,7 +286,7 @@ fn derive_features(root: &Path, mesh: &Mesh, declared: &[Value]) -> Result<Vec<F
 }
 
 /// Yaw and plate-centre XY for each footprint. Declared rows keep related trial parts together.
-fn layout(footprints: &[[f64; 2]], low: [f64; 2], high: [f64; 2], spacing: f64, border: f64, yaw_choice: &Value, row_starts: &[usize]) -> Vec<(f64, f64, f64)> {
+fn layout(footprints: &[[f64; 2]], low: [f64; 2], high: [f64; 2], spacing: f64, border: f64, yaw_choice: &Value, row_starts: &HashMap<usize, f64>) -> Vec<(f64, f64, f64)> {
     let (width, depth) = (high[0] - low[0], high[1] - low[1]);
     let (cx, cy) = ((low[0] + high[0]) / 2.0, (low[1] + high[1]) / 2.0);
     if footprints.len() == 1 {
@@ -309,10 +309,11 @@ fn layout(footprints: &[[f64; 2]], low: [f64; 2], high: [f64; 2], spacing: f64, 
     let (mut rows, mut row, mut x): (Vec<Vec<(usize, f64, f64, f64)>>, Vec<(usize, f64, f64, f64)>, f64) = (vec![], vec![], 0.0);
     for i in order {
         let [dx, dy] = footprints[i];
-        if !row.is_empty() && (row_starts.contains(&i) || x + dx > width - 2.0 * border) {
+        if !row.is_empty() && (row_starts.contains_key(&i) || x + dx > width - 2.0 * border) {
             rows.push(std::mem::take(&mut row));
             x = 0.0;
         }
+        if let Some(&lead) = row_starts.get(&i) { x = lead; }
         row.push((i, x, dx, dy));
         x += dx + spacing;
     }
@@ -620,9 +621,9 @@ fn prepare(root: &Path, name: &str, printer: Option<&str>, bed_override: Option<
     let offset = piece.get("plate_offset_mm").and_then(|o| o.get("value")).and_then(Value::as_array)
         .map(|a| [a[0].as_f64().unwrap_or(0.0), a[1].as_f64().unwrap_or(0.0)]).unwrap_or([0.0, 0.0]);
     let border = border.unwrap_or_else(|| piece.get("plate_border_mm").and_then(Value::as_f64).unwrap_or(20.0));
-    let row_starts: Vec<_> = instances.iter().enumerate()
+    let row_starts: HashMap<_, _> = instances.iter().enumerate()
         .filter(|(_, inst)| inst.part["start_plate_row"].as_bool() == Some(true))
-        .map(|(i, _)| i).collect();
+        .map(|(i, inst)| (i, inst.part["row_lead_mm"].as_f64().unwrap_or(0.0))).collect();
     let placements: Vec<(f64, f64, f64)> = layout(&footprints, usable_low, usable_high, spacing, border, &yaw_choice, &row_starts)
         .into_iter().map(|(y, cx, cy)| (y, cx + offset[0], cy + offset[1])).collect();
     let brim_type = first_text(&plate.settings, "brim_type").unwrap_or("").to_string();

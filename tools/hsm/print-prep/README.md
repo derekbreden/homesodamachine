@@ -34,7 +34,7 @@ material's Print view. Update its WebP from the editable project when publishing
 transforms and filament assignments from the Bambu project.
 
 ```sh
-tools/run -- tools/hsm/target/release/plate-recipe picture small-petg=PROJECT.3mf
+tools/run -- tools/hsm/target/release/plate-recipe picture small-petgf=PROJECT.3mf
 ```
 
 The name before `=` is the plate ID in the list. Append `:PLATE` to select a plate in a

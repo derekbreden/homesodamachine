@@ -1,4 +1,4 @@
-//! The reed bridge's numbers, in millimetres: the printed PETG interposer that holds the
+//! The reed bridge's numbers, in millimetres: the printed PET-GF interposer that holds the
 //! carbonator's level reeds, CLO and CHI, against the tube's bare wall on the register azimuth
 //! and stands the evaporator coil off their glass, the water levels its reeds are set to, and
 //! the setting gauge that places it. Frame: +Z is the carbonator's axis, Z = 0 at the tube's
@@ -205,8 +205,13 @@ pub const GAUGE_WALL: f64 = 3.;
 pub const GAUGE_HOOK_DEPTH: f64 = 3.5;
 pub const GAUGE_HOOK_HEIGHT: f64 = 4.;
 
-/// The bridge and the gauge print in black PETG.
+/// The installed bridge prints in black PET-GF.
 pub fn colour() -> catalog::Colour {
+    catalog::petgf_black()
+}
+
+/// The reusable setting gauge prints in black PETG.
+pub fn gauge_colour() -> catalog::Colour {
     catalog::petg_black()
 }
 
