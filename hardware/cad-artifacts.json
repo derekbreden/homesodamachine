@@ -711,7 +711,7 @@
     "hardware/printed-parts/soda-bend-holder/soda-bend-holder.step.json": "f193a83d4d787eea44142880cc436150ac72eb44152e5ced50be751222f783ee",
     "hardware/printed-parts/soda-bend-holder/soda-bend-holder.step.mesh": "49412654bc3f306644a8aa48453e9ffccf2f16aa07409fc8b7870abb60839489",
     "hardware/printed-parts/soda-bend-holder/soda-bend-holder.stl": "37c31f1c8b8efcc812134ac9765e9cfdbe898791565156b37ea2c358b3484766",
-    "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-petg.3mf": "a6194b674743d7e55fda7acc0c05410e3f658b746e29476cd948dfaff7983d3f",
+    "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-petg.3mf": "1f7fec606754db512ae1d9817915c69272b589f9d95ab1deeb0313fc24f15033",
     "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-print.step": "3946ccf74a61a809375ed70d2675e8bce5943d80c0f171bb84d1fb223a38a6e6",
     "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-print.step.mesh": "81dddfeb903546257f79ecc26521008dab5ff283a7d14a807ff9955f3ecc9960",
     "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-print.stl": "6dfd3b318040dae6ac3053d06e607f4b2a6d8f8793128de0774e978454d24a09",
@@ -744,7 +744,7 @@
     "hardware/printed-parts/zone-c/funnel/funnel-frame.stl": "d31cc33f11339cade5d90377819d8cdc29ed1bdb739ebbb200aa5c30efba32c9",
     "hardware/printed-parts/zone-c/funnel/funnel.step": "6353f25fbb61dfda34a6d537d1ba51e1c458f1a273aa19f88c37ff5a099603d5",
     "hardware/printed-parts/zone-c/funnel/funnel.step.mesh": "1ec2f5ec3e0f447bf4d003f25cf18205bfd61bd1baffe32f20cb6338b7566adf",
-    "hardware/printing-the-machine/printing-the-machine.pdf": "1b4ae67c06299ef0b93ec50437b221a5994daee987b4b38e75870b487c647748",
+    "hardware/printing-the-machine/printing-the-machine.pdf": "0f29da2eba3132f9288ac0b25fc55ee46702d6b67e02f835658aa75fa251017b",
     "hardware/reed-sweep-rig-guide/reed-sweep-rig-guide.pdf": "767a7aff4182f9f31ad74f864ac847e038e67a5a590f1680ff9020d501dfb64e",
     "hardware/reference/asse1022-assembly/asse1022-assembly.step": "473415b7d9bb3db42ae500426b0a2e1c0fbbb5b5ccd717096ad1f6e7a5ec8450",
     "hardware/reference/asse1022-assembly/asse1022-assembly.step.mesh": "81c70adeabba1ce538d942754ed75bafaa02146b66b2589bd1ab94b5c6915b9c",
@@ -1472,7 +1472,7 @@
       "hardware/printed-parts/soda-bend-holder/soda-bend-holder.step.json": "f193a83d4d787eea44142880cc436150ac72eb44152e5ced50be751222f783ee",
       "hardware/printed-parts/soda-bend-holder/soda-bend-holder.step.mesh": "49412654bc3f306644a8aa48453e9ffccf2f16aa07409fc8b7870abb60839489",
       "hardware/printed-parts/soda-bend-holder/soda-bend-holder.stl": "37c31f1c8b8efcc812134ac9765e9cfdbe898791565156b37ea2c358b3484766",
-      "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-petg.3mf": "a6194b674743d7e55fda7acc0c05410e3f658b746e29476cd948dfaff7983d3f",
+      "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-petg.3mf": "1f7fec606754db512ae1d9817915c69272b589f9d95ab1deeb0313fc24f15033",
       "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-print.stl": "6dfd3b318040dae6ac3053d06e607f4b2a6d8f8793128de0774e978454d24a09",
       "hardware/printed-parts/zone-c/funnel-cover/funnel-cover.step": "7569c3b352aa9977ad054017a3e0afb1d08fb822cc4db72aedade53f294b5d26",
       "hardware/printed-parts/zone-c/funnel-cover/funnel-cover.step.mesh": "f6320bafee88b98c0d575dbfd4e635a1e03667af4f2a3b28a26f54382206ebe7",
@@ -1495,7 +1495,7 @@
       "hardware/printed-parts/zone-c/funnel/funnel-frame.stl": "d31cc33f11339cade5d90377819d8cdc29ed1bdb739ebbb200aa5c30efba32c9",
       "hardware/printed-parts/zone-c/funnel/funnel.step": "6353f25fbb61dfda34a6d537d1ba51e1c458f1a273aa19f88c37ff5a099603d5",
       "hardware/printed-parts/zone-c/funnel/funnel.step.mesh": "1ec2f5ec3e0f447bf4d003f25cf18205bfd61bd1baffe32f20cb6338b7566adf",
-      "hardware/printing-the-machine/printing-the-machine.pdf": "1b4ae67c06299ef0b93ec50437b221a5994daee987b4b38e75870b487c647748",
+      "hardware/printing-the-machine/printing-the-machine.pdf": "0f29da2eba3132f9288ac0b25fc55ee46702d6b67e02f835658aa75fa251017b",
       "hardware/reed-sweep-rig-guide/reed-sweep-rig-guide.pdf": "767a7aff4182f9f31ad74f864ac847e038e67a5a590f1680ff9020d501dfb64e",
       "hardware/reference/beduan-solenoid/beduan-solenoid.step": "fcf554f470667fc739c49119942e3142ae25eaf417ab920f8168ff6e3c15c818",
       "hardware/reference/beduan-solenoid/beduan-solenoid.step.mesh": "95052393bbd6a02f0586593a605e8cfc3297dd6f478767819ea63366447926fe",
@@ -4396,7 +4396,7 @@
     "hardware/printed-parts/soda-bend-holder/soda-bend-holder.step.json": 1793750338,
     "hardware/printed-parts/soda-bend-holder/soda-bend-holder.step.mesh": 1794442151.438275,
     "hardware/printed-parts/soda-bend-holder/soda-bend-holder.stl": 1793626644,
-    "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-petg.3mf": 1797634889.899703,
+    "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-petg.3mf": 1797635402.807314,
     "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-print.step": 1793525739,
     "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-print.step.mesh": 1794037810,
     "hardware/printed-parts/zone-c/funnel-cover/funnel-cover-print.stl": 1793525739,
@@ -4429,7 +4429,7 @@
     "hardware/printed-parts/zone-c/funnel/funnel-frame.stl": 1796176258.469969,
     "hardware/printed-parts/zone-c/funnel/funnel.step": 1793626644,
     "hardware/printed-parts/zone-c/funnel/funnel.step.mesh": 1794034860,
-    "hardware/printing-the-machine/printing-the-machine.pdf": 1795936596.586391,
+    "hardware/printing-the-machine/printing-the-machine.pdf": 1797635402.807314,
     "hardware/reed-sweep-rig-guide/reed-sweep-rig-guide.pdf": 1795765666.951245,
     "hardware/reference/asse1022-assembly/asse1022-assembly.step": 1791611789,
     "hardware/reference/asse1022-assembly/asse1022-assembly.step.mesh": 1793617993,
@@ -5195,9 +5195,8 @@
       "unproven": true
     },
     "hardware/printed-parts/cold-core/prv-shroud/prv-shroud.step": {
-      "commit": "49b41310a17eecf504c923a84efc091604c0d59e",
-      "inputs": "522835a87f39e7cce7d94448a89f5b9769673f2269e2d34231c2ef72842772ab",
-      "unproven": true
+      "commit": "0cff5a6140710c4038a977be7778a7c9407ab80e",
+      "inputs": "522835a87f39e7cce7d94448a89f5b9769673f2269e2d34231c2ef72842772ab"
     },
     "hardware/printed-parts/cold-core/prv-shroud/prv-shroud.step.mesh": {
       "commit": "d98b590c75dee292abe63dcb95caeebe63a1d889",
@@ -5354,7 +5353,8 @@
     },
     "hardware/printed-parts/collet-press/collet-press.step": {
       "commit": "5ba217cecfff58c687c9a97578304b2becf9bfd0",
-      "inputs": "53949e387422dae8820f4c82a8d961e94d635f4d9158904980cca403ef774f07"
+      "inputs": "53949e387422dae8820f4c82a8d961e94d635f4d9158904980cca403ef774f07",
+      "unproven": true
     },
     "hardware/printed-parts/collet-press/collet-press.step.mesh": {
       "commit": "66ab4f655093aba85e9345e6c205258256015611",
@@ -5363,7 +5363,8 @@
     },
     "hardware/printed-parts/collet-press/collet-press.stl": {
       "commit": "5ba217cecfff58c687c9a97578304b2becf9bfd0",
-      "inputs": "53949e387422dae8820f4c82a8d961e94d635f4d9158904980cca403ef774f07"
+      "inputs": "53949e387422dae8820f4c82a8d961e94d635f4d9158904980cca403ef774f07",
+      "unproven": true
     },
     "hardware/printed-parts/electronics/pcba-tray/pcba-assembly.step": {
       "commit": "11ac30fc34a05dd0259f74fd135d196f040aed5c",
@@ -5568,7 +5569,8 @@
     },
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-bottom.stl": {
       "commit": "2527c01ec5aa0df6ae3351b15b8f65526cc00010",
-      "inputs": "a5408bfe023e10323d2d464864d7e49233e1236499ad9ade210ca3450f882973"
+      "inputs": "a5408bfe023e10323d2d464864d7e49233e1236499ad9ade210ca3450f882973",
+      "unproven": true
     },
     "hardware/printed-parts/enclosure/enclosure/enclosure-front-top.step.mesh": {
       "commit": "a084a7bcb4501e83ae840e28ab17e59f52a6f158",
@@ -6321,7 +6323,8 @@
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-assembly.step": {
       "commit": "6933df3a5dc6133adb0827a828da0ada770e28c9",
-      "inputs": "b883551b287f8d8d9f242101527ca3350bab3feeeeb9a88f72645d5d0e5dd893"
+      "inputs": "b883551b287f8d8d9f242101527ca3350bab3feeeeb9a88f72645d5d0e5dd893",
+      "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-assembly.step.mesh": {
       "commit": "cae6ab363ad5dee4058590057fee95a98b1d0420",
@@ -6375,7 +6378,8 @@
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.step": {
       "commit": "6933df3a5dc6133adb0827a828da0ada770e28c9",
-      "inputs": "b883551b287f8d8d9f242101527ca3350bab3feeeeb9a88f72645d5d0e5dd893"
+      "inputs": "b883551b287f8d8d9f242101527ca3350bab3feeeeb9a88f72645d5d0e5dd893",
+      "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.step.mesh": {
       "commit": "cae6ab363ad5dee4058590057fee95a98b1d0420",
@@ -6384,11 +6388,13 @@
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-arm.stl": {
       "commit": "6933df3a5dc6133adb0827a828da0ada770e28c9",
-      "inputs": "b883551b287f8d8d9f242101527ca3350bab3feeeeb9a88f72645d5d0e5dd893"
+      "inputs": "b883551b287f8d8d9f242101527ca3350bab3feeeeb9a88f72645d5d0e5dd893",
+      "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-shoe.step": {
       "commit": "6933df3a5dc6133adb0827a828da0ada770e28c9",
-      "inputs": "b883551b287f8d8d9f242101527ca3350bab3feeeeb9a88f72645d5d0e5dd893"
+      "inputs": "b883551b287f8d8d9f242101527ca3350bab3feeeeb9a88f72645d5d0e5dd893",
+      "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-shoe.step.mesh": {
       "commit": "cae6ab363ad5dee4058590057fee95a98b1d0420",
@@ -6397,7 +6403,8 @@
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.step": {
       "commit": "6933df3a5dc6133adb0827a828da0ada770e28c9",
-      "inputs": "b883551b287f8d8d9f242101527ca3350bab3feeeeb9a88f72645d5d0e5dd893"
+      "inputs": "b883551b287f8d8d9f242101527ca3350bab3feeeeb9a88f72645d5d0e5dd893",
+      "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.step.mesh": {
       "commit": "cae6ab363ad5dee4058590057fee95a98b1d0420",
@@ -6406,7 +6413,8 @@
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-ground-tower.stl": {
       "commit": "6933df3a5dc6133adb0827a828da0ada770e28c9",
-      "inputs": "b883551b287f8d8d9f242101527ca3350bab3feeeeb9a88f72645d5d0e5dd893"
+      "inputs": "b883551b287f8d8d9f242101527ca3350bab3feeeeb9a88f72645d5d0e5dd893",
+      "unproven": true
     },
     "hardware/printed-parts/fixtures/weld-rotator/weld-rotator-motor-carriage.step": {
       "commit": "50ef4464c3062ffb12550f5ef8584e16d2436a69",
@@ -6514,9 +6522,8 @@
       "unproven": true
     },
     "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.step": {
-      "commit": "49b41310a17eecf504c923a84efc091604c0d59e",
-      "inputs": "0246b3986db4afbd348bb2ee74c6c73a548a48de698760ea367ea62a7d4e1a80",
-      "unproven": true
+      "commit": "0cff5a6140710c4038a977be7778a7c9407ab80e",
+      "inputs": "0246b3986db4afbd348bb2ee74c6c73a548a48de698760ea367ea62a7d4e1a80"
     },
     "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.step.mesh": {
       "commit": "7036da5225229f0b9ac66dff3f18ca1b2745ab26",
