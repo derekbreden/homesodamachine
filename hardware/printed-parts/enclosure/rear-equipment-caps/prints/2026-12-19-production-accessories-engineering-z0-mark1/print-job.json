@@ -1,0 +1,69 @@
+{
+  "purpose": "Third Mark1 attempt at the 16-piece PET-GF accessory plate. Use the glued Engineering Plate and zero user trim after lifting on the first two attempts.",
+  "printer": "Mark1",
+  "connection_key": "H2C",
+  "printer_task_id": "1589091530",
+  "submitted_name": "2026-12-19-small-petgf-mark1-e4b96dd1-engineering.gcode.3mf",
+  "accepted_at": "2026-12-19T07:29:20+00:00",
+  "running_confirmed_at": "2026-12-19T07:29:32+00:00",
+  "firmware_state_at_launch": "PREPARE",
+  "firmware_total_layers": 285,
+  "mc_remaining_time_min": 823,
+  "print_error_at_launch": 0,
+  "hms_at_launch": [],
+  "ai_monitoring": {
+    "air_printing": {
+      "enabled": true,
+      "sensitivity": "high"
+    },
+    "buildplate_alignment": true,
+    "buildplate_marker": true,
+    "first_layer_inspection": true,
+    "full_throttle": true,
+    "not_at_full_throttle": [],
+    "nozzle_clumping": {
+      "enabled": true,
+      "sensitivity": "high"
+    },
+    "print_halt": true,
+    "purge_chute_pileup": {
+      "enabled": true,
+      "sensitivity": "high"
+    },
+    "spaghetti_detection": {
+      "enabled": true,
+      "sensitivity": "high"
+    }
+  },
+  "launch_receipt": ".cache/printer-control/H2C-1589091530-launch.json",
+  "print_plan": "print-plan.json",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "estimated_used_g": 374.84,
+  "nozzle": {
+    "side": "left",
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true
+  },
+  "reported_left_external_spool": {
+    "colour": "000000FF",
+    "type": "PET-CF"
+  },
+  "bed_type": "Engineering Plate",
+  "brim": "14 separate Full Coupon 8 snap-off brims. The shroud and umbilical organizer have round bases without collars.",
+  "contact_layers": 2,
+  "requested_z_trim_mm": 0,
+  "emitted_z_trim_commands_mm": [
+    0,
+    0
+  ],
+  "archive": "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/2026-12-19-small-petgf-mark1-e4b96dd1-engineering.gcode.3mf",
+  "archive_sha256": "4af05f4ed629125491ec2941c92a31c656efe251ed771de7487481b41970f32f",
+  "gcode_sha256": "0de5a7a6670e160daffb20108a624bd6b1913b63b429b465e0ec2d583ce81f45",
+  "adhesive": "Glue applied by Derek",
+  "plate_photo": "glued-engineering-plate.jpg",
+  "first_layer_height_mm": 0.2,
+  "bed_temperature_c": 80,
+  "previous_attempts": "../2026-12-18-production-accessories-mark1/physical-result.json",
+  "preparation_command": "tools/run -- tools/hsm/target/release/enclosure-print-prep small-petgf --printer Mark1 --bed 'Engineering Plate' --z-trim-mm 0 --slice --review --output hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-19-production-accessories-engineering-z0-mark1"
+}

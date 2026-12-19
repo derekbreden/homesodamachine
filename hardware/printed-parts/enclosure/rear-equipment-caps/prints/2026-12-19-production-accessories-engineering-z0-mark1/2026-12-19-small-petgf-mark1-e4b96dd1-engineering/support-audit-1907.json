@@ -1,0 +1,61 @@
+{
+  "coordinate_frame": {
+    "plate_to_cad_transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      -178.284538269,
+      -170.618713379,
+      38.181842804
+    ],
+    "plate_to_cad_translation_mm": [
+      -178.284538,
+      -170.618713,
+      38.181843
+    ]
+  },
+  "first_layer_z_mm": 0.2,
+  "inputs": {
+    "gcode": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-19-production-accessories-engineering-z0-mark1/2026-12-19-small-petgf-mark1-e4b96dd1-engineering/2026-12-19-small-petgf-mark1-e4b96dd1-engineering.gcode.3mf plate_1.gcode, object 1907",
+    "gcode_sha256": "0de5a7a6670e160daffb20108a624bd6b1913b63b429b465e0ec2d583ce81f45",
+    "model": "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.stl",
+    "model_sha256": "2dbce8a96f98497472c5d537a09f471ae48d07db7ecf2bc073156bfa36834aa0",
+    "profile": "hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-19-production-accessories-engineering-z0-mark1/2026-12-19-small-petgf-mark1-e4b96dd1-engineering/2026-12-19-small-petgf-mark1-e4b96dd1-engineering.3mf",
+    "profile_sha256": "7a894ef0ad287dba21ee3ba3418d7fb63cb6df2730949b62a5394de2e9258273"
+  },
+  "interface_feature_policy": "All support bodies are retained; unlabelled interfaces have unknown contact count and build-up.",
+  "interfaces": [],
+  "piece": "reed-bridge",
+  "schema": 1,
+  "slicer": "BambuStudio 02.08.02.61",
+  "slicer_settings": {
+    "layer_height": "0.24",
+    "support_bottom_z_distance": "0.3",
+    "support_interface_bottom_layers": "2",
+    "support_interface_spacing": "0",
+    "support_interface_top_layers": "3",
+    "support_object_xy_distance": "0.4",
+    "support_on_build_plate_only": "0",
+    "support_style": "default",
+    "support_threshold_angle": "35",
+    "support_top_z_distance": "0.24",
+    "support_type": "tree(auto)"
+  },
+  "summary": {
+    "bed_rooted_bodies": 0,
+    "bodies_without_interface_labels": 0,
+    "explicit_interface_islands": 0,
+    "interface_islands": 0,
+    "model_rooted_bodies": 0,
+    "shortest_build_up_mm": null,
+    "shortest_labelled_build_up_mm": null,
+    "support_bodies": 0
+  },
+  "trees": []
+}

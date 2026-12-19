@@ -75,5 +75,13 @@
   "source_stl_sha256": "8a02d7a372cdf39514a5070ff034f4fc5c040f1f4d81661a47511aa912b9916a",
   "archive": "../2026-12-15-lid-brim-mark2/2026-12-15-foam-cap-lid-top-mark2-ad63c5d2-textured-pei/2026-12-15-foam-cap-lid-top-mark2-ad63c5d2-textured-pei.gcode.3mf",
   "archive_sha256": "7511370a26a96627ef10fa1ee69079be8366a58ef666cde86e9766cf5a724e4c",
-  "gcode_sha256": "fe26706aa120c5e02a82e7f2d20c4631f64aeaae6bede128f069236fdb66b7be"
+  "gcode_sha256": "fe26706aa120c5e02a82e7f2d20c4631f64aeaae6bede128f069236fdb66b7be",
+  "completion_observed": {
+    "observed_at": "2026-12-19T07:28:52+00:00",
+    "gcode_state": "FINISH",
+    "mc_percent": 100,
+    "layer_num": 224,
+    "total_layer_num": 224,
+    "print_error": 0
+  }
 }

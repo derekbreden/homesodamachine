@@ -212,10 +212,10 @@
     "scope": "machine",
     "material": "HSM-0073",
     "filament": "PET-GF",
-    "detail": "Mark1 · 16 black PET-GF pieces including two pump retainers, the relief valve shroud, reed bridge and thermal-cutoff clamp",
+    "detail": "Mark1 · 16 black PET-GF pieces · Glued Engineering Plate · 0.00 mm Z trim",
     "thumbnail": "/parts/plates/small-petgf.webp",
     "href": "/parts#material:HSM-0073?view=print",
-    "download": "/print-archive/4dd9efc0118233ee6ffd4be3b533016c5cef55d7/pet-gf-accessories-mark1.3mf",
+    "download": "/print-archive/2075f6ea18caa60df9211662b1f26f0501fba921/pet-gf-accessories-engineering-z0-mark1.3mf",
     "parts": [
       {
         "label": "ASSE snap cap",

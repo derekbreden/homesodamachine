@@ -1,0 +1,641 @@
+{
+  "purpose": "Bind the current small-petgf mesh to its production project, native slice and published replay.",
+  "piece": "small-petgf",
+  "material_id": "HSM-0073",
+  "printer": "Mark1",
+  "connection_key": "H2C",
+  "status": "prepared",
+  "prepared_utc": "2026-12-19T07:28:03+00:00",
+  "source_revision": "ca073ff4d33ce97e984aee922eab255706da6eec",
+  "material": "Polymaker Fiberon PET-GF15, black",
+  "nozzle": {
+    "diameter_mm": 0.4,
+    "flow": "Standard",
+    "hardened": true,
+    "reason": "Black Fiberon PET-GF15 runs on Mark1’s fixed left hardened 0.4 mm Standard hotend.",
+    "side": "left",
+    "sliced_diameter_mm": 0.4,
+    "sliced_volume_type": "Standard"
+  },
+  "bed_type": "Engineering Plate",
+  "requested_z_trim_mm": 0,
+  "emitted_z_trim_commands_mm": [
+    0,
+    0
+  ],
+  "recipe": "hardware/printed-parts/enclosure/trial-preparation/pieces.json",
+  "recipe_sha256": "79d586696ce7cad31ea20e787c33fd58af0aab5d5111d8739ae8e3eedf8212c7",
+  "profile": "hardware/printed-parts/petgf.profile.json",
+  "profile_sha256": "faebae07681e2abf346f872c808da4ab6486f3d63a5524b0ec094c41ace39a51",
+  "source_stl": "hardware/printed-parts/zone-c/funnel/elbow-cradle.stl",
+  "source_stl_sha256": "b1858c73ba96fa9183272d9cce46fd3641d55835a072bcc5dd196e8ed9767b8e",
+  "plate_parts": [
+    {
+      "material_id": "HSM-0076",
+      "stl": "hardware/printed-parts/enclosure/display-cover/display-cover.stl",
+      "model_sha256": "3594ee4fb113b440326981b1e5cef4bba11f439d2fa586544a5fae44e4dc5f34",
+      "objects": [
+        "display-cover"
+      ]
+    },
+    {
+      "material_id": "HSM-0082",
+      "stl": "hardware/printed-parts/enclosure/enclosure/enclosure-pump-retainer.stl",
+      "model_sha256": "9f2369510b934419be5f28e8fe18e6410962b840770b4f5d7dddf133fdf70582",
+      "objects": [
+        "enclosure-pump-retainer-1",
+        "enclosure-pump-retainer-2"
+      ]
+    },
+    {
+      "material_id": "HSM-0455",
+      "stl": "hardware/printed-parts/cold-core/foam-cap/pump-snap-cap.stl",
+      "model_sha256": "7781ed4a6ccf50392b9e507b2319f0315b1ead0984c0782d2c1615d79caa9e57",
+      "objects": [
+        "pump-snap-cap"
+      ]
+    },
+    {
+      "material_id": "HSM-0450",
+      "stl": "hardware/printed-parts/enclosure/rear-equipment-caps/meter-snap-cap.stl",
+      "model_sha256": "1acb6611485eb87c9e602cd7e74e8f8d1e823b859d0b9d133623e764e914687d",
+      "objects": [
+        "meter-snap-cap"
+      ]
+    },
+    {
+      "material_id": "HSM-0451",
+      "stl": "hardware/printed-parts/enclosure/rear-equipment-caps/regulator-snap-cap.stl",
+      "model_sha256": "17796d35573e1d2e9f47a067c6214bba0b7991a2e86368b7d539d20229e1e4fd",
+      "objects": [
+        "regulator-snap-cap"
+      ]
+    },
+    {
+      "material_id": "HSM-0448",
+      "stl": "hardware/printed-parts/enclosure/rear-equipment-caps/asse-snap-cap.stl",
+      "model_sha256": "46f498e91975665fd805e2220accf38a62a43735993f6c2e2d3281b085a6d181",
+      "objects": [
+        "asse-snap-cap"
+      ]
+    },
+    {
+      "material_id": "HSM-0029",
+      "stl": "hardware/printed-parts/cold-core/reed-bridge/reed-bridge.stl",
+      "model_sha256": "2dbce8a96f98497472c5d537a09f471ae48d07db7ecf2bc073156bfa36834aa0",
+      "objects": [
+        "reed-bridge"
+      ]
+    },
+    {
+      "material_id": "HSM-0041",
+      "stl": "hardware/printed-parts/refrigeration/fuse-clamp/fuse-clamp.stl",
+      "model_sha256": "fb4db7bf16cab5a6206f4d055fc0f1f7f41469559c431096b1dc2a1a9cd55528",
+      "objects": [
+        "fuse-clamp"
+      ]
+    },
+    {
+      "material_id": "HSM-0073",
+      "stl": "hardware/printed-parts/zone-c/funnel/elbow-cradle.stl",
+      "model_sha256": "b1858c73ba96fa9183272d9cce46fd3641d55835a072bcc5dd196e8ed9767b8e",
+      "objects": [
+        "elbow-cradle"
+      ]
+    },
+    {
+      "material_id": "HSM-0358",
+      "stl": "hardware/printed-parts/soda-bend-holder/soda-bend-holder.stl",
+      "model_sha256": "37c31f1c8b8efcc812134ac9765e9cfdbe898791565156b37ea2c358b3484766",
+      "objects": [
+        "soda-bend-holder"
+      ]
+    },
+    {
+      "material_id": "HSM-0449",
+      "stl": "hardware/printed-parts/enclosure/rear-equipment-caps/pisco-snap-cap.stl",
+      "model_sha256": "42122f3a2a22ac7d7c6fcea0151f040a4710a1766eebf5a8cec07294739201dc",
+      "objects": [
+        "pisco-snap-cap"
+      ]
+    },
+    {
+      "material_id": "HSM-0372",
+      "stl": "hardware/printed-parts/collet-press/collet-press.stl",
+      "model_sha256": "cfbb0dabc74fe0eb571a1ee27f45c10a55b07fd27c4e29b0a6cdbd7166973515",
+      "objects": [
+        "collet-press"
+      ]
+    },
+    {
+      "material_id": "HSM-0454",
+      "stl": "hardware/printed-parts/cold-core/foam-cap/reservoir-b-fill-guide.stl",
+      "model_sha256": "b31fafc3973fe98d5b9cb92605014da1a89d28e8fd5525986ca90a3cf95c78f0",
+      "objects": [
+        "reservoir-b-fill-guide"
+      ]
+    },
+    {
+      "material_id": "HSM-0098",
+      "stl": "hardware/printed-parts/faucet/umbilical-organizer/umbilical-organizer.stl",
+      "model_sha256": "87641a741b3d2cb750984c325a9175adc10e82833c6fdffcc45ab55302001fc6",
+      "objects": [
+        "umbilical-organizer"
+      ]
+    },
+    {
+      "material_id": "HSM-0024",
+      "stl": "hardware/printed-parts/cold-core/prv-shroud/prv-shroud.stl",
+      "model_sha256": "b2553b37c6e6f3299ee5d6cef88e36bd5948b154b652fdc184aec7761906f14f",
+      "objects": [
+        "prv-shroud"
+      ]
+    }
+  ],
+  "source_fine_archive": "hardware/printed-parts/zone-c/funnel/elbow-cradle.step.npz",
+  "source_fine_archive_sha256": "2422aebf2626d51b01ff3750d91f117d8b8652e71c689145f26804a543bf235c",
+  "archive": "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/2026-12-19-small-petgf-mark1-e4b96dd1-engineering.gcode.3mf",
+  "archive_sha256": "4af05f4ed629125491ec2941c92a31c656efe251ed771de7487481b41970f32f",
+  "gcode_sha256": "0de5a7a6670e160daffb20108a624bd6b1913b63b429b465e0ec2d583ce81f45",
+  "project": "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/2026-12-19-small-petgf-mark1-e4b96dd1-engineering.3mf",
+  "project_sha256": "7a894ef0ad287dba21ee3ba3418d7fb63cb6df2730949b62a5394de2e9258273",
+  "preparation": "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/preparation.json",
+  "native_review": "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/review.json",
+  "support_audits": [
+    "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/support-audit-1901.json",
+    "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/support-audit-1902.json",
+    "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/support-audit-1903.json",
+    "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/support-audit-1904.json",
+    "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/support-audit-1905.json",
+    "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/support-audit-1906.json",
+    "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/support-audit-1907.json",
+    "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/support-audit-1908.json",
+    "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/support-audit-1909.json",
+    "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/support-audit-1910.json",
+    "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/support-audit-1911.json",
+    "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/support-audit-1912.json",
+    "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/support-audit-1913.json",
+    "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/support-audit-1914.json",
+    "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/support-audit-1915.json",
+    "2026-12-19-small-petgf-mark1-e4b96dd1-engineering/support-audit-1916.json"
+  ],
+  "layers": 285,
+  "estimated_seconds": 50190.29697498464,
+  "minimum_bead_bed_margin_mm": 21.220581499999998,
+  "native_slicer_warnings": [],
+  "project_source_mesh_checks": [
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 8.359393177670427e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "display-cover",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          35.352478027000004,
+          35.47064209,
+          0
+        ],
+        [
+          170.85247802700002,
+          118.47064209,
+          3
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 2576
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 9.648442045318006e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 1,
+      "name": "enclosure-pump-retainer-1",
+      "partially_painted_facets": 0,
+      "parts": {
+        "modifier_part": 1,
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          194.102478027,
+          31.47064209,
+          0
+        ],
+        [
+          215.102478027,
+          122.47064209,
+          13.799999238
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 1040
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 6.552767217726796e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "pump-snap-cap",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          230.352493286,
+          40.391460419,
+          0
+        ],
+        [
+          289.647506714,
+          113.549823761,
+          54.5
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 702
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 6.357367965392768e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "meter-snap-cap",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          38.31637001,
+          153.875745773,
+          0
+        ],
+        [
+          92.616369248,
+          195.361253739,
+          38
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 1313
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 9.680292123448453e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "regulator-snap-cap",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          115.865856171,
+          149.565021515,
+          0
+        ],
+        [
+          148.192371369,
+          191.671428681,
+          36
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 2491
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 9.780194432096323e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "asse-snap-cap",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          163.44231414799998,
+          145.59122657799998,
+          0
+        ],
+        [
+          213.738594056,
+          187.65566063,
+          64.625
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 1371
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 6.816378572693793e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "reed-bridge",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          236.986701965,
+          145.71096992500003,
+          0
+        ],
+        [
+          245.034538269,
+          195.526456833,
+          68.45205307
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 489
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 8.049312327784719e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "fuse-clamp",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          257.983679294,
+          147.393530368,
+          0
+        ],
+        [
+          286.683679104,
+          193.843530178,
+          18
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 36
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 9.648442045318006e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 1,
+      "name": "enclosure-pump-retainer-2",
+      "partially_painted_facets": 0,
+      "parts": {
+        "modifier_part": 1,
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          31.346832274999997,
+          221.522888184,
+          0
+        ],
+        [
+          122.346832275,
+          242.522888184,
+          13.799999238
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 1040
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 9.616698548597924e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "elbow-cradle",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          145.596002579,
+          219.090105057,
+          0
+        ],
+        [
+          195.944829941,
+          252.955610275,
+          28.799999238
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 1984
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 9.21858145375154e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "soda-bend-holder",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          219.19254779800002,
+          220.82288837500002,
+          0
+        ],
+        [
+          241.592547416,
+          243.222887993,
+          12.20832634
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 24575
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 9.057714578375453e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "pisco-snap-cap",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          264.841973304,
+          210.766435624,
+          0
+        ],
+        [
+          293.65320491800003,
+          245.27934074400002,
+          41.704284668
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 2540
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 8.826646080706269e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "collet-press",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          97.34755098800001,
+          268.52935791,
+          0
+        ],
+        [
+          194.512388348,
+          288.52935791,
+          21.012960434
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 535
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 6.704112820443697e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "reservoir-b-fill-guide",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          207.762408257,
+          268.82935810099997,
+          0
+        ],
+        [
+          230.05240750299998,
+          288.229357719,
+          12.20832634
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 10085
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 6.562572707480285e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "umbilical-organizer",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          243.302427411,
+          262.52935791,
+          0
+        ],
+        [
+          275.302427411,
+          294.52935791,
+          10
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 3080
+    },
+    {
+      "bed_contact_z_mm": 0,
+      "blocked_facets": 0,
+      "embedded_vertex_error_mm": 6.822915565862786e-10,
+      "layer_ranges": [],
+      "modifiers_expected": 0,
+      "name": "prv-shroud",
+      "partially_painted_facets": 0,
+      "parts": {
+        "normal_part": 1
+      },
+      "placed_bounds_mm": [
+        [
+          278.552427411,
+          266.979357719,
+          0
+        ],
+        [
+          301.65242779299996,
+          290.07935810099997,
+          46
+        ]
+      ],
+      "seam_painted_facets": 0,
+      "source_comparison": "source triangles in order",
+      "source_sha256_matches": true,
+      "vertices": 828
+    }
+  ],
+  "replay_sha256": "d6d181568d1d40dc9dafbeb151bb7d3c3821ee208288582248b0955924ac5a93",
+  "replay": "print-playbacks/d6d181568d1d40dc9dafbeb151bb7d3c3821ee208288582248b0955924ac5a93.json.gz",
+  "replaced_replay_sha256": "161cd9fe696405f00be150d09e79c4f9ced7d37f751166c4aaae3b5888a7ff4f"
+}
