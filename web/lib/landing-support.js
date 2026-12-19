@@ -72,7 +72,7 @@ export function renderLandingSupport() {
 
     <div class="home-support-closure">
       <a class="home-support-identity" href="/" aria-label="Home Soda Machine home"><img src="/brand/wordmark-reverse.svg" width="168" height="64" loading="lazy" alt="Home Soda Machine"></a>
-      <p>A kitchen appliance in development.</p>
+      <p>A kitchen appliance in development.<br>Designed by <a href="https://derekbreden.com/">Derek&nbsp;Bredensteiner</a>.</p>
       <nav class="home-support-links" aria-label="Project"><a href="/why">Why this machine</a><a href="/updates">Follow the build</a><a href="/parts">Explore the design</a></nav>
     </div>
   </div>
