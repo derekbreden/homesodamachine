@@ -39,6 +39,9 @@ the input digests, the hotend and material, pose, yaw and plate placement, each 
 and its measured span, the painted face counts, the ribbon, window and modifier boxes, and each
 recipe change with its reason. `--printer` selects Mark1 (connection key `H2C`) or Mark2.
 `--bed` selects Textured PEI or the Engineering Plate for a named recipe.
+With an explicit plate, `--z-trim-mm` sets the user trim for that preparation alone.
+For example, `--bed 'Engineering Plate' --z-trim-mm 0` keeps the stock compensation.
+The review checks the emitted offset against the requested trim and the plate.
 `--part` replaces a plate's declared parts, with per-part quantity, axis turns, walls and
 infill. Preparation reads the exported meshes and builds no geometry. `--slice` runs the
 installed Bambu Studio command line on the project and keeps its archive beside it, and

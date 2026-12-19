@@ -3,7 +3,7 @@
 //!
 //!     enclosure-print-prep list
 //!     enclosure-print-prep <piece> [--printer P] [--part STL[,quantity=N][,turns=x:90][,walls=N][,infill=N][,name=..]]
-//!                          [--bed PLATE] [--slice] [--review] [--output DIR] [--border MM]
+//!                          [--bed PLATE] [--z-trim-mm MM] [--slice] [--review] [--output DIR] [--border MM]
 //!     enclosure-print-prep all --slice
 //!
 //! `pieces.json` declares every piece: its meshes, pose, printer, recipe changes with their
@@ -459,7 +459,7 @@ fn textured_pei_trim<'a>(root: &Path, spec: &'a Value, piece: &Value, bed: &str,
     })).then_some(rule)
 }
 
-fn prepare(root: &Path, name: &str, printer: Option<&str>, bed_override: Option<&str>, parts: Option<Vec<(Value, Vec<String>)>>, output: Option<&Path>, border: Option<f64>) -> Result<PathBuf> {
+fn prepare(root: &Path, name: &str, printer: Option<&str>, bed_override: Option<&str>, trim_override: Option<f64>, parts: Option<Vec<(Value, Vec<String>)>>, output: Option<&Path>, border: Option<f64>) -> Result<PathBuf> {
     let production_layout = parts.is_none();
     let here = root.join(HERE);
     let spec_path = here.join("pieces.json");
@@ -494,6 +494,10 @@ fn prepare(root: &Path, name: &str, printer: Option<&str>, bed_override: Option<
                 (default, None)
             }
         }
+    };
+    let (z_trim, trim_change) = match trim_override {
+        Some(z) => (z, Some(json!({"from": z_trim, "to": z, "reason": "User trim selected for this print with --z-trim-mm."}))),
+        None => (z_trim, trim_change),
     };
     let profile = profile::load(&profile_path, Some(z_trim), filament_from.as_deref(), root)?;
     let title = format!("{name}; {printer}");
@@ -1140,11 +1144,13 @@ fn main() -> Result<()> {
     let mut args = std::env::args().skip(1);
     let target = args.next().context("usage: enclosure-print-prep list|machine|all|<piece> [options]")?;
     let mut bed = None;
+    let mut trim_override = None;
     let (mut printer, mut parts, mut do_slice, mut review, mut output, mut border) = (None, Vec::new(), false, false, None, None);
     while let Some(arg) = args.next() {
         let mut value = || args.next().with_context(|| format!("{arg} needs a value"));
         match arg.as_str() {
             "--printer" => printer = Some(value()?),
+            "--z-trim-mm" => trim_override = Some(value()?.parse::<f64>()?),
             "--bed" => {
                 let plate = value()?;
                 if !matches!(plate.as_str(), profile::TEXTURED_PEI | profile::ENGINEERING_PLATE) {
@@ -1159,6 +1165,9 @@ fn main() -> Result<()> {
             "--border" => border = Some(value()?.parse::<f64>()?),
             _ => bail!("unknown argument {arg}"),
         }
+    }
+    if trim_override.is_some() && bed.is_none() {
+        bail!("--z-trim-mm needs the --bed it applies to");
     }
     if bed.is_some() && matches!(target.as_str(), "machine" | "all" | "list") {
         bail!("--bed selects the plate for one named piece");
@@ -1196,7 +1205,7 @@ fn main() -> Result<()> {
                 else { println!("{name}: prepared and sliced by its own command (--slice runs it)"); }
                 return Ok(());
             }
-            let directory = prepare(&root, name, printer.as_deref(), bed.as_deref(), (!parts.is_empty()).then(|| parts.clone()), output.as_deref(), border)?;
+            let directory = prepare(&root, name, printer.as_deref(), bed.as_deref(), trim_override, (!parts.is_empty()).then(|| parts.clone()), output.as_deref(), border)?;
             if do_slice {
                 slice_project(&root, &directory, Path::new(slice::SLICER))?;
             }
