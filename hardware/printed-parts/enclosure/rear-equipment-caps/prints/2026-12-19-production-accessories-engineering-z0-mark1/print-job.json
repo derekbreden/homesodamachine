@@ -65,5 +65,15 @@
   "first_layer_height_mm": 0.2,
   "bed_temperature_c": 80,
   "previous_attempts": "../2026-12-18-production-accessories-mark1/physical-result.json",
-  "preparation_command": "tools/run -- tools/hsm/target/release/enclosure-print-prep small-petgf --printer Mark1 --bed 'Engineering Plate' --z-trim-mm 0 --slice --review --output hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-19-production-accessories-engineering-z0-mark1"
+  "preparation_command": "tools/run -- tools/hsm/target/release/enclosure-print-prep small-petgf --printer Mark1 --bed 'Engineering Plate' --z-trim-mm 0 --slice --review --output hardware/printed-parts/enclosure/rear-equipment-caps/prints/2026-12-19-production-accessories-engineering-z0-mark1",
+  "startup_fan_observation": {
+    "code": "0300-3100-0001-0001",
+    "meaning": "Part cooling fan too slow or stopped",
+    "stage": "Nozzle cleaning before layer 1",
+    "observed_at": "2026-12-19T07:36:47+00:00",
+    "clear_observed_at": "2026-12-19T07:37:26+00:00",
+    "print_error": 0,
+    "gcode": "M106 S255 during nozzle cleaning, then M106 S0 before leveling. First positive part fan command during deposition is M106 S178.5 on layer 5.",
+    "status": "No active fan warning at bed leveling. Actual rotation remains unverified."
+  }
 }
