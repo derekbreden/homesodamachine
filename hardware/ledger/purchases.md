@@ -911,8 +911,8 @@ Merchant-evidenced payments (project shares; includes the undated bucket):
 | Event basis | USD |
 |---|---|
 | Completed charges | [$26,719.52](LEDGER_MERCHANT_CHARGES) |
-| Issued monetary refunds | [$0.00](LEDGER_MERCHANT_REFUNDS) |
-| Charges less monetary refunds | [$26,719.52](LEDGER_MERCHANT_NET) |
+| Issued monetary refunds | [$2.81](LEDGER_MERCHANT_REFUNDS) |
+| Charges less monetary refunds | [$26,716.71](LEDGER_MERCHANT_NET) |
 
 The retrieved records have partial vendor coverage. An empty month or refund total is not evidence of account-wide zero activity. Authorizations, pending charges and noncash credit do not enter this view.
 

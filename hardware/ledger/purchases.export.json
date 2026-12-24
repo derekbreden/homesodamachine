@@ -1241,6 +1241,14 @@
       "purchase_id": "pur-9c16202031204275b3442cf21ec316be"
     },
     {
+      "allocation_id": "alloc-98d46cacdd3248afb5d4b03165c8f554",
+      "amount_minor": 115,
+      "currency": "USD",
+      "event_id": "evt-3eb4a7ca5ad74e9eaed9812910a33b70",
+      "order_id": "bambu:us805513784591437824",
+      "purchase_id": null
+    },
+    {
       "allocation_id": "alloc-9a61b79ab97e41e8ac29f96ef2c42495",
       "amount_minor": 4788,
       "currency": "USD",
@@ -1785,6 +1793,14 @@
       "purchase_id": "pur-b6cd95f611974da2b60b676845b7c760"
     },
     {
+      "allocation_id": "alloc-d66a317e3d894eb88b74207dff570157",
+      "amount_minor": 281,
+      "currency": "USD",
+      "event_id": "evt-92a3325ca8bb4596bd79285ac471606a",
+      "order_id": "anthropic:HYODLCRX-0083",
+      "purchase_id": "pur-a236fde656864008adebce6e1d38cb4e"
+    },
+    {
       "allocation_id": "alloc-d84c3d631efa47ed8d0685db9795c4ea",
       "amount_minor": 3538,
       "currency": "USD",
@@ -2041,7 +2057,7 @@
       "purchase_id": "pur-e09e5d28db894792aef087da03caea51"
     }
   ],
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-24",
   "coverage": [
     {
       "checked_at": "2026-10-04",
@@ -4140,6 +4156,26 @@
       "vendor": "RiteAV"
     },
     {
+      "checked_at": "2026-12-24",
+      "complete_period": null,
+      "coverage": "partial",
+      "coverage_id": "coverage-bd73d57e1e924de5ac193171afc07a8e",
+      "evidence_type": "merchant_credit_notice",
+      "examined_period": {
+        "end": "2026-12-23",
+        "start": "2026-12-23"
+      },
+      "note": "Scoped verification of this named order credit notice. No full credit balance, historical credit origin, or redemption evidence.",
+      "order_ids": [
+        "bambu:us805513784591437824"
+      ],
+      "source_ids": [
+        "src-06dd66e036254e48a82aa8ebe1395685"
+      ],
+      "stream": "order-specific loyalty credit",
+      "vendor": "Bambu Lab"
+    },
+    {
       "checked_at": "2026-10-11",
       "complete_period": null,
       "coverage": "partial",
@@ -4560,6 +4596,26 @@
       ],
       "stream": "project procurement records",
       "vendor": "Namecheap"
+    },
+    {
+      "checked_at": "2026-12-24",
+      "complete_period": null,
+      "coverage": "partial",
+      "coverage_id": "coverage-e8caa092dddb41b9944873c4df2b11a6",
+      "evidence_type": "merchant_refund_receipt",
+      "examined_period": {
+        "end": "2026-12-18",
+        "start": "2026-12-18"
+      },
+      "note": "Named refund receipt matched to the original invoice and confirmed project charge. Not full account or refund-history coverage.",
+      "order_ids": [
+        "anthropic:HYODLCRX-0083"
+      ],
+      "source_ids": [
+        "src-933791ecd8e949c68e774474eeca406f"
+      ],
+      "stream": "order-specific prepaid usage refund",
+      "vendor": "Anthropic"
     },
     {
       "checked_at": "2026-11-13",
@@ -6011,6 +6067,28 @@
       "unallocated_to_purchase_minor": 0,
       "vendor": "Anthropic",
       "verified_at": "2026-10-04"
+    },
+    {
+      "allocation_ids": [
+        "alloc-98d46cacdd3248afb5d4b03165c8f554"
+      ],
+      "allocation_status": "all_project",
+      "amount_minor": 115,
+      "confirmation": "confirmed",
+      "currency": "USD",
+      "event_date": null,
+      "event_id": "evt-3eb4a7ca5ad74e9eaed9812910a33b70",
+      "event_type": "noncash_credit",
+      "order_ids": [
+        "bambu:us805513784591437824"
+      ],
+      "purchase_ids": [],
+      "source_ids": [
+        "src-06dd66e036254e48a82aa8ebe1395685"
+      ],
+      "unallocated_to_purchase_minor": 115,
+      "vendor": "Bambu Lab",
+      "verified_at": "2026-12-24"
     },
     {
       "allocation_ids": [
@@ -8237,6 +8315,34 @@
       "unallocated_to_purchase_minor": 0,
       "vendor": "Render",
       "verified_at": "2026-10-04"
+    },
+    {
+      "allocation_ids": [
+        "alloc-d66a317e3d894eb88b74207dff570157"
+      ],
+      "allocation_status": "all_project",
+      "amount_minor": 281,
+      "confirmation": "confirmed",
+      "currency": "USD",
+      "event_date": {
+        "precision": "day",
+        "value": "2026-12-18"
+      },
+      "event_id": "evt-92a3325ca8bb4596bd79285ac471606a",
+      "event_type": "refund",
+      "order_ids": [
+        "anthropic:HYODLCRX-0083"
+      ],
+      "original_event_id": "evt-94d75a512eb24188963bfdd9adb261f2",
+      "purchase_ids": [
+        "pur-a236fde656864008adebce6e1d38cb4e"
+      ],
+      "source_ids": [
+        "src-933791ecd8e949c68e774474eeca406f"
+      ],
+      "unallocated_to_purchase_minor": 0,
+      "vendor": "Anthropic",
+      "verified_at": "2026-12-24"
     },
     {
       "allocation_ids": [
@@ -12087,7 +12193,7 @@
       ]
     }
   ],
-  "input_fingerprint": "sha256:70bd3d3358f51b3ca63515952c4ff3b72ac7bd2a6b58daec9df52fc73555d686",
+  "input_fingerprint": "sha256:d3364d75358972e69b7da7634067bc56a5c5cc192baf373af37a0490d4fb877d",
   "orders": [
     {
       "allocation_status": "all_project",
@@ -20343,6 +20449,7 @@
     {
       "allocation_status": "all_project",
       "event_ids": [
+        "evt-92a3325ca8bb4596bd79285ac471606a",
         "evt-94d75a512eb24188963bfdd9adb261f2"
       ],
       "order_date": null,
@@ -20352,7 +20459,8 @@
       ],
       "reference": "HYODLCRX-0083",
       "source_ids": [
-        "src-616fe2e2fc1641c6be41229609bc84e9"
+        "src-616fe2e2fc1641c6be41229609bc84e9",
+        "src-933791ecd8e949c68e774474eeca406f"
       ],
       "vendor": "Anthropic"
     },
@@ -21014,6 +21122,7 @@
     {
       "allocation_status": "all_project",
       "event_ids": [
+        "evt-3eb4a7ca5ad74e9eaed9812910a33b70",
         "evt-a606c39c74f54cbbb7510228d75b8d2a"
       ],
       "order_date": {
@@ -21028,6 +21137,7 @@
       ],
       "reference": "us805513784591437824",
       "source_ids": [
+        "src-06dd66e036254e48a82aa8ebe1395685",
         "src-c317f3fb91964cf589518d4990c5df55",
         "src-d018cd8750194057b93bf2c5489204a8",
         "src-d44dbe7f91104476b840805aec9acabb"
@@ -46604,18 +46714,19 @@
       "delivery_date": null,
       "description": "Claude prepaid usage credit — top-up; invoice HYODLCRX-0083",
       "event_ids": [
+        "evt-92a3325ca8bb4596bd79285ac471606a",
         "evt-94d75a512eb24188963bfdd9adb261f2"
       ],
       "fulfillment": "ACQUIRED",
       "invoice_date": null,
       "ledger_purchase_id": "pur-a236fde656864008adebce6e1d38cb4e",
       "merchant_charge_allocated_minor": 20000,
-      "merchant_refund_allocated_minor": 0,
+      "merchant_refund_allocated_minor": 281,
       "order_date": null,
       "order_ids": [
         "anthropic:HYODLCRX-0083"
       ],
-      "payment_evidence": "merchant_charge",
+      "payment_evidence": "merchant_charge_and_refund",
       "price_basis": "row_total",
       "purchase_id": "pur-a236fde656864008adebce6e1d38cb4e",
       "purpose": "engineering_software_services",
@@ -46634,7 +46745,8 @@
       "section": "18. AI-assisted engineering services",
       "service_period": null,
       "source_ids": [
-        "src-616fe2e2fc1641c6be41229609bc84e9"
+        "src-616fe2e2fc1641c6be41229609bc84e9",
+        "src-933791ecd8e949c68e774474eeca406f"
       ],
       "split_charge": false,
       "stream": "prepaid_top_up",
@@ -66322,6 +66434,25 @@
     {
       "document_date": {
         "precision": "day",
+        "value": "2026-12-23"
+      },
+      "document_type": "merchant_loyalty_credit_notice",
+      "note": "Bambu Lab confirms 115 restricted store Credits from this exact order are available (advertised equivalent approximately USD 1.15), valid until 23:59 GMT+8 on December 31, 2027. The notice does not establish separate posting date, redemption, or a completed merchant payment.",
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-23"
+      },
+      "proves": [
+        "noncash_credit"
+      ],
+      "reference": "us805513784591437824",
+      "source_id": "src-06dd66e036254e48a82aa8ebe1395685",
+      "vendor": "Bambu Lab",
+      "verified_at": "2026-12-24"
+    },
+    {
+      "document_date": {
+        "precision": "day",
         "value": "2026-04-22"
       },
       "document_type": "merchant_monetary_receipt",
@@ -70534,6 +70665,27 @@
       "source_id": "src-92da1acd0f8f40fdbfaef8238f169457",
       "vendor": "CNCKitchen USA",
       "verified_at": "2026-10-13"
+    },
+    {
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-18"
+      },
+      "document_type": "merchant_refund_receipt",
+      "invoice_reference": "HYODLCRX-0083",
+      "merchant_event_date": {
+        "precision": "day",
+        "value": "2026-12-18"
+      },
+      "note": "Merchant refund receipt confirms USD 2.81 refunded December 18 against the original USD 200.00 prepaid extra usage invoice; adjusted invoice total USD 197.19. Original purchase and charge remain distinct from issued refund.",
+      "proves": [
+        "refund",
+        "merchant_event_date"
+      ],
+      "reference": "3668-9995",
+      "source_id": "src-933791ecd8e949c68e774474eeca406f",
+      "vendor": "Anthropic",
+      "verified_at": "2026-12-24"
     },
     {
       "document_date": {
@@ -75437,13 +75589,14 @@
           "charges_minor": 6745,
           "currency": "USD",
           "event_ids": [
-            "evt-8f6cb128f2a749d3b1fd086c317649b0"
+            "evt-8f6cb128f2a749d3b1fd086c317649b0",
+            "evt-92a3325ca8bb4596bd79285ac471606a"
           ],
           "evidence_scope": "retrieved_records_only",
           "month": "2026-12",
-          "net_minor": 6745,
+          "net_minor": 6464,
           "noncash_credits_minor": 0,
-          "refunds_minor": 0,
+          "refunds_minor": 281,
           "unknown_amount_ids": [],
           "unresolved_project_share_minor": 0
         }
@@ -75453,9 +75606,9 @@
           "authorizations_minor": 0,
           "charges_minor": 2671952,
           "currency": "USD",
-          "net_minor": 2671952,
-          "noncash_credits_minor": 46,
-          "refunds_minor": 0,
+          "net_minor": 2671671,
+          "noncash_credits_minor": 161,
+          "refunds_minor": 281,
           "unresolved_project_share_minor": 0
         }
       ],
@@ -75473,6 +75626,7 @@
             "evt-1f1a99360a1d4944896f294cbeb2062e",
             "evt-2ed0cb27692c4f4a84b30d10cbeabf3d",
             "evt-3a8544ddbe8a4823b7685b21f54c008c",
+            "evt-3eb4a7ca5ad74e9eaed9812910a33b70",
             "evt-4d9d7f74034846c2920b6108430da533",
             "evt-4f3044872f6347a3b95f8efefe1bae8d",
             "evt-4fd5e400299c4ee6ac80dde60ce9e9fa",
@@ -75502,7 +75656,7 @@
             "evt-efe204a6e93f4a538e1f0a7d9274f382"
           ],
           "net_minor": 563952,
-          "noncash_credits_minor": 46,
+          "noncash_credits_minor": 161,
           "refunds_minor": 0,
           "unknown_amount_ids": [],
           "unresolved_project_share_minor": 0
@@ -76696,6 +76850,7 @@
         "coverage-ba4bf9754c174c37ad1d77933b5a2574",
         "coverage-bb9e6d8e7ee44541935e7b7717d4e077",
         "coverage-bd073659d99f4c38b20c1d9fac3c8155",
+        "coverage-bd73d57e1e924de5ac193171afc07a8e",
         "coverage-bd8d0957451549b2bd2006065f3ef7cb",
         "coverage-bd98b892a644443b90dc95fa80a8e33e",
         "coverage-bd9a0f50bc3348cd994c827672c8bd5a",
@@ -76715,6 +76870,7 @@
         "coverage-dc497fe458424d6e96f59f91a9cd428e",
         "coverage-de8e0cfc0b9c4cc3921494a23e27e4f3",
         "coverage-e361f03c5b404f3f92334c4f92bab5f8",
+        "coverage-e8caa092dddb41b9944873c4df2b11a6",
         "coverage-ebaee3d011604683874baec3633db32d",
         "coverage-ebeb2d7c77e9420197c6d8286df30fbb",
         "coverage-ecfd180d99a4432895b896647bf0a6a4",
@@ -77215,6 +77371,7 @@
       ],
       "order_only_allocation_event_ids": [
         "evt-0a248482126b481c9dc3c58fd1f7b687",
+        "evt-3eb4a7ca5ad74e9eaed9812910a33b70",
         "evt-81bd30c2e599483b94ba3150fdc59781",
         "evt-db226e9820d147058384c3bfe695bab8"
       ],
@@ -77761,6 +77918,7 @@
         "evt-1f1a99360a1d4944896f294cbeb2062e",
         "evt-2ed0cb27692c4f4a84b30d10cbeabf3d",
         "evt-3a8544ddbe8a4823b7685b21f54c008c",
+        "evt-3eb4a7ca5ad74e9eaed9812910a33b70",
         "evt-4d9d7f74034846c2920b6108430da533",
         "evt-4f3044872f6347a3b95f8efefe1bae8d",
         "evt-4fd5e400299c4ee6ac80dde60ce9e9fa",
@@ -78027,6 +78185,7 @@
       "coverage-ba4bf9754c174c37ad1d77933b5a2574: evidence coverage is partial",
       "coverage-bb9e6d8e7ee44541935e7b7717d4e077: evidence coverage is partial",
       "coverage-bd073659d99f4c38b20c1d9fac3c8155: evidence coverage is unknown",
+      "coverage-bd73d57e1e924de5ac193171afc07a8e: evidence coverage is partial",
       "coverage-bd8d0957451549b2bd2006065f3ef7cb: evidence coverage is partial",
       "coverage-bd98b892a644443b90dc95fa80a8e33e: evidence coverage is partial",
       "coverage-bd9a0f50bc3348cd994c827672c8bd5a: evidence coverage is partial",
@@ -78046,6 +78205,7 @@
       "coverage-dc497fe458424d6e96f59f91a9cd428e: evidence coverage is unknown",
       "coverage-de8e0cfc0b9c4cc3921494a23e27e4f3: evidence coverage is partial",
       "coverage-e361f03c5b404f3f92334c4f92bab5f8: evidence coverage is unknown",
+      "coverage-e8caa092dddb41b9944873c4df2b11a6: evidence coverage is partial",
       "coverage-ebaee3d011604683874baec3633db32d: evidence coverage is partial",
       "coverage-ebeb2d7c77e9420197c6d8286df30fbb: evidence coverage is partial",
       "coverage-ecfd180d99a4432895b896647bf0a6a4: evidence coverage is partial",

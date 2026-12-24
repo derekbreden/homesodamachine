@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-24",
   "reporting_period": {
     "start": "2026-01-01",
     "end": "2026-12-31"
@@ -7952,7 +7952,8 @@
       ],
       "allocation_status": "all_project",
       "source_ids": [
-        "src-616fe2e2fc1641c6be41229609bc84e9"
+        "src-616fe2e2fc1641c6be41229609bc84e9",
+        "src-933791ecd8e949c68e774474eeca406f"
       ],
       "stream": "prepaid_top_up",
       "service_period": null,
@@ -16017,7 +16018,8 @@
       "order_date": null,
       "allocation_status": "all_project",
       "source_ids": [
-        "src-616fe2e2fc1641c6be41229609bc84e9"
+        "src-616fe2e2fc1641c6be41229609bc84e9",
+        "src-933791ecd8e949c68e774474eeca406f"
       ]
     },
     "render:EV3NKLCU-0005": {
@@ -17276,7 +17278,8 @@
       "source_ids": [
         "src-d44dbe7f91104476b840805aec9acabb",
         "src-d018cd8750194057b93bf2c5489204a8",
-        "src-c317f3fb91964cf589518d4990c5df55"
+        "src-c317f3fb91964cf589518d4990c5df55",
+        "src-06dd66e036254e48a82aa8ebe1395685"
       ]
     },
     "amazon:112-8158831-6624222": {
@@ -22236,6 +22239,44 @@
         "precision": "day",
         "value": "2026-12-01"
       }
+    },
+    {
+      "event_id": "evt-92a3325ca8bb4596bd79285ac471606a",
+      "vendor": "Anthropic",
+      "event_type": "refund",
+      "confirmation": "confirmed",
+      "event_date": {
+        "precision": "day",
+        "value": "2026-12-18"
+      },
+      "amount_minor": 281,
+      "currency": "USD",
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-933791ecd8e949c68e774474eeca406f"
+      ],
+      "verified_at": "2026-12-24",
+      "order_ids": [
+        "anthropic:HYODLCRX-0083"
+      ],
+      "original_event_id": "evt-94d75a512eb24188963bfdd9adb261f2"
+    },
+    {
+      "event_id": "evt-3eb4a7ca5ad74e9eaed9812910a33b70",
+      "vendor": "Bambu Lab",
+      "event_type": "noncash_credit",
+      "confirmation": "confirmed",
+      "event_date": null,
+      "amount_minor": 115,
+      "currency": "USD",
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-06dd66e036254e48a82aa8ebe1395685"
+      ],
+      "verified_at": "2026-12-24",
+      "order_ids": [
+        "bambu:us805513784591437824"
+      ]
     }
   ],
   "allocations": [
@@ -24277,6 +24318,22 @@
       "purchase_id": "pur-d1d391719c2f4aa891804ec807b115c0",
       "order_id": "render:EV3NKLCU-0008",
       "amount_minor": 6745,
+      "currency": "USD"
+    },
+    {
+      "allocation_id": "alloc-d66a317e3d894eb88b74207dff570157",
+      "event_id": "evt-92a3325ca8bb4596bd79285ac471606a",
+      "purchase_id": "pur-a236fde656864008adebce6e1d38cb4e",
+      "order_id": "anthropic:HYODLCRX-0083",
+      "amount_minor": 281,
+      "currency": "USD"
+    },
+    {
+      "allocation_id": "alloc-98d46cacdd3248afb5d4b03165c8f554",
+      "event_id": "evt-3eb4a7ca5ad74e9eaed9812910a33b70",
+      "purchase_id": null,
+      "order_id": "bambu:us805513784591437824",
+      "amount_minor": 115,
       "currency": "USD"
     }
   ],
@@ -37684,6 +37741,44 @@
       ],
       "verified_at": "2026-12-16",
       "note": "One 150 ft roll of 3M 3340 aluminum foil tape (B091QCSQXK); USD 47.88 order total including USD 3.24 estimated tax. Amazon Order Details shows delivery 2026-12-02. No completed charge inferred."
+    },
+    "src-933791ecd8e949c68e774474eeca406f": {
+      "vendor": "Anthropic",
+      "document_type": "merchant_refund_receipt",
+      "reference": "3668-9995",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-18"
+      },
+      "proves": [
+        "refund",
+        "merchant_event_date"
+      ],
+      "verified_at": "2026-12-24",
+      "invoice_reference": "HYODLCRX-0083",
+      "merchant_event_date": {
+        "precision": "day",
+        "value": "2026-12-18"
+      },
+      "note": "Merchant refund receipt confirms USD 2.81 refunded December 18 against the original USD 200.00 prepaid extra usage invoice; adjusted invoice total USD 197.19. Original purchase and charge remain distinct from issued refund."
+    },
+    "src-06dd66e036254e48a82aa8ebe1395685": {
+      "vendor": "Bambu Lab",
+      "document_type": "merchant_loyalty_credit_notice",
+      "reference": "us805513784591437824",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-23"
+      },
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-23"
+      },
+      "proves": [
+        "noncash_credit"
+      ],
+      "verified_at": "2026-12-24",
+      "note": "Bambu Lab confirms 115 restricted store Credits from this exact order are available (advertised equivalent approximately USD 1.15), valid until 23:59 GMT+8 on December 31, 2027. The notice does not establish separate posting date, redemption, or a completed merchant payment."
     }
   },
   "coverage": [
@@ -40492,6 +40587,46 @@
         "bambu:us806707526379864064"
       ],
       "note": "Scoped to the named Bambu Lab US shipment and matching USPS notification; expected delivery is not actual delivery."
+    },
+    {
+      "coverage_id": "coverage-e8caa092dddb41b9944873c4df2b11a6",
+      "vendor": "Anthropic",
+      "stream": "order-specific prepaid usage refund",
+      "evidence_type": "merchant_refund_receipt",
+      "checked_at": "2026-12-24",
+      "examined_period": {
+        "start": "2026-12-18",
+        "end": "2026-12-18"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-933791ecd8e949c68e774474eeca406f"
+      ],
+      "order_ids": [
+        "anthropic:HYODLCRX-0083"
+      ],
+      "note": "Named refund receipt matched to the original invoice and confirmed project charge. Not full account or refund-history coverage."
+    },
+    {
+      "coverage_id": "coverage-bd73d57e1e924de5ac193171afc07a8e",
+      "vendor": "Bambu Lab",
+      "stream": "order-specific loyalty credit",
+      "evidence_type": "merchant_credit_notice",
+      "checked_at": "2026-12-24",
+      "examined_period": {
+        "start": "2026-12-23",
+        "end": "2026-12-23"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-06dd66e036254e48a82aa8ebe1395685"
+      ],
+      "order_ids": [
+        "bambu:us805513784591437824"
+      ],
+      "note": "Scoped verification of this named order credit notice. No full credit balance, historical credit origin, or redemption evidence."
     }
   ],
   "gaps": [
