@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-26",
   "reporting_period": {
     "start": "2026-01-01",
     "end": "2026-12-31"
@@ -10184,7 +10184,15 @@
       ],
       "allocation_status": "all_project",
       "source_ids": [
-        "src-24f43447cedb4e5a813e04d473be20dc"
+        "src-24f43447cedb4e5a813e04d473be20dc",
+        "src-aa4743cb019047878f06ebea63c518ac",
+        "src-e8a48f0d25ee44619bc9a618d2ffb262"
+      ],
+      "delivery_dates": [
+        {
+          "precision": "day",
+          "value": "2026-11-17"
+        }
       ]
     },
     "pur-3e68e1bb95ea4eee80c22dc466261cb4": {
@@ -17032,7 +17040,9 @@
       },
       "allocation_status": "all_project",
       "source_ids": [
-        "src-24f43447cedb4e5a813e04d473be20dc"
+        "src-24f43447cedb4e5a813e04d473be20dc",
+        "src-aa4743cb019047878f06ebea63c518ac",
+        "src-e8a48f0d25ee44619bc9a618d2ffb262"
       ]
     },
     "amazon:112-9294493-8073803": {
@@ -21737,15 +21747,19 @@
       "event_id": "evt-4fd5e400299c4ee6ac80dde60ce9e9fa",
       "vendor": "Amazon",
       "event_type": "charge",
-      "confirmation": "expected",
-      "event_date": null,
+      "confirmation": "confirmed",
+      "event_date": {
+        "precision": "day",
+        "value": "2026-11-16"
+      },
       "amount_minor": 943,
       "currency": "USD",
       "allocation_status": "all_project",
       "source_ids": [
-        "src-24f43447cedb4e5a813e04d473be20dc"
+        "src-24f43447cedb4e5a813e04d473be20dc",
+        "src-e8a48f0d25ee44619bc9a618d2ffb262"
       ],
-      "verified_at": "2026-11-15",
+      "verified_at": "2026-12-26",
       "order_ids": [
         "amazon:112-7519255-8741021"
       ]
@@ -37779,6 +37793,38 @@
       ],
       "verified_at": "2026-12-24",
       "note": "Bambu Lab confirms 115 restricted store Credits from this exact order are available (advertised equivalent approximately USD 1.15), valid until 23:59 GMT+8 on December 31, 2027. The notice does not establish separate posting date, redemption, or a completed merchant payment."
+    },
+    "src-aa4743cb019047878f06ebea63c518ac": {
+      "vendor": "Amazon",
+      "document_type": "merchant_order_page",
+      "reference": "112-7519255-8741021",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-11-15"
+      },
+      "proves": [
+        "price",
+        "order_date",
+        "delivery"
+      ],
+      "verified_at": "2026-12-26",
+      "note": "Amazon Order Details shows the named Spurtar feeler gauge delivered November 17, 2026; one set at USD 8.79 plus USD 0.64 estimated tax, no shipping, order total USD 9.43."
+    },
+    "src-e8a48f0d25ee44619bc9a618d2ffb262": {
+      "vendor": "Amazon",
+      "document_type": "completed_merchant_transaction",
+      "reference": "112-7519255-8741021",
+      "document_date": null,
+      "proves": [
+        "charge",
+        "merchant_event_date"
+      ],
+      "verified_at": "2026-12-26",
+      "note": "Order-scoped Transactions lists a Completed charge of USD 9.43 on November 16, 2026. No bank posting or funding ownership is established.",
+      "merchant_event_date": {
+        "precision": "day",
+        "value": "2026-11-16"
+      }
     }
   },
   "coverage": [
@@ -40627,6 +40673,27 @@
         "bambu:us805513784591437824"
       ],
       "note": "Scoped verification of this named order credit notice. No full credit balance, historical credit origin, or redemption evidence."
+    },
+    {
+      "coverage_id": "coverage-19091350a88a43538e1f80f80776e3b1",
+      "vendor": "Amazon",
+      "stream": "named feeler gauge order and order-scoped Transactions",
+      "evidence_type": "fulfillment_and_merchant_transactions",
+      "checked_at": "2026-12-26",
+      "examined_period": {
+        "start": "2026-11-15",
+        "end": "2026-11-17"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-aa4743cb019047878f06ebea63c518ac",
+        "src-e8a48f0d25ee44619bc9a618d2ffb262"
+      ],
+      "order_ids": [
+        "amazon:112-7519255-8741021"
+      ],
+      "note": "Exact named order only: delivered November 17 and completed charge November 16. Order Summary still labels tax estimated; no separate final invoice examined."
     }
   ],
   "gaps": [
@@ -41107,11 +41174,14 @@
         "evt-4fd5e400299c4ee6ac80dde60ce9e9fa"
       ],
       "source_ids": [
-        "src-24f43447cedb4e5a813e04d473be20dc"
+        "src-24f43447cedb4e5a813e04d473be20dc",
+        "src-aa4743cb019047878f06ebea63c518ac",
+        "src-e8a48f0d25ee44619bc9a618d2ffb262"
       ],
-      "missing_fact": "Delivery, completed merchant payment and final tax remain unconfirmed.",
+      "missing_fact": "Final tax remains unconfirmed; the completed charge matches the estimated order total.",
       "sources_checked": [
-        "Signed-in Amazon order history page, checked November 15, 2026"
+        "Signed-in Amazon order history page, checked November 15, 2026",
+        "Amazon Order Details and order-scoped Transactions, checked December 26, 2026"
       ]
     },
     {

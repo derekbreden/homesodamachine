@@ -2057,7 +2057,7 @@
       "purchase_id": "pur-e09e5d28db894792aef087da03caea51"
     }
   ],
-  "as_of": "2026-12-24",
+  "as_of": "2026-12-26",
   "coverage": [
     {
       "checked_at": "2026-10-04",
@@ -2166,6 +2166,27 @@
       ],
       "stream": "check valve, stem fitting and 4 mm tubing order",
       "vendor": "Fresh Water Systems"
+    },
+    {
+      "checked_at": "2026-12-26",
+      "complete_period": null,
+      "coverage": "partial",
+      "coverage_id": "coverage-19091350a88a43538e1f80f80776e3b1",
+      "evidence_type": "fulfillment_and_merchant_transactions",
+      "examined_period": {
+        "end": "2026-11-17",
+        "start": "2026-11-15"
+      },
+      "note": "Exact named order only: delivered November 17 and completed charge November 16. Order Summary still labels tax estimated; no separate final invoice examined.",
+      "order_ids": [
+        "amazon:112-7519255-8741021"
+      ],
+      "source_ids": [
+        "src-aa4743cb019047878f06ebea63c518ac",
+        "src-e8a48f0d25ee44619bc9a618d2ffb262"
+      ],
+      "stream": "named feeler gauge order and order-scoped Transactions",
+      "vendor": "Amazon"
     },
     {
       "checked_at": "2026-10-04",
@@ -6617,9 +6638,12 @@
       ],
       "allocation_status": "all_project",
       "amount_minor": 943,
-      "confirmation": "expected",
+      "confirmation": "confirmed",
       "currency": "USD",
-      "event_date": null,
+      "event_date": {
+        "precision": "day",
+        "value": "2026-11-16"
+      },
       "event_id": "evt-4fd5e400299c4ee6ac80dde60ce9e9fa",
       "event_type": "charge",
       "order_ids": [
@@ -6629,11 +6653,12 @@
         "pur-5caf48bbb5b44f2bbac11f37b1608ead"
       ],
       "source_ids": [
-        "src-24f43447cedb4e5a813e04d473be20dc"
+        "src-24f43447cedb4e5a813e04d473be20dc",
+        "src-e8a48f0d25ee44619bc9a618d2ffb262"
       ],
       "unallocated_to_purchase_minor": 0,
       "vendor": "Amazon",
-      "verified_at": "2026-11-15"
+      "verified_at": "2026-12-26"
     },
     {
       "allocation_ids": [
@@ -11931,7 +11956,7 @@
         "evt-4fd5e400299c4ee6ac80dde60ce9e9fa"
       ],
       "gap_id": "gap-d38f9a772d7a49e1ad42ab7e1d5f13f9",
-      "missing_fact": "Delivery, completed merchant payment and final tax remain unconfirmed.",
+      "missing_fact": "Final tax remains unconfirmed; the completed charge matches the estimated order total.",
       "order_ids": [
         "amazon:112-7519255-8741021"
       ],
@@ -11939,10 +11964,13 @@
         "pur-5caf48bbb5b44f2bbac11f37b1608ead"
       ],
       "source_ids": [
-        "src-24f43447cedb4e5a813e04d473be20dc"
+        "src-24f43447cedb4e5a813e04d473be20dc",
+        "src-aa4743cb019047878f06ebea63c518ac",
+        "src-e8a48f0d25ee44619bc9a618d2ffb262"
       ],
       "sources_checked": [
-        "Signed-in Amazon order history page, checked November 15, 2026"
+        "Signed-in Amazon order history page, checked November 15, 2026",
+        "Amazon Order Details and order-scoped Transactions, checked December 26, 2026"
       ]
     },
     {
@@ -12193,7 +12221,7 @@
       ]
     }
   ],
-  "input_fingerprint": "sha256:d3364d75358972e69b7da7634067bc56a5c5cc192baf373af37a0490d4fb877d",
+  "input_fingerprint": "sha256:4c0612dc5dbad9e763cf161b5a7f9bf75777c1de628184449dc560506372a515",
   "orders": [
     {
       "allocation_status": "all_project",
@@ -16017,7 +16045,9 @@
       ],
       "reference": "112-7519255-8741021",
       "source_ids": [
-        "src-24f43447cedb4e5a813e04d473be20dc"
+        "src-24f43447cedb4e5a813e04d473be20dc",
+        "src-aa4743cb019047878f06ebea63c518ac",
+        "src-e8a48f0d25ee44619bc9a618d2ffb262"
       ],
       "vendor": "Amazon"
     },
@@ -35378,15 +35408,24 @@
       "amount_minor": 943,
       "contributes": true,
       "currency": "USD",
-      "delivery_date": null,
-      "description": "Spurtar feeler gauge set, 32 tapered blades, 0.001\"–0.040\" (0.03–1.00 mm), dual-marked SAE and metric — with an end cap dropped into its tube, the thickest blade that enters at the widest spot is the gap the closure fillet bridges, which sets the fillet's size on the weld drawing. Sold by Wittyware, ships from Amazon. $8.79 item + $0.64 tax; no shipping charge",
+      "delivery_date": {
+        "precision": "day",
+        "value": "2026-11-17"
+      },
+      "delivery_dates": [
+        {
+          "precision": "day",
+          "value": "2026-11-17"
+        }
+      ],
+      "description": "Spurtar feeler gauge set, 32 tapered blades, 0.001\"–0.040\" (0.03–1.00 mm), dual-marked SAE and metric — with an end cap dropped into its tube, the thickest blade that enters at the widest spot is the gap the closure fillet bridges, which sets the fillet's size on the weld drawing. Sold by Wittyware, ships from Amazon. $8.79 item + $0.64 estimated tax; no shipping charge",
       "event_ids": [
         "evt-4fd5e400299c4ee6ac80dde60ce9e9fa"
       ],
-      "fulfillment": "ON-ORDER",
+      "fulfillment": "ACQUIRED",
       "invoice_date": null,
       "ledger_purchase_id": "pur-5caf48bbb5b44f2bbac11f37b1608ead",
-      "merchant_charge_allocated_minor": 0,
+      "merchant_charge_allocated_minor": 943,
       "merchant_refund_allocated_minor": 0,
       "order_date": {
         "precision": "day",
@@ -35395,7 +35434,7 @@
       "order_ids": [
         "amazon:112-7519255-8741021"
       ],
-      "payment_evidence": "unknown",
+      "payment_evidence": "merchant_charge",
       "price_basis": "row_total",
       "purchase_id": "pur-5caf48bbb5b44f2bbac11f37b1608ead",
       "purpose": "equipment_tooling",
@@ -35411,7 +35450,9 @@
       "section": "1. Carbonator fabrication",
       "service_period": null,
       "source_ids": [
-        "src-24f43447cedb4e5a813e04d473be20dc"
+        "src-24f43447cedb4e5a813e04d473be20dc",
+        "src-aa4743cb019047878f06ebea63c518ac",
+        "src-e8a48f0d25ee44619bc9a618d2ffb262"
       ],
       "split_charge": false,
       "stream": "purchase",
@@ -71433,6 +71474,23 @@
     {
       "document_date": {
         "precision": "day",
+        "value": "2026-11-15"
+      },
+      "document_type": "merchant_order_page",
+      "note": "Amazon Order Details shows the named Spurtar feeler gauge delivered November 17, 2026; one set at USD 8.79 plus USD 0.64 estimated tax, no shipping, order total USD 9.43.",
+      "proves": [
+        "price",
+        "order_date",
+        "delivery"
+      ],
+      "reference": "112-7519255-8741021",
+      "source_id": "src-aa4743cb019047878f06ebea63c518ac",
+      "vendor": "Amazon",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "document_date": {
+        "precision": "day",
         "value": "2026-10-05"
       },
       "document_type": "order_details",
@@ -73444,6 +73502,23 @@
       "verified_at": "2026-10-13"
     },
     {
+      "document_date": null,
+      "document_type": "completed_merchant_transaction",
+      "merchant_event_date": {
+        "precision": "day",
+        "value": "2026-11-16"
+      },
+      "note": "Order-scoped Transactions lists a Completed charge of USD 9.43 on November 16, 2026. No bank posting or funding ownership is established.",
+      "proves": [
+        "charge",
+        "merchant_event_date"
+      ],
+      "reference": "112-7519255-8741021",
+      "source_id": "src-e8a48f0d25ee44619bc9a618d2ffb262",
+      "vendor": "Amazon",
+      "verified_at": "2026-12-26"
+    },
+    {
       "document_date": {
         "precision": "day",
         "value": "2026-10-23"
@@ -74415,7 +74490,7 @@
       "basis": "Current procurement status, independently of payment evidence.",
       "by_status": [
         {
-          "amount_minor": 5189983,
+          "amount_minor": 5190926,
           "currency": "USD",
           "fulfillment": "ACQUIRED",
           "purchase_ids": [
@@ -74680,6 +74755,7 @@
             "pur-5c066280c9c7489f8f90b851374b4995",
             "pur-5c49121cf5a14ebdb16ac543b00ecda5",
             "pur-5c9e7bde067a467f9b807859279d1fa8",
+            "pur-5caf48bbb5b44f2bbac11f37b1608ead",
             "pur-5cc9903a311f466796a8f5afbb32c1de",
             "pur-5ceb76c50ae54fffba3b019d5d0f792a",
             "pur-5da1ea9540d44a8897b0c2774fe1ff35",
@@ -75200,13 +75276,12 @@
           "unknown_amount_ids": []
         },
         {
-          "amount_minor": 9831,
+          "amount_minor": 8888,
           "currency": "USD",
           "fulfillment": "ON-ORDER",
           "purchase_ids": [
             "pur-102a420aa468471e96598b29a19cf4e6",
-            "pur-4eaf76e6557740d7b0e85e0be8664f71",
-            "pur-5caf48bbb5b44f2bbac11f37b1608ead"
+            "pur-4eaf76e6557740d7b0e85e0be8664f71"
           ],
           "unknown_amount_ids": []
         },
@@ -75225,7 +75300,6 @@
       "outstanding_purchase_ids": [
         "pur-102a420aa468471e96598b29a19cf4e6",
         "pur-4eaf76e6557740d7b0e85e0be8664f71",
-        "pur-5caf48bbb5b44f2bbac11f37b1608ead",
         "pur-b6c01a5b012340fc888139c1070dc054",
         "pur-c887374045604177851c4a81cc779f0e"
       ],
@@ -75240,7 +75314,6 @@
         "evt-2ed0cb27692c4f4a84b30d10cbeabf3d",
         "evt-3a8544ddbe8a4823b7685b21f54c008c",
         "evt-4d9d7f74034846c2920b6108430da533",
-        "evt-4fd5e400299c4ee6ac80dde60ce9e9fa",
         "evt-5855ab6b917c4163aa3ef12f1b1d8d75",
         "evt-5fddb80e882c4533bf9042d5a74088cc",
         "evt-731100d8da264efb889eb0e8a4d330b8",
@@ -75543,7 +75616,7 @@
         },
         {
           "authorizations_minor": 0,
-          "charges_minor": 163846,
+          "charges_minor": 164789,
           "currency": "USD",
           "event_ids": [
             "evt-02fc72e7a30e42619dd2a01f09af0368",
@@ -75557,6 +75630,7 @@
             "evt-44d3b6c0a264492589465271e6914753",
             "evt-465c9bd501794ec5993ab332aa7d8544",
             "evt-46ab695dde87410681a27f2d7fd8a499",
+            "evt-4fd5e400299c4ee6ac80dde60ce9e9fa",
             "evt-51181bad6ecd4fcfb97e622f5e17a5f9",
             "evt-853b7c4e7aed4349bd0591b36b6c34b9",
             "evt-92e67e1783c94f10ac80f6a9895996db",
@@ -75578,7 +75652,7 @@
           ],
           "evidence_scope": "retrieved_records_only",
           "month": "2026-11",
-          "net_minor": 163846,
+          "net_minor": 164789,
           "noncash_credits_minor": 0,
           "refunds_minor": 0,
           "unknown_amount_ids": [],
@@ -75604,9 +75678,9 @@
       "totals": [
         {
           "authorizations_minor": 0,
-          "charges_minor": 2671952,
+          "charges_minor": 2672895,
           "currency": "USD",
-          "net_minor": 2671671,
+          "net_minor": 2672614,
           "noncash_credits_minor": 161,
           "refunds_minor": 281,
           "unresolved_project_share_minor": 0
@@ -75629,7 +75703,6 @@
             "evt-3eb4a7ca5ad74e9eaed9812910a33b70",
             "evt-4d9d7f74034846c2920b6108430da533",
             "evt-4f3044872f6347a3b95f8efefe1bae8d",
-            "evt-4fd5e400299c4ee6ac80dde60ce9e9fa",
             "evt-5855ab6b917c4163aa3ef12f1b1d8d75",
             "evt-5fddb80e882c4533bf9042d5a74088cc",
             "evt-6540e6fba6f049698b43911f57012c6b",
@@ -76691,7 +76764,7 @@
           "legacy_unverified_purchase_minor": 1898308,
           "order_only_charge_allocation_minor": 6561,
           "partial_charge_purchase_minor": 0,
-          "purchases_without_merchant_charge_minor": 2547450,
+          "purchases_without_merchant_charge_minor": 2546507,
           "undated_charge_minor": 563952,
           "undated_refund_minor": 0,
           "undated_unallocated_purchase_minor": 1022020,
@@ -76759,6 +76832,7 @@
         "coverage-14e884ad6ddc4f9a98fefe64c6d6948b",
         "coverage-17d84ca75543489fb09003261546862a",
         "coverage-1878a530d362418e8ecdb144070b9ac9",
+        "coverage-19091350a88a43538e1f80f80776e3b1",
         "coverage-1c8782429890444fbca3fed65fa0243c",
         "coverage-1c9926717ab0406190d964f145af545d",
         "coverage-1e5ff8b479474162add55828fd8b8864",
@@ -77560,7 +77634,6 @@
         "pur-5b5c8cd276b14f3a96bf99861ccfff54",
         "pur-5c49121cf5a14ebdb16ac543b00ecda5",
         "pur-5c9e7bde067a467f9b807859279d1fa8",
-        "pur-5caf48bbb5b44f2bbac11f37b1608ead",
         "pur-5cc9903a311f466796a8f5afbb32c1de",
         "pur-5ceb76c50ae54fffba3b019d5d0f792a",
         "pur-5da1ea9540d44a8897b0c2774fe1ff35",
@@ -77921,7 +77994,6 @@
         "evt-3eb4a7ca5ad74e9eaed9812910a33b70",
         "evt-4d9d7f74034846c2920b6108430da533",
         "evt-4f3044872f6347a3b95f8efefe1bae8d",
-        "evt-4fd5e400299c4ee6ac80dde60ce9e9fa",
         "evt-5855ab6b917c4163aa3ef12f1b1d8d75",
         "evt-5fddb80e882c4533bf9042d5a74088cc",
         "evt-6540e6fba6f049698b43911f57012c6b",
@@ -78094,6 +78166,7 @@
       "coverage-14e884ad6ddc4f9a98fefe64c6d6948b: evidence coverage is partial",
       "coverage-17d84ca75543489fb09003261546862a: evidence coverage is unknown",
       "coverage-1878a530d362418e8ecdb144070b9ac9: evidence coverage is partial",
+      "coverage-19091350a88a43538e1f80f80776e3b1: evidence coverage is partial",
       "coverage-1c8782429890444fbca3fed65fa0243c: evidence coverage is unknown",
       "coverage-1c9926717ab0406190d964f145af545d: evidence coverage is partial",
       "coverage-1e5ff8b479474162add55828fd8b8864: evidence coverage is partial",
