@@ -17332,7 +17332,8 @@
         "src-e5ab9846687843e2b6dd4d6b169ad22a",
         "src-b89748e4c7a54179a0c36b5f5b8b0a0d",
         "src-187f41a3f6034b4caf3dd4db478d448e",
-        "src-4422fc7f7ab34a79b73251f14ff32280"
+        "src-4422fc7f7ab34a79b73251f14ff32280",
+        "src-b038004469ee4e639bee45d670a9c38b"
       ]
     },
     "render:EV3NKLCU-0008": {
@@ -22291,6 +22292,23 @@
       "order_ids": [
         "bambu:us805513784591437824"
       ]
+    },
+    {
+      "event_id": "evt-fc69e17c998048dd82ce4506e42e669a",
+      "vendor": "Bambu Lab",
+      "event_type": "noncash_credit",
+      "confirmation": "confirmed",
+      "event_date": null,
+      "amount_minor": 19,
+      "currency": "USD",
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-b038004469ee4e639bee45d670a9c38b"
+      ],
+      "verified_at": "2026-12-26",
+      "order_ids": [
+        "bambu:us806707526379864064"
+      ]
     }
   ],
   "allocations": [
@@ -24348,6 +24366,14 @@
       "purchase_id": null,
       "order_id": "bambu:us805513784591437824",
       "amount_minor": 115,
+      "currency": "USD"
+    },
+    {
+      "allocation_id": "alloc-53a6eeb714f0481aa4280cb99edf5eef",
+      "event_id": "evt-fc69e17c998048dd82ce4506e42e669a",
+      "purchase_id": null,
+      "order_id": "bambu:us806707526379864064",
+      "amount_minor": 19,
       "currency": "USD"
     }
   ],
@@ -37825,6 +37851,24 @@
         "precision": "day",
         "value": "2026-11-16"
       }
+    },
+    "src-b038004469ee4e639bee45d670a9c38b": {
+      "vendor": "Bambu Lab",
+      "document_type": "merchant_loyalty_credit_notice",
+      "reference": "us806707526379864064",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-26"
+      },
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-26"
+      },
+      "proves": [
+        "noncash_credit"
+      ],
+      "verified_at": "2026-12-26",
+      "note": "Bambu Lab confirms 19 restricted store Credits from this exact order are available (advertised equivalent approximately USD 0.19), valid until 23:59 GMT+8 on December 31, 2027. The notice does not establish separate posting date, redemption, or a completed merchant payment."
     }
   },
   "coverage": [
@@ -40694,6 +40738,26 @@
         "amazon:112-7519255-8741021"
       ],
       "note": "Exact named order only: delivered November 17 and completed charge November 16. Order Summary still labels tax estimated; no separate final invoice examined."
+    },
+    {
+      "coverage_id": "coverage-b1016258a7f8418d9ddc5abff815b8ea",
+      "vendor": "Bambu Lab",
+      "stream": "order-specific loyalty credit",
+      "evidence_type": "merchant_credit_notice",
+      "checked_at": "2026-12-26",
+      "examined_period": {
+        "start": "2026-12-26",
+        "end": "2026-12-26"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-b038004469ee4e639bee45d670a9c38b"
+      ],
+      "order_ids": [
+        "bambu:us806707526379864064"
+      ],
+      "note": "Scoped verification of this named order credit notice. No full historical credit origin, separate posting date, or redemption evidence."
     }
   ],
   "gaps": [

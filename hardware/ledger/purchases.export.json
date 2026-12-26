@@ -793,6 +793,14 @@
       "purchase_id": "pur-d27a2797f45d4698a8f9eaa0438eae41"
     },
     {
+      "allocation_id": "alloc-53a6eeb714f0481aa4280cb99edf5eef",
+      "amount_minor": 19,
+      "currency": "USD",
+      "event_id": "evt-fc69e17c998048dd82ce4506e42e669a",
+      "order_id": "bambu:us806707526379864064",
+      "purchase_id": null
+    },
+    {
       "allocation_id": "alloc-54ff87adfa2c44768a8dd96e4f8a9a5d",
       "amount_minor": 2114,
       "currency": "USD",
@@ -3940,6 +3948,26 @@
       ],
       "stream": "named outstanding project order",
       "vendor": "Lulu"
+    },
+    {
+      "checked_at": "2026-12-26",
+      "complete_period": null,
+      "coverage": "partial",
+      "coverage_id": "coverage-b1016258a7f8418d9ddc5abff815b8ea",
+      "evidence_type": "merchant_credit_notice",
+      "examined_period": {
+        "end": "2026-12-26",
+        "start": "2026-12-26"
+      },
+      "note": "Scoped verification of this named order credit notice. No full historical credit origin, separate posting date, or redemption evidence.",
+      "order_ids": [
+        "bambu:us806707526379864064"
+      ],
+      "source_ids": [
+        "src-b038004469ee4e639bee45d670a9c38b"
+      ],
+      "stream": "order-specific loyalty credit",
+      "vendor": "Bambu Lab"
     },
     {
       "checked_at": "2026-10-07",
@@ -11276,6 +11304,28 @@
     },
     {
       "allocation_ids": [
+        "alloc-53a6eeb714f0481aa4280cb99edf5eef"
+      ],
+      "allocation_status": "all_project",
+      "amount_minor": 19,
+      "confirmation": "confirmed",
+      "currency": "USD",
+      "event_date": null,
+      "event_id": "evt-fc69e17c998048dd82ce4506e42e669a",
+      "event_type": "noncash_credit",
+      "order_ids": [
+        "bambu:us806707526379864064"
+      ],
+      "purchase_ids": [],
+      "source_ids": [
+        "src-b038004469ee4e639bee45d670a9c38b"
+      ],
+      "unallocated_to_purchase_minor": 19,
+      "vendor": "Bambu Lab",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "allocation_ids": [
         "alloc-1cb3920eac9545d692c1e534d4af01f8"
       ],
       "allocation_status": "all_project",
@@ -12221,7 +12271,7 @@
       ]
     }
   ],
-  "input_fingerprint": "sha256:4c0612dc5dbad9e763cf161b5a7f9bf75777c1de628184449dc560506372a515",
+  "input_fingerprint": "sha256:0a2c34471c8daa68baa44925f526f29776b3fdb97be2beb81aee522d53694dd2",
   "orders": [
     {
       "allocation_status": "all_project",
@@ -21177,7 +21227,8 @@
     {
       "allocation_status": "all_project",
       "event_ids": [
-        "evt-aff7783aa43c45159847411ab796e7ad"
+        "evt-aff7783aa43c45159847411ab796e7ad",
+        "evt-fc69e17c998048dd82ce4506e42e669a"
       ],
       "order_date": {
         "precision": "day",
@@ -21191,6 +21242,7 @@
       "source_ids": [
         "src-187f41a3f6034b4caf3dd4db478d448e",
         "src-4422fc7f7ab34a79b73251f14ff32280",
+        "src-b038004469ee4e639bee45d670a9c38b",
         "src-b89748e4c7a54179a0c36b5f5b8b0a0d",
         "src-d4389fb1a35749558bd53b8dd9aef3f6",
         "src-e5ab9846687843e2b6dd4d6b169ad22a"
@@ -71640,6 +71692,25 @@
     {
       "document_date": {
         "precision": "day",
+        "value": "2026-12-26"
+      },
+      "document_type": "merchant_loyalty_credit_notice",
+      "note": "Bambu Lab confirms 19 restricted store Credits from this exact order are available (advertised equivalent approximately USD 0.19), valid until 23:59 GMT+8 on December 31, 2027. The notice does not establish separate posting date, redemption, or a completed merchant payment.",
+      "notification_date": {
+        "precision": "day",
+        "value": "2026-12-26"
+      },
+      "proves": [
+        "noncash_credit"
+      ],
+      "reference": "us806707526379864064",
+      "source_id": "src-b038004469ee4e639bee45d670a9c38b",
+      "vendor": "Bambu Lab",
+      "verified_at": "2026-12-26"
+    },
+    {
+      "document_date": {
+        "precision": "day",
         "value": "2026-11-15"
       },
       "document_type": "paid_invoice",
@@ -75681,7 +75752,7 @@
           "charges_minor": 2672895,
           "currency": "USD",
           "net_minor": 2672614,
-          "noncash_credits_minor": 161,
+          "noncash_credits_minor": 180,
           "refunds_minor": 281,
           "unresolved_project_share_minor": 0
         }
@@ -75726,10 +75797,11 @@
             "evt-aff7783aa43c45159847411ab796e7ad",
             "evt-c73bf4b9bbe14a74b8b42e94dabd00aa",
             "evt-dd0206f40969457c9efecbf842c1cdac",
-            "evt-efe204a6e93f4a538e1f0a7d9274f382"
+            "evt-efe204a6e93f4a538e1f0a7d9274f382",
+            "evt-fc69e17c998048dd82ce4506e42e669a"
           ],
           "net_minor": 563952,
-          "noncash_credits_minor": 161,
+          "noncash_credits_minor": 180,
           "refunds_minor": 0,
           "unknown_amount_ids": [],
           "unresolved_project_share_minor": 0
@@ -76912,6 +76984,7 @@
         "coverage-ac00b0893b3d4b808e645d57f024fe3b",
         "coverage-ac29a3ee87b742d2b8bd7ee14edcae46",
         "coverage-acea061ce3204d5f89dca212d3c84ba8",
+        "coverage-b1016258a7f8418d9ddc5abff815b8ea",
         "coverage-b136418b081343e5b6fa252ee1b86a7c",
         "coverage-b28dd40cfbc54c6e8dabf576eab8eb6a",
         "coverage-b315012d5a28447bb3ce18fede75ae7f",
@@ -77447,7 +77520,8 @@
         "evt-0a248482126b481c9dc3c58fd1f7b687",
         "evt-3eb4a7ca5ad74e9eaed9812910a33b70",
         "evt-81bd30c2e599483b94ba3150fdc59781",
-        "evt-db226e9820d147058384c3bfe695bab8"
+        "evt-db226e9820d147058384c3bfe695bab8",
+        "evt-fc69e17c998048dd82ce4506e42e669a"
       ],
       "partial_merchant_charge_purchase_ids": [],
       "purchases_without_merchant_charge": [
@@ -78017,7 +78091,8 @@
         "evt-aff7783aa43c45159847411ab796e7ad",
         "evt-c73bf4b9bbe14a74b8b42e94dabd00aa",
         "evt-dd0206f40969457c9efecbf842c1cdac",
-        "evt-efe204a6e93f4a538e1f0a7d9274f382"
+        "evt-efe204a6e93f4a538e1f0a7d9274f382",
+        "evt-fc69e17c998048dd82ce4506e42e669a"
       ],
       "undated_unallocated_purchase_ids": [
         "pur-039f49fc6eef49008dd6a93defa86b27",
@@ -78246,6 +78321,7 @@
       "coverage-ac00b0893b3d4b808e645d57f024fe3b: evidence coverage is partial",
       "coverage-ac29a3ee87b742d2b8bd7ee14edcae46: evidence coverage is partial",
       "coverage-acea061ce3204d5f89dca212d3c84ba8: evidence coverage is partial",
+      "coverage-b1016258a7f8418d9ddc5abff815b8ea: evidence coverage is partial",
       "coverage-b136418b081343e5b6fa252ee1b86a7c: evidence coverage is partial",
       "coverage-b28dd40cfbc54c6e8dabf576eab8eb6a: evidence coverage is partial",
       "coverage-b315012d5a28447bb3ce18fede75ae7f: evidence coverage is partial",
