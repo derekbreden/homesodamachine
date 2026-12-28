@@ -538,7 +538,7 @@ DigiKey salesorder **101910359**, web order **377210254**: the 2026-09-29 confir
 | <!--purchase:pur-7a2c9d6f4b8e4d1a3f6c0b2d4e5f7a96--> SVLING M5 × 0.8 × 100 mm socket-head cap screws, 20 pc, 12.9 alloy steel, black — seam rods. $7.70 + $0.56 tax | [B0GHNNYVDH](https://www.amazon.com/dp/B0GHNNYVDH) | 1 pk (20) | $8.26 | 112-8643704-3927458 | 2026-10-25 | 2026-10-26 | ACQUIRED |
 | <!--purchase:pur-f72407db7ffa450695c514cf2f38539b--> SVLING M5 × 0.8 × 100 mm socket-head cap screws, 20 pc, 12.9 alloy steel, black — seam rods; $8.55 item + $0.62 tax, shipping offset by credit | [B0GHNNYVDH](https://www.amazon.com/dp/B0GHNNYVDH) | 1 pk (20) | $9.17 | 112-3519445-7276244 | 2026-11-09 | 2026-11-10 | ACQUIRED |
 | <!--purchase:pur-e6ed1077c0d343a98f43eff9a558103a--> SVLING M5 × 0.8 × 100 mm socket-head cap screws, 20 pc, 304 stainless steel (18-8), full thread, with hex key — cold-core closures and enclosure Y-seam rods (`HSM-0359`). Sold by Svling Fastener; 2 packs @ $8.55 ($17.10) + $1.24 estimated tax, free shipping; estimated delivery Wednesday, 2026-12-02. | [B0GHN4VRPH](https://www.amazon.com/dp/B0GHN4VRPH) | 2 pk (40) | $18.34 | 112-3102840-5627456 | 2026-11-28 | — | ACQUIRED |
-| <!--purchase:pur-102a420aa468471e96598b29a19cf4e6--> SVLING M5 × 0.8 × 100 mm socket-head cap screws, 20 pc, 304 stainless steel (18-8), full thread, with hex key — second order for cold-core closures and enclosure Y-seam rods (`HSM-0359`). Sold by Svling Fastener; 2 packs @ $8.55 ($17.10) + $1.24 estimated tax, free shipping; estimated delivery Thursday, 2026-12-03. | [B0GHN4VRPH](https://www.amazon.com/dp/B0GHN4VRPH) | 2 pk (40) | $18.34 | 112-8407113-9386631 | 2026-11-29 | — | ON-ORDER |
+| <!--purchase:pur-102a420aa468471e96598b29a19cf4e6--> SVLING M5 × 0.8 × 100 mm socket-head cap screws, 20 pc, 304 stainless steel (18-8), full thread, with hex key — second order for cold-core closures and enclosure Y-seam rods (`HSM-0359`). Sold by Svling Fastener; 2 packs @ $8.55 ($17.10) + $1.24 estimated tax, free shipping; Amazon reports delivery on December 2, 2026, and a completed $18.34 merchant charge on December 2. | [B0GHN4VRPH](https://www.amazon.com/dp/B0GHN4VRPH) | 2 pk (40) | $18.34 | 112-8407113-9386631 | 2026-11-29 | 2026-12-02 | ACQUIRED |
 | <!--purchase:pur-6b2a8bfdb28140f9b07113a2d70f70e6--> BNUOK M3 × 60 mm Hex Socket Head Cap Screws, 60 pc, 12.9 alloy steel, black oxide, full thread — the pump clamp's two, and the whole of what fastens either pump: each drops through the clamp crown's counterbore, runs the filled field and the bracket-height gap under it, and takes the full-length ruthex in the lower cradle's centre lane. Head Ø5.5 × 3, 2.5 mm hex, the same BNUOK black-oxide family as the M3×8/10/25 | [B0DJQHNL3H](https://www.amazon.com/dp/B0DJQHNL3H) | 1 pk (60) | $10.18 | 112-5107616-8144245 | 2026-09-18 | 2026-09-19 | ACQUIRED |
 | <!--purchase:pur-eb29d9d132f94e3492692ca28f52e8bd--> BNUOK M3 × 20 mm Hex Socket Head Cap Screws, 60 pc, 12.9 alloy steel, black oxide, full thread — the water pump's four mounting screws, one through the slot in each G Ganen rubber foot, through the top cap lid, into a deck-mount column's ruthex. Same family and same 2.5 mm hex as the rest of the box's M3 | [B0DJR2Q5LP](https://www.amazon.com/dp/B0DJR2Q5LP) | 1 pk (60) | $8.14 | 112-0416491-0117835 | 2026-09-18 | 2026-09-20 | ACQUIRED |
 | <!--purchase:pur-52ab7650d37f439e9edf9276dbf8f96d--> binifiMux M3 flat washers, Ø12 mm OD × 1.0 mm, 100 pc, 304 stainless steel — general stock, with no role in the current build: the water pump's screws take the Ø9 × 0.8 below | [B0DDTRPSPH](https://www.amazon.com/dp/B0DDTRPSPH) | 1 pk (100) | $6.42 | 112-2270140-6656239 | 2026-09-18 | 2026-09-19 | ACQUIRED |
@@ -890,10 +890,10 @@ Printed copies of the [install guide](/hardware/install-guide/README.md). Lulu o
 
 | Status | $ |
 |---|---|
-| Acquired hardware valuation — includes replaced/returned originals | [$44,865.52](LEDGER_ACQUIRED_HW) |
+| Acquired hardware valuation — includes replaced/returned originals | [$44,883.86](LEDGER_ACQUIRED_HW) |
 | Engineering services (§18) | [$7,120.94](LEDGER_LABOR) |
-| Acquired procurement valuation (combined) | [$51,986.46](LEDGER_ACQUIRED_COMBINED) |
-| ON-ORDER | [$88.88](LEDGER_ON_ORDER) |
+| Acquired procurement valuation (combined) | [$52,004.80](LEDGER_ACQUIRED_COMBINED) |
+| ON-ORDER | [$70.54](LEDGER_ON_ORDER) |
 | MISSING — not in hand | [$53.07](LEDGER_MISSING) |
 | LIKELY-TO-BUY | $0.00 |
 | **Recorded procurement valuation — includes commitments** | [$52,128.41](LEDGER_GRAND_TOTAL) |
@@ -910,9 +910,9 @@ Merchant-evidenced payments (project shares; includes the undated bucket):
 
 | Event basis | USD |
 |---|---|
-| Completed charges | [$26,728.95](LEDGER_MERCHANT_CHARGES) |
+| Completed charges | [$26,747.29](LEDGER_MERCHANT_CHARGES) |
 | Issued monetary refunds | [$2.81](LEDGER_MERCHANT_REFUNDS) |
-| Charges less monetary refunds | [$26,726.14](LEDGER_MERCHANT_NET) |
+| Charges less monetary refunds | [$26,744.48](LEDGER_MERCHANT_NET) |
 
 The retrieved records have partial vendor coverage. An empty month or refund total is not evidence of account-wide zero activity. Authorizations, pending charges and noncash credit do not enter this view.
 
@@ -930,7 +930,7 @@ Acquired hardware valuation by section (includes replaced/returned originals):
 | 8 | Electronics — controllers | [$2,171.93](LEDGER_SEC8) |
 | 9 | Electronics — I/O, drivers, sensors, power | [$2,584.06](LEDGER_SEC9) |
 | 10 | User interface | [$164.11](LEDGER_SEC10) |
-| 11 | Enclosure hardware | [$481.12](LEDGER_SEC11) |
+| 11 | Enclosure hardware | [$499.46](LEDGER_SEC11) |
 | 12 | Shop / bench infrastructure | [$3,288.29](LEDGER_SEC12) |
 | 13 | Printing consumables | [$4,515.22](LEDGER_SEC13) |
 | 14 | Soldering + small-signal tools | [$870.72](LEDGER_SEC14) |

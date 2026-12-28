@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-26",
+  "as_of": "2026-12-28",
   "reporting_period": {
     "start": "2026-01-01",
     "end": "2026-12-31"
@@ -10467,7 +10467,15 @@
       "allocation_status": "all_project",
       "source_ids": [
         "src-58cbb59903954b19a978a8cccf0f3e38",
-        "src-8cad966d8f6a4f14bc2067b956d73d3e"
+        "src-8cad966d8f6a4f14bc2067b956d73d3e",
+        "src-9e12f4238ad148c89cbb2350f89c3d1d",
+        "src-e2dfecc6cfbf4805a3c8ded76c51c261"
+      ],
+      "delivery_dates": [
+        {
+          "precision": "day",
+          "value": "2026-12-02"
+        }
       ]
     },
     "pur-b9bafafdb5144a699d5736dc3fa62751": {
@@ -17233,7 +17241,9 @@
       "allocation_status": "all_project",
       "source_ids": [
         "src-58cbb59903954b19a978a8cccf0f3e38",
-        "src-8cad966d8f6a4f14bc2067b956d73d3e"
+        "src-8cad966d8f6a4f14bc2067b956d73d3e",
+        "src-9e12f4238ad148c89cbb2350f89c3d1d",
+        "src-e2dfecc6cfbf4805a3c8ded76c51c261"
       ]
     },
     "amazon:112-5903113-6652247": {
@@ -22084,15 +22094,19 @@
       "event_id": "evt-11f95f0b0d154498a978baaa455c5060",
       "vendor": "Amazon",
       "event_type": "charge",
-      "confirmation": "expected",
-      "event_date": null,
+      "confirmation": "confirmed",
+      "event_date": {
+        "precision": "day",
+        "value": "2026-12-02"
+      },
       "amount_minor": 1834,
       "currency": "USD",
       "allocation_status": "all_project",
       "source_ids": [
-        "src-58cbb59903954b19a978a8cccf0f3e38"
+        "src-58cbb59903954b19a978a8cccf0f3e38",
+        "src-e2dfecc6cfbf4805a3c8ded76c51c261"
       ],
-      "verified_at": "2026-11-29",
+      "verified_at": "2026-12-28",
       "order_ids": [
         "amazon:112-8407113-9386631"
       ]
@@ -37869,6 +37883,38 @@
       ],
       "verified_at": "2026-12-26",
       "note": "Bambu Lab confirms 19 restricted store Credits from this exact order are available (advertised equivalent approximately USD 0.19), valid until 23:59 GMT+8 on December 31, 2027. The notice does not establish separate posting date, redemption, or a completed merchant payment."
+    },
+    "src-9e12f4238ad148c89cbb2350f89c3d1d": {
+      "vendor": "Amazon",
+      "document_type": "merchant_order_page",
+      "reference": "112-8407113-9386631",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "proves": [
+        "price",
+        "order_date",
+        "delivery"
+      ],
+      "verified_at": "2026-12-28",
+      "note": "Amazon Order Details shows two packs of SVLING M5-0.8 x 100mm 304 stainless steel socket-head cap screws (40 screws total) delivered December 2, 2026; USD 17.10 merchandise, USD 1.24 estimated tax, no shipping, order total USD 18.34."
+    },
+    "src-e2dfecc6cfbf4805a3c8ded76c51c261": {
+      "vendor": "Amazon",
+      "document_type": "completed_merchant_transaction",
+      "reference": "112-8407113-9386631",
+      "document_date": null,
+      "proves": [
+        "charge",
+        "merchant_event_date"
+      ],
+      "verified_at": "2026-12-28",
+      "note": "Order-scoped Transactions lists Completed charge of USD 18.34 on December 2, 2026. No bank posting or funding ownership is established.",
+      "merchant_event_date": {
+        "precision": "day",
+        "value": "2026-12-02"
+      }
     }
   },
   "coverage": [
@@ -40758,6 +40804,27 @@
         "bambu:us806707526379864064"
       ],
       "note": "Scoped verification of this named order credit notice. No full historical credit origin, separate posting date, or redemption evidence."
+    },
+    {
+      "coverage_id": "coverage-61f8321bc5674ee39097cb4fa5c6b2f8",
+      "vendor": "Amazon",
+      "stream": "named cold-core closure screw order and order-scoped Transactions",
+      "evidence_type": "fulfillment_and_merchant_transactions",
+      "checked_at": "2026-12-28",
+      "examined_period": {
+        "start": "2026-11-29",
+        "end": "2026-12-02"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-9e12f4238ad148c89cbb2350f89c3d1d",
+        "src-e2dfecc6cfbf4805a3c8ded76c51c261"
+      ],
+      "order_ids": [
+        "amazon:112-8407113-9386631"
+      ],
+      "note": "Exact named order only: delivered December 2 and completed charge December 2. Order Summary still labels tax estimated; no separate final invoice examined."
     }
   ],
   "gaps": [
@@ -41402,12 +41469,15 @@
       ],
       "source_ids": [
         "src-58cbb59903954b19a978a8cccf0f3e38",
-        "src-8cad966d8f6a4f14bc2067b956d73d3e"
+        "src-8cad966d8f6a4f14bc2067b956d73d3e",
+        "src-9e12f4238ad148c89cbb2350f89c3d1d",
+        "src-e2dfecc6cfbf4805a3c8ded76c51c261"
       ],
-      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-11-29 with no merchant transactions posted yet.",
+      "missing_fact": "Final tax remains unconfirmed; the completed charge matches the estimated order total.",
       "sources_checked": [
         "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-11-29",
-        "Amazon order confirmation email received 2026-11-29"
+        "Amazon order confirmation email received 2026-11-29",
+        "Amazon Order Details and order-scoped Transactions, checked December 28, 2026"
       ]
     },
     {

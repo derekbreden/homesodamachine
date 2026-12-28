@@ -2065,7 +2065,7 @@
       "purchase_id": "pur-e09e5d28db894792aef087da03caea51"
     }
   ],
-  "as_of": "2026-12-26",
+  "as_of": "2026-12-28",
   "coverage": [
     {
       "checked_at": "2026-10-04",
@@ -3022,6 +3022,27 @@
       ],
       "stream": "carbonator-port male elbow order",
       "vendor": "Fresh Water Systems"
+    },
+    {
+      "checked_at": "2026-12-28",
+      "complete_period": null,
+      "coverage": "partial",
+      "coverage_id": "coverage-61f8321bc5674ee39097cb4fa5c6b2f8",
+      "evidence_type": "fulfillment_and_merchant_transactions",
+      "examined_period": {
+        "end": "2026-12-02",
+        "start": "2026-11-29"
+      },
+      "note": "Exact named order only: delivered December 2 and completed charge December 2. Order Summary still labels tax estimated; no separate final invoice examined.",
+      "order_ids": [
+        "amazon:112-8407113-9386631"
+      ],
+      "source_ids": [
+        "src-9e12f4238ad148c89cbb2350f89c3d1d",
+        "src-e2dfecc6cfbf4805a3c8ded76c51c261"
+      ],
+      "stream": "named cold-core closure screw order and order-scoped Transactions",
+      "vendor": "Amazon"
     },
     {
       "checked_at": "2026-10-04",
@@ -5303,9 +5324,12 @@
       ],
       "allocation_status": "all_project",
       "amount_minor": 1834,
-      "confirmation": "expected",
+      "confirmation": "confirmed",
       "currency": "USD",
-      "event_date": null,
+      "event_date": {
+        "precision": "day",
+        "value": "2026-12-02"
+      },
       "event_id": "evt-11f95f0b0d154498a978baaa455c5060",
       "event_type": "charge",
       "order_ids": [
@@ -5315,11 +5339,12 @@
         "pur-102a420aa468471e96598b29a19cf4e6"
       ],
       "source_ids": [
-        "src-58cbb59903954b19a978a8cccf0f3e38"
+        "src-58cbb59903954b19a978a8cccf0f3e38",
+        "src-e2dfecc6cfbf4805a3c8ded76c51c261"
       ],
       "unallocated_to_purchase_minor": 0,
       "vendor": "Amazon",
-      "verified_at": "2026-11-29"
+      "verified_at": "2026-12-28"
     },
     {
       "allocation_ids": [
@@ -11884,7 +11909,7 @@
         "evt-11f95f0b0d154498a978baaa455c5060"
       ],
       "gap_id": "gap-b4045a1b95904a7b863b121e48bd2e2d",
-      "missing_fact": "Shipment, delivery date, final tax, and completed merchant charge/date remain pending; order placed 2026-11-29 with no merchant transactions posted yet.",
+      "missing_fact": "Final tax remains unconfirmed; the completed charge matches the estimated order total.",
       "order_ids": [
         "amazon:112-8407113-9386631"
       ],
@@ -11893,11 +11918,14 @@
       ],
       "source_ids": [
         "src-58cbb59903954b19a978a8cccf0f3e38",
-        "src-8cad966d8f6a4f14bc2067b956d73d3e"
+        "src-8cad966d8f6a4f14bc2067b956d73d3e",
+        "src-9e12f4238ad148c89cbb2350f89c3d1d",
+        "src-e2dfecc6cfbf4805a3c8ded76c51c261"
       ],
       "sources_checked": [
         "Signed-in Amazon Order Details, printable summary, and order-scoped Your Payments transactions checked 2026-11-29",
-        "Amazon order confirmation email received 2026-11-29"
+        "Amazon order confirmation email received 2026-11-29",
+        "Amazon Order Details and order-scoped Transactions, checked December 28, 2026"
       ]
     },
     {
@@ -12271,7 +12299,7 @@
       ]
     }
   ],
-  "input_fingerprint": "sha256:0a2c34471c8daa68baa44925f526f29776b3fdb97be2beb81aee522d53694dd2",
+  "input_fingerprint": "sha256:c44ed69cec805b1ab507e706b0d4712008f72aeed93b16106a3217c0be57821f",
   "orders": [
     {
       "allocation_status": "all_project",
@@ -16577,7 +16605,9 @@
       "reference": "112-8407113-9386631",
       "source_ids": [
         "src-58cbb59903954b19a978a8cccf0f3e38",
-        "src-8cad966d8f6a4f14bc2067b956d73d3e"
+        "src-8cad966d8f6a4f14bc2067b956d73d3e",
+        "src-9e12f4238ad148c89cbb2350f89c3d1d",
+        "src-e2dfecc6cfbf4805a3c8ded76c51c261"
       ],
       "vendor": "Amazon"
     },
@@ -24738,15 +24768,24 @@
       "amount_minor": 1834,
       "contributes": true,
       "currency": "USD",
-      "delivery_date": null,
-      "description": "SVLING M5 × 0.8 × 100 mm socket-head cap screws, 20 pc, 304 stainless steel (18-8), full thread, with hex key — second order for cold-core closures and enclosure Y-seam rods (HSM-0359). Sold by Svling Fastener; 2 packs @ $8.55 ($17.10) + $1.24 estimated tax, free shipping; estimated delivery Thursday, 2026-12-03.",
+      "delivery_date": {
+        "precision": "day",
+        "value": "2026-12-02"
+      },
+      "delivery_dates": [
+        {
+          "precision": "day",
+          "value": "2026-12-02"
+        }
+      ],
+      "description": "SVLING M5 × 0.8 × 100 mm socket-head cap screws, 20 pc, 304 stainless steel (18-8), full thread, with hex key — second order for cold-core closures and enclosure Y-seam rods (HSM-0359). Sold by Svling Fastener; 2 packs @ $8.55 ($17.10) + $1.24 estimated tax, free shipping; Amazon reports delivery on December 2, 2026, and a completed $18.34 merchant charge on December 2.",
       "event_ids": [
         "evt-11f95f0b0d154498a978baaa455c5060"
       ],
-      "fulfillment": "ON-ORDER",
+      "fulfillment": "ACQUIRED",
       "invoice_date": null,
       "ledger_purchase_id": "pur-102a420aa468471e96598b29a19cf4e6",
-      "merchant_charge_allocated_minor": 0,
+      "merchant_charge_allocated_minor": 1834,
       "merchant_refund_allocated_minor": 0,
       "order_date": {
         "precision": "day",
@@ -24755,7 +24794,7 @@
       "order_ids": [
         "amazon:112-8407113-9386631"
       ],
-      "payment_evidence": "unknown",
+      "payment_evidence": "merchant_charge",
       "price_basis": "row_total",
       "purchase_id": "pur-102a420aa468471e96598b29a19cf4e6",
       "purpose": "components",
@@ -24772,7 +24811,9 @@
       "service_period": null,
       "source_ids": [
         "src-58cbb59903954b19a978a8cccf0f3e38",
-        "src-8cad966d8f6a4f14bc2067b956d73d3e"
+        "src-8cad966d8f6a4f14bc2067b956d73d3e",
+        "src-9e12f4238ad148c89cbb2350f89c3d1d",
+        "src-e2dfecc6cfbf4805a3c8ded76c51c261"
       ],
       "split_charge": false,
       "stream": "purchase",
@@ -71106,6 +71147,23 @@
       "verified_at": "2026-10-13"
     },
     {
+      "document_date": {
+        "precision": "day",
+        "value": "2026-11-29"
+      },
+      "document_type": "merchant_order_page",
+      "note": "Amazon Order Details shows two packs of SVLING M5-0.8 x 100mm 304 stainless steel socket-head cap screws (40 screws total) delivered December 2, 2026; USD 17.10 merchandise, USD 1.24 estimated tax, no shipping, order total USD 18.34.",
+      "proves": [
+        "price",
+        "order_date",
+        "delivery"
+      ],
+      "reference": "112-8407113-9386631",
+      "source_id": "src-9e12f4238ad148c89cbb2350f89c3d1d",
+      "vendor": "Amazon",
+      "verified_at": "2026-12-28"
+    },
+    {
       "document_date": null,
       "document_type": "merchant_order_details",
       "note": "Signed-in Mac Chrome order page states Delivered November 7 and shows the 20-piece DC12V blue LED item.",
@@ -73337,6 +73395,23 @@
     },
     {
       "document_date": null,
+      "document_type": "completed_merchant_transaction",
+      "merchant_event_date": {
+        "precision": "day",
+        "value": "2026-12-02"
+      },
+      "note": "Order-scoped Transactions lists Completed charge of USD 18.34 on December 2, 2026. No bank posting or funding ownership is established.",
+      "proves": [
+        "charge",
+        "merchant_event_date"
+      ],
+      "reference": "112-8407113-9386631",
+      "source_id": "src-e2dfecc6cfbf4805a3c8ded76c51c261",
+      "vendor": "Amazon",
+      "verified_at": "2026-12-28"
+    },
+    {
+      "document_date": null,
       "document_type": "delivery_confirmation",
       "note": "Delivery notification matches the existing foam pouncer order and its shipment. Generic Arts & Crafts label is resolved by the exact order and package match to prior merchant evidence. Relative delivered-today wording does not independently establish the calendar delivery date. No completed merchant payment or final tax is proved.",
       "notification_date": {
@@ -74561,7 +74636,7 @@
       "basis": "Current procurement status, independently of payment evidence.",
       "by_status": [
         {
-          "amount_minor": 5190926,
+          "amount_minor": 5192760,
           "currency": "USD",
           "fulfillment": "ACQUIRED",
           "purchase_ids": [
@@ -74612,6 +74687,7 @@
             "pur-0de724fb2be44bf9b3730bcdec8c7d10",
             "pur-0eac5962523c47d080ddc98b7c46a4dc",
             "pur-0fdc5ea6cc6f4dec8fa9af05a9327d13",
+            "pur-102a420aa468471e96598b29a19cf4e6",
             "pur-102fa4b20fc740ebafa8be8075c19acb",
             "pur-10c6bae3f22747bd8e39995de225ace6",
             "pur-1106641e9db944f386a53c3acb4bb52a",
@@ -75347,11 +75423,10 @@
           "unknown_amount_ids": []
         },
         {
-          "amount_minor": 8888,
+          "amount_minor": 7054,
           "currency": "USD",
           "fulfillment": "ON-ORDER",
           "purchase_ids": [
-            "pur-102a420aa468471e96598b29a19cf4e6",
             "pur-4eaf76e6557740d7b0e85e0be8664f71"
           ],
           "unknown_amount_ids": []
@@ -75369,7 +75444,6 @@
       "cancelled_with_evidenced_charge_purchase_ids": [],
       "expected_refund_event_ids": [],
       "outstanding_purchase_ids": [
-        "pur-102a420aa468471e96598b29a19cf4e6",
         "pur-4eaf76e6557740d7b0e85e0be8664f71",
         "pur-b6c01a5b012340fc888139c1070dc054",
         "pur-c887374045604177851c4a81cc779f0e"
@@ -75379,7 +75453,6 @@
     "merchant_payments": {
       "basis": "Confirmed merchant-evidenced project charges and issued monetary refunds by merchant event calendar month; bank posting is outside this ledger. Expected events, authorizations, noncash credits and unresolved project shares are excluded from charges/refunds/net.",
       "expected_event_ids": [
-        "evt-11f95f0b0d154498a978baaa455c5060",
         "evt-1399a1a835ce4be3a489628c06225b33",
         "evt-1f1a99360a1d4944896f294cbeb2062e",
         "evt-2ed0cb27692c4f4a84b30d10cbeabf3d",
@@ -75731,15 +75804,16 @@
         },
         {
           "authorizations_minor": 0,
-          "charges_minor": 6745,
+          "charges_minor": 8579,
           "currency": "USD",
           "event_ids": [
+            "evt-11f95f0b0d154498a978baaa455c5060",
             "evt-8f6cb128f2a749d3b1fd086c317649b0",
             "evt-92a3325ca8bb4596bd79285ac471606a"
           ],
           "evidence_scope": "retrieved_records_only",
           "month": "2026-12",
-          "net_minor": 6464,
+          "net_minor": 8298,
           "noncash_credits_minor": 0,
           "refunds_minor": 281,
           "unknown_amount_ids": [],
@@ -75749,9 +75823,9 @@
       "totals": [
         {
           "authorizations_minor": 0,
-          "charges_minor": 2672895,
+          "charges_minor": 2674729,
           "currency": "USD",
-          "net_minor": 2672614,
+          "net_minor": 2674448,
           "noncash_credits_minor": 180,
           "refunds_minor": 281,
           "unresolved_project_share_minor": 0
@@ -75765,7 +75839,6 @@
           "event_ids": [
             "evt-0447af18f1f34778b9cd0f9facee2d40",
             "evt-0dd1678555e5406590e6b25b16d55d75",
-            "evt-11f95f0b0d154498a978baaa455c5060",
             "evt-1399a1a835ce4be3a489628c06225b33",
             "evt-1bead24454464c688dab3d4b9f2bc2bc",
             "evt-1f1a99360a1d4944896f294cbeb2062e",
@@ -76836,7 +76909,7 @@
           "legacy_unverified_purchase_minor": 1898308,
           "order_only_charge_allocation_minor": 6561,
           "partial_charge_purchase_minor": 0,
-          "purchases_without_merchant_charge_minor": 2546507,
+          "purchases_without_merchant_charge_minor": 2544673,
           "undated_charge_minor": 563952,
           "undated_refund_minor": 0,
           "undated_unallocated_purchase_minor": 1022020,
@@ -76942,6 +77015,7 @@
         "coverage-5d93343debec42f28f0e114019f7a3c4",
         "coverage-615679b164eb4d54b8f4302a8f3b976f",
         "coverage-6194d8a6259e4ec4864ddd8bad6f5a79",
+        "coverage-61f8321bc5674ee39097cb4fa5c6b2f8",
         "coverage-683c80d033e445e5a06780abc6fd7762",
         "coverage-68a05d70440d4fc19be0b2cc956d0894",
         "coverage-6a37d716f5dd4aafb066b747dcf8351a",
@@ -77555,7 +77629,6 @@
         "pur-0dc7b5eaf55e4a1d83372f6dd4b431b3",
         "pur-0ddc74f603c44486b2b9e7518d24a9af",
         "pur-0eac5962523c47d080ddc98b7c46a4dc",
-        "pur-102a420aa468471e96598b29a19cf4e6",
         "pur-102fa4b20fc740ebafa8be8075c19acb",
         "pur-10c6bae3f22747bd8e39995de225ace6",
         "pur-117f94ad4c0841b5926cf516605014d9",
@@ -78059,7 +78132,6 @@
       "undated_unallocated_event_ids": [
         "evt-0447af18f1f34778b9cd0f9facee2d40",
         "evt-0dd1678555e5406590e6b25b16d55d75",
-        "evt-11f95f0b0d154498a978baaa455c5060",
         "evt-1399a1a835ce4be3a489628c06225b33",
         "evt-1bead24454464c688dab3d4b9f2bc2bc",
         "evt-1f1a99360a1d4944896f294cbeb2062e",
@@ -78279,6 +78351,7 @@
       "coverage-5d93343debec42f28f0e114019f7a3c4: evidence coverage is partial",
       "coverage-615679b164eb4d54b8f4302a8f3b976f: evidence coverage is unknown",
       "coverage-6194d8a6259e4ec4864ddd8bad6f5a79: evidence coverage is partial",
+      "coverage-61f8321bc5674ee39097cb4fa5c6b2f8: evidence coverage is partial",
       "coverage-683c80d033e445e5a06780abc6fd7762: evidence coverage is unknown",
       "coverage-68a05d70440d4fc19be0b2cc956d0894: evidence coverage is partial",
       "coverage-6a37d716f5dd4aafb066b747dcf8351a: evidence coverage is partial",
