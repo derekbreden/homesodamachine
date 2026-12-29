@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-29",
   "reporting_period": {
     "start": "2026-01-01",
     "end": "2026-12-31"
@@ -8528,7 +8528,14 @@
       ],
       "allocation_status": "all_project",
       "source_ids": [
-        "src-12040c324f204be58668b4b80706b3e5"
+        "src-12040c324f204be58668b4b80706b3e5",
+        "src-4229c6d8a7194838b261ae64cec67e19"
+      ],
+      "delivery_dates": [
+        {
+          "precision": "day",
+          "value": "2026-10-16"
+        }
       ]
     },
     "pur-9c025ba9576044b38a4745d084361ea5": {
@@ -16462,7 +16469,8 @@
       },
       "allocation_status": "all_project",
       "source_ids": [
-        "src-12040c324f204be58668b4b80706b3e5"
+        "src-12040c324f204be58668b4b80706b3e5",
+        "src-4229c6d8a7194838b261ae64cec67e19"
       ]
     },
     "amazon:114-5530613-2918640": {
@@ -37915,6 +37923,17 @@
         "precision": "day",
         "value": "2026-12-02"
       }
+    },
+    "src-4229c6d8a7194838b261ae64cec67e19": {
+      "vendor": "K&J Magnetics",
+      "document_type": "carrier_delivery_notice",
+      "reference": "1604309",
+      "document_date": null,
+      "proves": [
+        "delivery"
+      ],
+      "verified_at": "2026-12-29",
+      "note": "The merchant tracking lookup for order 1604309 returned the UPS tracking identifier matching the October 14 shipment notice. Following the merchant link, UPS Tracking Details reported Delivered on Friday, October 16. This establishes fulfillment, not current inventory count, final invoice amount or completed merchant charge."
     }
   },
   "coverage": [
@@ -40825,6 +40844,27 @@
         "amazon:112-8407113-9386631"
       ],
       "note": "Exact named order only: delivered December 2 and completed charge December 2. Order Summary still labels tax estimated; no separate final invoice examined."
+    },
+    {
+      "coverage_id": "coverage-d54761b4d52f40f2b1f09e2f05bcf5a5",
+      "vendor": "K&J Magnetics",
+      "stream": "named stepped-block magnet order fulfillment",
+      "evidence_type": "merchant_order_tracking_and_carrier_delivery",
+      "checked_at": "2026-12-29",
+      "examined_period": {
+        "start": "2026-10-13",
+        "end": "2026-10-16"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-12040c324f204be58668b4b80706b3e5",
+        "src-4229c6d8a7194838b261ae64cec67e19"
+      ],
+      "order_ids": [
+        "kjmagnetics:1604309"
+      ],
+      "note": "Exact merchant order-to-tracking association and carrier delivery verified; no separate final invoice or completed payment evidence."
     }
   ],
   "gaps": [
@@ -41685,6 +41725,26 @@
       "missing_fact": "Final invoice amount and completed merchant charge/date are unverified; procurement uses the Order Details total.",
       "sources_checked": [
         "Named Amazon Order Details checked 2026-12-16"
+      ]
+    },
+    {
+      "gap_id": "gap-8ef7b236369546bd9dcf55751f42b06b",
+      "vendor": "K&J Magnetics",
+      "purchase_ids": [
+        "pur-4eaf76e6557740d7b0e85e0be8664f71"
+      ],
+      "order_ids": [
+        "kjmagnetics:1604309"
+      ],
+      "event_ids": [],
+      "source_ids": [
+        "src-12040c324f204be58668b4b80706b3e5",
+        "src-4229c6d8a7194838b261ae64cec67e19"
+      ],
+      "missing_fact": "Delivery is confirmed October 16; final invoice amount and completed merchant charge/date are unverified. Procurement retains the quoted order amount.",
+      "sources_checked": [
+        "Named merchant order confirmation October 13, 2026",
+        "Merchant order tracker and linked UPS Tracking Details checked 2026-12-29"
       ]
     }
   ],
