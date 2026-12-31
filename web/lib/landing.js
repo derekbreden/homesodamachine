@@ -121,6 +121,7 @@ const BODY = `<main class="home-main">
   ${renderLandingSupport()}
 </main>
 <script src="/landing.js" defer></script>
+<script src="/joins-trail.js" defer></script>
 `;
 
 export function mountLandingRoutes(app) {
