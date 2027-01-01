@@ -2065,7 +2065,7 @@
       "purchase_id": "pur-e09e5d28db894792aef087da03caea51"
     }
   ],
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-01",
   "coverage": [
     {
       "checked_at": "2026-10-04",
@@ -4473,6 +4473,24 @@
       ],
       "stream": "project procurement records",
       "vendor": "Lulu"
+    },
+    {
+      "checked_at": "2027-01-01",
+      "complete_period": null,
+      "coverage": "partial",
+      "coverage_id": "coverage-c8d42b0064ef480585e67d8e2edaff6b",
+      "evidence_type": "merchant_usage_report_and_receipts",
+      "examined_period": {
+        "end": "2026-12-31",
+        "start": "2026-12-01"
+      },
+      "note": "December app-level billing report and workspace billing summary; related merchant receipts examined. Direct HSM metered usage identified; shared app usage and credits have no project allocation.",
+      "order_ids": [],
+      "source_ids": [
+        "src-befdc8757c8c4574b2d1629da2cc037a"
+      ],
+      "stream": "December 2026 HSM app usage and mixed-workspace invoice allocation",
+      "vendor": "Modal Labs"
     },
     {
       "checked_at": "2026-11-10",
@@ -12039,6 +12057,20 @@
       ]
     },
     {
+      "event_ids": [],
+      "gap_id": "gap-c6c91dd4a03a449d8d20edd047e3aa4d",
+      "missing_fact": "Net HSM share of December 2026 mixed-workspace bill is not established. Direct HSM app usage is USD 7.04 gross; shared app usage and workspace plan credits are not allocated by the merchant report. No procurement amount or merchant charge is inferred.",
+      "order_ids": [],
+      "purchase_ids": [],
+      "source_ids": [
+        "src-befdc8757c8c4574b2d1629da2cc037a"
+      ],
+      "sources_checked": [
+        "Modal app-level billing report and billing summary checked 2027-01-01",
+        "December incremental receipts and January 1 final workspace invoice and receipt"
+      ]
+    },
+    {
       "gap_id": "gap-c87a74d7ef6a438d84bd3470c16b1c88",
       "missing_fact": "exact placed dates; merchant payment evidence. Confirmations verify amounts/item identities but only notification timestamps, not explicit placed dates.",
       "order_ids": [
@@ -12376,7 +12408,7 @@
       ]
     }
   ],
-  "input_fingerprint": "sha256:6148940f9a3032d56df0ab594f1a5372eed066d6ca796265cc184e715ac4ac2c",
+  "input_fingerprint": "sha256:f9135f65ecc2dc8da164781633be5294c56a131839b9366a3d48b46fa6a3fcf2",
   "orders": [
     {
       "allocation_status": "all_project",
@@ -72320,6 +72352,26 @@
     {
       "document_date": {
         "precision": "day",
+        "value": "2027-01-01"
+      },
+      "document_type": "merchant_usage_report",
+      "note": "Modal app-level daily billing report for December 1 inclusive through January 1 exclusive confirms USD 7.03640929 of metered usage for hsm-blender, hsm-explainer-render, hsm-firmware and hsm-slicer in total (USD 7.04 rounded once). It is gross metered usage, not a final allocated invoice amount or charge. Shared services and workspace-wide credits are not attributed to HSM.",
+      "proves": [
+        "service_period"
+      ],
+      "reference": "December 2026 app-level billing report",
+      "service_period": {
+        "end": "2026-12-31",
+        "precision": "range",
+        "start": "2026-12-01"
+      },
+      "source_id": "src-befdc8757c8c4574b2d1629da2cc037a",
+      "vendor": "Modal Labs",
+      "verified_at": "2027-01-01"
+    },
+    {
+      "document_date": {
+        "precision": "day",
         "value": "2026-10-04"
       },
       "document_type": "order_scoped_payment_lookup",
@@ -77067,6 +77119,7 @@
         "gap-b4045a1b95904a7b863b121e48bd2e2d",
         "gap-b513fdee8791439ca43d36cdba1179f2",
         "gap-b82e1a22acdc4d1b930de92457798afd",
+        "gap-c6c91dd4a03a449d8d20edd047e3aa4d",
         "gap-c87a74d7ef6a438d84bd3470c16b1c88",
         "gap-cf741586c53d4ca09c214e6f7686dedb",
         "gap-d38f9a772d7a49e1ad42ab7e1d5f13f9",
@@ -77265,6 +77318,7 @@
         "coverage-c57ca481544248138b803bc112966160",
         "coverage-c6521989f3144cb39f81df95603c72c3",
         "coverage-c7f0244fd78749e6a3eda6f37122dba0",
+        "coverage-c8d42b0064ef480585e67d8e2edaff6b",
         "coverage-cb3b2897e4284f688f9d1a76d4f04536",
         "coverage-cc292b42ae1940038cd7f9aba1893147",
         "coverage-d0b4f357e2f5431c8f4ee7a5c529003c",
@@ -78491,7 +78545,7 @@
   "validation": {
     "errors": [],
     "warnings": [
-      "39 authored evidence gap(s) remain",
+      "40 authored evidence gap(s) remain",
       "coverage-008d521abab24498bf9db4a8c5993e38: evidence coverage is unknown",
       "coverage-013f6586dbf840c8836ae7289d9827b3: evidence coverage is partial",
       "coverage-07575d26f1b2453ba683076fe7b7fa9c: evidence coverage is partial",
@@ -78604,6 +78658,7 @@
       "coverage-c57ca481544248138b803bc112966160: evidence coverage is partial",
       "coverage-c6521989f3144cb39f81df95603c72c3: evidence coverage is partial",
       "coverage-c7f0244fd78749e6a3eda6f37122dba0: evidence coverage is unknown",
+      "coverage-c8d42b0064ef480585e67d8e2edaff6b: evidence coverage is partial",
       "coverage-cb3b2897e4284f688f9d1a76d4f04536: evidence coverage is partial",
       "coverage-cc292b42ae1940038cd7f9aba1893147: evidence coverage is partial",
       "coverage-d0b4f357e2f5431c8f4ee7a5c529003c: evidence coverage is partial",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-01",
   "reporting_period": {
     "start": "2026-01-01",
     "end": "2026-12-31"
@@ -37973,6 +37973,25 @@
       ],
       "verified_at": "2026-12-31",
       "note": "Signed-in Amazon Order Details confirms one SodaStream Diet Mountain Dew four-pack (B0G26HQWBY), USD 18.47 item subtotal, USD 0.00 shipping and estimated tax, USD 18.47 quoted grand total, ordered December 31. Expected arrival Sunday January 3, 2027; actual delivery, final invoice and completed charge are unverified."
+    },
+    "src-befdc8757c8c4574b2d1629da2cc037a": {
+      "vendor": "Modal Labs",
+      "document_type": "merchant_usage_report",
+      "reference": "December 2026 app-level billing report",
+      "document_date": {
+        "precision": "day",
+        "value": "2027-01-01"
+      },
+      "proves": [
+        "service_period"
+      ],
+      "verified_at": "2027-01-01",
+      "service_period": {
+        "precision": "range",
+        "start": "2026-12-01",
+        "end": "2026-12-31"
+      },
+      "note": "Modal app-level daily billing report for December 1 inclusive through January 1 exclusive confirms USD 7.03640929 of metered usage for hsm-blender, hsm-explainer-render, hsm-firmware and hsm-slicer in total (USD 7.04 rounded once). It is gross metered usage, not a final allocated invoice amount or charge. Shared services and workspace-wide credits are not attributed to HSM."
     }
   },
   "coverage": [
@@ -40924,6 +40943,24 @@
         "amazon:114-0352249-9113017"
       ],
       "note": "Named order only; quoted procurement amount and order date verified. Expected arrival is not fulfillment; no final invoice or completed transaction examined."
+    },
+    {
+      "coverage_id": "coverage-c8d42b0064ef480585e67d8e2edaff6b",
+      "vendor": "Modal Labs",
+      "stream": "December 2026 HSM app usage and mixed-workspace invoice allocation",
+      "evidence_type": "merchant_usage_report_and_receipts",
+      "checked_at": "2027-01-01",
+      "examined_period": {
+        "start": "2026-12-01",
+        "end": "2026-12-31"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-befdc8757c8c4574b2d1629da2cc037a"
+      ],
+      "order_ids": [],
+      "note": "December app-level billing report and workspace billing summary; related merchant receipts examined. Direct HSM metered usage identified; shared app usage and credits have no project allocation."
     }
   ],
   "gaps": [
@@ -41822,6 +41859,21 @@
       "missing_fact": "Actual delivery, final invoice amount and completed merchant charge/date are unverified; procurement uses the quoted Order Details total.",
       "sources_checked": [
         "Named Amazon Order Details checked 2026-12-31"
+      ]
+    },
+    {
+      "gap_id": "gap-c6c91dd4a03a449d8d20edd047e3aa4d",
+      "vendor": "Modal Labs",
+      "purchase_ids": [],
+      "order_ids": [],
+      "event_ids": [],
+      "source_ids": [
+        "src-befdc8757c8c4574b2d1629da2cc037a"
+      ],
+      "missing_fact": "Net HSM share of December 2026 mixed-workspace bill is not established. Direct HSM app usage is USD 7.04 gross; shared app usage and workspace plan credits are not allocated by the merchant report. No procurement amount or merchant charge is inferred.",
+      "sources_checked": [
+        "Modal app-level billing report and billing summary checked 2027-01-01",
+        "December incremental receipts and January 1 final workspace invoice and receipt"
       ]
     }
   ],
