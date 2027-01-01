@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-29",
+  "as_of": "2026-12-31",
   "reporting_period": {
     "start": "2026-01-01",
     "end": "2026-12-31"
@@ -10701,6 +10701,18 @@
           "value": "2026-11-28"
         }
       ]
+    },
+    "pur-04d66f3a150b4b4399f5255631cd90bd": {
+      "vendor": "Amazon",
+      "purpose": "consumables_materials",
+      "amount_evidence": "estimate",
+      "order_ids": [
+        "amazon:114-0352249-9113017"
+      ],
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-4dbb6743289d43968fff923d0110fc24"
+      ]
     }
   },
   "orders": {
@@ -17386,6 +17398,18 @@
       "allocation_status": "all_project",
       "source_ids": [
         "src-fa7b92551d5443aa8ba5fb6f95713d81"
+      ]
+    },
+    "amazon:114-0352249-9113017": {
+      "vendor": "Amazon",
+      "reference": "114-0352249-9113017",
+      "order_date": {
+        "precision": "day",
+        "value": "2026-12-31"
+      },
+      "allocation_status": "all_project",
+      "source_ids": [
+        "src-4dbb6743289d43968fff923d0110fc24"
       ]
     }
   },
@@ -37934,6 +37958,21 @@
       ],
       "verified_at": "2026-12-29",
       "note": "The merchant tracking lookup for order 1604309 returned the UPS tracking identifier matching the October 14 shipment notice. Following the merchant link, UPS Tracking Details reported Delivered on Friday, October 16. This establishes fulfillment, not current inventory count, final invoice amount or completed merchant charge."
+    },
+    "src-4dbb6743289d43968fff923d0110fc24": {
+      "vendor": "Amazon",
+      "document_type": "merchant_order_page",
+      "reference": "114-0352249-9113017",
+      "document_date": {
+        "precision": "day",
+        "value": "2026-12-31"
+      },
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "verified_at": "2026-12-31",
+      "note": "Signed-in Amazon Order Details confirms one SodaStream Diet Mountain Dew four-pack (B0G26HQWBY), USD 18.47 item subtotal, USD 0.00 shipping and estimated tax, USD 18.47 quoted grand total, ordered December 31. Expected arrival Sunday January 3, 2027; actual delivery, final invoice and completed charge are unverified."
     }
   },
   "coverage": [
@@ -40865,6 +40904,26 @@
         "kjmagnetics:1604309"
       ],
       "note": "Exact merchant order-to-tracking association and carrier delivery verified; no separate final invoice or completed payment evidence."
+    },
+    {
+      "coverage_id": "coverage-5f2ed717835947c4a37226d4fb0140a3",
+      "vendor": "Amazon",
+      "stream": "named Diet Mountain Dew syrup order",
+      "evidence_type": "merchant_order_page",
+      "checked_at": "2026-12-31",
+      "examined_period": {
+        "start": "2026-12-31",
+        "end": "2026-12-31"
+      },
+      "complete_period": null,
+      "coverage": "partial",
+      "source_ids": [
+        "src-4dbb6743289d43968fff923d0110fc24"
+      ],
+      "order_ids": [
+        "amazon:114-0352249-9113017"
+      ],
+      "note": "Named order only; quoted procurement amount and order date verified. Expected arrival is not fulfillment; no final invoice or completed transaction examined."
     }
   ],
   "gaps": [
@@ -41745,6 +41804,24 @@
       "sources_checked": [
         "Named merchant order confirmation October 13, 2026",
         "Merchant order tracker and linked UPS Tracking Details checked 2026-12-29"
+      ]
+    },
+    {
+      "gap_id": "gap-9c72a1fe60984e569093b4983e653902",
+      "vendor": "Amazon",
+      "purchase_ids": [
+        "pur-04d66f3a150b4b4399f5255631cd90bd"
+      ],
+      "order_ids": [
+        "amazon:114-0352249-9113017"
+      ],
+      "event_ids": [],
+      "source_ids": [
+        "src-4dbb6743289d43968fff923d0110fc24"
+      ],
+      "missing_fact": "Actual delivery, final invoice amount and completed merchant charge/date are unverified; procurement uses the quoted Order Details total.",
+      "sources_checked": [
+        "Named Amazon Order Details checked 2026-12-31"
       ]
     }
   ],

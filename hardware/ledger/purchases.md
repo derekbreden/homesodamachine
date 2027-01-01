@@ -267,6 +267,7 @@ Peristaltic pumps, solenoids, silicone delivery tubing, barb fittings, bladders,
 | <!--purchase:pur-8d0598d87bd8438496d8a9fbf38dcf9a--> SodaStream Diet Mountain Dew 4-pack — $21.74 item price + $1.16 allocated tax on a mixed order | [B0G26HQWBY](https://www.amazon.com/dp/B0G26HQWBY) | 1 | $22.90 | 114-4649388-6034615 | 2026-10-11 | 2026-10-12 | ACQUIRED |
 | <!--purchase:pur-d6686b26577043b2acf9c6793d085302--> SodaStream Diet Mountain Dew 4-pack — $21.74 item price only; project tax and payment allocation unresolved | [B0G26HQWBY](https://www.amazon.com/dp/B0G26HQWBY) | 1 | $21.74 | 114-1335582-7182630 | 2026-11-03 | 2026-11-04 | ACQUIRED |
 | <!--purchase:pur-14c82db65d964b14ad7bb8ab718a152c--> SodaStream Diet Mountain Dew 4-pack | [B0G26HQWBY](https://www.amazon.com/dp/B0G26HQWBY) | 1 | $18.47 | 114-5947647-6838607 | 2026-11-26 | 2026-11-28 | ACQUIRED |
+| <!--purchase:pur-04d66f3a150b4b4399f5255631cd90bd--> SodaStream Diet Mountain Dew 4-pack | [B0G26HQWBY](https://www.amazon.com/dp/B0G26HQWBY) | 1 | $18.47 | 114-0352249-9113017 | 2026-12-31 | — | ON-ORDER |
 | <!--purchase:pur-91038a2ffce84eab866e01eb691af1d0--> SodaStream Pepsi Wild Cherry Zero 4-pack | [B0G4NRDQB8](https://www.amazon.com/dp/B0G4NRDQB8) | 1 | $28.99 | 114-0069643-1757059 | 2026-02-25 | — | ACQUIRED |
 | <!--purchase:pur-a42cf53d49fa43ca9f11e1024291cc25--> SodaStream Pepsi Wild Cherry Zero 4-pack | [B0G4NRDQB8](https://www.amazon.com/dp/B0G4NRDQB8) | 1 | $29.74 | 114-3163590-0127432 | 2026-03-08 | — | ACQUIRED |
 | <!--purchase:pur-7ff00d6c81e044de8b1322aa40adad89--> SodaStream Starry Zero 4-pack | [B0G4SGCGLN](https://www.amazon.com/dp/B0G4SGCGLN) | 1 | $28.99 | 112-3552935-4239455 | 2026-07-26 | 2026-07-27 | ACQUIRED |
@@ -893,17 +894,17 @@ Printed copies of the [install guide](/hardware/install-guide/README.md). Lulu o
 | Acquired hardware valuation — includes replaced/returned originals | [$44,954.40](LEDGER_ACQUIRED_HW) |
 | Engineering services (§18) | [$7,120.94](LEDGER_LABOR) |
 | Acquired procurement valuation (combined) | [$52,075.34](LEDGER_ACQUIRED_COMBINED) |
-| ON-ORDER | [$0.00](LEDGER_ON_ORDER) |
+| ON-ORDER | [$18.47](LEDGER_ON_ORDER) |
 | MISSING — not in hand | [$53.07](LEDGER_MISSING) |
 | LIKELY-TO-BUY | $0.00 |
-| **Recorded procurement valuation — includes commitments** | [$52,128.41](LEDGER_GRAND_TOTAL) |
+| **Recorded procurement valuation — includes commitments** | [$52,146.88](LEDGER_GRAND_TOTAL) |
 
 Price evidence within the procurement valuation:
 
 | Amount basis | USD |
 |---|---|
 | Final vendor amounts | [$29,955.90](LEDGER_FINAL_VENDOR) |
-| Estimated amounts | [$3,189.43](LEDGER_ESTIMATES) |
+| Estimated amounts | [$3,207.90](LEDGER_ESTIMATES) |
 | Legacy / unverified amounts | [$18,983.08](LEDGER_LEGACY_UNVERIFIED) |
 
 Merchant-evidenced payments (project shares; includes the undated bucket):

@@ -2065,7 +2065,7 @@
       "purchase_id": "pur-e09e5d28db894792aef087da03caea51"
     }
   ],
-  "as_of": "2026-12-29",
+  "as_of": "2026-12-31",
   "coverage": [
     {
       "checked_at": "2026-10-04",
@@ -2989,6 +2989,26 @@
         "src-1c2b84ffeeff4c3bb5e021e457a6ad7f"
       ],
       "stream": "named H2C build plate order",
+      "vendor": "Amazon"
+    },
+    {
+      "checked_at": "2026-12-31",
+      "complete_period": null,
+      "coverage": "partial",
+      "coverage_id": "coverage-5f2ed717835947c4a37226d4fb0140a3",
+      "evidence_type": "merchant_order_page",
+      "examined_period": {
+        "end": "2026-12-31",
+        "start": "2026-12-31"
+      },
+      "note": "Named order only; quoted procurement amount and order date verified. Expected arrival is not fulfillment; no final invoice or completed transaction examined.",
+      "order_ids": [
+        "amazon:114-0352249-9113017"
+      ],
+      "source_ids": [
+        "src-4dbb6743289d43968fff923d0110fc24"
+      ],
+      "stream": "named Diet Mountain Dew syrup order",
       "vendor": "Amazon"
     },
     {
@@ -11945,6 +11965,23 @@
       ]
     },
     {
+      "event_ids": [],
+      "gap_id": "gap-9c72a1fe60984e569093b4983e653902",
+      "missing_fact": "Actual delivery, final invoice amount and completed merchant charge/date are unverified; procurement uses the quoted Order Details total.",
+      "order_ids": [
+        "amazon:114-0352249-9113017"
+      ],
+      "purchase_ids": [
+        "pur-04d66f3a150b4b4399f5255631cd90bd"
+      ],
+      "source_ids": [
+        "src-4dbb6743289d43968fff923d0110fc24"
+      ],
+      "sources_checked": [
+        "Named Amazon Order Details checked 2026-12-31"
+      ]
+    },
+    {
       "event_ids": [
         "evt-11f95f0b0d154498a978baaa455c5060"
       ],
@@ -12339,7 +12376,7 @@
       ]
     }
   ],
-  "input_fingerprint": "sha256:02163f439edde07ac387264cfa647beaeb27d568284f2c331f3e4a3948c85055",
+  "input_fingerprint": "sha256:6148940f9a3032d56df0ab594f1a5372eed066d6ca796265cc184e715ac4ac2c",
   "orders": [
     {
       "allocation_status": "all_project",
@@ -17644,6 +17681,23 @@
       "reference": "114-0182432-7123463",
       "source_ids": [
         "saved-amazon:114-0182432-7123463"
+      ],
+      "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
+      "event_ids": [],
+      "order_date": {
+        "precision": "day",
+        "value": "2026-12-31"
+      },
+      "order_id": "amazon:114-0352249-9113017",
+      "purchase_ids": [
+        "pur-04d66f3a150b4b4399f5255631cd90bd"
+      ],
+      "reference": "114-0352249-9113017",
+      "source_ids": [
+        "src-4dbb6743289d43968fff923d0110fc24"
       ],
       "vendor": "Amazon"
     },
@@ -23065,6 +23119,50 @@
         "src-28ab8dae9eb94257ae7891adc60edfd7",
         "src-56b5905ef743455fa0e61dd424f75261",
         "src-962d5a905e244029954126c9592bc1f9"
+      ],
+      "split_charge": false,
+      "stream": "purchase",
+      "unit_amount_minor": null,
+      "vendor": "Amazon"
+    },
+    {
+      "allocation_status": "all_project",
+      "amount_evidence": "estimate",
+      "amount_minor": 1847,
+      "contributes": true,
+      "currency": "USD",
+      "delivery_date": null,
+      "description": "SodaStream Diet Mountain Dew 4-pack",
+      "event_ids": [],
+      "fulfillment": "ON-ORDER",
+      "invoice_date": null,
+      "ledger_purchase_id": "pur-04d66f3a150b4b4399f5255631cd90bd",
+      "merchant_charge_allocated_minor": 0,
+      "merchant_refund_allocated_minor": 0,
+      "order_date": {
+        "precision": "day",
+        "value": "2026-12-31"
+      },
+      "order_ids": [
+        "amazon:114-0352249-9113017"
+      ],
+      "payment_evidence": "unknown",
+      "price_basis": "row_total",
+      "purchase_id": "pur-04d66f3a150b4b4399f5255631cd90bd",
+      "purpose": "consumables_materials",
+      "quantity": 1,
+      "quantity_text": "1",
+      "receipt_date": null,
+      "record_role": "purchase",
+      "row_date": {
+        "precision": "day",
+        "value": "2026-12-31"
+      },
+      "row_date_basis": "order_date",
+      "section": "5. Flavor subsystem",
+      "service_period": null,
+      "source_ids": [
+        "src-4dbb6743289d43968fff923d0110fc24"
       ],
       "split_charge": false,
       "stream": "purchase",
@@ -68722,6 +68820,22 @@
     {
       "document_date": {
         "precision": "day",
+        "value": "2026-12-31"
+      },
+      "document_type": "merchant_order_page",
+      "note": "Signed-in Amazon Order Details confirms one SodaStream Diet Mountain Dew four-pack (B0G26HQWBY), USD 18.47 item subtotal, USD 0.00 shipping and estimated tax, USD 18.47 quoted grand total, ordered December 31. Expected arrival Sunday January 3, 2027; actual delivery, final invoice and completed charge are unverified.",
+      "proves": [
+        "price",
+        "order_date"
+      ],
+      "reference": "114-0352249-9113017",
+      "source_id": "src-4dbb6743289d43968fff923d0110fc24",
+      "vendor": "Amazon",
+      "verified_at": "2026-12-31"
+    },
+    {
+      "document_date": {
+        "precision": "day",
         "value": "2026-10-01"
       },
       "document_type": "delivery_confirmation",
@@ -75487,6 +75601,15 @@
           "unknown_amount_ids": []
         },
         {
+          "amount_minor": 1847,
+          "currency": "USD",
+          "fulfillment": "ON-ORDER",
+          "purchase_ids": [
+            "pur-04d66f3a150b4b4399f5255631cd90bd"
+          ],
+          "unknown_amount_ids": []
+        },
+        {
           "amount_minor": 7720,
           "currency": "USD",
           "fulfillment": "REPLACED",
@@ -75499,6 +75622,7 @@
       "cancelled_with_evidenced_charge_purchase_ids": [],
       "expected_refund_event_ids": [],
       "outstanding_purchase_ids": [
+        "pur-04d66f3a150b4b4399f5255631cd90bd",
         "pur-b6c01a5b012340fc888139c1070dc054",
         "pur-c887374045604177851c4a81cc779f0e"
       ],
@@ -76709,12 +76833,13 @@
         },
         {
           "currency": "USD",
-          "estimate_minor": 30214,
+          "estimate_minor": 32061,
           "evidence_scope": "retrieved_records_only",
           "final_vendor_amount_minor": 15080,
           "legacy_unverified_minor": 0,
           "month": "2026-12",
           "purchase_ids": [
+            "pur-04d66f3a150b4b4399f5255631cd90bd",
             "pur-2fe2519378c241f8bda019d28e3c59ac",
             "pur-57f0ef0cd8af410a83079f2e83413fea",
             "pur-5c9e7bde067a467f9b807859279d1fa8",
@@ -76725,7 +76850,7 @@
             "pur-8033cf732d774300acda17bf5df6f02d",
             "pur-a4e659860a344784ba61c1d69b3639e0"
           ],
-          "total_minor": 45294,
+          "total_minor": 47141,
           "unknown_amount_ids": []
         }
       ],
@@ -76736,7 +76861,7 @@
           "purpose": "components"
         },
         {
-          "amount_minor": 696315,
+          "amount_minor": 698162,
           "currency": "USD",
           "purpose": "consumables_materials"
         },
@@ -76769,10 +76894,10 @@
       "totals": [
         {
           "currency": "USD",
-          "estimate_minor": 318943,
+          "estimate_minor": 320790,
           "final_vendor_amount_minor": 2995590,
           "legacy_unverified_minor": 1898308,
-          "total_minor": 5212841
+          "total_minor": 5214688
         }
       ],
       "undated_unallocated": [
@@ -76938,6 +77063,7 @@
         "gap-8703c8fb55124412b9d51de641020ca7",
         "gap-8ef7b236369546bd9dcf55751f42b06b",
         "gap-9738d616dea64eaabb2b35df6ba49073",
+        "gap-9c72a1fe60984e569093b4983e653902",
         "gap-b4045a1b95904a7b863b121e48bd2e2d",
         "gap-b513fdee8791439ca43d36cdba1179f2",
         "gap-b82e1a22acdc4d1b930de92457798afd",
@@ -76960,11 +77086,11 @@
       "by_currency": [
         {
           "currency": "USD",
-          "estimated_purchase_minor": 318943,
+          "estimated_purchase_minor": 320790,
           "legacy_unverified_purchase_minor": 1898308,
           "order_only_charge_allocation_minor": 6561,
           "partial_charge_purchase_minor": 0,
-          "purchases_without_merchant_charge_minor": 2544673,
+          "purchases_without_merchant_charge_minor": 2546520,
           "undated_charge_minor": 563952,
           "undated_refund_minor": 0,
           "undated_unallocated_purchase_minor": 1022020,
@@ -76976,6 +77102,7 @@
       ],
       "estimated_purchase_ids": [
         "pur-0460bfe098504c85bbbf043b1d7a5bb0",
+        "pur-04d66f3a150b4b4399f5255631cd90bd",
         "pur-0504233f1bc64d7cbd4faa23bf63edd9",
         "pur-0d4eaf3ef27646a8b8f77ea46d4f2d44",
         "pur-102a420aa468471e96598b29a19cf4e6",
@@ -77068,6 +77195,7 @@
         "coverage-59ed46ecf3b440448050d1c01f6aeada",
         "coverage-5d72f7e2ddec401d85de4cb0ce8ed2aa",
         "coverage-5d93343debec42f28f0e114019f7a3c4",
+        "coverage-5f2ed717835947c4a37226d4fb0140a3",
         "coverage-615679b164eb4d54b8f4302a8f3b976f",
         "coverage-6194d8a6259e4ec4864ddd8bad6f5a79",
         "coverage-61f8321bc5674ee39097cb4fa5c6b2f8",
@@ -77663,6 +77791,7 @@
         "pur-022b925f5cc0486d843d3854c811541c",
         "pur-0244120fd40945e9bb7de77ab89e372b",
         "pur-0460bfe098504c85bbbf043b1d7a5bb0",
+        "pur-04d66f3a150b4b4399f5255631cd90bd",
         "pur-0528c779989e48999b774c692381a635",
         "pur-05a6b88d898346c09b2c6cafba57c8b5",
         "pur-05f3b0f5d0e04c6e937ae6180b8064c3",
@@ -78362,7 +78491,7 @@
   "validation": {
     "errors": [],
     "warnings": [
-      "38 authored evidence gap(s) remain",
+      "39 authored evidence gap(s) remain",
       "coverage-008d521abab24498bf9db4a8c5993e38: evidence coverage is unknown",
       "coverage-013f6586dbf840c8836ae7289d9827b3: evidence coverage is partial",
       "coverage-07575d26f1b2453ba683076fe7b7fa9c: evidence coverage is partial",
@@ -78405,6 +78534,7 @@
       "coverage-59ed46ecf3b440448050d1c01f6aeada: evidence coverage is partial",
       "coverage-5d72f7e2ddec401d85de4cb0ce8ed2aa: evidence coverage is unknown",
       "coverage-5d93343debec42f28f0e114019f7a3c4: evidence coverage is partial",
+      "coverage-5f2ed717835947c4a37226d4fb0140a3: evidence coverage is partial",
       "coverage-615679b164eb4d54b8f4302a8f3b976f: evidence coverage is unknown",
       "coverage-6194d8a6259e4ec4864ddd8bad6f5a79: evidence coverage is partial",
       "coverage-61f8321bc5674ee39097cb4fa5c6b2f8: evidence coverage is partial",
@@ -78501,7 +78631,7 @@
       "coverage-fee7edc5545c4ce58fba854587790eb4: evidence coverage is partial",
       "Legacy order 112-0019658-3684217: row valuation USD 139.80, preserved project invoice USD 139.81; historical allocation residual USD +0.01. Original prices retained; no balancing payment invented.",
       "Legacy order 112-0066205-0960237: row valuation USD 423.94, preserved project invoice USD 423.95; historical allocation residual USD +0.01. Original prices retained; no balancing payment invented.",
-      "42 legacy named order(s) lack an exact invoice allocation check",
+      "43 legacy named order(s) lack an exact invoice allocation check",
       "1 preserved potentially project order(s) have no named Markdown row"
     ]
   }
